@@ -2,7 +2,7 @@ import { asks, brakeOf, byAuthor, CHOICES, FIXED, sentenceOf, type Choice, type 
 import type { Item } from "./decisions.ts";
 import { conflicts, REQUIRED, TRAINS, type QueuePull } from "./queue.ts";
 
-// "Don't ask me again" on /dev/queue: which kinds of pull requests land by themselves. scripts/kinds.mjs has the rules, and the merge trains use the same ones. /api/rules reads and changes them.
+// "Don't ask me again" on /dev/approvals-queue: which kinds of pull requests land by themselves. scripts/kinds.mjs has the rules, and the merge trains use the same ones. /api/rules reads and changes them.
 // All of it is off until opencities.dev has the variable RULES set to "on". Until then the page only shows, to people who are signed in, what each choice would let in. The trains have a variable of their own on GitHub.
 
 export { CHOICES, FIXED, type Choice, type Kind, type Rules, type TakenBack };
@@ -67,7 +67,7 @@ export const offersRule = (p: Parameters<typeof offers>[0] & Pick<QueuePull, "cl
 
 /** `ruleAsk` says why the rules bring one to a person. */
 export type RuleItem = Item & { ruleAsk?: "first" | "kinds" | "second" };
-/** Moves one between the tabs of /dev/queue as the rules say. `at` is when GitHub was asked. */
+/** Moves one between the tabs of /dev/approvals-queue as the rules say. `at` is when GitHub was asked. */
 export function rulesTab(i: Item, now: RulesNow | null, at: number): RuleItem {
   if (!now || i.state === "hold" || i.state === "author" || i.state === "train") return i;
   if (now.rules.first.includes(i.number)) return i.tab === "auto" ? { ...i, tab: "person", ask: { k: "kind" }, ruleAsk: "first" } : i;

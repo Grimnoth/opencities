@@ -3,6 +3,7 @@ import { writeFileSync } from "node:fs";
 import sharp from "sharp";
 import { bareGround, levelWater } from "./bare.mjs";
 import { BAVARIA_PHOTO } from "./bavaria.mjs";
+import { BERN_PHOTO } from "./bern.mjs";
 import { BERLIN_PHOTO } from "./berlin.mjs";
 import { BRUSSELS_PHOTO } from "./brussels.mjs";
 import { MUNICH_PHOTO } from "./munich.mjs";
@@ -19,6 +20,7 @@ import { FUJI, FUJI_PHOTO, fujiPhoto } from "./japan.mjs";
 import { KYOTO, KYOTO_PHOTO, kyotoPhoto, photoOn } from "./kyoto.mjs";
 import { HACHIJO, HACHIJO_PHOTO, hachijoPhoto } from "./hachijo.mjs";
 import { SAINT_MARTIN, SAINT_MARTIN_PHOTO, saintMartinPhoto } from "./saintmartin.mjs";
+import { SACHSEN_PHOTO } from "./sachsen.mjs";
 import { paintLawns } from "./lawns.mjs";
 import { getBytes } from "./net.mjs";
 import { MILFORD, milfordPhoto, PHOTO } from "./newzealand.mjs";
@@ -291,6 +293,8 @@ export const PHOTOS = {
   be: BRUSSELS_PHOTO,
   // Only around Munich, from the same survey, one square of it at a time.
   munich: MUNICH_PHOTO,
+  // Only around Bern.
+  bern: BERN_PHOTO,
   // Only around Berlin, whose own photos were taken in summer.
   berlin: BERLIN_PHOTO,
   // Only Vienna's own.
@@ -305,6 +309,8 @@ export const PHOTOS = {
   cz: PRAGUE_PHOTO,
   // Only around Wedel, near Hamburg.
   wedel: HOLSTEIN_PHOTO,
+  // Only around Freiberg so far. Saxony shares its photos for the whole state.
+  sachsen: SACHSEN_PHOTO,
   // Only around Everest. A pixel is 10 m, which is enough for mountains and far too coarse for a city. March 18, 2022 had no clouds, short shadows and little fresh snow.
   np: {
     area: [27.75, 86.6, 28.25, 87.15], snowy: true,

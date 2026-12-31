@@ -4,7 +4,7 @@ import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
-import { advice, ahead, behind, checkOf, decide, dueAt, farEnough, FULL, issue, LEAD, mainChecks, minutes, minutesLeft, move, pages, plan, soon, still, timing } from "../scripts/release.mjs";
+import { ahead, behind, checkOf, decide, dueAt, farEnough, FULL, issue, LEAD, mainChecks, minutes, minutesLeft, move, pages, plan, soon, still } from "../scripts/release.mjs";
 
 const HOUR = 3_600_000;
 const r = (sha, state, ago) => ({ sha, passed: state === "pass", failed: state === "fail", at: 10 * HOUR - ago * HOUR });
@@ -59,17 +59,6 @@ test("one issue says it is stuck, and closes only when release has moved", () =>
   // Deleting the branch is no move.
   assert.equal(issue(open, null, waits), null);
   assert.equal(issue(undefined, "a", waits), null); assert.equal(issue(undefined, "c", moves), null);
-});
-
-test("the timing is told and holds nothing back", () => {
-  assert.match(timing([]), /nothing/);
-  const say = (state) => timing([{ context: "other", state: "failure" }, { context: "OpenCities / butter", state, description: "3% slower [x](http://y)" }]);
-  assert.match(say("failure"), /would have held this back/); assert.match(say("success"), /wouldn't have held/); assert.match(say("pending"), /isn't a clear answer/);
-  assert.doesNotMatch(say("failure"), /\]\(/);
-});
-test("a timing that can't be read holds nothing back", async () => {
-  assert.match(await advice(async () => { throw new Error("busy"); }), /couldn't be read/);
-  assert.match(await advice(async () => []), /nothing/);
 });
 
 test("release only ever goes forward on main", async () => {

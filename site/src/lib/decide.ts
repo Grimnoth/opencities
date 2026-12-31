@@ -3,7 +3,7 @@ import { SITE } from "./brand.ts";
 import { cardKeyOf, claudeCardOf, newestCard, optionsOf, shaOf, type Choice, type Comment, type Item, type RawPull } from "./decisions.ts";
 import { MOVING, PROJECT, REQUIRED, standing, type Moving } from "./queue.ts";
 
-// What Submit on /dev/queue does with somebody's decisions. Everything is written on GitHub in that person's own name, and nothing is kept here.
+// What Submit on /dev/approvals-queue does with somebody's decisions. Everything is written on GitHub in that person's own name, and nothing is kept here.
 // A Go is the same `train` mark that `npm run finish -- 31 --train` writes, on the very commit that the person saw. The next merge train then asks everything again, and lands it. The site itself never merges.
 // Not yet is a review that asks for changes, and No closes the pull request with the note. Every reading uses the site's own token. The person's token is only for writing.
 
@@ -103,7 +103,7 @@ async function look(numbers: number[], heads: boolean, { ask, me }: Tools): Prom
 }
 
 const commitOf = (p: Pull) => p.newest.nodes[0]?.commit, markOf = (p: Pull) => commitOf(p)?.status?.mark ?? null;
-/** The card that /dev/queue shows for it, by the same rules, as `address@time`. It reads the last 30 comments, so this does too. */
+/** The card that /dev/approvals-queue shows for it, by the same rules, as `address@time`. It reads the last 30 comments, so this does too. */
 function cardOf(p: Pull, people: Map<string, string>) {
   const last = p.said.nodes.slice(-30), commit = commitOf(p), raw = { number: p.number, isDraft: p.isDraft, baseRefName: p.baseRefName, headRefOid: p.headRefOid, body: null, commits: { nodes: commit ? [{ commit: { oid: commit.oid, status: commit.status && { context: commit.status.claude } } }] : [] }, comments: { nodes: last } } as RawPull;
   return newestCard(last, [...people.keys()], p.number) ?? claudeCardOf(raw);
@@ -245,7 +245,7 @@ export async function submit(b: Batch, tools: Tools, tell: (a: Answer) => void):
     await each(goes, async (d) => {
       const words = wordsOf(d), why = unsure(first.pulls.get(d.number)!), p = why || words ? await again(d) : null;
       if (p && turned(d, p)) say(d.number, { why: "waiting" });
-      else if (p) wrote = (await comment(d, p, why ? `Clearing ${d.sha}: ${words || `${me} decided it on the review queue, ${SITE}/dev/queue.`}` : words)).fresh || wrote;
+      else if (p) wrote = (await comment(d, p, why ? `Clearing ${d.sha}: ${words || `${me} decided it on the approvals queue, ${SITE}/dev/approvals-queue.`}` : words)).fresh || wrote;
     });
     if (!left(goes).length) return;
     // A mark counts only when nobody spoke after it, so our own comments have to be older than it by GitHub's clock.

@@ -1,0 +1,176 @@
+{
+  "id": "us/pasadena",
+  "name": "Pasadena",
+  "region": "California",
+  "country": "United States",
+  "names": {
+    "zh": {
+      "name": "帕萨迪纳",
+      "region": "加利福尼亚州"
+    },
+    "es": {
+      "name": "Pasadena",
+      "region": "California"
+    },
+    "fr": {
+      "name": "Pasadena",
+      "region": "Californie"
+    },
+    "ja": {
+      "name": "パサデナ",
+      "region": "カリフォルニア州"
+    },
+    "de": {
+      "name": "Pasadena",
+      "region": "Kalifornien"
+    },
+    "pt": {
+      "name": "Pasadena",
+      "region": "Califórnia"
+    },
+    "it": {
+      "name": "Pasadena",
+      "region": "California"
+    },
+    "ko": {
+      "name": "패서디나",
+      "region": "캘리포니아"
+    },
+    "hi": {
+      "name": "Pasadena",
+      "region": "कैलिफ़ोर्निया"
+    },
+    "pl": {
+      "name": "Pasadena",
+      "region": "Kalifornia"
+    },
+    "ru": {
+      "name": "Пасадина",
+      "region": "Калифорния"
+    },
+    "he": {
+      "name": "Pasadena",
+      "region": "קליפורניה"
+    },
+    "fi": {
+      "name": "Pasadena",
+      "region": "Kalifornia"
+    },
+    "ar": {
+      "name": "باسادينا",
+      "region": "كاليفورنيا"
+    },
+    "id": {
+      "name": "Pasadena",
+      "region": "California"
+    },
+    "tr": {
+      "name": "Pasadena",
+      "region": "Kaliforniya"
+    },
+    "vi": {
+      "name": "Pasadena",
+      "region": "Ca Li"
+    },
+    "ne": {
+      "name": "Pasadena",
+      "region": "क्यालिफोर्निया"
+    },
+    "th": {
+      "name": "Pasadena",
+      "region": "รัฐแคลิฟอร์เนีย"
+    }
+  },
+  "kind": "city",
+  "center": [
+    34.14,
+    -118.145
+  ],
+  "reach": 4000,
+  "population": 137122,
+  "populationSource": "https://www.openstreetmap.org/relation/3529725",
+  "qualifies": "Pasadena has about 137,122 people.",
+  "osm": "relation/3529725",
+  "wikidata": "Q485176",
+  "style": "pasadena",
+  "maintainers": [
+    "gdilla"
+  ],
+  "photos": [
+    800,
+    1840,
+    4200
+  ],
+  "most": 44200,
+  "counts": {
+    "mapped": 68209,
+    "drawn": 44200,
+    "recorded": 18021,
+    "floors": 288,
+    "guessed": 25891,
+    "sections": 822,
+    "bridges": 722,
+    "trees": 89352,
+    "mappedTrees": 9276,
+    "canopy": 29933,
+    "measured": 43931,
+    "notMeasured": 251
+  },
+  "relief": 251,
+  "built": "2026-12-28",
+  "added": "2026-12-28",
+  "pits": [{"name":"Rose Bowl","edge":[[34.161329,-118.1665249],[34.1614937,-118.1665423],[34.161652,-118.1665988],[34.1618084,-118.166668],[34.1619648,-118.1667557],[34.1621274,-118.1668618],[34.1622817,-118.1670067],[34.1623925,-118.1672036],[34.1624748,-118.1674273],[34.1625107,-118.1676714],[34.1624753,-118.1679157],[34.1623885,-118.1681375],[34.1622659,-118.1683251],[34.1621203,-118.1684739],[34.1619502,-118.1685661],[34.1617813,-118.1686182],[34.1616218,-118.1686438],[34.1614731,-118.1686591],[34.161329,-118.1686581],[34.1611872,-118.1686431],[34.161048,-118.1686043],[34.1609073,-118.1685541],[34.1607641,-118.1684849],[34.1606218,-118.1683885],[34.1604758,-118.1682667],[34.1603161,-118.168117],[34.1602191,-118.167908],[34.1601652,-118.1676714],[34.1601727,-118.167425],[34.1602254,-118.167186],[34.1603323,-118.166976],[34.1604717,-118.1668021],[34.1606385,-118.166677],[34.1608146,-118.1665947],[34.1609923,-118.1665536],[34.1611626,-118.1665313]],"floor":[[[34.161329,-118.1665249,244.85],[34.1614937,-118.1665423,244.85],[34.161652,-118.1665988,244.85],[34.1618084,-118.166668,244.85],[34.1619648,-118.1667557,244.85],[34.1621274,-118.1668618,244.85],[34.1622817,-118.1670067,244.85],[34.1623925,-118.1672036,244.85],[34.1624748,-118.1674273,244.85],[34.1625107,-118.1676714,244.85],[34.1624753,-118.1679157,244.85],[34.1623885,-118.1681375,244.85],[34.1622659,-118.1683251,244.85],[34.1621203,-118.1684739,244.85],[34.1619502,-118.1685661,244.85],[34.1617813,-118.1686182,244.85],[34.1616218,-118.1686438,244.85],[34.1614731,-118.1686591,244.85],[34.161329,-118.1686581,244.85],[34.1611872,-118.1686431,244.85],[34.161048,-118.1686043,244.85],[34.1609073,-118.1685541,244.85],[34.1607641,-118.1684849,244.85],[34.1606218,-118.1683885,244.85],[34.1604758,-118.1682667,244.85],[34.1603161,-118.168117,244.85],[34.1602191,-118.167908,244.85],[34.1601652,-118.1676714,244.85],[34.1601727,-118.167425,244.85],[34.1602254,-118.167186,244.85],[34.1603323,-118.166976,244.85],[34.1604717,-118.1668021,244.85],[34.1606385,-118.166677,244.85],[34.1608146,-118.1665947,244.85],[34.1609923,-118.1665536,244.85],[34.1611626,-118.1665313,244.85]]]}],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "USDA NAIP through USGS",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+      "used": "Aerial photos, and where trees stand in parks"
+    },
+    {
+      "name": "US Geological Survey 3DEP",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "used": "Building heights, ground heights and trees from the 2023 laser scan"
+    }
+  ],
+  "measured": "2026-12-28",
+  "heights": "Measured by the 2023 laser scan where possible, otherwise from OpenStreetMap or estimated",
+  "view": {
+    "at": [
+      34.1477,
+      -118.144
+    ],
+    "facing": 75,
+    "distance": 330,
+    "rise": 0.22
+  },
+  "walk": {
+    "at": [
+      34.14775,
+      -118.1447
+    ],
+    "facing": 95,
+    "rise": 0.05
+  },
+  "landmarks": [
+    {"id":"w37741479","name":"Pasadena City Hall","wikidata":"Q2055241","names":{"zh":"帕薩迪納市政廳","es":"Palacio Municipal de Pasadena","fr":"Pasadena City Hall","de":"Pasadena City Hall","ru":"Пасадинская ратуша"}},
+    {"id":"w1188175312","name":"Colorado Street Bridge","wikidata":"Q5148962","names":{"zh":"科羅拉多街橋","ja":"コロラド・ストリート橋","de":"Colorado Street Bridge","pt":"Colorado Street Bridge","ru":"Мост Колорадо-стрит"}},
+    {"id":"r1640891","name":"Rose Bowl Stadium","wikidata":"Q582280","names":{"zh":"玫瑰碗","es":"Estadio Rose Bowl","fr":"Rose Bowl Stadium","ja":"ローズボウル","de":"Rose Bowl Stadium","pt":"Rose Bowl","it":"Rose Bowl","ko":"로즈볼","hi":"रोज बाउल","pl":"Rose Bowl","ru":"Роуз Боул","he":"רוז בול","fi":"Rose Bowl","ar":"ملعب روز بول","id":"Rose Bowl","tr":"Rose Bowl","vi":"Rose Bowl"}},
+    {"id":"w386045870","name":"The Gamble House","wikidata":"Q5519656","names":{"es":"Gamble House","fr":"Gamble House","ja":"ギャンブル・ハウス","it":"Casa Gamble","ko":"갬블 하우스","he":"בית גמבל"}},
+    {"id":"r15754949","name":"Huntington Art Gallery"}
+  ],
+  "private": ["r6408173", "w1359711134", "w1359711236", "w1359711293", "w1359711562", "w1360997688", "w1360998419", "w1360998619", "w1361241861", "w1361242261", "w1361506348", "w192368822", "w264161400", "w406624346", "w471148525", "w505442013"]
+}

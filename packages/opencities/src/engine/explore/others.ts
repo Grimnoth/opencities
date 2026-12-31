@@ -97,7 +97,7 @@ export function othersOf({ scene, light, renderer, ground, folder, car, named }:
     o.riding = want;
     o.ride?.dispose(); o.ride = null;
     if (!own) return;
-    loadRide(way, coat, car, renderer, light).then((made) => {
+    loadRide(way, coat, car, renderer, light, scene, () => !here(o) || o.riding !== want).then((made) => {
       if (!here(o) || o.riding !== want) return made.dispose();
       o.ride = made;
       addTraveler(scene, made.group, made.jets);

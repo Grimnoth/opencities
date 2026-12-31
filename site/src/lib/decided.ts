@@ -3,10 +3,12 @@ import { join } from "node:path";
 import { unstable_cache } from "next/cache";
 import { graph } from "./github.ts";
 import { once, queue } from "./dev.ts";
+import { readTrains, type Trains } from "./trains.ts";
+import { allPlaces } from "./places.ts";
 import { boardOf, fullOf, readPulls, trustedOf, type Pulls, type Review } from "./decisions.ts";
 import { type LiveAnswer, readLive, type Queue } from "./queue.ts";
 
-// The cards of /dev/queue, read on the server and shared by every visitor for 5 minutes, like the queue itself.
+// The cards of /dev/approvals-queue, read on the server and shared by every visitor for 5 minutes, like the queue itself.
 // A failed answer isn't kept, so the next visit asks again.
 
 /** "Who can merge" as docs/reviewing.md says it in this version of the site, and who of them may merge everything. next.config.ts sends the file along with /dev. */
@@ -43,13 +45,31 @@ export const live = once(async () => {
   return { at: new Date(kept.at).toISOString(), ...kept.answer };
 });
 
+let keptTrains: { at: number; answer: Trains | null } | null = null;
+/** The merge trains as they are now, for /dev/merge-queue, kept for 20 seconds in the same way. About 6 questions, and at most 10. */
+export const trains = once(async (): Promise<Trains> => {
+  if (!keptTrains || Date.now() - keptTrains.at > 20_000) {
+    const now = new Date();
+    keptTrains = { at: now.getTime(), answer: null };
+    const [q, places] = await Promise.all([queue(), allPlaces()]);
+    keptTrains = { at: now.getTime(), answer: await readTrains(graph, q.merged, places, now) };
+  }
+  if (!keptTrains.answer) throw new Error("GitHub didn't answer a moment ago");
+  return keptTrains.answer;
+});
+
 /**
  * Recorded answers instead of GitHub, for pictures and trials of the page without a token: the path of a file with
- * `{ "queue": [...], "raw": [...], "trusted": [...] }`, and what else `Queue` has, such as `merged`. Only someone who runs the server can set it.
+ * `{ "queue": [...], "raw": [...], "trusted": [...] }`, and what else `Queue` has, such as `merged`. `trains` holds the merge trains, as `Trains` in trains.ts. Only someone who runs the server can set it.
  */
 export async function recorded(): Promise<Review | null> {
   const file = process.env.DECISIONS_FIXTURE;
   if (!file) return null;
-  const { queue: q, raw, trusted, at = new Date().toISOString(), ...more } = JSON.parse(await readFile(file, "utf8")), known = await people(), none: Omit<Queue, "pulls"> = { at, merged: [], mergedCount: 0, more: false, main: null, tip: null, running: false, behind: null };
+  const { queue: q, raw, trusted, trains: _, at = new Date().toISOString(), ...more } = JSON.parse(await readFile(file, "utf8")), known = await people(), none: Omit<Queue, "pulls"> = { at, merged: [], mergedCount: 0, more: false, main: null, tip: null, running: false, behind: null };
   return { ...boardOf(raw, q, trusted ?? known.trusted, at), queue: { ...none, ...more }, full: known.full };
+}
+/** The merge trains in the same file. */
+export async function recordedTrains(): Promise<Trains | null> {
+  const file = process.env.DECISIONS_FIXTURE;
+  return file ? (JSON.parse(await readFile(file, "utf8")) as { trains?: Trains }).trains ?? null : null;
 }

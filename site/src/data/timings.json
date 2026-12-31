@@ -2,7 +2,7 @@
  "$about": [
   "How fast places open and how evenly they move on real graphics cards. Each line is one measurement; a newer one is added, never written over an older one. All values are milliseconds, the middle of `runs` visits, and `each` holds every visit where they were kept.",
   "`open` is the time until the city shows. `freeze` is the longest stop from the start until 3.5 seconds after everything has loaded. On `mac-mini` both are from `site/scripts/speed.mjs`, which prints the computer to write down in `machines`; on `butter`, `open` is from `site/scripts/frames.mjs`. `frame` is from `site/scripts/frames.mjs` too: the time that 1 frame in 20 goes over, on the worst of its three movements, with the wait for the graphics chip.",
-  "The lines from `butter` are the visits to main in https://github.com/andyszy/opencities-timings/blob/main/52306751798-1.json. That it is a MacBook is from its owner; the rest is in docs/proposals/butter-runbook.md. `null` means that nobody wrote it down. `limits` is true where the limits in \"Speed\" in BUILDING.md apply."
+  "The lines from `butter` are the visits to main in https://github.com/andyszy/opencities-timings/blob/main/52306751798-1.json. That it is a MacBook is from its owner. It is no longer used, since December 31, 2026. `null` means that nobody wrote it down. `limits` is true where the limits in \"Speed\" in BUILDING.md apply."
  ],
  "machines": {
   "mac-mini": {"name": "Mac mini (M4)", "system": null, "browser": null, "graphics": null, "limits": true},
