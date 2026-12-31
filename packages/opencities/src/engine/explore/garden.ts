@@ -6,7 +6,7 @@ import type { Solid } from "../pick.ts";
 import type { Post } from "./things.ts";
 import { nearby } from "./nearby.ts";
 
-type Kind = "hedge" | "block" | "bed" | "shrub" | "meadow" | "prairie" | "wild";
+type Kind = "hedge" | "block" | "bed" | "shrub" | "meadow" | "prairie" | "wild" | "tropic";
 /** `gardens.json`, which the builder writes. A height or width of 0 isn't on the map. */
 export type GardenFile = { /** Millimeters in an average year, for the color of wild grass. */ rain?: number; plants: [id: string, kind: Kind, line: number[], high?: number, wide?: number][] };
 /** East and south, in meters. */

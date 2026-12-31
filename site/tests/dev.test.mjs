@@ -58,6 +58,15 @@ test("a new place brings its own code and stays a place, as the guide asks", () 
   assert.equal(kinds(["places/us/boise/place.json", "AGENTS.md"]), "site");
 });
 
+test("the label waits for the author, until they answer or push", () => {
+  const at = (n) => `2026-05-02T0${n}:00:00Z`, talk = (login, n, authorAssociation = "MEMBER") => ({ authorAssociation, author: { login }, createdAt: at(n) });
+  const of = (comments, pushed = 1, labels = ["waiting-on-contributor"]) => { const n = node({ comments: { nodes: comments }, labels: { nodes: labels.map((name) => ({ name })) } }); n.commits.nodes[0].commit.committedDate = at(pushed); const p = pullOf(n, live); return [p.state, p.why]; };
+  assert.deepEqual(of([talk("will", 2)]), ["author", [{ k: "changes", who: "will", at: at(2) }]]);
+  assert.equal(of([talk("will", 2), talk("ana", 3, "CONTRIBUTOR")])[0], "reviewer", "they answered");
+  assert.equal(of([talk("will", 2)], 3)[0], "reviewer", "they pushed");
+  assert.equal(of([talk("will", 2)], 1, [])[0], "reviewer", "a comment alone is only an answer");
+});
+
 test("each pull request waits for whoever has to act next", () => {
   assert.deepEqual(stateOf({ labels: { nodes: [{ name: "hold" }] }, isDraft: true }), ["hold", []], "hold comes first");
   assert.deepEqual(stateOf({ mark: { state: "SUCCESS", creator: { login: "andyszy" } } }), ["train", [{ k: "train", who: "andyszy" }]]);

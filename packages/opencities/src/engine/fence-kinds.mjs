@@ -43,6 +43,8 @@ export const RETAINS = 0.7;
 export const LOCAL = {
   // Walls of volcanic stone, often stacked without mortar: https://imagesofoldhawaii.com/rock-walls/ (checked 2026-12-30). That page doesn't give their color, which is an estimate.
   "us/Hawaii": { wall: "lava", retaining: "lava", fence: "chain" },
+  // Dry stone holds up the fields: https://www.santorini.gr/?p=2286 (checked 2026-12-31). That page doesn't give its color. Dark volcanic stone is an estimate, as for the footings of the houses.
+  "gr/santorini": { retaining: "lava" },
   "us/Arizona": { wall: "block" }, "us/Nevada": { wall: "block" }, "us/New Mexico": { wall: "plaster" }, "us/California": { wall: "plaster" },
   us: { wall: "concrete", retaining: "concrete", fence: "chain" },
   ca: { wall: "concrete", retaining: "concrete", fence: "chain" },

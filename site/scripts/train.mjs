@@ -120,6 +120,9 @@ export async function stillRead(cwd, read, main, sha, paths) {
   const trees = [];
   for (const on of [read, main]) { const r = await run("git", args(["merge-tree", "--write-tree", on, sha]), { cwd, env: PLAIN }), tree = r.said.split("\n")[0]; if (!r.ok || !SHA.test(tree)) return held; trees.push(tree); }
   const [was, now] = trees, entry = async (at, path) => (await git(cwd, "--literal-pathspecs", "ls-tree", "-z", at, "--", path)).split("\t")[0];
+  // Gets all their versions at once. The job's copy has none of them, and one by one, 40 files took 13 seconds.
+  const compared = asked.filter((p) => !decides(p));
+  if (compared.length) for (const [from, to] of [[read, was], [main, now]]) await git(cwd, "--literal-pathspecs", "diff-tree", "-r", "--numstat", "--no-renames", "--no-ext-diff", "--no-textconv", from, to, "--", ...compared);
   for (const path of asked) {
     const [own, there, before, after] = await Promise.all([sha, main, was, now].map((at) => entry(at, path)));
     if (own && own === there && before === after && own === after) { held.add(path); continue; }
@@ -204,7 +207,8 @@ export async function solved(cwd, tip, sha) {
       const blob = await must("git", args(["hash-object", "-w", "--no-filters", join(dir, "joined")]), { cwd, env: PLAIN });
       await must("git", args(["update-index", "--cacheinfo", `100644,${blob},${path}`]), { cwd, env });
     }
-    return await must("git", args(["write-tree"]), { cwd, env });
+    // Without `--missing-ok` git first downloads every file of the project into the copy without them that the job works in, which took four minutes.
+    return await must("git", args(["write-tree", "--missing-ok"]), { cwd, env });
   } finally { await rm(dir, { recursive: true, force: true }); }
 }
 

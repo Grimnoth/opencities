@@ -1,0 +1,250 @@
+{
+  "w239836116": {
+    "name": "Apex college computer lab"
+  },
+  "w264506798": {
+    "name": "Mechi Eye Hospital",
+    "use": "hospital"
+  },
+  "w264514085": {
+    "name": "birat jyoti english boarding school",
+    "use": "school"
+  },
+  "w277988133": {
+    "name": "Hanuman central shopping mall"
+  },
+  "w302528980": {
+    "name": "Balmiki Education Foundation",
+    "use": "school"
+  },
+  "w303570031": {
+    "name": "durga mandir",
+    "use": "place_of_worship"
+  },
+  "w303570794": {
+    "name": "public school, birtabazar",
+    "use": "school"
+  },
+  "w306357434": {
+    "name": "krishna cinema hall",
+    "use": "cinema"
+  },
+  "w308831157": {
+    "name": "Athiti Sadan, birtamode",
+    "use": "commercial"
+  },
+  "w308831308": {
+    "name": "Birta Higher secondary school",
+    "height": 7.4,
+    "use": "school"
+  },
+  "w308831811": {
+    "name": "Annapurna CInema Hall",
+    "use": "cinema"
+  },
+  "w308832253": {
+    "name": "road kill cafe",
+    "use": "cafe"
+  },
+  "w308832532": {
+    "name": "traffic police",
+    "use": "lawyer"
+  },
+  "w309005615": {
+    "name": "Hotel Heaven",
+    "use": "hotel"
+  },
+  "w309006282": {
+    "name": "gaule restaurant",
+    "use": "restaurant"
+  },
+  "w309006496": {
+    "name": "pokharel market",
+    "use": "marketplace"
+  },
+  "w309007080": {
+    "name": "Ganesh Petrol Pump",
+    "use": "fuel"
+  },
+  "w309007217": {
+    "name": "kuldeep bar",
+    "use": "bar"
+  },
+  "w309007575": {
+    "height": 10.8,
+    "use": "house"
+  },
+  "w313050495": {
+    "name": "Pratham IT System Pvt. Ltd.",
+    "use": "company",
+    "website": "https://prathamit.com/"
+  },
+  "w487182398": {
+    "name": "अर्जुनधारा पोखरी",
+    "use": "place_of_worship"
+  },
+  "w515553912": {
+    "name": "Kanchanjungha English Secondary School",
+    "height": 12.5,
+    "use": "school"
+  },
+  "w517618422": {
+    "name": "Balajee Enterprises",
+    "height": 7.4
+  },
+  "w518523996": {
+    "name": "Center Point Party Palace",
+    "use": "events_venue"
+  },
+  "w518524005": {
+    "name": "Birta City Hospital"
+  },
+  "w519079804": {
+    "name": "Sri Sibalaya Shiva Mandir Birtabazar",
+    "use": "place_of_worship"
+  },
+  "w519126227": {
+    "name": "Nepal Red Cross Society Blood Transfusion Service"
+  },
+  "w519716811": {
+    "name": "Area Police Office Birtamod",
+    "use": "police",
+    "website": "https://www.nepalpolice.gov.np/",
+    "wikidata": "Q13182779"
+  },
+  "w813042159": {
+    "use": "house"
+  },
+  "w840769304": {
+    "name": "Dristi Eye  and Ear Hospital",
+    "use": "hospital"
+  },
+  "w856573523": {
+    "name": "One Stop Mall",
+    "use": "commercial"
+  },
+  "w856580358": {
+    "name": "Mechi Technical Training Academy",
+    "use": "school"
+  },
+  "w906057571": {
+    "name": "Arjundhara Municipality Office",
+    "use": "government",
+    "website": "https://www.arjundharamun.gov.np/"
+  },
+  "w906063400": {
+    "name": "Birtamod Municipal Office",
+    "use": "house",
+    "website": "https://www.birtamodmun.gov.np/"
+  },
+  "w928762967": {
+    "name": "Hotel Ocean",
+    "height": 17.6,
+    "year": "2013-12-02",
+    "use": "hotel"
+  },
+  "w951927393": {
+    "name": "Birtamode Clothes",
+    "height": 4,
+    "use": "retail"
+  },
+  "w965238335": {
+    "use": "house"
+  },
+  "w965238336": {
+    "use": "house"
+  },
+  "w965238337": {
+    "use": "house"
+  },
+  "w965238338": {
+    "use": "house"
+  },
+  "w965238339": {
+    "use": "house"
+  },
+  "w965238340": {
+    "use": "house"
+  },
+  "w965238341": {
+    "use": "house"
+  },
+  "w965238342": {
+    "use": "house"
+  },
+  "w965238343": {
+    "use": "house"
+  },
+  "w965238344": {
+    "use": "house"
+  },
+  "w965238345": {
+    "use": "house"
+  },
+  "w965238346": {
+    "use": "house"
+  },
+  "w965238347": {
+    "use": "house"
+  },
+  "w965238348": {
+    "use": "house"
+  },
+  "w965238349": {
+    "use": "house"
+  },
+  "w965238350": {
+    "use": "house"
+  },
+  "w965238351": {
+    "use": "house"
+  },
+  "w965238352": {
+    "use": "house"
+  },
+  "w965238353": {
+    "use": "house"
+  },
+  "w975337439": {
+    "name": "Samsher & Gangadevi Tea Company",
+    "height": 10,
+    "use": "industrial"
+  },
+  "w998947911": {
+    "name": "casa 1"
+  },
+  "w998948038": {
+    "name": "CASA2"
+  },
+  "w998948062": {
+    "name": "CASA 3"
+  },
+  "w998948099": {
+    "name": "CASA3"
+  },
+  "w998948266": {
+    "name": "CASA4"
+  },
+  "w998948270": {
+    "name": "casa5"
+  },
+  "w1006952117": {
+    "name": "Mega Complex",
+    "height": 17.6,
+    "use": "commercial"
+  },
+  "w1038013718": {
+    "name": "Farmer's agricultural shed",
+    "use": "house"
+  },
+  "w1305145449": {
+    "name": "Newton Education Academy",
+    "use": "school"
+  },
+  "w1319602417": {
+    "name": "Shree Trading"
+  },
+  "n4968269021": {
+    "name": "Arjundhara Jaleshwor Dham"
+  }
+}

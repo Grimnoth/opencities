@@ -1,0 +1,17 @@
+{
+  "id": "w415845847",
+  "name": "Tribuna do Estádio Ícaro de Castro Melo",
+  "by": "Iucarassi",
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/415845847",
+    "https://www.openstreetmap.org/way/125450928",
+    "https://cbat.org.br/noticia/107328/atletismo-brasileiro-volta-para-casa-estadio-icaro-de-castro-mello-em-sao-paulo-e-entregue-apos-revitalizacao-inedita"
+  ],
+  "notes": "Higher west stand. The upper gallery follows the mapped rectangle. The depth and slope of the neighboring seats and the colors are estimates.",
+  "sections": [
+    {"outline":[[-23.578564,-46.655154],[-23.5776031,-46.6550083],[-23.577587,-46.6551344],[-23.578548,-46.6552802]],"top":10.5,"wall":"#b8b5aa","roofColor":"#34749f","windows":"none","roof":"slope","slopeToward":98,"roofHeight":9},
+    {"outline":[[-23.577569,-46.6552405],[-23.5785388,-46.6553876],[-23.5785524,-46.6552808],[-23.5775826,-46.6551338]],"top":14.6,"wall":"#b8b5aa","roofColor":"#edece2","windows":"none"},
+    {"outline":[[-23.5776089,-46.6551407],[-23.5785253,-46.6552797],[-23.5785263,-46.6552719],[-23.5776099,-46.655133]],"top":14,"wall":"#435663","roofColor":"#435663","windows":"glass","base":10.8},
+    {"outline":[[-23.5775639,-46.6552447],[-23.5785426,-46.6553931],[-23.5785637,-46.6552281],[-23.5775849,-46.6550797]],"top":15,"wall":"#edece2","roofColor":"#edece2","windows":"none","base":14.6}
+  ]
+}

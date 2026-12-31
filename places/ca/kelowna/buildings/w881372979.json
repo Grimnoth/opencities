@@ -1,0 +1,13 @@
+{
+  "id": "w881372979",
+  "name": "William R. Bennett Bridge",
+  "by": "gdilla",
+  "facts": {
+    "height": {
+      "value": 21,
+      "source": "https://lidar.gov.bc.ca/",
+      "checked": "2026-12-30"
+    }
+  },
+  "notes": "The highest point of its road above the lake, read from the province's laser scan of 2024 and 2025. Railings and lamps are higher."
+}

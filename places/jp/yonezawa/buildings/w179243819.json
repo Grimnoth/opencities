@@ -1,0 +1,96 @@
+{
+  "id": "w179243819",
+  "name": "Yonezawa City Uesugi Museum",
+  "by": "pnch0023-lab",
+  "shapeSources": [
+    "https://www.denkoku-no-mori.yonezawa.yamagata.jp/top.htm",
+    "https://www.openstreetmap.org/way/179243819"
+  ],
+  "notes": "A low museum hall with glass walls, thin columns and a deep-eaved roof, as the museum's own page describes and shows. No source found gives the height, so the height, the split between glass and roof, and the colors are estimated from the museum's photos. The outline is the map's.",
+  "sections": [
+    {
+      "outline": [
+        [
+          37.9075061,
+          140.1060579
+        ],
+        [
+          37.9075061,
+          140.1060465
+        ],
+        [
+          37.9073085,
+          140.1059725
+        ],
+        [
+          37.907304,
+          140.1059839
+        ],
+        [
+          37.907295,
+          140.1059839
+        ],
+        [
+          37.907048,
+          140.1071167
+        ],
+        [
+          37.9078654,
+          140.1074013
+        ],
+        [
+          37.9081125,
+          140.1062685
+        ]
+      ],
+      "top": 8,
+      "roof": "flat",
+      "wall": "#7d8a8c",
+      "roofColor": "#6e6259",
+      "windows": "glass"
+    },
+    {
+      "outline": [
+        [
+          37.9075061,
+          140.1060579
+        ],
+        [
+          37.9075061,
+          140.1060465
+        ],
+        [
+          37.9073085,
+          140.1059725
+        ],
+        [
+          37.907304,
+          140.1059839
+        ],
+        [
+          37.907295,
+          140.1059839
+        ],
+        [
+          37.907048,
+          140.1071167
+        ],
+        [
+          37.9078654,
+          140.1074013
+        ],
+        [
+          37.9081125,
+          140.1062685
+        ]
+      ],
+      "base": 8,
+      "top": 10.5,
+      "roof": "gable",
+      "roofHeight": 2.5,
+      "wall": "#8a7f72",
+      "roofColor": "#6e6259",
+      "windows": "none"
+    }
+  ]
+}
