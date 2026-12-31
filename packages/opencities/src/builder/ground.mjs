@@ -245,6 +245,12 @@ export const PHOTOS = {
     at: (box, size) => `https://geoserveis.icgc.cat/servei/catalunya/orto-territorial/wms?${new URLSearchParams({ SERVICE: "WMS", VERSION: "1.1.1", REQUEST: "GetMap", LAYERS: "ortofoto_25cm_color_2025", STYLES: "", SRS: "EPSG:4326", BBOX: box.join(","), WIDTH: size, HEIGHT: size, FORMAT: "image/jpeg" })}`,
     source: { name: "Institut Cartogràfic i Geològic de Catalunya (ICGC), orthophoto 25 cm, 2025", license: "CC BY 4.0", url: "https://www.icgc.cat/en/Geoinformation-and-Maps/Online-services-Geoservices/WMS-Orthoimages/WMS-Territorial-Orthophoto" },
   },
+  // Only around Badalona, from the newest flight over Catalonia. The photos end about 2 km out to sea, and come back see-through there.
+  es: {
+    box: [41.4275, 2.19, 41.51, 2.3], cast: [0.96, 1.01, 0.98],
+    at: ([w, s, e, n], size) => `https://geoserveis.icgc.cat/servei/catalunya/orto-territorial/wms?${new URLSearchParams({ SERVICE: "WMS", VERSION: "1.3.0", REQUEST: "GetMap", LAYERS: "ortofoto_color_vigent", STYLES: "", CRS: "EPSG:4326", BBOX: [s, w, n, e].join(","), WIDTH: size, HEIGHT: size, FORMAT: "image/png", TRANSPARENT: "TRUE" })}`,
+    source: { name: "Institut Cartogràfic i Geològic de Catalunya (ICGC), Ortofoto Territorial", license: "CC BY 4.0", url: "https://www.icgc.cat/ca/Geoinformacio-i-mapes/Dades-i-productes/Imatge/Ortofoto-Territorial" },
+  },
   // Only around Mount Fuji.
   jp: { area: FUJI, snowy: true, read: fujiPhoto, source: FUJI_PHOTO },
   // Only around Kyoto.

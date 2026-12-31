@@ -364,7 +364,7 @@ export async function buildCity(data: SceneData, look: Look, extras: Extras & { 
   }
   await rest();
   let hills: ReturnType<typeof buildHills> | null = null;
-  const farms = [...FIELDS, wildColor(data.rain)].map((color, k) => ({ color, wild: k === FIELDS.length, rings: (data.fields ?? []).filter(([shade]) => shade === k).map(([, ...r]) => r) })).filter(({ rings }) => rings.length);
+  const farms = [...FIELDS, wildColor(data.rain), wildColor(data.rain, true)].map((color, k) => ({ color, wild: k >= FIELDS.length, rings: (data.fields ?? []).filter(([shade]) => shade === k).map(([, ...r]) => r) })).filter(({ rings }) => rings.length);
   if (data.hills) {
     let since = performance.now();
     const pause = () => (performance.now() - since > 25 ? rest().then(() => { since = performance.now(); }) : undefined);

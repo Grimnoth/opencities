@@ -402,7 +402,7 @@ export async function explorer({ under, mappedSidewalks, cobbles, fineGround, fu
   void gardens?.then(async (f) => {
     if (!f?.plants.some(([, kind]) => TALL_GRASS.includes(kind))) return;
     const { meadowOf } = await import("./meadow.ts");
-    if (!closed()) meadow = meadowOf(stage, net, walls, { defines: city.skin.defines, uniforms: surface }, f, spot, city.closeUp.small);
+    if (!closed()) meadow = meadowOf(stage, net, walls, { defines: city.skin.defines, uniforms: surface }, f, spot, city.closeUp.small, (x, z) => streets.paved(x, z, 0.35));
   }).catch((e) => console.warn("The tall grass is missing:", e));
   let fenced: ReturnType<typeof fenceline> | null = null;
   // Building sites have fences also where the map has no others.

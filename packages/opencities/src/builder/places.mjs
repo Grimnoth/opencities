@@ -22,6 +22,18 @@ const PARTS = new Set(["borough", "suburb", "quarter", "neighbourhood", "city_di
 export const isPark = (r) => { const t = r.extratags ?? {}; return r.type === "national_park" || t.boundary === "national_park" || (t.boundary === "protected_area" && /^(1|1a|1b|2)$/i.test(t.protect_class ?? "")) || /national[ _]park/i.test(t.protection_title ?? ""); };
 /** Tokyo is a province on the map, linked to the city it is. */
 const isTown = (r) => (TOWNS.has(r.addresstype) || /^(city|town)$/.test(r.extratags?.linked_place ?? "")) && (r.category === "place" || r.category === "boundary");
+/**
+ * Whether an entry on the map is a whole district or province around a town, and not the town: its people, its name in other languages and its border are then those of a far larger area.
+ * A district that is also a city says so with `linked_place`. British cities such as Glasgow and York don't, so there it says nothing. Of 440 places looked up on December 31, 2026, this named 15 of 15 wrong ones, two more on main, and Cape Town by mistake.
+ */
+export const isDistrict = (r) => ["county", "state_district", "province", "state"].includes(r.addresstype) && !r.extratags?.linked_place && r.address?.country_code !== "gb";
+/** The town to build. The search often finds a district first when it shares the town's name, so a town of that name inside it goes first. */
+export function townIn(towns) {
+  const first = towns.find(people) ?? towns[0];
+  if (!first || !isDistrict(first)) return first;
+  const [south, north, west, east] = (first.boundingbox ?? []).map(Number), own = towns.filter((t) => !isDistrict(t) && slug(t.name) === slug(first.name) && t.lat >= south && t.lat <= north && t.lon >= west && t.lon <= east);
+  return own.find(people) ?? own[0] ?? first;
+}
 const people = (r) => parseInt((r.extratags?.population ?? "").replace(/[ ,.]/g, ""), 10) || null;
 const search = (q) => getJson(`https://nominatim.openstreetmap.org/search?${new URLSearchParams({ q, format: "jsonv2", limit: "8", extratags: "1", addressdetails: "1", "accept-language": "en" })}`);
 
@@ -36,7 +48,7 @@ export const kindOf = (r, wantsPark, approved) => isTown(r) && !(wantsPark && is
 export async function lookUp(query, approved = false) {
   const found = await search(query), towns = found.filter(isTown);
   const wantsPark = /\b(park|parc|parque|parco|nationalpark)\b/i.test(query);
-  const hit = (wantsPark && found.find(isPark)) || towns.find(people) || towns[0] || found.find(isPark) || found[0];
+  const hit = (wantsPark && found.find(isPark)) || townIn(towns) || found.find(isPark) || found[0];
   if (!hit) return null;
   const kind = kindOf(hit, wantsPark, approved);
   const wikidata = hit.extratags?.wikidata ?? null;
@@ -44,13 +56,13 @@ export async function lookUp(query, approved = false) {
   if (!population && wikidata && kind === "city") {
     const item = await getJson(`https://www.wikidata.org/w/api.php?${new URLSearchParams({ action: "wbgetclaims", entity: wikidata, property: "P1082", format: "json" })}`).catch(() => null);
     const year = (c) => c.qualifiers?.P585?.[0]?.datavalue?.value?.time ?? "";
-    const best = (item?.claims?.P1082 ?? []).filter((c) => c.mainsnak.datavalue).sort((a, b) => (b.rank === "preferred") - (a.rank === "preferred") || year(b).localeCompare(year(a)))[0];
+    const best = (item?.claims?.P1082 ?? []).filter((c) => c.mainsnak.datavalue).sort((a, b) => Number(b.rank === "preferred") - Number(a.rank === "preferred") || year(b).localeCompare(year(a)))[0];
     if (best) [population, populationSource] = [Math.round(Number(best.mainsnak.datavalue.value.amount)), `https://www.wikidata.org/wiki/${wikidata}`];
   }
   const a = hit.address ?? {}, city = a.city ?? a.municipality;
   // Only a hint: maps name the parts of a city differently from place to place.
   const around = PARTS.has(hit.addresstype) && city && slug(city) !== slug(hit.name) ? city : null;
-  return { name: hit.name, around, district: PARTS.has(hit.addresstype) || hit.addresstype === "county", ...countryOf(a), center: [Number(hit.lat), Number(hit.lon)], kind, population, populationSource, wikidata, osm: `${hit.osm_type}/${hit.osm_id}` };
+  return { name: hit.name, around, whole: kind === "city" && isDistrict(hit), district: PARTS.has(hit.addresstype) || hit.addresstype === "county", ...countryOf(a), center: [Number(hit.lat), Number(hit.lon)], kind, population, populationSource, wikidata, osm: `${hit.osm_type}/${hit.osm_id}` };
 }
 
 /** What other languages call a place and its region, from OpenStreetMap. The site has a file for each of these languages. */

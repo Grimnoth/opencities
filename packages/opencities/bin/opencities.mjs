@@ -119,6 +119,7 @@ async function create(query) {
   const { isLevel, settles } = await import("../src/builder/records.mjs");
   const place = await lookUp(query, Boolean(values.approved));
   if (!place) throw new Error(`Nothing called "${query}" was found. Try adding the state or country.`);
+  if (place.whole) say(`The map's entry for ${place.name} (https://www.openstreetmap.org/${place.osm}) looks like a whole district, not a town, so its people and names would be the district's. Search for the town or municipality itself, such as "${place.name} Municipality".`);
   if (values.name) place.name = values.name;
   const id = `${place.code}/${slug(place.name)}`, folder = join("places", id);
   const old = existsSync(join(folder, "place.json")) ? JSON.parse(readFileSync(join(folder, "place.json"), "utf8")) : null;

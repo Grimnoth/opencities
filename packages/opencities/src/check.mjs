@@ -22,7 +22,7 @@ import { onFloor } from "./engine/room.ts";
 import { fingerprint } from "./engine/road-facts.ts";
 import { checkFences } from "./builder/fences.mjs";
 import { checkLayers, dueLayers, NOTED } from "./builder/layers.mjs";
-import { drySummer, KINDS as PLANTS, LIMITS as SIZES, TALL, unpack } from "./engine/garden-kinds.mjs";
+import { KINDS as PLANTS, LIMITS as SIZES, TALL, unpack, WILDS } from "./engine/garden-kinds.mjs";
 import { FLOORS, MOST as WATER, SIZES as POOL } from "./engine/pool-kinds.mjs";
 import { isArea, KINDS as PIERS, WIDE as PIER_WIDE } from "./engine/pier-kinds.mjs";
 import { STYLES } from "./engine/styles.ts";
@@ -819,7 +819,7 @@ export function checkGardens({ source, read, plants }, { center, reach }) {
   const bad = [], ids = new Set(), { exact } = project(center), within = (v, [least, most]) => v === undefined || v === 0 || (v >= least && v <= most);
   for (const [id, kind, line, high, wide, ...rest] of plants) {
     const say = (m) => bad.push(`${id}: ${m}`);
-    if (!(kind === "wild" ? /^[wrs]\d{1,15}$/ : TALL.includes(kind) ? /^[wr]\d{1,15}$/ : /^[nw]\d{1,15}$/).test(id ?? "") || ids.has(id)) say("needs its own map id");
+    if (!(WILDS.includes(kind) ? /^[wrs]\d{1,15}$/ : TALL.includes(kind) ? /^[wr]\d{1,15}$/ : /^[nw]\d{1,15}$/).test(id ?? "") || ids.has(id)) say("needs its own map id");
     ids.add(id);
     const least = { hedge: 2, shrub: 1 }[kind] ?? 3;
     if (!PLANTS.includes(kind) || rest.length || !within(high, SIZES.high) || !within(wide, SIZES.wide)) { say("has a kind or a size we don't use"); continue; }
@@ -862,31 +862,33 @@ export function checkTallGrass(list, planted = []) {
     const say = (m) => bad.push(`tall grass ${g?.id ?? i + 1} ${m}`);
     if (!/^[wr]\d{1,15}$/.test(g?.id ?? "") || ids.has(g.id)) say("needs the \"id\" of its own outline on the map, such as w771241208");
     ids.add(g?.id);
-    if (g?.kind === "wild" || !TALL.includes(g?.kind)) say(`needs a "kind": ${TALL.filter((k) => k !== "wild").join(" or ")}`);
+    if (WILDS.includes(g?.kind) || !TALL.includes(g?.kind)) say(`needs a "kind": ${TALL.filter((k) => !WILDS.includes(k)).join(" or ")}`);
     if (!(g?.high >= 0.25 && g.high <= 2.5)) say("needs \"high\", its usual height from 0.25 to 2.5 meters");
     const at = link(g?.source, "its source"), when = day(g?.checked);
     if (at) say(at);
     if (when) say(when);
     if (!planted.some(([id, kind, , high]) => id === g?.id && kind === g?.kind && high === g?.high)) say("isn't in gardens.json yet. Run \"npm run gardens\"");
   });
-  for (const [id, kind] of planted) if (TALL.includes(kind) && kind !== "wild" && !ids.has(id)) bad.push(`tall grass ${id} is in gardens.json but not in the list. Run "npm run gardens"`);
+  for (const [id, kind] of planted) if (TALL.includes(kind) && !WILDS.includes(kind) && !ids.has(id)) bad.push(`tall grass ${id} is in gardens.json but not in the list. Run "npm run gardens"`);
   return bad;
 }
 
-/** The rain that says how a place's open grassland looks, in place.json. `garden` is `gardens.json`. */
-export function checkWildGrass(wild, lat, garden, sources = []) {
-  const bad = [], { rain, high, source, checked } = wild ?? {}, say = (m) => bad.push(`"wildGrass" ${m}`);
-  if (!Array.isArray(rain) || rain.length !== 12 || !rain.every((n) => Number.isInteger(n) && n >= 0 && n < 2000)) say("needs \"rain\", the average millimeters of each month from January to December");
-  else {
-    if (!drySummer(rain, lat)) say("is only for places with dry summers, and it rains too much there. See \"Tall grass\" in AGENTS.md");
-    if (garden?.rain !== rain.reduce((s, n) => s + n, 0)) say("doesn't match gardens.json. Run \"npm run gardens\"");
+/** What a place says about its wild grass in place.json, where its climate isn't enough: `false` for none, or "rain", "high" and "parks". `garden` is `gardens.json`. */
+export function checkWildGrass(wild, garden, sources = []) {
+  const bad = [], { rain, high, parks, source, checked } = wild || {}, say = (m) => bad.push(`"wildGrass" ${m}`), planted = garden?.plants?.filter(([, kind]) => WILDS.includes(kind)) ?? [], credited = (word) => sources.some((s) => word.test(s.name ?? ""));
+  if (planted.some(([id]) => /^s/.test(id)) && !credited(/WorldCover/)) say("uses ESA WorldCover, so credit it in \"sources\"");
+  if (planted.length && !rain && !credited(/ERA5/)) say("takes its rain from the World Bank's climate data, so credit it in \"sources\"");
+  if (planted.length && !(garden.rain >= 0)) say("has no rain in gardens.json. Run \"npm run gardens\"");
+  if (wild === undefined) return bad;
+  if (wild === false) { if (planted.length) say("is off, but some is in gardens.json. Run \"npm run gardens\""); return bad; }
+  if (!wild || typeof wild !== "object" || Array.isArray(wild)) return [...bad, "\"wildGrass\" must be false, or say something about its rain, its height or its parks"];
+  if (rain !== undefined) {
+    if (!Array.isArray(rain) || rain.length !== 12 || !rain.every((n) => Number.isInteger(n) && n >= 0 && n < 2000)) say("needs \"rain\" to be the average millimeters of each month from January to December");
+    else if (garden?.rain !== rain.reduce((s, n) => s + n, 0)) say("doesn't match gardens.json. Run \"npm run gardens\"");
   }
-  if (!(high >= 0.25 && high <= 2.5)) say("needs \"high\", its usual height from 0.25 to 2.5 meters");
-  if (wild?.parks !== undefined && !(Array.isArray(wild.parks) && wild.parks.every((id) => /^[wr]\d{1,15}$/.test(id)))) say("needs \"parks\" to be a list of map ids, such as r8346137");
-  if (garden?.plants?.some(([id]) => /^s/.test(id)) && !sources.some((s) => /WorldCover/.test(s.name ?? ""))) say("uses ESA WorldCover, so credit it in \"sources\"");
-  const at = link(source, "its source"), when = day(checked);
-  if (at) say(at);
-  if (when) say(when);
+  if (high !== undefined && !(high >= 0.25 && high <= 2.5)) say("needs \"high\", its usual height, to be from 0.25 to 2.5 meters");
+  if (parks !== undefined && !(Array.isArray(parks) && parks.every((id) => /^[wr]\d{1,15}$/.test(id)))) say("needs \"parks\" to be a list of map ids, such as r8346137");
+  if (rain !== undefined || high !== undefined) for (const m of [link(source, "its source"), day(checked)]) if (m) say(m);
   return bad;
 }
 
@@ -1024,7 +1026,7 @@ export function checkPlace(folder) {
   if (place.famousTrees) for (const m of checkFamousTrees(place.famousTrees)) say("place.json", m);
   for (const h of place.hillsInWater ?? []) if (!(Array.isArray(h.at) && h.at.length === 2 && h.at.every(Number.isFinite) && h.radius > 0 && h.radius <= 5000 && h.why)) say("place.json", "each of \"hillsInWater\" needs \"at\", a \"radius\" of at most 5000 m and \"why\"");
   if (place.tallGrass) for (const m of checkTallGrass(place.tallGrass, existsSync(join(folder, "gardens.json")) ? read("gardens.json").plants : [])) say("place.json", m);
-  if (place.wildGrass) for (const m of checkWildGrass(place.wildGrass, place.center[0], existsSync(join(folder, "gardens.json")) ? read("gardens.json") : null, place.sources)) say("place.json", m);
+  for (const m of checkWildGrass(place.wildGrass, existsSync(join(folder, "gardens.json")) ? read("gardens.json") : null, place.sources)) say("place.json", m);
   for (const m of checkMosaics(place.mosaics, existsSync(join(folder, "stairs.json")) ? read("stairs.json") : null)) say("place.json", m);
   if (place.blossoms) for (const m of checkBlossoms(place.blossoms)) say("place.json", m);
   if (place.rock) for (const m of checkRock(place.rock)) say("place.json", m);
