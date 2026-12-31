@@ -84,6 +84,7 @@ export const checkFamousTrees = (list) => (!Array.isArray(list) || !list.length 
     !(Array.isArray(t?.streets) && t.streets.length && t.streets.every((n) => typeof n === "string" && n)) && !spots(t?.parks, 1) && !(Array.isArray(t?.walks) && t.walks.length && t.walks.every((w) => spots(w?.line, 2) && (w.wide === undefined || (w.wide > 0 && w.wide <= 1000)))) && `${what} needs "streets", a list of names, "walks", each with a "line" of spots and a "wide" in meters, or "parks", a list of spots inside them such as [[35.7147, 139.7738]]`,
     t?.rows !== undefined && ![true, "middle"].includes(t.rows) && `${what} has "rows" that is neither true, for both sides, nor "middle"`,
     t?.rows && !t.streets && !t.walks && `${what} has "rows" but no "streets" or "walks"`,
+    t?.only !== undefined && t.only !== true && `${what} has "only" that is not true`,
     t?.between !== undefined && !(spots(t.between, 2) && t.between.length === 2) && `${what} needs two spots in "between"`,
     over(t?.count, 30000) && `${what} has a "count" that is not a number of trees`, over(t?.share, 1) && `${what} has a "share" that is not between 0 and 1`,
     over(t?.apart, 40) && `${what} has an "apart" that is not in meters`, over(t?.tall, 99) && `${what} has a "tall" that is not in meters`,

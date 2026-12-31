@@ -2,7 +2,7 @@
 // Nobody recorded the species of most trees on the map, so this names the ones that stand where the page says. A tree whose species is known keeps it.
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { shapeIn, tallOf, USUAL, withShape } from "../engine/tree-shapes.mjs";
+import { ROUND, shapeIn, tallOf, USUAL, withShape } from "../engine/tree-shapes.mjs";
 import { keepOffRoads } from "./curbs.mjs";
 import { boxOf, insideOf, project } from "./geo.mjs";
 import { shapeOf } from "./plants.mjs";
@@ -167,6 +167,7 @@ const order = (x, y) => lot(Math.floor(x / 80), Math.floor(y / 80)) + lot(x, y) 
 
 /**
  * Names the trees that a place is known for. `count` is how many a page gives, where other trees stand among them. Without a number, `share` is an estimate, such as 0.5.
+ * `only` says that no other kind stands there, so a tree that the map just calls broad-leaved is one too.
  * An entry with `listed` instead of a species plants every tree that the city's own list has there.
  * `known` holds the city's own list as [east, north, shape, height in meters]. One of its famous trees that the map left out is planted.
  */
@@ -211,7 +212,7 @@ export function nameFamous(rows, entries, map, known = []) {
     }
     const have = there.filter((i) => shapeIn(out[i + 2]) === shape).length;
     // Where the city's own list has the place's famous trees, it knows better than a page which ones they are.
-    const nameless = known.some(([x, y, kind]) => kind === shape && on([x, y])) ? [] : there.filter((i) => shapeIn(out[i + 2]) === USUAL).sort((a, b) => order(out[a], out[a + 1]) - order(out[b], out[b + 1]));
+    const nameless = known.some(([x, y, kind]) => kind === shape && on([x, y])) ? [] : there.filter((i) => shapeIn(out[i + 2]) === USUAL || (entry.only && shapeIn(out[i + 2]) === ROUND)).sort((a, b) => order(out[a], out[a + 1]) - order(out[b], out[b + 1]));
     const named = nameless.slice(0, entry.count ? Math.max(0, entry.count - have) : Math.max(0, Math.round((nameless.length + have) * (entry.share ?? 1)) - have));
     for (const i of named) out[i + 2] = withShape(tallOf(out[i + 2]), shape);
     said.push({ entry, trees: there.length, named: named.length, planted, all: have + named.length });

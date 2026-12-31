@@ -78,3 +78,8 @@ test("a walk without a name gets a row on each side, or one row on the walk itse
   assert.deepEqual(checkFamousTrees([good]), []);
   assert.ok(checkFamousTrees([{ ...good, walks: [{ line: [[1, 1]] }] }]).length);
 });
+
+test("`only` also names the trees that the map just calls broad-leaved, but no palm", () => {
+  const rows = [50, 12, withShape(90, ROUND), 80, -12, withShape(70, PALM)], entry = { species: "Jacaranda mimosifolia", streets: ["Main Street"], only: true };
+  assert.deepEqual(kinds(nameFamous(rows, [entry], map).rows), [JACARANDA, PALM]);
+});
