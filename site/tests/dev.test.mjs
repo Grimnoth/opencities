@@ -1,9 +1,11 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import test from "node:test";
 import { daysTo, flowsOf, groundOf, pulseOf, readPulls } from "../src/lib/metrics.ts";
-import { filesFor, kindOf, landingOf, pullOf, questionFor, readLive, readQueue, shapeQueue, tabOf } from "../src/lib/queue.ts";
+import { filesFor, isGone, isOld, kindOf, landingOf, pullOf, questionFor, readLive, readQueue, shapeQueue, tabOf } from "../src/lib/queue.ts";
 import { kindsOf } from "../scripts/kinds.mjs";
 import { byItself, kindsBy, letsIn, offers } from "../src/lib/rules.ts";
+import { soon } from "../src/lib/soon.ts";
 import { titled } from "../src/lib/titled.ts";
 
 // Answers as GitHub gives them, cut down to what the pages read.
@@ -373,4 +375,22 @@ test("the queue says how far a change reaches, and who holds it", () => {
   assert.equal(own(["places/us/boston/scene.json", "site/scripts/art/boston.mjs", "packages/opencities/src/builder/cities/us-boston.mjs"]), "places", "with its own scripts"); assert.equal(own(["places/us/boston/scene.json", "site/scripts/art/bath.mjs"]), "site");
   assert.equal(p(["places/us/boston/scene.json"], { files: { totalCount: 200, nodes: [{ path: "places/us/boston/scene.json" }] } }).reach, "site", "a list GitHub cut short");
   assert.deepEqual(p(["BUILDING.md"], { assignees: { nodes: [{ login: "andyszy" }] }, reviewRequests: { nodes: [{ requestedReviewer: { login: "will" } }] } }).owners, ["andyszy"], "a person who was only asked for a review holds nothing");
+});
+
+test("a page drops what a newer list no longer has, and doesn't call an old list live", () => {
+  const at = "2026-12-31T08:58:39Z", l = (read) => ({ read, waiting: null, pulls: { 1: { landing: null, closed: false }, 2: { landing: { at }, closed: false }, 3: { landing: null, closed: true } } });
+  const gone = (now) => [1, 2, 3, 4].map((n) => isGone(now, n, at));
+  assert.deepEqual(gone(l("2026-12-31T10:12:22Z")), [false, true, true, true], "the fourth landed before the newer list was read");
+  assert.deepEqual(gone(l(at)), [false, true, true, false], "the same list only lacks what GitHub didn't answer about");
+  assert.deepEqual(gone(null), [false, false, false, false]);
+  assert.deepEqual(["2026-12-31T09:04:00Z", "2026-12-31T10:15:00Z"].map((now) => isOld(at, Date.parse(now))), [false, true]);
+});
+
+test("what is kept has one name for pages and for /api, and a page waits for it only a moment", async () => {
+  const source = readFileSync(new URL("../src/lib/dev.ts", import.meta.url), "utf8");
+  assert.match(source, /unstable_cache\(once\(read\)\.bind\(null\), /, "only a bound function has the same text in every part of the build");
+  let answer;
+  await soon(new Promise((done) => { answer = done; }), 5);
+  answer();
+  await soon(Promise.reject(new Error("refused")), 60_000);
 });

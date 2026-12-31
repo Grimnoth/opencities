@@ -1,0 +1,25 @@
+{
+  "id": "a-murray-mackay-bridge",
+  "name": "A. Murray MacKay Bridge",
+  "by": "gdilla",
+  "type": "suspension",
+  "facts": {
+    "height": { "value": 96, "source": "https://halifaxharbourbridges.ca/about/mackayhistory", "checked": "2026-12-28" }
+  },
+  "deck": 53.8,
+  "width": 15,
+  "lowest": 2,
+  "color": "#8c9a94",
+  "towerColor": "#8c9a94",
+  "legs": 2,
+  "legThickness": 1.5,
+  "crossbars": [94.5, 48],
+  "braced": true,
+  "towers": [
+    { "at": [44.675715, -63.613755], "top": 96 },
+    { "at": [44.678972, -63.610907], "top": 96 }
+  ],
+  "ends": [[44.674518, -63.614801], [44.680171, -63.609859]],
+  "shapeSources": ["https://open.canada.ca/data/en/dataset/0fe65119-e96e-4a57-8bfe-9d9245fba06b", "https://halifaxharbourbridges.ca/about/mackayhistory"],
+  "notes": "The height of the towers is published, and the laser scan in the national height mosaic agrees. The places of the towers, the road's height and the width between the cables are read from the same scan. The spans that hang from the cables follow the published 739.9 m. The published height of the road in the middle is 55.2 m. The scan has 53.8 m there, and the map keeps that. Crossbars, bracing, leg sizes and color are estimated, and no photo was compared."
+}

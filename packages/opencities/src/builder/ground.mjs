@@ -5,6 +5,7 @@ import { bareGround, levelWater } from "./bare.mjs";
 import { BAVARIA_PHOTO } from "./bavaria.mjs";
 import { BERN_PHOTO } from "./bern.mjs";
 import { BERLIN_PHOTO } from "./berlin.mjs";
+import { BRUGES_PHOTO } from "./bruges.mjs";
 import { BRUSSELS_PHOTO } from "./brussels.mjs";
 import { MUNICH_PHOTO } from "./munich.mjs";
 import { SAO_PAULO_PHOTO } from "./cbers.mjs";
@@ -291,6 +292,8 @@ export const PHOTOS = {
   de: BAVARIA_PHOTO,
   // Only around Brussels.
   be: BRUSSELS_PHOTO,
+  // The same photos, only around Bruges.
+  bruges: BRUGES_PHOTO,
   // Only around Munich, from the same survey, one square of it at a time.
   munich: MUNICH_PHOTO,
   // Only around Bern.

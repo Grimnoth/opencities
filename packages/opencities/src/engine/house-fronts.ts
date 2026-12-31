@@ -14,6 +14,7 @@ import { flats } from "./fronts/chicago.ts";
 import { georgian } from "./fronts/georgian.ts";
 import { machiya } from "./fronts/machiya.ts";
 import { spanishRevival, whitewashed } from "./fronts/spanish.ts";
+import { steppedGable } from "./fronts/stepped-gable.ts";
 import type { ShopSpace } from "./explore/shops.ts";
 import { type House, kit, rgb, type Space } from "./fronts/kit.ts";
 import { littleBox } from "./fronts/little-box.ts";
@@ -30,7 +31,7 @@ const FINE = 90;
 /** One mesh holds about this many triangles, so none takes long to finish. */
 const BATCH = 12_000;
 
-const FRONTS: { [style: string]: (house: House) => void } = { brownstone, "half-timbered": halfTimbered, shophouse, italianate, stick, "queen-anne": queenAnne, "sunset-row": sunset, "little-box": littleBox, "french-quarter": quarter, "creole-cottage": cottage, shotgun, "art-deco": artDeco, craftsman, plantation, "tokyo-concrete": tokyoConcrete, "two-flat": flats, georgian, "canal-house": canalHouse, machiya, "spanish-revival": spanishRevival, whitewashed };
+const FRONTS: { [style: string]: (house: House) => void } = { brownstone, "half-timbered": halfTimbered, shophouse, italianate, stick, "queen-anne": queenAnne, "sunset-row": sunset, "little-box": littleBox, "french-quarter": quarter, "creole-cottage": cottage, shotgun, "art-deco": artDeco, craftsman, plantation, "tokyo-concrete": tokyoConcrete, "two-flat": flats, georgian, "canal-house": canalHouse, "stepped-gable": steppedGable, machiya, "spanish-revival": spanishRevival, whitewashed };
 /** The styles whose fronts exist, for the tests. */
 export const DRAWN = Object.keys(FRONTS);
 

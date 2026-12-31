@@ -15,7 +15,7 @@ export function housesOf(folder, place) {
   return (data, numbers) => styleHouses(data, place.center, houses, numbers, known);
 }
 
-const RULE = ["style", "skip", "area", "streets", "walls", "roofs", "height", "size", "share", "source", "checked"], DAY = /^\d{4}-\d{2}-\d{2}$/;
+const RULE = ["style", "skip", "area", "streets", "buildings", "facing", "walls", "roofs", "height", "size", "share", "source", "checked"], DAY = /^\d{4}-\d{2}-\d{2}$/;
 const range = (v) => Array.isArray(v) && v.length === 2 && v.every((n) => Number.isFinite(n) && n >= 0) && v[0] < v[1];
 /** What is wrong with a houses.json. */
 export function checkHouses(houses, center, roads) {
@@ -31,6 +31,8 @@ export function checkHouses(houses, center, roads) {
     for (const k of ["walls", "roofs"]) if (r[k] !== undefined && !(Array.isArray(r[k]) && r[k].length && r[k].every((c) => /^#[0-9a-f]{6}$/.test(c)))) say(`has "${k}" that isn't a list of colors such as "#8d4f38"`);
     if (r.streets !== undefined && !(Array.isArray(r.streets) && r.streets.length && r.streets.every((s) => typeof s === "string" && s))) say('has "streets" that isn\'t a list of names');
     else if (r.streets) { const known = new Set(roads?.names); for (const s of r.streets) if (!known.has(s)) say(`names the street "${s}", which road-facts.json doesn't have`); }
+    if (r.buildings !== undefined && !(Array.isArray(r.buildings) && r.buildings.length && r.buildings.every((id) => /^[wr]\d+$/.test(id)))) say('has "buildings" that isn\'t a list of map ids such as "w825379781"');
+    if (r.facing !== undefined && !(r.facing && typeof r.facing === "object" && !Array.isArray(r.facing) && Object.entries(r.facing).every(([id, v]) => r.buildings?.includes?.(id) && Number.isFinite(v) && v >= 0 && v < 360))) say('has a "facing" that isn\'t a compass bearing from 0 to 360 for some of its "buildings"');
     for (const k of ["height", "size"]) if (r[k] !== undefined && !range(r[k])) say(`has a "${k}" that isn't [lowest, highest]`);
     if (r.share !== undefined && !(r.share > 0 && r.share <= 1)) say('has a "share" that isn\'t above 0 and at most 1');
     if (r.style && !(typeof r.source === "string" && /^https:\/\/\S+$/.test(r.source) && DAY.test(r.checked ?? ""))) say('needs a "source", the page that says these houses stand there, and the day you "checked" it');

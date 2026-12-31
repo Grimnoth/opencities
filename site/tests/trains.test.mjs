@@ -59,10 +59,18 @@ test("only the newest word about a pull request counts, and riding again ends it
 
 test("what came into main without a train is listed by the minute, also a push without a pull request", () => {
   const merged = (number, m) => ({ number, title: `Pull ${number}`, author: "bo", at: at(m) }), commit = (oid, parent, m, messageHeadline, totalCount = 0) => ({ oid, committedDate: at(m), messageHeadline, parents: { nodes: parent ? [{ oid: parent }] : [] }, associatedPullRequests: { totalCount } });
-  const history = [commit("d", "c", 40, "Raise the tracks"), commit("side", "x", 39, "A commit of a branch"), commit("c", "b", 30, "Merge pull request #5 from a/b"), commit("b", "a", 20, "Fix a road", 1), commit("a", null, -500, "Old")];
+  const history = [commit("d", "c", 40, "Raise the tracks"), commit("side", "x", 39, "A commit of a branch"), commit("c", "b", 30, "Merge pull request #5 from a/b"), commit("b", "a", 20, "Fix a road", 1), commit("a", null, -2000, "Old")];
   const t = shapeTrains([went("t", [3], 0)], [car(3, at(12))], [merged(5, 30), merged(6, 30), merged(3, 12), merged(2, -90)], history, at(60));
   assert.deepEqual(t.hand.map((h) => [h.pulls, h.pushed.map((p) => p.title)]), [[[], ["Raise the tracks"]], [[5, 6], []]]);
   assert.deepEqual(Object.keys(t.pulls), ["3", "5", "6"]);
+});
+
+test("what somebody merged by hand stays for a day, also when eight trains have come since", () => {
+  const merged = (number, m, how) => ({ number, title: `Pull ${number}`, author: "bo", at: at(m), how }), all = Array.from({ length: 9 }, (_, i) => i + 1), end = 9 * 15;
+  const t = shapeTrains(all.map((n) => went(`t${n}`, [n], n * 15)), all.map((n) => car(n, at(n * 15 + 12))), [...all.map((n) => merged(n, n * 15 + 12, "go")), merged(20, 5, "hand"), merged(21, 4, "go"), merged(22, 3, "itself"), merged(23, end - 25 * 60, "hand")], [], at(end));
+  assert.equal(t.recent.length, 8);
+  assert.deepEqual(t.hand.map((h) => h.pulls), [[20]], "the others rode on trains that are no longer read, or came earlier");
+  assert.equal(t.pulls[20].title, "Pull 20");
 });
 
 test("where an approved one stands: riding, next, or stuck and why", () => {

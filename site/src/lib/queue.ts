@@ -269,6 +269,10 @@ export async function readQueue(ask: (query: string) => Promise<unknown>, live: 
 
 /** What a page that is open asks for again: the pull requests it shows as they are now, and which commits of main the live site doesn't have yet, or null when that isn't known. */
 export type LiveAnswer = { /** When the whole list was last read, so a page with an older one knows. */ read: string; waiting: string[] | null; pulls: Record<number, Live & { landing: Landing | null; closed: boolean }> };
+/** The list is read again after 5 minutes. One that is older than this waits for somebody to come by, so a page doesn't call it live. */
+export const isOld = (read: string, now: number) => now - Date.parse(read) > 10 * 60_000;
+/** Whether a pull request on a page whose list was read at `at` is no longer open. One that a newer list doesn't have has landed or closed meanwhile. */
+export const isGone = (l: LiveAnswer | null | undefined, number: number, at: string) => { const now = l?.pulls[number]; return now ? !!now.landing || now.closed : !!l && l.read > at; };
 const EACH = 25;
 // A merge train's commits can carry an earlier date than what landed before them, so only the history says what the live site has.
 const HISTORY = "... on Commit { history(first: 100) { nodes { oid } } }";
