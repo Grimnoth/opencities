@@ -4,7 +4,7 @@ import { clean, comment } from "../scripts/speed-result.mjs";
 import { readFileSync } from "node:fs";
 import { fresh, save } from "../scripts/round-result.mjs";
 import { PLACES } from "../scripts/round.mjs";
-import { labeledSince, next, nextRound, roundOf } from "../scripts/mini/fetch.mjs";
+import { another, labeledSince, next, nextRound, roundOf } from "../scripts/mini/fetch.mjs";
 import { sizeOf, timesOf } from "../scripts/mini/run.mjs";
 
 const sha = "a".repeat(40), base = "b".repeat(40), five = (n) => [n, n + 0.1, n, n + 0.2, n];
@@ -84,4 +84,11 @@ test("a round changes timings.json on its own branch and nothing else", async ()
 });
 test("the pack holds the places of the round", () => {
   assert.ok(readFileSync(new URL("../scripts/pack-round.sh", import.meta.url), "utf8").includes(`places="${PLACES.join(" ")}"`));
+});
+
+test("the mini gives a download that fails three chances, and no more", () => {
+  let starts = {};
+  const last = [1, 2, 3].map(() => { const a = another(starts, 7); starts = JSON.parse(JSON.stringify(a.starts)); return a.last; });
+  assert.deepEqual(last, [false, false, true]);
+  assert.equal(another(starts, 8).last, false, "another test starts from the beginning");
 });

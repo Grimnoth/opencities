@@ -1,0 +1,145 @@
+{
+  "w757800632": {
+    "name": "Pyuthan Restaurant",
+    "use": "restaurant"
+  },
+  "w758043938": {
+    "name": "bishal pustak pasal"
+  },
+  "w758043939": {
+    "name": "sulav pustak pasal"
+  },
+  "w758048987": {
+    "name": "Pyuthan Hospital",
+    "use": "hospital"
+  },
+  "w758049087": {
+    "name": "Area Police Office",
+    "use": "police"
+  },
+  "w768256895": {
+    "name": "श्री ने .रा.आधारभुत बिद्यालय",
+    "use": "school"
+  },
+  "w768256902": {
+    "name": "Tesla pharmacy"
+  },
+  "w768256940": {
+    "name": "Pregnancy delivery",
+    "use": "hospital"
+  },
+  "w768256951": {
+    "name": "Government office area",
+    "use": "government"
+  },
+  "w768256955": {
+    "name": "Veterinary"
+  },
+  "w768256959": {
+    "name": "Narendra Gayatri Eye Hospita",
+    "use": "hospital"
+  },
+  "w814272674": {
+    "name": "Ganesh Temple",
+    "use": "place_of_worship"
+  },
+  "w837351321": {
+    "name": "Kalika Development Center (KDC)"
+  },
+  "w989352772": {
+    "name": "Pyuthan Municipality Office"
+  },
+  "w1078941102": {
+    "name": "pyuthan valley Academy",
+    "use": "educational_institution"
+  },
+  "w1079003685": {
+    "name": "श्री जनता बालबिकास केन्द्र",
+    "use": "community_centre"
+  },
+  "w1096496483": {
+    "height": 7.4,
+    "use": "house"
+  },
+  "w1325615907": {
+    "name": "Emergency ward",
+    "use": "hospital"
+  },
+  "w1325615922": {
+    "name": "Stationary Shop",
+    "use": "residential"
+  },
+  "w1325615925": {
+    "name": "Evergreen English Boarding School",
+    "use": "school"
+  },
+  "w1326066010": {
+    "name": "Aayushma Hotel",
+    "height": 25,
+    "use": "hotel"
+  },
+  "w1326066011": {
+    "name": "Pyuthan Electricity Authority (Pyuthan DC)",
+    "use": "energy_supplier"
+  },
+  "w1326066019": {
+    "name": "Ward shift",
+    "use": "hospital"
+  },
+  "w1326066020": {
+    "name": "Sakriye Medical Hall",
+    "use": "clinic"
+  },
+  "w1326166503": {
+    "name": "Vehicle Repair center"
+  },
+  "w1326166513": {
+    "use": "house"
+  },
+  "w1326166520": {
+    "name": "Party Office",
+    "use": "residential"
+  },
+  "w1326185392": {
+    "name": "Kalika Higher Secondary English Boarding School",
+    "use": "school"
+  },
+  "w1326185458": {
+    "name": "Pyuthan EA office area",
+    "use": "yes"
+  },
+  "w1326243552": {
+    "name": "Pyuthan Hospital Area",
+    "use": "hospital"
+  },
+  "w1326243561": {
+    "name": "Government office area",
+    "use": "yes"
+  },
+  "w1326243562": {
+    "name": "Health Office Pyuthan"
+  },
+  "w1326243567": {
+    "name": "Pyutha Municipality-03, Office",
+    "use": "government"
+  },
+  "w1326243568": {
+    "name": "Mukti Higher Secondary English Boarding School",
+    "use": "school"
+  },
+  "w1326406120": {
+    "name": "Dragonfruit farmhouse",
+    "use": "house"
+  },
+  "w1326406121": {
+    "name": "Dragonfruit farmhouse",
+    "use": "house"
+  },
+  "w1326407924": {
+    "name": "Kalika Temple",
+    "use": "place_of_worship"
+  },
+  "w1388687758": {
+    "use": "house"
+  }
+}

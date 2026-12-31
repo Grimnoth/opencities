@@ -1,0 +1,27 @@
+{
+  "w274800653": {
+    "name": "घरपझोङ गाउँपालिका",
+    "height": 7.4
+  },
+  "w301638446": {
+    "name": "Water Supply, Water Resources and Irrigation Development Sub Division Office, Mustang",
+    "height": 4
+  },
+  "w345084342": {
+    "name": "Shanti Homestay",
+    "height": 7.4,
+    "use": "guest_house"
+  },
+  "n13110166169": {
+    "name": "Global IME Bank",
+    "use": "bank"
+  },
+  "n1548806747": {
+    "name": "Machhapuchchre Bank",
+    "use": "bank"
+  },
+  "w203087170": {
+    "name": "Jomsom Airport",
+    "use": "airport"
+  }
+}

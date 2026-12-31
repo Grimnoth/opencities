@@ -445,7 +445,8 @@ Every street gets the generic lamp, a pole with an arm over the road. A street k
 
 - **Which streets** is in `LAMPED` in `engine/lamp-kinds.mjs`, by place and the whole name the map gives the street, with the source that says what stands there. A place or street that isn't there keeps the generic lamp, because we never make a local design up.
 - **What they look like** is in `LAMP_LOOKS` in `engine/explore/posts.ts`, drawn from openly licensed photos of the real lamps (Wikimedia Commons) and the description in the source named in `lamp-kinds.mjs`, and kept low-poly, because every lamp of a kind is drawn at once.
-- **The registry says what a lamp looks like, never where lamps stand or how many there are.** Spots still come from the street layout, so an entry cannot invent a position or a count. Where sources disagree on a count, record neither.
+- **The street registry says what a lamp looks like, never where lamps stand or how many there are.** Spots still come from the street layout, so an entry cannot invent a position or a count. Where sources disagree on a count, record neither.
+- **A lamp that is itself a monument** — Gaudí's candelabra in Plaça Reial, a mapped pair flanking a fountain, where no street layout would ever put a lamp — goes in `PLACED` in the same file instead: one entry per real lamp, with its OpenStreetMap node id, its mapped spot, the way its shield faces, and the source. It is never filled in, moved, or copied to another street. Correct its spot on OpenStreetMap first.
 
 ## Stairs
 
@@ -519,7 +520,7 @@ Every city and park follows the same rules, so they all stay fast and can join i
 
 | Rule | Who checks it |
 | --- | --- |
-| **It qualifies:** 5,000 people or more, a college town, a national or major protected park, or a maintainer's approval | `npm run check` |
+| **It qualifies:** any city, town or village, however small, a national or major protected park, or a maintainer's approval | `npm run check` |
 | **It has a real position on Earth:** it sits on the world grid, and says how high above the sea its zero is | `npm run check` |
 | **It is light:** within the graphics memory limit. The goal is at most 10 MB to open | `npm run check` |
 | **It lists its five landmarks,** and a click opens each one | `npm run check` for the list. You, for the clicks |
@@ -539,7 +540,8 @@ npm run new -- "Yosemite National Park" --at "Yosemite Village"
 npm run new -- "Kyoto, Japan" --reach 3000
 ```
 
-- **What qualifies:** towns of 5,000 people or more, college towns, and national or major protected parks, anywhere in the world. For anything else, open an issue first. If a maintainer agrees, add `--approved "issue link"`.
+- **What qualifies:** every city, town and village, however small, and national or major protected parks, anywhere in the world. For anything else, open an issue first. If a maintainer agrees, add `--approved "issue link"`.
+- **Build the town, not its district.** In some countries, such as Nepal, both have the same name. If the command says that it found a whole district, search for the town or municipality itself, such as `"Siraha Municipality"`. Otherwise the site shows the district's people and names.
 - `--at` centers the map on a landmark or on `"lat, lon"`. Parks usually need it. South of the equator, join it with an equals sign, as in `--at="-33.861,151.2153"`.
 - **National parks** also get their mountains beyond the edge, waterfalls and the names of peaks. Tapping a name opens its page, like a building's, and `?building=n6256710614` links to it. `places/us/yosemite` is the example, and `BUILDING.md` has what it taught us.
 - **Name a camp or an icefall in a park** with `"named": [{ "id": "n5225912921", "kind": "camp", "name": "Everest Base Camp" }]` in `place.json`, the most important first. `kind` is `camp` or `icefall`, and `id` is its OpenStreetMap node. Then run `npm run sights`, which reads where it is and how high. `places/np/sagarmatha-everest` has six.
@@ -696,7 +698,7 @@ Clean up as soon as your work is in `main` and its check on GitHub has passed. D
 4. **Remove the worktree,** if you made one, from another folder: `git worktree remove ../opencities-sydney`. If it refuses, find out why instead of forcing it.
 5. **Delete the branch** on your computer with `git branch -d your-branch`, and on GitHub with `git push origin --delete your-branch`. Use `-D` only after a squashed pull request that you checked in step 1.
 
-**Reviewing someone else's pull request?** Follow the checklist in [docs/reviewing.md](docs/reviewing.md). It starts with the three kinds of pull request: most buildings merge by themselves and the others take the fast lane together, a city gets the full review in one session at a time, and a change to the whole site gets the full review, never in a cloud session. A clear go is merged without asking William, and "What you can decide yourself" there lists what still goes to him.
+**Reviewing someone else's pull request?** Follow the checklist in [docs/reviewing.md](docs/reviewing.md). It starts with the three kinds of pull request: most buildings merge by themselves and the others take the fast lane together, a city gets a short review, often from its card alone, and a change to the whole site gets the full review, never in a cloud session. A clear go is merged without asking William, and "What you can decide yourself" there lists what still goes to him.
 
 **If you merged someone else's pull request for a maintainer,** finish these too, without waiting to be asked:
 

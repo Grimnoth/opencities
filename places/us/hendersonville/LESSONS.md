@@ -1,0 +1,4 @@
+# Lessons from Hendersonville, North Carolina
+
+- **Center & reach:** Centering at `35.300,-82.465` with `--reach 4500` and `--near 35.315,-82.461` captures both Historic Downtown Main Street / Seventh Avenue Depot in the north and Historic Flat Rock (St. John in the Wilderness, Flat Rock Playhouse, and Carl Sandburg Home National Historic Site) in the south on one compact 4.5 km map.
+- **Historic 1905 vs. 1995 Courthouse:** OpenStreetMap carries `wikidata=Q5713264` on the modern courthouse (`w1077007630` on North Grove Street), while the 1905 golden-domed Neo-Classical courthouse at `1 Historic Courthouse Square` (`w241216142`) was tagged only with `addr:housename="Historic Courthouse"`. Linking `w241216142` in `landmarks` and `facts.json` ensures the tour stops at the real 1905 courthouse and its 31.7 m gold dome.

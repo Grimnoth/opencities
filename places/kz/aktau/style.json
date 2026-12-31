@@ -1,0 +1,10 @@
+{
+  "about": "White and sand-colored panels and shell limestone, with pale flat roofs on bare, light desert ground.",
+  "walls": ["#e6dcc4", "#d8c7a3", "#eae6db", "#cbb993", "#c3bfb4", "#b99f7c", "#a5b0b2"],
+  "roofs": ["#c2bcae", "#a5a199", "#d0cabd"],
+  "ground": "#c2b493",
+  "road": "#6b6a68",
+  "green": "#7a8655",
+  "tiles": ["#8f5344", "#6b7780", "#a07a5c"],
+  "glass": 0.35
+}

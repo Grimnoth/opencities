@@ -87,6 +87,17 @@ test("birds are on the ground in front of whoever arrives, and come to someone w
   }
   assert.ok(met > 17, `${met} of 20 times on arrival`); assert.ok(came > 13, `${came} of 20 times after a while`);
 });
+test("birds in front of someone aren't hidden behind them, also on a narrow sidewalk", () => {
+  for (const [x, least] of [[-20, 0.8], [5, 0.65]]) {
+    let seen = 0, all = 0;
+    for (let k = 0; k < 60; k++) {
+      const { run, me, life } = here({ birds: [["pigeon", 1]] }); Object.assign(me, { x, z: 20 }); run(1.5);
+      // From the camera 4.6 m behind, an avatar covers about 0.07 to each side.
+      for (const b of ahead(life, me, 27)) { all++; if (Math.abs(b.x - me.x) / (me.z + 4.6 - b.z) > 0.07) seen++; }
+    }
+    assert.ok(all > 100, `${all} birds`); assert.ok(seen / all > least, `${seen} of ${all} in sight at ${x}`);
+  }
+});
 test("someone who walks gets near birds before they fly up, and never walks through one", () => {
   const rooms = []; let hits = 0;
   for (let n = 0; n < 40; n++) {

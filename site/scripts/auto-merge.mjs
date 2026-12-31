@@ -35,9 +35,12 @@ export async function twinsFor(number, sha, asks = ask, heads = openHeads) {
   return why === UNLISTED ? twinsOf(await heads(asks), number, sha) : why;
 }
 
+/** William's own pull requests, when he cleared them himself, don't wait for Claude's review (William, December 31, 2026). GitHub's checks and every other rule stay. */
+const ownersOwn = (cleared, author) => [cleared?.login, author].every((l) => l?.toLowerCase() === OWNER);
+
 /** Why a person has to look at this pull request first, or null when it can go in by itself. `files` have a path, change, mode and text.
  *  A person who `cleared` it for a train has looked at its files, so the limits for small changes don't count then. Nor do they when it was `ruled` by what somebody chose for its kind, because by-rule.mjs has looked at them. Everything else does. */
-export function reasonFor({ state = "OPEN", base = "main", draft, conflicts, labels, touched, checks, review, answer, cleared, ruled, files, back }) {
+export function reasonFor({ state = "OPEN", base = "main", draft, conflicts, labels, touched, checks, review, answer, cleared, unasked, ruled, files, back }) {
   if (state !== "OPEN") return "it isn't open";
   if (base !== "main") return "it isn't meant for main";
   if (draft) return "it is a draft";
@@ -49,6 +52,7 @@ export function reasonFor({ state = "OPEN", base = "main", draft, conflicts, lab
   // Two pull requests can have the same version. GitHub then shows the checks of both, so each one has to pass.
   const missing = CHECKS.find((name) => { const all = checks.filter((c) => c.name === name && c.app === "github-actions" && c.from === FROM); return !all.length || all.some((c) => c.result !== "SUCCESS"); });
   if (missing) return `the check "${missing}" hasn't passed`;
+  if (cleared && unasked) return null;
   // Whoever cleared it can decide where Claude read it all and wasn't sure, but only after that answer. A no, a review that failed or one that is missing always stops it.
   if (review === "SUCCESS" || (cleared && review === "PENDING" && answer?.text === UNSURE && Date.parse(answer.at) < cleared.at)) return null;
   return review === "FAILURE" ? "Claude found something to change" : "Claude hasn't passed it";
@@ -158,12 +162,12 @@ export async function readPull(number, { quick = false, trains = false, table = 
   const twins = mark && await twinsFor(pr.number, pr.headRefOid, asks, heads);
   if (twins) return { ...found, why: `${twins}, so the mark can't count` };
   const paths = changed ? changed.map((c) => c.path) : list.length === pr.files?.totalCount ? found.files : null;
-  const cleared = mark && !found.back && clearedBy(mark, { number: pr.number, author: login, files: paths }, await table(), await placesAt(main, cwd));
+  const cleared = mark && !found.back && clearedBy(mark, { number: pr.number, author: login, files: paths }, await table(), await placesAt(main, cwd)), unasked = ownersOwn(cleared, login);
   /** Whose checks and review these are, unless there is a reason already. Where a person cleared it, Claude's doubt counts as an answer. */
-  const own = async (why) => why ?? (quick ? null : await ownRuns(pr) ?? await ownReview(pr, get, !!cleared));
+  const own = async (why) => why ?? (quick ? null : await ownRuns(pr) ?? (unasked ? null : await ownReview(pr, get, !!cleared)));
   const judge = (more) => reasonFor({
     state: pr.state, base: pr.baseRefName, draft: pr.isDraft, // GitHub calls it a conflict too when both sides only added lines. The train can join that for one that a person cleared, and `changed` says that it did.
-    conflicts: pr.mergeable === "CONFLICTING" && !(cleared && changed), labels: names(pr.labels), cleared,
+    conflicts: pr.mergeable === "CONFLICTING" && !(cleared && changed), labels: names(pr.labels), cleared, unasked,
     checks: said.filter((c) => c.name).map((c) => ({ name: c.name, result: c.conclusion, app: c.checkSuite?.app?.slug, from: `${c.checkSuite?.workflowRun?.event} ${c.checkSuite?.workflowRun?.workflow.resourcePath}` })),
     // Only GitHub's own job may say so. See claude-review.mjs.
     review: claude?.state, answer: claude && { text: claude.description, at: claude.createdAt }, back: found.back, ...more,
