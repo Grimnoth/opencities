@@ -60,7 +60,6 @@ export async function addStreet(folder, say, { extract } = {}) {
   const dLat = scene.reach / 111320, dLon = dLat / Math.cos((lat * Math.PI) / 180), edges = [lat - dLat, lon - dLon, lat + dLat, lon + dLon].map((n) => n.toFixed(5)), box = `(${edges.join(",")})`;
   const readExtract = extract && (await import("./extract.mjs")).readExtract;
   const ask = async (filters, out) => extract ? readExtract(extract, [filters.flatMap((f) => ["node", "way", "relation"].map((type) => type + f))], edges.map(Number))[0].map(withCenter) : overpass(`[out:json][timeout:180];(${filters.map((f) => `nwr${f}${box};`).join("")});out ${out};`, { maxAge: RECENT });
-  let missing = false;
   try {
     const shops = shopsFrom(await ask([`["name"]["amenity"~"^(${AMENITY})$"]`, '["name"]["shop"]'], "tags center"))
       // A mall can touch the edge of the map while its middle lies outside.
@@ -90,6 +89,5 @@ export async function addStreet(folder, say, { extract } = {}) {
     writeFileSync(join(folder, "street.json"), `${JSON.stringify(about).slice(0, -1)},"shops":[\n${shops.map((s) => JSON.stringify(s)).join(",\n")}\n]}\n`);
     const up = Object.keys(about.raised).length;
     say(`Street level: ${shops.length} shops and restaurants, ${shops.filter((s) => s.hours).length} with opening hours, and ${up === 1 ? "1 building that stands" : `${up} buildings that stand`} above the street.`);
-  } catch (e) { missing = true; say(`Shops for street level couldn't be read: ${e.message}`); }
-  if (missing) say(`Street level still works without them. To try again: npm run street -- ${folder}`);
+  } catch (e) { throw new Error(`Shops for street level couldn't be read: ${e.message}`); }
 }

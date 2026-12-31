@@ -27,6 +27,7 @@ import { SACHSEN_PHOTO } from "./sachsen.mjs";
 import { paintLawns } from "./lawns.mjs";
 import { getBytes } from "./net.mjs";
 import { MILFORD, milfordPhoto, PHOTO } from "./newzealand.mjs";
+import { PUNALUR, PUNALUR_PHOTO, punalurPhoto } from "./punalur.mjs";
 import { MUNNAR, MUNNAR_PHOTO, munnarPhoto } from "./munnar.mjs";
 import { sentinelCredit, sentinelPhoto } from "./sentinel.mjs";
 import { NRW_PHOTO, nrwPaths } from "./nrw.mjs";
@@ -131,11 +132,11 @@ export async function hillsFor(center, half, step = 32, { survey = false, keep =
   return { relief, survey: sharpest, hills: { half, across, low: Math.round(low * 10) / 10, ...(level && { level }), steps: stepsOf(up, low) } };
 }
 
-/** Sinks the coarse country around a map wherever the coastline says there is sea, because those heights blur the shore. `onLand` takes half meters, and gives null where it can't tell. */
-export function sinkSea(beyond, low, onLand) {
+/** Sinks the coarse country around a map wherever the coastline says there is sea, because those heights blur the shore. `onLand` takes half meters, and gives null where it can't tell. With `level`, ground there at the height of the sea is the sea. It would stand above the water around a map with ground below the sea, such as Trapani's salt pans. */
+export function sinkSea(beyond, low, onLand, level = false) {
   const { half, across, steps } = beyond, cell = (2 * half) / (across - 1);
   let sum = 0;
-  const up = steps.map((s, k) => { sum += s; const v = low + sum / 10, land = onLand([((k % across) * cell - half) * 2, (half - Math.floor(k / across) * cell) * 2]); return land === null ? v : land ? Math.max(v, 1.5) : Math.min(v, -6); });
+  const up = steps.map((s, k) => { sum += s; const v = low + sum / 10, land = onLand([((k % across) * cell - half) * 2, (half - Math.floor(k / across) * cell) * 2]); return land === null ? (level && Math.abs(v) < 0.3 ? -6 : v) : land ? Math.max(v, 1.5) : Math.min(v, -6); });
   return { ...beyond, steps: stepsOf(up, low) };
 }
 
@@ -245,6 +246,12 @@ export const PHOTOS = {
     at: (box, size) => `https://geoserveis.icgc.cat/servei/catalunya/orto-territorial/wms?${new URLSearchParams({ SERVICE: "WMS", VERSION: "1.1.1", REQUEST: "GetMap", LAYERS: "ortofoto_25cm_color_2025", STYLES: "", SRS: "EPSG:4326", BBOX: box.join(","), WIDTH: size, HEIGHT: size, FORMAT: "image/jpeg" })}`,
     source: { name: "Institut Cartogràfic i Geològic de Catalunya (ICGC), orthophoto 25 cm, 2025", license: "CC BY 4.0", url: "https://www.icgc.cat/en/Geoinformation-and-Maps/Online-services-Geoservices/WMS-Orthoimages/WMS-Territorial-Orthophoto" },
   },
+  // Only around Badalona, from the newest flight over Catalonia. The photos end about 2 km out to sea, and come back see-through there.
+  es: {
+    box: [41.4275, 2.19, 41.51, 2.3], cast: [0.96, 1.01, 0.98],
+    at: ([w, s, e, n], size) => `https://geoserveis.icgc.cat/servei/catalunya/orto-territorial/wms?${new URLSearchParams({ SERVICE: "WMS", VERSION: "1.3.0", REQUEST: "GetMap", LAYERS: "ortofoto_color_vigent", STYLES: "", CRS: "EPSG:4326", BBOX: [s, w, n, e].join(","), WIDTH: size, HEIGHT: size, FORMAT: "image/png", TRANSPARENT: "TRUE" })}`,
+    source: { name: "Institut Cartogràfic i Geològic de Catalunya (ICGC), Ortofoto Territorial", license: "CC BY 4.0", url: "https://www.icgc.cat/ca/Geoinformacio-i-mapes/Dades-i-productes/Imatge/Ortofoto-Territorial" },
+  },
   // Only around Mount Fuji.
   jp: { area: FUJI, snowy: true, read: fujiPhoto, source: FUJI_PHOTO },
   // Only around Kyoto.
@@ -332,6 +339,12 @@ export const PHOTOS = {
   cz: PRAGUE_PHOTO,
   // Only around Wedel, near Hamburg.
   wedel: HOLSTEIN_PHOTO,
+  // Only around Squamish, for the forests, the granite and the green water of Howe Sound. August 12, 2025 had no clouds.
+  squamish: {
+    country: "ca", area: [49.6, -123.32, 49.83, -122.97], snowy: true,
+    at: satellite(["S2C_MSIL2A_20250812T190931_R056_T10UDA_20250813T002416", "S2C_MSIL2A_20250812T190931_R056_T10UEA_20250813T002416"], { range: "1000,5000", gamma: 1.6 }),
+    source: { name: "Contains modified Copernicus Sentinel data 2025", license: "Copernicus Sentinel data terms (free, full and open)", url: "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice" },
+  },
   // Only around Freiberg so far. Saxony shares its photos for the whole state.
   sachsen: SACHSEN_PHOTO,
   // Only around Everest. A pixel is 10 m, which is enough for mountains and far too coarse for a city. March 18, 2022 had no clouds, short shadows and little fresh snow.
@@ -456,6 +469,8 @@ export const PHOTOS = {
     at: satellite(["S2A_MSIL2A_20181128T052141_R062_T43PFN_20201008T222022"], { range: "0,2600", gamma: 1.6 }),
     source: { name: "Contains modified Copernicus Sentinel data 2018", license: "Copernicus Sentinel data terms (free, full and open)", url: "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice" },
   },
+  // Only around Punalur and Thenmala in Kerala, for the forest hills and the lake.
+  punalur: { country: "in", area: PUNALUR, roads: { strength: 1 }, read: punalurPhoto, source: PUNALUR_PHOTO },
   // Only around Exmoor. June 23, 2020 had no clouds, the fields were green and the heather was dark. In a dry August the fields are brown.
   exmoor: {
     country: "gb", area: [51.0, -3.9, 51.3, -3.4],

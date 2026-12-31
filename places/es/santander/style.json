@@ -1,0 +1,13 @@
+{
+  "about": "Sunlit Cantabrian cream, pale sandstone, coastal white and warm terracotta-brick facades with white miradores and balconies along the bay and hillside, under red clay tile and dark Cantabrian slate roofs, framed by lush Atlantic green parks and limestone cliffs.",
+  "front": { "bay": 3.0, "inset": 0.28, "sill": 0.18, "frame": 0.16, "brick": 1.85, "balconies": true },
+  "walls": ["#efe9dc", "#e3d3b6", "#f4f1e8", "#d7be99", "#c88a68", "#d9cdb9", "#b97a5b", "#e8dfd0"],
+  "roofs": ["#a65f44", "#555c66", "#9a563e", "#6a6e74"],
+  "ground": "#9d9a8e",
+  "road": "#616468",
+  "green": "#537a42",
+  "tiles": ["#b26244", "#9e553c", "#be6e4f", "#4f5660", "#8f513b"],
+  "wild": "#516e41",
+  "rock": "#8b877d",
+  "glass": 0.34
+}

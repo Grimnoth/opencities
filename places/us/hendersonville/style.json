@@ -1,0 +1,11 @@
+{
+  "about": "Warm buff and red brick Main Street storefronts, cream clapboard and mountain stone, under shingle, slate and terracotta-trimmed roofs set in green Blue Ridge foothills.",
+  "walls": ["#cbb28c", "#a25542", "#ded7c8", "#94897c", "#b87a5e", "#76716a"],
+  "roofs": ["#9c978d", "#7b7874", "#b5b0a4"],
+  "ground": "#9d9789",
+  "road": "#65676a",
+  "green": "#617c46",
+  "tiles": ["#68645e", "#7c604e", "#5b6166", "#8c4e3e"],
+  "wild": "#516b3e",
+  "glass": 0.2
+}

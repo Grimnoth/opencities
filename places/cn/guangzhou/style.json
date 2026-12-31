@@ -1,0 +1,12 @@
+{
+  "about": "Pale tiled and painted apartment blocks weathered by the damp heat, gray brick in the old town, and blue-gray glass in Zhujiang New Town, among trees that stay green all year.",
+  "walls": ["#d8d0c0", "#c9c3b6", "#e0d9cb", "#bfb8aa", "#d3bfa6", "#c7a891", "#b9bdb8", "#e3ddd2", "#a9a79f", "#cdb9a8"],
+  "roofs": ["#a7a59d", "#94928b", "#b3aea3", "#8d9690"],
+  "ground": "#aba79b",
+  "road": "#5d6064",
+  "green": "#4f7d3f",
+  "tiles": ["#77716a", "#8f5f4b", "#6b7069"],
+  "wild": "#4f7a42",
+  "rock": "#9d8b78",
+  "glass": 0.5
+}

@@ -1,0 +1,169 @@
+{
+  "id": "us/brandon",
+  "name": "Brandon",
+  "region": "Florida",
+  "country": "United States",
+  "names": {
+    "zh": {
+      "name": "Brandon",
+      "region": "佛罗里达州"
+    },
+    "es": {
+      "name": "Brandon",
+      "region": "Florida"
+    },
+    "fr": {
+      "name": "Brandon",
+      "region": "Floride"
+    },
+    "ja": {
+      "name": "Brandon",
+      "region": "フロリダ州"
+    },
+    "de": {
+      "name": "Brandon",
+      "region": "Florida"
+    },
+    "pt": {
+      "name": "Brandon",
+      "region": "Flórida"
+    },
+    "it": {
+      "name": "Brandon",
+      "region": "Florida"
+    },
+    "ko": {
+      "name": "Brandon",
+      "region": "플로리다"
+    },
+    "hi": {
+      "name": "Brandon",
+      "region": "फ़्लोरिडा"
+    },
+    "pl": {
+      "name": "Brandon",
+      "region": "Floryda"
+    },
+    "ru": {
+      "name": "Brandon",
+      "region": "Флорида"
+    },
+    "he": {
+      "name": "Brandon",
+      "region": "פלורידה"
+    },
+    "fi": {
+      "name": "Brandon",
+      "region": "Florida"
+    },
+    "ar": {
+      "name": "Brandon",
+      "region": "فلوريدا"
+    },
+    "id": {
+      "name": "Brandon",
+      "region": "Florida"
+    },
+    "tr": {
+      "name": "Brandon",
+      "region": "Florida"
+    },
+    "vi": {
+      "name": "Brandon",
+      "region": "Florida"
+    },
+    "ne": {
+      "name": "Brandon",
+      "region": "फ्लोरिडा"
+    },
+    "th": {
+      "name": "Brandon",
+      "region": "รัฐฟลอริดา"
+    }
+  },
+  "kind": "city",
+  "center": [
+    27.9378,
+    -82.29
+  ],
+  "reach": 4000,
+  "elevation": 14.8,
+  "population": 114626,
+  "populationSource": "https://www.openstreetmap.org/way/256036762",
+  "qualifies": "Brandon has about 114,626 people.",
+  "osm": "way/256036762",
+  "wikidata": "Q898109",
+  "within": null,
+  "alone": {
+    "source": "https://www.openstreetmap.org/way/256036762",
+    "checked": "2026-12-31"
+  },
+  "style": "florida",
+  "maintainers": [
+    "dickinsonre"
+  ],
+  "photos": [
+    800,
+    1840,
+    4200
+  ],
+  "counts": {
+    "mapped": 28249,
+    "drawn": 26000,
+    "recorded": 495,
+    "floors": 194,
+    "guessed": 25311,
+    "sections": 57,
+    "bridges": 61,
+    "trees": 19711,
+    "mappedTrees": 14,
+    "canopy": 19697
+  },
+  "relief": 23,
+  "built": "2026-12-31",
+  "added": "2026-12-31",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "USDA NAIP through USGS",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+      "used": "Aerial photos, and where trees stand in parks"
+    }
+  ],
+  "landmarks": [
+    {"id":"w37122454","name":"Brandon Exchange","wikidata":"Q7988649","names":{"es":"Brandon Mall"}},
+    {"id":"w1078949821","name":"James McCabe Theater"},
+    {"id":"w464183761","name":"Brandon Regional Library"},
+    {"id":"w408978254","name":"Bell Shoals Baptist Church"},
+    {"id":"r14422259","name":"Nativity Catholic Church"}
+  ],
+  "view": {
+    "at": [
+      27.9345,
+      -82.323
+    ],
+    "facing": 240,
+    "distance": 700,
+    "rise": 0.3
+  },
+  "walk": {
+    "at": [
+      27.9298,
+      -82.289
+    ],
+    "facing": 240,
+    "rise": 0.05
+  }
+}

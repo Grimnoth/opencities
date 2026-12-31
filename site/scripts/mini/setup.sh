@@ -46,6 +46,9 @@ if ! id "$T" >/dev/null 2>&1; then
 fi
 
 echo "2. The programs in $BOX"
+# A test that still runs, because its files go, and its alarm, which would otherwise stop a later one
+pkill -KILL -U "$T" 2>/dev/null || true
+pkill -KILL -f "exec /usr/bin/sudo -n -u $T $BOX/start stop" 2>/dev/null || true
 rm -rf "$BOX"
 mkdir -p "$BOX/fetch/mini" "$BOX/node_modules"
 install -m 0644 "$FROM/mini/fetch.mjs" "$BOX/fetch/mini/"

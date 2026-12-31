@@ -1,0 +1,233 @@
+{
+  "id": "es/alboraia",
+  "name": "Alboraia",
+  "region": "Valencian Community",
+  "country": "Spain",
+  "names": {
+    "zh": {
+      "name": "Alboraia / Alboraya",
+      "region": "Comunitat Valenciana"
+    },
+    "es": {
+      "name": "Alboraya",
+      "region": "Comunidad Valenciana"
+    },
+    "fr": {
+      "name": "Alboraia / Alboraya",
+      "region": "Communauté Valencienne"
+    },
+    "ja": {
+      "name": "Alboraia / Alboraya",
+      "region": "バレンシア州"
+    },
+    "de": {
+      "name": "Alboraia / Alboraya",
+      "region": "Valencianische Gemeinschaft"
+    },
+    "pt": {
+      "name": "Alboraia / Alboraya",
+      "region": "Comunidade Valenciana"
+    },
+    "it": {
+      "name": "Alboraia / Alboraya",
+      "region": "Comunità Valenzana"
+    },
+    "ko": {
+      "name": "Alboraia / Alboraya",
+      "region": "Comunitat Valenciana"
+    },
+    "hi": {
+      "name": "Alboraia / Alboraya",
+      "region": "Comunitat Valenciana"
+    },
+    "pl": {
+      "name": "Alboraia / Alboraya",
+      "region": "Wspólnota Walencka"
+    },
+    "ru": {
+      "name": "Альборая",
+      "region": "Валенсия"
+    },
+    "he": {
+      "name": "Alboraia / Alboraya",
+      "region": "Comunitat Valenciana"
+    },
+    "fi": {
+      "name": "Alboraia / Alboraya",
+      "region": "Comunitat Valenciana"
+    },
+    "ar": {
+      "name": "البريجة",
+      "region": "منطقة بلنسية"
+    },
+    "id": {
+      "name": "Alboraia / Alboraya",
+      "region": "Comunitat Valenciana"
+    },
+    "tr": {
+      "name": "Alboraia / Alboraya",
+      "region": "Comunitat Valenciana"
+    },
+    "vi": {
+      "name": "Alboraia / Alboraya",
+      "region": "Comunitat Valenciana"
+    },
+    "ne": {
+      "name": "Alboraia / Alboraya",
+      "region": "Comunitat Valenciana"
+    },
+    "th": {
+      "name": "Alboraia / Alboraya",
+      "region": "Comunitat Valenciana"
+    }
+  },
+  "kind": "city",
+  "center": [
+    39.51,
+    -0.342
+  ],
+  "reach": 3050,
+  "population": 26324,
+  "populationSource": "https://www.openstreetmap.org/relation/345248",
+  "qualifies": "Alboraia has about 26,324 people.",
+  "osm": "relation/345248",
+  "wikidata": "Q987383",
+  "style": "alboraia",
+  "maintainers": [
+    "arielelkin"
+  ],
+  "photos": null,
+  "most": 44200,
+  "counts": {
+    "mapped": 7708,
+    "drawn": 9248,
+    "recorded": 2072,
+    "floors": 2888,
+    "guessed": 4288,
+    "sections": 14523,
+    "bridges": 63,
+    "trees": 26615,
+    "mappedTrees": 9508,
+    "canopy": 17107
+  },
+  "relief": 22,
+  "built": "2026-12-30",
+  "added": "2026-12-30",
+  "sources": [
+    {
+      "name": "Obra derivada de LiDAR-PNOA-cob3 2022-2025 CC BY 4.0 scne.es",
+      "license": "CC BY 4.0",
+      "url": "https://centrodedescargas.cnig.es/CentroDescargas/catalogo.do?Serie=LIDA3",
+      "used": "The initial pass used southern 2023 tiles, including church and Ermita dels Peixets models. The whole-map follow-up used 2023 roof heights above local ground and checks of earlier measurements. Local canopy height estimates from 2023 vegetation and ground returns. 2023 vegetation, ground and building checks on mapped fields and orchards"
+    },
+    {
+      "name": "Obra derivada de PNOA-LiDAR MDSn Edificaciones 2009, CC BY 4.0 scne.es",
+      "license": "CC BY 4.0",
+      "url": "https://pnoa.ign.es/pnoa-lidar/modelo-digital-de-superficie-normalizado",
+      "used": "Median interior building heights from the 2.5 m grid where newer measurements were unavailable"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks. Mapped field and orchard outlines"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights along the water"
+    },
+    {
+      "name": "Instituto Geográfico Nacional, PNOA-LiDAR, CC BY 4.0 scne.es, through Mapterhorn",
+      "license": "CC BY 4.0",
+      "url": "https://centrodedescargas.cnig.es/CentroDescargas/",
+      "used": "Ground heights on land"
+    },
+    {
+      "name": "Instituto Geográfico Nacional, CC BY 4.0 ign.es, through the Overture Maps Foundation",
+      "license": "CC BY 4.0",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Buildings that OpenStreetMap doesn't have, and their floors"
+    },
+    {
+      "name": "Contains modified Copernicus Sentinel data 2026; ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.org/en/data-access",
+      "used": "Where the ground is green and trees stand, and where there is farmland. Existing satellite-based field shades used to check mapped farmland"
+    },
+    {
+      "name": "Dirección General del Catastro, INSPIRE Buildings",
+      "license": "CC BY 4.0",
+      "url": "https://ovc.catastro.meh.es/INSPIRE/wfsBU.aspx?service=WFS&request=GetCapabilities",
+      "used": "Above-ground floor counts and sample checks of proposed changes. Checks of survey heights and additional above-ground floor counts and roof subdivisions"
+    },
+    {
+      "name": "Obra derivada de LiDAR-PNOA-cob2 2015-2021, CC BY 4.0 scne.es",
+      "license": "CC BY 4.0",
+      "url": "https://centrodedescargas.cnig.es/CentroDescargas/catalogo.do?Serie=LIDA2",
+      "used": "2015 roof measurements and cross-checks from CNIG and the Flai Open LiDAR Hub mirror"
+    },
+    {
+      "name": "Ajuntament de València, Arbratge",
+      "license": "CC BY 4.0",
+      "url": "https://opendata.vlci.valencia.es/es/dataset/arbratge-arbolado",
+      "used": "Matched municipal trees across València by location and species, checked height bands and planting dates"
+    },
+    {
+      "name": "Ajuntament de València, Barris",
+      "license": "CC BY 4.0",
+      "url": "https://opendata.vlci.valencia.es/es/dataset/barris-barrios",
+      "used": "Excluded municipal tree records outside València neighborhoods. Filtered the municipal bin inventory to mapped neighborhoods"
+    },
+    {
+      "name": "Ajuntament de València, Papereres",
+      "license": "CC BY 4.0",
+      "url": "https://opendata.vlci.valencia.es/es/dataset/papereres-papeleras",
+      "used": "Street bin locations merged with existing OpenStreetMap bins"
+    },
+    {
+      "name": "Obra derivada de PNOA Máxima Actualidad, CC BY 4.0 scne.es",
+      "license": "CC BY 4.0",
+      "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&REQUEST=GetCapabilities",
+      "used": "Trace of the intermittent bed of the Barranc del Carraixet. Check of the small agricultural roof."
+    },
+    {
+      "name": "Generalitat Valenciana, Institut Cartogràfic Valencià, Serie ODCV05, 2025",
+      "license": "CC BY 4.0",
+      "url": "https://terramapas.icv.gva.es/0202_2025PVAL0015?SERVICE=WMS&REQUEST=GetCapabilities",
+      "used": "Check of the vegetation and water in the Barranc del Carraixet. Check of the small agricultural roof."
+    },
+    {
+      "name": "Obra derivada de PNOA 2015, CC BY 4.0 scne.es",
+      "license": "CC BY 4.0",
+      "url": "https://www.ign.es/wms/pnoa-historico?SERVICE=WMS&REQUEST=GetCapabilities",
+      "used": "Check of the small agricultural roof."
+    }
+  ],
+  "heights": "PNOA laser surveys provide heights for 2069 buildings (1818 from 2023, 1 from 2015, 250 from 2009). Catastro supplies 36 floor counts, 12 in the first pass and 24 in the follow-up. Other heights use mapped values, floors or estimates. Older surveys may predate construction.",
+  "view": {
+    "at": [
+      39.51038,
+      -0.32042
+    ],
+    "facing": 325,
+    "distance": 840,
+    "rise": 0.46
+  },
+  "walk": {
+    "at": [
+      39.50161,
+      -0.32575
+    ],
+    "facing": 80
+  },
+  "landmarks": [
+    {"id":"r2169641","name":"Port Saplaya","wikidata":"Q9061847","shape":[{"ends":[[39.51049,-0.32099],[39.51046,-0.31994]],"width":13,"low":-0.5,"high":1.5}],"names":{"es":"Port Saplaya","fr":"Port Saplaya"}},
+    {"id":"w217909005","name":"Ermita dels Peixets","wikidata":"Q507932","names":{"es":"Ermita dels Peixets"}},
+    {"id":"w1201528740","name":"Església de l’Assumpció"},
+    {"id":"w413186456","name":"Horchatería Daniel"},
+    {"id":"w888214816","name":"Palauet Nolla","wikidata":"Q28662795","names":{"es":"Palauet Nolla"}}
+  ],
+  "private": ["r13694936","w1037796873","w1272898379","w1272904844","w1272904847","w1272904852","w1272904855","w1272904864","w1272904866","w1272904867","w1272904869","w1272904870","w1272906774","w1272906775","w1272906789","w1272906790","w1272989272","w1273037405","w1273055241","w1273055246","w1273055252","w1273061027","w1273061030","w1273061036","w1273061043","w1273061045","w1273061056","w1273061069","w1273078404","w1273078409","w1273078410","w1273195852","w1273368890","w1273542007","w1273729308","w1275078808","w1275859153","w168610886","w168610887","w168719637","w169029628","w169030215","w169030217","w169204282","w173019834","w173019836","w183291295","w187025450","w187025451","w187025454","w187025456","w187025457","w187025463","w187025464","w187025470","w187025471","w187025478","w187025492","w187025493","w187025494","w187027118","w187027121","w187027127","w187058405","w187058406","w187058407","w187058408","w187058410","w187058411","w187058413","w187058422","w187058426","w187058427","w187058429","w187058431","w187058434","w187058438","w187058440","w187058441","w187058446","w187058448","w187058449","w187156487","w187156489","w187156493","w187156494","w187156498","w187156499","w187156501","w187156511","w187156512","w187156516","w187156518","w187156522","w187156523","w187156525","w187156526","w187156537","w187156539","w187156540","w187156545","w187156549","w187156556","w187156558","w187156560","w187156562","w187156564","w187156573","w187156575","w187156577","w187156579","w187156583","w187156585","w187156586","w187156587","w187156597","w187156606","w187156607","w187156615","w187156618","w187156619","w187156620","w187156625","w187156627","w187156629","w187156630","w187156631","w187156632","w187156633","w187156637","w187156639","w187156644","w217845124","w217845137","w217845171","w217845187","w217845196","w217846170","w217846171","w217846174","w217846181","w217846184","w217846186","w217846187","w217846190","w217846194","w217846200","w217846201","w217878296","w217878299","w217878303","w217878305","w217878311","w217878312","w217878313","w217878319","w217878324","w217878325","w217878328","w217878330","w217878332","w217878345","w217878348","w217878359","w217878360","w217879407","w217879432","w217879434","w217879437","w217879438","w217909004","w217909013","w217936864","w217936871","w217936872","w217936873","w217936876","w217936879","w217936887","w218414297","w218414300","w218414305","w218414306","w218414309","w218414314","w218414319","w218414324","w218414326","w218414327","w218414328","w218414330","w218414445","w218418086","w218418088","w218418091","w218418093","w218418094","w218418095","w218418098","w218418101","w218418102","w218418105","w218418106","w218418113","w218418114","w218418118","w218418119","w218418122","w218418126","w218418128","w218418129","w36964649","w884907333","w884907336","w886525306","w886994470","w886994471","w886994476","w886994480","w886994482","w886994483","w886994487","w886994490","w886994501","w886994502","w887011318","w887011330","w887011334","w887011365","w887373107","w887373108","w887373109","w887373110","w887565801","w887565802","w887679388","w887679389","w887679391","w887679393","w887679394","w887679396","w887679398","w887679402","w887679403","w887679406","w887679408","w887679409","w887679411","w887679412","w887679416","w887679417","w887679418","w887679419","w887679421","w887679423","w887679427","w887679428","w887679432","w887679442","w887679443","w887679446","w887679449","w887679451","w887679453","w887679454","w887679455","w887679458","w887679459","w887685767","w887685770","w887685772","w887685773","w887685774","w887685775","w887685777","w887685778","w887685779","w887685780","w887685781","w887685783","w887685784","w887685786","w887685787","w887685789","w887685790","w887685794","w887685795","w887685796","w887685798","w887685799","w887685800","w887685804","w887685808","w887685809","w887685812","w887685813","w887685816","w887685817","w887685820","w887685823","w887685825","w887685826","w887685827","w887685829","w887685832","w887685838","w887685839","w887685840","w887685841","w887685842","w887857867","w887857868","w887857871","w887857873","w887857874","w887857876","w887857877","w887857878","w887857879","w887857881","w887857888","w887857889","w887857890","w887857892","w887857893","w887857894","w887857895","w887857896","w887857898","w887857900","w887857902","w887857903","w887857904","w887857905","w887857907","w887857909","w887857910","w887857912","w887857913","w887857914","w887869146","w887869147","w887869150","w887869151","w887869152","w887924746","w887996414","w887996423","w887996425","w887996427","w887996428","w887996429","w887996431","w887996435","w887996436","w887996437","w887996439","w887996441","w887996442","w887996443","w887996444","w887996446","w887996451","w887996454","w887996459","w888001592","w888001610","w888001611","w888001619","w888001620","w888001622","w888001625","w888001628","w888001630","w888001631","w888001641","w888001645","w888001646","w888001647","w888001650","w888001651","w888001654","w888001657","w888001659","w888001660","w888001664","w888001666","w888001667","w888001669","w888001673","w888001674","w888004088","w888004091","w888004092","w888004100","w888004102","w888004108","w888004111","w888004112","w888004113","w888004115","w888004127","w888004132","w888004133","w888004135","w888004137","w888004138","w888004140","w888004144","w888202819","w888202820","w888202821","w888202822","w888202824","w888202825","w888202836","w888202840","w888202844","w888202854","w888202857","w888202859","w888202867","w888202870","w888202880","w888214818","w888214820","w888291358","w888291366","w888291367","w888291393","w888291407","w888291408","w888291412","w888291416","w888291420","w888347805","w888347807","w888347809","w888347814","w888452840","w888452848","w888752146","w888752147","w888752148","w888752149","w888752150","w888752151","w888752154","w888752159","w888752160","w888752161","w888752164","w888752165","w888752166","w888752168","w888752175","w888752179","w888752180","w888752185","w888752186","w888752187","w888752188","w888752192","w888752196","w888752197","w888752201","w888752204","w888752206","w888753508","w888753510","w888753512","w888753513","w888753515","w888753516","w888753517","w888753519","w888753520","w888753521","w888753522","w888753524","w888753525","w888915866","w888915868","w888915869","w888915870","w888915871","w888915873","w888915875","w888915877","w888915879","w888915881","w888915882","w888915883","w888915884","w888915885","w888915888","w888915890","w888915891","w888915894","w888915897","w888915898","w888915899","w888915900","w888915902","w888915906","w888915907","w888915908","w888915909","w888915911","w888915912","w888915914","w888915916","w888915917","w888915920","w888928723","w888928724","w888928726","w888928727","w888928728","w888928732","w888928734","w888928739","w888928740","w888928743","w888928745","w888928747","w888928750","w888928752","w888928755","w888928756","w888928758","w888928761","w888928766","w888928767","w888928768","w888928770","w888928772","w888928773","w888928774","w888928776","w888928777","w888928778","w888928781","w888928782","w888928783","w889027759","w889027761","w889027781","w889027782","w889027792","w889027796","w889027799","w889027806","w889027807","w889027810","w889027812","w889027814","w889027818","w889027821","w889027823","w889027827","w889027828","w889027832","w889027835","w889027836","w889027839","w890487557","w890487594","w890487599","w907461353","w907461354","w972837441","w972842837","w972842838","w972842839","w973148794","w973249800","w973249801","w973777069","w983294487","w983659406","w987107705","w987227311","w987227320","w989039354","w989129059","w989735862","w990156497","w990518255","w990518266","w990518281","w991341817","w991478488","w991478491","w991532646","w991532655","w991532664","w992552738","w992809669","w993317535"]
+}

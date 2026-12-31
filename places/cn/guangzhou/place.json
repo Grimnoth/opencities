@@ -1,0 +1,172 @@
+{
+  "id": "cn/guangzhou",
+  "name": "Guangzhou",
+  "region": "Guangdong",
+  "country": "China",
+  "names": {
+    "zh": {
+      "name": "广州市",
+      "region": "广东省"
+    },
+    "es": {
+      "name": "Cantón",
+      "region": "Provincia de Cantón"
+    },
+    "fr": {
+      "name": "Canton",
+      "region": "Guangdong"
+    },
+    "ja": {
+      "name": "広州市",
+      "region": "広東省"
+    },
+    "de": {
+      "name": "Guangzhou",
+      "region": "Guangdong"
+    },
+    "pt": {
+      "name": "Cantão",
+      "region": "Província de Cantão"
+    },
+    "it": {
+      "name": "Canton",
+      "region": "Guangdong"
+    },
+    "ko": {
+      "name": "광저우시",
+      "region": "광둥성"
+    },
+    "hi": {
+      "name": "ग्वांगझोउ",
+      "region": "गुआंगदोंग"
+    },
+    "pl": {
+      "name": "Kanton",
+      "region": "Guangdong"
+    },
+    "ru": {
+      "name": "Гуанчжоу",
+      "region": "Гуандун"
+    },
+    "he": {
+      "name": "גואנגג'ואו",
+      "region": "גואנגדונג"
+    },
+    "fi": {
+      "name": "Kanton",
+      "region": "Guangdong"
+    },
+    "ar": {
+      "name": "غوانزو",
+      "region": "غوانغدونغ"
+    },
+    "id": {
+      "name": "Guangzhou",
+      "region": "Guangdong"
+    },
+    "tr": {
+      "name": "Guangzhou",
+      "region": "Guangdong"
+    },
+    "vi": {
+      "name": "Quảng Châu",
+      "region": "Quảng Đông"
+    },
+    "ne": {
+      "name": "ग्वाङझाउ",
+      "region": "ग्वाङदोङ"
+    },
+    "th": {
+      "name": "กว่างโจว",
+      "region": "มณฑลกวางตุ้ง"
+    }
+  },
+  "kind": "city",
+  "center": [
+    23.1165,
+    113.285
+  ],
+  "reach": 6000,
+  "population": 14043500,
+  "populationSource": "https://www.openstreetmap.org/relation/3287346",
+  "qualifies": "Guangzhou has about 14,043,500 people.",
+  "osm": "relation/3287346",
+  "wikidata": "Q16572",
+  "style": "guangzhou",
+  "maintainers": [
+    "tongtongflyaway"
+  ],
+  "photos": null,
+  "most": 44200,
+  "counts": {
+    "mapped": 23930,
+    "drawn": 23930,
+    "recorded": 115,
+    "floors": 5123,
+    "guessed": 18692,
+    "sections": 487,
+    "bridges": 3505,
+    "trees": 60764,
+    "mappedTrees": 764,
+    "canopy": 372285
+  },
+  "relief": 61,
+  "built": "2026-12-30",
+  "added": "2026-12-28",
+  "view": {
+    "at": [
+      23.1115,
+      113.3193
+    ],
+    "facing": 352,
+    "distance": 2750,
+    "rise": 0.17
+  },
+  "walk": {
+    "at": [
+      23.1166,
+      113.3193
+    ],
+    "facing": 180,
+    "rise": -0.3
+  },
+  "landmarks": [
+    {"id":"w584204634","name":"Canton Tower","wikidata":"Q168400","names":{"zh":"广州塔","es":"Torre de televisión de Cantón","fr":"Tour Canton","ja":"広州塔","de":"Canton Tower","pt":"Torre de televisão de Cantão","it":"Canton Tower","ko":"광저우 타워","pl":"Canton Tower","ru":"Телебашня Гуанчжоу","he":"מגדל קנטון","fi":"Kantonin torni","ar":"برج كانتون","id":"Menara Kanton","tr":"Kanton Kulesi","vi":"Tháp Quảng Châu","th":"แคนตันทาวเวอร์"}},
+    {"id":"w682114504","name":"Chen Clan Ancestral Hall","wikidata":"Q5090739","names":{"zh":"陈家祠","it":"La sala degli antenati di Chen Clan","tr":"Chen Klan Atasal Salonu","vi":"Trần gia từ"}},
+    {"id":"w613715001","name":"Sun Yat-sen Memorial Hall","wikidata":"Q1051254","names":{"zh":"中山纪念堂","es":"Memorial de Sun Yat-sen","fr":"Mémorial de Sun Yat-sen","ja":"中山紀念堂","ko":"중산기념당","fi":"Sun Yat-senin muistohalli","id":"Balai Peringatan Sun Yat-sen","th":"หอรำลึกซุน ยัตเซ็น"}},
+    {"id":"w542890833","name":"Sacred Heart Cathedral","wikidata":"Q1195445","names":{"zh":"石室圣心大教堂","es":"Catedral del Sagrado Corazón","fr":"Cathédrale du Sacré-Cœur de Canton","ja":"石室聖心大聖堂","de":"Herz-Jesu-Kathedrale","it":"Cattadrale del sacro cuore di pietra","pl":"Katedra Najświętszego Serca Jezusa w Kantonie","he":"קתדרלת הלב הקדוש","fi":"Pyhän sydämen katedraali","id":"Katedral Guangzhou","tr":"Guangzhou Kutsal Kalp Katedrali"}},
+    {"id":"w146688561","name":"Zhenhai Tower","wikidata":"Q9373800","names":{"zh":"镇海楼","fr":"Tour Zhenhai","ja":"鎮海楼","pl":"Wieża Zhenhai","tr":"Beş katlı Pagoda"}}
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights along the water"
+    },
+    {
+      "name": "OpenGeoHub, GEDTM30 v1.2, edited by OpenCities",
+      "license": "CC BY 4.0",
+      "url": "https://zenodo.org/records/18887460",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Contains modified Copernicus Sentinel data 2026; ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.org/en/data-access",
+      "used": "Where the ground is green and trees stand, and where there is farmland"
+    },
+    {
+      "name": "tongtongflyaway",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/guangzhou.mjs",
+      "used": "Shapes of Canton Tower, Chen Clan Ancestral Hall, Sun Yat-sen Memorial Hall, Sacred Heart Cathedral, Zhenhai Tower and the Flower Pagoda"
+    }
+  ]
+}

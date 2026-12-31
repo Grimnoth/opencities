@@ -1,0 +1,352 @@
+{
+  "source": "OpenStreetMap contributors",
+  "license": "ODbL",
+  "read": "2026-12-31",
+  "timeZone": "Asia/Kathmandu",
+  "raised": {},
+  "buried": [],
+  "shops": [
+    {
+      "id": "n12259886398",
+      "name": "Ganapati Bakers",
+      "kind": "pastry",
+      "at": [
+        26.56826,
+        88.07664
+      ],
+      "hours": "06:00-20:30",
+      "checked": "2024-10-18"
+    },
+    {
+      "id": "n3599922184",
+      "name": "Om Sai Ram Photocopy and Communication Center",
+      "kind": "convenience",
+      "at": [
+        26.56817,
+        88.06915
+      ]
+    },
+    {
+      "id": "n4225408093",
+      "name": "Rastriya Banijya Bank Bhadrapur",
+      "kind": "bank",
+      "at": [
+        26.56811,
+        88.07351
+      ],
+      "address": "Birtamod — Bhadrapur"
+    },
+    {
+      "id": "n4225421089",
+      "name": "NABIL Bank",
+      "kind": "bank",
+      "at": [
+        26.56811,
+        88.06773
+      ],
+      "address": "Birtamod — Chandragadhi",
+      "hours": "Su-Fr; Sa 10:00-17:00"
+    },
+    {
+      "id": "n4225435289",
+      "name": "NMB Bank, Chandrgadhi",
+      "kind": "bank",
+      "at": [
+        26.56929,
+        88.0657
+      ],
+      "address": "Birtamod — Chandragadhi",
+      "hours": "Su-Fr; Sa 10:00-17:00"
+    },
+    {
+      "id": "n6638697552",
+      "name": "Switch ON Neupane Electricals",
+      "kind": "electronics",
+      "at": [
+        26.56788,
+        88.06961
+      ],
+      "website": "https://switchon.com.np/index.php?route=common/home"
+    },
+    {
+      "id": "n9800715585",
+      "name": "Century, Chandragadhi",
+      "kind": "bank",
+      "at": [
+        26.58315,
+        88.06093
+      ]
+    },
+    {
+      "id": "n9800715586",
+      "name": "Mirmire, Chandragadi Branch",
+      "kind": "bank",
+      "at": [
+        26.58334,
+        88.06092
+      ]
+    },
+    {
+      "id": "n9800715587",
+      "name": "SWomi, Gyanechok",
+      "kind": "bank",
+      "at": [
+        26.57528,
+        88.07825
+      ]
+    },
+    {
+      "id": "n9800715588",
+      "name": "NICMF, Bhadrapur",
+      "kind": "bank",
+      "at": [
+        26.57405,
+        88.06657
+      ]
+    },
+    {
+      "id": "n9800715589",
+      "name": "NICMF, Bhadrapur",
+      "kind": "bank",
+      "at": [
+        26.57221,
+        88.06726
+      ]
+    },
+    {
+      "id": "n9800715590",
+      "name": "Kumari, Chandragadhi",
+      "kind": "bank",
+      "at": [
+        26.56981,
+        88.06597
+      ]
+    },
+    {
+      "id": "n9800715591",
+      "name": "NEPALGBB, Branch Office Chandragadhi",
+      "kind": "bank",
+      "at": [
+        26.56862,
+        88.06586
+      ]
+    },
+    {
+      "id": "n9800715592",
+      "name": "NIC, Chandragadi",
+      "kind": "bank",
+      "at": [
+        26.56836,
+        88.06616
+      ]
+    },
+    {
+      "id": "n9800715593",
+      "name": "SBL, Chandragadhi",
+      "kind": "bank",
+      "at": [
+        26.5683,
+        88.0682
+      ]
+    },
+    {
+      "id": "n9800715594",
+      "name": "Garima, Chandragadi Branch",
+      "kind": "bank",
+      "at": [
+        26.56821,
+        88.06692
+      ]
+    },
+    {
+      "id": "n9800715595",
+      "name": "RBB, Bhadrapur",
+      "kind": "bank",
+      "at": [
+        26.56786,
+        88.07355
+      ]
+    },
+    {
+      "id": "n9800715596",
+      "name": "Swalamban, Chandragadhi",
+      "kind": "bank",
+      "at": [
+        26.56767,
+        88.06543
+      ]
+    },
+    {
+      "id": "n9800715597",
+      "name": "ForwardMF, Bhadrapur",
+      "kind": "bank",
+      "at": [
+        26.56624,
+        88.07727
+      ]
+    },
+    {
+      "id": "n9800715598",
+      "name": "Nirdhan, Chandragadhi",
+      "kind": "bank",
+      "at": [
+        26.56596,
+        88.06782
+      ]
+    },
+    {
+      "id": "n9800715599",
+      "name": "NERUDE, Chandragadi",
+      "kind": "bank",
+      "at": [
+        26.56559,
+        88.06564
+      ]
+    },
+    {
+      "id": "n9800715600",
+      "name": "NBL, Ext. Counter Mechi Multiple Campus, Bhadrapur",
+      "kind": "bank",
+      "at": [
+        26.56052,
+        88.08659
+      ]
+    },
+    {
+      "id": "n9800715601",
+      "name": "Summit, Bhadrapur Branch",
+      "kind": "bank",
+      "at": [
+        26.55543,
+        88.08283
+      ]
+    },
+    {
+      "id": "n9800715602",
+      "name": "Prabhu, Bhadrapur Custom",
+      "kind": "bank",
+      "at": [
+        26.55116,
+        88.09485
+      ]
+    },
+    {
+      "id": "n9800715603",
+      "name": "NBL, Bhadrapur",
+      "kind": "bank",
+      "at": [
+        26.549,
+        88.09395
+      ]
+    },
+    {
+      "id": "n9800715604",
+      "name": "CBL, Bhadrapur Branch",
+      "kind": "bank",
+      "at": [
+        26.54429,
+        88.09442
+      ]
+    },
+    {
+      "id": "n9800715605",
+      "name": "Excel, Bhadrapur Branch",
+      "kind": "bank",
+      "at": [
+        26.54407,
+        88.09456
+      ]
+    },
+    {
+      "id": "n9800715606",
+      "name": "Sunrise, Bhadrapur Branch",
+      "kind": "bank",
+      "at": [
+        26.54394,
+        88.09458
+      ]
+    },
+    {
+      "id": "n9800715607",
+      "name": "Jeevan, Bhadrapur",
+      "kind": "bank",
+      "at": [
+        26.54172,
+        88.08827
+      ]
+    },
+    {
+      "id": "n9800715608",
+      "name": "ADBNL, Branch Office, Bhadrapur",
+      "kind": "bank",
+      "at": [
+        26.54076,
+        88.07661
+      ]
+    },
+    {
+      "id": "n9800715609",
+      "name": "CivilMF, SOMBARE",
+      "kind": "bank",
+      "at": [
+        26.54046,
+        88.0865
+      ]
+    },
+    {
+      "id": "n9800715610",
+      "name": "NADEP, Bhadrapur branch,Jhapa",
+      "kind": "bank",
+      "at": [
+        26.53932,
+        88.0875
+      ]
+    },
+    {
+      "id": "n9800715611",
+      "name": "Prime, GYANECHOWK BRANCH",
+      "kind": "bank",
+      "at": [
+        26.50488,
+        88.06988
+      ]
+    },
+    {
+      "id": "w354054004",
+      "name": "Krishi Bikash Bank",
+      "kind": "bank",
+      "at": [
+        26.56834,
+        88.06873
+      ]
+    },
+    {
+      "id": "w354245022",
+      "name": "Excel Development Bank",
+      "kind": "bank",
+      "at": [
+        26.56866,
+        88.06924
+      ]
+    },
+    {
+      "id": "w519655788",
+      "name": "Dayglow Restaurant, Cafe & Bar",
+      "kind": "restaurant",
+      "at": [
+        26.55749,
+        88.08218
+      ],
+      "website": "https://food.gharbasi.com/"
+    },
+    {
+      "id": "w519865981",
+      "name": "36.6",
+      "kind": "pharmacy",
+      "at": [
+        26.52385,
+        88.08781
+      ]
+    }
+  ]
+}

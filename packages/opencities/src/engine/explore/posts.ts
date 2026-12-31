@@ -149,6 +149,62 @@ const falques = (): Part[] => {
   return parts;
 };
 
+
+/** Antoni Gaudí's six-armed candelabrum for Plaça Reial (1878/79), low-poly, from public-domain
+ * photos (Mutari, Wikimedia Commons "Fanals - 001.jpg"): a tapered marble plinth with red
+ * medallions, a black cast-iron shaft bearing Barcelona's shield as a painted lozenge (the
+ * civic arms are part of the monument, drawn as plain colour shapes, no lettering), six red
+ * bracket arms at alternating heights, each with a dark glass lantern, and a central mast
+ * where two serpents coil up to Mercury's winged helmet. The shield faces +z. Height about
+ * 4 m overall is estimated: sources say about 3 m of ironwork on a plinth about 1 m tall. */
+const gaudi = (): Part[] => {
+  const DARK = "#2b2b2e", RED = "#8e2f2a", GOLD = "#c9a227", MARBLE = "#b9b4a8",
+    SERPENT = "#3d4c5c", GLASS_DARK = "#4c554e", WHITE = "#f2ede0", YELLOW = "#e3b505";
+  const parts: Part[] = [
+    [new THREE.CylinderGeometry(0.32, 0.48, 1.0, 4).rotateY(Math.PI / 4).translate(0, 0.5, 0), MARBLE],
+    ...[0, 1, 2, 3].flatMap((i): Part[] => {
+      const a = (i / 4) * Math.PI * 2, x = Math.sin(a), z = Math.cos(a);
+      return [
+        [new THREE.SphereGeometry(0.19, 6, 4).scale(1, 1.25, 0.35).rotateY(a).translate(x * 0.36, 0.82, z * 0.36), RED],
+        [new THREE.SphereGeometry(0.08, 5, 3).scale(1, 1.3, 0.35).rotateY(a).translate(x * 0.42, 0.82, z * 0.42), GOLD],
+      ];
+    }),
+    [new THREE.CylinderGeometry(0.4, 0.3, 0.14, 10).translate(0, 1.05, 0), DARK],
+    [new THREE.CylinderGeometry(0.075, 0.14, 1.6, 10, 1, true).translate(0, 1.9, 0), DARK],
+    [new THREE.CylinderGeometry(0.16, 0.16, 0.07, 10, 1, true).translate(0, 1.28, 0), DARK],
+    [new THREE.CylinderGeometry(0.13, 0.13, 0.07, 10, 1, true).translate(0, 2.52, 0), DARK],
+    [new THREE.BoxGeometry(0.17, 0.17, 0.03).rotateZ(Math.PI / 4).translate(0, 1.82, 0.105), WHITE],
+    [new THREE.BoxGeometry(0.17, 0.045, 0.035).rotateZ(Math.PI / 4).translate(0, 1.82, 0.105), RED],
+    [new THREE.BoxGeometry(0.045, 0.17, 0.035).rotateZ(Math.PI / 4).translate(0, 1.82, 0.105), RED],
+    [new THREE.BoxGeometry(0.04, 0.1, 0.035).rotateZ(Math.PI / 4).translate(0.055, 1.76, 0.11), YELLOW],
+    ...[-1, 1].map((t): Part => [new THREE.CylinderGeometry(0.01, 0.055, 0.22, 4, 1, true)
+      .rotateZ(t * 0.8).translate(t * 0.12, 2.44, 0), RED]),
+    [new THREE.TorusGeometry(0.34, 0.045, 4, 10).rotateX(Math.PI / 2).translate(0, 2.68, 0), RED],
+    [bar(0, 2.6, 0, 0, 3.9, 0, 0.032), DARK],
+  ];
+  for (let i = 0; i < 8; i++) {
+    const a = i * 0.85, y = 3.3 + i * 0.055;
+    parts.push([new THREE.BoxGeometry(0.17, 0.05, 0.05).rotateY(-a).translate(Math.cos(a) * 0.09, y, Math.sin(a) * 0.09), i % 2 ? GOLD : SERPENT]);
+  }
+  parts.push(
+    [new THREE.SphereGeometry(0.14, 7, 4, 0, Math.PI * 2, 0, Math.PI / 2).translate(0, 3.88, 0), DARK],
+    ...[-1, 1].map((t): Part => [new THREE.BoxGeometry(0.36, 0.025, 0.15).rotateZ(t * -0.18).translate(t * 0.27, 3.99, 0), DARK]),
+  );
+  for (let i = 0; i < 6; i++) {
+    const a = (i / 6) * Math.PI * 2, x = Math.cos(a) * 0.8, z = Math.sin(a) * 0.8,
+      y = 2.66 + (i % 2) * 0.14;
+    parts.push(
+      [bar(0, y - 0.1, 0, x, y, z, 0.04), RED],
+      [bar(0, y - 0.36, 0, x * 0.72, y - 0.05, z * 0.72, 0.025), RED],
+      [new THREE.CylinderGeometry(0.05, 0.09, 0.12, 7, 1, true).translate(x, y + 0.06, z), DARK],
+      [new THREE.CylinderGeometry(0.145, 0.105, 0.44, 6, 1, true).translate(x, y + 0.34, z), GLASS_DARK, 3],
+      [new THREE.CylinderGeometry(0.05, 0.17, 0.14, 6, 1, true).translate(x, y + 0.62, z), DARK],
+      [bar(x, y + 0.68, z, x, y + 0.8, z, 0.016), GOLD],
+    );
+  }
+  return parts;
+};
+
 /** Pere Falqués' bench-lamp for Passeig de Gràcia (1906), low-poly, from photos of the real
  * lamps: a curved bench clad in white trencadís whose seat faces away from the central roadway
  * (-z, toward the lateral road and the buildings), with dark wrought iron rising from its back —
@@ -257,6 +313,7 @@ export const LAMP_LOOKS: Record<string, { wide: number; deep: number; tall: numb
     const pole = (h: number, r: number) => new THREE.CylinderGeometry(r * 0.7, r, h + 0.5, 7).translate(0, h / 2 - 0.25, 0);
     return [[pole(8.1, 0.09), "#3d4346"], [new THREE.CylinderGeometry(0.17, 0.2, 1.2, 8).translate(0, 0.1, 0), "#33383b"], [boxAt(0.08, 0.08, 1.5, 0, 8.08, 0.7), "#3d4346"], [boxAt(0.28, 0.12, 0.7, 0, 8.06, 1.5), "#4b5256"], [boxAt(0.2, 0.03, 0.55, 0, 7.98, 1.5), GLASS, 3]];
   } },
+  "gaudi-placa-reial": { wide: 1.95, deep: 1.95, tall: 4.05, make: gaudi },
   "falques-passeig-de-gracia": { wide: 2.95, deep: 4.4, tall: 6.4, make: gracia },
   "falques-lluis-companys": { wide: 3.05, deep: 6.0, tall: 7.2, make: falques },
 };
@@ -264,6 +321,7 @@ export const LAMP_LOOKS: Record<string, { wide: number; deep: number; tall: numb
 export const lampGeometry = (kind: string) => join((LAMP_LOOKS[kind] ?? LAMP_LOOKS.generic).make());
 /** What people bump into: a bench-lamp is three low posts along its bench and one at its column. */
 export function lampBody(kind: string, x: number, z: number, turn: number): Post[] {
+  if (kind === "gaudi-placa-reial") return [{ x, z, r: 0.42, tall: 4.05 }];
   const at = (lx: number, lz: number) => ({ x: x + Math.cos(turn) * lx + Math.sin(turn) * lz, z: z - Math.sin(turn) * lx + Math.cos(turn) * lz });
   if (kind === "falques-lluis-companys")
     // The pedestal corners and the column: seats on every face are solid, arms overhead are not.
@@ -281,7 +339,8 @@ export function lampBody(kind: string, x: number, z: number, turn: number): Post
  * `namedRoads` is the same streets as `roads` but in the order street names are listed in, which
  * `roads` is not: it is main streets first. Kinds are looked up by that order, so a lamp is never
  * given the design of a different street that happens to share its place in the other list. */
-export function postsOf(scene: THREE.Scene, roads: Roads, world: World, uniforms: Record<string, THREE.IUniform>, spots: LampSpot[], dim: (which: Set<number>) => void, left: boolean, stand: (list: Post[]) => void, country = false, junctions?: (x: number, z: number) => Junctions, twins = false, namedRoads?: Roads) {
+export type PlacedLamp = { kind: string; x: number; z: number; turn: number };
+export function postsOf(scene: THREE.Scene, roads: Roads, world: World, uniforms: Record<string, THREE.IUniform>, spots: LampSpot[], dim: (which: Set<number>) => void, left: boolean, stand: (list: Post[]) => void, country = false, junctions?: (x: number, z: number) => Junctions, twins = false, namedRoads?: Roads, placed: PlacedLamp[] = []) {
   const box = boxAt, pole = (h: number, r: number) => new THREE.CylinderGeometry(r * 0.7, r, h + 0.5, 7).translate(0, h / 2 - 0.25, 0);
   const lens = (y: number, c: string, n: number): [THREE.BufferGeometry, string, number] => [new THREE.CylinderGeometry(0.11, 0.11, 0.05, 12).rotateX(Math.PI / 2).translate(0, y, 0.19), c, n];
   const signal = join([[pole(4.4, 0.08), "#3a3f42"], [box(0.36, 1.08, 0.28, 0, 3.8, 0.02), "#24282a"], lens(4.14, "#8a2d26", 0), lens(3.8, "#8a6c24", 1), lens(3.46, "#1f7a4c", 2)]);
@@ -360,6 +419,12 @@ export function postsOf(scene: THREE.Scene, roads: Roads, world: World, uniforms
           lit.push(s);
         }
       });
+      // Placed monument lamps stand exactly where the map has them, never moved or filled in.
+      for (const p of placed) if (Math.hypot(p.x - x, p.z - z) <= REACH) {
+        const lamp = lampMesh(p.kind);
+        put(lamp, p.x, p.z, p.turn, false); solid.push(...lampBody(lamp.kind, p.x, p.z, p.turn));
+        lit.push([p.x, world.ground(p.x, p.z) + (LAMP_LOOKS[lamp.kind]?.tall ?? 8) - 0.7, p.z, 0]);
+      }
       for (const s of country ? [] : signalsNear(roads, x, z, REACH, left, junctions && insideOf(junctions(x, z).boxes))) if ((!paths || paths.edge(s.x, s.z) >= 0.3) && !indoors(s.x, s.z)) { put(fixed[0], s.x, s.z, s.turn, s.first); solid.push({ x: s.x, z: s.z, r: 0.1, tall: 4.4 }); }
       for (const p of names?.(x, z, NAMED) ?? []) { put(fixed[1], p.x, p.z, 0, false); solid.push({ x: p.x, z: p.z, r: 0.06, tall: 3.2 }); }
       for (const { m, first } of all()) { m.instanceMatrix.needsUpdate = true; first.needsUpdate = true; }
