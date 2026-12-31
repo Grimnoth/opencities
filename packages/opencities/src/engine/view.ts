@@ -24,7 +24,7 @@ import { hourAt, moonAt, moved, nameOf, nightAt, type Sun, sunAt } from "./sun.t
 import { GROVE, type Grove, grovesOf, type Moment, noticed, thickest } from "./season.ts";
 import { CHERRY, JACARANDA, KANZAN } from "./tree-shapes.mjs";
 import { apart, beside, blocksOf, holds, only, pick, seenOf, shell, type Solid, solidsOf, wallsInSteps } from "./pick.ts";
-import { awaited, caughtUp, drawing, prepare as prepareFor, taking } from "./prepare.ts";
+import { awaited, caughtUp, drawing, prepare as prepareFor, shown, taking } from "./prepare.ts";
 import { type Car, drivesLeft } from "./traffic.ts";
 import { tilesOf } from "./house-roofs.ts";
 import { lookOf } from "./styles.ts";
@@ -1435,8 +1435,10 @@ async function start(el: HTMLElement, { place: id, base = "https://opencities.de
     else deadline = window.setTimeout(reveal, budget);
   }
   if (next) setTimeout(() => void next.start(), initialPose ? 0 : 600);
+  /** Draws what was just added, and waits until the graphics chip is done with it. */
+  const drawn = () => shown(renderer.getContext() as WebGL2RenderingContext, wake, () => !opened || resting || !visible || !!worn || gone());
   const railways = () => Promise.all([place.rails ? get<import("./rails.ts").Rails>("rails.json") : null, place.lifts ? get<import("./gondolas.ts").Lifts>("lifts.json").catch(() => null) : null])
-    .then(([rails, lifts]) => (rails || lifts) && city.addRails(rails, lifts, place.center, breath, prepare, place.id)).then(wake, () => {});
+    .then(([rails, lifts]) => (rails || lifts) && city.addRails(rails, lifts, place.center, breath, prepare, place.id, drawn)).then(wake, () => {});
   // Tracks and trains wait until the first view is up, so they never slow it down.
   if (place.rails || place.lifts) { void railways(); view.addEventListener("webglcontextrestored", () => void railways()); }
   if (place.footpaths) void get<import("./footpaths.ts").FootpathFile>("footpaths.json").then((file) => city.addFootpaths(file, place.center, breath, prepare)).then(wake, () => {});

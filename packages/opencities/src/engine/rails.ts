@@ -426,16 +426,21 @@ export async function buildRails(data: Rails, ground: Ground, skin: Skin, rest: 
   // Each look takes two rows of four numbers.
   const table = looks.length ? looks.flatMap((l) => [new THREE.Vector4(l.half, l.inner, l.tie, l.every), new THREE.Vector4(l.bed, l.middle, l.tires, 0)]) : [new THREE.Vector4(), new THREE.Vector4()];
   skin = { ...skin, defines: { ...skin.defines, LOOKS: table.length } };
-  const uniforms = { ...skin.uniforms, uLooks: { value: table }, uLand: { value: new THREE.Color(land.color) }, ...land.paint }, bedPaint = new THREE.ShaderMaterial({ defines: { ...skin.defines, ...(land.paint && { PAINTED: 1 }) }, vertexShader: railVertex, fragmentShader: railFragment, uniforms, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2 });
+  const uniforms = { ...skin.uniforms, uLooks: { value: table }, uLand: { value: new THREE.Color(land.color) }, ...land.paint }, bedPaint = new THREE.ShaderMaterial({ defines: { ...skin.defines, MANY: 1, ...(land.paint && { PAINTED: 1 }) }, vertexShader: railVertex, fragmentShader: railFragment, uniforms, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2 });
   // Rails and sleepers are painted over the stones. Where tracks cross, neither hides the other.
   const overPaint = new THREE.ShaderMaterial({ defines: { ...skin.defines, OVER: 1 }, vertexShader: railVertex, fragmentShader: railFragment, uniforms, side: THREE.DoubleSide, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 });
   disposable.push(bedPaint, overPaint);
+  /** What can come in later pictures than the beds, one group after another. */
+  const overs: THREE.Object3D[] = [], inTurn = [overs];
+  // A bed is drawn as posts are, though there is only one of each, so the graphics chip needs one program for both.
+  const once = (g: THREE.BufferGeometry, paint: THREE.Material) => { const mesh = new THREE.InstancedMesh(g, paint, 1); disposable.push(mesh); return mesh; };
   for (const [key, { bed, over }] of squares) {
     for (const [c, paint, order] of [[bed, bedPaint, 7], [over, overPaint, 8]] as const) {
       if (c.empty) continue;
       // Picking a train needs the opaque surfaces between it and the camera.
-      const g = chicago && c === bed ? c.done() : letGo(c.done()), mesh = new THREE.Mesh(g, paint);
+      const g = chicago && c === bed ? c.done() : letGo(c.done()), mesh = c === bed ? once(g, paint) : new THREE.Mesh(g, paint);
       mesh.renderOrder = order; disposable.push(g); group.add(mesh);
+      if (c === over) overs.push(mesh);
     }
     squares.delete(key);
     await rest();
@@ -451,7 +456,7 @@ export async function buildRails(data: Rails, ground: Ground, skin: Skin, rest: 
   // Along +x. The post stands to the right of the track, and its arm reaches back over it.
   box(mastShape, { ...origin, z: 3 }, 1, 0, 0.13, 0.13, -1.5, 7.4, STEEL);
   for (const [y, z, w] of [[6.9, 1.4, 1.6], [6.0, 1.7, 1.3]]) box(mastShape, { ...origin, z }, 1, 0, 0.05, w, y, y + 0.1, STEEL);
-  const list = data.masts ?? [], posts = new THREE.InstancedMesh(mastShape.done(), new THREE.ShaderMaterial({ defines: { ...skin.defines, MANY: 1 }, vertexShader: railVertex, fragmentShader: railFragment, uniforms, side: THREE.DoubleSide }), list.length / 4);
+  const list = data.masts ?? [], posts = new THREE.InstancedMesh(mastShape.done(), new THREE.ShaderMaterial({ defines: { ...bedPaint.defines }, vertexShader: railVertex, fragmentShader: railFragment, uniforms, side: THREE.DoubleSide }), list.length / 4);
   const seat = new THREE.Object3D();
   for (let i = 0, x = 0, y = 0, z = 0; i < list.length; i += 4) { seat.position.set((x += list[i]) / 10, (z += list[i + 2]) / 10, -(y += list[i + 1]) / 10); seat.rotation.set(0, (list[i + 3] * Math.PI) / 180, 0); seat.updateMatrix(); posts.setMatrixAt(i / 4, seat.matrix); }
   posts.frustumCulled = false; posts.renderOrder = 11;
@@ -464,6 +469,7 @@ export async function buildRails(data: Rails, ground: Ground, skin: Skin, rest: 
     bars = new THREE.InstancedMesh(shape.done(), posts.material, viaducts.bars.length); viaducts.bars.forEach((m, i) => bars!.setMatrixAt(i, m));
     bars.frustumCulled = false; bars.renderOrder = 11; disposable.push(bars.geometry, bars); group.add(bars);
   }
+  inTurn.push([wire, ...(list.length ? [posts] : []), ...(bars ? [bars] : [])]);
   await rest();
 
   // Trains. All cars of one kind are drawn together.
@@ -511,8 +517,10 @@ export async function buildRails(data: Rails, ground: Ground, skin: Skin, rest: 
   };
   const fore = new THREE.Vector3(), aft = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0), z = new THREE.Vector3(), x = new THREE.Vector3(), y = new THREE.Vector3(), matrix = new THREE.Matrix4(), none = new THREE.Matrix4().makeScale(0, 0, 0);
   const lifts = data.gondolas?.length ? (await import("./gondolas.ts")).gondolas(data.gondolas, ground, skin) : null;
+  inTurn.push(Object.values(meshes));
+  if (chicago) inTurn.push([chicago.buffers.group], [chicago.signals.group], [chicago.platforms.group]);
   const pickable = chicago ? running.flatMap((r) => r.cars.map(({ kind, mover }) => ({ name: r.way.name, mover, shape: meshes[kind].geometry.attributes.position }))) : [];
-  if (lifts) { group.add(lifts.group); disposable.push(lifts); }
+  if (lifts) { group.add(lifts.group); disposable.push(lifts); inTurn.push([lifts.group]); }
   let clock = 0, liftClock = 0, crossings: Crossing[] = [];
   /** The stretch of each way that trains take up now, with the 90 m in front of them, in meters along its line. */
   const busy: [from: number, to: number][][] = ways.map(() => []);
@@ -551,6 +559,8 @@ export async function buildRails(data: Rails, ground: Ground, skin: Skin, rest: 
   await rest();
   return {
     group,
+    /** Everything but the beds, in the groups that can come one after another. Ask once the crossings are known, because their lights are one of them. */
+    get inTurn() { return [...inTurn, ...(lights ? [[lights.group]] : [])].filter((parts) => parts.length); },
     trains: seen,
     pickTrain: (ray: THREE.Ray) => chicago?.pickTrain(ray, pickable),
     /** What people can stand on. */
