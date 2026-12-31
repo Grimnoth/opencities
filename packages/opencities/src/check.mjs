@@ -1,6 +1,6 @@
 // Checks every place, building and business before a pull request. The same checks run on GitHub.
 import { SORTS } from "./engine/rail-kinds.mjs";
-import { checkWoods } from "./builder/woods.mjs";
+import { checkRegions, checkWoods, regionOf, unnamedIn } from "./builder/woods.mjs";
 import { trianglesOf } from "./engine/heavy.ts";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
@@ -1082,6 +1082,14 @@ export function checkPlace(folder) {
   return { bad, over, edits };
 }
 
+/** A word when nearly all of a place's trees have no species, so they all look alike. Only ever advice, so a pull request that was open before passes as it did. */
+export function speciesAdvice(place, bytes, folder) {
+  const { none, all } = unnamedIn(bytes);
+  if (all < 500 || none < all * 0.95) return null;
+  const how = place.woods || regionOf(place) ? `Run npm run woods -- ${folder}` : "Give it the usual trees of its woods, as \"woods\" in place.json, or of its region, in packages/opencities/src/regional-trees.json. See \"Mountains\" in AGENTS.md";
+  return `${none.toLocaleString("en-US")} of its ${all.toLocaleString("en-US")} trees have no species, so they all look alike. ${how}`;
+}
+
 /** The stricter checks for the files a pull request changes in one place, and what is worth a look. */
 export function checkChanges(folder, base, files, author) {
   const bad = [], path = folder.replaceAll("\\", "/"), json = (f) => { try { return JSON.parse(readFileSync(f, "utf8")); } catch { return null; } };
@@ -1092,6 +1100,7 @@ export function checkChanges(folder, base, files, author) {
   if (author && !old && ![author, ...OWNERS].some((n) => place.maintainers?.some((m) => m.toLowerCase() === n.toLowerCase()))) bad.push(`place.json: "maintainers" must list ${author}, who opened the pull request, so the contributors page credits them`);
   for (const f of mine) if (/\/(buildings|bridges|businesses|models)\/[^/]+\.json$/.test(f)) { const x = json(f); if (!x) continue; const was = before(base, f); if (citesWiki(x, was)) wiki.push(x.name ?? f); for (const m of checkContribution(x, was, { author, maintainers: place.maintainers })) bad.push(`${f.slice(path.length + 1)}: ${m}`); }
   const cited = wiki.length ? [`Wikipedia or Wikidata is a source for ${wiki.slice(0, 5).join(", ")}${wiki.length > 5 ? ` and ${wiki.length - 5} more` : ""}. That is fine, but if you know a better page, such as the building's own site, link that instead`] : [];
+  if (mine.includes(`${path}/trees.bin`)) { const m = speciesAdvice(place, readFileSync(join(folder, "trees.bin")), path); if (m) cited.push(m); }
   const list = (kind) => (existsSync(join(folder, kind)) ? readdirSync(join(folder, kind)).filter((f) => f.endsWith(".json")).map((f) => json(join(folder, kind, f))).filter(Boolean) : []);
   const bridges = mine.some((f) => /\/(scene\.json|(bridges|buildings)\/[^/]+\.json)$/.test(f)) ? list("bridges").filter((b) => b.ends?.length === 2) : [], full = mine.some((f) => /\/(place|scene|facts)\.json$/.test(f)), scene = full || bridges.length ? json(join(folder, "scene.json")) : null;
   const across = bridges.length ? blockedRoads(scene, bridges, place.center, list("buildings")) : [];
@@ -1147,6 +1156,7 @@ export async function check(target) {
     for (const m of checkOtherStyles(left.size ? placeFolders() : [], touched, left, Object.keys(STYLES))) { console.log(`${strict ? "✗" : "!"} ${m}`); note(strict ? "error" : "warning", m); if (strict) ok = false; }
   }
   for (const m of checkPlants()) { console.log(`✗ ${m}`); note("error", m); ok = false; }
+  for (const m of checkRegions()) { console.log(`✗ ${m}`); note("error", m); ok = false; }
   await inOrder(folders, { base, files, touched: !!touched }, checkOne, ({ said, ok: fine }) => {
     for (const [kind, m] of said) if (kind) note(kind, m); else console.log(m);
     if (!fine) ok = false;

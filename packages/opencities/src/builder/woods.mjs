@@ -5,6 +5,21 @@ import { shapeIn, SHAPES, tallOf, USUAL, withShape } from "../engine/tree-shapes
 import { inside, project } from "./geo.mjs";
 import { plantOf, shapeOf } from "./plants.mjs";
 
+/** The usual trees of each region, for places whose own lists and the map don't name their trees. One shared list, so a new place gets them by itself. */
+export const REGIONS = JSON.parse(readFileSync(new URL("../regional-trees.json", import.meta.url), "utf8")).regions;
+/** Whether a spot, [latitude, longitude], lies inside a ring of them. */
+const holds = (ring, [lat, lon]) => inside([lon, lat], ring.map(([a, b]) => [b, a]));
+/** The region whose usual trees a place gets: the first in the list for its country and kind that holds its center. */
+export const regionOf = (place, regions = REGIONS) => (Array.isArray(place?.center) ? regions.find((r) => r.country === place.country && (!r.kind || r.kind === place.kind) && holds(r.area, place.center)) ?? null : null);
+/** The woods that a place plants: its own `woods` in place.json, or else its region's. */
+export const woodsOf = (place, regions = REGIONS) => place?.woods ?? regionOf(place, regions)?.woods ?? null;
+/** How many of a place's trees have no species, from trees.bin. */
+export function unnamedIn(bytes) {
+  let none = 0;
+  for (let i = 4; i < bytes.length; i += 6) if (shapeIn(bytes.readInt16LE(i)) === USUAL) none++;
+  return { none, all: bytes.length / 6 };
+}
+
 /** The same number between 0 and 1 for the same spot, every time. */
 const lot = (x, y, n = 0) => { let h = Math.imul(x | 0, 374761393) ^ Math.imul(y | 0, 668265263) ^ Math.imul(n + 1, 2246822519); h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
 /** The same, but close spots get close numbers, so one kind of tree stands together. */
@@ -51,8 +66,28 @@ export function checkWoods(woods) {
     if (w.area && !(Array.isArray(w.area) && w.area.length > 2 && w.area.every((p) => p.length === 2 && p.every(Number.isFinite)))) say("`area` is a list of [latitude, longitude] corners.");
     if (w.scrub && !(w.area && w.scrub.apart >= 5 && w.scrub.tall?.length === 2)) say("`scrub` needs an `area`, `apart` of 5 meters or more, and `tall` with the lowest and the highest plant.");
     for (const [k, most] of [["light", 255], ["green", 2], ["share", 1]]) if (w.scrub?.[k] !== undefined && !(w.scrub[k] > 0 && w.scrub[k] <= most)) say(`\`${k}\` of \`scrub\` is a number from 0 to ${most}.`);
-    if (!/^https:\/\//.test(w.source ?? "")) say("`source` is the page that names these plants.");
+    const pages = [w.source ?? []].flat();
+    if (!pages.length || !pages.every((u) => /^https:\/\//.test(u))) say("`source` is the page that names these plants, or a list of pages that name some of them each.");
     if (!/^\d{4}-\d{2}-\d{2}$/.test(w.checked ?? "")) say("`checked` is the date you looked.");
+  });
+  return wrong;
+}
+
+/** What is wrong with the shared list of regions, if anything. A region's woods take its trees by share, everywhere on the map. */
+export function checkRegions(regions = REGIONS) {
+  const wrong = [], seen = new Set();
+  if (!Array.isArray(regions)) return ["regional-trees.json: `regions` is a list."];
+  regions.forEach((r, i) => {
+    const say = (m) => wrong.push(`regional-trees.json, region ${r?.id ?? i + 1}: ${m}`);
+    if (!/^[a-z0-9-]+$/.test(r?.id ?? "") || seen.has(r.id)) say("needs an `id` of its own, such as th-north.");
+    seen.add(r?.id);
+    for (const k of ["name", "country", "about"]) if (typeof r?.[k] !== "string" || !r[k].trim()) say(`needs \`${k}\`.${k === "about" ? " Say there what is estimated, such as the shares." : ""}`);
+    if (r?.kind !== undefined && !["city", "park"].includes(r.kind)) say("`kind` is city or park.");
+    if (!(Array.isArray(r?.area) && r.area.length > 2 && r.area.every((p) => Array.isArray(p) && p.length === 2 && p.every(Number.isFinite)))) say("`area` is a list of [latitude, longitude] corners.");
+    if (!Array.isArray(r?.woods) || !r.woods.length) return say("`woods` lists its plants, as `woods` in place.json does.");
+    for (const m of checkWoods(r.woods)) say(m);
+    // Bare rock and scrub need a place's own photos, so only its own place.json can ask for them.
+    if (r.woods.some((w) => w.scrub || w.bare)) say("`scrub` and `bare` belong in a place's own `woods`.");
   });
   return wrong;
 }
@@ -63,16 +98,19 @@ async function greenAt(file, half) {
   return (x, y) => { const i = Math.floor(((x / 2 + half) / (2 * half)) * n), j = Math.floor(((half - y / 2) / (2 * half)) * n); if (i < 0 || j < 0 || i >= n || j >= n) return null; const k = (j * n + i) * 3, [r, g, b] = [data[k], data[k + 1], data[k + 2]]; return { green: g / Math.max(1, r, b), light: (r + g + b) / 3 }; };
 }
 
-/** Gives the woods of a place their own plants. Trees that already have a shape, from a survey or the map, stay as they are. Run it again after the trees are made again. */
-export async function plantWoods(folder, say = () => {}) {
-  const read = (n) => JSON.parse(readFileSync(join(folder, n), "utf8")), place = read("place.json"), scene = read("scene.json"), bytes = readFileSync(join(folder, "trees.bin"));
-  if (!place.woods) throw new Error(`${folder}/place.json has no \`woods\`.`);
-  const wrong = checkWoods(place.woods);
+/** Gives the woods of a place their own plants: those that `woods` in its place.json names, or else those of its region in regional-trees.json. Trees that already have a shape, from a survey, a list or the map, stay as they are.
+ * `npm run new` does this, after the trees that a place is known for. With `needed` false, a place without either is left alone. */
+export async function plantWoods(folder, say = () => {}, { needed = true } = {}) {
+  const read = (n) => JSON.parse(readFileSync(join(folder, n), "utf8")), place = read("place.json"), woods = woodsOf(place);
+  if (!woods) { if (needed) throw new Error(`${folder}/place.json has no \`woods\`, and no region in packages/opencities/src/regional-trees.json holds it.`); return null; }
+  const scene = read("scene.json"), bytes = readFileSync(join(folder, "trees.bin"));
+  if (!place.woods) say(`Its trees are those of ${regionOf(place).name}, from regional-trees.json.`);
+  const wrong = checkWoods(woods);
   if (wrong.length) throw new Error(wrong.join("\n"));
   const p = project(place.center), lie = scene.hills ? lieOf(scene.hills) : () => ({ high: 0, slope: 0, ridge: 0 }), counts = {};
   let rows = Array.from({ length: bytes.length / 6 }, (_, i) => [0, 2, 4].map((k) => bytes.readInt16LE(i * 6 + k)));
   const far = existsSync(join(folder, "beyond.webp")) && scene.beyond ? await greenAt(join(folder, "beyond.webp"), scene.beyond.half) : null;
-  for (const { mix, ridges, area, above = 0, slope = 0, scrub, bare } of place.woods) {
+  for (const { mix, ridges, area, above = 0, slope = 0, scrub, bare } of woods) {
     const ring = area?.map(([lat, lon]) => p.exact({ lat, lon })), here = (x, y) => (!ring || inside([x, y], ring)), before = rows.length;
     // Bare rock in the satellite's picture has no trees, or almost none.
     if (bare && far) rows = rows.filter(([x, y, n]) => shapeIn(n) !== USUAL || !here(x, y) || !(far(x, y)?.green < 1.03) || lie(x, y).slope < 0.2 || lie(x, y).high < above || lot(x, y, 77) < 0.12);
