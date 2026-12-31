@@ -1,6 +1,6 @@
 {"sources":["https://www.openstreetmap.org/copyright","https://davidmegginson.github.io/ourairports-data/runways.csv"],"read":"2026-12-31",
 "runways":[
-{"airport":"VTUK","record":239144,"ends":[[16.454999923706055,102.7760009765625],[16.478200912475586,102.79100036621094]],"width":45.11,"labels":["03","21"],"offsets":[149.96,149.96],"ways":["w28307632"]}
+{"airport":"VTUK","record":239144,"ends":[[16.4549881,102.7760171],[16.4779683,102.7913817]],"width":45.11,"labels":["03","21"],"offsets":[149.96,149.96],"ways":["w28307632"]}
 ],
 "taxiways":[
 {"id":"w28307638","points":[[16.469287,102.7860306],[16.4688111,102.7868107]]},

@@ -7,8 +7,8 @@ import sharp from "sharp";
 import * as THREE from "three";
 import { tileOf } from "../../packages/opencities/src/engine/grid.ts";
 import { siteModel } from "../../packages/opencities/src/builder/site-model.mjs";
-import { groundIn, wanted } from "../../packages/opencities/src/engine/world.ts";
-import { ACROSS, boxOf, CELLS, FULL, keyOf, PAD, SIMPLE, UNITS } from "../../packages/opencities/src/engine/world-format.mjs";
+import { groundIn, tileAirfield, wanted } from "../../packages/opencities/src/engine/world.ts";
+import { ACROSS, boxOf, CELLS, FULL, keyOf, SIMPLE, UNITS } from "../../packages/opencities/src/engine/world-format.mjs";
 import { headOf, heights, makeTiles, shares } from "../scripts/tiles.mjs";
 
 const work = mkdtempSync(join(tmpdir(), "opencities-world-")), M = 111320;
@@ -46,13 +46,31 @@ test("a runway crosses a tile edge with its paint on top on both sides", async (
   const airfield = [[0x525257, 4, -40000, -2000, 80000, 0, 0, 4000, -80000, 0],
     [0xffffff, 4, -40000, -50, 80000, 0, 0, 100, -80000, 0]];
   await make([await place("runway", [0.005, 0], { extra: { airfield } })], "airport");
-  const tiles = [...read("airport").values()].map(({ tile }) => tile.airfield).filter(Boolean);
+  const tiles = [...read("airport").values()].map(({ tile }) => tile).filter((tile) => tile.airfield);
   assert.equal(tiles.length, 2);
-  for (const layers of tiles) {
-    assert.deepEqual(layers.map((l) => l.color), ["#525257", "#ffffff"]);
-    const xs = (l) => l.rings[0].filter((_, i) => i % 2 === 0);
-    assert.deepEqual(xs(layers[0]), xs(layers[1]));
-    assert.ok(xs(layers[0]).some((x) => x === -PAD * UNITS || x === (1 + PAD) * UNITS));
+  for (const { airfield, h } of tiles) {
+    assert.deepEqual(airfield.map((l) => l[0]), [0x525257, 0xffffff]);
+    const span = [-400, 120, 960, 1100];
+    let up = 0;
+    const ground = groundIn(Float32Array.from(h, (d) => (up += d) / 10), ...span);
+    const mesh = tileAirfield(airfield, span, ground, {});
+    assert.ok(mesh.renderOrder > 5 && !mesh.material.depthWrite);
+    assert.doesNotMatch(mesh.material.fragmentShader, /uPhotoTile/);
+    mesh.updateMatrix();
+    const { index, attributes: { position, aPaint } } = mesh.geometry;
+    const at = (i) => new THREE.Vector3().fromBufferAttribute(position, index.getX(i)).applyMatrix4(mesh.matrix);
+    const edge = new Set();
+    for (let i = 0; i < index.count; i += 3) {
+      const a = at(i), center = a.clone().add(at(i + 1)).add(at(i + 2)).divideScalar(3);
+      assert.ok(Math.abs(center.y - ground(center.x, center.z) - 0.035) < 0.002);
+      for (const p of [a, at(i + 1), at(i + 2)]) {
+        assert.ok(p.x >= -400 && p.x <= 560);
+        if (p.x === -400 || p.x === 560) edge.add(aPaint.getX(index.getX(i)));
+      }
+    }
+    assert.deepEqual([...edge], [0x52 / 255, 1]);
+    mesh.geometry.dispose();
+    mesh.material.dispose();
   }
 });
 

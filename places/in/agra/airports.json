@@ -1,6 +1,6 @@
 {"sources":["https://www.openstreetmap.org/copyright","https://davidmegginson.github.io/ourairports-data/runways.csv"],"read":"2026-12-31",
 "runways":[
-{"airport":"VIAG","record":236745,"ends":[[27.14940071105957,77.95149993896484],[27.16659927368164,77.97139739990234]],"width":45.11,"labels":["05","23"],"offsets":[0,304.8],"ways":["w27462853"]},
+{"airport":"VIAG","record":236745,"ends":[[27.14940071105957,77.95149993896484],[27.16659927368164,77.97139739990234]],"width":45.11,"labels":["05","23"],"offsets":[0,304.8],"ways":["w27462853"],"pavedBeyond":[206.18,8.03]},
 {"airport":"VIAG","record":236746,"ends":[[27.16119956970215,77.95259857177734],[27.15399932861328,77.96910095214844]],"width":45.11,"labels":["12","30"],"offsets":[289.56,0],"ways":["w27462898"]}
 ],
 "taxiways":[

@@ -1,6 +1,6 @@
 {"sources":["https://www.openstreetmap.org/copyright","https://davidmegginson.github.io/ourairports-data/runways.csv"],"read":"2026-12-31",
 "runways":[
-{"airport":"KCPS","record":254773,"ends":[[38.5723991394043,-90.16850280761719],[38.577598571777344,-90.1613998413086]],"width":22.86,"labels":["05","23"],"offsets":[0,0],"ways":["w28704704"]},
+{"airport":"KCPS","record":254773,"ends":[[38.5723991394043,-90.16850280761719],[38.577598571777344,-90.1613998413086]],"width":22.86,"labels":["05","23"],"offsets":[0,0],"ways":["w28704704"],"pavedBeyond":[3.25,0]},
 {"airport":"KCPS","record":242030,"ends":[[38.573799,-90.158203],[38.566015,-90.142526]],"width":22.86,"labels":["12L","30R"],"offsets":[0,0],"ways":["w28704690"]},
 {"airport":"KCPS","record":242029,"ends":[[38.57400131,-90.1651001],[38.56380081,-90.14430237]],"width":45.72,"labels":["12R","30L"],"offsets":[0,0],"ways":["w28704639"]}
 ],

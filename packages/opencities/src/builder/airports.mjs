@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { metersIn } from "./gardens.mjs";
 import { METERS, project, simplify } from "./geo.mjs";
 import { getBytes, overpass, RECENT } from "./net.mjs";
+import { axis } from "./pavement.mjs";
 import { clipLine, join as chains } from "./shapes.mjs";
 
 export const AEROWAYS = 'way["aeroway"~"^(runway|taxiway|apron)$"]';
@@ -14,7 +15,12 @@ const designator = /^(0?[1-9]|[12]\d|3[0-6])[LRC]?$/;
 const feet = (v) => Math.round(Number(v) * 30.48) / 100;
 const point = (lat, lon) => lat && lon && Math.abs(+lat) <= 90 && Math.abs(+lon) <= 180 ? [+lat, +lon] : null;
 const distance = ([x, z], [u, v]) => Math.hypot(u - x, v - z);
+const meters = (p) => ([lat, lon]) => p.exact({ lat, lon }).map((v) => v / 2);
 const same = (p, q) => p[0] === q[0] && p[1] === q[1];
+
+// Buckingham Field 06/24: both sources say 122 m wide, on different alignments.
+// The FAA lists 23 m without endpoints (https://www.airnav.com/airport/FL59, 2026-12-31).
+const disputed = (id, width) => (id === 241068 || id === "w263080805") && width > 120;
 
 /** OurAirports CSV allows commas and doubled quotes inside a field. */
 export function records(text, columns) {
@@ -45,7 +51,7 @@ export async function airportCatalog() {
   }
   for (const [id, code, closed, surface, length, width, a, lat, lon, low, b, lat2, lon2, high] of await read("runways.csv", "id airport_ident closed surface length_ft width_ft le_ident le_latitude_deg le_longitude_deg le_displaced_threshold_ft he_ident he_latitude_deg he_longitude_deg he_displaced_threshold_ft")) {
     const airport = airports.get(code);
-    if (!airport || closed !== "0" || !paved.test(surface) || !designator.test(a) || !designator.test(b) || !(+id > 0 && +length > 0)) continue;
+    if (!airport || closed !== "0" || !paved.test(surface) || !designator.test(a) || !designator.test(b) || !(+id > 0 && +length > 0) || disputed(+id, feet(width))) continue;
     airport.runways.push({ id: +id, ends: [point(lat, lon), point(lat2, lon2)], labels: [a, b], offsets: [feet(low), feet(high)], width: feet(width), length: feet(length) });
   }
   return [...airports.values()];
@@ -77,8 +83,7 @@ export function airportBox({ center: [lat, lon], reach }) {
 
 /** Keep the source coordinates so a new height grid doesn't need new downloads. */
 export function airportsFrom(place, catalog, ways) {
-  const { center, reach } = place, p = project(center);
-  const local = ([lat, lon]) => p.exact({ lat, lon }).map((v) => v / 2);
+  const { center, reach } = place, local = meters(project(center));
   const [s, w, n, e] = airportBox(place);
   const here = ({ lat, lon }) => lat >= s && lat <= n && lon >= w && lon <= e;
   const runways = [], taxiways = [], aprons = [], lines = new Map();
@@ -100,9 +105,10 @@ export function airportsFrom(place, catalog, ways) {
     if (t.aeroway === "runway" && !closed && t.area !== "yes" && !t.highway) {
       const ref = (t.ref ?? "").toUpperCase().replaceAll(" ", "");
       // Some heliports map a landing pad as a runway, e.g. H1 in Scottsdale.
-      if (/^H\d+$/.test(ref)) continue;
+      const width = metersIn(t.width, [5, 150]);
+      if (/^H\d+$/.test(ref) || disputed(`w${id}`, width)) continue;
       if (!lines.has(ref)) lines.set(ref, []);
-      lines.get(ref).push({ id: `w${id}`, points, width: metersIn(t.width, [5, 150]), surface: t.surface });
+      lines.get(ref).push({ id: `w${id}`, points, width, surface: t.surface, displaced: t.runway === "displaced_threshold" });
     } else if (t.aeroway === "taxiway" || t.aeroway === "apron") {
       const simplified = simplify(points, 0.000004);
       if (closed && simplified.length >= 4 && (t.aeroway === "apron" || t.area === "yes")) aprons.push({ id: `w${id}`, points: simplified.slice(0, -1) });
@@ -110,31 +116,56 @@ export function airportsFrom(place, catalog, ways) {
     }
   }
   // A single strip can have several ways in either direction, especially at displaced thresholds.
-  for (const [ref, parts] of lines) for (const path of chains(parts.map((r) => r.points))) {
-    const ends = [path[0], path.at(-1)], [a, b] = ends.map(local), length = distance(a, b);
-    if (length < 60 || length > 7000 || simplify(path.map(local), 4).length !== 2 || !clipLine([a, b], reach).length) continue;
+  for (const [ref, parts] of lines) strip: for (const path of chains(parts.map((r) => r.points))) {
+    const ends = [path[0], path.at(-1)];
+    if (!clipLine(ends.map(local), reach).length) continue;
+    // Measure in the runway's frame so neighboring cities agree on the same strip.
+    const frame = project(ends[0]), at = meters(frame), [a, b] = ends.map(at), length = distance(a, b);
+    if (length < 60 || length > 7000 || simplify(path.map(at), 4).length !== 2) continue;
     const pieces = parts.filter((r) => path.some((q) => same(q, r.points[0])) && path.some((q) => same(q, r.points.at(-1))));
-    const ids = pieces.map((r) => r.id);
-    const labels = ref.split("/");
-    const match = runways.find((r) => {
-      const [u, v] = r.ends.map(local), span = distance(u, v);
+    const ids = pieces.map((r) => r.id), landing = pieces.filter((r) => !r.displaced), labels = ref.split("/");
+    for (const r of runways) {
+      const [u, v] = r.ends.map(at), catalogLine = axis(u, v), span = catalogLine.length;
       // Rounded catalog positions can fall just off the pavement. Only allow
       // that extra margin for the same designators, including the L/R suffix.
       const sameStrip = labels.length === 2 && r.labels.length === 2 && r.labels.every((l) => labels.some((v) => v.replace(/^0/, "") === l.replace(/^0/, "")));
       const margin = sameStrip ? Math.max(100, r.width / 2) : r.width / 2;
-      const along = ([x, y]) => ((x - u[0]) * (v[0] - u[0]) + (y - u[1]) * (v[1] - u[1])) / span;
-      if (Math.min(along(a), along(b)) >= span || Math.max(along(a), along(b)) <= 0) return false;
-      return [a, b].every(([x, y]) => Math.abs((x - u[0]) * (v[1] - u[1]) - (y - u[1]) * (v[0] - u[0])) < span * margin && Math.max(distance([x, y], u), distance([x, y], v)) < span + 500);
-    });
-    if (match) { (match.ways ??= []).push(...ids); continue; }
+      const along = [a, b].map((q) => catalogLine.along(...q));
+      const overlap = Math.min(span, Math.max(...along)) - Math.max(0, Math.min(...along));
+      const off = Math.max(...[a, b].map(([x, y]) => Math.abs((x - u[0]) * catalogLine.dz - (y - u[1]) * catalogLine.dx)));
+      if (overlap <= 0 || off >= margin || [a, b].some((q) => Math.max(distance(q, u), distance(q, v)) >= span + 500)) continue;
+      (r.ways ??= []).push(...ids);
+      // Only realign when the mapped centerline leaves the catalog pavement.
+      // A short fragment (sometimes just a threshold) can't establish the bearing.
+      if (r.record && landing.length && overlap >= span / 2 && off > r.width / 2) {
+        // Keep the catalog span and end order even if OSM stops at a threshold.
+        const line = axis(a, b), start = line.along(...u), end = line.along(...v);
+        const middle = (start + end) / 2, half = Math.sign(end - start) * span / 2;
+        r.ends = [middle - half, middle + half].map((d) => {
+          const { lat, lon } = frame.from(line.at(d).map((v) => v * 2));
+          return [+lat.toFixed(7), +lon.toFixed(7)];
+        });
+      }
+      // Taxiways can join mapped pavement beyond a published runway end.
+      // Carry only the asphalt that far, not the threshold or the markings.
+      if (r.record) {
+        const line = axis(...r.ends.map(at)), d = [a, b].map((q) => line.along(...q));
+        const beyond = [-Math.min(...d), Math.max(...d) - line.length].map((v, i) => Math.max(r.pavedBeyond?.[i] ?? 0, Math.round(v * 100) / 100));
+        if (beyond.some(Boolean)) r.pavedBeyond = beyond;
+      }
+      continue strip;
+    }
     const width = pieces.find((r) => r.width)?.width;
-    if (!width || !pieces.some((r) => r.surface)) continue;
+    if (!width || !landing.length || !pieces.some((r) => r.surface)) continue;
     if (labels.length === 2 && labels.every((v) => designator.test(v))) {
       // Use the numbers only to tell which end is which, never to rotate the strip.
       const bearing = Math.atan2(b[0] - a[0], b[1] - a[1]), angle = parseInt(labels[0]) * Math.PI / 18;
       if (Math.cos(angle - bearing) < 0) labels.reverse();
     } else labels.length = 0;
-    runways.push({ ways: ids, ends, width, labels, offsets: [0, 0] });
+    // The nearest ordinary segment starts where the displaced pieces end.
+    const thresholds = landing.flatMap((r) => [at(r.points[0]), at(r.points.at(-1))]);
+    const offsets = [a, b].map((end) => Math.round(100 * Math.min(...thresholds.map((q) => distance(end, q)))) / 100);
+    if (offsets[0] + offsets[1] < length) runways.push({ ways: ids, ends, width, labels, offsets });
   }
   if (!runways.length) return null;
   return { runways, taxiways, aprons };

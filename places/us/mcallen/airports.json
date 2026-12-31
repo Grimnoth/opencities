@@ -1,6 +1,6 @@
 {"sources":["https://www.openstreetmap.org/copyright","https://davidmegginson.github.io/ourairports-data/runways.csv"],"read":"2026-12-31",
 "runways":[
-{"airport":"KMFE","record":245349,"ends":[[26.182899,-98.2463],[26.167801,-98.232498]],"width":45.72,"labels":["14","32"],"offsets":[41.76,0],"ways":["w31531257","w785159916"]},
+{"airport":"KMFE","record":245349,"ends":[[26.182899,-98.2463],[26.167801,-98.232498]],"width":45.72,"labels":["14","32"],"offsets":[41.76,0],"ways":["w31531257","w785159916"],"pavedBeyond":[5.17,0]},
 {"airport":"KMFE","record":245350,"ends":[[26.1807003,-98.23570251],[26.17350006,-98.23699951]],"width":18.29,"labels":["18","36"],"offsets":[0,0],"ways":["w31531245"]}
 ],
 "taxiways":[

@@ -1,6 +1,6 @@
 {"sources":["https://www.openstreetmap.org/copyright","https://davidmegginson.github.io/ourairports-data/runways.csv"],"read":"2026-12-31",
 "runways":[
-{"airport":"KAPF","record":244830,"ends":[[26.146211,-81.782478],[26.159221,-81.768444]],"width":45.72,"labels":["05","23"],"offsets":[243.84,243.54],"ways":["w665622249","w665622253"]},
+{"airport":"KAPF","record":244830,"ends":[[26.146211,-81.782478],[26.159221,-81.768444]],"width":45.72,"labels":["05","23"],"offsets":[243.84,243.54],"ways":["w665622249","w665622253"],"pavedBeyond":[0.03,0]},
 {"airport":"KAPF","record":244831,"ends":[[26.1576004,-81.78029633],[26.14800072,-81.76930237]],"width":30.48,"labels":["14","32"],"offsets":[39.62,0],"ways":["w665622252","w665622255"]}
 ],
 "taxiways":[

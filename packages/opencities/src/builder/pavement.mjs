@@ -120,6 +120,7 @@ export function airportPaving(data, place, folds, forest) {
     const ends = r.ends.map(local), length = ends.length === 2 ? axis(...ends).length : 0;
     if (!(length >= 60 && length <= 7000 && Number.isFinite(r.width) && r.width >= 5 && r.width <= 150) || ![0, 2].includes(r.labels.length) ||
         !r.labels.every((v) => typeof v === "string" && /^(0?[1-9]|[12]\d|3[0-6])[LRC]?$/.test(v)) || r.offsets.length !== 2 ||
+        (r.pavedBeyond !== undefined && (!r.record || !r.ways?.length || !Array.isArray(r.pavedBeyond) || r.pavedBeyond.length !== 2 || !r.pavedBeyond.every((v) => Number.isFinite(v) && v >= 0 && v <= 500))) ||
         !r.offsets.every((v) => Number.isFinite(v) && v >= 0) || r.offsets[0] + r.offsets[1] >= length) throw new Error("Invalid runway");
     return { ...r, ends };
   });
@@ -136,9 +137,9 @@ export function airportPaving(data, place, folds, forest) {
     for (const t of ShapeUtils.triangulateShape(ring.map(([x, z]) => new Vector2(x, z)), [])) draw(t.map((i) => ring[i]), 0xa69f94);
   }
   for (const { line } of taxis) path(line, 0.3, (q) => draw(q, 0xe4be51));
-  for (const { ends, width } of runways) {
+  for (const { ends, width, pavedBeyond: [before, after] = [0, 0] } of runways) {
     const a = axis(...ends);
-    draw(corners(a, 0, a.length, -width / 2, width / 2), 0x525257);
+    draw(corners(a, -before, a.length + after, -width / 2, width / 2), 0x525257);
   }
   for (const r of runways) mark(r, draw);
   if (!layers.some(([ink]) => ink === 0x525257)) throw new Error("Missing runway pavement");

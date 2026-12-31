@@ -1,6 +1,6 @@
 {"sources":["https://www.openstreetmap.org/copyright","https://davidmegginson.github.io/ourairports-data/runways.csv"],"read":"2026-12-31",
 "runways":[
-{"airport":"KRXE","record":242533,"ends":[[43.83959961,-111.8040009],[43.82820129,-111.8059998]],"width":22.86,"labels":["17","35"],"offsets":[91.44,0],"ways":["w693936320","w1554038547"]}
+{"airport":"KRXE","record":242533,"ends":[[43.8396202,-111.8042479],[43.8282031,-111.8060285]],"width":22.86,"labels":["17","35"],"offsets":[91.44,0],"ways":["w693936320","w1554038547"],"pavedBeyond":[2.22,0.96]}
 ],
 "taxiways":[
 {"id":"w693936321","points":[[43.8325449,-111.8061089],[43.8284573,-111.8067524]]},

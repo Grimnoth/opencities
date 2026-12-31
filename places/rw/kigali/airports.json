@@ -1,6 +1,6 @@
 {"sources":["https://www.openstreetmap.org/copyright","https://davidmegginson.github.io/ourairports-data/runways.csv"],"read":"2026-12-31",
 "runways":[
-{"airport":"HRYR","record":238617,"ends":[[-1.96589994430542,30.123899459838867],[-1.9713499546051025,30.155000686645508]],"width":45.11,"labels":["10","28"],"offsets":[0,214.88],"ways":["w6130514","w1523596289"]}
+{"airport":"HRYR","record":238617,"ends":[[-1.96589994430542,30.123899459838867],[-1.9713499546051025,30.155000686645508]],"width":45.11,"labels":["10","28"],"offsets":[0,214.88],"ways":["w6130514","w1523596289"],"pavedBeyond":[4.88,0]}
 ],
 "taxiways":[
 {"id":"w378654653","points":[[-1.968741,30.1376211],[-1.9692201,30.1375422],[-1.9697822,30.1374399]]},

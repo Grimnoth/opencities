@@ -1,6 +1,6 @@
 {"sources":["https://www.openstreetmap.org/copyright","https://davidmegginson.github.io/ourairports-data/runways.csv"],"read":"2026-12-31",
 "runways":[
-{"airport":"VTSM","record":239161,"ends":[[9.557209968566895,100.06199645996094],[9.53866958618164,100.06300354003906]],"width":45.11,"labels":["17","35"],"offsets":[259.99,299.62],"ways":["w24083306"]}
+{"airport":"VTSM","record":239161,"ends":[[9.5571782,100.0615736],[9.5386977,100.0633878]],"width":45.11,"labels":["17","35"],"offsets":[259.99,299.62],"ways":["w24083306"],"pavedBeyond":[1.68,44.34]}
 ],
 "taxiways":[
 {"id":"w476939954","points":[[9.5518709,100.0629308],[9.5518118,100.0621004]]},

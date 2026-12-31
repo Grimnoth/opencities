@@ -1,7 +1,7 @@
 {"sources":["https://www.openstreetmap.org/copyright","https://davidmegginson.github.io/ourairports-data/runways.csv"],"read":"2026-12-31",
 "runways":[
 {"airport":"KPVU","record":245690,"ends":[[40.230213,-111.732444],[40.210701,-111.714996]],"width":45.72,"labels":["13","31"],"offsets":[0,0],"ways":["w665460628"]},
-{"airport":"KPVU","record":245691,"ends":[[40.226432,-111.720385],[40.208624,-111.725225]],"width":45.72,"labels":["18","36"],"offsets":[0,0],"ways":["w701671376"]}
+{"airport":"KPVU","record":245691,"ends":[[40.226432,-111.720385],[40.208624,-111.725225]],"width":45.72,"labels":["18","36"],"offsets":[0,0],"ways":["w701671376"],"pavedBeyond":[0,0.22]}
 ],
 "taxiways":[
 {"id":"w701671365","points":[[40.226696,-111.7267286],[40.2263475,-111.7208791],[40.2263418,-111.7208123],[40.2263176,-111.7206842],[40.2262374,-111.7204386]]},

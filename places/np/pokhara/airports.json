@@ -1,6 +1,6 @@
 {"sources":["https://www.openstreetmap.org/copyright","https://davidmegginson.github.io/ourairports-data/runways.csv"],"read":"2026-12-31",
 "runways":[
-{"airport":"VNPK","record":237993,"ends":[[28.19580078125,83.97740173339844],[28.205900192260742,83.98670196533203]],"width":30.48,"labels":["04","22"],"offsets":[0,106.68],"ways":["w83985283"]},
+{"airport":"VNPK","record":237993,"ends":[[28.196125,83.9769581],[28.2061302,83.9863885]],"width":30.48,"labels":["04","22"],"offsets":[0,106.68],"ways":["w83985283","w1218860911"],"pavedBeyond":[21.58,0]},
 {"ways":["w423103139"],"ends":[[28.1886398,84.0033917],[28.1796313,84.0247351]],"width":45,"labels":["12","30"],"offsets":[0,0]}
 ],
 "taxiways":[

@@ -1,7 +1,7 @@
 {"sources":["https://www.openstreetmap.org/copyright","https://davidmegginson.github.io/ourairports-data/runways.csv"],"read":"2026-12-31",
 "runways":[
-{"airport":"KNZY","record":242338,"ends":[[32.702333,-117.221278],[32.691416,-117.200596]],"width":60.96,"labels":["11","29"],"offsets":[0,0],"ways":["w30932664"]},
-{"airport":"KNZY","record":242339,"ends":[[32.710037,-117.211688],[32.688845,-117.218625]],"width":60.96,"labels":["18","36"],"offsets":[0,0],"ways":["w30932663"]},
+{"airport":"KNZY","record":242338,"ends":[[32.702333,-117.221278],[32.691416,-117.200596]],"width":60.96,"labels":["11","29"],"offsets":[0,0],"ways":["w30932664"],"pavedBeyond":[0,3.37]},
+{"airport":"KNZY","record":242339,"ends":[[32.710037,-117.211688],[32.688845,-117.218625]],"width":60.96,"labels":["18","36"],"offsets":[0,0],"ways":["w30932663"],"pavedBeyond":[0,3.17]},
 {"airport":"KSAN","record":244186,"ends":[[32.737129,-117.204371],[32.730004,-117.17499]],"width":60.96,"labels":["09","27"],"offsets":[304.8,550.47],"ways":["w625964913","w764018908","w1188185495","w1598893408"]}
 ],
 "taxiways":[

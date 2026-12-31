@@ -1,6 +1,6 @@
 {"sources":["https://www.openstreetmap.org/copyright","https://davidmegginson.github.io/ourairports-data/runways.csv"],"read":"2026-12-31",
 "runways":[
-{"airport":"WICC","record":236532,"ends":[[-6.89733,107.567001],[-6.90392,107.585999]],"width":45.11,"labels":["11","29"],"offsets":[0,0],"ways":["w478902774"]}
+{"airport":"WICC","record":236532,"ends":[[-6.89733,107.567001],[-6.90392,107.585999]],"width":45.11,"labels":["11","29"],"offsets":[0,0],"ways":["w478902774"],"pavedBeyond":[30.65,0]}
 ],
 "taxiways":[
 {"id":"w26584491","points":[[-6.8990256,107.5754814],[-6.8990848,107.5754042],[-6.8991044,107.5753657],[-6.8991164,107.5753231],[-6.8991161,107.5752879],[-6.8985257,107.573567]]},

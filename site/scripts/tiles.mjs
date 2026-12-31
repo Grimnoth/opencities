@@ -4,6 +4,7 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { paving } from "../../packages/opencities/src/builder/pavement.mjs";
 import { clipBox, clipPath } from "../../packages/opencities/src/builder/shapes.mjs";
 import { ownerOf } from "../../packages/opencities/src/engine/beside.ts";
 import { tileOf } from "../../packages/opencities/src/engine/grid.ts";
@@ -90,7 +91,7 @@ async function open(head, folder, place) {
       for (let k = 0; k < count; k++) ring.push([(x += patches[i++]) / 50, (y += patches[i++]) / 50]);
       shapes.push({ ring, box: spanOf(ring) });
     }
-    return { color: `#${rgb.toString(16).padStart(6, "0")}`, shapes };
+    return { rgb, shapes };
   });
   const trees = existsSync(join(folder, "trees.bin")) ? readFileSync(join(folder, "trees.bin")) : Buffer.alloc(0);
   return {
@@ -140,11 +141,6 @@ function painted(box, places, keep) {
   for (const { place, box: own } of shares(wide, places)) {
     const near = place.meters(own).map((v) => v * 2), to = stepsIn(box, place), ring = (r) => { const c = clipBox(r, near)?.map(to).filter((p, i, all) => { const q = all.at(i - 1); return p[0] !== q[0] || p[1] !== q[1]; }); return c && c.length > 2 ? c.flat() : null; };
     for (const k of FLAT) for (const f of place.flat[k]) if (cross(f.box, near) && !(keep && k !== "land" && f.size < keep.green / (k === "green" ? 1 : 3))) { const r = ring(f.ring); if (r) out[k].push(r); }
-    if (!keep) for (const { color, shapes } of place.airfield) {
-      const rings = [];
-      for (const f of shapes) if (cross(f.box, near)) { const r = ring(f.ring); if (r) rings.push(r); }
-      if (rings.length) (out.airfield ??= []).push({ color, rings });
-    }
     for (const r of place.roads) if (cross([r.box[0] - 1, r.box[1] - 1, r.box[2] + 1, r.box[3] + 1], near) && !(keep && r.wide < keep.road)) for (const c of clipPath(r.line, near)) out.roads.push([r.wide, ...c.flatMap(to)]);
     if (!keep) for (const t of place.things) if (t.kind === "s") { const r = ring(t.ring); if (r) out.stadiums.push(r); }
   }
@@ -166,8 +162,15 @@ export function fullTile(box, places, things) {
     if (t.place.known[t.id]) own.k[t.id] = t.place.known[t.id];
   }
   const decks = [], around = [], posts = [], trees = [];
+  // The tile has its own terrain triangles. Cut again in tile steps, without the photo's padding.
+  const { layers, paint } = paving({ half: 0, cell: UNITS / CELLS });
   for (const { place, box: own } of shares(box, places)) {
     const near = place.meters(own).map((v) => v * 2), to = stepsIn(box, place), more = [near[0] - 80, near[1] - 80, near[2] + 80, near[3] + 80];
+    for (const { rgb, shapes } of place.airfield) for (const f of shapes) {
+      if (!cross(f.box, near)) continue;
+      const ring = clipBox(f.ring, near);
+      if (ring) paint(ring.map(to).map(([x, y]) => [x, -y]), rgb);
+    }
     for (const d of place.decks) {
       if (!cross([d.box[0] - 1, d.box[1] - 1, d.box[2] + 1, d.box[3] + 1], more)) continue;
       const row = (c) => [d.wide, d.color, Number(d.bank), ...c.flatMap(to)];
@@ -179,7 +182,7 @@ export function fullTile(box, places, things) {
     for (const [x, y, ...r] of place.posts) if (holds(x, y)) posts.push([...to([x, y]), ...r]);
     for (let i = 0; i < place.trees.length; i += 3) if (holds(place.trees[i], place.trees[i + 1])) trees.push(...to([place.trees[i], place.trees[i + 1]]), place.trees[i + 2]);
   }
-  return { h: steps(heights(box, places)), ...painted(box, places), towns: [...towns.values()], decks, ...(around.length && { around }), posts, trees: Buffer.from(Int16Array.from(trees).buffer).toString("base64"), look: shares(box, places)[0].place.style };
+  return { h: steps(heights(box, places)), ...painted(box, places), ...(layers.length && { airfield: layers }), towns: [...towns.values()], decks, ...(around.length && { around }), posts, trees: Buffer.from(Int16Array.from(trees).buffer).toString("base64"), look: shares(box, places)[0].place.style };
 }
 const steps = (list) => list.map((v, i) => v - (i ? list[i - 1] : 0));
 

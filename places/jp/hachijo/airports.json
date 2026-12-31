@@ -1,6 +1,6 @@
 {"sources":["https://www.openstreetmap.org/copyright","https://davidmegginson.github.io/ourairports-data/runways.csv"],"read":"2026-12-31",
 "runways":[
-{"airport":"RJTH","record":237231,"ends":[[33.11199951171875,139.7760009765625],[33.11830139160156,139.79600524902344]],"width":45.11,"labels":["08","26"],"offsets":[0,0],"ways":["w321074378"]}
+{"airport":"RJTH","record":237231,"ends":[[33.11199951171875,139.7760009765625],[33.11830139160156,139.79600524902344]],"width":45.11,"labels":["08","26"],"offsets":[0,0],"ways":["w321074378"],"pavedBeyond":[72.47,51.19]}
 ],
 "taxiways":[
 {"id":"w437439709","points":[[33.1152026,139.7833381],[33.1144002,139.7836815]]},

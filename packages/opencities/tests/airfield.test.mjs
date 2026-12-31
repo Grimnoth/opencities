@@ -37,9 +37,56 @@ test("reversed OSM pieces match one strip, not its parallel neighbor, even with 
   const { runways } = airportsFrom(place, [airport], ways);
   assert.equal(runways.length, 2);
   assert.deepEqual(runways[0].ways, ["w1", "w2"]);
-  assert.deepEqual(runways[0].ends, strip.ends);
+  for (const end of runways[0].ends) {
+    const [north, east] = end.map((v) => v * METERS);
+    assert.ok(Math.abs(north - 0.75 * east - 40) < 0.02);
+  }
   assert.deepEqual(runways[1].labels, ["22L", "04R"]);
   assert.deepEqual(airportsFrom(place, [], ways.slice(0, 2)).runways[0].ends, [a, b]);
+});
+
+test("a reversed mapped axis keeps the catalog span, width and thresholds without stranding taxiways", () => {
+  const row = { ...strip, ends: [point(-500, 0), point(500, 0)], offsets: [0, 110] };
+  const junction = point(300, 65), ways = [
+    way(1, [point(390, 69.5), junction, point(-500, 25)], { width: "30" }),
+    way(2, [point(300, 160), junction], { aeroway: "taxiway" }),
+  ];
+  const { runways: [r], taxiways } = airportsFrom(place, [{ ...airport, runways: [row] }], ways);
+  assert.deepEqual([r.width, r.labels, r.offsets, r.record], [40, row.labels, [0, 110], row.id]);
+  const [[y, x], [v, u]] = r.ends.map((q) => q.map((n) => n * METERS));
+  assert.ok(x < 300 && u > 300 && Math.abs(Math.hypot(u - x, v - y) - 1000) < 0.02);
+  const [north, east] = taxiways[0].points.at(-1).map((n) => n * METERS);
+  assert.ok(Math.abs(y + (v - y) * (east - x) / (u - x) - north) < 0.02);
+});
+
+test("mapped pavement reaches taxiways past the catalog ends without moving runway markings", () => {
+  const row = { ...strip, ends: [point(-500, 0), point(500, 0)], offsets: [80, 0] };
+  const junction = point(-620, 0);
+  const data = airportsFrom(place, [{ ...airport, runways: [row] }], [
+    way(1, [point(530, 0), point(-500, 0), junction]),
+    way(2, [point(-620, 100), junction], { aeroway: "taxiway" }),
+  ]);
+  const { layers } = airportPaving(data, place);
+  const extent = (layer) => {
+    const g = airfieldGeometry([layer], () => 0);
+    g.computeBoundingBox();
+    return [g.boundingBox.min.x, g.boundingBox.max.x];
+  };
+  assert.deepEqual(extent(layers.at(-2)), [-620, 530]);
+  assert.deepEqual(extent(layers.at(-1)), [-500, 500]);
+  assert.deepEqual(data.runways[0].offsets, [80, 0]);
+  data.runways[0].pavedBeyond = [-10, 5000];
+  assert.throws(() => airportPaving(data, place), /Invalid runway/);
+});
+
+test("displaced pieces at either end follow the joined runway, not the way or ref order", () => {
+  const at = (d) => point(d, 0), displaced = { runway: "displaced_threshold" };
+  const ways = [way(1, [at(300), at(-400)]), way(2, [at(300), at(450)], displaced),
+    way(3, [at(500), at(450)], displaced), way(4, [at(-500), at(-400)], displaced)];
+  const [r] = airportsFrom(place, [], ways).runways;
+  assert.deepEqual(r.ends, [at(500), at(-500)]);
+  assert.deepEqual(r.offsets, [200, 100]);
+  assert.equal(airportsFrom(place, [], ways.slice(1, 3)), null);
 });
 
 test("runway segments beyond the map edge still locate the real end, but a path or a disused strip does not", () => {

@@ -1,8 +1,8 @@
 {"sources":["https://www.openstreetmap.org/copyright","https://davidmegginson.github.io/ourairports-data/runways.csv"],"read":"2026-12-31",
 "runways":[
-{"airport":"KSFO","record":240772,"ends":[[37.628742,-122.39341],[37.613538,-122.35716]],"width":60.96,"labels":["10L","28R"],"offsets":[0,91.44],"ways":["w22567191","w510551655"]},
-{"airport":"KSFO","record":240771,"ends":[[37.626298,-122.393124],[37.61172,-122.358367]],"width":60.96,"labels":["10R","28L"],"offsets":[0,91.44],"ways":["w23365560","w1333615088"]},
-{"airport":"KSFO","record":240770,"ends":[[37.607898,-122.38295],[37.626476,-122.37063]],"width":60.96,"labels":["1L","19R"],"offsets":[196.6,0],"ways":["w586154078","w1333615087"]},
+{"airport":"KSFO","record":240772,"ends":[[37.628742,-122.39341],[37.613538,-122.35716]],"width":60.96,"labels":["10L","28R"],"offsets":[0,91.44],"ways":["w22567191","w510551655"],"pavedBeyond":[0,3.42]},
+{"airport":"KSFO","record":240771,"ends":[[37.626298,-122.393124],[37.61172,-122.358367]],"width":60.96,"labels":["10R","28L"],"offsets":[0,91.44],"ways":["w23365560","w1333615088"],"pavedBeyond":[0,0.79]},
+{"airport":"KSFO","record":240770,"ends":[[37.607898,-122.38295],[37.626476,-122.37063]],"width":60.96,"labels":["1L","19R"],"offsets":[196.6,0],"ways":["w586154078","w1333615087"],"pavedBeyond":[9.44,3.01]},
 {"airport":"KSFO","record":240769,"ends":[[37.606333,-122.381061],[37.627346,-122.367124]],"width":60.96,"labels":["1R","19L"],"offsets":[170.69,0],"ways":["w586154075","w586154076"]},
 {"airport":"KSQL","record":239757,"ends":[[37.514528,-122.25256],[37.509198,-122.246527]],"width":22.86,"labels":["12","30"],"offsets":[0,0],"ways":["w23718797"]}
 ],

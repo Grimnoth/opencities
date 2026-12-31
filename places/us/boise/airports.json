@@ -1,7 +1,7 @@
 {"sources":["https://www.openstreetmap.org/copyright","https://davidmegginson.github.io/ourairports-data/runways.csv"],"read":"2026-12-31",
 "runways":[
-{"airport":"KBOI","record":241008,"ends":[[43.5702018737793,-116.23699951171875],[43.55860137939453,-116.2030029296875]],"width":45.72,"labels":["10L","28R"],"offsets":[0,0],"ways":["w103282547"]},
-{"airport":"KBOI","record":241007,"ends":[[43.570035,-116.242616],[43.558656,-116.209276]],"width":45.72,"labels":["10R","28L"],"offsets":[0,0],"ways":["w103282529"]}
+{"airport":"KBOI","record":241008,"ends":[[43.5702018737793,-116.23699951171875],[43.55860137939453,-116.2030029296875]],"width":45.72,"labels":["10L","28R"],"offsets":[0,0],"ways":["w103282547"],"pavedBeyond":[0,19.07]},
+{"airport":"KBOI","record":241007,"ends":[[43.570035,-116.242616],[43.558656,-116.209276]],"width":45.72,"labels":["10R","28L"],"offsets":[0,0],"ways":["w103282529"],"pavedBeyond":[0.85,0]}
 ],
 "taxiways":[
 {"id":"w103282525","points":[[43.5635667,-116.2254446],[43.5633201,-116.2256022]]},

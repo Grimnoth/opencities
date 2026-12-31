@@ -1,6 +1,6 @@
 {"sources":["https://www.openstreetmap.org/copyright","https://davidmegginson.github.io/ourairports-data/runways.csv"],"read":"2026-12-31",
 "runways":[
-{"airport":"VTUN","record":239169,"ends":[[14.928099632263184,102.06600189208984],[14.940799713134766,102.09100341796875]],"width":45.11,"labels":["06","24"],"offsets":[0,0],"ways":["w156365791"]}
+{"airport":"VTUN","record":239169,"ends":[[14.928099632263184,102.06600189208984],[14.940799713134766,102.09100341796875]],"width":45.11,"labels":["06","24"],"offsets":[0,0],"ways":["w156365791"],"pavedBeyond":[0,18.14]}
 ],
 "taxiways":[
 {"id":"w86025289","points":[[14.937716,102.0847916],[14.9357977,102.0858055]]},
