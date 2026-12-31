@@ -27,6 +27,7 @@ import { SACHSEN_PHOTO } from "./sachsen.mjs";
 import { paintLawns } from "./lawns.mjs";
 import { getBytes } from "./net.mjs";
 import { MILFORD, milfordPhoto, PHOTO } from "./newzealand.mjs";
+import { PUNALUR, PUNALUR_PHOTO, punalurPhoto } from "./punalur.mjs";
 import { MUNNAR, MUNNAR_PHOTO, munnarPhoto } from "./munnar.mjs";
 import { sentinelCredit, sentinelPhoto } from "./sentinel.mjs";
 import { NRW_PHOTO, nrwPaths } from "./nrw.mjs";
@@ -462,6 +463,8 @@ export const PHOTOS = {
     at: satellite(["S2A_MSIL2A_20181128T052141_R062_T43PFN_20201008T222022"], { range: "0,2600", gamma: 1.6 }),
     source: { name: "Contains modified Copernicus Sentinel data 2018", license: "Copernicus Sentinel data terms (free, full and open)", url: "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice" },
   },
+  // Only around Punalur and Thenmala in Kerala, for the forest hills and the lake.
+  punalur: { country: "in", area: PUNALUR, roads: { strength: 1 }, read: punalurPhoto, source: PUNALUR_PHOTO },
   // Only around Exmoor. June 23, 2020 had no clouds, the fields were green and the heather was dark. In a dry August the fields are brown.
   exmoor: {
     country: "gb", area: [51.0, -3.9, 51.3, -3.4],
