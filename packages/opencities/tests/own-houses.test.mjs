@@ -3,7 +3,8 @@ import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
-import { offStreets, addHouses, clearTrees, missing, roofsFrom, withHeights } from "../src/builder/houses.mjs";
+import { fileURLToPath } from "node:url";
+import { offStreets, addHouses, clearTrees, loadOf, missing, roofsFrom, withHeights } from "../src/builder/houses.mjs";
 import { listed, mappedOf } from "../src/builder/overture.mjs";
 import { buildScene } from "../src/builder/scene.mjs";
 
@@ -123,4 +124,10 @@ test("a house that a street runs through is left out", () => {
   const rows = [[1, 10, 0, 0, 20, 0, 20, 20, 0, 20], [0, 10, 40, 0, 60, 0, 60, 20, 40, 20], [0, 10, 200, 90, 230, 90, 230, 120, 200, 120]];
   assert.deepEqual(offStreets(rows, [[8, 50, -100, 50, 100], [2, 10, -100, 10, 100]]), [rows[0], rows[2]], "a path of 2 m may pass");
   assert.deepEqual(offStreets(rows, [[8, 0, 105, 400, 105]]), rows.slice(0, 2));
+});
+
+test("the share of its limits that a real map takes falls with its buildings", async () => {
+  const folder = fileURLToPath(new URL("../../../places/gb/aldershot/", import.meta.url)), scene = JSON.parse(readFileSync(join(folder, "scene.json"), "utf8"));
+  const all = await loadOf(folder, scene), fewer = await loadOf(folder, { ...scene, buildings: scene.buildings.slice(0, scene.filled) });
+  assert.ok(all < 1 && fewer > 0 && fewer < all, `${fewer} and ${all}`);
 });
