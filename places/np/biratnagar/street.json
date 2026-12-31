@@ -1,0 +1,2186 @@
+{
+  "source": "OpenStreetMap contributors",
+  "license": "ODbL",
+  "read": "2026-12-30",
+  "timeZone": "Asia/Kathmandu",
+  "raised": {},
+  "buried": [
+    "w519181038"
+  ],
+  "shops": [
+    {
+      "id": "n11559147569",
+      "name": "टीका ब्युटी पार्लर तथा कस्मेटिक",
+      "kind": "cosmetics",
+      "at": [
+        26.46474,
+        87.2863
+      ]
+    },
+    {
+      "id": "n11559313669",
+      "name": "रिदम इलेक्ट्रिक सप्लायर्स",
+      "kind": "electrical",
+      "at": [
+        26.46472,
+        87.2864
+      ]
+    },
+    {
+      "id": "n12120074643",
+      "name": "लक्ष्मी सनराइज बैंक",
+      "kind": "bank",
+      "at": [
+        26.49877,
+        87.28993
+      ],
+      "hours": "Su-Fr 10:00-15:00"
+    },
+    {
+      "id": "n12124473498",
+      "name": "बसिबियालो किराना पसल",
+      "kind": "general",
+      "at": [
+        26.49846,
+        87.29012
+      ]
+    },
+    {
+      "id": "n12124487117",
+      "name": "ताण्डव रेस्टुरेन्ट एण्ड बार",
+      "kind": "restaurant",
+      "at": [
+        26.49849,
+        87.28768
+      ]
+    },
+    {
+      "id": "n14432311801",
+      "name": "Red Mud Coffee (great for waiting)",
+      "kind": "cafe",
+      "at": [
+        26.48414,
+        87.26595
+      ]
+    },
+    {
+      "id": "n2590117371",
+      "name": "Himalayan Hall",
+      "kind": "cinema",
+      "at": [
+        26.45401,
+        87.27817
+      ]
+    },
+    {
+      "id": "n3134841928",
+      "name": "Raju Puchha",
+      "kind": "fast_food",
+      "at": [
+        26.45446,
+        87.28054
+      ]
+    },
+    {
+      "id": "n3134845229",
+      "name": "Shakya Shop",
+      "kind": "convenience",
+      "at": [
+        26.45337,
+        87.28564
+      ]
+    },
+    {
+      "id": "n3166431506",
+      "name": "Mahindra Auto Repair Shop",
+      "kind": "car_repair",
+      "at": [
+        26.47486,
+        87.27603
+      ]
+    },
+    {
+      "id": "n3316604578",
+      "name": "Biratnagar Milk Distribution",
+      "kind": "beverages",
+      "at": [
+        26.49933,
+        87.27938
+      ]
+    },
+    {
+      "id": "n3617576297",
+      "name": "Kiran Cake Parlour",
+      "kind": "bakery",
+      "at": [
+        26.4541,
+        87.27996
+      ],
+      "address": "Biratngar Main Road"
+    },
+    {
+      "id": "n3803000888",
+      "name": "Himalayan Bank",
+      "kind": "bank",
+      "at": [
+        26.46485,
+        87.28254
+      ]
+    },
+    {
+      "id": "n3803000889",
+      "name": "Nepal Investment Bank",
+      "kind": "bank",
+      "at": [
+        26.46418,
+        87.28276
+      ]
+    },
+    {
+      "id": "n4122381590",
+      "name": "Niraula Stationery",
+      "kind": "books",
+      "at": [
+        26.45129,
+        87.27494
+      ],
+      "address": "Buddha Bihar Marga",
+      "hours": "Su-Fr 08:00-17:00"
+    },
+    {
+      "id": "n4122381990",
+      "name": "Sugam Saccos",
+      "kind": "bank",
+      "at": [
+        26.4508,
+        87.27467
+      ],
+      "hours": "Su-Th 10:00-17:00; Fr 10:00-14:00"
+    },
+    {
+      "id": "n4137608990",
+      "name": "Annapurna Cable Rathi Group",
+      "kind": "electronics",
+      "at": [
+        26.46166,
+        87.29351
+      ],
+      "hours": "24/7"
+    },
+    {
+      "id": "n4143043992",
+      "name": "Devkota Hair Cutting",
+      "kind": "hairdresser",
+      "at": [
+        26.45832,
+        87.28684
+      ],
+      "hours": "We-Mo 06:00-20:00"
+    },
+    {
+      "id": "n4403934073",
+      "name": "Juti Dai Pasal",
+      "kind": "supermarket",
+      "at": [
+        26.45412,
+        87.26656
+      ]
+    },
+    {
+      "id": "n4497785090",
+      "name": "Nabil Bank",
+      "kind": "bank",
+      "at": [
+        26.4636,
+        87.28406
+      ]
+    },
+    {
+      "id": "n4582250892",
+      "name": "Saphal Banquet",
+      "kind": "restaurant",
+      "at": [
+        26.48429,
+        87.28494
+      ],
+      "cuisine": "burger;regional;sandwich;international;ice_cream;coffee_shop;noodles;pasta;donut;pizza;fish_and_chips;indian;thai;fish;breakfast;sausage;tea;local;chinese;kebab;barbecue",
+      "address": "177 Pokhariya-1, Main Road",
+      "website": "http://www.saphalbanquet.com.np/",
+      "hours": "Mo-Su 06:00-22:00"
+    },
+    {
+      "id": "n4629294392",
+      "name": "Nepal SBI Bank Ltd",
+      "kind": "bank",
+      "at": [
+        26.45433,
+        87.27905
+      ],
+      "address": "Biratngar Main Road",
+      "website": "https://nepalsbi.com.np/"
+    },
+    {
+      "id": "n4846800321",
+      "name": "Nepal SBI Bank, Bargachhi Branch, Biratnagar",
+      "kind": "bank",
+      "at": [
+        26.47332,
+        87.27652
+      ],
+      "address": "Balbhadra Highway"
+    },
+    {
+      "id": "n4914634023",
+      "name": "Nepal Rastriya Bank",
+      "kind": "bank",
+      "at": [
+        26.45896,
+        87.28929
+      ],
+      "address": "Ram Janaki Path",
+      "website": "https://www.nrb.org.np/",
+      "hours": "Su-Th 10:00-17:00; Fr 10:00-14:00"
+    },
+    {
+      "id": "n4914686724",
+      "name": "Rastriya Banijya Bank",
+      "kind": "bank",
+      "at": [
+        26.45848,
+        87.28628
+      ],
+      "address": "Rangeli Road",
+      "hours": "Su-Th 10:00-17:00; Fr 10:00-14:00"
+    },
+    {
+      "id": "n4914715722",
+      "name": "Eastern Regional Medical Store",
+      "kind": "pharmacy",
+      "at": [
+        26.45861,
+        87.28732
+      ],
+      "address": "Rangeli Road",
+      "hours": "Su-Th 10:00-17:00; Fr 09:00-15:00"
+    },
+    {
+      "id": "n4928184621",
+      "name": "Ausadhi Bewastha Bibhag",
+      "kind": "pharmacy",
+      "at": [
+        26.49592,
+        87.28289
+      ],
+      "hours": "Su-Fr 10:00-17:00"
+    },
+    {
+      "id": "n5043189527",
+      "name": "Pancha shakti",
+      "kind": "pharmacy",
+      "at": [
+        26.47238,
+        87.28259
+      ]
+    },
+    {
+      "id": "n6239074585",
+      "name": "Global IME Bank Ltd.",
+      "kind": "bank",
+      "at": [
+        26.45421,
+        87.27995
+      ]
+    },
+    {
+      "id": "n9118596829",
+      "name": "Ambika Emporium",
+      "kind": "clothes",
+      "at": [
+        26.45696,
+        87.28045
+      ]
+    },
+    {
+      "id": "n9393695219",
+      "name": "Agricultural Development Bank",
+      "kind": "bank",
+      "at": [
+        26.45295,
+        87.27563
+      ]
+    },
+    {
+      "id": "n9546999729",
+      "name": "Kiran Classic Bakery",
+      "kind": "bakery",
+      "at": [
+        26.45681,
+        87.28238
+      ],
+      "address": "Dadhiram Marg",
+      "website": "https://www.kiranbakery.com/",
+      "hours": "Su-Sa 07:00-21:00"
+    },
+    {
+      "id": "n9778438158",
+      "name": "United Finance Limited",
+      "kind": "bank",
+      "at": [
+        26.45715,
+        87.28051
+      ]
+    },
+    {
+      "id": "n9778438159",
+      "name": "Swastika Money Exchange Counter",
+      "kind": "bank",
+      "at": [
+        26.45633,
+        87.28361
+      ]
+    },
+    {
+      "id": "n9778438160",
+      "name": "Swabalamban Laghubitta Bittiya Sanstha Limited",
+      "kind": "bank",
+      "at": [
+        26.46845,
+        87.27842
+      ]
+    },
+    {
+      "id": "n9778438161",
+      "name": "Sunrise Bank Limited",
+      "kind": "bank",
+      "at": [
+        26.45784,
+        87.27933
+      ]
+    },
+    {
+      "id": "n9778438162",
+      "name": "Standard Chartered Bank Nepal Limited",
+      "kind": "bank",
+      "at": [
+        26.45451,
+        87.27736
+      ]
+    },
+    {
+      "id": "n9778438163",
+      "name": "Siddhartha Bank Limited",
+      "kind": "bank",
+      "at": [
+        26.45471,
+        87.27781
+      ]
+    },
+    {
+      "id": "n9778438164",
+      "name": "Siddhartha Bank Limited",
+      "kind": "bank",
+      "at": [
+        26.46003,
+        87.28136
+      ]
+    },
+    {
+      "id": "n9778438165",
+      "name": "Shrijana Finance Limited",
+      "kind": "bank",
+      "at": [
+        26.45807,
+        87.27914
+      ]
+    },
+    {
+      "id": "n9778438166",
+      "name": "Shrijana Finance Limited",
+      "kind": "bank",
+      "at": [
+        26.4871,
+        87.27681
+      ]
+    },
+    {
+      "id": "n9778438167",
+      "name": "Shreedhar Enterprises Money Transfer Remittance",
+      "kind": "bank",
+      "at": [
+        26.46214,
+        87.27796
+      ]
+    },
+    {
+      "id": "n9778438168",
+      "name": "Shree Investment & Finance Co. Limited",
+      "kind": "bank",
+      "at": [
+        26.45411,
+        87.27847
+      ]
+    },
+    {
+      "id": "n9778438169",
+      "name": "Saptakoshi Development Bank Limited",
+      "kind": "bank",
+      "at": [
+        26.45849,
+        87.28738
+      ]
+    },
+    {
+      "id": "n9778438170",
+      "name": "Saptakoshi Development Bank Limited",
+      "kind": "bank",
+      "at": [
+        26.46636,
+        87.27714
+      ]
+    },
+    {
+      "id": "n9778438171",
+      "name": "Saptakoshi Development Bank Limited",
+      "kind": "bank",
+      "at": [
+        26.45935,
+        87.28097
+      ]
+    },
+    {
+      "id": "n9778438172",
+      "name": "Sanima Bank Limited",
+      "kind": "bank",
+      "at": [
+        26.45789,
+        87.28003
+      ]
+    },
+    {
+      "id": "n9778438173",
+      "name": "Samrat Money Transfer",
+      "kind": "bank",
+      "at": [
+        26.45573,
+        87.28027
+      ]
+    },
+    {
+      "id": "n9778438174",
+      "name": "Ratna Money Transfer",
+      "kind": "bank",
+      "at": [
+        26.47099,
+        87.28451
+      ]
+    },
+    {
+      "id": "n9778438175",
+      "name": "Rastriya Banijya Bank",
+      "kind": "bank",
+      "at": [
+        26.45526,
+        87.27753
+      ]
+    },
+    {
+      "id": "n9778438177",
+      "name": "Rastriya Banijya Bank",
+      "kind": "bank",
+      "at": [
+        26.45548,
+        87.2802
+      ]
+    },
+    {
+      "id": "n9778438178",
+      "name": "Rastriya Banijya Bank",
+      "kind": "bank",
+      "at": [
+        26.47353,
+        87.27652
+      ]
+    },
+    {
+      "id": "n9778438180",
+      "name": "Prime Commercial Bank Limited",
+      "kind": "bank",
+      "at": [
+        26.4544,
+        87.27845
+      ]
+    },
+    {
+      "id": "n9778438181",
+      "name": "Prime Commercial Bank Limited",
+      "kind": "bank",
+      "at": [
+        26.48708,
+        87.27731
+      ]
+    },
+    {
+      "id": "n9778438182",
+      "name": "Prime Commercial Bank Limited",
+      "kind": "bank",
+      "at": [
+        26.46054,
+        87.28129
+      ]
+    },
+    {
+      "id": "n9778438183",
+      "name": "Prime Commercial Bank Limited",
+      "kind": "bank",
+      "at": [
+        26.45782,
+        87.27959
+      ]
+    },
+    {
+      "id": "n9778438184",
+      "name": "Prabhu Bank Limited",
+      "kind": "bank",
+      "at": [
+        26.45791,
+        87.28097
+      ]
+    },
+    {
+      "id": "n9778438185",
+      "name": "Om Sai Money Changer",
+      "kind": "bank",
+      "at": [
+        26.45902,
+        87.28841
+      ]
+    },
+    {
+      "id": "n9778438186",
+      "name": "NMB Bank Limited",
+      "kind": "bank",
+      "at": [
+        26.48684,
+        87.27801
+      ]
+    },
+    {
+      "id": "n9778438187",
+      "name": "NMB Bank Limited",
+      "kind": "bank",
+      "at": [
+        26.45777,
+        87.28138
+      ]
+    },
+    {
+      "id": "n9778438188",
+      "name": "Nirdhan Utthan Laghubitta Bittiya Sanstha Limited",
+      "kind": "bank",
+      "at": [
+        26.4772,
+        87.26931
+      ]
+    },
+    {
+      "id": "n9778438189",
+      "name": "NIC Asia Bank Limited",
+      "kind": "bank",
+      "at": [
+        26.44584,
+        87.27771
+      ]
+    },
+    {
+      "id": "n9778438191",
+      "name": "NIC Asia Bank Limited",
+      "kind": "bank",
+      "at": [
+        26.46019,
+        87.2919
+      ]
+    },
+    {
+      "id": "n9778438192",
+      "name": "NIC Asia Bank Limited",
+      "kind": "bank",
+      "at": [
+        26.49887,
+        87.29013
+      ]
+    },
+    {
+      "id": "n9778438193",
+      "name": "NIC Asia Bank Limited",
+      "kind": "bank",
+      "at": [
+        26.4601,
+        87.28109
+      ]
+    },
+    {
+      "id": "n9778438194",
+      "name": "NIC Asia Bank Limited",
+      "kind": "bank",
+      "at": [
+        26.46317,
+        87.28213
+      ]
+    },
+    {
+      "id": "n9778438195",
+      "name": "Nerude Laghubitta Bittiya Sanstha Limited",
+      "kind": "bank",
+      "at": [
+        26.47598,
+        87.27841
+      ]
+    },
+    {
+      "id": "n9778438196",
+      "name": "Nerude Laghubitta Bittiya Sanstha Limited",
+      "kind": "bank",
+      "at": [
+        26.47258,
+        87.27667
+      ]
+    },
+    {
+      "id": "n9778438197",
+      "name": "Nepal SBI Bank Limited",
+      "kind": "bank",
+      "at": [
+        26.45866,
+        87.28074
+      ]
+    },
+    {
+      "id": "n9778438198",
+      "name": "Nepal SBI Bank Limited",
+      "kind": "bank",
+      "at": [
+        26.45728,
+        87.28051
+      ]
+    },
+    {
+      "id": "n9778438199",
+      "name": "Nepal Credit And Commerce Bank Limited",
+      "kind": "bank",
+      "at": [
+        26.45909,
+        87.28079
+      ]
+    },
+    {
+      "id": "n9778438201",
+      "name": "Nepal Bank Limited",
+      "kind": "bank",
+      "at": [
+        26.46002,
+        87.28104
+      ]
+    },
+    {
+      "id": "n9778438202",
+      "name": "Nepal Bank Limited",
+      "kind": "bank",
+      "at": [
+        26.45436,
+        87.28181
+      ]
+    },
+    {
+      "id": "n9778438203",
+      "name": "Nepal Bangaladesh Bank Limited",
+      "kind": "bank",
+      "at": [
+        26.45783,
+        87.28193
+      ]
+    },
+    {
+      "id": "n9778438204",
+      "name": "Nadep Laghubitta Bittiya Sanstha Limited",
+      "kind": "bank",
+      "at": [
+        26.45441,
+        87.27567
+      ]
+    },
+    {
+      "id": "n9778438205",
+      "name": "Nabil Bank Limited",
+      "kind": "bank",
+      "at": [
+        26.45477,
+        87.27785
+      ]
+    },
+    {
+      "id": "n9778438206",
+      "name": "Nabil Bank Limited",
+      "kind": "bank",
+      "at": [
+        26.48757,
+        87.27737
+      ]
+    },
+    {
+      "id": "n9778438207",
+      "name": "Muktinath Bikas Bank Limited",
+      "kind": "bank",
+      "at": [
+        26.45881,
+        87.28065
+      ]
+    },
+    {
+      "id": "n9778438208",
+      "name": "Miteri Development Bank Limited",
+      "kind": "bank",
+      "at": [
+        26.46143,
+        87.28194
+      ]
+    },
+    {
+      "id": "n9778438209",
+      "name": "Meromicrofinance Laghubitta Bittiya Sanatha Ltd.",
+      "kind": "bank",
+      "at": [
+        26.44727,
+        87.27302
+      ]
+    },
+    {
+      "id": "n9778438210",
+      "name": "Mega Bank Nepal Limited",
+      "kind": "bank",
+      "at": [
+        26.45722,
+        87.27818
+      ]
+    },
+    {
+      "id": "n9778438211",
+      "name": "Mega Bank Nepal Limited",
+      "kind": "bank",
+      "at": [
+        26.45907,
+        87.28806
+      ]
+    },
+    {
+      "id": "n9778438212",
+      "name": "Mega Bank Nepal Limited",
+      "kind": "bank",
+      "at": [
+        26.45793,
+        87.28119
+      ]
+    },
+    {
+      "id": "n9778438213",
+      "name": "Manjushree Financial Institution Limited",
+      "kind": "bank",
+      "at": [
+        26.45433,
+        87.27739
+      ]
+    },
+    {
+      "id": "n9778438214",
+      "name": "Mahalaxmi Bikas Bank Limited",
+      "kind": "bank",
+      "at": [
+        26.46427,
+        87.28239
+      ]
+    },
+    {
+      "id": "n9778438215",
+      "name": "Machhapuchhre Bank Limited",
+      "kind": "bank",
+      "at": [
+        26.48623,
+        87.27753
+      ]
+    },
+    {
+      "id": "n9778438216",
+      "name": "Machhapuchhre Bank Limited",
+      "kind": "bank",
+      "at": [
+        26.45789,
+        87.27914
+      ],
+      "checked": "2026-02-28"
+    },
+    {
+      "id": "n9778459262",
+      "name": "Atmosphere by Select Society (Old Holyland School)",
+      "kind": "restaurant",
+      "at": [
+        26.44257,
+        87.27583
+      ]
+    },
+    {
+      "id": "n9778473117",
+      "name": "Lumbini Bikas Bank Limited",
+      "kind": "bank",
+      "at": [
+        26.45695,
+        87.2807
+      ]
+    },
+    {
+      "id": "n9778473118",
+      "name": "Laxmi Bank Limited",
+      "kind": "bank",
+      "at": [
+        26.47056,
+        87.28485
+      ]
+    },
+    {
+      "id": "n9778473119",
+      "name": "Laxmi Bank Limited",
+      "kind": "bank",
+      "at": [
+        26.45789,
+        87.27921
+      ]
+    },
+    {
+      "id": "n9778473120",
+      "name": "Kumari Bank Limited",
+      "kind": "bank",
+      "at": [
+        26.47187,
+        87.27628
+      ]
+    },
+    {
+      "id": "n9778473121",
+      "name": "Khalti, Imepay, Qpay & Esewa - Cash Point",
+      "kind": "bank",
+      "at": [
+        26.45162,
+        87.27461
+      ]
+    },
+    {
+      "id": "n9778473122",
+      "name": "Kamana Sewa Bikash Bank Limited",
+      "kind": "bank",
+      "at": [
+        26.45766,
+        87.27826
+      ]
+    },
+    {
+      "id": "n9778473123",
+      "name": "Jyoti Bikas Bank Limited",
+      "kind": "bank",
+      "at": [
+        26.45788,
+        87.28071
+      ]
+    },
+    {
+      "id": "n9778473124",
+      "name": "Jeevan Bikas Laghubitta Bittiya Sanstha Limited",
+      "kind": "bank",
+      "at": [
+        26.41983,
+        87.26642
+      ]
+    },
+    {
+      "id": "n9778473125",
+      "name": "Jeevan Bikas Laghubitta Bittiya Sanstha Limited",
+      "kind": "bank",
+      "at": [
+        26.47813,
+        87.27552
+      ]
+    },
+    {
+      "id": "n9778473126",
+      "name": "Ime Co-Operative Service Ltd.",
+      "kind": "bank",
+      "at": [
+        26.45496,
+        87.27733
+      ]
+    },
+    {
+      "id": "n9778473127",
+      "name": "Grameen Bikas Laghubitta Bittiya Sanstha Limited",
+      "kind": "bank",
+      "at": [
+        26.45707,
+        87.28139
+      ]
+    },
+    {
+      "id": "n9778473128",
+      "name": "Global Ime Bank Limited",
+      "kind": "bank",
+      "at": [
+        26.46845,
+        87.28539
+      ]
+    },
+    {
+      "id": "n9778473129",
+      "name": "Global Ime Bank Limited",
+      "kind": "bank",
+      "at": [
+        26.45427,
+        87.28004
+      ]
+    },
+    {
+      "id": "n9778473130",
+      "name": "Global Ime Bank Limited",
+      "kind": "bank",
+      "at": [
+        26.45778,
+        87.27945
+      ]
+    },
+    {
+      "id": "n9778473131",
+      "name": "Garima Bikas Bank Limited",
+      "kind": "bank",
+      "at": [
+        26.46022,
+        87.27838
+      ]
+    },
+    {
+      "id": "n9778473132",
+      "name": "Forward Microfinance Laghubitta Bittiya Sanstha Ltd.",
+      "kind": "bank",
+      "at": [
+        26.45225,
+        87.27557
+      ]
+    },
+    {
+      "id": "n9778473133",
+      "name": "Excel Development Bank Limited",
+      "kind": "bank",
+      "at": [
+        26.45939,
+        87.27842
+      ]
+    },
+    {
+      "id": "n9778473134",
+      "name": "Everest Bank Limited",
+      "kind": "bank",
+      "at": [
+        26.45919,
+        87.27787
+      ]
+    },
+    {
+      "id": "n9778473135",
+      "name": "Elina Money Transfer",
+      "kind": "bank",
+      "at": [
+        26.45441,
+        87.27783
+      ]
+    },
+    {
+      "id": "n9778473136",
+      "name": "Civil Bank Limited",
+      "kind": "bank",
+      "at": [
+        26.49769,
+        87.29025
+      ]
+    },
+    {
+      "id": "n9778473137",
+      "name": "Citizens Bank International Limited",
+      "kind": "bank",
+      "at": [
+        26.49968,
+        87.27773
+      ]
+    },
+    {
+      "id": "n9778473138",
+      "name": "Citizens Bank International Limited",
+      "kind": "bank",
+      "at": [
+        26.45761,
+        87.28255
+      ]
+    },
+    {
+      "id": "n9778473139",
+      "name": "Chhimek Laghubitta Bittiya Sanstha Limited",
+      "kind": "bank",
+      "at": [
+        26.45191,
+        87.27325
+      ]
+    },
+    {
+      "id": "n9778473140",
+      "name": "Century Commercial Bank Limited",
+      "kind": "bank",
+      "at": [
+        26.45454,
+        87.27781
+      ]
+    },
+    {
+      "id": "n9778473141",
+      "name": "Bishal Money Transfer",
+      "kind": "bank",
+      "at": [
+        26.45871,
+        87.28796
+      ]
+    },
+    {
+      "id": "n9778473142",
+      "name": "Bhabya Money Changer",
+      "kind": "bank",
+      "at": [
+        26.46,
+        87.28657
+      ]
+    },
+    {
+      "id": "n9778473143",
+      "name": "Bargachhi Money Transfer",
+      "kind": "bank",
+      "at": [
+        26.47275,
+        87.27667
+      ]
+    },
+    {
+      "id": "n9778473144",
+      "name": "Bank of Kathmandu Limited",
+      "kind": "bank",
+      "at": [
+        26.46084,
+        87.28171
+      ]
+    },
+    {
+      "id": "n9778473145",
+      "name": "Astalaxmi Enterprises Ime, City, Westernunion, Moneygram",
+      "kind": "bank",
+      "at": [
+        26.45787,
+        87.27814
+      ]
+    },
+    {
+      "id": "n9778473146",
+      "name": "Agriculture Development Bank",
+      "kind": "bank",
+      "at": [
+        26.48744,
+        87.27734
+      ]
+    },
+    {
+      "id": "n9778473147",
+      "name": "Agriculture Development Bank",
+      "kind": "bank",
+      "at": [
+        26.45469,
+        87.27854
+      ]
+    },
+    {
+      "id": "n9778473148",
+      "name": "Agriculture Development Bank",
+      "kind": "bank",
+      "at": [
+        26.46992,
+        87.28404
+      ]
+    },
+    {
+      "id": "n9793144437",
+      "name": "The Royal Zaika",
+      "kind": "restaurant",
+      "at": [
+        26.45614,
+        87.27939
+      ]
+    },
+    {
+      "id": "n9793144438",
+      "name": "Birat Biryani House",
+      "kind": "restaurant",
+      "at": [
+        26.45788,
+        87.28302
+      ]
+    },
+    {
+      "id": "n9793144439",
+      "name": "Dawat Biryani House",
+      "kind": "restaurant",
+      "at": [
+        26.45805,
+        87.28386
+      ]
+    },
+    {
+      "id": "n9793144440",
+      "name": "Aama's Backyard Lounge and Bar",
+      "kind": "restaurant",
+      "at": [
+        26.46065,
+        87.28218
+      ]
+    },
+    {
+      "id": "n9793144441",
+      "name": "Happily Baked",
+      "kind": "cafe",
+      "at": [
+        26.45984,
+        87.28118
+      ]
+    },
+    {
+      "id": "n9793144442",
+      "name": "Wakecup Coffee",
+      "kind": "cafe",
+      "at": [
+        26.45705,
+        87.28005
+      ]
+    },
+    {
+      "id": "n9793144443",
+      "name": "Shuva's Food Junction",
+      "kind": "restaurant",
+      "at": [
+        26.455,
+        87.28008
+      ]
+    },
+    {
+      "id": "n9793144444",
+      "name": "Arabian Fried Chicken",
+      "kind": "restaurant",
+      "at": [
+        26.45526,
+        87.28013
+      ]
+    },
+    {
+      "id": "n9793144445",
+      "name": "Mama Ko Chiya Ghar",
+      "kind": "cafe",
+      "at": [
+        26.45457,
+        87.28047
+      ]
+    },
+    {
+      "id": "n9793144446",
+      "name": "Rongo's Momo Hut",
+      "kind": "restaurant",
+      "at": [
+        26.45459,
+        87.28041
+      ]
+    },
+    {
+      "id": "n9793144447",
+      "name": "The Cake Point",
+      "kind": "cafe",
+      "at": [
+        26.45425,
+        87.27983
+      ]
+    },
+    {
+      "id": "n9793144448",
+      "name": "Kiran Cake Parlour",
+      "kind": "restaurant",
+      "at": [
+        26.45406,
+        87.27993
+      ]
+    },
+    {
+      "id": "n9793144449",
+      "name": "Royal Biryani House",
+      "kind": "restaurant",
+      "at": [
+        26.454,
+        87.27953
+      ]
+    },
+    {
+      "id": "n9793144450",
+      "name": "Ours Cafe Hut Food",
+      "kind": "restaurant",
+      "at": [
+        26.45142,
+        87.27929
+      ]
+    },
+    {
+      "id": "n9793144451",
+      "name": "Cafe Rolling Stone",
+      "kind": "restaurant",
+      "at": [
+        26.45287,
+        87.27946
+      ]
+    },
+    {
+      "id": "n9793144452",
+      "name": "Valentine's Bakery Café",
+      "kind": "restaurant",
+      "at": [
+        26.45311,
+        87.27975
+      ]
+    },
+    {
+      "id": "n9793144453",
+      "name": "U And Me Cafe",
+      "kind": "cafe",
+      "at": [
+        26.45311,
+        87.27954
+      ]
+    },
+    {
+      "id": "n9793144454",
+      "name": "Royal Kitchen",
+      "kind": "restaurant",
+      "at": [
+        26.4536,
+        87.27863
+      ]
+    },
+    {
+      "id": "n9793144455",
+      "name": "A-1 Geet Gazal",
+      "kind": "restaurant",
+      "at": [
+        26.45628,
+        87.27791
+      ]
+    },
+    {
+      "id": "n9793144456",
+      "name": "Hotel and Restaurant Dolphin Geet Gazal",
+      "kind": "restaurant",
+      "at": [
+        26.45629,
+        87.27757
+      ]
+    },
+    {
+      "id": "n9793144457",
+      "name": "Hotel and Restaurant 100% Family Restaurant",
+      "kind": "restaurant",
+      "at": [
+        26.45711,
+        87.27784
+      ]
+    },
+    {
+      "id": "n9793144458",
+      "name": "Fatafat Fast Food",
+      "kind": "cafe",
+      "at": [
+        26.45783,
+        87.27919
+      ],
+      "checked": "2026-02-28"
+    },
+    {
+      "id": "n9793144459",
+      "name": "Chhahari Fastfood And Restaurant",
+      "kind": "restaurant",
+      "at": [
+        26.4581,
+        87.2792
+      ]
+    },
+    {
+      "id": "n9793144460",
+      "name": "Sarangi Fast Food Restaurant",
+      "kind": "restaurant",
+      "at": [
+        26.4581,
+        87.28288
+      ]
+    },
+    {
+      "id": "n9793144461",
+      "name": "Cafe Grill To Chill Restaurant, Cocktails Bar & Lounge",
+      "kind": "restaurant",
+      "at": [
+        26.45779,
+        87.27996
+      ]
+    },
+    {
+      "id": "n9793144462",
+      "name": "Unique Sweets & Snacks",
+      "kind": "cafe",
+      "at": [
+        26.4579,
+        87.28022
+      ]
+    },
+    {
+      "id": "n9793144463",
+      "name": "Laziz Pizza Biratnagar",
+      "kind": "restaurant",
+      "at": [
+        26.45804,
+        87.28038
+      ]
+    },
+    {
+      "id": "n9793144464",
+      "name": "Angan Sweets & Vegetarian Family Restaurant",
+      "kind": "restaurant",
+      "at": [
+        26.45922,
+        87.28111
+      ]
+    },
+    {
+      "id": "n9793144465",
+      "name": "Paarijat Fast Food",
+      "kind": "cafe",
+      "at": [
+        26.46113,
+        87.27678
+      ]
+    },
+    {
+      "id": "n9793144466",
+      "name": "Red Roof Kitchen",
+      "kind": "restaurant",
+      "at": [
+        26.46323,
+        87.2777
+      ]
+    },
+    {
+      "id": "n9793144467",
+      "name": "619 Cafe with Stick Food",
+      "kind": "cafe",
+      "at": [
+        26.46428,
+        87.27625
+      ]
+    },
+    {
+      "id": "n9793144468",
+      "name": "Mandala Lounge And Bar",
+      "kind": "restaurant",
+      "at": [
+        26.46704,
+        87.277
+      ]
+    },
+    {
+      "id": "n9793144469",
+      "name": "Pork House",
+      "kind": "restaurant",
+      "at": [
+        26.46707,
+        87.27711
+      ]
+    },
+    {
+      "id": "n9793144470",
+      "name": "Admire Cafe",
+      "kind": "cafe",
+      "at": [
+        26.46935,
+        87.27637
+      ]
+    },
+    {
+      "id": "n9793144471",
+      "name": "Hamro Ramro Hotel and Restaurant & Sekuwa Ghar",
+      "kind": "restaurant",
+      "at": [
+        26.47095,
+        87.27648
+      ]
+    },
+    {
+      "id": "n9793144472",
+      "name": "Hungry Bite Restaurant",
+      "kind": "restaurant",
+      "at": [
+        26.47199,
+        87.27642
+      ]
+    },
+    {
+      "id": "n9793144473",
+      "name": "Circle Sekuwa Ghar",
+      "kind": "restaurant",
+      "at": [
+        26.47413,
+        87.27591
+      ]
+    },
+    {
+      "id": "n9793144474",
+      "name": "C8 Fast Food & Motel",
+      "kind": "restaurant",
+      "at": [
+        26.47409,
+        87.27681
+      ]
+    },
+    {
+      "id": "n9793144475",
+      "name": "Food Durbar Restaurant & Bar",
+      "kind": "restaurant",
+      "at": [
+        26.48072,
+        87.27708
+      ]
+    },
+    {
+      "id": "n9793144476",
+      "name": "Pizfire Pizza",
+      "kind": "restaurant",
+      "at": [
+        26.48154,
+        87.27712
+      ]
+    },
+    {
+      "id": "n9793144477",
+      "name": "Happy Hour Restaurant And Bar",
+      "kind": "restaurant",
+      "at": [
+        26.48211,
+        87.27685
+      ]
+    },
+    {
+      "id": "n9793144478",
+      "name": "Feel Good Bar & Grill",
+      "kind": "restaurant",
+      "at": [
+        26.48469,
+        87.27751
+      ]
+    },
+    {
+      "id": "n9793144479",
+      "name": "Treat Up Restaurant & Bar",
+      "kind": "restaurant",
+      "at": [
+        26.48495,
+        87.27632
+      ]
+    },
+    {
+      "id": "n9793144480",
+      "name": "Olive Cafe",
+      "kind": "cafe",
+      "at": [
+        26.48527,
+        87.27624
+      ]
+    },
+    {
+      "id": "n9793144481",
+      "name": "Chiya Station",
+      "kind": "cafe",
+      "at": [
+        26.48524,
+        87.2718
+      ]
+    },
+    {
+      "id": "n9793144482",
+      "name": "Purple Haze Restro & Garden",
+      "kind": "restaurant",
+      "at": [
+        26.48571,
+        87.27057
+      ]
+    },
+    {
+      "id": "n9793144483",
+      "name": "Milan Hotel and Restaurant",
+      "kind": "restaurant",
+      "at": [
+        26.49164,
+        87.27859
+      ]
+    },
+    {
+      "id": "n9793144484",
+      "name": "Hotel Red Panda and Restaurant",
+      "kind": "restaurant",
+      "at": [
+        26.47935,
+        87.27685
+      ]
+    },
+    {
+      "id": "n9793144485",
+      "name": "Kush garden कुश गार्डेन",
+      "kind": "restaurant",
+      "at": [
+        26.48547,
+        87.27223
+      ]
+    },
+    {
+      "id": "n9793144486",
+      "name": "Hotel Kutwal and Restaurant",
+      "kind": "restaurant",
+      "at": [
+        26.48515,
+        87.27555
+      ]
+    },
+    {
+      "id": "n9793144487",
+      "name": "Hotel Kopila and Restaurant",
+      "kind": "restaurant",
+      "at": [
+        26.48714,
+        87.27545
+      ]
+    },
+    {
+      "id": "n9793144488",
+      "name": "Hotel Durbar and Restaurant",
+      "kind": "restaurant",
+      "at": [
+        26.48854,
+        87.27235
+      ]
+    },
+    {
+      "id": "n9793144489",
+      "name": "Hotel Moon and Restaurant",
+      "kind": "restaurant",
+      "at": [
+        26.44825,
+        87.27846
+      ]
+    },
+    {
+      "id": "n9793144493",
+      "name": "Koshi Guest House and Restaurant",
+      "kind": "restaurant",
+      "at": [
+        26.4252,
+        87.27163
+      ]
+    },
+    {
+      "id": "n9793144494",
+      "name": "Krishna Hotel and Restaurant And Lodge",
+      "kind": "restaurant",
+      "at": [
+        26.42486,
+        87.27236
+      ]
+    },
+    {
+      "id": "n9793144495",
+      "name": "Makalu Guest House and Restaurant",
+      "kind": "restaurant",
+      "at": [
+        26.42446,
+        87.27198
+      ]
+    },
+    {
+      "id": "n9793144496",
+      "name": "Krishna Guest House and Restaurant",
+      "kind": "restaurant",
+      "at": [
+        26.42425,
+        87.27294
+      ]
+    },
+    {
+      "id": "n9793144497",
+      "name": "Shyam Guest House and Restaurant",
+      "kind": "restaurant",
+      "at": [
+        26.4243,
+        87.27277
+      ]
+    },
+    {
+      "id": "n9793144498",
+      "name": "Hotel Chinari and Restaurant",
+      "kind": "restaurant",
+      "at": [
+        26.44724,
+        87.27674
+      ]
+    },
+    {
+      "id": "n9793144499",
+      "name": "Hotel Panas and Restaurant",
+      "kind": "restaurant",
+      "at": [
+        26.44679,
+        87.27685
+      ]
+    },
+    {
+      "id": "n9793144500",
+      "name": "New Dragon Guest House and Restaurant",
+      "kind": "restaurant",
+      "at": [
+        26.44619,
+        87.27765
+      ]
+    },
+    {
+      "id": "n9793144501",
+      "name": "Chadani Lodge and Restaurant",
+      "kind": "restaurant",
+      "at": [
+        26.45292,
+        87.27848
+      ]
+    },
+    {
+      "id": "n9793144502",
+      "name": "Pabitra Guest House and Restaurant",
+      "kind": "restaurant",
+      "at": [
+        26.4531,
+        87.27866
+      ]
+    },
+    {
+      "id": "n9793144503",
+      "name": "Metro Guest House and Restaurant",
+      "kind": "restaurant",
+      "at": [
+        26.45473,
+        87.28073
+      ]
+    },
+    {
+      "id": "n9793144504",
+      "name": "Hotel Shuva and Restaurant",
+      "kind": "restaurant",
+      "at": [
+        26.45459,
+        87.28074
+      ]
+    },
+    {
+      "id": "n9793144505",
+      "name": "Nepali Vansha Ghar And Lodge",
+      "kind": "restaurant",
+      "at": [
+        26.45354,
+        87.28442
+      ]
+    },
+    {
+      "id": "n9793144506",
+      "name": "N.B.G Guest House and Restaurant",
+      "kind": "restaurant",
+      "at": [
+        26.45363,
+        87.28347
+      ]
+    },
+    {
+      "id": "n9793144507",
+      "name": "Banglamukhi Guest House and Restaurant",
+      "kind": "restaurant",
+      "at": [
+        26.45253,
+        87.28401
+      ]
+    },
+    {
+      "id": "n9793144508",
+      "name": "Shree Guest House and Restaurant",
+      "kind": "restaurant",
+      "at": [
+        26.45268,
+        87.28406
+      ]
+    },
+    {
+      "id": "n9793144509",
+      "name": "Koshi Guest House and Restaurant",
+      "kind": "restaurant",
+      "at": [
+        26.45898,
+        87.28441
+      ]
+    },
+    {
+      "id": "n9793144510",
+      "name": "Hotel Inn and Restaurant",
+      "kind": "restaurant",
+      "at": [
+        26.44431,
+        87.27751
+      ]
+    },
+    {
+      "id": "n9793144511",
+      "name": "Hotel Mero Nepal and Restaurant",
+      "kind": "restaurant",
+      "at": [
+        26.45068,
+        87.27418
+      ]
+    },
+    {
+      "id": "n9793144512",
+      "name": "Smriti Hotel and Restaurant",
+      "kind": "restaurant",
+      "at": [
+        26.45109,
+        87.27645
+      ]
+    },
+    {
+      "id": "n9793144513",
+      "name": "Sagarmatha Hotel and Restaurant",
+      "kind": "restaurant",
+      "at": [
+        26.45114,
+        87.277
+      ]
+    },
+    {
+      "id": "n9793144514",
+      "name": "Metro City Hotel Restaurant and Bar",
+      "kind": "restaurant",
+      "at": [
+        26.45154,
+        87.27655
+      ]
+    },
+    {
+      "id": "n9793144515",
+      "name": "Hotel Geetanjali and Restaurant",
+      "kind": "restaurant",
+      "at": [
+        26.45163,
+        87.27616
+      ]
+    },
+    {
+      "id": "n9793144516",
+      "name": "Janpath Guest House and Restaurant",
+      "kind": "restaurant",
+      "at": [
+        26.45121,
+        87.27547
+      ]
+    },
+    {
+      "id": "n9793147817",
+      "name": "Dharan Hotel and Restaurant",
+      "kind": "restaurant",
+      "at": [
+        26.45109,
+        87.27565
+      ]
+    },
+    {
+      "id": "n9793147818",
+      "name": "Satkar Guest House and Restaurant",
+      "kind": "restaurant",
+      "at": [
+        26.45065,
+        87.27493
+      ]
+    },
+    {
+      "id": "n9793147820",
+      "name": "Bikash Hotel and Restaurant",
+      "kind": "restaurant",
+      "at": [
+        26.45021,
+        87.27504
+      ]
+    },
+    {
+      "id": "n9793147823",
+      "name": "Dhankuta Lodge and Restaurant",
+      "kind": "restaurant",
+      "at": [
+        26.4506,
+        87.27691
+      ]
+    },
+    {
+      "id": "n9793147824",
+      "name": "Hotel Atithi and Restaurant",
+      "kind": "restaurant",
+      "at": [
+        26.44992,
+        87.27674
+      ]
+    },
+    {
+      "id": "n9793147826",
+      "name": "Hotel Pal Inn and Restaurant",
+      "kind": "restaurant",
+      "at": [
+        26.4513,
+        87.275
+      ]
+    },
+    {
+      "id": "n9793147827",
+      "name": "Hotel Manasalu Inn and Restaurant",
+      "kind": "restaurant",
+      "at": [
+        26.47612,
+        87.27599
+      ]
+    },
+    {
+      "id": "n9793147828",
+      "name": "Hotel Mantraa Inn and Restaurant",
+      "kind": "restaurant",
+      "at": [
+        26.4503,
+        87.27456
+      ]
+    },
+    {
+      "id": "n9793147829",
+      "name": "Anzel Hotel and Restaurant",
+      "kind": "restaurant",
+      "at": [
+        26.46669,
+        87.27807
+      ]
+    },
+    {
+      "id": "n9793147830",
+      "name": "Hotel and Restaurant Sova's Inn",
+      "kind": "restaurant",
+      "at": [
+        26.46061,
+        87.28188
+      ]
+    },
+    {
+      "id": "n9793147831",
+      "name": "Hotel Asiatique and Restaurant Pvt. Ltd",
+      "kind": "restaurant",
+      "at": [
+        26.48514,
+        87.2737
+      ]
+    },
+    {
+      "id": "n9793147832",
+      "name": "Hotel Pacific and Restaurant",
+      "kind": "restaurant",
+      "at": [
+        26.44617,
+        87.27679
+      ]
+    },
+    {
+      "id": "n9793147833",
+      "name": "Mahendra Hotel and Restaurant",
+      "kind": "restaurant",
+      "at": [
+        26.44802,
+        87.27739
+      ]
+    },
+    {
+      "id": "n9793147834",
+      "name": "Sumeru Hotel and Restaurant",
+      "kind": "restaurant",
+      "at": [
+        26.45249,
+        87.27179
+      ]
+    },
+    {
+      "id": "n9793147835",
+      "name": "Hotel Everest and Restaurant",
+      "kind": "restaurant",
+      "at": [
+        26.45034,
+        87.2744
+      ]
+    },
+    {
+      "id": "n9793147836",
+      "name": "Hotel Panchali and Restaurant",
+      "kind": "restaurant",
+      "at": [
+        26.44973,
+        87.27453
+      ]
+    },
+    {
+      "id": "n9793147837",
+      "name": "Hotel Shree Krishna and Restaurant",
+      "kind": "restaurant",
+      "at": [
+        26.44936,
+        87.27446
+      ]
+    },
+    {
+      "id": "n9793147838",
+      "name": "Hotel Swagatam and Restaurant",
+      "kind": "restaurant",
+      "at": [
+        26.44502,
+        87.27815
+      ]
+    },
+    {
+      "id": "n9793147839",
+      "name": "Hotel Eastern Star and Restaurant",
+      "kind": "restaurant",
+      "at": [
+        26.44458,
+        87.27615
+      ],
+      "address": "रोडशेष"
+    },
+    {
+      "id": "n9793147840",
+      "name": "Hotel Harrison Palace and Restaurant",
+      "kind": "restaurant",
+      "at": [
+        26.46754,
+        87.28693
+      ]
+    },
+    {
+      "id": "n9793147841",
+      "name": "Big Hotel and Restaurant",
+      "kind": "restaurant",
+      "at": [
+        26.44747,
+        87.27712
+      ]
+    },
+    {
+      "id": "n9793147842",
+      "name": "Dibya Ratna Hotel and Restaurant",
+      "kind": "restaurant",
+      "at": [
+        26.45983,
+        87.29423
+      ]
+    },
+    {
+      "id": "n9793147843",
+      "name": "Ratna Hotel and Restaurant",
+      "kind": "restaurant",
+      "at": [
+        26.45022,
+        87.27604
+      ]
+    },
+    {
+      "id": "n9794258916",
+      "name": "cereals and tubers",
+      "kind": "food_court",
+      "at": [
+        26.44893,
+        87.27982
+      ]
+    },
+    {
+      "id": "n9794285029",
+      "name": "cereals and tubers",
+      "kind": "food_court",
+      "at": [
+        26.4578,
+        87.282
+      ]
+    },
+    {
+      "id": "n9801065366",
+      "name": "BOK, Biratchowk Branch",
+      "kind": "bank",
+      "at": [
+        26.45406,
+        87.27762
+      ]
+    },
+    {
+      "id": "n9801065404",
+      "name": "Gurans, Corporate Office",
+      "kind": "bank",
+      "at": [
+        26.50061,
+        87.29053
+      ]
+    },
+    {
+      "id": "n9801065405",
+      "name": "Gurans, Puspalal Chowk Branch",
+      "kind": "bank",
+      "at": [
+        26.50018,
+        87.29116
+      ]
+    },
+    {
+      "id": "w1018451134",
+      "name": "Hamro Bhanja Ghar Restaurant",
+      "kind": "restaurant",
+      "at": [
+        26.45073,
+        87.27604
+      ]
+    },
+    {
+      "id": "w1117542942",
+      "name": "Yours Cafe",
+      "kind": "cafe",
+      "at": [
+        26.44536,
+        87.27788
+      ]
+    },
+    {
+      "id": "w1236560204",
+      "name": "WakeUp Cafe",
+      "kind": "cafe",
+      "at": [
+        26.47061,
+        87.28534
+      ]
+    },
+    {
+      "id": "w1236560205",
+      "name": "City Cinema",
+      "kind": "cinema",
+      "at": [
+        26.47069,
+        87.28574
+      ]
+    },
+    {
+      "id": "w1531718079",
+      "name": "Nanglo",
+      "kind": "cafe",
+      "at": [
+        26.46833,
+        87.28361
+      ]
+    },
+    {
+      "id": "w1553820632",
+      "name": "Lake View Restro and Bar",
+      "kind": "restaurant",
+      "at": [
+        26.44891,
+        87.27642
+      ]
+    },
+    {
+      "id": "w1554293676",
+      "name": "Manhendra Morang Canteen",
+      "kind": "fast_food",
+      "at": [
+        26.44615,
+        87.27546
+      ]
+    },
+    {
+      "id": "w1597869809",
+      "name": "FUZIOन",
+      "kind": "restaurant",
+      "at": [
+        26.4987,
+        87.2882
+      ],
+      "cuisine": "tea;coffee_shop;nepalese",
+      "address": "Pushpa Marg"
+    },
+    {
+      "id": "w1597906392",
+      "name": "Select Society (Old Holyland School)",
+      "kind": "restaurant",
+      "at": [
+        26.44264,
+        87.27589
+      ]
+    },
+    {
+      "id": "w409879995",
+      "name": "Rebant Smart Home Automation",
+      "kind": "yes",
+      "at": [
+        26.44827,
+        87.27626
+      ]
+    },
+    {
+      "id": "w517072806",
+      "name": "Siddhartha Bank",
+      "kind": "bank",
+      "at": [
+        26.48673,
+        87.27729
+      ]
+    },
+    {
+      "id": "w517077560",
+      "name": "Everest Bank",
+      "kind": "bank",
+      "at": [
+        26.48577,
+        87.27714
+      ]
+    },
+    {
+      "id": "w521209528",
+      "name": "Maya Boutique",
+      "kind": "clothes",
+      "at": [
+        26.45352,
+        87.28299
+      ],
+      "address": "Opposite of City Palace Hotel & Resort Jahada Marg",
+      "hours": "sunrise-sunset"
+    }
+  ]
+}

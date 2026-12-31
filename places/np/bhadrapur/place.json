@@ -1,0 +1,113 @@
+{
+  "id": "np/bhadrapur",
+  "name": "Bhadrapur",
+  "region": "Koshi Province",
+  "country": "Nepal",
+  "kind": "city",
+  "center": [
+    26.54556,
+    88.09038
+  ],
+  "reach": 6000,
+  "population": 70913,
+  "populationSource": "https://www.citypopulation.de/en/nepal/mun/admin/jhapa/0403__bhadrapur/",
+  "qualifies": "Bhadrapur has about 70,913 people.",
+  "osm": "relation/10418485",
+  "style": "city",
+  "maintainers": [
+    "meravi"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 16286,
+    "drawn": 16286,
+    "recorded": 1,
+    "floors": 5,
+    "guessed": 16280,
+    "sections": 2,
+    "bridges": 4,
+    "trees": 45148,
+    "mappedTrees": 0
+  },
+  "relief": 36,
+  "built": "2026-12-31",
+  "added": "2026-12-31",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "view": {
+    "at": [
+      26.54556,
+      88.09038
+    ],
+    "facing": 35,
+    "distance": 600,
+    "rise": 0.35
+  },
+  "landmarks": [
+    {
+      "id": "w354245043",
+      "name": "Land Reform Office Jhapa"
+    },
+    {
+      "id": "w519898532",
+      "name": "Mechi Zonal Hospital"
+    },
+    {
+      "id": "w354245035",
+      "name": "Survey Office Chandragadi"
+    },
+    {
+      "id": "w354245025",
+      "name": "Rastriya Samachar Samiti (RSS)"
+    },
+    {
+      "id": "w354245022",
+      "name": "Excel Development Bank"
+    }
+  ],
+  "private": [
+    "w354072185",
+    "w354245033",
+    "w354245049",
+    "w435490210",
+    "w435490211",
+    "w435490212",
+    "w435490213",
+    "w435490214",
+    "w435490215",
+    "w435490216",
+    "w435490217",
+    "w435490222",
+    "w435490224",
+    "w435490226",
+    "w435490229",
+    "w435490231",
+    "w435490232",
+    "w435490233",
+    "w435490234",
+    "w435490235",
+    "w435490236",
+    "w435490237",
+    "w435490242",
+    "w435490244",
+    "w435490245",
+    "w435490246",
+    "w435490247",
+    "w435490277",
+    "w435490280",
+    "w519980284"
+  ],
+  "wikidata": "Q1751446"
+}

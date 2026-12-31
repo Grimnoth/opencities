@@ -1,0 +1,32 @@
+{
+  "about": "Cedar siding, gray and sand-colored panels and some brick, under charcoal and brown roofs, between dark coastal forest and the pale gray granite of the Stawamus Chief.",
+  "walls": [
+    "#b8b3a7",
+    "#8d7560",
+    "#a3a9aa",
+    "#d8d3c7",
+    "#76818a",
+    "#9b8a74",
+    "#7d5f4c"
+  ],
+  "roofs": [
+    "#717375",
+    "#8a8a87",
+    "#5c5f62"
+  ],
+  "ground": "#95978c",
+  "green": "#567545",
+  "tiles": [
+    "#4b4e52",
+    "#59544f",
+    "#63554c",
+    "#505a58"
+  ],
+  "wild": "#4a6340",
+  "rock": "#9d9a94",
+  "glass": 0.3,
+  "road": "#646568",
+  "conifers": true,
+  "clear": 40000,
+  "photo": 0.5
+}

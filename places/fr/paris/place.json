@@ -93,6 +93,7 @@
   "osm": "relation/71525",
   "wikidata": "Q90",
   "style": "paris",
+  "cobbles": {},
   "maintainers": [
     "william-wei-zhu"
   ],
