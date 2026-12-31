@@ -94,6 +94,28 @@ export async function islandSpots(box) {
   return out;
 }
 
+/** What `islandSea` makes of the sea's outlines, as rings of [longitude, latitude]. `on` says which spots of the shore to keep. */
+export function shoreOf(list, on = () => true) {
+  const rings = list.map((ring) => ({ ring, box: boxOf(ring) })), line = [];
+  for (const { ring } of rings) for (let i = 1; i < ring.length; i++) {
+    const [[ax, ay], [bx, by]] = [ring[i - 1], ring[i]], l = Math.hypot((bx - ax) * Math.cos((ay * Math.PI) / 180), by - ay) * KY, n = Math.ceil(l / 8);
+    // A longer side is the edge of a sheet of the map, not a shore.
+    if (l < 150) for (let k = 0; k < n; k++) { const p = [ax + ((bx - ax) * k) / n, ay + ((by - ay) * k) / n]; if (on(p)) line.push([...p, 0, true]); }
+  }
+  return { line, wet: (lat, lon) => rings.some(({ ring, box: q }) => lon >= q[0] && lon <= q[2] && lat >= q[1] && lat <= q[3] && inside([lon, lat], ring)) };
+}
+
+/** Whether a water shape on the island's map is the sea. The same layer holds ponds (C004) and rivers (C006), and the coast (C005) of small islands, which have another name or none. */
+export const isSea = ({ code, name, area }) => code === "C005" && (/^mar/i.test(name) || area > 200_000);
+
+/** The sea on the island's map. `line` is the shore, every 8 m at a height of 0, for `groundFrom`. The survey has no heights at sea, so without it a steep coast goes on rising offshore. `wet` says whether a spot lies in it. */
+export async function islandSea(box) {
+  const near = ([x, y]) => { const [lon, lat] = fromUtm33(x, y); return lat > box[0] - 0.2 && lat < box[2] + 0.2 && lon > box[1] - 0.2 && lon < box[3] + 0.2; }, rings = [];
+  const open = await layer("CTR_ATA_2012_2013_C_Acque", "_2_A"), field = readTable(open("dbf")), size = (r) => Math.abs(r.reduce((t, [x, y], i) => { const [a, b] = r[(i + 1) % r.length]; return t + (x - r[0][0]) * (b - r[0][1]) - (a - r[0][0]) * (y - r[0][1]); }, 0) / 2);
+  for (const [row, list] of readSolids(open("shp"), near)) for (const r of list) if (isSea({ code: field(row, "CODICE"), name: (field(row, "TOPONIMO") ?? "").trim(), area: size(r) })) rings.push(r.map(([x, y]) => fromUtm33(x, y)));
+  return shoreOf(rings, within(box, (lon, lat) => [lon, lat], 0.006));
+}
+
 /** The ground between spot heights and contour lines, as a function of latitude and longitude. A contour line has hundreds of corners of one height, so only its nearest corner counts, or every slope would turn into steps. Undefined where nothing is within `far` meters. */
 export function groundFrom(spots, far = 600) {
   const CELL = 0.0005, KX = KY * Math.cos((spots[0][1] * Math.PI) / 180), rings = Math.ceil(far / (CELL * KX)), grid = new Map(), key = (i, j) => i * 1e6 + j;
