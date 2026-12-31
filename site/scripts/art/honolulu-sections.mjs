@@ -91,28 +91,31 @@ write("w61956430", "Stan Sheriff Center", plan([2189.5, -413.9], 32.1), [
 // The avenue climbs about 15 m through these blocks. Keep each shop's own street level and roof.
 const survey = "https://3650waialae.com/wp-content/uploads/sites/13/2024/06/2017-07-16-Waialae-Field-Seminar-REPORT-FINAL.pdf";
 const west = plan([4000, -1550], -28), east = plan([4283, -1700.2], -28);
-function shop(id, name, to, ring, [left, right, front, out], lintel, top, paint, upper = "none") {
-  const strip = (a, b, depth) => rect(a, b, Math.min(front, front + out * depth), Math.max(front, front + out * depth));
+/** The viewer hangs a shop's name on the lowest wall that reaches 2.9 m, about 4 m above the street. So the painted wall runs from the ground to the roof, the beam ends below the name,
+ * and the glass in front of the wall is split at 2 m, so that neither half counts as a wall. */
+function shop(id, name, to, ring, [left, right, front, out], top, paint, upper = "none") {
+  const strip = (a, b, from, till) => rect(a, b, Math.min(front + out * from, front + out * till), Math.max(front + out * from, front + out * till));
+  const street = [0, 1, 2, 3, 4].map((i) => ground(to([left + ((right - left) * i) / 4, front + out]).map((x) => x * 2))).reduce((a, b) => a + b, 0) / 5, sill = street + 2, lintel = street + 2.85;
   const pieces = [
-    [ring, null, lintel, "#718386", "glass", ROOF],
-    [ring, lintel, top, paint, upper, DECK],
-    box(strip(left, right, 0.55), lintel, lintel + 0.35, PALE),
-    box(strip(left, right, 0.3), top - 0.28, top, PALE),
+    [ring, null, top, paint, upper, DECK],
+    [strip(left, right, 0, 0.12), null, sill, "#718386", "glass", ROOF], [strip(left, right, 0, 0.12), sill, lintel, "#718386", "glass", ROOF],
+    box(strip(left, right, 0, 0.55), lintel, lintel + 0.35, PALE),
+    box(strip(left, right, 0, 0.3), top - 0.28, top, PALE),
   ];
   const bays = Math.ceil((right - left) / 5);
   for (let i = 0; i <= bays; i++) {
     const x = left + (right - left - 0.38) * i / bays;
-    pieces.push(box(strip(x, x + 0.38, 0.22), null, lintel, paint));
+    pieces.push(box(strip(x, x + 0.38, 0, 0.3), null, lintel, paint));
   }
   write(id, name, to, pieces, [survey], "Mapped footprint and 2020 USGS roof heights. The painted piers, display glazing and cornice are estimates based on the Waiʻalae field survey (pp. 18–19), not individual shop fittings.", "2026-12-31");
 }
-shop("w1352259781", "Cemm Building", west, rect(-152.8, -138.9, -46.3, -18.4), [-152.8, -138.9, -18.4, 1], 45.3, 49.8, "#d6cdc1", "separate");
-shop("w1080658963", "Y.F.ZANE Building", west, [[-93, -47.7], [-55.5, -47.7], [-55.5, -20.4], [-87, -20.4], [-87, -25], [-93, -25]], [-87, -55.5, -20.4, 1], 45, 47.5, "#c0ccc4");
-shop("w1091405049", "Lafite Plaza", west, [[-55.4, -64], [-31, -64], [-31, -22.5], [-48, -22.5], [-48, -27.8], [-55.4, -27.8]], [-48, -31, -22.5, 1], 45.7, 49, TAN, "bands");
-shop("w820786108", "Tamura’s Fine Wines & Liquors", west, [[-15.3, 11.5], [-1, 11.5], [-1, 5.5], [9, 5.5], [9, 44], [0, 44], [0, 46.7], [-15.3, 46.7]], [-1, 9, 5.5, -1], 46.4, 51, CREAM, "separate");
-shop("w1353092587", "Lee & Lee Building", west, rect(75.6, 90.2, -0.1, 14.2), [75.6, 90.2, -0.1, -1], 50, 55, "#e5d6bc", "bands");
-shop("w1353092588", "Lee & Lee Building", west, rect(90.2, 106, -0.1, 14.2), [90.2, 106, -0.1, -1], 50.6, 55.6, "#e5d6bc", "bands");
-shop("w1191951793", "Maguro-ya", east, rect(-126, -111.9, -49, -22), [-126, -111.9, -22, 1], 55.1, 57, "#c6b7a0");
-shop("w825126498", "Kim Chee II", east, rect(-99.6, -82.1, -49.1, -22.4), [-99.6, -82.1, -22.4, 1], 56.6, 58.3, "#dbbda4");
-shop("w1354356515", "Bank of Hawaii", east, [[-41.6, 3.6], [-33.2, 3.6], [-33.2, 0.8], [-27.8, 0.8], [-27.8, 31.2], [-41.6, 31.2]], [-33.2, -27.8, 0.8, -1], 60.1, 66.7, PALE, "bands");
-shop("w1354530014", "Talk Kaimuki", east, [[-2.7, -38.6], [12.3, -39.1], [12.8, -21.9], [4.3, -21.9], [0.7, -22.6], [-2.1, -25.8], [-2.7, -27.8]], [4.3, 12.8, -21.9, 1], 59, 61.3, "#b8c6c4");
+shop("w1352259781", "Cemm Building", west, rect(-152.8, -138.9, -46.3, -18.4), [-152.8, -138.9, -18.4, 1], 49.8, "#d6cdc1", "separate");
+shop("w1080658963", "Y.F.ZANE Building", west, [[-93, -47.7], [-55.5, -47.7], [-55.5, -20.4], [-87, -20.4], [-87, -25], [-93, -25]], [-87, -55.5, -20.4, 1], 47.5, "#c0ccc4");
+shop("w1091405049", "Lafite Plaza", west, [[-55.4, -64], [-31, -64], [-31, -22.5], [-48, -22.5], [-48, -27.8], [-55.4, -27.8]], [-48, -31, -22.5, 1], 49, TAN, "bands");
+shop("w820786108", "Tamura’s Fine Wines & Liquors", west, [[-15.3, 11.5], [-1, 11.5], [-1, 5.5], [9, 5.5], [9, 44], [0, 44], [0, 46.7], [-15.3, 46.7]], [-1, 9, 5.5, -1], 51, CREAM, "separate");
+shop("w1353092587", "Lee & Lee Building", west, rect(75.6, 90.2, -0.1, 14.2), [75.6, 90.2, -0.1, -1], 55, "#e5d6bc", "bands");
+shop("w1353092588", "Lee & Lee Building", west, rect(90.2, 106, -0.1, 14.2), [90.2, 106, -0.1, -1], 55.6, "#e5d6bc", "bands");
+shop("w1191951793", "Maguro-ya", east, rect(-126, -111.9, -49, -22), [-126, -111.9, -22, 1], 57, "#c6b7a0");
+shop("w825126498", "Kim Chee II", east, rect(-99.6, -82.1, -49.1, -22.4), [-99.6, -82.1, -22.4, 1], 58.3, "#dbbda4");
+shop("w1354356515", "Bank of Hawaii", east, [[-41.6, 3.6], [-33.2, 3.6], [-33.2, 0.8], [-27.8, 0.8], [-27.8, 31.2], [-41.6, 31.2]], [-33.2, -27.8, 0.8, -1], 66.7, PALE, "bands");
+shop("w1354530014", "Talk Kaimuki", east, [[-2.7, -38.6], [12.3, -39.1], [12.8, -21.9], [4.3, -21.9], [0.7, -22.6], [-2.1, -25.8], [-2.7, -27.8]], [4.3, 12.8, -21.9, 1], 61.3, "#b8c6c4");

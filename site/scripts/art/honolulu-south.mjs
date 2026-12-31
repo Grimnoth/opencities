@@ -14,7 +14,7 @@ const offset = ([x, y], turn, u, v) => {
 };
 
 /** The long open lanais have a shaded wall of sliding doors behind the rail. */
-function lanais(d, f, bottom, top, floors, count, depth, color) {
+function lanais(d, f, bottom, top, floors, count, depth, color, posts = 9) {
   const pitch = f.long / count, step = (top - bottom) / floors;
   for (let i = 0; i < floors; i++) {
     const z = bottom + i * step;
@@ -26,24 +26,26 @@ function lanais(d, f, bottom, top, floors, count, depth, color) {
       d.curb(color, f, x - 0.1, x + 0.1, z + 0.24, z + step, 0, depth - 0.08);
       if (j === count) continue;
       d.pane(RAIL, f, x + pitch / 2 - 0.04, x + pitch / 2 + 0.04, z + 0.24, z + step, 0.09);
-      for (const p of bays(x, x + pitch, 9)) d.pane(RAIL, f, p - 0.035, p + 0.035, z + 0.24, z + 1.2, depth - 0.04);
+      for (const p of bays(x, x + pitch, posts)) d.pane(RAIL, f, p - 0.035, p + 0.035, z + 0.24, z + 1.2, depth - 0.04);
     }
   }
   d.curb(color, f, 0, f.long, top, top + 0.25, -0.1, depth);
 }
 
-function moana(d) {
+/** On a phone it leaves out window bars, arch frames, cornice blocks and most railing posts. */
+function moana(d, phone) {
+  const plain = phone ? { frame: 0, fill: d.plain(GLASS) } : {}, posts = phone ? 1 : 9;
   // The Banyan Wing. The crossbar sets back on both sides of the central pavilion.
   const wing = (plan, eave, ridge, along, ends) => {
     for (const [i, f] of around(plan).entries()) {
       if (ends.includes(i)) continue;
       const at = bays(0, f.long, Math.round(f.long / 3.2));
-      const rows = [windows(d, [3.5, 7.9], 2.35, at, { arch: true, frame: 0.17, bars: WHITE })];
-      for (let z = 9.2; z + 2.6 < eave; z += 3.55) rows.push(windows(d, [z, z + 2.3], 1.48, at, { bars: WHITE, frame: 0.12, arch: z + 6.15 >= eave }));
+      const rows = [windows(d, [3.5, 7.9], 2.35, at, { arch: true, frame: 0.17, bars: WHITE, ...plain })];
+      for (let z = 9.2; z + 2.6 < eave; z += 3.55) rows.push(windows(d, [z, z + 2.3], 1.48, at, { bars: WHITE, frame: 0.12, arch: z + 6.15 >= eave, ...plain }));
       d.front(f, 0, f.long, 1.5, eave, rows, { m: WHITE });
       d.band(f, 0, f.long, 8.32, 8.7, 0.32, IVORY);
     }
-    crown(d, plan, eave, { m: WHITE, out: 0.8, teeth: 0.5 });
+    crown(d, plan, eave, { m: WHITE, out: 0.8, teeth: phone ? 0 : 0.5 });
     const [[a, b], , [c, e]] = plan;
     d.ridged(ROOF, a, c, b, e, eave, ridge, { along, hip: 4, over: 0.75, cap: IVORY });
   };
@@ -57,7 +59,7 @@ function moana(d) {
     for (const f of around(top)) for (const p of [1.5, 3, 4.5]) d.pane(GLASS, f, p - 0.5, p + 0.5, z - 1.6, z - 0.4, 0.05);
     crown(d, top, z, { m: WHITE, h: 0.4 });
   }
-  for (const [a, b, v] of [[6.5, 23.5, 17], [23.5, 37.5, 16], [37.5, 54, 17]]) lanais(d, side([a, v], [b, v]), 8.5, 19.2, 3, 5, v - 13.6, WHITE);
+  for (const [a, b, v] of [[6.5, 23.5, 17], [23.5, 37.5, 16], [37.5, 54, 17]]) lanais(d, side([a, v], [b, v]), 8.5, 19.2, 3, 5, v - 13.6, WHITE, posts);
   const porch = rect(25, 36, 35.5, 45), front = side([36, 45], [25, 45]);
   for (const x of [0.6, 10.4]) for (const y of [-0.6, -2, -7.7]) d.column(front, x, y, 2.6, 11.7, 0.44, { cap: "ionic", m: WHITE, trim: WHITE });
   slab(d, IVORY, porch, 11.4, 12.2);
@@ -66,10 +68,17 @@ function moana(d) {
   // The taller, separate Tower Wing and the low link to the old hotel.
   const tower = rect(-39.5, -16, -39.5, 28);
   d.prism(IVORY, ROOF, tower, 1, 64.5);
-  for (const [i, f] of around(tower).entries()) lanais(d, f, 12, 64.5, 17, i % 2 ? 18 : 6, 1.65, IVORY);
+  for (const [i, f] of around(tower).entries()) lanais(d, f, 12, 64.5, 17, i % 2 ? 18 : 6, 1.65, IVORY, posts);
   d.box(WHITE, -35.5, -29, -6, 8, 64.5, 71);
   d.box(IVORY, -16, -8.5, -3, 29, 1, 12);
   d.box(IVORY, -39.5, -9, 28, 40, 1, 17);
+  // Shop windows at the foot of the low wing, on the street.
+  const street = side([-9, 40], [-39.5, 40]);
+  for (const x of bays(0, street.long, 6)) {
+    d.pane(GLASS, street, x - 2.05, x + 2.05, 2.9, 5.9, 0.06);
+    for (const u of [x - 2.05, x, x + 2.05]) d.curb(WHITE, street, u - 0.06, u + 0.06, 2.9, 5.9, 0.07, 0.15);
+  }
+  d.band(street, 0, street.long, 6.1, 6.5, 0.4, WHITE);
 }
 
 function annex(d) {
@@ -181,8 +190,8 @@ function queen(d) {
 }
 
 await build([
-  { id: "moana-surfrider", building: "w49427658", name: "Moana Surfrider", mid: shore, turn: -45, draw: moana, ways: [[8, 7, [30.5, 49], [30.5, 36.5]], [30, 7, [30.5, -42], [30.5, 12]]],
-    notes: "Banyan and Tower wings from the 2020 USGS scan. The white arcades, cornices, paired columns and court galleries follow the Commons views credited in SOURCES.md. Window spacing, roof trim, rear walls and balcony divisions are estimates." },
+  { id: "moana-surfrider", building: "w49427658", name: "Moana Surfrider", mid: shore, turn: -45, draw: moana, phone: true, ways: [[8, 7, [30.5, 49], [30.5, 36.5]], [30, 7, [30.5, -42], [30.5, 12]]],
+    notes: "Banyan and Tower wings from the 2020 USGS scan. The white arcades, cornices, paired columns and court galleries follow the Commons views credited in SOURCES.md. Window spacing, roof trim, rear walls, balcony divisions and the shop windows of the low wing are estimates." },
   { id: "surfrider-wing", building: "w372462745", name: "Moana Surfrider Annex", mid: offset(shore, -45, 98, 26), turn: -45,
     draw: annex, notes: "The 2020 USGS scan gives the slab, recessed beach side and higher street side. Colors, windows and balcony spacing are estimates." },
   { id: "kaimana-beach-hotel", building: "w374639928", name: "Kaimana Beach Hotel", mid: hotel, turn: 24, draw: kaimana,
