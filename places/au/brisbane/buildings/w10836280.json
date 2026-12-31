@@ -1,0 +1,13 @@
+{
+  "id": "w10836280",
+  "name": "Brisbane City Hall",
+  "by": "jernejk",
+  "facts": {
+    "height": {
+      "value": 92,
+      "source": "https://www.brisbane.qld.gov.au/libraries-venues-and-facilities/venue-and-places/brisbane-city-hall-and-king-george-square",
+      "checked": "2026-12-31"
+    }
+  },
+  "notes": "The height includes the clock tower. The council puts its observation platform at 76 m."
+}

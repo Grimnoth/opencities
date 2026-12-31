@@ -1,0 +1,27 @@
+{
+ "id": "w26253703",
+ "name": "444 Queen Street",
+ "by": "jernejk",
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/26253703"
+ ],
+ "notes": "The outline and height follow the map. The colour and the kind of windows are estimated from street photos.",
+ "sections": [
+  {
+   "outline": [
+    [-27.4651238, 153.0307769],
+    [-27.4650699, 153.0308528],
+    [-27.4650519, 153.0308376],
+    [-27.4650025, 153.0309034],
+    [-27.4649845, 153.0308882],
+    [-27.4649307, 153.030954],
+    [-27.4647195, 153.0307465],
+    [-27.4648857, 153.0305339]
+   ],
+   "top": 89,
+   "wall": "#c6c8c3",
+   "roofColor": "#a5a6a2",
+   "windows": "bands"
+  }
+ ]
+}

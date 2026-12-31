@@ -1,0 +1,44 @@
+{
+ "id": "w26386779",
+ "name": "Apartments above Howard Smith Wharves",
+ "by": "jernejk",
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/26386779",
+  "https://commons.wikimedia.org/wiki/File:Howard_Smith_Wharves_seen_from_the_river,_November_2019,_01.jpg",
+  "https://commons.wikimedia.org/wiki/File:Howard_Smith_Wharves_seen_from_the_river,_November_2019,_02.jpg"
+ ],
+ "notes": "The plan follows OpenStreetMap. The number of floors, the step and the colors are estimated from photos from the river.",
+ "sections": [
+  {
+   "outline": [
+    [-27.4615171, 153.0353936],
+    [-27.4613644, 153.0351759],
+    [-27.4613733, 153.0350646],
+    [-27.4616338, 153.0348165],
+    [-27.4617147, 153.0349178],
+    [-27.4614901, 153.0351354],
+    [-27.4616114, 153.0352974]
+   ],
+   "top": 22.5,
+   "wall": "#e2d2ab",
+   "roofColor": "#a19c90",
+   "windows": "bands"
+  },
+  {
+   "outline": [
+    [-27.461518, 153.035343],
+    [-27.4613886, 153.0351607],
+    [-27.461394, 153.0350747],
+    [-27.4616294, 153.034852],
+    [-27.4616797, 153.0349157],
+    [-27.4614569, 153.0351324],
+    [-27.4615719, 153.0352903]
+   ],
+   "base": 22.5,
+   "top": 25.6,
+   "wall": "#e2d2ab",
+   "roofColor": "#a19c90",
+   "windows": "bands"
+  }
+ ]
+}

@@ -1,0 +1,132 @@
+{
+ "id": "w345261464",
+ "name": "Mount Coot-tha Summit Cafe",
+ "by": "jernejk",
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/345261464",
+  "https://www.data.qld.gov.au/dataset/the-queensland-heritage-register",
+  "https://commons.wikimedia.org/wiki/File:Caf%C3%A9_at_Mount_Coot-tha_Lookout,_Brisbane,_2021.jpg",
+  "https://commons.wikimedia.org/wiki/File:Caf%C3%A9_at_Mount_Coot-tha_Lookout.jpg"
+ ],
+ "notes": "The footprint follows OpenStreetMap. Heights, windows and colors are estimated from photos.",
+ "sections": [
+  {
+   "outline": [
+    [-27.4848822, 152.9590067],
+    [-27.484907, 152.9591374],
+    [-27.4848315, 152.9591556],
+    [-27.4848067, 152.9590249]
+   ],
+   "top": 4.02,
+   "wall": "#a59a84",
+   "roofColor": "#ad5c46",
+   "windows": "glass"
+  },
+  {
+   "outline": [
+    [-27.4848897, 152.9589955],
+    [-27.4849179, 152.9591441],
+    [-27.484824, 152.9591668],
+    [-27.4847957, 152.9590182]
+   ],
+   "base": 3.86,
+   "top": 6.87,
+   "wall": "#5d3b30",
+   "roofColor": "#ad5c46",
+   "windows": "none",
+   "roof": "pointed",
+   "roofHeight": 2.85
+  },
+  {
+   "outline": [
+    [-27.484872, 152.9590264],
+    [-27.4848785, 152.9590609],
+    [-27.4848297, 152.9590727],
+    [-27.4848231, 152.9590382]
+   ],
+   "base": 5.29,
+   "top": 6.92,
+   "wall": "#efece2",
+   "roofColor": "#ad5c46",
+   "windows": "none",
+   "roof": "gable",
+   "roofHeight": 1.63,
+   "ridge": "short"
+  },
+  {
+   "outline": [
+    [-27.484884, 152.9590896],
+    [-27.4848906, 152.9591241],
+    [-27.4848417, 152.9591359],
+    [-27.4848351, 152.9591014]
+   ],
+   "base": 5.29,
+   "top": 6.92,
+   "wall": "#efece2",
+   "roofColor": "#ad5c46",
+   "windows": "none",
+   "roof": "gable",
+   "roofHeight": 1.63,
+   "ridge": "short"
+  },
+  {
+   "outline": [
+    [-27.4848287, 152.9590828],
+    [-27.4848535, 152.9592135],
+    [-27.4847885, 152.9592292],
+    [-27.4847637, 152.9590985]
+   ],
+   "top": 4.02,
+   "wall": "#a59a84",
+   "roofColor": "#ad5c46",
+   "windows": "glass"
+  },
+  {
+   "outline": [
+    [-27.4848362, 152.9590716],
+    [-27.4848644, 152.9592202],
+    [-27.484781, 152.9592403],
+    [-27.4847528, 152.9590918]
+   ],
+   "base": 3.86,
+   "top": 6.87,
+   "wall": "#5d3b30",
+   "roofColor": "#ad5c46",
+   "windows": "none",
+   "roof": "pointed",
+   "roofHeight": 2.85
+  },
+  {
+   "outline": [
+    [-27.4848205, 152.9590991],
+    [-27.4848264, 152.9591304],
+    [-27.484783, 152.9591409],
+    [-27.4847771, 152.9591095]
+   ],
+   "base": 5.29,
+   "top": 6.92,
+   "wall": "#efece2",
+   "roofColor": "#ad5c46",
+   "windows": "none",
+   "roof": "gable",
+   "roofHeight": 1.63,
+   "ridge": "short"
+  },
+  {
+   "outline": [
+    [-27.4848341, 152.959171],
+    [-27.4848401, 152.9592024],
+    [-27.4847967, 152.9592129],
+    [-27.4847907, 152.9591815]
+   ],
+   "base": 5.29,
+   "top": 6.92,
+   "wall": "#efece2",
+   "roofColor": "#ad5c46",
+   "windows": "none",
+   "roof": "gable",
+   "roofHeight": 1.63,
+   "ridge": "short"
+  }
+ ]
+}

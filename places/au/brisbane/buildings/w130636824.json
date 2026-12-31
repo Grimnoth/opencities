@@ -1,0 +1,49 @@
+{
+ "id": "w130636824",
+ "name": "150 Queen Street",
+ "by": "jernejk",
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/130636824"
+ ],
+ "notes": "The plan follows OpenStreetMap. The height, dark entrance and colour above the end of the lane are estimates from street photos.",
+ "sections": [
+  {
+   "outline": [
+    [-27.4693074, 153.0254998],
+    [-27.4693423, 153.0254561],
+    [-27.4690612, 153.025177],
+    [-27.4690384, 153.0251587],
+    [-27.4689992, 153.0252034]
+   ],
+   "top": 8.27,
+   "wall": "#b3ab9b",
+   "roofColor": "#7f7e76",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [-27.4690605, 153.0251745],
+    [-27.4690573, 153.0251787],
+    [-27.4690378, 153.0251595],
+    [-27.469041, 153.0251554]
+   ],
+   "base": 2.78,
+   "top": 8.34,
+   "wall": "#b4416a",
+   "roofColor": "#b4416a",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [-27.4690592, 153.0251729],
+    [-27.4690559, 153.0251773],
+    [-27.4690393, 153.0251611],
+    [-27.4690427, 153.0251567]
+   ],
+   "top": 2.79,
+   "wall": "#302a2b",
+   "roofColor": "#302a2b",
+   "windows": "none"
+  }
+ ]
+}

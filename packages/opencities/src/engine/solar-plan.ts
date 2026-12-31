@@ -29,10 +29,12 @@ const longest = (ring: P[]) => { let far = 0, turn = 0; ring.forEach(([x, y], i)
 const apart = (a: number, b: number) => Math.abs(THREE.MathUtils.euclideanModulo(a - b + Math.PI, TAU) - Math.PI);
 
 /** A flat piece of a roof. A spot on it is `u` meters along the slope and `v` meters up it, seen from the front. */
-type Plane = { face: number; tilt: number; /** Height over x 0, y 0. */ base: number; triangles: number[]; flat: boolean };
+type Plane = { face: number; tilt: number; /** Height over x 0, y 0, and how much it drops for each meter east and north. */ base: number; drop: P; triangles: number[]; flat: boolean };
 /** The parts of a roof that face the sky, from triangles in the scene's meters. */
 export function planesOf(at: ArrayLike<number>, order: ArrayLike<number>) {
   const planes = new Map<string, Plane>(), all: number[] = [], own: Plane[] = [], a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3(), n = new THREE.Vector3();
+  // A flat roof can still slope a little. Far from the center of the map that adds up, so its height counts the slope too.
+  const heightOn = (p: Plane, x: number, y: number) => p.base - p.drop[0] * x - p.drop[1] * y;
   for (let i = 0; i < order.length; i += 3) {
     a.fromArray(at as number[], order[i] * 3); b.fromArray(at as number[], order[i + 1] * 3); c.fromArray(at as number[], order[i + 2] * 3);
     n.copy(b).sub(a).cross(c.clone().sub(a));
@@ -42,13 +44,14 @@ export function planesOf(at: ArrayLike<number>, order: ArrayLike<number>) {
     // Panels never go on a wall or a very steep roof.
     if (n.y < 0.7) continue;
     const tilt = Math.acos(Math.min(1, n.y)), flat = tilt < 0.05, face = flat ? 0 : THREE.MathUtils.euclideanModulo(Math.atan2(n.x, -n.z), TAU), base = a.dot(n) / n.y;
-    const key = flat ? `flat ${Math.round(base * 5)}` : `${Math.round(n.x * 25)} ${Math.round(n.z * 25)} ${Math.round(base * n.y * 4)}`;
-    const plane = planes.get(key) ?? { face, tilt: flat ? 0 : tilt, base, triangles: [], flat };
+    let key = flat ? `flat ${Math.round(base * 5)}` : `${Math.round(n.x * 25)} ${Math.round(n.z * 25)} ${Math.round(base * n.y * 4)}`;
+    // Two sides of a low gable can share that height over x 0, y 0. They are one piece only where the first side's slope fits the other too.
+    if (flat) for (let p = planes.get(key); p && [a, b, c].some((q) => Math.abs(heightOn(p!, q.x, -q.z) - q.y) > 0.21); p = planes.get(key)) key += "+";
+    const plane = planes.get(key) ?? { face, tilt: flat ? 0 : tilt, base, drop: [n.x / n.y, -n.z / n.y] as P, triangles: [], flat };
     planes.set(key, plane);
     const t = [a.x, -a.z, b.x, -b.z, c.x, -c.z];
     plane.triangles.push(...t); all.push(...t); own.push(plane);
   }
-  const heightOn = (p: Plane, x: number, y: number) => p.base - (Math.sin(p.face) * x + Math.cos(p.face) * y) * Math.tan(p.tilt);
   const holds = (t: number[], i: number, x: number, y: number) => {
     const s = (k: number, l: number) => (t[i + l] - t[i + k]) * (y - t[i + k + 1]) - (t[i + l + 1] - t[i + k + 1]) * (x - t[i + k]), p = s(0, 2), q = s(2, 4), r = s(4, 0);
     return (p >= -1e-3 && q >= -1e-3 && r >= -1e-3) || (p <= 1e-3 && q <= 1e-3 && r <= 1e-3);
@@ -103,9 +106,10 @@ function cover(roof: Roof, plane: Plane, { face, ring = null, edge = 0, kind, ly
   }));
   const out: Sheet[] = [], tilt = plane.flat ? LEAN : plane.tilt;
   join(choose(cells), !plane.flat, (i, j, n, m) => {
-    const [x, y] = at(left + (i + n / 2) * cu, low + (j + m / 2) * cv), up = plane.flat ? Math.min(WIDE, cv) : (m * cv) / cos;
-    // The lower edge of a leaning row stands just over the roof.
-    out.push({ x, z: -y, y: roof.heightOn(plane, x, y) + (plane.flat ? OFF + (up / 2) * Math.sin(LEAN) : OFF / cos), face, tilt, across: n * cu, up, cols: n, rows: m, kind });
+    const u = left + (i + n / 2) * cu, v = low + (j + m / 2) * cv, [x, y] = at(u, v), up = plane.flat ? Math.min(WIDE, cv) : (m * cv) / cos;
+    // The lower edge of a leaning row stands just over the roof. A row is level, so on a roof that slopes a little its end at the higher side decides.
+    const under = plane.flat ? Math.max(...[-1, 1].map((side) => roof.heightOn(plane, ...at(u + (side * n * cu) / 2, v - (up / 2) * Math.cos(LEAN))))) : roof.heightOn(plane, x, y);
+    out.push({ x, z: -y, y: under + (plane.flat ? OFF + (up / 2) * Math.sin(LEAN) : OFF / cos), face, tilt, across: n * cu, up, cols: n, rows: m, kind });
   });
   return out;
 }

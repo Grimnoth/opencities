@@ -1,0 +1,74 @@
+{
+ "id": "w1227365042",
+ "name": "Milton Brewery stores",
+ "by": "jernejk",
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/1227365042",
+  "https://www.openstreetmap.org/way/28683172",
+  "https://commons.wikimedia.org/wiki/File:Castlemaine_Perkins_Brewery_Milton_Rd_Milton_P1050328.jpg",
+  "https://commons.wikimedia.org/wiki/File:Main_Railway_Line_and_Castlemaine_Perkins_brewery_in_Milton,_Queensland.jpg",
+  "https://commons.wikimedia.org/wiki/File:Castlemaine_Perkins_Brewery,_Milton,_Queensland_02.jpg"
+ ],
+ "notes": "The footprint follows OpenStreetMap. Heights, windows and colors are estimated from photos.",
+ "sections": [
+  {
+   "outline": [
+    [-27.4674364, 153.0045135],
+    [-27.4674729, 153.0045205],
+    [-27.4675007, 153.0044237],
+    [-27.4677301, 153.0045148],
+    [-27.4674599, 153.0052104],
+    [-27.4672912, 153.0048619]
+   ],
+   "top": 12.6,
+   "wall": "#965947",
+   "roofColor": "#a7a6a1",
+   "windows": "bands"
+  },
+  {
+   "outline": [
+    [-27.4674346, 153.0045109],
+    [-27.4674718, 153.0045181],
+    [-27.4674997, 153.0044205],
+    [-27.4677331, 153.0045134],
+    [-27.4674607, 153.0052145],
+    [-27.4672882, 153.004862]
+   ],
+   "base": 3.8,
+   "top": 4.23,
+   "wall": "#d4bf9c",
+   "roofColor": "#d4bf9c",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [-27.4674346, 153.0045109],
+    [-27.4674718, 153.0045181],
+    [-27.4674997, 153.0044205],
+    [-27.4677331, 153.0045134],
+    [-27.4674607, 153.0052145],
+    [-27.4672882, 153.004862]
+   ],
+   "base": 8.03,
+   "top": 8.46,
+   "wall": "#d4bf9c",
+   "roofColor": "#d4bf9c",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [-27.4674346, 153.0045109],
+    [-27.4674718, 153.0045181],
+    [-27.4674997, 153.0044205],
+    [-27.4677331, 153.0045134],
+    [-27.4674607, 153.0052145],
+    [-27.4672882, 153.004862]
+   ],
+   "base": 12.39,
+   "top": 12.82,
+   "wall": "#d4bf9c",
+   "roofColor": "#d4bf9c",
+   "windows": "none"
+  }
+ ]
+}

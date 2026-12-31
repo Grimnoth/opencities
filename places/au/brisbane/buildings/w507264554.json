@@ -1,0 +1,23 @@
+{
+  "id": "w507264554",
+  "name": "Story Bridge",
+  "by": "jernejk",
+  "facts": {
+    "height": {
+      "value": 74,
+      "source": "https://www.slq.qld.gov.au/discover/exhibitions/hornibrook/story-bridge/story-bridge-essay-julie-hornibrook",
+      "checked": "2026-12-31"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/507264554",
+    "https://www.openstreetmap.org/way/502370129",
+    "https://www.engineersaustralia.org.au/sites/default/files/resource-files/2021-11/QLD-Story-Bridge-Flyer.pdf#page=2",
+    "https://commons.wikimedia.org/wiki/File:Plans_for_the_Brisbane_River_Bridge_(later_named_Story_Bridge),_circa_1934.jpg",
+    "https://commons.wikimedia.org/wiki/File:Captain_Burke_Park_under_Story_Bridge_seen_from_Wilson_Outlook_Reserve,_Brisbane,_Queensland.jpg",
+    "https://commons.wikimedia.org/wiki/File:Story_Bridge_seen_from_Howard_Smith_Wharves,_Brisbane_02.jpg",
+    "https://commons.wikimedia.org/wiki/File:Bradfield_Highway_across_the_Story_Bridge,_Brisbane,_Queensland.jpg",
+    "https://commons.wikimedia.org/wiki/File:Brisbane_Story_Bridge_at_night-1_(25565338363).jpg"
+  ],
+  "notes": "The spans follow the engineers’ figures and the bridge stands 74 m above the river according to the State Library. The road profile, bracing, pier sizes and colors are estimates from open photos."
+}

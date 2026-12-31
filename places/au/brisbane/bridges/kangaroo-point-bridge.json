@@ -1,0 +1,47 @@
+{
+  "id": "kangaroo-point-bridge",
+  "name": "Kangaroo Point Bridge",
+  "by": "jernejk",
+  "type": "stayed",
+  "facts": {
+    "height": {
+      "value": 95,
+      "source": "https://www.brisbane.qld.gov.au/content/dam/brisbanecitycouncil/corpwebsite/about-council/documents/living-in-brisbane-december-2024-january-2025-east.pdf#page=5",
+      "checked": "2026-12-31"
+    }
+  },
+  "deck": 20,
+  "width": 11,
+  "color": "#e3e4df",
+  "towerColor": "#eeebe1",
+  "towerWidth": 12,
+  "legThickness": 1.24,
+  "stays": 12,
+  "meet": 74,
+  "attach": [
+    75,
+    95
+  ],
+  "cableThickness": 0.075,
+  "towers": [
+    {
+      "at": [-27.4718701, 153.0323411],
+      "top": 100
+    }
+  ],
+  "ends": [
+    [-27.4723597, 153.031602],
+    [-27.4708865, 153.0338243]
+  ],
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/1358506442",
+    "https://www.openstreetmap.org/way/1128360328",
+    "https://www.openstreetmap.org/way/1358506441",
+    "https://www.openstreetmap.org/way/1358506439",
+    "https://www.brisbane.qld.gov.au/content/dam/brisbanecitycouncil/corpwebsite/about-council/documents/living-in-brisbane-december-2024-january-2025-east.pdf#page=5",
+    "https://austroads.gov.au/publications/bridges/abc2025-090-25",
+    "https://commons.wikimedia.org/wiki/File:Mast_of_Kangaroo_Point_Bridge.jpg",
+    "https://commons.wikimedia.org/wiki/File:Kangaroo_Point_Bridge,_Brisbane_CBD_to_Kangaroo_Point,_Town_Reach_of_Brisbane_River_P1120789.jpg"
+  ],
+  "notes": "The 95 m mast stands between the published 90 m and 183 m spans. The model of the mast has four legs around the two paths. The heights of the deck, cable spacing and colors are estimates from open photos and photos by jernejk."
+}

@@ -316,6 +316,12 @@ export const PHOTOS = {
   ie: { area: DUBLIN, read: dublinPhoto(satellite(["S2B_MSIL2A_20230604T114349_R123_T29UPV_20240926T153613"], { range: "1000,5000", gamma: 1.6 })), source: DUBLIN_PHOTO },
   // Melbourne's center from a plane, and the suburbs around it from a satellite. October 8, 2026 had no clouds, and the grass was green.
   melbourne: { country: "au", area: MELBOURNE, fine: true, read: melbournePhoto(satellite(["S2C_MSIL2A_20261008T001111_R073_T55HCU_20261008T034103"], { range: "1000,5000", gamma: 1.6 })), source: MELBOURNE_PHOTO },
+  // Brisbane from a satellite, because Queensland's own aerial photos may not be used commercially. April 8, 2026 had no clouds, and the hills were green after the summer rain. The city lies on two of the satellite's tiles.
+  brisbane: {
+    country: "au", area: [-27.62, 152.86, -27.32, 153.2],
+    at: satellite(["S2C_MSIL2A_20260408T000241_R030_T56JMQ_20260408T022510", "S2C_MSIL2A_20260408T000241_R030_T56JNQ_20260408T022510"], { range: "1000,5000", gamma: 1.6 }),
+    source: { name: "Contains modified Copernicus Sentinel data 2026", license: "Copernicus Sentinel data terms (free, full and open)", url: "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice" },
+  },
   // The whole country, in summer.
   nl: DUTCH_PHOTO,
   // Only Turku's own.

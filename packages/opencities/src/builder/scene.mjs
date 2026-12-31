@@ -5,11 +5,12 @@ import { area, boxOf, inside, insideOf, middle, project, simplify, tidy } from "
 import { groundFrom, knownBridges, roadHeights, roadWidths, shapeBridge } from "./bridges.mjs";
 import { readExtract, wholeWater } from "./extract.mjs";
 // What only some cities ask for is looked up here, so a new option never touches the long lines below.
-import { arcadesIn, drawsPaths, everyTreeIn, joinsHouses, lawnsIn, mostTreesIn, raisesRails, serviceStreetsIn, squareBlocks, stonesIn, stonyGraves, treePlacementIn } from "./records.mjs";
+import { arcadesIn, drawsPaths, everyTreeIn, joinsHouses, lawnsIn, mostCanopyIn, mostTreesIn, raisesRails, serviceStreetsIn, squareBlocks, stonesIn, stonyGraves, treePlacementIn } from "./records.mjs";
 import { lighterBlocks } from "./records.mjs";
 import { lighter } from "./blocks.mjs";
 import { floodedIn, roofedIn, saltIn } from "./records.mjs";
 import { clearsWalls } from "./records.mjs";
+import { greeneryIn } from "./records.mjs";
 import { curbsTreesIn } from "./records.mjs";
 import { keepOffRoads } from "./curbs.mjs";
 import { comparesKinds, trueFloorsIn } from "./records.mjs";
@@ -62,7 +63,7 @@ const PATHS = { path: 1.6, footway: 1.6, track: 2.6, cycleway: 2 };
 export const MOST = 26000;
 /** The most trees taken from the map or a city's list, unless the city's own file has `mostTrees`. */
 const MAPPED = 40000;
-/** The most trees added from the photo. */
+/** The most trees added from the photo, unless the city's own file has `mostCanopy`. */
 const CANOPY = 60000;
 /** Past this many times more buildings than can be drawn, there is no room to keep every house around the center itself. */
 const DENSE = 10;
@@ -719,7 +720,7 @@ export function buildScene({ center, reach, kind, map, hills = null, bridges = [
     const fields = canopy.fields ?? [], whole = canopy.everywhere ? [[[-h, -h], [h, -h], [h, h], [-h, h]]] : [];
     for (const [nth, r] of [...woods, ...green, ...fields, ...whole].entries()) {
       const [x0, y0, x1, y1] = boxOf(r).map((v) => Math.floor(v / APART)), holds = insideOf(r), wood = canopy.everywhere && nth < woods.length, lawns = woods.length + green.length, garden = nth >= lawns + fields.length;
-      const grows = wood ? () => true : nth < lawns || garden ? canopy : canopy.wild;
+      const grows = wood ? canopy.grows ?? (() => true) : nth < lawns || garden ? canopy : canopy.wild;
       for (let i = x0; i <= x1; i++) for (let j = y0; j <= y1; j++) {
         const n = i * 7919 + j, q = [Math.round((i + 0.15 + 0.7 * roll(n, 3)) * APART), Math.round((j + 0.15 + 0.7 * roll(n, 4)) * APART)];
         if (!spots.has(n) && grows(q) && !taken.has(spot(...q)) && holds(q) && !isWet(q)) spots.set(n, [...q, (kind === "park" ? 19 : garden ? 10 : 13) * (0.65 + 0.6 * roll(n, 5))]);
@@ -735,8 +736,9 @@ export function buildScene({ center, reach, kind, map, hills = null, bridges = [
     }
     // Around the sights that a city names, the woods stay as full as the photo shows them.
     const all = rank ? [] : [...spots].map(([n, q]) => [-Math.log(1 - roll(n, 7)) * (1 + (Math.hypot(q[0], q[1]) / 4000) ** 3) * (canopy.thins?.(q) ?? 1), q]);
-    if (all.length > CANOPY) all.sort((a, b) => a[0] - b[0]);
-    for (const [, q] of all.slice(0, CANOPY)) trees.push(q);
+    const full = mostCanopyIn(center) ?? CANOPY;
+    if (all.length > full) all.sort((a, b) => a[0] - b[0]);
+    for (const [, q] of all.slice(0, full)) trees.push(q);
     counts.canopy ??= spots.size;
   } else if (eyes.length && !everyTree) {
     // Forest covers more of a wide map than can be drawn, so it is full where people look from and thins out from there. A town's own parks and graveyards come first. Its meadows stay open, as the photo shows them.
@@ -763,6 +765,8 @@ export function buildScene({ center, reach, kind, map, hills = null, bridges = [
   if (palms) trees = trees.map(([x, y, t, shape], i) => { const q = p.from([x, y]); return [x, y, t, shape || (roll(i, 9) < palms(q.lat, q.lon) ? PALM : shape)]; });
   trees.forEach(([x, y, t, shape], i) => list.set([x, y, withShape(Math.round(t * 10), shape)], i * 3));
 
+  // Keep the trees the satellite saw, even where the ground beneath is paved.
+  if (canopy?.fields && greeneryIn(center)?.offStreets) canopy = { ...canopy, fields: greeneryIn(center).offStreets(canopy.fields, roads) };
   const flat = (rings) => rings.map((r) => r.flat()), sand = sandIn(map.ground, p, h);
   return {
     scene: { reach, buildings, ...(blocks.length && { joinedFrom }), ...(plain.gone && { gone: plain.gone }), parts, stadiums, roads, green: flat([...woods, ...slopes, ...fewLawns(green, woods.length + slopes.length), ...(canopy?.fields ?? [])]), ...(canopy?.plots?.length && { fields: canopy.plots }), water: [...flat(water), ...rivers.flatMap(ribbon)], islands: flat(islands), land: land ? flat(land) : [], piers: flat(piers), ...(sand.length && { sand: flat(sand) }), ...(hills && { hills }), ...(beyond && { beyond }), ...(falls.length && { falls }), ...(decks.length && { decks, deckColors, deckPaths }), ...(banks.length && { banks }), ...(posts.length && { posts }), ...(oneWay.roads.length + oneWay.decks.length > 0 && { oneWay }), ...(beams.length && { beams }), ...(unhung.length && { unhung }), ...(shapes.length && { models: shapes }), ...(peaks.length && { peaks: peaks.sort((a, b) => b[4] - a[4] || b[3] - a[3]) }) },

@@ -1,0 +1,42 @@
+{
+  "id": "william-jolly-bridge-north",
+  "name": "William Jolly Bridge",
+  "by": "jernejk",
+  "type": "arch",
+  "color": "#e1c8b7",
+  "deck": 19,
+  "width": 16.25,
+  "towerColor": "#cdc5b8",
+  "towerWidth": 16.25,
+  "legThickness": 1.95,
+  "arch": {
+    "top": 26.2,
+    "foot": 6.9,
+    "thick": 1.7,
+    "endThick": 1.7,
+    "apart": 16.25,
+    "panels": 14
+  },
+  "ends": [
+    [-27.4675672, 153.0153319],
+    [-27.4682095, 153.0154483]
+  ],
+  "towers": [
+    {
+      "at": [-27.4675672, 153.0153319],
+      "top": 19.25
+    },
+    {
+      "at": [-27.4682095, 153.0154483],
+      "top": 19.25
+    }
+  ],
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/507752007",
+    "https://www.openstreetmap.org/way/147405343",
+    "https://www.engineersaustralia.org.au/sites/default/files/resource-files/2017-01/ehq_heritage_walk_booklet_2015.compressed_0.pdf#page=22",
+    "https://commons.wikimedia.org/wiki/File:William_Jolly_Bridge.jpg",
+    "https://commons.wikimedia.org/wiki/File:AUS_Brisbane,_Central_Business_District,_Brisbane_River_008.jpg"
+  ],
+  "notes": "The three arches have a clear span of 66.4 m each. Pier positions follow the mapped projections, and the deck profile, arch rise and pinkish color are estimated from open photos."
+}

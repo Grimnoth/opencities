@@ -1,0 +1,102 @@
+{
+ "id": "r1122163",
+ "name": "Queensland Conservatorium",
+ "by": "jernejk",
+ "shapeSources": [
+  "https://www.openstreetmap.org/relation/1122163",
+  "https://www.openstreetmap.org/way/461826448",
+  "https://www.openstreetmap.org/way/1090455464",
+  "https://commons.wikimedia.org/wiki/File:AUS_Brisbane,_South_Brisbane,_South_Bank_Parklands_026.jpg",
+  "https://commons.wikimedia.org/wiki/File:CityCat_Tugulawa_berthed_at_South_Bank_pier_South_Brisbane_P1420002.jpg"
+ ],
+ "notes": "The footprint follows OpenStreetMap. Heights, setbacks and colors are estimated from photos.",
+ "sections": [
+  {
+   "outline": [
+    [-27.476174, 153.0199668],
+    [-27.4772464, 153.0207821],
+    [-27.4771359, 153.0209668],
+    [-27.4760634, 153.0201515]
+   ],
+   "top": 12,
+   "wall": "#c7bba5",
+   "roofColor": "#bfbcb2",
+   "windows": "bands"
+  },
+  {
+   "outline": [
+    [-27.4760634, 153.0201515],
+    [-27.4762496, 153.020293],
+    [-27.476124, 153.0205029],
+    [-27.4759379, 153.0203613]
+   ],
+   "top": 11,
+   "wall": "#aa795e",
+   "roofColor": "#bfbcb2",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [-27.4761843, 153.0204021],
+    [-27.4763184, 153.020504],
+    [-27.4762581, 153.0206048],
+    [-27.476124, 153.0205029]
+   ],
+   "top": 10.8,
+   "wall": "#dcd5c4",
+   "roofColor": "#bfbcb2",
+   "windows": "glass"
+  },
+  {
+   "outline": [
+    [-27.4763837, 153.0203949],
+    [-27.4770316, 153.0208875],
+    [-27.4769211, 153.0210722],
+    [-27.4762732, 153.0205796]
+   ],
+   "top": 13.4,
+   "wall": "#a08169",
+   "roofColor": "#bfbcb2",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [-27.4764221, 153.0206928],
+    [-27.4769211, 153.0210722],
+    [-27.4767491, 153.021088],
+    [-27.4765129, 153.0209939],
+    [-27.4764363, 153.0208502]
+   ],
+   "top": 11.8,
+   "wall": "#dcd5c4",
+   "roofColor": "#bfbcb2",
+   "windows": "glass"
+  },
+  {
+   "outline": [
+    [-27.4765411, 153.0202948],
+    [-27.4769731, 153.0206232],
+    [-27.4767922, 153.0209254],
+    [-27.4763603, 153.020597]
+   ],
+   "base": 13.4,
+   "top": 18.6,
+   "wall": "#dcd5c4",
+   "roofColor": "#bfbcb2",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [-27.4766972, 153.0204867],
+    [-27.4768983, 153.0206396],
+    [-27.4767476, 153.0208914],
+    [-27.4765465, 153.0207385]
+   ],
+   "base": 18.6,
+   "top": 25,
+   "wall": "#d5c6aa",
+   "roofColor": "#bfbcb2",
+   "windows": "none"
+  }
+ ]
+}

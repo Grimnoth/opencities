@@ -1,0 +1,156 @@
+{
+ "id": "w214283929",
+ "name": "Milton Brewery production halls",
+ "by": "jernejk",
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/214283929",
+  "https://www.openstreetmap.org/way/28683172",
+  "https://commons.wikimedia.org/wiki/File:Castlemaine_Perkins_Brewery_Milton_Rd_Milton_P1050328.jpg",
+  "https://commons.wikimedia.org/wiki/File:Main_Railway_Line_and_Castlemaine_Perkins_brewery_in_Milton,_Queensland.jpg",
+  "https://commons.wikimedia.org/wiki/File:Castlemaine_Perkins_Brewery,_Milton,_Queensland_02.jpg"
+ ],
+ "notes": "The footprint follows OpenStreetMap. Heights, windows and colors are estimated from photos.",
+ "sections": [
+  {
+   "outline": [
+    [-27.4669805, 153.0047883],
+    [-27.4668261, 153.0052636],
+    [-27.4663537, 153.0050688],
+    [-27.4665081, 153.0045934]
+   ],
+   "top": 10.4,
+   "wall": "#8b4837",
+   "roofColor": "#a7a6a1",
+   "windows": "bands"
+  },
+  {
+   "outline": [
+    [-27.4671155, 153.0048439],
+    [-27.4673043, 153.0052345],
+    [-27.4670226, 153.0061317],
+    [-27.4667189, 153.0060064],
+    [-27.46683, 153.0056641],
+    [-27.4667119, 153.0056154],
+    [-27.4669805, 153.0047883]
+   ],
+   "top": 12.6,
+   "wall": "#965947",
+   "roofColor": "#a7a6a1",
+   "windows": "bands"
+  },
+  {
+   "outline": [
+    [-27.4670566, 153.0047011],
+    [-27.4670227, 153.0048057],
+    [-27.466778, 153.0047048],
+    [-27.466812, 153.0046002]
+   ],
+   "top": 5.6,
+   "wall": "#b07d5e",
+   "roofColor": "#a7a6a1",
+   "windows": "bands"
+  },
+  {
+   "outline": [
+    [-27.4668261, 153.0052636],
+    [-27.4667119, 153.0056154],
+    [-27.4666528, 153.0055911],
+    [-27.4667671, 153.0052393]
+   ],
+   "top": 13.4,
+   "wall": "#965947",
+   "roofColor": "#777e7e",
+   "windows": "bands"
+  },
+  {
+   "outline": [
+    [-27.4669659, 153.0048038],
+    [-27.4669418, 153.004878],
+    [-27.4664862, 153.0046901],
+    [-27.4665103, 153.0046159]
+   ],
+   "base": 10.4,
+   "top": 11.7,
+   "wall": "#777e7e",
+   "roofColor": "#a7a6a1",
+   "windows": "none",
+   "roof": "gable",
+   "roofHeight": 1.22
+  },
+  {
+   "outline": [
+    [-27.4669415, 153.0048789],
+    [-27.4669174, 153.0049531],
+    [-27.4664619, 153.0047652],
+    [-27.4664859, 153.004691]
+   ],
+   "base": 10.4,
+   "top": 11.7,
+   "wall": "#777e7e",
+   "roofColor": "#a7a6a1",
+   "windows": "none",
+   "roof": "gable",
+   "roofHeight": 1.22
+  },
+  {
+   "outline": [
+    [-27.4669171, 153.004954],
+    [-27.466893, 153.0050282],
+    [-27.4664375, 153.0048403],
+    [-27.4664615, 153.0047661]
+   ],
+   "base": 10.4,
+   "top": 11.7,
+   "wall": "#777e7e",
+   "roofColor": "#a7a6a1",
+   "windows": "none",
+   "roof": "gable",
+   "roofHeight": 1.22
+  },
+  {
+   "outline": [
+    [-27.4668927, 153.0050291],
+    [-27.4668686, 153.0051033],
+    [-27.4664131, 153.0049154],
+    [-27.4664372, 153.0048412]
+   ],
+   "base": 10.4,
+   "top": 11.7,
+   "wall": "#777e7e",
+   "roofColor": "#a7a6a1",
+   "windows": "none",
+   "roof": "gable",
+   "roofHeight": 1.22
+  },
+  {
+   "outline": [
+    [-27.4668683, 153.0051042],
+    [-27.4668442, 153.0051784],
+    [-27.4663887, 153.0049905],
+    [-27.4664128, 153.0049164]
+   ],
+   "base": 10.4,
+   "top": 11.7,
+   "wall": "#777e7e",
+   "roofColor": "#a7a6a1",
+   "windows": "none",
+   "roof": "gable",
+   "roofHeight": 1.22
+  },
+  {
+   "outline": [
+    [-27.4668439, 153.0051794],
+    [-27.4668198, 153.0052535],
+    [-27.4663643, 153.0050656],
+    [-27.4663884, 153.0049915]
+   ],
+   "base": 10.4,
+   "top": 11.7,
+   "wall": "#777e7e",
+   "roofColor": "#a7a6a1",
+   "windows": "none",
+   "roof": "gable",
+   "roofHeight": 1.22
+  }
+ ]
+}

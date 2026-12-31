@@ -1,0 +1,25 @@
+{
+ "id": "w185027630",
+ "name": "QLD Law Group",
+ "by": "jernejk",
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/185027630"
+ ],
+ "notes": "The outline and height follow the map. The colour and the kind of windows are estimated from street photos.",
+ "sections": [
+  {
+   "outline": [
+    [-27.4658559, 153.0281597],
+    [-27.4657346, 153.0280382],
+    [-27.4658514, 153.0278964],
+    [-27.4658694, 153.0279116],
+    [-27.4658963, 153.0278762],
+    [-27.4659996, 153.0279774]
+   ],
+   "top": 21,
+   "wall": "#dcddd6",
+   "roofColor": "#a5a6a2",
+   "windows": "bands"
+  }
+ ]
+}
