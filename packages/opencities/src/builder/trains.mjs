@@ -716,7 +716,8 @@ export function dug(rails, elements, place, scene) {
   const { net, roads } = groundwork(elements, place, scene), { nodes, links } = net, under = groundOf(scene.hills), ground = (x, y) => under(x, -y), near = new Squares();
   inStreets(net, roads);
   links.forEach((l, i) => { const A = nodes[l.a], B = nodes[l.b]; near.add(A.x, A.y, B.x, B.y, i); });
-  const linkAt = (p, a, b, tunnels = false) => { let best = 2, found = null; for (const i of near.near(p.x, p.y, p.x, p.y, 2)) { const l = links[i], A = nodes[l.a], B = nodes[l.b]; if ((l.tunnel && !tunnels) || !along(b.x - a.x, b.y - a.y, B.x - A.x, B.y - A.y)) continue; const [d] = toLine(p.x, p.y, A.x, A.y, B.x, B.y); if (d < best) { best = d; found = l; } } return found; };
+  /** The link under a piece of track. A viaduct can end right over a ramp, so a track on a bridge takes a bridge where there is one, and a track on the ground doesn't. */
+  const linkAt = (p, a, b, tunnels = false, bridge = undefined) => { let best = 4, found = null; for (const i of near.near(p.x, p.y, p.x, p.y, 2)) { const l = links[i], A = nodes[l.a], B = nodes[l.b]; if ((l.tunnel && !tunnels) || !along(b.x - a.x, b.y - a.y, B.x - A.x, B.y - A.y)) continue; const [d] = toLine(p.x, p.y, A.x, A.y, B.x, B.y); const off = d + (bridge !== undefined && Boolean(l.bridge || l.shared) !== bridge ? 2 : 0); if (d < 2 && off < best) { best = off; found = l; } } return found; };
   dig(net, ground, (A, B) => { for (const r of roads.near(A.x, A.y, B.x, B.y)) if (r.up === undefined && r.width >= 5 && !along(B.x - A.x, B.y - A.y, r.c - r.a, r.d - r.b) && cross(A.x, A.y, B.x, B.y, r.a, r.b, r.c, r.d)) return r; return null; });
   return sink(rails, net, ground, linkAt);
 }

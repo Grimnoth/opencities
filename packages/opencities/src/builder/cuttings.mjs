@@ -99,7 +99,9 @@ export function dig({ nodes, links }, ground, streets) {
     }
     edge = next;
   }
-  for (const [i, v] of down) nodes[i].cap = min(nodes[i].cap, max(v, nodes[i].low ?? nodes[i].over));
+  // Where the land stands higher on the way, the tracks rise to it and come down from it no steeper than that either.
+  const land = spread([...down.keys()].map((n) => [n, nodes[n].low ?? nodes[n].over]), (l) => -steep(l), (v, had) => v > (had ?? -Infinity) + 1e-6, (l) => !l.tunnel && down.has(l.a) && down.has(l.b));
+  for (const [i, v] of down) nodes[i].cap = min(nodes[i].cap, max(v, nodes[i].mouth === undefined ? land.get(i) : nodes[i].low ?? nodes[i].over));
   return { groups, kept };
 }
 /** Undoes `sink`: tracks, trains and platforms go back up to the ground, and the first meters of the tunnels are left out. `linkAt` gives the link outside a tunnel that a piece of track was drawn from. */
@@ -119,6 +121,16 @@ export function afloat(rails, ground, linkAt) {
 }
 const mod = (p, q) => hypot(p.x - q.x, p.y - q.y);
 const dense = (line) => line.flatMap((b, i) => { if (!i) return [{ ...b }]; const a = line[i - 1], n = max(1, ceil(mod(a, b) / 4)); return Array.from({ length: n }, (_, k) => { const t = (k + 1) / n; return { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t, up: a.up + (b.up - a.up) * t }; }); });
+/** Where two tracks cross or meet, a spot can be nearer to the other one. A track that leaves its own links for a few meters stays on them. */
+const steady = (on) => {
+  const met = (l, o) => !l || !o || l === o || l.a === o.a || l.a === o.b || l.b === o.a || l.b === o.b, out = [...on];
+  for (let i = 0; i < out.length; i++) {
+    const was = out[i - 1], fits = (o) => o && met(was, o);
+    if (i && was && !met(was, out[i])) { let j = i; while (j < out.length && j - i < 5 && !fits(out[j])) j++; if (j === out.length || j - i < 5) out.fill(was, i, j); }
+    else if (!i && out[0]) { let j = 1; while (j < out.length && j < 5 && met(out[j - 1], out[j])) j++; if (j < 4 && j < out.length && out[j]) out.fill(out[j], 0, j); }
+  }
+  return out;
+};
 /** Brings the tracks of a `rails.json` down to where the net says, and marks what lies under a street or in a tunnel. `linkAt` gives the link that a piece of track was drawn from. */
 export function sink(rails, net, ground, linkAt) {
   const { nodes, links } = net;
@@ -129,7 +141,7 @@ export function sink(rails, net, ground, linkAt) {
   rails.tracks.forEach((track, index) => {
     const [kind, ...flat] = track, street = kind === 7, whole = unpacked(flat);
     const over = kind > 1 && !street;
-    const line = dense(whole), on = line.slice(1).map((p, i) => linkAt({ x: (line[i].x + p.x) / 2, y: (line[i].y + p.y) / 2 }, line[i], p));
+    const line = dense(whole), on = steady(line.slice(1).map((p, i) => linkAt({ x: (line[i].x + p.x) / 2, y: (line[i].y + p.y) / 2 }, line[i], p, false, over)));
     let any = false;
     line.forEach((p, i) => { const l = on[i] ?? on[i - 1]; p.was = street ? ground(p.x, p.y) + 0.07 : p.up; p.now = l ? min(p.was, capAt(l, p)) : p.was; if (p.was - p.now > 0.05) any = true; });
     if (over && any) { for (const p of line) if (p.was - p.now > 0.05) note({ ...p, up: p.was }, p.was - p.now); tracks.push([kind, ...packed(thin(line.map((p) => ({ x: p.x, y: p.y, up: p.now })), 0.07))]); of.push(rails.of?.[index]); return; }
@@ -165,16 +177,19 @@ const same = (a, b) => { const sorted = (s) => JSON.stringify(Object.entries(JSO
 /** The first meters of each tunnel, from its mouth. */
 function leadsOf({ nodes, links }, ground) {
   const out = [], used = new Set(), other = (i, l) => (l.a === i ? l.b : l.a);
-  nodes.forEach((n, from) => {
-    if (!n.links.some((i) => links[i].tunnel) || n.links.every((i) => links[i].tunnel)) return;
-    n.lead = n.mouth ?? min(n.low ?? n.over, n.cap);
+  const mouths = []; nodes.forEach((n, i) => { if (n.links.some((k) => links[k].tunnel) && !n.links.every((k) => links[k].tunnel)) { n.lead = n.mouth ?? min(n.low ?? n.over, n.cap); mouths.push(i); } });
+  // The way down from every mouth. Where a short tunnel has one at both ends, the two ways meet in the middle.
+  const way = new Map(mouths.map((i) => [i, nodes[i].lead]));
+  for (const i of way.keys()) for (const k of nodes[i].links) if (links[k].tunnel) { const o = other(i, links[k]), v = way.get(i) - steep(links[k]) * links[k].long; if (v > (way.get(o) ?? nodes[o].over - DEEP) + 1e-6) { way.delete(o); way.set(o, v); } }
+  mouths.forEach((from) => {
+    const n = nodes[from];
     for (const first of n.links) {
       if (!links[first].tunnel || used.has(first)) continue;
       const line = [{ x: n.x, y: n.y, up: n.lead }]; let at = from, by = first, gone = 0;
       for (;;) {
         const l = links[by]; used.add(by); const o = other(at, l), q = nodes[o]; gone += l.long;
-        // It goes on down, but never up again to the street.
-        q.lead ??= min(line.at(-1).up, max(line.at(-1).up - steep(l) * l.long, q.over - DEEP));
+        // It goes on down, and up again only to another way out.
+        q.lead ??= max(way.get(o) ?? -Infinity, min(line.at(-1).up, max(line.at(-1).up - steep(l) * l.long, q.over - DEEP)));
         line.push({ x: q.x, y: q.y, up: q.lead });
         if (gone >= INSIDE && (q.over - q.lead > DEEP - 0.5 || gone > 3 * INSIDE)) break;
         const next = q.links.filter((i) => i !== by && links[i].tunnel && !used.has(i)); if (!next.length) break;
