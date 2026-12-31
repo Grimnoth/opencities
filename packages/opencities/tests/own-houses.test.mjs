@@ -114,6 +114,8 @@ test("a map that would grow too heavy gets plainer blocks, and only the steps th
   assert.ok(told.length <= 5, `${told}`);
   const before = readFileSync(join(folder, "scene.json"), "utf8");
   assert.equal(await addHouses(folder, () => {}, { read: async () => all, load: (_, scene) => 0.96 + corners(scene) / 1e4 }), null);
+  // Without blocks there is room, but even the plainest ones are too heavy.
+  assert.equal(await addHouses(folder, () => {}, { read: async () => all, load: (_, scene) => (corners(scene) > 4 ? 1.5 : 0.5) }), null);
   assert.equal(readFileSync(join(folder, "scene.json"), "utf8"), before, "a map without room stays as it is");
 });
 
