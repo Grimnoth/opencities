@@ -1,0 +1,32 @@
+name: Daily round
+# Packs three places of main once a day for the Mac mini, which times them for /dev/metrics. The mini fetches the pack by itself: site/scripts/mini/fetch.mjs.
+# It sends the times to speed-result.yml. Without the mini nothing happens with the pack, and it goes after a day.
+on:
+  schedule: # Far from midnight UTC, because a round belongs to the day on which it starts
+    - cron: "23 10 * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  pack:
+    if: github.repository == 'william-wei-zhu/opencities' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            site/scripts
+            packages/opencities/src
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+      - run: bash site/scripts/pack-round.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: daily-round
+          path: pack
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 1

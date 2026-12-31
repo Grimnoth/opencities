@@ -1,0 +1,145 @@
+{
+  "id": "np/bhimdatta",
+  "name": "Bhimdatta",
+  "region": "Sudurpashchim Province",
+  "country": "Nepal",
+  "names": {
+    "zh": {
+      "name": "马亨德拉讷格尔",
+      "region": "远西省"
+    },
+    "es": {
+      "name": "Bhimdatta",
+      "region": "Provincia de Sudurpashchim"
+    },
+    "fr": {
+      "name": "Bhimdatta",
+      "region": "Sudurpashchim"
+    },
+    "ja": {
+      "name": "マヘンドラナガル",
+      "region": "スドゥパシュチム州"
+    },
+    "de": {
+      "name": "Bhimdatta",
+      "region": "Provinz Sudurpashchim"
+    },
+    "hi": {
+      "name": "भिम् डत्ता",
+      "region": "सुदूरपश्चिम प्रदेश"
+    },
+    "pl": {
+      "name": "Bhimdatta"
+    },
+    "ar": {
+      "name": "بيمداتا"
+    },
+    "ne": {
+      "name": "भिमदत्त",
+      "region": "सुदूरपश्चिम प्रदेश"
+    }
+  },
+  "kind": "city",
+  "center": [
+    28.96657,
+    80.17855
+  ],
+  "reach": 5900,
+  "population": 104444,
+  "populationSource": "https://www.openstreetmap.org/node/2924267068",
+  "qualifies": "Bhimdatta has about 104,444 people.",
+  "osm": "node/2924267068",
+  "wikidata": "Q1447167",
+  "style": "city",
+  "maintainers": [
+    "meravi"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 49217,
+    "drawn": 26000,
+    "recorded": 5,
+    "floors": 40,
+    "guessed": 25955,
+    "sections": 10,
+    "bridges": 0,
+    "trees": 45867,
+    "mappedTrees": 354
+  },
+  "relief": 139,
+  "built": "2026-12-31",
+  "added": "2026-12-31",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "private": [
+    "w257444042",
+    "w435441813",
+    "w435499600",
+    "w435499771",
+    "w435501048",
+    "w435582884",
+    "w435582933",
+    "w503784952",
+    "w503974905",
+    "w944548188",
+    "w944548189",
+    "w1055343084",
+    "w1214443129",
+    "w1215796112",
+    "w1370660031",
+    "w414964149",
+    "w435582841",
+    "w503894048",
+    "w810738522",
+    "w839541453",
+    "w839541454",
+    "w940891676",
+    "w940891677",
+    "w1030050821",
+    "w1172480855",
+    "w1226369919"
+  ],
+  "view": {
+    "at": [
+      28.96657,
+      80.17855
+    ],
+    "facing": 35,
+    "distance": 600,
+    "rise": 0.35
+  },
+  "landmarks": [
+    {
+      "id": "w1044492469",
+      "name": "Bal jagritee college"
+    },
+    {
+      "id": "w256949764",
+      "name": "Central Library"
+    },
+    {
+      "id": "w503975872",
+      "name": "Eye Hospital"
+    },
+    {
+      "id": "w503898503",
+      "name": "Mantra Hospital"
+    },
+    {
+      "id": "w502990231",
+      "name": "Seti Mahakali Nursing College"
+    }
+  ]
+}

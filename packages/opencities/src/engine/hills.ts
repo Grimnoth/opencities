@@ -269,7 +269,15 @@ export function decksOf(decks: Deck[], road: string, colors?: string[], { ground
       const d = line[Math.min(line.length - 1, i + 1)].clone().sub(line[Math.max(0, i - 1)]);
       return new THREE.Vector3(-d.z, 0, d.x).normalize().multiplyScalar(cable ? 1.1 : half);
     });
-    const thick = kind && kind !== "lanes" ? 0.45 : cable ? 2.2 : banks ? 1.4 : width > 10 ? 2.6 : 1.8, down = (p: THREE.Vector3) => { const q = p.clone(); q.y = solid.has(index) ? Math.min(p.y - 0.4, ground(p.x, p.z) - 1.5) : p.y - thick; return q; };
+    const thick = kind && kind !== "lanes" ? 0.45 : cable ? 2.2 : banks ? 1.4 : width > 10 ? 2.6 : 1.8;
+    const down = (p: THREE.Vector3) => {
+      const q = p.clone();
+      // Flat streets don't write depth, so the buried part of a bank would show through them.
+      if (!solid.has(index)) q.y -= thick;
+      else if (ground === FLAT && p.y >= 0) q.y = 0;
+      else q.y = Math.min(p.y - 0.4, ground(p.x, p.z) - 1.5);
+      return q;
+    };
     for (let i = 0; i + 1 < line.length; i++) {
       const [a, b, s, t] = [line[i], line[i + 1], across[i], across[i + 1]], [al, ar, bl, br] = [a.clone().sub(s), a.clone().add(s), b.clone().sub(t), b.clone().add(t)];
       // It leans with the road. Standing straight up, it would point away from whoever looks uphill, and the road would be drawn as its own underside.
