@@ -1,9 +1,11 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import test from "node:test";
 import { daysTo, flowsOf, groundOf, pulseOf, readPulls } from "../src/lib/metrics.ts";
-import { filesFor, kindOf, landingOf, pullOf, questionFor, readLive, readQueue, shapeQueue, tabOf } from "../src/lib/queue.ts";
+import { filesFor, isGone, isOld, kindOf, landingOf, pullOf, questionFor, readLive, readQueue, shapeQueue, tabOf } from "../src/lib/queue.ts";
 import { kindsOf } from "../scripts/kinds.mjs";
 import { byItself, kindsBy, letsIn, offers } from "../src/lib/rules.ts";
+import { soon, within } from "../src/lib/soon.ts";
 import { titled } from "../src/lib/titled.ts";
 
 // Answers as GitHub gives them, cut down to what the pages read.
@@ -170,8 +172,9 @@ test("titles are shown without a country, as on the contributors page", () => {
 const page = (pulls, more = {}) => ({ repository: { pullRequests: { nodes: pulls, pageInfo: { hasNextPage: false, endCursor: null } }, ...more.repository }, ...more.top });
 test("the queue is grouped by state, oldest first, with main, release and what merged", () => {
   const history = { nodes: [
-    { oid: "c3", statusCheckRollup: { contexts: { nodes: [run("places", null), run("tests", null), run("build", null)] } } },
-    { oid: "c2", statusCheckRollup: null },
+    { oid: "c3", parents: { nodes: [{ oid: "c2" }] }, statusCheckRollup: { contexts: { nodes: [run("places", null), run("tests", null), run("build", null)] } } },
+    { oid: "theirs", statusCheckRollup: { contexts: { nodes: ["places", "tests", "build"].map((n) => run(n, "SUCCESS")) } } },
+    { oid: "c2", parents: { nodes: [{ oid: "c1" }] }, statusCheckRollup: null },
     { oid: "c1", statusCheckRollup: { contexts: { nodes: [run("places", "SUCCESS"), run("tests", "FAILURE"), run("build", "SUCCESS")] } } },
   ] };
   const first = page([node({ number: 3, createdAt: "2026-05-03T00:00:00Z", files: { totalCount: 1, nodes: [{ path: "README.md" }] } }), node({ number: 2, createdAt: "2026-05-02T00:00:00Z" }), node({ number: 9, baseRefName: "release" })], {
@@ -373,4 +376,50 @@ test("the queue says how far a change reaches, and who holds it", () => {
   assert.equal(own(["places/us/boston/scene.json", "site/scripts/art/boston.mjs", "packages/opencities/src/builder/cities/us-boston.mjs"]), "places", "with its own scripts"); assert.equal(own(["places/us/boston/scene.json", "site/scripts/art/bath.mjs"]), "site");
   assert.equal(p(["places/us/boston/scene.json"], { files: { totalCount: 200, nodes: [{ path: "places/us/boston/scene.json" }] } }).reach, "site", "a list GitHub cut short");
   assert.deepEqual(p(["BUILDING.md"], { assignees: { nodes: [{ login: "andyszy" }] }, reviewRequests: { nodes: [{ requestedReviewer: { login: "will" } }] } }).owners, ["andyszy"], "a person who was only asked for a review holds nothing");
+});
+
+test("a page drops what a newer list no longer has, and doesn't call an old list live", () => {
+  const at = "2026-12-31T08:58:39Z", l = (read) => ({ read, waiting: null, pulls: { 1: { landing: null, closed: false }, 2: { landing: { at }, closed: false }, 3: { landing: null, closed: true } } });
+  const gone = (now) => [1, 2, 3, 4].map((n) => isGone(now, n, at));
+  assert.deepEqual(gone(l("2026-12-31T10:12:22Z")), [false, true, true, true], "the fourth landed before the newer list was read");
+  assert.deepEqual(gone(l(at)), [false, true, true, false], "the same list only lacks what GitHub didn't answer about");
+  assert.deepEqual(gone(null), [false, false, false, false]);
+  assert.deepEqual(["2026-12-31T09:04:00Z", "2026-12-31T10:15:00Z"].map((now) => isOld(at, Date.parse(now))), [false, true]);
+});
+
+test("what is kept has one name for pages and for /api, and a page waits for it only a moment", async () => {
+  const source = readFileSync(new URL("../src/lib/dev.ts", import.meta.url), "utf8");
+  assert.match(source, /unstable_cache\(once\(read\)\.bind\(null\), /, "only a bound function has the same text in every part of the build");
+  let answer;
+  await soon(new Promise((done) => { answer = done; }), 5);
+  answer();
+  await soon(Promise.reject(new Error("refused")), 60_000);
+});
+
+test("main passed when a train had already checked exactly what it landed", () => {
+  const three = (conclusion) => ["places", "tests", "build"].map((n) => run(n, conclusion)), BOT = "41898282+github-actions[bot]@users.noreply.github.com", DONE = "Merge pull request #1791 from x/y\n\nPave squares\n\nChecked: by its merge train\n";
+  const commit = (oid, parent, contexts, more) => ({ oid, parents: { nodes: parent ? [{ oid: parent }] : [] }, statusCheckRollup: { contexts: { nodes: contexts } }, ...more });
+  const says = (message, email, top = three("SKIPPED")) => { const q = shapeQueue([page([], { repository: { defaultBranchRef: { target: { history: { nodes: [commit("b", "a", top, { message, committer: { email } }), commit("a", null, three("SUCCESS"))] } } } } })], live, "x"); return [q.main?.sha, q.main?.result]; };
+  assert.deepEqual(says(DONE, BOT), ["b", "pass"]);
+  assert.deepEqual(says(DONE, "ana@example.org"), ["a", "pass"], "only a train may say so, and otherwise the next older one with a result counts");
+  assert.deepEqual(says("Checked: on main, after it landed", BOT), ["a", "pass"]);
+  assert.deepEqual(says(DONE, BOT, [run("places", "SKIPPED"), run("tests", "SUCCESS"), run("build", "SUCCESS")]), ["b", "fail"], "one skipped check is still no pass");
+  const check = readFileSync(new URL("../../.github/workflows/check.yml", import.meta.url), "utf8");
+  assert.equal(check.split(`committer.email != '${BOT}' || !endsWith(github.event.head_commit.message, 'Checked: by its merge train')`).length, 4, "the same rule as in check.yml, for each of its three jobs");
+});
+
+test("the checks of main are read for the commits that main was at", async () => {
+  const asked = [], history = { nodes: [{ oid: "new", parents: { nodes: [{ oid: "old" }] } }, { oid: "theirs", parents: { nodes: [] } }, { oid: "old", parents: { nodes: [] } }] };
+  const q = await readQueue(async (question) => {
+    if (question.includes("defaultBranchRef")) return { repository: { defaultBranchRef: { target: { history } } } };
+    if (!question.includes("object(oid")) return page([]);
+    asked.push(question);
+    return { repository: { c0: null, c1: { oid: "old", statusCheckRollup: { contexts: { nodes: ["places", "tests", "build"].map((n) => run(n, "SUCCESS")) } } } } };
+  }, live);
+  assert.deepEqual([asked.length, asked[0].includes("theirs"), q.main, q.tip], [1, false, { result: "pass", sha: "old" }, "new"]);
+});
+
+test("a page gives up on an answer that takes too long", async () => {
+  await assert.rejects(within(new Promise(() => {}), 5), /no answer within/);
+  assert.equal(await within(Promise.resolve(3)), 3);
 });

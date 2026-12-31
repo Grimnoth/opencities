@@ -1,6 +1,6 @@
 import { REPO } from "./brand.ts";
 import type { No } from "./decide.ts";
-import { REQUIRED, TABS, tabOf, type Claude, type LiveAnswer, type Queue, type QueuePull, type Tab } from "./queue.ts";
+import { isGone, REQUIRED, TABS, tabOf, type Claude, type LiveAnswer, type Queue, type QueuePull, type Tab } from "./queue.ts";
 
 // The cards of the review queue at /dev/approvals-queue: what a person decides about each open pull request.
 // A card comes from one marked comment that a maintainer's agent posts on the pull request (docs/decision-cards.md), or, without one, from GitHub's own data.
@@ -265,8 +265,8 @@ export function refreshed(i: Item, l: LiveAnswer["pulls"][number] | undefined): 
 }
 /** The pull requests as they stand this minute, so that the question before a choice names the right ones. Without an answer, as the page has them. */
 export async function itemsNow(b: Review | null, get: typeof fetch = fetch): Promise<Item[]> {
-  const said = await get("/api/queue").then((r) => (r.ok ? r.json() as Promise<LiveAnswer & { at: string }> : null)).catch(() => null), pulls = b && said && said.at > b.queue.at ? said.pulls : {};
-  return (b?.items ?? []).filter((i) => !pulls[i.number]?.landing && !pulls[i.number]?.closed).map((i) => refreshed(i, pulls[i.number]));
+  const said = await get("/api/queue").then((r) => (r.ok ? r.json() as Promise<LiveAnswer & { at: string }> : null)).catch(() => null), now = b && said && said.at > b.queue.at ? said : null;
+  return (b?.items ?? []).filter((i) => !isGone(now, i.number, b!.queue.at)).map((i) => refreshed(i, now?.pulls[i.number]));
 }
 
 /** A reader's choice and note for one pull request, kept in their browser for the commit and the exact card they saw. `head` was the newest commit then, which can be newer than the card's, `read` is when that page was read from GitHub, and `main` its newest commit of main. */

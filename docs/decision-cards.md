@@ -115,7 +115,7 @@ Under "Needs a person" the rows come in five parts, in this order. `sectionOf` i
 
 GitHub is read on the server, never from a reader's browser, and every reader shares the answers.
 
-- **The whole list** is kept for 5 minutes, and so are the cards. A refresh asks GitHub's GraphQL once for each 100 open pull requests, with their last 30 comments and the last answer of Claude's review, and at most 3 times, besides the queue itself. A card with more than 30 comments after it isn't seen, so post it again. The same goes for Claude's, which stays in its first comment. GitHub's search of comments would ask less, but found a new card only after many minutes.
+- **The whole list** is kept for 5 minutes, and so are the cards. After a quiet spell the page opens with the old one while GitHub is asked again. Until the new one is there, usually within half a minute, the page says how old it is instead of "Live". A refresh asks GitHub's GraphQL once for each 100 open pull requests, with their last 30 comments and the last answer of Claude's review, and at most 3 times, besides the queue itself. A card with more than 30 comments after it isn't seen, so post it again. The same goes for Claude's, which stays in its first comment. GitHub's search of comments would ask less, but found a new card only after many minutes.
 - **Where each one stands** is read again every 30 seconds while the page is open and on screen, through `/api/queue`: checks, labels, conflicts, the train and what landed. That is one question for each 25 open pull requests, and two points each of the 5,000 that GitHub allows in an hour. New pull requests and new cards come with the next whole list.
 - **"Live on the site"** means that the version of the site you are looking at has the commit in its history.
 
@@ -127,7 +127,7 @@ Without a `GITHUB_TOKEN` the page says it can't show anything.
 
 - **Current train:** what it carries, and how far its three checks are beside what they usually take.
 - **Next up,** and then what is stuck, with the reason and who has to do something. "Approve again" leads to its card, and an approval can be taken back here.
-- **Recent trains and what was merged by hand,** also a push to `main` without a pull request.
+- **Recent trains and what was merged by hand,** also a push to `main` without a pull request. Eight trains, and what came by hand in the last day.
 
 `readTrains` in `site/src/lib/trains.ts` reads all of it from the runs of the workflows on GitHub, about 6 questions, kept for 20 seconds. A train says why it left a pull request behind in a notice called "Merge train", one line of JSON: `{"v":1,"job":"compose","lane":"slow","notes":[],"out":[{"number":31,"why":"…"}],"later":[]}`. Without one the page gives no reason.
 
