@@ -1,0 +1,12 @@
+{
+  "about": "Light gray Stone Mountain granite, Georgia red and tan brick, painted cream and white siding in the village, under charcoal shingle and slate roofs, surrounded by Piedmont pine and hardwood forest.",
+  "walls": ["#c5beb0", "#9e5b47", "#dfd9cc", "#b6afa2", "#a96c55", "#d4cbb9", "#8c877d"],
+  "roofs": ["#4b4e52", "#676a6e", "#87898c"],
+  "ground": "#9d9a8f",
+  "road": "#636468",
+  "green": "#5b7a45",
+  "tiles": ["#47494d", "#5b5e62", "#6e6860", "#7c5749"],
+  "wild": "#546e3f",
+  "rock": "#b2aca0",
+  "glass": 0.25
+}

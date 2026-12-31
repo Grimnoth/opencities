@@ -1,0 +1,192 @@
+{
+  "id": "kz/karaganda",
+  "name": "Karaganda",
+  "region": "Karaganda Region",
+  "country": "Kazakhstan",
+  "names": {
+    "zh": {
+      "name": "卡拉干达",
+      "region": "卡拉干达州"
+    },
+    "es": {
+      "name": "Karagandá",
+      "region": "Provincia de Karagandá"
+    },
+    "fr": {
+      "name": "Karaganda",
+      "region": "Oblys de Karaganda"
+    },
+    "ja": {
+      "name": "カラガンダ",
+      "region": "カラガンダ州"
+    },
+    "de": {
+      "name": "Karaganda",
+      "region": "Gebiet Qaraghandy"
+    },
+    "pt": {
+      "name": "Karaganda",
+      "region": "Karaganda"
+    },
+    "it": {
+      "name": "Karaganda",
+      "region": "Regione di Karaganda"
+    },
+    "ko": {
+      "name": "카라간다",
+      "region": "카라간다주"
+    },
+    "hi": {
+      "name": "कारागंदी",
+      "region": "काराग़ान्दी प्रांत"
+    },
+    "pl": {
+      "name": "Karaganda",
+      "region": "Obwód karagandyjski"
+    },
+    "ru": {
+      "name": "Караганда",
+      "region": "Карагандинская область"
+    },
+    "he": {
+      "name": "קראגנדי",
+      "region": "מחוז קרגנדה"
+    },
+    "fi": {
+      "name": "Karaganda",
+      "region": "Karagandan alue"
+    },
+    "ar": {
+      "name": "كارقندا",
+      "region": "أوبليس كراغندي"
+    },
+    "id": {
+      "name": "Karagandy",
+      "region": "Provinsi Qarağandı"
+    },
+    "tr": {
+      "name": "Karağandı",
+      "region": "Karagandı Eyaleti"
+    },
+    "vi": {
+      "name": "Karagandy",
+      "region": "Karagandy"
+    },
+    "th": {
+      "name": "คาราฆันเดอ"
+    }
+  },
+  "kind": "city",
+  "center": [
+    49.795,
+    73.108
+  ],
+  "reach": 5500,
+  "population": 520486,
+  "populationSource": "https://www.openstreetmap.org/relation/3386005",
+  "qualifies": "Karaganda has about 520,486 people.",
+  "osm": "relation/3386005",
+  "wikidata": "Q484706",
+  "within": null,
+  "alone": {
+    "source": "https://www.openstreetmap.org/relation/3386005",
+    "checked": "2026-12-31"
+  },
+  "style": "karaganda",
+  "maintainers": [
+    "dickinsonre"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 19297,
+    "drawn": 19297,
+    "recorded": 338,
+    "floors": 1342,
+    "guessed": 17617,
+    "sections": 26,
+    "bridges": 37,
+    "trees": 50423,
+    "mappedTrees": 308
+  },
+  "relief": 89,
+  "built": "2026-12-31",
+  "added": "2026-12-31",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "w53366971",
+      "name": "Miners' Palace of Culture"
+    },
+    {
+      "id": "w338659076",
+      "name": "Cathedral of Our Lady of Fatima",
+      "wikidata": "Q1135597",
+      "names": {
+        "es": "Catedral de Nuestra Señora de Fátima",
+        "fr": "Cathédrale Notre-Dame-de-Fátima de Karaganda",
+        "de": "Kathedrale Mutter aller Nationen",
+        "it": "Cattedrale di Nostra Signora di Fatima",
+        "ru": "Собор Пресвятой Девы Марии Фатимской",
+        "id": "Katedral Karaganda"
+      }
+    },
+    {
+      "id": "w424038790",
+      "name": "Karaganda Regional Mosque",
+      "wikidata": "Q13668720",
+      "names": {
+        "ru": "Карагандинская областная мечеть"
+      }
+    },
+    {
+      "id": "w1533602342",
+      "name": "Karaganda Circus",
+      "wikidata": "Q205955",
+      "names": {
+        "de": "Zirkus Qaraghandy",
+        "ru": "Карагандинский цирк"
+      }
+    },
+    {
+      "id": "w515919038",
+      "name": "Holy Presentation Cathedral",
+      "wikidata": "Q1354963",
+      "names": {
+        "de": "Heilige Wwedenski-Kathedrale",
+        "it": "Cattedrale di Nostra Signora della Presentazione al Tempio",
+        "pl": "Sobór Wprowadzenia Matki Bożej do Świątyni w Karagandzie",
+        "ru": "Свято-Введенский собор"
+      }
+    }
+  ],
+  "view": {
+    "at": [
+      49.80945,
+      73.08425
+    ],
+    "facing": 66,
+    "distance": 210,
+    "rise": 0.3
+  },
+  "walk": {
+    "at": [
+      49.80922,
+      73.08325
+    ],
+    "facing": 66,
+    "rise": 0.05
+  }
+}

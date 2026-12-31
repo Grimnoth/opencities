@@ -2,7 +2,7 @@
 import { Fragment, useEffect, useState } from "react";
 import type { Picked } from "opencities/engine";
 import { nowIn, openNow, readHours } from "opencities/hours";
-import { type About, aboutBuilding, web } from "@/lib/about";
+import { type About, aboutBuilding, mapPage, web } from "@/lib/about";
 import { type Listed, SITE } from "@/lib/brand";
 import { T, useText } from "./text";
 import { type Key, localeOf, pathOf, unitsOf } from "@/lib/language";
@@ -52,12 +52,20 @@ export const ContributePanel = ({ subject, places, onPick, still, tab, onTab, on
   </>;
 };
 export const UsePanel = ({ place }: { place: Listed }) => { const text = useText(); return <><Prompt title={text.t("use")} text={usePrompt(text, place)} /><Connect /></>; };
-/** One line for each app, so that people can add our MCP server to it. */
-const SERVER = `${SITE}/api/mcp`, Connect = () => {
+/** A button to our page in Claude's directory, and one line for each other app, so that people can add our MCP server to it. No logo of Claude: Anthropic has to approve that first. */
+const SERVER = `${SITE}/api/mcp`, LISTED = "https://claude.ai/directory/opencities-3d", Connect = () => {
   const { t } = useText();
   return (
     <section className="grid gap-4 border-t border-line pt-5">
       <div className="grid gap-2"><h2 className="text-3xl leading-none">{t("connect")}</h2><p className="text-lg">{t("connect.how")}</p></div>
+      <div className="grid gap-1.5">
+        <h3 className="font-semibold">Claude</h3>
+        <p>{t("connect.claude")}</p>
+        <a href={LISTED} target="_blank" rel="noopener noreferrer" className="flex min-h-14 items-center justify-center gap-2.5 rounded-lg bg-ink px-5 text-[19px] font-semibold tracking-tight text-page hover:opacity-85">
+          {t("connect.add")}
+          <svg className="shrink-0 rtl:-scale-x-100" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M7 17 17 7M8 7h9v9" /></svg>
+        </a>
+      </div>
       <CopyLine name="Claude Code" text={`claude mcp add --transport http opencities ${SERVER}`} />
       <CopyLine name="Codex" text={`codex mcp add opencities --url ${SERVER}`} />
       <CopyLine name={t("connect.other")} text={SERVER}>{t("connect.where")}</CopyLine>
@@ -84,7 +92,7 @@ export function PickedPanel({ picked, place, onMakers, children }: { picked: Pic
   return <Fragment key={picked.id}>{children}<Building picked={picked} place={place} onMakers={onMakers} /></Fragment>;
 }
 
-type Row = { k: string; v: string; from?: { source: string; checked: string } };
+type Row = { k: string; v: string; from?: { source: string; checked?: string; /** Who recorded it, where that has to be said. */ by?: string } };
 const Known = ({ rows }: { rows: Row[] }) => {
   const { t } = useText();
   return (
@@ -93,7 +101,7 @@ const Known = ({ rows }: { rows: Row[] }) => {
         <div key={k} className="flex items-baseline gap-3 py-2">
           <dt className="label w-24 shrink-0 text-muted capitalize">{FACTS.has(k) ? t(`fact.${k}` as Key) : k}</dt>
           <dd className="min-w-0 flex-1 leading-snug font-semibold wrap-anywhere first-letter:uppercase">{v}</dd>
-          {from && <dd className="shrink-0 text-base" title={t("fact.when", { date: from.checked })}><Out href={from.source}>{t("fact.source")}</Out></dd>}
+          {from && <dd className={from.by ? "max-w-[55%] text-end text-[15px] leading-snug" : "shrink-0 text-base"} title={from.checked && t("fact.when", { date: from.checked })}><Out href={from.source}>{from.by ?? t("fact.source")}</Out></dd>}
         </div>
       ))}
     </dl>
@@ -125,7 +133,7 @@ function Wild({ picked: { id, sight: s }, place }: { picked: Extract<Picked, { t
       <ReportWrong key={id} place={place.id} on={id} onSent={reported.add} />
       <Copy fold color="bg-[#f3c56b] text-black hover:brightness-110" label={t(reported.known.length ? "improve.sight.fix" : "improve.sight")} text={contributePrompt(text, { place, building: { id, name: s.name, at: s.at }, reported: reported.known.map((tag) => t(`report.${tag}`)) })} />
       <p className="-mt-2 text-[15px] text-muted">{t("paste.building")}</p>
-      <p className="text-[15px]"><Out href={`https://www.openstreetmap.org/node/${id.slice(1)}`}>OpenStreetMap</Out></p>
+      <p className="text-[15px]"><Out href={mapPage(id)}>OpenStreetMap</Out></p>
     </>
   );
 }
@@ -142,7 +150,7 @@ function Site({ picked: { facts, edit, id, at }, place }: { picked: Extract<Pick
       <p className="flex flex-wrap gap-2">
         <Go href={`https://www.google.com/maps/search/?${new URLSearchParams({ api: "1", query: named ? `${named}, ${place.name}` : at.join(",") })}`}>{t("link.google")}</Go>
       </p>
-      <p className="text-[15px]"><Out href={`https://www.openstreetmap.org/${id[0] === "w" ? "way" : "relation"}/${id.slice(1)}`}>OpenStreetMap</Out></p>
+      <p className="text-[15px]"><Out href={mapPage(id)}>OpenStreetMap</Out></p>
     </>
   );
 }
@@ -156,8 +164,9 @@ function Building({ picked: { facts: f, edit, id, at }, place, onMakers }: { pic
   useEffect(() => { let here = true; void aboutBuilding(place.id, id).then((a) => { if (here) setAbout(a); }); return () => { here = false; }; }, [place.id, id]);
   const a = about ?? {}, given = edit?.facts ?? {}, named = edit?.name ?? f.name, name = named ?? a.address ?? t("unnamed");
   const use = kindOf(f.use, text);
-  // Only what a contributor checked, with its source. Everything else about a building comes from Exa when someone opens it, in their language.
-  const rows = [...new Set([...ORDER, ...Object.keys(given)])].filter((k) => k in given && !HIDDEN.includes(k)).map((k): Row => ({ k, v: `${given[k].value}${k === "height" ? ` ${unitsOf(language)[0]}` : ""}`, from: given[k] }));
+  // Only what a contributor checked and the year in the city's own records or on the map, each with its source. Everything else about a building comes from Exa when someone opens it, in their language.
+  const { built } = a, recorded: Row[] = built && !given.year ? [{ k: "year", v: built.about ? t("fact.around", { year: built.year }) : `${built.year}`, from: { source: built.url ?? mapPage(id), checked: built.read, by: built.by ?? "OpenStreetMap" } }] : [];
+  const rows = [...recorded, ...[...new Set([...ORDER, ...Object.keys(given)])].filter((k) => k in given && !HIDDEN.includes(k)).map((k): Row => ({ k, v: `${given[k].value}${k === "height" ? ` ${unitsOf(language)[0]}` : ""}`, from: given[k] }))];
   const said = found && found !== "busy" && (found.about || found.surprise || found.story || found.inside.length), week = readHours(a.hours), [today, minute] = a.zone ? nowIn(a.zone) : [0, 0], now = week && a.zone ? openNow(week, [today, minute]) : null, inside = a.inside ?? [], address = given.address ? undefined : a.address;
   const highlights = found && found !== "busy" && found.inside.length > 0, list = (shops: NonNullable<About["inside"]>) => (
     <ul className="grid gap-1">
@@ -214,7 +223,7 @@ function Building({ picked: { facts: f, edit, id, at }, place, onMakers }: { pic
       <p className="-mt-2 text-[15px] text-muted">{t("paste.building")}</p>
       {edit?.notes && <p>{edit.notes}</p>}
       <p className="flex flex-wrap gap-x-5 gap-y-1 text-[15px]">
-        <Out href={`https://www.openstreetmap.org/${id[0] === "w" ? "way" : "relation"}/${id.slice(1)}`}>OpenStreetMap</Out>
+        <Out href={mapPage(id)}>OpenStreetMap</Out>
         {edit?.shapeSources?.map((u) => <Out key={u} href={u}>{t("fact.shape", { site: new URL(u).hostname.replace("www.", "") })}</Out>)}
       </p>
     </>

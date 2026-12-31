@@ -29,16 +29,90 @@ export function within(border: Position[][], [lat, lon]: Position) {
   return is ? near : -near;
 }
 
+const boxes = new WeakMap<Position[][], number>(), pairs = new WeakMap<Position[][], WeakMap<Position[][], boolean>>();
+/** How much a border holds, in square degrees, to tell which of two is smaller. */
+function sizeOf(border: Position[][]) {
+  let size = boxes.get(border);
+  if (size === undefined) boxes.set(border, (size = Math.max(0, ...border.map((ring) => Math.abs(ring.reduce((t, [lat, lon], i) => { const [y, x] = ring[(i + 1) % ring.length]; return t + lat * x - y * lon; }, 0) / 2)))));
+  return size;
+}
+/** Whether a border lies inside a larger one, as the Bronx does in New York City. The two may share a stretch, which is drawn a little differently on each. A town that a city only wraps around, as Boston does around Brookline, has nothing deep inside it. */
+export function nested(inner: Position[][], outer: Position[][]) {
+  if (inner === outer || sizeOf(inner) >= sizeOf(outer)) return false;
+  let known = pairs.get(inner);
+  if (!known) pairs.set(inner, (known = new WeakMap()));
+  let is = known.get(outer);
+  if (is === undefined) { const deep = inner.flat().map((p) => within(outer, p)); known.set(outer, (is = deep.some((d) => d > HYSTERESIS) && deep.filter((d) => d > -HYSTERESIS).length >= deep.length * 0.9)); }
+  return is;
+}
+
+/** Which of the cities whose borders hold a spot it belongs to, as a place in the list. A borough comes before the city around it, and then the one it lies deepest in. `owners` has the border of each and how deep the spot lies in it. */
+export function innermost(owners: [border: Position[][], deep: number][]) {
+  let best = -1;
+  owners.forEach(([border, deep], i) => {
+    if (owners.length > 1 && owners.some(([other]) => nested(other, border))) return;
+    if (best < 0 || deep > owners[best][1]) best = i;
+  });
+  return best;
+}
+
+/** Which city a spot belongs to, and usually which map draws it: the real border first, and then the map that reaches furthest past it. The first one gets what nobody covers. */
+export function ownerOf(areas: Area[], at: [lat: number, lon: number]) {
+  let best = 0, score = -Infinity;
+  const homes: number[] = [], owners: [NonNullable<Area["border"]>, number][] = [];
+  areas.forEach((a, i) => {
+    const deep = inside(a, at);
+    if (deep < 0) return;
+    const far = a.border && !a.link ? within(a.border, at) : -1;
+    if (far >= 0) { homes.push(i); owners.push([a.border!, far]); }
+    else if (deep > score) { best = i; score = deep; }
+  });
+  return homes.length ? homes[innermost(owners)] : best;
+}
+
+/** Which map draws a spot. A joining road draws its own preferred stretch, as it does for whoever crosses it, so nobody travels above or below the road they see. */
+export function drawerOf(areas: Area[], at: [lat: number, lon: number]) {
+  const link = areas.findIndex((a) => a.link && a.preferred && inside(a, at) >= 0 && within([a.preferred], at) >= 0);
+  return link >= 0 ? link : ownerOf(areas, at);
+}
+
+/** Each map measures longitude at its own latitude. Line up the camera's
+ * target in both maps, preserving its distance and angle to the traveler. */
+export function neighborX(x: number, offset: number, here: number, there: number) {
+  return (x - offset) * Math.cos(there * Math.PI / 180) / Math.cos(here * Math.PI / 180);
+}
+
+/** Sample the border on lines of longitude and latitude shared by both views,
+ * about 40 meters apart. Keep the old texture budget on very large maps. One
+ * more square on every side belongs to the open map, so where a neighbor's map
+ * ends is a line like any other, and people beside it stand on what they see. */
+export function maskGrid([lat, lon]: [number, number], boxes: { x: number; z: number; reach: number }[]) {
+  const wide = 111320 * Math.cos(lat * Math.PI / 180);
+  const left = Math.min(...boxes.map((b) => b.x - b.reach)), right = Math.max(...boxes.map((b) => b.x + b.reach));
+  const top = Math.min(...boxes.map((b) => b.z - b.reach)), bottom = Math.max(...boxes.map((b) => b.z + b.reach));
+  if (!(left < right && top < bottom)) throw new Error("Invalid neighbor bounds");
+  for (let cells = 2500; cells >= 1; cells /= 2) {
+    const dx = wide / cells, dz = 111320 / cells;
+    const x0 = (Math.floor((lon + left / wide) * cells) - 1 - lon * cells) * dx;
+    const z0 = (Math.floor((top / 111320 - lat) * cells) - 1 + lat * cells) * dz;
+    const cols = Math.ceil((right - x0) / dx) + 1, rows = Math.ceil((bottom - z0) / dz) + 1;
+    if (cols * rows <= 512 * 512 && Math.max(cols, rows) <= 1024) return { x0, z0, dx, dz, cols, rows };
+  }
+  throw new Error("Invalid neighbor bounds");
+}
 /** The map that someone at a spot is on, or null where there is none. `now` is the one they come from, and they keep it a little past its border. */
 export function mapFor(areas: Area[], now: Area | null | undefined, point: Position) {
   // Between cities, the real border decides. Without one, or near the end of a map, it is the map someone is deepest in.
-  let home: Area | null = null, deep = -Infinity;
+  const homes: Area[] = [], owners: [Position[][], number][] = [];
   for (const area of areas) {
     if (area.link || !area.border || inside(area, point) < END) continue;
     const far = within(area.border, point);
-    if (far >= 0 && far > deep) { home = area; deep = far; }
+    if (far >= 0) { homes.push(area); owners.push([area.border, far]); }
   }
-  if (home && now && home !== now && !now.link && deep < PAST && inside(now, point) >= END) home = now;
+  const at = innermost(owners);
+  let home: Area | null = at < 0 ? null : homes[at];
+  // Just past a borough's border someone is already deep in the city around it, so there the distance from the borough counts.
+  if (home && now && home !== now && !now.link && inside(now, point) >= END && (now.border && nested(now.border, home.border!) ? within(now.border, point) > -PAST : owners[at][1] < PAST)) home = now;
   let best: Area | null = null, margin = -Infinity;
   for (const area of areas) {
     if (home && area !== home && !area.link) continue;
@@ -165,4 +239,11 @@ export function createAreaWindow<T>({ areas, first = null, load, release, change
       run();
     },
   };
+}
+
+/** The four squares of the mask around a spot and how much each counts, as the graphics chip blends them. */
+export function blendAt({ x0, z0, dx, dz, cols, rows }: ReturnType<typeof maskGrid>, x: number, z: number): [square: number, part: number][] {
+  const u = (x - x0) / dx - 0.5, v = (z - z0) / dz - 0.5, i = Math.floor(u), j = Math.floor(v), a = u - i, b = v - j;
+  const at = (c: number, r: number) => Math.max(0, Math.min(rows - 1, r)) * cols + Math.max(0, Math.min(cols - 1, c));
+  return [[at(i, j), (1 - a) * (1 - b)], [at(i + 1, j), a * (1 - b)], [at(i, j + 1), (1 - a) * b], [at(i + 1, j + 1), a * b]];
 }

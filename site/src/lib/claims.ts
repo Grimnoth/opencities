@@ -1,4 +1,5 @@
 import { countryNames, withoutCountry } from "./countries.ts";
+import { filesFor } from "./queue.ts";
 
 /** A place that someone is building now, from an open issue or pull request on GitHub. */
 export type Claim = { name: string; user: string; url: string; /** With its country, only for finding it. */ full: string };
@@ -32,27 +33,29 @@ export function claimsFrom(open: Open[], added: Record<number, string[]>, now: n
   return [...pulls, ...issues];
 }
 
-/** Read open issues and the places added by open pull requests, one GitHub page at a time. */
-export async function readClaims(ask: <T>(path: string) => Promise<T>, now: number): Promise<Claim[]> {
+type Files = { nodes: { path: string; changeType: string }[]; pageInfo: { hasNextPage: boolean; endCursor: string | null } };
+
+/** Reads the open issues, and then which places the open pull requests add. `question` asks GitHub in GraphQL for the names of their files, 50 pull requests at a time.
+ *  One question for each pull request was too many at once, so GitHub refused some of them, and every answer held the whole change. */
+export async function readClaims(ask: <T>(path: string) => Promise<T>, question: (query: string) => Promise<unknown>, now: number): Promise<Claim[]> {
   const seen = new Map<number, Open>();
   for (let page = 1; page <= 20; page++) {
     const some = await ask<Open[]>(`issues?state=open&per_page=100&page=${page}`);
     for (const o of some) if (!seen.has(o.number)) seen.set(o.number, o);
     if (some.length < 100) break;
   }
-  const open = [...seen.values()];
-  const added = await Promise.all(open.filter((o) => o.pull_request && o.user?.type === "User").map(async (o) => {
-    const places = new Set<string>();
-    for (let page = 1; page <= 30; page++) {
-      // The time of the last change is in the address, so an unchanged pull request isn't read again.
-      const some = await ask<{ filename: string; status: string }[]>(`pulls/${o.number}/files?per_page=100&page=${page}&v=${o.updated_at}`);
-      for (const f of some) {
-        const id = f.status === "added" ? f.filename.match(/^places\/([^/]+\/[^/]+)\/place\.json$/)?.[1] : undefined;
-        if (id) places.add(id);
-      }
-      if (some.length < 100) break;
+  const open = [...seen.values()], added: Record<number, string[]> = {};
+  let left: { number: number; files: { pageInfo: Files["pageInfo"] } | null }[] = open.filter((o) => o.pull_request && o.user?.type === "User").map((o) => ({ number: o.number, files: null }));
+  // GitHub lists at most 3,000 files of a pull request, a hundred at a time.
+  for (let page = 1; page <= 30 && left.length; page++) {
+    const groups = Array.from({ length: Math.ceil(left.length / 50) }, (_, i) => left.slice(i * 50, i * 50 + 50));
+    const answers = await Promise.all(groups.map(async (some) => (await question(filesFor(some)) as { repository: Record<string, { files: Files | null } | null> }).repository));
+    const found = left.map((p, i) => ({ number: p.number, files: answers[Math.floor(i / 50)][`p${p.number}`]?.files ?? null }));
+    for (const { number, files } of found) for (const f of files?.nodes ?? []) {
+      const id = f.changeType === "ADDED" ? f.path.match(/^places\/([^/]+\/[^/]+)\/place\.json$/)?.[1] : undefined;
+      if (id) (added[number] ??= []).push(id);
     }
-    return [o.number, [...places]] as [number, string[]];
-  }));
-  return claimsFrom(open, Object.fromEntries(added), now);
+    left = found.filter((p) => p.files?.pageInfo.hasNextPage);
+  }
+  return claimsFrom(open, added, now);
 }

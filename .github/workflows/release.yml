@@ -1,9 +1,9 @@
 name: Release
 # Moves the branch "release" to the newest version of main whose checks passed. The rules are in docs/reviewing.md, "The release branch".
-# It runs only the code on main. The repository variable RELEASE turns it on: with "on" it moves the branch, and with anything else it only says what it would do.
+# Before a move it asks for the workflow "Full check" on the newest version. It runs only the code on main. The repository variable RELEASE turns it on: with "on" it moves the branch, and with anything else it only says what it would do.
 on:
   workflow_run:
-    workflows: [Check]
+    workflows: [Check, Full check]
     types: [completed]
     branches: [main]
   schedule: # When GitHub loses one of those, and to notice when nothing moves
@@ -11,13 +11,13 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
-  actions: read # The checks of main
+  actions: write # The checks of main, and to ask for the full one
   statuses: read # The timing
   issues: write # The one that says it is stuck
 concurrency: release
 jobs:
   release:
-    if: github.repository == 'william-wei-zhu/opencities' && github.ref == 'refs/heads/main' && (github.event_name != 'workflow_run' || github.event.workflow_run.event == 'push')
+    if: github.repository == 'william-wei-zhu/opencities' && github.ref == 'refs/heads/main' && (github.event_name != 'workflow_run' || github.event.workflow_run.event != 'pull_request')
     # The same key as "Merge small changes", because GitHub doesn't let a job's own token push versions that change a workflow.
     # A run that only says what it would do gets no key.
     environment: ${{ vars.RELEASE == 'on' && 'merge' || '' }}

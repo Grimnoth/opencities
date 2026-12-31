@@ -34,6 +34,7 @@
   "population": 2746388,
   "populationSource": "2020 US Census",
   "osm": "relation/122604",
+  "wikidata": "Q1297",
   "style": "chicago",
   "maintainers": [
     "william-wei-zhu"

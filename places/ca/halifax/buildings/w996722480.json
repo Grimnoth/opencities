@@ -1,0 +1,84 @@
+{
+  "id": "w996722480",
+  "name": "West22 Living",
+  "by": "gdilla",
+  "facts": {
+    "height": {
+      "value": 72.7,
+      "source": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Halifax",
+      "checked": "2026-12-28"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/996722480"
+  ],
+  "notes": "Newer than the laser scan. The map's outline is the whole base. The tower's size and place on it and the base's 8 m are estimated: no plan was found. Colors and windows are estimated.",
+  "sections": [
+    {
+      "outline": [
+        [
+          44.650345,
+          -63.624293
+        ],
+        [
+          44.649838,
+          -63.624146
+        ],
+        [
+          44.649708,
+          -63.623716
+        ],
+        [
+          44.64972,
+          -63.623642
+        ],
+        [
+          44.649919,
+          -63.623702
+        ],
+        [
+          44.649928,
+          -63.623646
+        ],
+        [
+          44.650398,
+          -63.623783
+        ],
+        [
+          44.650355,
+          -63.624071
+        ],
+        [
+          44.650377,
+          -63.624077
+        ]
+      ],
+      "top": 8,
+      "wall": "#c9c5bb",
+      "windows": "auto"
+    },
+    {
+      "outline": [
+        [
+          44.650158,
+          -63.624117
+        ],
+        [
+          44.649877,
+          -63.624033
+        ],
+        [
+          44.649921,
+          -63.623737
+        ],
+        [
+          44.650203,
+          -63.623821
+        ]
+      ],
+      "top": 72.7,
+      "wall": "#aeb4b7",
+      "windows": "auto"
+    }
+  ]
+}

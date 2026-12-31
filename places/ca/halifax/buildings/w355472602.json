@@ -1,0 +1,64 @@
+{
+  "id": "w355472602",
+  "name": "Brick house on Georges Island",
+  "by": "gdilla",
+  "facts": {},
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/355472602",
+    "https://open.canada.ca/data/en/dataset/0fe65119-e96e-4a57-8bfe-9d9245fba06b",
+    "https://commons.wikimedia.org/wiki/File:Georges_island.jpg"
+  ],
+  "notes": "The laser scan gives the heights. Colors and the shape of the roof are from a photo taken across the harbor. Windows are estimated.",
+  "sections": [
+    {
+      "outline": [
+        [
+          44.6418927,
+          -63.5610842
+        ],
+        [
+          44.6418119,
+          -63.5610653
+        ],
+        [
+          44.6418254,
+          -63.5609579
+        ],
+        [
+          44.6419062,
+          -63.5609769
+        ]
+      ],
+      "top": 6.6,
+      "roof": "pointed",
+      "roofHeight": 2.7,
+      "wall": "#874a39",
+      "roofColor": "#5f5f56",
+      "windows": "separate"
+    },
+    {
+      "outline": [
+        [
+          44.6418164,
+          -63.5610463
+        ],
+        [
+          44.6417849,
+          -63.5610147
+        ],
+        [
+          44.6417894,
+          -63.5609706
+        ],
+        [
+          44.6418254,
+          -63.5609769
+        ]
+      ],
+      "top": 2.2,
+      "wall": "#874a39",
+      "roofColor": "#5f5f56",
+      "windows": "none"
+    }
+  ]
+}

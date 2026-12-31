@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { type Listed, placeIn } from "@/lib/brand";
 import type { Did } from "@/lib/contributors";
-import { localeOf } from "@/lib/language";
+import { addressIn, localeOf, pathOf } from "@/lib/language";
 import type { Makers } from "@/lib/makers";
 import { EACH, pagesIn } from "@/lib/paging";
 import { useDid } from "./did";
@@ -89,6 +89,9 @@ export function MakersPanel({ place, onAdd }: { place: Listed; onAdd: () => void
           </li>
         ))}
       </ul>}
+      {makers?.parts && <ul className="grid gap-1.5">{makers.parts.map((p) => (
+        <li key={p.id} className="wrap-anywhere"><Link href={addressIn(language, pathOf(p.id))} className="font-semibold text-link underline">{p.names?.[language]?.name ?? p.name}</Link>: {list.format(p.users.slice(0, 3))}{p.users.length > 3 && ` +${p.users.length - 3}`}</li>
+      ))}</ul>}
       {makers && <Pages page={page} count={pagesIn(makers.people.length)} onPage={(to) => { setPage(to); top.current?.scrollIntoView(); }} />}
       <Link href="/contributors" className="group flex min-h-16 items-center justify-between gap-3 rounded-lg bg-[#f3c56b] px-4 text-xl font-semibold text-black hover:brightness-105">{t("people.all")}<Go /></Link>
       <button onClick={onAdd} className="min-h-12 rounded-lg bg-[#0b5cad] px-4 text-lg font-semibold text-white hover:brightness-110">{t("makers.add")}</button>

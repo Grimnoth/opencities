@@ -43,7 +43,8 @@ export function islandHouse({ k, s }, { parts, tone, ground }, seed, { lift = 0,
     // The edge of the roof, and its underside.
     const down = ([x, h, z], by = sloped ? 0.22 : 0.4) => [x, h - by, z], ring = [sw, se, ne, nw];
     ring.forEach((a, j) => { const b = ring[(j + 1) % 4]; if (abs(a[1] - b[1]) < 9) s.quad(trim, down(a), down(b), b, a); });
-    s.quad(trim, down(sw), down(nw), down(ne), down(se));
+    // From far away the underside would melt into the roof and show through it.
+    if (!simple) s.quad(trim, down(sw), down(nw), down(ne), down(se));
     // Walls stand back under the eaves, but run on where the next part begins.
     const others = parts.filter((_, j) => j !== i), meets = (u, v) => others.some((o) => roofAt(o, u, v) > ground + 1.8);
     const inset = (a, b, out) => { let hit = 0; for (let j = 1; j < 8; j++) if (meets(a[0] + ((b[0] - a[0]) * j) / 8 + out[0] * 0.8, a[1] + ((b[1] - a[1]) * j) / 8 + out[1] * 0.8)) hit++; return hit > 2 ? 0.05 : over; };

@@ -1,0 +1,252 @@
+{
+ "id": "w24921860",
+ "name": "Helga Trefaldighets kyrka",
+ "by": "jgerell",
+ "shapeSources": [
+  "https://api.openstreetmap.org/api/0.6/way/24921860/full.json",
+  "https://commons.wikimedia.org/wiki/File:2023_Helga_Trefaldighets_kyrka,_Uppsala_(1).jpg",
+  "https://commons.wikimedia.org/wiki/File:2023_Helga_Trefaldighets_kyrka,_Uppsala_(4).jpg"
+ ],
+ "notes": "The plan and the 30 m to the top are from OpenStreetMap. How the height is shared between the tower, nave, aisles and chapels, and the colors, are estimated from photos.",
+ "sections": [
+  {
+   "outline": [
+    [
+     59.856858,
+     17.632314
+    ],
+    [
+     59.856858,
+     17.632475
+    ],
+    [
+     59.856946,
+     17.632475
+    ],
+    [
+     59.856946,
+     17.632314
+    ]
+   ],
+   "top": 22,
+   "wall": "#9a5a45",
+   "windows": "none",
+   "roof": "flat"
+  },
+  {
+   "outline": [
+    [
+     59.856854,
+     17.632307
+    ],
+    [
+     59.856854,
+     17.632482
+    ],
+    [
+     59.856949,
+     17.632482
+    ],
+    [
+     59.856949,
+     17.632307
+    ]
+   ],
+   "base": 22,
+   "top": 28,
+   "wall": "#e6dfd2",
+   "windows": "none",
+   "roof": "pointed",
+   "roofHeight": 5.4,
+   "roofColor": "#4b4742"
+  },
+  {
+   "outline": [
+    [
+     59.856897,
+     17.632386
+    ],
+    [
+     59.856897,
+     17.632403
+    ],
+    [
+     59.856906,
+     17.632403
+    ],
+    [
+     59.856906,
+     17.632386
+    ]
+   ],
+   "base": 27,
+   "top": 30,
+   "wall": "#6f9484",
+   "windows": "none",
+   "roof": "pointed",
+   "roofHeight": 1.5,
+   "roofColor": "#6f9484"
+  },
+  {
+   "outline": [
+    [
+     59.856858,
+     17.632475
+    ],
+    [
+     59.856858,
+     17.632989
+    ],
+    [
+     59.856946,
+     17.632989
+    ],
+    [
+     59.856946,
+     17.632475
+    ]
+   ],
+   "top": 17.4,
+   "wall": "#9a5a45",
+   "windows": "none",
+   "roof": "gable",
+   "roofHeight": 4.6,
+   "roofColor": "#a5583c"
+  },
+  {
+   "outline": [
+    [
+     59.856816,
+     17.632475
+    ],
+    [
+     59.856816,
+     17.632989
+    ],
+    [
+     59.856858,
+     17.632989
+    ],
+    [
+     59.856858,
+     17.632475
+    ]
+   ],
+   "top": 9.4,
+   "wall": "#97897b",
+   "windows": "auto",
+   "roof": "slope",
+   "roofHeight": 3,
+   "slopeToward": 180,
+   "roofColor": "#a5583c"
+  },
+  {
+   "outline": [
+    [
+     59.856946,
+     17.632475
+    ],
+    [
+     59.856946,
+     17.632989
+    ],
+    [
+     59.856964,
+     17.632989
+    ],
+    [
+     59.856964,
+     17.632475
+    ]
+   ],
+   "top": 9.4,
+   "wall": "#97897b",
+   "windows": "auto",
+   "roof": "slope",
+   "roofHeight": 1.6,
+   "slopeToward": 0,
+   "roofColor": "#a5583c"
+  },
+  {
+   "outline": [
+    [
+     59.856767,
+     17.632734
+    ],
+    [
+     59.856767,
+     17.632922
+    ],
+    [
+     59.856816,
+     17.632922
+    ],
+    [
+     59.856816,
+     17.632734
+    ]
+   ],
+   "top": 9.6,
+   "wall": "#9a5a45",
+   "windows": "none",
+   "roof": "gable",
+   "roofHeight": 4,
+   "ridge": "short",
+   "roofColor": "#a5583c"
+  },
+  {
+   "outline": [
+    [
+     59.856964,
+     17.632466
+    ],
+    [
+     59.856964,
+     17.632618
+    ],
+    [
+     59.857014,
+     17.632618
+    ],
+    [
+     59.857014,
+     17.632466
+    ]
+   ],
+   "top": 9.2,
+   "wall": "#9a5a45",
+   "windows": "none",
+   "roof": "gable",
+   "roofHeight": 4,
+   "ridge": "short",
+   "roofColor": "#a5583c"
+  },
+  {
+   "outline": [
+    [
+     59.856964,
+     17.632752
+    ],
+    [
+     59.856964,
+     17.632887
+    ],
+    [
+     59.85701,
+     17.632887
+    ],
+    [
+     59.85701,
+     17.632752
+    ]
+   ],
+   "top": 9.2,
+   "wall": "#9a5a45",
+   "windows": "none",
+   "roof": "gable",
+   "roofHeight": 4,
+   "ridge": "short",
+   "roofColor": "#a5583c"
+  }
+ ]
+}

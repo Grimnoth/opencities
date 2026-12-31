@@ -197,3 +197,9 @@ test("a shop keeps its sign on a walking street or a paved square, though cars d
   // The street has no width for them, so an awning 1.1 m deep still fits over it.
   assert.ok(street.edge(4, 1.1) > 0.35);
 });
+
+test("a city's list of map ids paves walks that the map doesn't call paved", () => {
+  const walked = pavedWalkIn([37.4275, -122.1697]), plain = { highway: "pedestrian" };
+  assert.equal(walked({ type: "way", id: 696250800, tags: plain, geometry: [] }), true);
+  assert.equal(walked({ type: "way", id: 1, tags: plain, geometry: [] }), false);
+});

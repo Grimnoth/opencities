@@ -1,0 +1,11 @@
+{
+  "about": "Brown, yellow and red brick, whitewash and cream plaster under orange-red clay pantiles, with gray slate on churches and large houses. Estimated from openly licensed photos; roof colors of single houses come from the aerial photo, and the walls of old houses from the heritage inventory's words.",
+  "front": { "bay": 2.3, "inset": 0.24, "sill": 0.18, "frame": 0.4, "brick": 1.5 },
+  "walls": ["#9d6f57", "#e3dfd4", "#ab8061", "#8d5f4b", "#d9cfba", "#b39270", "#ece8de", "#a1755c", "#cbb994", "#84604f"],
+  "roofs": ["#8b8a88", "#76777a", "#9c9994"],
+  "ground": "#a39c90",
+  "road": "#77746f",
+  "green": "#5f7d43",
+  "tiles": ["#a9593f", "#994f39", "#b4674a", "#8b4a38", "#63666a"],
+  "glass": 0.4
+}

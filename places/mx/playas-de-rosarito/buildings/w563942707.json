@@ -1,0 +1,48 @@
+{
+  "id": "w563942707",
+  "name": "Hotel Rosarito · C",
+  "by": "chekos",
+  "shapeSources": [
+    "https://github.com/chekos/baja-california-3d/blob/6f4181b0a9718dc08b2d3de2b0494592d437437f/review/opencities-revision/osm/playas-de-rosarito.json"
+  ],
+  "notes": "Plain extrusion. The L-shaped outline has ten mapped levels. Its height is estimated from the level count. No tower names are inferred from room listings.",
+  "sections": [
+    {
+      "outline": [
+        [
+          32.3348874,
+          -117.0553311
+        ],
+        [
+          32.3350013,
+          -117.0549969
+        ],
+        [
+          32.3349642,
+          -117.0548415
+        ],
+        [
+          32.3344391,
+          -117.0546305
+        ],
+        [
+          32.3344911,
+          -117.0544576
+        ],
+        [
+          32.3351227,
+          -117.0547477
+        ],
+        [
+          32.3351623,
+          -117.0549647
+        ],
+        [
+          32.3350187,
+          -117.0553897
+        ]
+      ],
+      "top": 34.5
+    }
+  ]
+}

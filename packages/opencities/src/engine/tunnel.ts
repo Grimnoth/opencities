@@ -1,5 +1,7 @@
 /** Tunnel endpoints are [east, south, elevation] in local meters. Each level offsets the same grade. */
-export type Tunnel = { from: [number, number, number]; to: [number, number, number]; levels: number[]; width: number; /** How far the way through is kept open before each end, in meters, for a road that lies in a cutting there. */ approach?: number; /** A model draws the inside, so no plain lining is needed. */ bare?: boolean };
+/** The lamps in a tunnel: one in each of two rows every so many meters, how far each row hangs from the middle as a part of the width, how high above the road, and their color. */
+export type Lamps = { every: number; across: number; up: number; color: string };
+export type Tunnel = { from: [number, number, number]; to: [number, number, number]; levels: number[]; width: number; lamps?: Partial<Lamps>; /** How far the way through is kept open before each end, in meters, for a road that lies in a cutting there. */ approach?: number; /** A model draws the inside, so no plain lining is needed. */ bare?: boolean };
 export const CLEARANCE = 7;
 export const APPROACH = 75;
 export const WALL_HALF = 0.2;
@@ -22,6 +24,18 @@ export function tunnelAt(tunnels: Tunnel[], x: number, y: number, z: number, app
 
 export function tunnelLevel(tunnels: Tunnel[], x: number, y: number, z: number, approach = APPROACH) {
   return tunnelAt(tunnels, x, y, z, approach)?.floor ?? null;
+}
+
+/** How far the camera stays from the walls. A little closer, and what is right in front of it would be cut out of the wall. Walls drawn as a bend come up to 45 cm inside the straight pieces. */
+const CLEAR = 0.9;
+/** Moves the camera sideways until it is clear of the walls. It tells whether the spot is inside a tunnel at all. */
+export function clearWalls(tunnels: Tunnel[], eye: { x: number; z: number }, y: number) {
+  const tube = tunnelAt(tunnels, eye.x, y, eye.z, 0);
+  if (!tube) return false;
+  const over = Math.sign(tube.side) * Math.max(0, Math.abs(tube.side) - Math.max(0, tube.half - WALL_HALF - CLEAR));
+  eye.x -= over * tube.dz;
+  eye.z += over * tube.dx;
+  return true;
 }
 
 export function openings(tunnels: Tunnel[]) {

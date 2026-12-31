@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { buildRails, carShape, lineOf } from "../src/engine/rails.ts";
+import { buildRails, carShape, Corners, FINE, lineOf } from "../src/engine/rails.ts";
 import { supportsOf } from "../src/engine/gondolas.ts";
 import { timeline } from "../src/engine/timetable.ts";
 import { checkRails } from "../src/check.mjs";
@@ -118,6 +118,29 @@ test("a car has its length, and its nose is in front", () => {
   for (let i = 0; i < p.length; i += 3) { front = Math.max(front, p[i + 2]); back = Math.min(back, p[i + 2]); if (p[i + 2] > 12.99) wide = Math.max(wide, p[i]); }
   near(front, 13); near(back, -13); assert.ok(wide < 1);
 });
+test("matching CTA bodies share their vertices but open their doors at different times", async () => {
+  const data = small();
+  for (const [name, color, start] of [["Green", "#009b3a", 0], ["Pink", "#e27ea6", 25]]) {
+    const kind = `metro ${color} cab`;
+    data.cars[kind] = { ...data.cars.end };
+    data.trains[name] = { cars: [kind], speed: 20 };
+    data.trips.push([0, name, start]);
+  }
+  const rails = await buildRails(data, () => 0, { defines: {}, uniforms: {} }, async () => {}, "us", undefined, { id: "us/chicago", center: [41.88, -87.62], roads: [] });
+  try {
+    const [green, pink] = rails.group.children.filter((m) => m.material?.defines?.CTA).map((m) => m.geometry.attributes);
+    assert.equal(green.position, pink.position);
+    assert.equal(green.normal, pink.normal);
+    rails.clock(35);
+    assert.equal(Math.abs(green.aDoors.getX(0)), 1);
+    assert.equal(pink.aDoors.getX(0), 0);
+    rails.clock(60);
+    assert.equal(green.aDoors.getX(0), 0);
+    assert.equal(Math.abs(pink.aDoors.getX(0)), 1);
+  } finally {
+    rails.dispose();
+  }
+});
 test("trains move with the clock, and nothing shows inside a tunnel", async () => {
   const rails = await build(small()), where = (t) => { rails.clock(t); return rails.trains.map((q) => q.x); }, { at } = timeline(small().routes[0], 41.2, 20);
   near(where(30)[0], at(30) - 30.6);
@@ -180,4 +203,20 @@ test("a station too short to draw is refused, and a map that a viaduct doesn't r
   const { center, list, lay } = aloft(), laid = lay([[1, 0, 0, 0, 6000, 0, 0]]), short = (to) => checkRails({ ...laid, viaducts: [{ ...laid.viaducts[0], halls: [[1000, to]] }] });
   assert.deepEqual(short(1100), []); assert.match(short(1020)[0], /at least 10 m/);
   assert.equal(onMap(list, { reach: 700 }, center).length, 1); assert.equal(onMap(list, { reach: 400 }, center).length, 0);
+});
+
+test("corners keep their numbers while their lists grow", () => {
+  const c = new Corners(); assert.ok(c.empty);
+  for (let i = 0; i < 20_000; i++) { const q = (x) => ({ x: i * 10 + x, y: 1, z: 2 }); c.quad(q(0), q(1), q(2), q(3), [0, 1, 0], [-1.35, 0, 0, 0], [i, 0, 0, 0], 22.4); }
+  const g = c.done(), at = g.attributes; assert.equal(at.position.count, 80_000); assert.equal(g.index.count, 120_000);
+  assert.equal(at.position.getX(79_999), 199_993); assert.equal(at.aAlong.getX(79_996), 19_999); assert.equal(at.normal.getY(40_000), 1);
+  assert.ok(Math.abs(at.aAbout.getX(79_996) / FINE.across + 1.35) < 0.002); assert.equal(at.aAbout.getY(79_996) / FINE.what, 22.4);
+  assert.deepEqual([...g.index.array.slice(-6)], [79_996, 79_997, 79_998, 79_996, 79_998, 79_999]);
+});
+
+test("a strip keeps each corner once, and two only where its direction or its kind changes", () => {
+  const strip = (kind, facing) => { const c = new Corners(), at = (x, z) => ({ x, y: 0, z }); for (let i = 0; i < 10; i++) c.quad(at(i, -1), at(i, 1), at(i + 1, 1), at(i + 1, -1), facing(i), [-1, 1, 1, -1], [i, i, i + 1, i + 1], kind(i)); return c.done(); };
+  const same = strip(() => 5, () => [0, 1, 0]); assert.equal(same.attributes.position.count, 22); assert.equal(same.index.count, 60);
+  assert.equal(strip((i) => (i < 5 ? 5 : 6), () => [0, 1, 0]).attributes.position.count, 24);
+  assert.equal(strip(() => 5, (i) => (i < 5 ? [0, 1, 0] : [1, 0, 0])).attributes.position.count, 24);
 });

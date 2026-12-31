@@ -1,0 +1,60 @@
+{
+  "id": "w561630241",
+  "name": "Acceso del Hotel Rosarito",
+  "by": "chekos",
+  "shapeSources": [
+    "https://github.com/chekos/baja-california-3d/blob/6f4181b0a9718dc08b2d3de2b0494592d437437f/review/opencities-revision/osm/playas-de-rosarito.json"
+  ],
+  "notes": "The mapped entrance wing as a plain extrusion. Height is the base map estimate.",
+  "sections": [
+    {
+      "outline": [
+        [
+          32.3353984,
+          -117.0540516
+        ],
+        [
+          32.3362319,
+          -117.0544689
+        ],
+        [
+          32.3361645,
+          -117.0546393
+        ],
+        [
+          32.336086,
+          -117.0546963
+        ],
+        [
+          32.3358039,
+          -117.0545632
+        ],
+        [
+          32.3357128,
+          -117.0548104
+        ],
+        [
+          32.3355824,
+          -117.0547344
+        ],
+        [
+          32.3356664,
+          -117.0544956
+        ],
+        [
+          32.3353735,
+          -117.0543349
+        ],
+        [
+          32.335395,
+          -117.0542821
+        ],
+        [
+          32.335336,
+          -117.0542568
+        ]
+      ],
+      "top": 10.0
+    }
+  ]
+}

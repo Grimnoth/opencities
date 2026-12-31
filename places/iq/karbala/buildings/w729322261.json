@@ -1,0 +1,108 @@
+{
+  "id": "w729322261",
+  "name": "Karbala Rayhaan by Rotana",
+  "by": "dark13b",
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/729322261"
+  ],
+  "notes": "Simple massing following the OpenStreetMap outline (12 m podium and 48 m main tower, heights estimated). Kept to plain sections with one wall color because Iraq has no freedom of panorama for modern architecture.",
+  "sections": [
+    {
+      "outline": [
+        [
+          32.625659,
+          44.041566
+        ],
+        [
+          32.625583,
+          44.041475
+        ],
+        [
+          32.625749,
+          44.041315
+        ],
+        [
+          32.625817,
+          44.041347
+        ],
+        [
+          32.625853,
+          44.041134
+        ],
+        [
+          32.625511,
+          44.040979
+        ],
+        [
+          32.625439,
+          44.041038
+        ],
+        [
+          32.625408,
+          44.041016
+        ],
+        [
+          32.625251,
+          44.041208
+        ],
+        [
+          32.625588,
+          44.041672
+        ]
+      ],
+      "top": 12,
+      "wall": "#e4d7c0",
+      "roofColor": "#d4c7b0",
+      "windows": "bands"
+    },
+    {
+      "outline": [
+        [
+          32.625639,
+          44.041485
+        ],
+        [
+          32.625584,
+          44.041419
+        ],
+        [
+          32.625703,
+          44.041304
+        ],
+        [
+          32.625752,
+          44.041327
+        ],
+        [
+          32.625778,
+          44.041173
+        ],
+        [
+          32.625532,
+          44.041062
+        ],
+        [
+          32.62548,
+          44.041104
+        ],
+        [
+          32.625458,
+          44.041089
+        ],
+        [
+          32.625345,
+          44.041227
+        ],
+        [
+          32.625587,
+          44.041561
+        ]
+      ],
+      "base": 12,
+      "top": 48,
+      "wall": "#e4d7c0",
+      "roofColor": "#d4c7b0",
+      "windows": "bands"
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "id": "w1510394020",
+  "name": "The Angus",
+  "by": "gdilla",
+  "facts": {
+    "height": {
+      "value": 88,
+      "source": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Halifax",
+      "checked": "2026-12-28"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/1510394020"
+  ],
+  "notes": "Newer than the laser scan. The map says 84 m and Wikipedia's list 88 m. The map's outline is the whole base. The tower's size and place on it and the base's 10 m are estimated: no plan was found. Colors and windows are estimated.",
+  "sections": [
+    {
+      "outline": [
+        [
+          44.669303,
+          -63.580405
+        ],
+        [
+          44.668918,
+          -63.579811
+        ],
+        [
+          44.669351,
+          -63.579256
+        ],
+        [
+          44.669736,
+          -63.57985
+        ]
+      ],
+      "top": 10,
+      "wall": "#c9c5bb",
+      "windows": "auto"
+    },
+    {
+      "outline": [
+        [
+          44.669315,
+          -63.580069
+        ],
+        [
+          44.669156,
+          -63.579828
+        ],
+        [
+          44.669327,
+          -63.579605
+        ],
+        [
+          44.669486,
+          -63.579845
+        ]
+      ],
+      "top": 88,
+      "wall": "#aeb4b7",
+      "windows": "auto"
+    }
+  ]
+}

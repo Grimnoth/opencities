@@ -77,9 +77,11 @@ export function keeperOf(env = process.env) {
 }
 
 /** Gives every place's result: a saved one where nothing changed, and otherwise a new one from `make`. `use` gets each result once, and only after the saved ones have proved right.
- *  `places` are { id, fingerprint }. `before` hears which places are about to be made. When one of the saved ones that are made again comes out differently, none of them is trusted, and every place is made again. */
-export async function keptOrMade(places, make, use, { keeper = keeperOf(), sample = SAMPLE, pick = Math.random, say = console.log, before = async (_ids) => {} } = {}) {
-  if (!keeper) { await before(places.map((p) => p.id)); for (const { id } of places) await use(id, await make(id)); return { reused: 0, made: places.length }; }
+ *  `places` are { id, fingerprint }. `before` hears which places are about to be made. When one of the saved ones that are made again comes out differently, none of them is trusted, and every place is made again.
+ *  `many` is how many are made at once. */
+export async function keptOrMade(places, make, use, { keeper = keeperOf(), sample = SAMPLE, pick = Math.random, say = console.log, before = async (_ids) => {}, many = 1 } = {}) {
+  const each = async (list, work) => { const rest = [...list]; await Promise.all(Array.from({ length: many }, async () => { while (rest.length) await work(rest.shift()); })); };
+  if (!keeper) { await before(places.map((p) => p.id)); await each(places, async ({ id }) => use(id, await make(id))); return { reused: 0, made: places.length }; }
   // After a few failures R2 is probably down, and nobody should wait for it once more for every place.
   const problems = [], down = () => problems.length >= 5;
   const fetched = async ({ id, fingerprint }) => { if (down()) return null; try { return await keeper.get(id, fingerprint); } catch (error) { problems.push(`${id}: ${error.message}`); return null; } };
@@ -104,7 +106,7 @@ export async function keptOrMade(places, make, use, { keeper = keeperOf(), sampl
     while (rest.length) { const p = rest.shift(), old = await fetched(p); if (old) { await use(p.id, old); reused++; } else missing.push(p); }
   })); else missing.push(...places);
   await before(missing.map((p) => p.id));
-  for (const p of missing) await again(p);
+  await each(missing, again);
   for (const p of problems) say(`! Saved places: ${p}`);
   say(`${reused} places are unchanged and were reused, ${made} were made${trusted ? "" : " because the saved results were wrong"}`);
   return { reused, made, trusted };

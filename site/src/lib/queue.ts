@@ -1,8 +1,9 @@
 import { onlyPlaces } from "../../scripts/clearing.mjs";
+import { kindsIf, type FileKind } from "../../scripts/kinds.mjs";
 import { type Listed, REPO } from "./brand.ts";
 import { titled } from "./titled.ts";
 
-// The review queue at /dev/queue: every open pull request and where it stands, read from GitHub in a few questions.
+// The review queue at /dev/approvals-queue: every open pull request and where it stands, read from GitHub in a few questions.
 // It shows only what GitHub shows anyone: numbers, titles, public usernames, labels, the results of checks, and who wrote last. Never the text of a pull request, a comment or a review.
 
 /** Where a pull request stands. The first that fits wins, in this order. */
@@ -19,14 +20,14 @@ export type Spoke = { who: string; at: string; yes: boolean } | null;
 /** What its files need: only places with their own scripts, more than that, or `.github`, which no merge train takes. */
 export type Reach = "places" | "site" | "github";
 /** `review` is the link of Claude's check, which no other review of any version has. */
-export type QueuePull = { number: number; head: string; review: string | null; title: string; author: string | null; created: string; kind: Kind; state: State; why: Why[]; checks: { name: string; result: Result }[]; claude: Claude; labels: string[]; assigned: string[]; draft: boolean; /** The job for small changes may land it by itself. */ small: boolean; /** Its checks, Claude's review or a merge train haven't come for over an hour, so somebody has to look. */ slow: boolean; /** Somebody else wrote on it or reviewed it, or took it off a train, so the job for small changes leaves it to them. */ helper: string | null; spoke?: Spoke; reach?: Reach; /** Those of "assigned" whom it is assigned to, and not only asked for a review. */ owners?: string[] };
+export type QueuePull = { number: number; head: string; review: string | null; title: string; author: string | null; created: string; kind: Kind; /** What its files are, for the rules of lib/rules.ts, which know who can merge. */ kinds?: FileKind[]; state: State; why: Why[]; checks: { name: string; result: Result }[]; claude: Claude; labels: string[]; assigned: string[]; draft: boolean; /** The job for small changes may land it by itself. */ small: boolean; /** Its checks, Claude's review or a merge train haven't come for over an hour, so somebody has to look. */ slow: boolean; /** Somebody else wrote on it or reviewed it, or took it off a train, so the job for small changes leaves it to them. */ helper: string | null; /** When its last check ended. */ since?: number | null; /** The second read left it to a person. */ second?: boolean; spoke?: Spoke; reach?: Reach; /** Those of "assigned" whom it is assigned to, and not only asked for a review. */ owners?: string[]; /** Who approved the newest commit for a merge train, and when, also when something else keeps it off. */ cleared?: { who: string; at: string } | null };
 /** How a pull request got into main: by itself, on somebody's Go with a merge train, or merged by hand. `commit` is when its merge commit was made, to tell whether the live site has it. */
 export type Landing = { at: string; how: "itself" | "go" | "hand"; by: string | null; commit: string | null };
-export type Merged = { number: number; title: string; author: string | null } & Landing;
+export type Merged = { number: number; title: string; author: string | null; kinds?: FileKind[] } & Landing;
 export type Queue = { at: string; pulls: QueuePull[]; merged: Merged[]; mergedCount: number; /** There are more open pull requests than were read, so these are only the oldest. */ more: boolean; main: { result: Result; sha: string } | null; /** The newest commit of main when this was read. A Go says that its reader saw the pull request beside it. */ tip: string | null; running: boolean; behind: number | null };
 
-/** The checks that must pass before a merge, from the workflow Check, and the one that only informs, from Sizes. */
-export const CHECKS = [["places", "Check"], ["tests", "Check"], ["build", "Check"], ["sizes", "Sizes"]] as const;
+/** The checks that must pass before a merge, and their workflow. */
+export const CHECKS = [["places", "Check"], ["tests", "Check"], ["build", "Check"]] as const;
 export const REQUIRED = ["places", "tests", "build"];
 /** As in scripts/auto-merge.mjs: a small change, which the job for small changes may land by itself. */
 const SMALL = /^places\/([a-z]{2}\/[a-z0-9-]+)\/(?:(?:buildings|bridges|businesses)\/[a-z0-9-]+\.json|postboxes\.json|SOURCES\.md|LESSONS\.md)$/, MOST = 40;
@@ -65,7 +66,7 @@ export type PullNode = {
   files: (Node<File> & { pageInfo?: { hasNextPage: boolean; endCursor: string | null } }) | null; reviews: Node<{ state: string; authorAssociation: string; submittedAt?: string | null; author: { login: string } | null; commit: { oid: string } | null }>; comments?: Node<{ authorAssociation: string; createdAt?: string; author: { login: string } | null }>;
   commits: Node<{ commit: { committedDate?: string; status: { context: Mark | null } | null; statusCheckRollup: { contexts: Node<Context> } | null } }>;
 };
-type Commit = { oid: string; statusCheckRollup: { contexts: Node<Context> } | null };
+type Commit = { oid: string; message?: string; committer?: { email: string | null } | null; parents?: { nodes: { oid: string }[] }; statusCheckRollup?: { contexts: Node<Context> } | null };
 export type Answer = { repository: {
   pullRequests: { nodes: PullNode[]; pageInfo: { hasNextPage: boolean; endCursor: string | null } };
   defaultBranchRef?: { target: { history: { nodes: Commit[] } } } | null;
@@ -111,13 +112,16 @@ const placesOf = (paths: string[]) => [...new Set(paths.flatMap((p) => PLACE.exe
 
 /** What can change while the files stay the same, so it is all that a page asks for again. */
 export type Moving = Pick<PullNode, "number" | "headRefOid" | "isDraft" | "mergeable" | "author" | "labels" | "assignees" | "reviewRequests" | "reviews" | "comments" | "commits">;
-export type Live = Pick<QueuePull, "head" | "review" | "state" | "why" | "checks" | "claude" | "labels" | "assigned" | "draft" | "small" | "slow" | "helper" | "spoke" | "owners">;
+export type Live = Pick<QueuePull, "head" | "review" | "state" | "why" | "checks" | "claude" | "labels" | "assigned" | "draft" | "small" | "slow" | "helper" | "since" | "second" | "spoke" | "owners" | "cleared">;
+/** The label that starts the week for the author, as in site/scripts/stale.mjs. */
+const WAITING = "waiting-on-contributor";
 /** Checks and Claude's review usually take under half an hour together. In December 2026 half of the merge trains came within 26 minutes, and the slowest of 60 after 2 hours. */
-const LONG = 3600_000, TRAINS = 2 * LONG;
+const LONG = 3600_000;
+export const TRAINS = 2 * LONG;
 /** Where a pull request stands. `small` says whether its files alone make it a small change. */
 export function standing(pr: Moving, small: boolean, now: Date): Live {
   const commit = list(pr.commits)[0]?.commit, contexts = list(commit?.statusCheckRollup?.contexts), labels = list(pr.labels).map((l) => l.name);
-  const checks = CHECKS.map(([name, workflow]) => ({ name, result: checkOf(contexts, name, workflow) })).filter((c) => c.name !== "sizes" || c.result !== "none");
+  const checks = CHECKS.map(([name, workflow]) => ({ name, result: checkOf(contexts, name, workflow) }));
   const claude = claudeOf(contexts, pr.number), mark = commit?.status?.context;
   // The latest say of each maintainer who isn't the author, as auto-merge.mjs reads it.
   const said = new Map<string, string>(), about = new Map<string, string | undefined>();
@@ -126,18 +130,20 @@ export function standing(pr: Moving, small: boolean, now: Date): Live {
   // Once the author has pushed again, somebody has to look again. A Not yet from the review queue also leaves a mark on its commit, as nobody can ask themselves for changes.
   const later = mark?.state === "PENDING" && mark.creator?.__typename === "User" ? { who: mark.creator.login, at: mark.createdAt } : null;
   const asked = [...said].filter(([who, s]) => s === "CHANGES_REQUESTED" && about.get(who) === pr.headRefOid && who !== later?.who).map(([who]) => ({ who })), approved = [...said].filter(([, s]) => s === "APPROVED").map(([who]) => who);
-  const author: Why[] = [
-    ...(pr.isDraft ? [{ k: "draft" } as const] : []),
-    ...(pr.mergeable === "CONFLICTING" ? [{ k: "conflicts" } as const] : []),
-    ...checks.filter((c) => REQUIRED.includes(c.name) && c.result === "fail").map((c) => ({ k: "check", name: c.name } as const)),
-    ...(claude === "fail" ? [{ k: "claude" } as const] : []),
-    ...[...asked, ...(later ? [later] : [])].map((x) => ({ k: "changes", ...x } as const)),
-  ];
   // As in auto-merge.mjs: once a maintainer has written on it, or anybody else has reviewed it, or somebody took it off a train, the job for small changes leaves it to them.
   const other = (who: { login: string } | null) => who?.login !== pr.author?.login, helped = list(pr.comments).find((c) => MAINTAINER.test(c.authorAssociation) && other(c.author) && c.author?.login !== "github-actions") ?? reviews.find((r) => other(r.author));
   // Who wrote last about the newest commit: a maintainer, or its author.
   const words = [...list(pr.comments).map((c) => ({ ...c, at: c.createdAt, yes: false })), ...reviews.map((r) => ({ ...r, at: r.submittedAt, yes: r.state === "APPROVED" }))].filter((w) => !!w.at && !!w.author && w.at > (commit?.committedDate ?? "~")).sort((a, b) => a.at!.localeCompare(b.at!));
   const last = words.findLast((w) => !other(w.author) || (MAINTAINER.test(w.authorAssociation) && w.author!.login !== "github-actions")), spoke = last && other(last.author) ? { who: last.author!.login, at: last.at!, yes: last.yes } : null;
+  // The label says that the author has to do something. It counts from what a maintainer wrote about the newest commit until the author answers or pushes, so an old label hides nothing.
+  const waits = spoke && !spoke.yes && labels.includes(WAITING) && ![...asked, ...(later ? [later] : [])].some((x) => x.who === spoke.who) ? { who: spoke.who, at: spoke.at } : null;
+  const author: Why[] = [
+    ...(pr.isDraft ? [{ k: "draft" } as const] : []),
+    ...(pr.mergeable === "CONFLICTING" ? [{ k: "conflicts" } as const] : []),
+    ...checks.filter((c) => REQUIRED.includes(c.name) && c.result === "fail").map((c) => ({ k: "check", name: c.name } as const)),
+    ...(claude === "fail" ? [{ k: "claude" } as const] : []),
+    ...[...asked, ...(later ? [later] : []), ...(waits ? [waits] : [])].map((x) => ({ k: "changes", ...x } as const)),
+  ];
   // A conflict alone sends nothing back: a person can say Go, and the train or an agent solves it.
   const clash = author.filter((w) => w.k === "conflicts"), stops = author.length > clash.length;
   const off = mark?.state === "FAILURE" ? { author: mark.creator } : null, person = off ?? helped, alone = small && !person;
@@ -155,7 +161,9 @@ export function standing(pr: Moving, small: boolean, now: Date): Live {
   const ends = contexts.flatMap((c) => (c.checkSuite && c.completedAt ? [Date.parse(c.completedAt)] : [])), since = ends.length ? Math.max(...ends) : Date.parse(commit?.committedDate ?? "");
   // A train that leaves a cleared one behind, as when main has changed one of its files, says so only in its own report. So a mark that nothing came of asks a person again.
   const slow = state === "train" ? now.getTime() - Date.parse(mark?.createdAt ?? "") > TRAINS : !checks.some((c) => c.result === "wait") && (!passed(checks) || claude === "none" || claude === "reading") && now.getTime() - since > LONG;
-  return { head: pr.headRefOid, review: claudesCheck(contexts)?.targetUrl ?? null, state, why, checks, claude, labels, assigned, draft: pr.isDraft, small: alone, slow, helper: person ? person.author?.login ?? "?" : null, spoke, owners: list(pr.assignees).map((a) => a.login) };
+  // The second read of site and map code, which is a no as soon as it says anything but yes. A person's Go doesn't need it.
+  const again = contexts.find((c) => c.context === "claude-second-read" && c.creator?.login === "github-actions"), second = !!again && again.state !== "SUCCESS" && (again.state !== "PENDING" || UNSURE.test(again.description ?? ""));
+  return { head: pr.headRefOid, review: claudesCheck(contexts)?.targetUrl ?? null, state, why, checks, claude, labels, assigned, draft: pr.isDraft, small: alone, slow, helper: person ? person.author?.login ?? "?" : null, since: Number.isFinite(since) ? since : null, second, spoke, owners: list(pr.assignees).map((a) => a.login), cleared: mark?.state === "SUCCESS" ? { who: mark.creator?.login ?? "?", at: mark.createdAt ?? "" } : null };
 }
 /** One open pull request as the page shows it. `places` are the ones on the map, for their names. */
 export function pullOf(pr: PullNode, live: (id: string) => boolean, places: Listed[] = [], now = new Date()): QueuePull {
@@ -164,7 +172,7 @@ export function pullOf(pr: PullNode, live: (id: string) => boolean, places: List
   const ids = new Set(files.map((f) => SMALL.exec(f)?.[1]));
   const small = files.length > 0 && files.length === total && files.length <= MOST && ids.size === 1 && !ids.has(undefined) && live([...ids][0]!) && list(pr.files).every((f) => f.changeType === "ADDED" || f.changeType === "MODIFIED");
   const reach = files.some((f) => f.startsWith(".github/")) ? "github" : files.length > 0 && files.length >= total && onlyPlaces(files, places.map((p) => p.id)) ? "places" : "site";
-  return { number: pr.number, title: titled(pr.title, placesOf(files), places, files.length >= total), author: pr.author?.login ?? null, created: pr.createdAt, kind: kindOf(list(pr.files), total, live), reach, ...standing(pr, small, now) };
+  return { number: pr.number, title: titled(pr.title, placesOf(files), places, files.length >= total), author: pr.author?.login ?? null, created: pr.createdAt, kind: kindOf(list(pr.files), total, live), kinds: kindsIf(files, files.length === total && list(pr.files).every((f) => f.changeType === "ADDED" || f.changeType === "MODIFIED"), live), reach, ...standing(pr, small, now) };
 }
 /** How one landed. A merge train pushes as whoever runs it, so its mark says whose Go it was, and the label says that nobody had to say anything. */
 export function landingOf(n: Pick<Landed, "mergedAt" | "mergedBy" | "mergeCommit" | "labels" | "commits">): Landing {
@@ -172,12 +180,27 @@ export function landingOf(n: Pick<Landed, "mergedAt" | "mergedBy" | "mergeCommit
   return { at: n.mergedAt, how: go ? "go" : itself ? "itself" : "hand", by: go ?? (itself ? null : n.mergedBy?.login ?? null), commit: n.mergeCommit?.oid ?? null };
 }
 
-/** main's newest finished run of Check, and whether a newer one is still running. */
+/** The commits that main itself was at, the newest first. The others in its history came in with a merge, and their checks were about a pull request. */
+export function chainOf(history: Commit[]): Commit[] {
+  const known = new Map(history.map((c) => [c.oid, c])), chain: Commit[] = [];
+  for (let c: Commit | undefined = history[0]; c; c = known.get(c.parents?.nodes[0]?.oid ?? "")) chain.push(c);
+  return chain;
+}
+/** Whether a train put this commit on main just as it had checked it. Check skips its three jobs by the same rule, in the first lines of .github/workflows/check.yml. */
+const byTrain = (c: Commit) => c.committer?.email === "41898282+github-actions[bot]@users.noreply.github.com" && !!c.message?.trimEnd().endsWith("Checked: by its merge train");
+/**
+ * main's newest finished run of Check, and whether a newer one is still running.
+ * After a train landed exactly what it had checked, main skips all three, and that counts as passed. Skipped for any other reason, an older commit counts.
+ */
 function mainOf(history: Commit[]): { main: Queue["main"]; running: boolean } {
   let running = false;
-  for (const c of history) {
+  for (const c of chainOf(history)) {
     const contexts = list(c.statusCheckRollup?.contexts), results = REQUIRED.map((name) => checkOf(contexts, name, "Check"));
     if (results.every((r) => r === "none")) continue;
+    if (REQUIRED.every((name) => { const all = contexts.filter((x) => x.name === name && x.checkSuite?.workflowRun?.workflow.name === "Check"); return all.length > 0 && all.every((x) => x.conclusion === "SKIPPED"); })) {
+      if (byTrain(c)) return { main: { result: "pass", sha: c.oid }, running };
+      continue;
+    }
     if (results.includes("fail")) return { main: { result: "fail", sha: c.oid }, running };
     if (results.includes("wait") || results.includes("none")) { running = true; continue; }
     return { main: { result: "pass", sha: c.oid }, running };
@@ -193,7 +216,7 @@ export function shapeQueue(pages: Answer[], live: (id: string) => boolean, at: s
   pulls.sort((a, b) => STATES.indexOf(a.state) - STATES.indexOf(b.state) || a.created.localeCompare(b.created));
   // Another merge between two pages can put one pull request on both.
   const found = [...new Map(pages.flatMap((p) => p.search?.nodes ?? []).map((n) => [n?.number, n])).values()];
-  const merged = found.filter((n): n is Landed & NonNullable<Found["nodes"][number]> => !!n?.number && !!n.mergedAt).map((n) => ({ number: n.number, title: titled(n.title, placesOf(list(n.files).map((f) => f.path)), places, (n.files?.totalCount ?? 0) <= list(n.files).length), author: n.author?.login ?? null, ...landingOf(n) })).sort((a, b) => b.at.localeCompare(a.at)).slice(0, LISTED);
+  const merged = found.filter((n): n is Landed & NonNullable<Found["nodes"][number]> => !!n?.number && !!n.mergedAt).map((n) => ({ number: n.number, title: titled(n.title, placesOf(list(n.files).map((f) => f.path)), places, (n.files?.totalCount ?? 0) <= list(n.files).length), author: n.author?.login ?? null, kinds: kindsIf(list(n.files).map((f) => f.path), (n.files?.totalCount ?? 0) <= list(n.files).length), ...landingOf(n) })).sort((a, b) => b.at.localeCompare(a.at)).slice(0, LISTED);
   return { at, pulls, merged, mergedCount: Math.max(found.length, first.search?.issueCount ?? 0), more, tip: first.repository.defaultBranchRef?.target.history.nodes[0]?.oid ?? null, ...mainOf(first.repository.defaultBranchRef?.target.history.nodes ?? []), behind: first.repository.ref?.compare?.aheadBy ?? null };
 }
 
@@ -211,16 +234,20 @@ const PULLS = `${MOVING} title createdAt baseRefName files(first: 100) { totalCo
 const mergedSince = (since: string, after: string | null) => `search(type: ISSUE, first: 50, query: ${JSON.stringify(`repo:${owner}/${name} is:pr is:merged merged:>=${since.slice(0, 19)}Z sort:updated-desc`)}${after ? `, after: ${JSON.stringify(after)}` : ""}) { issueCount pageInfo { hasNextPage endCursor } nodes { ... on PullRequest { number title ${HOW} author { login } labels(first: 20) { nodes { name } } files(first: 20) { totalCount nodes { path } } commits(last: 1) { nodes { commit { ${TRAIN} } } } } } }`;
 /** The question for the next page of what merged. */
 export const mergedFor = (since: string, after: string) => `{ ${mergedSince(since, after)} }`;
-/** The question for main's checks, how far release is behind, and what merged since `since`. */
+/** The question for main's newest commits, how far release is behind, and what merged since `since`. */
 export const mainFor = (since: string) => `{ ${PROJECT} {
-    defaultBranchRef { target { ... on Commit { history(first: 8) { nodes { oid statusCheckRollup { ${CONTEXTS} } } } } } }
+    defaultBranchRef { target { ... on Commit { history(first: 100) { nodes { oid message committer { email } parents(first: 1) { nodes { oid } } } } } } }
     ref(qualifiedName: "refs/heads/release") { compare(headRef: "main") { aheadBy } } }
   ${mergedSince(since, null)} }`;
+/** The question for the checks of some commits of main. */
+export const checksOfMain = (oids: string[]) => `{ ${PROJECT} { ${oids.map((oid, i) => `c${i}: object(oid: "${oid}") { ... on Commit { oid statusCheckRollup { ${CONTEXTS} } } }`).join(" ")} } }`;
+/** A train brings up to ten merges, and only the last of them has checks. */
+const BACK = 12;
 /** The question for one page of open pull requests. GitHub gives up after 10 seconds. At the end of 2026, 50 with their checks and files took it 9, and 25 took 5. */
 export const questionFor = (after: string | null) => `{ ${PROJECT} { pullRequests(first: 25, states: OPEN, baseRefName: "main", orderBy: { field: CREATED_AT, direction: ASC }${after ? `, after: ${JSON.stringify(after)}` : ""}) { nodes { ${PULLS} } pageInfo { hasNextPage endCursor } } } }`;
 
-/** The next hundred files of each pull request that has more. */
-export function filesFor(pulls: PullNode[]) {
+/** The next hundred files of each pull request, or the first hundred if none were read yet. */
+export function filesFor(pulls: { number: number; files: { pageInfo?: { endCursor: string | null } } | null }[]) {
   return `{ ${PROJECT} { ${pulls.map((p) => `p${p.number}: pullRequest(number: ${p.number}) { files(first: 100, after: ${JSON.stringify(p.files?.pageInfo?.endCursor ?? null)}) { nodes { path changeType } pageInfo { hasNextPage endCursor } } }`).join(" ")} } }`;
 }
 
@@ -240,7 +267,11 @@ export async function readQueue(ask: (query: string) => Promise<unknown>, live: 
     }
   };
   const merged = async () => {
-    const first = await ask(mainFor(since)) as Pick<Answer, "search"> & { repository: Omit<Answer["repository"], "pullRequests"> };
+    const first = await ask(mainFor(since)) as Pick<Answer, "search"> & { repository: Omit<Answer["repository"], "pullRequests"> }, newest = chainOf(first.repository.defaultBranchRef?.target.history.nodes ?? []).slice(0, BACK);
+    if (newest.length) {
+      const answer = (await ask(checksOfMain(newest.map((c) => c.oid))) as { repository: Record<string, Commit | null> }).repository;
+      newest.forEach((c, i) => { c.statusCheckRollup = answer[`c${i}`]?.statusCheckRollup ?? null; });
+    }
     for (let next = first.search?.pageInfo, i = 0; next?.hasNextPage && next.endCursor && i < 9; i++) {
       const { search } = await ask(mergedFor(since, next.endCursor)) as { search: Found };
       first.search!.nodes.push(...search.nodes);
@@ -265,6 +296,10 @@ export async function readQueue(ask: (query: string) => Promise<unknown>, live: 
 
 /** What a page that is open asks for again: the pull requests it shows as they are now, and which commits of main the live site doesn't have yet, or null when that isn't known. */
 export type LiveAnswer = { /** When the whole list was last read, so a page with an older one knows. */ read: string; waiting: string[] | null; pulls: Record<number, Live & { landing: Landing | null; closed: boolean }> };
+/** The list is read again after 5 minutes. One that is older than this waits for somebody to come by, so a page doesn't call it live. */
+export const isOld = (read: string, now: number) => now - Date.parse(read) > 10 * 60_000;
+/** Whether a pull request on a page whose list was read at `at` is no longer open. One that a newer list doesn't have has landed or closed meanwhile. */
+export const isGone = (l: LiveAnswer | null | undefined, number: number, at: string) => { const now = l?.pulls[number]; return now ? !!now.landing || now.closed : !!l && l.read > at; };
 const EACH = 25;
 // A merge train's commits can carry an earlier date than what landed before them, so only the history says what the live site has.
 const HISTORY = "... on Commit { history(first: 100) { nodes { oid } } }";

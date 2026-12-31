@@ -102,6 +102,12 @@ export function projectedDistricts(id, spot) {
 }
 
 export function districtSign(id, lat, lon, name) {
+  if (id === "cl/santiago") {
+    if (Math.abs(lat + 33.439627) < .0001 && Math.abs(lon + 70.650965) < .0001 &&
+        (name === "Huérfanos" || name === "Ahumada")) return { style: "santiago-centro" };
+    if (Math.abs(lat + 33.439064) < .0001 && Math.abs(lon + 70.645482) < .0001 &&
+        (name === "Huérfanos" || name === "Miraflores")) return { style: "santiago-centro" };
+  }
   // Only the Zaa'beel 1 crossing of these two roads, allowing for map refinements.
   if (id === "ae/dubai" && Math.abs(lat - 25.220382) < .0001 && Math.abs(lon - 55.300058) < .0001 &&
       (name === "شارع 49" || name === "شارع المجلس")) return { style: "dubai-zaabeel" };

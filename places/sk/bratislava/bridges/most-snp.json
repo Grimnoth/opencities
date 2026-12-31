@@ -1,0 +1,44 @@
+{
+  "id": "most-snp",
+  "name": "Most SNP",
+  "by": "andyszy",
+  "type": "stayed",
+  "deck": 20.7,
+  "width": 18,
+  "legs": 0,
+  "cables": [
+    0
+  ],
+  "color": "#c9ccc9",
+  "stays": 3,
+  "cableThickness": 0.4,
+  "attach": [
+    78,
+    84
+  ],
+  "towers": [
+    {
+      "at": [
+        48.13687,
+        17.10461
+      ],
+      "top": 95
+    }
+  ],
+  "ends": [
+    [
+      48.13619,
+      17.10464
+    ],
+    [
+      48.13959,
+      17.10448
+    ]
+  ],
+  "shapeSources": [
+    "https://www.archiweb.cz/en/b/novy-most",
+    "https://en.wikipedia.org/wiki/Most_SNP",
+    "https://www.openstreetmap.org/way/238810163"
+  ],
+  "notes": "Archiweb gives spans of 74.8 and 303 m beside the tower, and one row of cables that spread like a fan. The tower and its restaurant are the map's own buildings. The number of cables, where they are fixed under the restaurant, their thickness and color are estimated."
+}

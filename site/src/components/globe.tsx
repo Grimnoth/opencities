@@ -92,7 +92,9 @@ export function Globe(props: Props) {
     const size = new ResizeObserver(() => { width = Math.max(1, el.clientWidth); height = Math.max(1, el.clientHeight); renderer.setSize(width, height, false); camera.aspect = width / height; camera.fov = width < height ? 32 / Math.max(0.5, camera.aspect) : 32; camera.updateProjectionMatrix(); renderer.render(scene, camera); /* resizing clears the picture */ });
     size.observe(el);
     const flat = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0), m = new THREE.Matrix4(), q = new THREE.Quaternion(), color = new THREE.Color();
-    const apart = apartOf(spots);
+    // Only dots that show count as neighbors, so a city isn't small because of parts that are listed under it.
+    let apart: number[] = [], counted: Listed[] | null = null;
+    const measure = (shown: Listed[]) => { const on = new Set(shown), here = places.flatMap((p, i) => (on.has(p) ? [i] : [])), far = apartOf(here.map((i) => spots[i])); apart = spots.map(() => 9); here.forEach((i, k) => { apart[i] = far[k]; }); counted = shown; };
     /** How many pixels one unit covers at a place. */
     const scale = (i: number) => height / (2 * Math.tan((camera.fov * D) / 2) * spots[i].distanceTo(camera.position));
     /** A dot's radius on screen, in pixels. Dots with close neighbors are smaller, and grow to full size as people zoom in and they move apart. */
@@ -110,6 +112,7 @@ export function Globe(props: Props) {
       camera.position.copy(at([cam.lat, cam.lon], cam.far));
       camera.lookAt(0, 0, 0);
       camera.updateMatrixWorld();
+      if (shown !== counted) measure(shown);
       const on = new Set(shown), over = places.findIndex((p) => p.id === hover);
       places.forEach((p, i) => {
         // The one under the pointer is drawn last, so it lies on top of its neighbors.

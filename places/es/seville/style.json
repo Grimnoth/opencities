@@ -1,0 +1,32 @@
+{
+  "about": "Whitewash with trims of ocher and oxblood red, over streets that are narrow for the shade. Clay tiles on churches and palaces, flat terraces of red-brown tile on most houses, and cream and brick blocks of flats around them.",
+  "walls": [
+    "#e9e4d8",
+    "#e5decf",
+    "#ece6d9",
+    "#dcc99f",
+    "#d2b68c",
+    "#c6a283",
+    "#dfd2ba",
+    "#b58a70",
+    "#d6c9b2"
+  ],
+  "roofs": [
+    "#b98f78",
+    "#b08470",
+    "#c4ad97",
+    "#b5aa9b",
+    "#c9beae"
+  ],
+  "ground": "#b3a897",
+  "road": "#67666a",
+  "green": "#6b7c48",
+  "tiles": [
+    "#b4704f",
+    "#a86850",
+    "#bd805e",
+    "#9b6549"
+  ],
+  "wild": "#7c8050",
+  "glass": 0.2
+}

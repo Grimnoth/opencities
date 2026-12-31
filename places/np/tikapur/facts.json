@@ -1,0 +1,405 @@
+{
+  "w435978450": {
+    "name": "Sinai Church"
+  },
+  "w435978455": {
+    "name": "Birendra Vidhya Mandir"
+  },
+  "w443135444": {
+    "name": "Hotel Siddhartha",
+    "height": 14.2
+  },
+  "w443141513": {
+    "name": "Nepal Red Cross Society Tikapur Subchapter",
+    "use": "ngo"
+  },
+  "w443141514": {
+    "name": "Pharmacy, Kishan Multiple Cooperative Ltd."
+  },
+  "w443141957": {
+    "name": "Pushpa Tilak traders",
+    "height": 4
+  },
+  "w443141958": {
+    "name": "Ugratara Metal Uddheuk"
+  },
+  "w474996500": {
+    "name": "Bankatti"
+  },
+  "w474996502": {
+    "name": "Bankatti"
+  },
+  "w474996504": {
+    "name": "Bankatti"
+  },
+  "w474996563": {
+    "name": "CADRE Tikapur 5"
+  },
+  "w478503704": {
+    "name": "Tihuni Community Building",
+    "use": "community_centre"
+  },
+  "w483462994": {
+    "name": "Rimal Medical Hall",
+    "use": "pharmacy"
+  },
+  "w488325501": {
+    "name": "Radio Namaste"
+  },
+  "w491009266": {
+    "name": "Mani Dharma Traders"
+  },
+  "w491755589": {
+    "name": "Community Safe Shelter",
+    "height": 7.4,
+    "use": "shelter"
+  },
+  "w491755590": {
+    "name": "Rawat Hotel and Nasta Pasal"
+  },
+  "w492286496": {
+    "name": "Aale Hotel",
+    "use": "hotel"
+  },
+  "w492293349": {
+    "name": "New Fancy sale"
+  },
+  "w492917466": {
+    "name": "Tikapur Cottage & Restaurant",
+    "use": "hotel"
+  },
+  "w492919465": {
+    "name": "Serchan Hotel Thakali Ghar Restaurant & Cafe",
+    "use": "hotel"
+  },
+  "w492919948": {
+    "name": "Devkota Literature Books House"
+  },
+  "w494961325": {
+    "name": "Kali Sunar"
+  },
+  "w494961510": {
+    "name": "Gagi Luhar"
+  },
+  "w494961514": {
+    "name": "Modhe Tamatta"
+  },
+  "w494961515": {
+    "name": "Kalu Tamatta"
+  },
+  "w494961518": {
+    "name": "Deusingh Tamatta"
+  },
+  "w495448209": {
+    "name": "Durgauli Health Post",
+    "use": "hospital"
+  },
+  "w509711534": {
+    "name": "Jete Pariwar"
+  },
+  "w509853640": {
+    "name": "Jugari Tharuni"
+  },
+  "w510081896": {
+    "name": "Phidiya Tharuni"
+  },
+  "w510081897": {
+    "name": "Nandakala Kami"
+  },
+  "w510081902": {
+    "name": "Dhaisi B.K"
+  },
+  "w510084504": {
+    "name": "Khadka Bahadur Shahi"
+  },
+  "w510084505": {
+    "name": "Ali Budha"
+  },
+  "w510084508": {
+    "name": "Gulab Devi Chaudhary"
+  },
+  "w510085397": {
+    "name": "Kukuri Devi Tharuni"
+  },
+  "w510099192": {
+    "name": "Suresh Tamatta"
+  },
+  "w521717470": {
+    "name": "parbati kirana pasal",
+    "use": "commercial"
+  },
+  "w534530405": {
+    "name": "Rani Jamara Kulariya Irrigation"
+  },
+  "w534530406": {
+    "name": "Sakshyam Carpet Shop"
+  },
+  "w765677059": {
+    "name": "Nabraj Shahi"
+  },
+  "w766608771": {
+    "name": "Chhatra Shahi"
+  },
+  "w766608773": {
+    "name": "Padam B.K"
+  },
+  "w767432365": {
+    "name": "Sher Bahadur B.K"
+  },
+  "w767432366": {
+    "name": "Kari Tamatta"
+  },
+  "w767432367": {
+    "name": "Mane Tamatta"
+  },
+  "w767450100": {
+    "name": "Usha Sunar"
+  },
+  "w767450101": {
+    "name": "Revati Luhar"
+  },
+  "w767450102": {
+    "name": "Naamsar Oad"
+  },
+  "w767450103": {
+    "name": "Gagan Tamatta"
+  },
+  "w767450105": {
+    "name": "Mithu Tamatta"
+  },
+  "w767450106": {
+    "name": "Singe Tamatta"
+  },
+  "w767450107": {
+    "name": "Magani Tamatta"
+  },
+  "w769876118": {
+    "name": "Manshik Rawal"
+  },
+  "w769876119": {
+    "name": "Ujale Jaanala"
+  },
+  "w769876120": {
+    "name": "Bhumika Shahi"
+  },
+  "w769902422": {
+    "name": "Dharnew Pariwar"
+  },
+  "w769902423": {
+    "name": "Chindi Devi Kasara"
+  },
+  "w769902425": {
+    "name": "Ganga Bahadur Budhathapa"
+  },
+  "w769902426": {
+    "name": "Man Bahadur Budha"
+  },
+  "w772057488": {
+    "name": "Bhim BahadurChaudhary"
+  },
+  "w834893631": {
+    "name": "Galaxy Hotel",
+    "use": "hotel"
+  },
+  "w840600496": {
+    "name": "Temporary Police Post",
+    "use": "police_post"
+  },
+  "w842782490": {
+    "name": "Osho Trade Centre"
+  },
+  "w842782492": {
+    "name": "KAman Dairy Udhyog"
+  },
+  "w842783694": {
+    "name": "Daya Shankar Traders"
+  },
+  "w842783706": {
+    "name": "Sajal Cake Shop"
+  },
+  "w842784992": {
+    "name": "NIC ASIA Bank Tikapur Branch",
+    "use": "bank"
+  },
+  "w842791120": {
+    "name": "Grishma Photo Studio"
+  },
+  "w842791126": {
+    "name": "Khanena Restaurant",
+    "use": "restaurant"
+  },
+  "w842791135": {
+    "name": "Rimal Medical Hall",
+    "use": "pharmacy"
+  },
+  "w842791393": {
+    "name": "Kailaili Wine Shop"
+  },
+  "w844593994": {
+    "name": "NAni 14 Restaurent adn Bar",
+    "use": "restaurant"
+  },
+  "w884988059": {
+    "name": "cow & buffalo",
+    "use": "animal_shelter"
+  },
+  "w885380739": {
+    "name": "Hirendra house"
+  },
+  "w922082528": {
+    "name": "Tikapur Municipality office",
+    "use": "townhall",
+    "website": "https://www.tikapurmun.gov.np/"
+  },
+  "w945943632": {
+    "name": "Rastriya Madhyamik Biddalaya Manikapur",
+    "use": "school"
+  },
+  "w947149100": {
+    "name": "Tikapur Church",
+    "use": "place_of_worship"
+  },
+  "w947162897": {
+    "name": "OM SWeet House"
+  },
+  "w947162901": {
+    "name": "Manakamana Photo Studio"
+  },
+  "w948128572": {
+    "name": "Ranijamara Kulariya Irrigation project"
+  },
+  "w948128582": {
+    "name": "Ranijamara Kulariya Irrigation Scheme Office"
+  },
+  "w948596200": {
+    "name": "Raman Fresh House"
+  },
+  "w948596205": {
+    "name": "New Arjun Dairy"
+  },
+  "w948601385": {
+    "name": "Rawal Riyarth TRaders"
+  },
+  "w948601388": {
+    "name": "Reliance life"
+  },
+  "w948603384": {
+    "name": "New Tulshi Trade LInk pvt ltd"
+  },
+  "w948603389": {
+    "name": "Choice Fresh House"
+  },
+  "w948603391": {
+    "name": "Naina Bhawani Traders"
+  },
+  "w948616584": {
+    "name": "जमारा कुलो शाखा सिंचाई प्रणाली उपोभोक्ता संस्था"
+  },
+  "w948629784": {
+    "name": "Hotel Krishna Chinese",
+    "use": "restaurant"
+  },
+  "w948629796": {
+    "name": "Chandralok Traders"
+  },
+  "w948629812": {
+    "name": "Samudayek Radio Tikapur FM"
+  },
+  "w948629821": {
+    "name": "Tulshi Enterprises"
+  },
+  "w949093955": {
+    "name": "Shree Gupta Vagawati Mandir Tikapur,Kailali"
+  },
+  "w950109729": {
+    "name": "Jay Nepal MOmO",
+    "use": "restaurant"
+  },
+  "w972507774": {
+    "name": "Visit Tikapur Resort",
+    "height": 4
+  },
+  "w1052655116": {
+    "name": "Seminar Hall",
+    "height": 4
+  },
+  "w1052655356": {
+    "name": "Security guard",
+    "height": 4
+  },
+  "w1052657386": {
+    "name": "Library",
+    "use": "college"
+  },
+  "w1052658589": {
+    "name": "Students toilet",
+    "use": "toilets"
+  },
+  "w1052658675": {
+    "name": "aroma cafe",
+    "use": "cafe"
+  },
+  "w1052659111": {
+    "name": "lab",
+    "use": "college"
+  },
+  "w1052659175": {
+    "name": "staff toilet",
+    "height": 1.5,
+    "use": "toilets"
+  },
+  "w1052660047": {
+    "name": "Office",
+    "height": 4
+  },
+  "w1052660225": {
+    "name": "tikapurhome",
+    "height": 4
+  },
+  "w1052660483": {
+    "name": "Classroom",
+    "height": 4
+  },
+  "w1053810535": {
+    "name": "temple",
+    "use": "place_of_worship"
+  },
+  "w1053967808": {
+    "name": "Jalpa Devi Mandir",
+    "use": "place_of_worship"
+  },
+  "w1054560807": {
+    "name": "Janata Garments"
+  },
+  "w1060978462": {
+    "name": "Pasu Sewa Karyalaya Tikapur"
+  },
+  "w1060978464": {
+    "name": "Malpot Karyalaya Tikapur"
+  },
+  "w1060978468": {
+    "name": "Himchuli Cottage"
+  },
+  "w1061799277": {
+    "name": "Tikapur Cycle Centre",
+    "use": "bicycle_repair_station"
+  },
+  "w1061799278": {
+    "name": "Himalaya Bank Ltd",
+    "use": "bank"
+  },
+  "w1061817665": {
+    "name": "Dev Hotel and LOdge",
+    "use": "hotel"
+  },
+  "w1061817673": {
+    "name": "सेती महाकाली गोबर ग्यास तथा कृषि यन्त्र विकास प्र. लि"
+  },
+  "w1062313322": {
+    "name": "R K furniture"
+  },
+  "w1120952824": {
+    "name": "Vargues Hostel",
+    "use": "hostel"
+  }
+}

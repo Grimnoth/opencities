@@ -22,13 +22,14 @@ test("rounded T junctions carry rain and paving attributes for every vertex", ()
   } finally { streets.dispose(); }
 });
 
-test("feet follow the sidewalk surface without lifting road traffic, bridges or tunnels", () => {
+test("feet follow the sidewalk and the asphalt as drawn, without lifting bridges or tunnels", () => {
   const scene = new THREE.Scene();
   const streets = streetsOf(scene, [[10, -140, 0, 140, 0]], [], () => 0, { defines: {}, uniforms: {} });
   try {
     streets.follow(0, 0, []);
     assert.ok(Math.abs(streets.floor(10, 0, 6) - 0.19) < 0.002);
-    assert.equal(streets.floor(10, 0, 0), 0);
+    // Asphalt lies 3 cm over the ground, and would cover the soles.
+    assert.ok(Math.abs(streets.floor(10, 0, 0) - 0.03) < 0.002);
     assert.equal(streets.floor(10, 4, 6), 4);
     assert.equal(streets.floor(10, -4, 6), -4);
     streets.follow(800, 800, []);
@@ -87,7 +88,7 @@ test("a road that enters without a shared node crosses no raised sidewalk, whate
     const main = [10, -200, 0, 200, 0], streets = streetsOf(new THREE.Scene(), [main, ...lines.map((l) => [8, ...l])], [], () => 0, { defines: {}, uniforms: {} });
     try {
       streets.follow(0, 0, []);
-      const clear = (x, y, what) => assert.ok(streets.floor(x, 0, -y) < .02, `${what} at ${x}, ${y} for ${lines}`);
+      const clear = (x, y, what) => assert.ok(streets.floor(x, 0, -y) < .04, `${what} at ${x}, ${y} for ${lines}`);
       for (const l of lines) for (let i = 0; i + 3 < l.length; i += 2) {
         const [x, y, X, Y] = l.slice(i, i + 4).map((n) => n / 2), long = Math.hypot(X - x, Y - y), dx = (X - x) / long, dy = (Y - y) / long;
         for (let s = 0; s < long; s++) for (const u of [-3.5, 0, 3.5]) if (i === 0 || s > 3) clear(x + dx * s - dy * u, y + dy * s + dx * u, "entering road");
@@ -104,9 +105,9 @@ test("a road that enters beside a corner is not covered by it, on either road", 
   try {
     streets.follow(0, 0, []);
     // Its other edge lies on the main road's own sidewalk, which runs beside it.
-    for (let x = 0; x <= 55; x++) for (const y of [13, 15.5]) assert.ok(streets.floor(x, 0, -y) < .02, `third road at ${x}, ${y}`);
-    for (let y = 0; y <= 55; y++) for (const u of [-3.5, 0, 3.5]) assert.ok(streets.floor(u, 0, -y) < .02, `entering road at ${u}, ${y}`);
-    for (let x = -60; x <= 60; x++) for (const y of [-4.5, 0, 4.5]) assert.ok(streets.floor(x, 0, -y) < .02, `main road at ${x}, ${y}`);
+    for (let x = 0; x <= 55; x++) for (const y of [13, 15.5]) assert.ok(streets.floor(x, 0, -y) < .04, `third road at ${x}, ${y}`);
+    for (let y = 0; y <= 55; y++) for (const u of [-3.5, 0, 3.5]) assert.ok(streets.floor(u, 0, -y) < .04, `entering road at ${u}, ${y}`);
+    for (let x = -60; x <= 60; x++) for (const y of [-4.5, 0, 4.5]) assert.ok(streets.floor(x, 0, -y) < .04, `main road at ${x}, ${y}`);
     assert.ok(streets.floor(-6, 0, -13) > .15, "the sidewalk across from the third road stays");
   } finally { streets.dispose(); }
 });

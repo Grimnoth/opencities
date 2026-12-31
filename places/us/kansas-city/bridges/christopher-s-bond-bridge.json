@@ -1,0 +1,50 @@
+{
+  "id": "christopher-s-bond-bridge",
+  "name": "Christopher S. Bond Bridge",
+  "by": "andyszy",
+  "type": "stayed",
+  "facts": {
+    "height": {
+      "value": 96,
+      "source": "https://structurae.net/en/structures/christopher-s-bond-bridge",
+      "checked": "2026-12-30"
+    }
+  },
+  "deck": 27.3,
+  "width": 36,
+  "towerWidth": 42,
+  "color": "#dfe1e0",
+  "towerColor": "#bdb9ae",
+  "stays": 10,
+  "meet": 66,
+  "legThickness": 2,
+  "attach": [
+    60,
+    92
+  ],
+  "towers": [
+    {
+      "at": [
+        39.12286,
+        -94.56564
+      ],
+      "top": 96
+    }
+  ],
+  "ends": [
+    [
+      39.12403,
+      -94.56618
+    ],
+    [
+      39.12144,
+      -94.56498
+    ]
+  ],
+  "shapeSources": [
+    "https://structurae.net/en/structures/christopher-s-bond-bridge",
+    "https://www.roadsbridges.com/next-bond",
+    "https://www.openstreetmap.org/way/708969114"
+  ],
+  "notes": "Structurae gives a tower 96 m above the river and spans of 138 and 168 m beside it. Roads & Bridges gives a concrete tower like a diamond and 40 stay cables in two rows. OpenStreetMap has the tower. The height where the legs meet, where the cables are fixed and the colors are estimated."
+}

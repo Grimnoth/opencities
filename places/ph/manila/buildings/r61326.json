@@ -1,0 +1,13 @@
+{
+ "id": "r61326",
+ "name": "National Museum of Fine Arts",
+ "by": "gdilla",
+ "facts": {
+  "height": {
+   "value": 32,
+   "source": "https://api.openstreetmap.org/api/0.6/relation/61326/full.json",
+   "checked": "2026-12-28"
+  }
+ },
+ "notes": "The 32 m is OpenStreetMap's. The shape is our own model, in site/scripts/art/manila-national-museum.mjs."
+}

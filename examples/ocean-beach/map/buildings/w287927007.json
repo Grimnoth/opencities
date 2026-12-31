@@ -1,0 +1,45 @@
+{
+  "id": "w287927007",
+  "name": "Millwright Cottage",
+  "by": "andyszy",
+  "facts": {
+    "height": {
+      "value": 7.3,
+      "source": "https://www.usgs.gov/3d-elevation-program",
+      "checked": "2026-12-30"
+    }
+  },
+  "shapeSources": [
+    "https://www.usgs.gov/3d-elevation-program",
+    "https://commons.wikimedia.org/wiki/File:Murphy_windmill.jpg"
+  ],
+  "notes": "The height of the ridge and the eaves is the 2023 laser scan's. The brick, the white windows and the grey roof follow an openly licensed photo. The dormers and the chimney are left out.",
+  "sections": [
+    {
+      "outline": [
+        [
+          37.7652111,
+          -122.5085341
+        ],
+        [
+          37.7650899,
+          -122.5084204
+        ],
+        [
+          37.7651303,
+          -122.5083522
+        ],
+        [
+          37.7652516,
+          -122.5084659
+        ]
+      ],
+      "top": 7.3,
+      "roof": "gable",
+      "roofHeight": 3.4,
+      "wall": "#8f5d4c",
+      "windows": "separate",
+      "roofColor": "#5b6067"
+    }
+  ]
+}

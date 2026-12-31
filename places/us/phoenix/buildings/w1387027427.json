@@ -1,0 +1,147 @@
+{
+ "id": "w1387027427",
+ "name": "PALMTower",
+ "by": "gdilla",
+ "facts": {
+  "height": {
+   "value": 96.3,
+   "source": "https://www.skyscrapercenter.com/building/palmtower/51638",
+   "checked": "2026-12-29"
+  }
+ },
+ "shapeSources": [
+  "https://www.skyscrapercenter.com/building/palmtower/51638",
+  "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+  "https://www.openstreetmap.org/way/1387027427"
+ ],
+ "notes": "The tower stands on the east side of a lower base, as in the public aerial photo of 2023. The tower's width and the height of the base, 16 m, are estimated. The building is newer than the USGS laser scan of 2020. Windows and colors are typical.",
+ "sections": [
+  {
+   "outline": [
+    [
+     33.4521141,
+     -112.0676514
+    ],
+    [
+     33.4515731,
+     -112.0676464
+    ],
+    [
+     33.4515732,
+     -112.0676663
+    ],
+    [
+     33.4515458,
+     -112.0676663
+    ],
+    [
+     33.4515413,
+     -112.0676919
+    ],
+    [
+     33.4515353,
+     -112.0679452
+    ],
+    [
+     33.4517019,
+     -112.0679605
+    ],
+    [
+     33.4517057,
+     -112.0679207
+    ],
+    [
+     33.4517977,
+     -112.0679222
+    ],
+    [
+     33.4517954,
+     -112.0679772
+    ],
+    [
+     33.4517964,
+     -112.0680293
+    ],
+    [
+     33.4518001,
+     -112.068093
+    ],
+    [
+     33.4518095,
+     -112.0681368
+    ],
+    [
+     33.4518374,
+     -112.0681862
+    ],
+    [
+     33.4518769,
+     -112.0682178
+    ],
+    [
+     33.4519121,
+     -112.068236
+    ],
+    [
+     33.4519357,
+     -112.0682426
+    ],
+    [
+     33.4519725,
+     -112.0682453
+    ],
+    [
+     33.452018,
+     -112.068233
+    ],
+    [
+     33.4520536,
+     -112.0682044
+    ],
+    [
+     33.452079,
+     -112.0681837
+    ],
+    [
+     33.452097,
+     -112.0681513
+    ],
+    [
+     33.4521134,
+     -112.0681147
+    ],
+    [
+     33.4521172,
+     -112.0680692
+    ],
+    [
+     33.452116,
+     -112.0679535
+    ]
+   ],
+   "top": 16
+  },
+  {
+   "outline": [
+    [
+     33.4515353,
+     -112.0679156
+    ],
+    [
+     33.4515353,
+     -112.0676464
+    ],
+    [
+     33.4521172,
+     -112.0676464
+    ],
+    [
+     33.4521172,
+     -112.0679156
+    ]
+   ],
+   "base": 16,
+   "top": 96.3
+  }
+ ]
+}

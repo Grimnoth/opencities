@@ -1,0 +1,98 @@
+{
+  "id": "w548864170",
+  "name": "Anchor Grandsuites",
+  "by": "gdilla",
+  "facts": {
+    "height": {
+      "value": 208,
+      "source": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Metro_Manila",
+      "checked": "2026-12-28"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/548864170",
+    "https://www.openstreetmap.org/way/824733049"
+  ],
+  "notes": "OpenStreetMap gives the tower 200.2 m, and the published height is 208 m. The podium keeps the map's 44.2 m. Colors are estimated.",
+  "sections": [
+    {
+      "outline": [
+        [
+          14.6022955,
+          120.9754323
+        ],
+        [
+          14.6019447,
+          120.9748794
+        ],
+        [
+          14.6016897,
+          120.9750053
+        ],
+        [
+          14.6015903,
+          120.9750166
+        ],
+        [
+          14.6016014,
+          120.9752789
+        ],
+        [
+          14.6016468,
+          120.9752789
+        ],
+        [
+          14.601655,
+          120.9753642
+        ],
+        [
+          14.6021935,
+          120.9756186
+        ]
+      ],
+      "top": 44.2,
+      "wall": "#cfc9bd",
+      "windows": "auto"
+    },
+    {
+      "outline": [
+        [
+          14.6022834,
+          120.9754458
+        ],
+        [
+          14.6021504,
+          120.9755656
+        ],
+        [
+          14.6020213,
+          120.9754127
+        ],
+        [
+          14.6019308,
+          120.9754943
+        ],
+        [
+          14.6018101,
+          120.9753512
+        ],
+        [
+          14.6018963,
+          120.9752735
+        ],
+        [
+          14.6017112,
+          120.9750542
+        ],
+        [
+          14.6018485,
+          120.9749304
+        ]
+      ],
+      "base": 44.2,
+      "top": 208,
+      "wall": "#cfc9bd",
+      "windows": "auto"
+    }
+  ]
+}

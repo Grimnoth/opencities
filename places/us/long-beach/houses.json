@@ -1,0 +1,7 @@
+{
+  "about": "Craftsman bungalows and Spanish Colonial Revival houses, by the years on the map: mostly bungalows until 1923, then Spanish Revival up to 1941. Which house has which style isn't recorded here, so the shares, porches, arches and colors are typical.",
+  "rules": [
+    {"style": "craftsman", "years": [1903, 1923], "height": [3, 8.5], "size": [60, 420], "share": 0.8, "source": "https://longbeach.gov/lbcd/planning/preservation/districts/", "checked": "2026-12-31"},
+    {"style": "spanish-revival", "years": [1920, 1941], "height": [3, 9], "size": [60, 480], "share": 0.6, "source": "https://longbeach.gov/lbcd/planning/preservation/districts/", "checked": "2026-12-31"}
+  ]
+}

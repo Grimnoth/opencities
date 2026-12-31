@@ -74,9 +74,8 @@ Its notice is kept unchanged in [LICENSE](LICENSE).
 - **Calgary and Montréal:** `northAmerica.ts` and `americas.ts`, with the
   street references below. Calgary's quadrant joins the uppercase line;
   Montréal separates the type and direction from the name.
-- **Santiago:** drawing only (`americas.ts`). The [library](https://github.com/andyszy/sheetmetalsigns/blob/09b7ddd/README.md)
-  cites a photo from Ñuñoa and says other communes differ. The map mainly
-  covers central Santiago and Providencia, so it uses plain signs.
+- **Santiago:** the Ñuñoa example (`americas.ts`) is drawing only. The map
+  keeps plain signs except at the two Centro crossings below.
 - **Helsinki:** `europe.ts`, modern centred plate with `name:sv` when available.
 - **Kuala Lumpur:** `cityPlates.ts`, rounded blue panel. Only a single valid
   Latin `old_name` on the mapped way gets a separate white panel. No postcode,
@@ -95,6 +94,20 @@ Its notice is kept unchanged in [LICENSE](LICENSE).
   no artwork, emblem, font file or photograph from them is included or traced.
 - **Drawings only:** Buenos Aires (`americas.ts`), Istanbul (`turkiye.ts`)
   and Bengaluru (`indianMetros.ts`). No new places or city emblems.
+
+### Reader corrections
+
+Checked **2026-12-31** against [SheetMetalSigns a417e9d and its references](https://github.com/andyszy/sheetmetalsigns/blob/a417e9d3f06838e6413065e252e8978a198160bf/README.md#L127-L141).
+The drawings retain the [MIT notice](LICENSE). No photographs are bundled.
+
+- **Santiago Centro:** both blades on Huérfanos at [Ahumada](https://media.biobiochile.cl/wp-content/uploads/2023/08/polemica-cambio-calles-santiago.jpg)
+  and [Miraflores](https://http2.mlstatic.com/D_Q_NP_809807-MLC116679465022_092026-F-estacionamiento-en-miraflores-rebajado.webp).
+  Use the mapped names and allow roughly 10 m for corner adjustments. Neither
+  the photographed number ranges nor the advertising panel are added to the map.
+- **El Golf:** the example at Isidora Goyenechea 3621 does not establish
+  which crossing to use. Like Temuco, Talca and Kielce it is a drawing only.
+- **Istanbul and İzmir:** TN is an identifier, not a house number. Only draw
+  supplied numbers, neighbourhoods, districts and directions.
 
 ### Earlier references
 

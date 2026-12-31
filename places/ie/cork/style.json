@@ -1,0 +1,12 @@
+{
+  "about": "Pale limestone and dark red sandstone beside plaster painted cream, ochre, pink and blue, under slate roofs, with green hills around the river.",
+  "front": { "bay": 2.8, "inset": 0.26, "sill": 0.24, "frame": 0.36, "brick": 1 },
+  "walls": ["#e2ddd0", "#d8c39a", "#b9b7ae", "#c99a8a", "#9fb0ba", "#ece8de", "#96665a"],
+  "roofs": ["#83878b", "#96979a", "#6b7075"],
+  "ground": "#a19f97",
+  "road": "#5f6063",
+  "green": "#5c8045",
+  "tiles": ["#4f545b", "#5c6168", "#464b52", "#6a625c"],
+  "wild": "#54714a",
+  "glass": 0.35
+}

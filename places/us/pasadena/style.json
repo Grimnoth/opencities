@@ -1,0 +1,29 @@
+{
+  "about": "White, cream and tan stucco with some brown shingle and red brick, under gray and brown shingle roofs with some red clay tile, over dry ground and dark oaks. Roofs from the USDA's public domain aerial photo, walls typical of the area and not measured.",
+  "walls": [
+    "#efe9dc",
+    "#e8dcc4",
+    "#d9c8a9",
+    "#f3f0e8",
+    "#a88a6c",
+    "#cfc6b4",
+    "#a9694f"
+  ],
+  "roofs": [
+    "#b9b8a8",
+    "#d0cebd",
+    "#9b9a8b"
+  ],
+  "ground": "#a49d85",
+  "road": "#66666a",
+  "green": "#6b7a4a",
+  "tiles": [
+    "#7f7a6c",
+    "#6b675d",
+    "#93897a",
+    "#a9654c",
+    "#575650"
+  ],
+  "glass": 0.3,
+  "clear": 30000
+}

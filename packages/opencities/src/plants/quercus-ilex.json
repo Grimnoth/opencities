@@ -1,0 +1,8 @@
+{
+  "id": "quercus-ilex",
+  "name": "Holm oak",
+  "scientific": "Quercus ilex",
+  "parent": "quercus",
+  "alsoCalled": ["Holly oak"],
+  "shape": "evergreen"
+}

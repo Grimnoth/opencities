@@ -18,7 +18,7 @@ test("every place has its own colors or a shared style, never the plain city's b
   for (const f of folders) {
     const place = withLook(f, json(join(f, "place.json")));
     assert.ok(place.look || Object.hasOwn(STYLES, place.style), `${place.id} names "${place.style}"`);
-    assert.deepEqual(checkStyle(lookOf(place)), [], place.id);
+    assert.deepEqual(checkStyle(lookOf({ ...place, rock: undefined })), [], place.id);
   }
 });
 test("a place's own style.json wins, and its note stays out of the download", () => {
@@ -106,4 +106,11 @@ test("a style says how many low houses have a pitched roof", () => {
   const rows = Array.from({ length: 2000 }, (_, i) => [`w${i + 1}`, 12, 0, 0, 24, 0, 24, 16, 0, 16]), share = (look) => pitched(rows, tilesOf(look)).tiled.length / rows.length;
   assert.ok(Math.abs(share({ tiles: ["#5b5f62"] }) - 0.85) < 0.04);
   assert.ok(Math.abs(share({ tiles: ["#5b5f62"], pitched: 0.2 }) - 0.2) < 0.04);
+});
+
+test("a style can say how high its brick goes", () => {
+  const { city, rockies } = STYLES;
+  assert.deepEqual(checkStyle({ ...city, brickTo: 20 }), []);
+  assert.match(checkStyle({ ...city, brickTo: 0 })[0], /"brickTo" must be a number of meters/);
+  assert.equal(rockies.brickTo, 20);
 });

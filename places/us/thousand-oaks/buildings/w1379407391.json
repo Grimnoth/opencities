@@ -1,0 +1,14 @@
+{
+  "id": "w1379407391",
+  "name": "Teledyne Technologies",
+  "by": "gdilla",
+  "facts": {
+    "address": {
+      "value": "1049 Camino Dos Rios",
+      "source": "https://www.teledyne.com/investors/stockholder-information",
+      "checked": "2026-12-31",
+      "corrects": "OpenStreetMap has no address, and calls the building Rockwell International Science Center"
+    }
+  },
+  "notes": "The name on OpenStreetMap is an old one. The page gives the address of the headquarters, which is a campus. It doesn't say which building is which, so this is the largest one there."
+}

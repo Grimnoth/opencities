@@ -1,0 +1,28 @@
+{
+  "about": "Metz: ocher and buff Jaumont limestone, cream render and the gray-pink sandstone of the Imperial Quarter, under brown-red tiles and slate. Colors are estimated from openly licensed photos on Wikimedia Commons.",
+  "walls": [
+    "#d2bd92",
+    "#c9b184",
+    "#ddd0b3",
+    "#e4dccb",
+    "#c7ab7b",
+    "#cbb9a0",
+    "#d9c7a4"
+  ],
+  "roofs": [
+    "#96948f",
+    "#807f7c",
+    "#aeaaa1"
+  ],
+  "ground": "#a39b8c",
+  "road": "#636467",
+  "green": "#5e7a45",
+  "tiles": [
+    "#8c5444",
+    "#98604c",
+    "#7a4b3e",
+    "#6a625f",
+    "#5f636b"
+  ],
+  "glass": 0.27
+}

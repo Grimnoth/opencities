@@ -1,0 +1,116 @@
+{
+  "id": "w1194725392",
+  "name": "Cunard Residences",
+  "by": "gdilla",
+  "facts": {
+    "height": {
+      "value": 55.4,
+      "source": "https://cdn.halifax.ca/media/70354",
+      "checked": "2026-12-28"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/1194725392",
+    "https://cdn.halifax.ca/media/70354"
+  ],
+  "notes": "Newer than the laser scan. The City's report on the design gives 55.385 m for the tower at Lower Water Street and about 53.4 m for its depth, 30.67 m for the northwest corner and 35.03 m for the lowest part of the east side. It counts without the rooftop machines, and what was built may differ a little. Colors and windows are estimated.",
+  "sections": [
+    {
+      "outline": [
+        [
+          44.642828,
+          -63.568882
+        ],
+        [
+          44.642517,
+          -63.568699
+        ],
+        [
+          44.642674,
+          -63.568062
+        ],
+        [
+          44.642994,
+          -63.568219
+        ],
+        [
+          44.642939,
+          -63.568433
+        ]
+      ],
+      "top": 55.4,
+      "wall": "#aeb4b7",
+      "windows": "auto"
+    },
+    {
+      "outline": [
+        [
+          44.643011,
+          -63.568989
+        ],
+        [
+          44.642828,
+          -63.568882
+        ],
+        [
+          44.642939,
+          -63.568433
+        ],
+        [
+          44.643128,
+          -63.568534
+        ]
+      ],
+      "top": 30.7,
+      "wall": "#aeb4b7",
+      "windows": "auto"
+    },
+    {
+      "outline": [
+        [
+          44.642674,
+          -63.568062
+        ],
+        [
+          44.642804,
+          -63.567537
+        ],
+        [
+          44.642984,
+          -63.567625
+        ],
+        [
+          44.642966,
+          -63.567701
+        ],
+        [
+          44.643011,
+          -63.567726
+        ],
+        [
+          44.642993,
+          -63.56779
+        ],
+        [
+          44.643047,
+          -63.567815
+        ],
+        [
+          44.643029,
+          -63.567878
+        ],
+        [
+          44.643074,
+          -63.567903
+        ],
+        [
+          44.642994,
+          -63.568219
+        ]
+      ],
+      "top": 35,
+      "wall": "#aeb4b7",
+      "windows": "auto"
+    }
+  ]
+}

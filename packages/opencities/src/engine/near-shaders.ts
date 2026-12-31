@@ -21,6 +21,7 @@ export const nearVertex = /* glsl */ `
 
 /** 0 stone blocks, 1 smooth stone, 2 brick, 3 slate and lead, 4 paint, 5 metal, 6 gold, 7 dull things, 8 glass, 9 lamps, 10 a picture that is lit after dark, 11 any other picture, 12 neon, which glows in its own color, 13 stone blocks in white floodlight after dark, 14 lawn, 15 planting. */
 export const nearFragment = /* glsl */ `
+  #define OWN_LIGHT
   ${fog}
   ${sunlight}
   ${skylight}
@@ -228,15 +229,23 @@ export const nearFragment = /* glsl */ `
     float over = vPos.y - uFoot;
     lit *= mix(0.82, 1.0, smoothstep(0.0, 8.0, over));
     // After dark: lit windows and lamps, and floodlights from below.
-    if (uNight > 0.0) {
+    float night = uNight, within = 1.0;
+    #ifdef TUNNELED
+    vec4 inside = tunnelAt(vPos, n);
+    within = inside.a;
+    lit = lit * within + paint * inside.rgb;
+    // Lamps burn in a tunnel at any hour.
+    night = max(night, 1.0 - within);
+    #endif
+    if (night > 0.0) {
       vec3 warm = vec3(1.0, 0.76, 0.46);
-      if (vKind == 10) lit = mix(lit, paint * vec3(1.0, 0.95, 0.82), uNight * lamp);
-      else if (vKind == 9) lit = mix(lit, mix(paint, warm, 0.42) * (0.78 + 0.37 * abs(n.x * 0.8 + n.z * 0.6)), uNight);
+      if (vKind == 10) lit = mix(lit, paint * vec3(1.0, 0.95, 0.82), night * lamp);
+      else if (vKind == 9) lit = mix(lit, mix(paint, warm, 0.42) * (0.78 + 0.37 * abs(n.x * 0.8 + n.z * 0.6)), night);
       // Lamps on the ground all around, so what faces up or hides in a corner stays darker and every ledge shows.
-      else if (vKind == 13) lit = mix(lit, paint * vec3(0.98, 1.0, 1.03) * (0.64 + 0.36 * abs(n.x * 0.8 + n.z * 0.6)) * mix(0.38, 1.0, open) * (1.0 - 0.45 * max(n.y, 0.0)) * (0.9 + 0.22 * exp(-max(over, 0.0) / 16.0)), uNight);
-      else if (vKind == 12) lit = mix(lit, paint * (0.80 + 0.22 * abs(n.x * 0.8 + n.z * 0.6) + 0.16 * n.y + 0.22 * exp(-max(over, 0.0) / 5.0)), uNight);
-      else if (vKind == 8) lit += warm * lamp * uNight * 0.7;
-      else lit += paint * vec3(1.0, 0.72, 0.42) * uNight * (0.22 + 0.5 * exp(-max(over, 0.0) / 22.0)) * mix(0.35, 1.0, open) * (0.65 - 0.35 * n.y) + paint * spilledOn(vPos, n, over);
+      else if (vKind == 13) lit = mix(lit, paint * vec3(0.98, 1.0, 1.03) * (0.64 + 0.36 * abs(n.x * 0.8 + n.z * 0.6)) * mix(0.38, 1.0, open) * (1.0 - 0.45 * max(n.y, 0.0)) * (0.9 + 0.22 * exp(-max(over, 0.0) / 16.0)), night);
+      else if (vKind == 12) lit = mix(lit, paint * (0.80 + 0.22 * abs(n.x * 0.8 + n.z * 0.6) + 0.16 * n.y + 0.22 * exp(-max(over, 0.0) / 5.0)), night);
+      else if (vKind == 8) lit += warm * lamp * night * 0.7;
+      else lit += paint * vec3(1.0, 0.72, 0.42) * night * within * (0.22 + 0.5 * exp(-max(over, 0.0) / 22.0)) * mix(0.35, 1.0, open) * (0.65 - 0.35 * n.y) + paint * spilledOn(vPos, n, over) * within;
     }
     gl_FragColor = vec4(haze(lit, vDist, vPos), cover);
   }

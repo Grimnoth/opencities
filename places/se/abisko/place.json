@@ -1,0 +1,191 @@
+{
+  "id": "se/abisko",
+  "name": "Abisko",
+  "region": "Norrbotten County",
+  "country": "Sweden",
+  "names": {
+    "zh": {
+      "name": "Abisko nationalpark",
+      "region": null
+    },
+    "es": {
+      "name": "Parque Nacional de Abisko",
+      "region": null
+    },
+    "fr": {
+      "name": "parc national Abisko",
+      "region": null
+    },
+    "ja": {
+      "name": "Abisko nationalpark",
+      "region": null
+    },
+    "de": {
+      "name": "Abisko nationalpark",
+      "region": null
+    },
+    "pt": {
+      "name": "Abisko nationalpark",
+      "region": null
+    },
+    "it": {
+      "name": "Parco nazionale Abisko",
+      "region": null
+    },
+    "ko": {
+      "name": "Abisko nationalpark",
+      "region": null
+    },
+    "hi": {
+      "name": "Abisko nationalpark",
+      "region": null
+    },
+    "pl": {
+      "name": "Abisko nationalpark",
+      "region": null
+    },
+    "ru": {
+      "name": "Abisko nationalpark",
+      "region": null
+    },
+    "he": {
+      "name": "Abisko nationalpark",
+      "region": null
+    },
+    "fi": {
+      "name": "Abisko nationalpark",
+      "region": null
+    },
+    "ar": {
+      "name": "Abisko nationalpark",
+      "region": null
+    },
+    "id": {
+      "name": "Abisko nationalpark",
+      "region": null
+    },
+    "tr": {
+      "name": "Abisko nationalpark",
+      "region": null
+    },
+    "vi": {
+      "name": "Abisko nationalpark",
+      "region": null
+    },
+    "ne": {
+      "name": "Abisko nationalpark",
+      "region": null
+    },
+    "th": {
+      "name": "Abisko nationalpark",
+      "region": null
+    }
+  },
+  "kind": "park",
+  "center": [
+    68.33,
+    18.82
+  ],
+  "reach": 9000,
+  "population": null,
+  "populationSource": null,
+  "qualifies": "Abisko is a protected national or major park.",
+  "osm": "relation/240859",
+  "wikidata": "Q953092",
+  "style": "abisko",
+  "maintainers": [
+    "jgerell"
+  ],
+  "photos": [
+    1800,
+    4140,
+    9450
+  ],
+  "photoSpots": {
+    "near": [
+      68.3565,
+      18.79
+    ],
+    "mid": [
+      68.352,
+      18.79
+    ]
+  },
+  "counts": {
+    "mapped": 485,
+    "drawn": 485,
+    "recorded": 1,
+    "floors": 133,
+    "guessed": 351,
+    "sections": 11,
+    "bridges": 2,
+    "trees": 130000,
+    "mappedTrees": 2
+  },
+  "relief": 1134,
+  "built": "2026-12-29",
+  "added": "2026-12-29",
+  "view": {
+    "at": [
+      68.3583,
+      18.7842
+    ],
+    "facing": 139,
+    "distance": 330,
+    "rise": 0.16,
+    "lookUp": 45
+  },
+  "walk": {
+    "at": [
+      68.3595,
+      18.7885
+    ],
+    "facing": 141,
+    "rise": -0.05
+  },
+  "landmarks": [
+    {"id":"w158211313","name":"Lapporten","wikidata":"Q734943","shape":[{"ends":[[68.281,18.958],[68.258,19.005]],"width":300,"low":560,"high":760},{"ends":[[68.28263,18.96381],[68.25963,19.01081]],"width":300,"low":560,"high":760},{"ends":[[68.27937,18.95219],[68.25637,18.99919]],"width":300,"low":560,"high":760}],"names":{"es":"Lapporten","fr":"Lapporten","de":"Lapporten","pt":"Lapporten","fi":"Lapporten"}},
+    {"id":"w150291452","name":"Abisko Tourist Station"},
+    {"id":"w150243079","name":"Aurora Sky Station"},
+    {"id":"n510337249","name":"Nuolja","names":{"fr":"Nuolja","de":"Nuolja"}},
+    {"id":"n26864923","name":"Tjåmuhas","names":{}}
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "The mountains beyond the map"
+    },
+    {
+      "name": "Lantmäteriet, Markhöjdmodell, through Mapterhorn",
+      "license": "CC0",
+      "url": "https://www.lantmateriet.se/sv/geodata/vara-produkter/produktlista/markhojdmodell-nedladdning/",
+      "used": "Ground heights on land"
+    },
+    {
+      "name": "Landmark drawings for OpenCities, by jgerell",
+      "license": "ODbL-1.0",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/abisko.mjs",
+      "used": "Shape of Nuolja chairlift"
+    },
+    {
+      "name": "Contains modified Copernicus Sentinel data 2019",
+      "license": "Copernicus Sentinel data terms (free, full and open)",
+      "url": "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice",
+      "used": "Aerial photos"
+    },
+    {
+      "name": "Meta and World Resources Institute, Canopy Height Maps v2 (2026), source imagery © 2016 Vantor",
+      "license": "CC BY 4.0",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "used": "Tree positions and heights derived from filtered canopy data; a subset of trees is shown, with estimated crown shapes"
+    }
+  ]
+}

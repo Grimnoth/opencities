@@ -1,0 +1,13 @@
+{
+ "id": "r19439823",
+ "name": "Hotel Kazakhstan",
+ "by": "dickinsonre",
+ "facts": {
+  "height": {
+   "value": 102,
+   "source": "https://www.skyscrapercenter.com/building/hotel-kazakhstan/5320",
+   "checked": "2026-12-25"
+  }
+ },
+ "notes": "OpenStreetMap gives 108 m for the whole building, but its highest section is 102 m, as in the Skyscraper Center. The shape is OpenStreetMap’s own."
+}

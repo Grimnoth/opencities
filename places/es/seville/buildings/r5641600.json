@@ -1,0 +1,13 @@
+{
+ "id": "r5641600",
+ "name": "Cathedral of Seville",
+ "by": "gonzalolebron",
+ "facts": {
+  "height": {
+   "value": 94.69,
+   "source": "https://es.wikipedia.org/wiki/Giralda",
+   "checked": "2026-12-29"
+  }
+ },
+ "notes": "The Giralda with its statue. The city's tourist office says 104 m, but the heights of the bodies that Wikipedia lists add up to 94.69 m, and OpenStreetMap has the same ones."
+}

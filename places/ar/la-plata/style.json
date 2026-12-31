@@ -1,0 +1,12 @@
+{
+  "about": "La Plata, a city planned in 1882 as a square with diagonal avenues and a green square every six blocks: low cream and white houses with flat gray roofs, pale apartment towers in the middle, rows of street trees, and the brick towers of its cathedral above them all.",
+  "walls": ["#e4dccb", "#ece9e1", "#d3c5ad", "#d9d6cd", "#b9846a", "#efece4", "#c4c0b7"],
+  "roofs": ["#aba79f", "#97938c", "#bdb8ae"],
+  "ground": "#a3a288",
+  "road": "#626367",
+  "green": "#5c8146",
+  "tiles": ["#a4634b", "#94958f", "#ae7050", "#8b8d8c"],
+  "wild": "#7f9558",
+  "clear": 26000,
+  "glass": 0.24
+}

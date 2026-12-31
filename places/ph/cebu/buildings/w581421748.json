@@ -1,0 +1,13 @@
+{
+  "id": "w581421748",
+  "name": "Grand Tower Cebu",
+  "by": "gdilla",
+  "facts": {
+    "height": {
+      "value": 120,
+      "source": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Metro_Cebu",
+      "checked": "2026-12-28"
+    }
+  },
+  "notes": "The height is from a list on Wikipedia. The list calls it topped out, not opened."
+}

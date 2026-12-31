@@ -1,7 +1,9 @@
 name: Merge small changes
 # Merges small changes to one place once the checks have passed, and thanks people right after. The rules are in docs/reviewing.md, "Small changes merge by themselves".
-# It runs only the code on main, and only reads the files of a pull request, except in the job "check". That one has no secrets and runs them in a closed container.
+# It runs only the code on main, and only reads the files of a pull request.
 # The repository variable AUTO_MERGE turns all of it on and off. TRAINS decides about merge trains: "land" lets them update main, "off" stops them, and anything else only reports what they would do.
+# The trains themselves are in train.yml, and fast-lane.yml and slow-lane.yml start them.
+# With RULES set to "on", trains also land the kinds of pull requests that people chose on /dev/queue/rules, and nothing else merges small changes. SECOND_READ, also "on", lets site and map code be among them.
 # Only the owner, the maintainers and a key made for this job may update main. The key is the secret MERGE_KEY of the environment "merge", which only main can use.
 on:
   schedule:
@@ -9,7 +11,7 @@ on:
   push: # GitHub often starts a schedule late or not at all, and main changes many times an hour
     branches: [main]
   workflow_run: # A pull request may just have become ready. Nothing from the event is used, because a pull request can start one
-    workflows: [Check, Claude review]
+    workflows: [Check, Full check, Claude review]
     types: [completed]
   workflow_dispatch:
 permissions:
@@ -42,163 +44,4 @@ jobs:
       - run: node site/scripts/auto-merge.mjs ${{ vars.TRAINS == 'land' && '--thanks' || '--go' }}
         env:
           GH_TOKEN: ${{ github.token }}
-  compose: # Joins whatever is ready. It can only read
-    needs: merge
-    if: "!cancelled() && github.repository == 'william-wei-zhu/opencities' && github.ref == 'refs/heads/main' && vars.AUTO_MERGE == 'on' && vars.TRAINS != 'off'"
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    permissions:
-      contents: read
-      pull-requests: read
-      issues: read
-      checks: read
-      statuses: read
-      actions: read # What earlier trains did
-    outputs:
-      train: ${{ steps.train.outputs.train }}
-      cars: ${{ steps.train.outputs.cars }}
-      text: ${{ steps.train.outputs.text }} # Whether it changes only text that the site never reads
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-          filter: blob:none
-          persist-credentials: false
-          sparse-checkout: |
-            site/scripts
-            site/src/lib
-            site/src/i18n
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-      - id: train
-        run: node site/scripts/run-train.mjs compose
-        env:
-          GH_TOKEN: ${{ github.token }}
-          TRAINS: ${{ vars.TRAINS }}
-          TRAIN_MINUTES: ${{ vars.TRAIN_MINUTES }}
-          TAKE_BACK_APP: ${{ vars.TAKE_BACK_APP }} # While main fails, only this app's pull request may mend it
-          TAKE_BACK: ${{ vars.TAKE_BACK }} # Only while it is on
-  check: # The only job that runs anything from a pull request, so it must NEVER get a secret, save a cache or give an output
-    name: ${{ matrix.part }} of ${{ needs.compose.outputs.cars }} # Later trains read the answer from this name
-    needs: compose
-    if: "!cancelled() && needs.compose.result == 'success' && needs.compose.outputs.cars != ''"
-    runs-on: ubuntu-latest
-    timeout-minutes: ${{ matrix.minutes }}
-    strategy:
-      matrix: # The same as in check.yml
-        include:
-          - part: places
-            minutes: 25
-            node: 22
-            run: npm run check && npm run neighbors
-          - part: tests
-            minutes: 15
-            node: 22
-            run: npm test
-          - part: build
-            minutes: 30
-            node: 26
-            run: MAPS_URL=https://maps.opencities.dev npm run build && npm run typecheck -w site # That address is public. It only reads the places that Vercel made
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-          sparse-checkout: site/scripts
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-      - name: Build the same train again
-        if: matrix.part != 'build' || needs.compose.outputs.text != 'true'
-        run: |
-          git clone -q --filter=blob:none --no-checkout "https://github.com/$GITHUB_REPOSITORY.git" "$RUNNER_TEMP/train"
-          node site/scripts/run-train.mjs confirm "$RUNNER_TEMP/train"
-          git -C "$RUNNER_TEMP/train" -c core.hooksPath=/dev/null checkout -q --detach "$TIP"
-        env:
-          TRAIN: ${{ needs.compose.outputs.train }}
-          TIP: ${{ fromJSON(needs.compose.outputs.train).tip }}
-      # From here on, only the container touches that folder. It can't reach the runner, whose tokens could change a cache that main uses.
-      - name: Install
-        if: matrix.part != 'build' || needs.compose.outputs.text != 'true'
-        run: |
-          echo "::stop-commands::$(openssl rand -hex 16)"
-          # --init clears away programs that have stopped. Without it they count as still running, and tests that stop a browser fail.
-          docker run --name train -d --init --user "$(id -u):$(id -g)" --cap-drop ALL --security-opt no-new-privileges -e HOME=/tmp -e CI=true -e ONLY=changed -e "BASE=$BASE" -v "$RUNNER_TEMP/train:/train" -w /train "node:$NODE" sleep infinity
-          docker exec train npm ci
-        env:
-          BASE: ${{ fromJSON(needs.compose.outputs.train).base }}
-          NODE: ${{ matrix.node }}
-      - name: Check the train # train.mjs looks for this name. Whatever fails before it says nothing about the pull requests
-        run: |
-          if [ "$PART" = build ] && [ "$TEXT" = true ]; then echo "Only text changed that the site never reads, so there is nothing to build."; exit 0; fi
-          echo "::stop-commands::$(openssl rand -hex 16)"
-          docker exec train sh -c "$RUN"
-        env:
-          PART: ${{ matrix.part }}
-          TEXT: ${{ needs.compose.outputs.text }}
-          RUN: ${{ matrix.run }}
-  report: # What would go on main now. It has no key
-    needs: [compose, check]
-    if: "!cancelled() && needs.check.result == 'success' && vars.TRAINS != 'land' && vars.TRAINS != 'off'"
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    permissions:
-      contents: read
-      pull-requests: read
-      issues: read
-      checks: read
-      statuses: read
-      actions: read # Whether main itself works
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-          filter: blob:none
-          persist-credentials: false
-          sparse-checkout: |
-            site/scripts
-            site/src/lib
-            site/src/i18n
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-      - run: node site/scripts/run-train.mjs land
-        env:
-          GH_TOKEN: ${{ github.token }}
-          TRAIN: ${{ needs.compose.outputs.train }}
-          TAKE_BACK_APP: ${{ vars.TAKE_BACK_APP }}
-          TAKE_BACK: ${{ vars.TAKE_BACK }}
-  land: # Puts it on main with one push
-    needs: [compose, check]
-    if: "!cancelled() && needs.check.result == 'success' && github.ref == 'refs/heads/main' && vars.AUTO_MERGE == 'on' && vars.TRAINS == 'land'"
-    environment: merge
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    permissions:
-      contents: read
-      checks: read
-      statuses: read
-      actions: read # Whether main itself works
-      pull-requests: write # The labels and the thank-you
-      issues: write # The labels
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ssh-key: ${{ secrets.MERGE_KEY }}
-          fetch-depth: 0
-          filter: blob:none
-          sparse-checkout: |
-            site/scripts
-            site/src/lib
-            site/src/i18n
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-      - run: node site/scripts/run-train.mjs land --go
-        env:
-          GH_TOKEN: ${{ github.token }}
-          TRAINS: ${{ vars.TRAINS }}
-          TRAIN_MINUTES: ${{ vars.TRAIN_MINUTES }}
-          TRAIN: ${{ needs.compose.outputs.train }}
-          TAKE_BACK_APP: ${{ vars.TAKE_BACK_APP }}
-          TAKE_BACK: ${{ vars.TAKE_BACK }}
+          RULES: ${{ vars.RULES }}

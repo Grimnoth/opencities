@@ -1,0 +1,17 @@
+{
+  "id": "w33719917",
+  "name": "Yenidze",
+  "by": "trxphxle",
+  "facts": {
+    "height": {
+      "value": 62,
+      "source": "https://de.wikipedia.org/wiki/Yenidze",
+      "checked": "2026-12-30"
+    }
+  },
+  "shapeSources": [
+    "https://www.geodaten.sachsen.de/digitale-hoehenmodelle-3994.html",
+    "https://commons.wikimedia.org/wiki/File:Dresden-Jenidze-gp.jpg"
+  ],
+  "notes": "Wikipedia gives a total height of 62 m. The surface model of 2024 reaches 61.3 m. The model is described in models/yenidze.json."
+}

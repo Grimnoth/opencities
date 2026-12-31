@@ -1,0 +1,115 @@
+{
+ "id": "w89826785",
+ "name": "Museo de las Aves de México",
+ "by": "gonzaloovi",
+ "facts": {},
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/89826785",
+  "https://commons.wikimedia.org/?curid=21273512",
+  "https://commons.wikimedia.org/?curid=1905034",
+  "https://sites.research.google/gr/open-buildings/temporal/"
+ ],
+ "notes": "Two floors of tan brick around a courtyard. The outline is OpenStreetMap's, and the brick follows openly licensed photos of the front. No published height was found, so the heights of the four wings and the size of the courtyard are read from Google Open Buildings 2.5D Temporal (2023).",
+ "sections": [
+  {
+   "outline": [
+    [
+     25.4171015,
+     -101.0025756
+    ],
+    [
+     25.4168437,
+     -101.0020902
+    ],
+    [
+     25.4167898,
+     -101.0022437
+    ],
+    [
+     25.4169465,
+     -101.0025387
+    ]
+   ],
+   "top": 10.4,
+   "wall": "#bfa27d",
+   "windows": "separate",
+   "roof": "flat",
+   "roofColor": "#b3ab9d"
+  },
+  {
+   "outline": [
+    [
+     25.4168437,
+     -101.0020902
+    ],
+    [
+     25.4162194,
+     -101.0023737
+    ],
+    [
+     25.4163569,
+     -101.0024403
+    ],
+    [
+     25.4167898,
+     -101.0022437
+    ]
+   ],
+   "top": 9.2,
+   "wall": "#bfa27d",
+   "windows": "separate",
+   "roof": "flat",
+   "roofColor": "#b3ab9d"
+  },
+  {
+   "outline": [
+    [
+     25.4162194,
+     -101.0023737
+    ],
+    [
+     25.416479,
+     -101.0029844
+    ],
+    [
+     25.4165183,
+     -101.0028198
+    ],
+    [
+     25.4163569,
+     -101.0024403
+    ]
+   ],
+   "top": 7.4,
+   "wall": "#bfa27d",
+   "windows": "separate",
+   "roof": "flat",
+   "roofColor": "#b3ab9d"
+  },
+  {
+   "outline": [
+    [
+     25.416479,
+     -101.0029844
+    ],
+    [
+     25.4171015,
+     -101.0025756
+    ],
+    [
+     25.4169465,
+     -101.0025387
+    ],
+    [
+     25.4165183,
+     -101.0028198
+    ]
+   ],
+   "top": 9.6,
+   "wall": "#bfa27d",
+   "windows": "separate",
+   "roof": "flat",
+   "roofColor": "#b3ab9d"
+  }
+ ]
+}

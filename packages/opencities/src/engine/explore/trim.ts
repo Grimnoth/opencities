@@ -8,7 +8,7 @@ import type { Roads } from "./roads.ts";
 import { reach } from "./fronts.ts";
 
 const FADE = 96, STEP = 10;
-const vertex = /* glsl */ `
+export const trimVertex = /* glsl */ `
   varying vec3 vOut, vPaint, vPosition;
   void main() {
     vOut = normalize(mat3(instanceMatrix) * normal);
@@ -16,7 +16,7 @@ const vertex = /* glsl */ `
     vPosition = (instanceMatrix * vec4(position, 1.0)).xyz;
     gl_Position = projectionMatrix * modelViewMatrix * vec4(vPosition, 1.0);
   }`;
-const fragment = /* glsl */ `
+export const trimFragment = /* glsl */ `
   uniform vec3 uSun, uBeam, uShade;
   uniform float uStorm, uSnow;
   varying vec3 vOut, vPaint, vPosition;
@@ -51,7 +51,7 @@ export function takesTrim({ ring, low, high, flat, mansard }: Solid, look: Look)
 
 /** One reusable batch for the street. These shallow details never enter the picking or collision meshes. */
 export function trimOf(scene: THREE.Scene, world: World, roads: Roads, look: Look, uniforms: Record<string, THREE.IUniform>, small: boolean) {
-  const limit = small ? 192 : 384, material = new THREE.ShaderMaterial({ vertexShader: vertex, fragmentShader: fragment, uniforms });
+  const limit = small ? 192 : 384, material = new THREE.ShaderMaterial({ vertexShader: trimVertex, fragmentShader: trimFragment, uniforms });
   const mesh = new THREE.InstancedMesh(new THREE.BoxGeometry(), material, limit), seat = new THREE.Object3D();
   const stone = new THREE.Color(0.73, 0.7, 0.64), metal = new THREE.Color(0.43, 0.45, 0.46);
   const iron = new THREE.Color(0.19, 0.2, 0.21);
