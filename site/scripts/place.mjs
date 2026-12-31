@@ -6,6 +6,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { piecesOf } from "../../packages/opencities/src/builder/about.mjs";
 import { boatsOf } from "../../packages/opencities/src/builder/boats.mjs";
+import { clearTrees } from "../../packages/opencities/src/builder/curbs.mjs";
 import { seamOf } from "../../packages/opencities/src/builder/meet.mjs";
 import { smoothPlace } from "../../packages/opencities/src/builder/smooth.mjs";
 import { addSites } from "../../packages/opencities/src/builder/sites.mjs";
@@ -77,6 +78,10 @@ export async function makePlace({ id, folder, shared: whole, near, spans, touche
   const seam = beside.length && data.hills ? seamOf({ ...area, zero: zeroOf(data.hills, place) }, beside.map((o) => ({ ...o.area, ...(o.scene && groundBeside(json(scenes[o.area.id]), o)) }))) : undefined;
   const smoothed = smoothPlace(data, place, { groundOf, rails: existsSync(join(folder, "rails.json")) && json(join(folder, "rails.json")), models: read("models"), bridges: read("bridges"), spans, seam });
   if (id === "us/chicago") clearGreenStreet(data, place.center);
+  // The folder keeps the spots that a list or a scan gave. What people see has no tree in a lane or on the stairs.
+  const forest = existsSync(join(folder, "trees.bin")) ? readFileSync(join(folder, "trees.bin")) : null;
+  const trees = forest && clearTrees(forest, data, place, { stairs: existsSync(join(folder, "stairs.json")) && json(join(folder, "stairs.json")), ground: groundOf(data.hills) });
+  if (trees && !trees.equals(forest)) files.set("trees.bin", trees);
   const sites = addSites(folder, place, data, groundOf);
   const scene = shared || smoothed || sites || calm || walks.length || buried.length || blank.length ? JSON.stringify(data) : raw;
   if (scene !== raw) files.set("scene.json", scene);
@@ -138,7 +143,7 @@ export async function makePlace({ id, folder, shared: whole, near, spans, touche
   const street = existsSync(join(folder, "street.json")) ? json(join(folder, "street.json")) : null, lights = street && planLights(drawn, street, place.center);
   if (lights) files.set("hours.json", JSON.stringify(lights));
   // On the site, trees and photos still load whole. By tiles, Philadelphia lost its distant woods and sharp ground.
-  const scenery = await makeScenery?.();
+  const scenery = await makeScenery?.(trees);
   // The viewer draws as much of its neighbors as fits into its memory limit, so it has to know how large they and their squares are before it loads them.
   const mb = new Map(), size = touches && await sizeOf(drawn, place.center, lookOf(place), stream, housesOf(folder, place), (key, bytes) => mb.set(key, Math.round(bytes / 1e5) / 10));
   for (const spot of spots) if (mb.has(spot.key)) spot.mb = mb.get(spot.key);
