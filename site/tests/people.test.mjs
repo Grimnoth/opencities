@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
 import test from "node:test";
-import { BUILDERS, REVIEWERS } from "../src/lib/brand.ts";
+import { BUILDERS, PEOPLE, REVIEWERS } from "../src/lib/brand.ts";
 
 const everybody = [...BUILDERS, ...REVIEWERS];
 
@@ -16,7 +16,12 @@ test("everybody on the About page is there once, with links that work and a pict
   }
 });
 
-test("the core builders each have a picture and LinkedIn, because the privacy page sends people there", () => {
-  assert.equal(BUILDERS.length, 4);
+test("the core builders each have a picture and LinkedIn", () => {
+  assert.equal(BUILDERS.length, 5);
   for (const p of BUILDERS) assert.ok(p.photo && p.linkedin, p.name);
+});
+
+test("the privacy page sends people only to those who agreed to it", () => {
+  assert.deepEqual(Object.values(PEOPLE.values), ["William Zhu", "Boxuan Zhou", "Ben Young", "Rafael Kovashikawa"]);
+  for (const link of Object.values(PEOPLE.links)) assert.match(link, /^https:\/\/www\.linkedin\.com\/in\//);
 });

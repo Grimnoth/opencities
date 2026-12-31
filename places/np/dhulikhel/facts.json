@@ -1,0 +1,471 @@
+{
+  "w172106984": {
+    "name": "Pharmacy block",
+    "use": "school"
+  },
+  "w172107221": {
+    "name": "Civil Engineering",
+    "use": "school"
+  },
+  "w172107400": {
+    "name": "KU Social Hall"
+  },
+  "w172476042": {
+    "name": "KU Mesh",
+    "use": "food_court"
+  },
+  "w172476067": {
+    "name": "LMTC Boys Hostel"
+  },
+  "w172476691": {
+    "name": "Dhulikhel Municipality Office",
+    "use": "house",
+    "website": "https://www.dhulikhelmun.gov.np/"
+  },
+  "w194899356": {
+    "name": "Administration Block",
+    "height": 15.1,
+    "use": "office"
+  },
+  "w194899357": {
+    "name": "Kathmandu University Central Library",
+    "height": 10.8,
+    "use": "library"
+  },
+  "w194900833": {
+    "name": "BL Khetan Science Block",
+    "use": "university"
+  },
+  "w194900835": {
+    "name": "CV Raman Auditorium",
+    "use": "university"
+  },
+  "w194900836": {
+    "name": "Inge Johanshon Engineering Block",
+    "height": 21,
+    "use": "school"
+  },
+  "w194900838": {
+    "name": "UMN Science Block",
+    "use": "school"
+  },
+  "w194902255": {
+    "name": "shed",
+    "height": 4,
+    "use": "dormitory"
+  },
+  "w194902256": {
+    "name": "shed",
+    "height": 4,
+    "use": "dormitory"
+  },
+  "w206049819": {
+    "name": "new girls hostel KU",
+    "height": 14.2,
+    "use": "dormitory"
+  },
+  "w206049829": {
+    "name": "Kathmandu University International Hostel",
+    "use": "dormitory"
+  },
+  "w206054843": {
+    "name": "Carpet Factory"
+  },
+  "w206055889": {
+    "name": "KU Cafe",
+    "height": 4
+  },
+  "w206055912": {
+    "name": "Manakamana Bakery and Cafe",
+    "use": "cafe"
+  },
+  "w209176715": {
+    "name": "Dhulikhel Campus",
+    "use": "office"
+  },
+  "w219017797": {
+    "name": "Durgum Colony"
+  },
+  "w219021944": {
+    "name": "SOM- Lab",
+    "height": 4,
+    "use": "university"
+  },
+  "w219022886": {
+    "name": "Admin Block",
+    "height": 10
+  },
+  "w219059763": {
+    "name": "Golden Colony"
+  },
+  "w219060376": {
+    "name": "Balaram Tara Energy Block",
+    "use": "university"
+  },
+  "w230054274": {
+    "name": "KUMS Basic Science",
+    "use": "educational_institution"
+  },
+  "w230055222": {
+    "name": "Kathmandu University School of Medical Sciences - Clinical Building",
+    "use": "educational_institution"
+  },
+  "w230055227": {
+    "name": "Staff Apartments",
+    "use": "apartments"
+  },
+  "w230055228": {
+    "name": "Pediatrics and Gyn/Obs",
+    "use": "hospital"
+  },
+  "w230154483": {
+    "name": "Kathmandu University High School",
+    "use": "educational_institution"
+  },
+  "w230294926": {
+    "name": "National Gym center"
+  },
+  "w230294933": {
+    "name": "Bhakteshor School",
+    "use": "school"
+  },
+  "w253151705": {
+    "name": "Lab",
+    "height": 14.2
+  },
+  "w255192174": {
+    "name": "Resting place"
+  },
+  "w255192175": {
+    "name": "Kokas resturant and guest house",
+    "use": "commercial"
+  },
+  "w255192176": {
+    "name": "Dhulikhel Church",
+    "use": "place_of_worship"
+  },
+  "w255389679": {
+    "name": "nabil bank",
+    "use": "commercial"
+  },
+  "w255389681": {
+    "name": "chaproma",
+    "use": "restaurant"
+  },
+  "w258727183": {
+    "name": "Banepa Fast Food",
+    "use": "restaurant"
+  },
+  "w258727186": {
+    "name": "Royal Bakhundol Pool & Snooker House",
+    "use": "sports_hall"
+  },
+  "w260879287": {
+    "name": "KU MBBS BOYS HOSTEL"
+  },
+  "w263118354": {
+    "name": "DMI Hostel",
+    "use": "hostel"
+  },
+  "w263126605": {
+    "name": "Dhulikhel Medical Institute",
+    "use": "educational_institution"
+  },
+  "w275866763": {
+    "name": "chandeshwori temple",
+    "use": "place_of_worship"
+  },
+  "w310238099": {
+    "name": "Kabhre Krishi Bazaar",
+    "use": "marketplace"
+  },
+  "w313431722": {
+    "name": "Library Block"
+  },
+  "w317770987": {
+    "name": "Turbine Testing Lab",
+    "use": "university"
+  },
+  "w337564312": {
+    "name": "KUTTC- Boys Hostel",
+    "use": "dormitory"
+  },
+  "w337564313": {
+    "name": "KUTTC-girls hostel",
+    "use": "dormitory"
+  },
+  "w338958627": {
+    "name": "Hotel Mirabel",
+    "height": 10.8,
+    "use": "hotel"
+  },
+  "w341480623": {
+    "name": "Dhulikhel Hospital OPD Building"
+  },
+  "w341480628": {
+    "name": "bhawan division kaeyalaya",
+    "use": "house"
+  },
+  "w341779522": {
+    "name": "Pool Restaurant at Dwarika's",
+    "use": "restaurant"
+  },
+  "w341779525": {
+    "name": "Dwarika's top bar",
+    "use": "cafe"
+  },
+  "w341780533": {
+    "name": "Dwarika's Resort Dhulikhel",
+    "use": "hotel"
+  },
+  "w341852201": {
+    "name": "Spa"
+  },
+  "w341934531": {
+    "name": "Dhulikhel Hospital Dental Institute"
+  },
+  "w342118442": {
+    "name": "chandeshwori temple",
+    "use": "place_of_worship"
+  },
+  "w342213258": {
+    "name": "bhawan division karyalaya",
+    "use": "house"
+  },
+  "w342213259": {
+    "name": "Mini Mart"
+  },
+  "w342213276": {
+    "name": "setidevi upavokta samiti",
+    "height": 7.4,
+    "use": "community_centre"
+  },
+  "w342213288": {
+    "name": "Green House",
+    "height": 14.2,
+    "use": "residential"
+  },
+  "w342213298": {
+    "name": "Girls Hostel"
+  },
+  "w342312151": {
+    "name": "KU-TTC",
+    "height": 15,
+    "use": "university"
+  },
+  "w342316084": {
+    "name": "Lotus",
+    "use": "restaurant"
+  },
+  "w342316086": {
+    "name": "Brew & Bite",
+    "use": "cafe"
+  },
+  "w342318249": {
+    "name": "shyam's poultry Firm"
+  },
+  "w342751341": {
+    "name": "Chandeshwori temple",
+    "use": "place_of_worship"
+  },
+  "w343067969": {
+    "name": "Mandala Devi Primary School",
+    "use": "school"
+  },
+  "w391847150": {
+    "name": "KU Canteen",
+    "use": "fast_food"
+  },
+  "w400911881": {
+    "name": "KU-TTC",
+    "height": 14.9,
+    "use": "university"
+  },
+  "w435434044": {
+    "name": "Block 10",
+    "height": 7.4,
+    "use": "university"
+  },
+  "w435437800": {
+    "name": "hostel"
+  },
+  "w435440471": {
+    "name": "resturant"
+  },
+  "w435441195": {
+    "name": "Cafeteria",
+    "use": "cafe"
+  },
+  "w435582542": {
+    "name": "toilet",
+    "use": "detached"
+  },
+  "w435582759": {
+    "name": "Nirp kiranan pasal"
+  },
+  "w506986630": {
+    "name": "Exam Controller Office, KU",
+    "use": "university"
+  },
+  "w507755788": {
+    "name": "P.P Wine House"
+  },
+  "w540667619": {
+    "name": "Department of Computer Science and Engineering",
+    "height": 14.2,
+    "use": "university"
+  },
+  "w545171565": {
+    "name": "Workshop Laxman",
+    "use": "industrial"
+  },
+  "w558056762": {
+    "name": "KU Fitness Centre"
+  },
+  "w558057038": {
+    "name": "West Wing Multipurpose Hall",
+    "use": "warehouse"
+  },
+  "w739841344": {
+    "name": "chandeshwori temple",
+    "use": "place_of_worship"
+  },
+  "w897163252": {
+    "name": "Engineers room",
+    "height": 8
+  },
+  "w929997293": {
+    "name": "Timberland"
+  },
+  "w930203320": {
+    "name": "Divya Girls Hostel",
+    "use": "hostel"
+  },
+  "w930206023": {
+    "name": "Kathmandu University Production Unit",
+    "use": "university"
+  },
+  "w955010340": {
+    "name": "Santosh store",
+    "use": "retail"
+  },
+  "w955010344": {
+    "name": "Sherpa Hotel",
+    "use": "commercial"
+  },
+  "w976056539": {
+    "name": "The Brew House",
+    "use": "cafe"
+  },
+  "w976056540": {
+    "name": "Bakhundol Futsal"
+  },
+  "w1034246902": {
+    "name": "Kiran Meat Shop",
+    "use": "retail"
+  },
+  "w1042969907": {
+    "name": "Kshitij English Boarding School",
+    "use": "educational_institution"
+  },
+  "w1042970430": {
+    "name": "Kshitij English Boarding School",
+    "use": "educational_institution"
+  },
+  "w1042978351": {
+    "name": "Dhulikhel Clinic Center",
+    "use": "clinic"
+  },
+  "w1042983425": {
+    "name": "Sammunat Academy",
+    "use": "kindergarten"
+  },
+  "w1089014122": {
+    "name": "Health Post"
+  },
+  "w1097062448": {
+    "name": "Kabhre Krishi Bazaar",
+    "use": "marketplace"
+  },
+  "w1125552952": {
+    "name": "Survey Office Dhulikhel",
+    "use": "office"
+  },
+  "w1171538555": {
+    "name": "NTIC",
+    "use": "university"
+  },
+  "w1206645211": {
+    "name": "Training Block",
+    "height": 10.8
+  },
+  "w1206645214": {
+    "name": "Programme Hall"
+  },
+  "w1208476983": {
+    "name": "Mountain Wing",
+    "use": "hotel"
+  },
+  "w1240484269": {
+    "name": "Kathmandu University School of Law",
+    "height": 10.8,
+    "use": "university"
+  },
+  "w1319019827": {
+    "name": "grocery shop",
+    "height": 7,
+    "use": "house"
+  },
+  "w1326183364": {
+    "name": "pool house",
+    "height": 4
+  },
+  "w1326183910": {
+    "name": "KU-TTC hostel",
+    "use": "dormitory"
+  },
+  "w1339229750": {
+    "name": "Royal Bakhundol"
+  },
+  "w1339235249": {
+    "name": "AWMRC Building",
+    "height": 10.8
+  },
+  "w1349560620": {
+    "name": "KU Corner",
+    "use": "museum"
+  },
+  "w1349578092": {
+    "name": "Green Hydrogen Lab",
+    "height": 4,
+    "use": "research"
+  },
+  "w1377458873": {
+    "name": "Kathmandu university School of law"
+  },
+  "w1377460456": {
+    "name": "Bishal cafe center",
+    "use": "house"
+  },
+  "w1377467476": {
+    "name": "Multipurpose hall",
+    "use": "house"
+  },
+  "w1553951163": {
+    "name": "Fit Land HQ"
+  },
+  "w1553951164": {
+    "name": "Shiva Mandir",
+    "use": "place_of_worship"
+  },
+  "r2625179": {
+    "name": "KU Boys hostel",
+    "use": "dormitory"
+  },
+  "r4206374": {
+    "name": "LMTC Girls Hostel"
+  },
+  "r10876666": {
+    "name": "KU Girls' Hostel"
+  }
+}

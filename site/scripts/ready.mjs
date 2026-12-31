@@ -1,9 +1,10 @@
-// Gets a place ready for a pull request: compares with the newest rules, fills in names, runs every check, measures the speed, takes pictures and writes the description.
+// Gets a place ready for a pull request: compares with the newest rules, fills in names, runs every check, takes pictures and writes the description. It measures the speed only when code that other places use changed.
 //   npm run ready -- us/portland
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { nameInFacts } from "../../packages/opencities/src/builder/tour.mjs";
 import { namesToRead } from "../../packages/opencities/src/private.mjs";
+import { changesOf, slowsOthers } from "./findings.mjs";
 import { cell, checks, clear, contributed, missing, must, pictures, placeAt, REPO, run, speedOf, tooSlow, withSite } from "./pull-request.mjs";
 
 const root = resolve(import.meta.dirname, "../.."), id = process.argv[2]?.replace(/^places\/|\/$/g, "");
@@ -27,15 +28,19 @@ clear(out);
 const results = await checks(root, [id], { BASE: main, ...(author.ok && { AUTHOR: author.said }) }), place = placeAt(root, id), landmarks = place.landmarks ?? [];
 /** @type {{ ok: boolean, out: string, problem?: string } | undefined} */
 let speed;
+/** Only a change that other places can feel has to stay within the speed limits. For the place itself they are goals. See "Speed" in BUILDING.md. */
+const diff = (how) => must("git", ["diff", "--no-renames", how, "-z", main], at), timed = slowsOthers(changesOf(await diff("--name-status"), await diff("--numstat"))).length > 0;
 let shots = [];
 if (results[0].ok) try {
   // Speed comes first and alone, so nothing else slows it down.
   await withSite(root, id, async (site) => {
-    speed = await speedOf(root, id, site);
-    console.log(`${speed.ok ? "✓" : "✗"} speed${speed.problem ? `: ${speed.problem}` : ""}`);
+    if (timed) {
+      speed = await speedOf(root, id, site);
+      console.log(`${speed.ok ? "✓" : "✗"} speed${speed.problem ? `: ${speed.problem}` : ""}`);
+    }
     shots = await pictures(site, id, landmarks, out);
   }, { reuse: "http://localhost:3517" });
-} catch (e) { console.log(`! ${e.message.split("\n")[0]}\n  Pictures and speed need a browser: npx playwright-core install chromium, or set CHANNEL=chrome`); }
+} catch (e) { console.log(`! ${e.message.split("\n")[0]}\n  ${timed ? "Pictures and speed need" : "Pictures need"} a browser: npx playwright-core install chromium, or set CHANNEL=chrome`); }
 
 const works = contributed(folder), c = place.counts ?? {};
 mkdirSync(out, { recursive: true });
@@ -66,21 +71,14 @@ ${landmarks.map((l, i) => `${i + 1}. ${cell(l.name)}`).join("\n")}
 | --- | --- | --- | --- |
 ${works.map((w) => `| ${cell(w.name)} | ${w.height === undefined ? "" : `${cell(w.height)} m`} | ${cell(w.source)} | ${w.shape.map(cell).join(" ")} |`).join("\n")}
 
-## Load speed
-
-\`\`\`
-${speed?.out ?? "Not measured"}
-\`\`\`
-
-## What I learned
+${timed ? `## Load speed\n\n\`\`\`\n${speed?.out ?? "Not measured"}\n\`\`\`\n\n` : ""}## What I learned
 
 <!-- One or two lines that would help the next person, or leave it empty. -->
 
 ## Checks
 
 ${results.map((r) => `- [${r.ok ? "x" : " "}] ${r.name}`).join("\n")}
-- [${speed?.ok ? "x" : " "}] speed
-${toRead ? `- [ ] I read all ${toRead} new names of homes and shops, and none says who lives in a home\n` : ""}- [ ] I took the whole tour on the running site, and looked from far away and up close
+${timed ? `- [${speed?.ok ? "x" : " "}] speed\n` : ""}${toRead ? `- [ ] I read all ${toRead} new names of homes and shops, and none says who lives in a home\n` : ""}- [ ] I took the whole tour on the running site, and looked from far away and up close
 - [ ] I opened every source and found the number there
 - [ ] Nothing was copied or traced from Google, Apple, Bing, Yelp or Tripadvisor
 `);
@@ -92,7 +90,7 @@ const notes = results[0].out.split("\n").filter((l) => /^ {4}(!|An idea)/.test(l
 if (notes.length && results[0].ok) console.log(`\nWorth a look:\n${notes.join("\n")}`);
 for (const s of lacks) console.log(`! No picture of ${s.name}: ${s.problem}`);
 if (hint) console.log(`\n${hint}`);
-const rest = !failed.length && speed?.ok, done = rest && !lacks.length;
+const rest = !failed.length && (!timed || speed?.ok), done = rest && !lacks.length;
 console.log(`\n${done ? "Ready. Take the tour once yourself, then open the pull request." : rest && hint ? "Everything else is ready. Only the pictures are missing." : "Not ready yet. Fix the lines above and run it again."}\nPictures and description: ${out}`);
 // Ends here and now, because what is left of a browser that hung can keep the command waiting forever.
 process.exit(done ? 0 : 1);

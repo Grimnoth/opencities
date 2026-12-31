@@ -9,14 +9,14 @@ For maintainers and their AI agents. This is the order that worked, so a review 
 | Code that is unsafe, or that you haven't read | A height that is somewhat off, or sources that disagree a little |
 | Names, addresses or phone numbers of private people | A name that is slightly wrong, or missing in some languages |
 | Anything copied or traced from Google, Apple, Bing, Yelp or Tripadvisor, or without an open license | A source that could be better, such as Wikipedia |
-| A failed check, a place over the speed limits, or a tour that doesn't work | A plain shape, an estimated color, or a wrong Wikidata number |
+| A failed check, a shared change over the speed limits, or a tour that doesn't work | A plain shape, an estimated color, a wrong Wikidata number, or a place that opens slowly |
 | Something plainly broken on the map, such as a tower in the air or a false hill | Anything else that a contributor can fix later |
 
 If you happen to notice something from the right side, mention it in the thank-you comment as an idea. Don't go looking for it, and don't fix it first.
 
 Every pull request is merged under the newest rules. Main moves quickly, so if the work is good, bring it up to date yourself and tell the contributor what you changed.
 
-**When it doesn't meet a requirement, ask the contributor to fix it,** such as a logo, a source without an open license, or a place over the speed limits. Say in one comment what to change and why, and let them handle it. Bringing it up to date with `main` stays your job.
+**When it doesn't meet a requirement, ask the contributor to fix it,** such as a logo or a source without an open license. Say in one comment what to change and why, and let them handle it. Bringing it up to date with `main` stays your job.
 
 ## Our six principles
 
@@ -50,16 +50,16 @@ The order matters: when two of them pull against each other, the higher one wins
 
 ### 3. Speed
 
-**Does it stay within every limit, and do the other cities too?** It doesn't have to be as fast as possible. If not, make it lighter first.
+**Does it leave the other cities as fast as they were?** For a city or a building, the [speed numbers](../README.md#keep-every-place-fast) are goals. For a change to something shared, they are limits: it stays within every one, or gets lighter first.
 
-- [ ] The speed in the report is within every [speed limit](../README.md#keep-every-place-fast)
 - [ ] Any speed test is two runs before and two after, on a computer that isn't busy. If one is over a limit, say so in the report instead of measuring again
-- [ ] A city that changes nothing shared needs no speed test of your own, however big it is. Take the contributor's own numbers as they are. A slow city slows nobody else down, and anyone can make it faster later
-  - If the numbers are missing, or one is over a limit, ask the contributor to measure or to make the place lighter
+- [ ] A city or a building that changes nothing shared needs no speed test, however big it is: not from you, and not from the contributor. A slow city slows nobody else down, and anyone can make it faster later
+  - Never ask for numbers, and never hold a merge or send it back because one is missing or over a goal
   - If it also changes something shared, such as the engine or the builder, the next point counts
-  - The check `places` says how large each changed place is, how much of that the change adds, and what is allowed. It fails when a place is over a limit. GitHub's computers have no graphics card, so they can't say how fast a place opens or whether it freezes. That comes from the contributor's table
-- [ ] **The check "Speed test needed?" says whether a speed test of our own is needed, and in which places.** Test only those, on a Mac. Paris and London are among them only when the change can be seen everywhere. The contributor's numbers aren't enough there. When it says "No speed test needed", skip this point
+  - The check `places` says how large each changed place is, how much of that the change adds, and what is allowed. A place that takes more than 250 MB of graphics memory fails, because a phone's browser can reload the page then. A download over 10 MB is only a warning
+- [ ] **The check "Speed test needed?" says whether a speed test of our own is needed, and in which places.** It counts for a change to something shared. Test only those, on a Mac. Paris and London are among them only when the change can be seen everywhere. The contributor's numbers aren't enough there. When it says "No speed test needed", skip this point
   - GitHub counts what each version draws. The counts are the same every time, but they can't see a slower shader, so a change to the drawing code always needs the test. `site/scripts/speed-plan.mjs` has the rules, and where each part of the viewer can be seen
+  - The Mac mini runs that test by itself and leaves its times in a comment, usually within the hour. A comment about an older commit no longer counts. For a pull request from a fork, read the change first and then add the label `speed-test`. It counts only for the version that is there at that moment: after a new push, read again, then remove the label and add it again. If no comment comes, run the test by hand. The times are advice: a page can fake its own
   - It says "on foot" or "after dark" when that is where the change shows. Then also run `node site/scripts/frames.mjs` with `WALK=1` or `NIGHT=1`
   - If a place couldn't be counted, or the check failed, decide by hand: a change to the drawing code or to what every place is made of needs the test
 - [ ] A speed test covers a first visit too:
@@ -149,7 +149,7 @@ Contributors shouldn't wait for an answer that you can give. These rules come fr
 
 - **Merge it with the city** when all three are true: every live city stays the same until it is built again, you read every changed line, and a test covers it. A style or an option that only the new city uses needs no test. Name the shared change in the thank-you. Examples: trees that stay off sports pitches (#134), and where trees stand on wide town maps (#160).
 - **A small change that live cities feel now** is yours to merge too, when the full review passes, you compared at least one other live city before and after, nothing there looks or works worse, and it stays within every speed limit. Say in the thank-you what changed for every city. Examples: how people walk inside a courtyard (#129), and faster floors in sunken squares (#174).
-- **Protect the speed.** A place that gets much more detail may open a little later, within every limit. A shared change must keep the other cities within every limit too. If one speed run fails, follow "Do each thing once" before you decide.
+- **Protect the speed.** A place that gets much more detail may open later. A shared change must keep the other cities within every limit. If one speed run fails, follow "Do each thing once" before you decide.
 - **When two pull requests do the same thing,** compare them, keep the one that is faster and works for more cities, and tell both contributors why.
 - **It is very clear** when the full review passes, other cities stay within every speed limit, nothing on the live site looks or works worse, and it can be undone by reverting one merge. If one of these is missing, or two reviewers disagree, it is a close call.
 - **Always ask William** about a new dependency, a cost or a large download, secrets, and taking away something people use. Example: a new package for reading scans (#131).
@@ -209,7 +209,7 @@ The report starts with what needs a person:
 - **Data lane:** the pull request changes only places and documents. Read the report, look at its pictures, and merge.
 - **Code lane:** it changes something that can run. The command stops before running anything and lists the files. Read them, then run it again with the `--read` it prints, which names the pull request's commit and the `main` you were shown. If `main` changed one of its files since, it shows them again and prints a new one. If the code would be useful without the place, suggest a pull request of its own next time.
 
-**Compare the map with main:** `node site/scripts/scene-check.mjs 31` reads the place's `scene.json` at the pull request's commit and on main, and lists buildings that are gone, drawn twice, in the air, in the ground, in water or on a road, models that never reached the map, heights it doesn't draw, landmarks under the ground and bridges beside their road. It needs no worktree and runs nothing from the pull request. Look at each error and warning on the map before you send one back. It can't see how a place looks, a floor less than 1 m off the ground, or the detailed models in `near/`, so nothing found doesn't mean nothing is wrong. For a merged pull request, add `--main` with the commit before the merge.
+**Compare the map with main:** `node site/scripts/scene-check.mjs 31` reads the place's `scene.json` at the pull request's commit and on main, and lists buildings that are gone, drawn twice, in the air, in the ground, in water or on a road, models that never reached the map, heights it doesn't draw, landmarks under the ground, bridges beside their road and steps in a track. It needs no worktree and runs nothing from the pull request. Look at each error and warning on the map before you send one back. It can't see how a place looks, a floor less than 1 m off the ground, or the detailed models in `near/`, so nothing found doesn't mean nothing is wrong. For a merged pull request, add `--main` with the commit before the merge.
 
 **Keep what the contributor chose.** If the checks pass and nothing is wrong on the map, merge it as it is. Don't add optional extras, such as a missing Wikidata number, and don't hold a merge for them.
 
@@ -322,7 +322,7 @@ When one lane lands while the other is still checking, the second joins the new 
 - **When `main` moves during the checks,** the same pull requests join the new `main` and still land, if they fit and every rule still holds (Andy, December 28, 2026). That exact mix is then checked on `main` afterwards, not before, just as when the job merged without trains. A bad mix could be live until somebody fixes it. One that no longer joins stays out, and so does one with a file that changed on `main` too or would come out differently than it was checked. The others land without it, and the next train checks the two edits together. Any other reason to wait, such as a new commit or the label `hold`, still stops the whole train
 - **While the checks on `main` fail,** no train leaves or lands. The newest clear answer counts, also that of the full check before a release, because the newest commit is usually still being checked, or its checks were skipped. Only one train may go then: the pull request that takes back the merge blamed for this very failure, alone, and only while `TAKE_BACK` is `on`. Switching it off also stops one that is already open. It is checked like any train, and asked again right before the push. The App in `TAKE_BACK_APP` opened it, by GitHub's own record of the author. The checks of `main` are read again, and they still blame the merge that it takes back, for the same failed check and the same attempt of it. It is still the one commit that undoes that merge and nothing else. It lands only on the very version of `main` it was checked on, so if `main` moved, the next train checks it again. Only what these checks let through in the same try may land while `main` fails, never what a pull request's own text says, because anybody can edit that. Last of all, right before the push, the failed check is read once more: it must still be the same attempt, finished and failed. The pull request must still have the head that was checked, and the newest clear answer of the checks on `main` must still fail, because a newer version may have passed meanwhile. Fewer than two others may have landed within a day, counted by when they landed, or still be open. The list of checks on `main` is read last, after `main` and its pushes, and the answer comes from it alone. In that same last list, the failed check must still be the first failure after the newest version of `main` that passed, in the order of `main` and at the same attempt. Every push since that pass needs a finished, failed check. So a rerun started meanwhile, or a newer version that passed, stops it even when a later version fails too. Every other train needs that answer to pass. If anything is unclear, nothing lands
 - **The next train leaves at least 2 minutes after the last one landed,** which is the owner's limit from above. Its checks then take about 10 to 15 minutes, so expect at most about four an hour in each lane. A direct merge doesn't start the wait again. The repository variable `TRAIN_MINUTES` holds the 2. Without it the wait is an hour, and `0` means no wait. Where the live site follows `release`, most landings still build the site once their checks pass, so keep the wait
-- **When a train fails,** the others go on together, and the failed one is tried again by halves. Only one that fails alone twice within a day stays out, until it has a new commit or that day is over. A check that stopped or gave no answer never counts against anyone. When `main` itself breaks twice in a day before its own checks say so, a good one can stay out by mistake until that day is over
+- **When a train fails,** the others go on together, and the failed one is tried again by halves. When one of it gets a new commit or isn't cleared any more, the rest go with everybody again. Only one that fails alone twice within a day stays out, until it has a new commit or that day is over. A check that stopped or gave no answer never counts against anyone. When `main` itself breaks twice in a day before its own checks say so, a good one can stay out by mistake until that day is over
 - **A pull request stays open until its train lands.** Then GitHub shows all of them as merged at about the same moment, and they are live a few minutes later, or once the full check passes if the live site [follows `release`](#the-release-branch). One that didn't make it stays open
 - **One that conflicts** stays out of this train, and the others go on, unless a person cleared it and [the train can solve it](#when-a-cleared-one-conflicts). One that would land by a rule always stays out, and a person decides about it
 - **A train never changes `.github/`, and never adds a symbolic link,** also not one that a person cleared. A person merges that. The one exception is a link from `.claude/skills/NAME` to `../../.agents/skills/NAME`, which puts our own skill where Claude Code looks for it. What a cleared one changes, and so who may clear it, comes from git, which lists every file and where a renamed one was
@@ -454,10 +454,7 @@ While the repository variable `SECOND_READ` is `on`, a stronger Claude, Sonnet, 
 
 ### The names of homes
 
-While the repository variable `NAMES_READ` is `on`, Claude also reads the new names of homes and shops, which the review itself never sees. A name that may say who lives in a home leaves the pull request to a person. The comment gives only map ids, never the names, and yours shouldn't either.
-
-- **It can't tell for sure,** so expect a few names that are fine in a large new place
-- **Two read them:** Haiku reads all of them and picks out the doubtful ones, and Sonnet decides about those. By our estimate that costs 1 or 2 cents for a new place, up to about 10 for one as large as Tokyo, and nothing for a change without new names
+Claude doesn't look for private homes, because it can't tell a family's name from a shop's or a building's. "Keep private homes out" in [AGENTS.md](../AGENTS.md#keep-private-homes-out) stays the rule: authors read the new names that `npm run ready` lists, and a reviewer who sees a home that says who lives there asks for it to come out.
 
 ## The fast lane for buildings
 
@@ -474,7 +471,7 @@ It puts them on top of the newest main in one folder that is kept, `../opencitie
 
 | Skipped | Why |
 | --- | --- |
-| Speed test | `npm run check` already limits a building's triangles and the place's download and graphics memory |
+| Speed test | `npm run check` already limits a building's triangles and the place's graphics memory |
 | Tests, typecheck and neighbors | No code, ground, road or bridge changes. The check on `main` runs them after the merge |
 | The tour, and opening the site in Chrome | The report has pictures of what changed. Open the site only when they leave a doubt |
 | The live check after the merge | A building can't break the page. `npm run thank` sends the contributor the link to the building and to their certificate |

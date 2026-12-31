@@ -1,0 +1,57 @@
+{
+  "w503050808": {
+    "name": "Nepal bidhyut pradhikaran arghakhanchi",
+    "use": "government"
+  },
+  "w589410423": {
+    "name": "bank of kathmandu",
+    "use": "bank"
+  },
+  "w758151245": {
+    "use": "residential"
+  },
+  "w776706619": {
+    "name": "Survey Office Arghakhanchi",
+    "use": "government"
+  },
+  "w776706620": {
+    "name": "Rastriya Banijya Bank"
+  },
+  "w776706622": {
+    "name": "District adminsitrative office"
+  },
+  "w776706623": {
+    "name": "Malpot karyalaya"
+  },
+  "w784172772": {
+    "name": "chhaya Polyclinic",
+    "use": "hospital"
+  },
+  "w913457515": {
+    "name": "Sandhikharka Municiple Office",
+    "use": "government"
+  },
+  "w1275487658": {
+    "name": "Saibaba furniture"
+  },
+  "w1275489947": {
+    "name": "Hotel everest"
+  },
+  "w1276725348": {
+    "name": "samata school",
+    "use": "school"
+  },
+  "w1276728596": {
+    "height": 4,
+    "use": "house"
+  },
+  "w1277377764": {
+    "name": "Sabdhikharka boarding school"
+  },
+  "w1288097323": {
+    "name": "hotel Bindu"
+  },
+  "w1296034015": {
+    "name": "manjita steel furniture"
+  }
+}

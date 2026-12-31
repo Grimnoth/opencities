@@ -1,0 +1,109 @@
+{
+    "id":  "w83204465",
+    "name":  "Al-Shorja Market (Souq al-Arabi)",
+    "by":  "dark13b",
+    "facts":  {
+                  "height":  {
+                                 "value":  12,
+                                 "source":  "https://en.wikipedia.org/wiki/Al-Shorja",
+                                 "checked":  "2026-12-31"
+                             }
+              },
+    "shapeSources":  [
+                         "https://www.openstreetmap.org/way/83204465",
+                         "https://en.wikipedia.org/wiki/Al-Shorja"
+                     ],
+    "notes":  "Main wholesale market block of historic Al-Shorja in central Baghdad. Two-tier commercial massing with ground-floor bazaar arcade and upper wholesale halls estimated at 12 m from its OpenStreetMap footprint and Wikipedia description.",
+    "sections":  [
+                     {
+                         "outline":  [
+                                         [
+                                             33.339277,
+                                             44.395488
+                                         ],
+                                         [
+                                             33.339202,
+                                             44.395603
+                                         ],
+                                         [
+                                             33.339097,
+                                             44.39576
+                                         ],
+                                         [
+                                             33.339028,
+                                             44.395865
+                                         ],
+                                         [
+                                             33.338707,
+                                             44.395561
+                                         ],
+                                         [
+                                             33.338364,
+                                             44.395236
+                                         ],
+                                         [
+                                             33.338029,
+                                             44.394917
+                                         ],
+                                         [
+                                             33.337718,
+                                             44.394622
+                                         ],
+                                         [
+                                             33.337791,
+                                             44.394513
+                                         ],
+                                         [
+                                             33.337899,
+                                             44.39435
+                                         ],
+                                         [
+                                             33.337968,
+                                             44.394246
+                                         ],
+                                         [
+                                             33.338282,
+                                             44.394544
+                                         ],
+                                         [
+                                             33.33862,
+                                             44.394864
+                                         ],
+                                         [
+                                             33.338957,
+                                             44.395184
+                                         ]
+                                     ],
+                         "base":  0,
+                         "top":  10.5,
+                         "wall":  "#cfc0a3",
+                         "roofColor":  "#bfb5a2",
+                         "windows":  "bands"
+                     },
+                     {
+                         "outline":  [
+                                         [
+                                             33.339056,
+                                             44.395421
+                                         ],
+                                         [
+                                             33.33807,
+                                             44.394485
+                                         ],
+                                         [
+                                             33.337936,
+                                             44.394687
+                                         ],
+                                         [
+                                             33.338922,
+                                             44.395623
+                                         ]
+                                     ],
+                         "base":  10.5,
+                         "top":  12.0,
+                         "wall":  "#c7b698",
+                         "roofColor":  "#b8ae9b",
+                         "windows":  "none"
+                     }
+                 ]
+}

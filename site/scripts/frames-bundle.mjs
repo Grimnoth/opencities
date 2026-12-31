@@ -14,10 +14,11 @@ const VIEWER = [
   /^packages\/opencities\/package\.json$/,
   /^package(-lock)?\.json$/,
   /^site\/package\.json$/,
-  /^site\/scripts\/(kept|place|prepare|scenery|shared-decks)\.mjs$/,
+  /^site\/scripts\/(kept|makers?|place|prepare|scenery|shared-decks)\.mjs$/,
   /^site\/public\/drive\//,
   // A change to the counting tries itself out, or nobody would see that it broke until the next change to a map.
   /^site\/scripts\/(frames|frames-bundle|frame-stats|frame-sandbox|new-shaders)\.mjs$/,
+  /^site\/scripts\/prepare-both\.sh$/,
   /^\.github\/workflows\/frames\.yml$/,
 ];
 
@@ -57,6 +58,9 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     const files = changed(), asked = JSON.parse(env.COUNT || "[]").flatMap((group) => group.split(" ")), answer = decide(files, counted, asked), text = words(answer, counted);
     console.log(text);
     if (env.GITHUB_STEP_SUMMARY) appendFileSync(env.GITHUB_STEP_SUMMARY, text);
+    // For the job that packs both versions for the Mac mini. A place that couldn't be counted couldn't be packed either.
+    const time = answer.places.filter((id) => counted.some((r) => r.place === id && r.side === "b"));
+    if (env.GITHUB_OUTPUT && time.length) appendFileSync(env.GITHUB_OUTPUT, `time=${JSON.stringify({ places: time, walk: answer.walk, night: answer.night })}\n`);
     const [title] = text.split("\n");
     console.log(`::notice title=Speed test::${title.replace(/^#+ /, "")}`);
   } else if (command === "scope") {

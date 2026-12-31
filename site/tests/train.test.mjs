@@ -351,6 +351,20 @@ test("after a failure the others go first, then the suspects by halves until one
   assert.deepEqual([none, out.get(2)], [[], "its checks failed twice when it was alone"]);
   assert.deepEqual(next([2]), [2], "a new version starts again");
 });
+test("once one of a failed train has gone, the others go with everybody again, and only once for each failure", () => {
+  const h = [was("failed", 1, 2, 3, 4)];
+  assert.deepEqual(next([1, 2, 3, 4], ...h), [1, 2]);
+  // Number 1 got a new commit, or nobody has cleared it any more.
+  assert.deepEqual(next([2, 3, 4, 5], ...h), [2, 3, 4, 5]);
+  // It wasn't the cause, so the search by halves starts again.
+  assert.deepEqual(next([2, 3, 4, 5], was("failed", 2, 3, 4, 5), ...h), [2, 3]);
+  // One that has landed passed before, so it says nothing about the others.
+  assert.deepEqual(next([2, 3, 4], was("passed", 1), ...h), [2, 3]);
+  // A push to one that was on its way stops a train, and the others don't pay for it.
+  assert.deepEqual(next([2, 3, 4], was("unclear", 1, 2, 3, 4)), [2, 3, 4]);
+  // One that fails alone twice still stays out.
+  assert.deepEqual(next([2], was("failed", 2), was("failed", 2), was("failed", 1, 2)), []);
+});
 test("no clear answer is no pass, and never a failure", () => {
   assert.deepEqual(next([1, 2], was("unclear", 1, 2)), [1]);
   assert.deepEqual(next([1], was("unclear", 1), was("unclear", 1)), [1]);

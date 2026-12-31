@@ -35,6 +35,7 @@ import { VIENNA_PHOTO } from "./austria.mjs";
 import { saxonPhotos } from "./saxony.mjs";
 import { PHOTO as SWISS_PHOTO, swissPhotos } from "./switzerland.mjs";
 import { HESSEN_PHOTO } from "./hessen.mjs";
+import { FLORENCE_PHOTO } from "./florence.mjs";
 import { FRANKFURT_PHOTO } from "./frankfurt.mjs";
 import { HOLSTEIN_PHOTO } from "./schleswigholstein.mjs";
 import { TURKU_PHOTO } from "./turku.mjs";
@@ -316,6 +317,8 @@ export const PHOTOS = {
   dresden: saxonPhotos([51.0, 13.66, 51.1, 13.85], "May 2026"),
   // Only Vienna's own.
   at: VIENNA_PHOTO,
+  // Only around Florence, from the summer in which the city was scanned.
+  florence: FLORENCE_PHOTO,
   // Only around Zurich so far. The survey shares its photos for the whole country, but each region was flown in another month, and the ones of May 2022 have leaves here. May 30, 2025 had no clouds over the hills around it.
   ch: {
     area: [47.3, 8.43, 47.45, 8.65],
