@@ -75,7 +75,7 @@ test("lamps instance by kind, by the street name order, and unknown kinds fall b
   const written = [[20, -400, 0, 400, 0], [10, -400, 100, 400, 100]];
   const scene = new THREE.Scene(), world = { ground: () => 0, floor: () => 0, push: () => false };
   let solid = [];
-  const posts = postsOf(scene, roadsOf([written[1], written[0]]), world, {}, [[0, 8, 10, 20], [0, 8, -45, 10]], () => {}, false, (list) => { solid = list; }, false, undefined, roadsOf(written));
+  const posts = postsOf(scene, roadsOf([written[1], written[0]]), world, {}, [[0, 8, 10, 20], [0, 8, -45, 10]], () => {}, false, (list) => { solid = list; }, false, undefined, false, roadsOf(written));
   const counts = () => scene.children.filter((c) => c.isInstancedMesh && c.count > 0).map((c) => {
     c.geometry.computeBoundingBox();
     const b = c.geometry.boundingBox;
@@ -124,7 +124,7 @@ test("the Gaudí candelabrum has six lanterns and a shield, and placed lamps sta
   const scene = new THREE.Scene(), world = { ground: () => 0, floor: () => 0, push: () => false };
   let solid = [];
   const placed = [{ kind: "gaudi-placa-reial", x: -15, z: 0, turn: 0 }, { kind: "gaudi-placa-reial", x: 15, z: 0, turn: Math.PI }];
-  const posts = postsOf(scene, roadsOf([[10, -400, 100, 400, 100]]), world, {}, [], () => {}, false, (list) => { solid = list; }, false, undefined, undefined, false, placed);
+  const posts = postsOf(scene, roadsOf([[10, -400, 100, 400, 100]]), world, {}, [], () => {}, false, (list) => { solid = list; }, false, undefined, false, undefined, placed);
   posts.follow(0, 0, 0.016);
   const drawn = scene.children.filter((c) => c.isInstancedMesh && c.count > 0);
   assert.equal(drawn.length, 1);
