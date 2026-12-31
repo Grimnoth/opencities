@@ -3,7 +3,7 @@ import { availableParallelism, totalmem } from "node:os";
 import { Worker } from "node:worker_threads";
 
 /** How much memory each place may need while it is made. The largest cities take the most. */
-const EACH = 3.5e9;
+const EACH = 2.5e9;
 /** How many places fit at once on this computer, by its processors and its memory. A container can have less than the computer it runs on. */
 export const roomFor = ({ cores = availableParallelism(), memory = Math.min(totalmem(), process.constrainedMemory() || Infinity) } = {}) => Math.max(1, Math.min(cores, Math.floor(memory / EACH)));
 

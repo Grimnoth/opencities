@@ -9,17 +9,20 @@ import { sidewalkWidth } from "./sidewalk-width.ts";
 
 type Kind = "steps" | "trail" | "landing";
 /** `stairs.json`, which the builder writes. */
-export type StairFile = { flights: [id: string, kind: Kind, line: number[], wide?: number][] };
+export type StairFile = { flights: [id: string, kind: Kind, line: number[], /** One for the whole flight, or one for each corner of its line. */ wide?: number | number[]][]; /** The level places between wide stairs. */ terraces?: [id: string, ring: number[]][] };
 /** Flights whose risers are covered in tiles, from `mosaics` in `place.json`. `colors` are the background from the lowest step to the highest, and `ribbons` flow over it, also from low to high. `garden` is how many meters are planted on both sides, on a slope that comes up to the steps. */
 export type Mosaic = { name: string; flights: string[]; colors: string[]; ribbons?: string[]; garden?: number; source?: string };
 /** East and south, in meters. */
 type Spot = [x: number, z: number];
 type Rgb = [number, number, number];
-export type Flight = { id: string; kind: Kind; line: Spot[]; wide: number; /** Whether nothing carries on from its first and last spot, as far as the map says. */ open: [first: boolean, last: boolean]; /** The landings, or on a landing the flights, that carry on from its first and last spot. */ joins: [first: Flight | null, last: Flight | null]; box: [x0: number, z0: number, x1: number, z1: number] };
+export type Flight = { id: string; kind: Kind; line: Spot[]; wide: number; /** How wide it is at each corner of its line, if the map's squares say so. */ wides?: number[]; /** The terraces that its first and last spot meet. */ on?: [first: Terrace | null, last: Terrace | null]; /** Whether nothing carries on from its first and last spot, as far as the map says. */ open: [first: boolean, last: boolean]; /** The landings, or on a landing the flights, that carry on from its first and last spot. */ joins: [first: Flight | null, last: Flight | null]; /** Everything that its first and last spot meet. */ meets?: [first: Flight[], last: Flight[]]; /** What stands close beside a wide one: other stairs, and terraces. */ around?: { flights: Flight[]; terraces: Terrace[] }; box: [x0: number, z0: number, x1: number, z1: number] };
+type Box = [x0: number, z0: number, x1: number, z1: number];
+/** A level place between wide stairs. */
+export type Terrace = { id: string; ring: Spot[]; box: Box; /** The flights that begin or end on it. */ flights?: Flight[] };
 /** A step, or a piece of a landing: where it starts and ends along the line, and its height at both ends. */
 export type Tread = { from: number; to: number; low: number; high: number };
 /** One stretch of a flight that has room, with its steps from the start of the line to its end. `up` is 1 when they climb that way, -1 when they come down, and 0 on a landing. */
-export type Stretch = { line: Spot[]; half: number; up: number; treads: Tread[]; /** Beside a street: which side of the line the houses are on, 1 for the right. */ beside: number };
+export type Stretch = { line: Spot[]; half: number; /** Half its width at even distances along the line, where that changes. */ halves?: number[]; /** How much further it goes on the right and on the left, at the same distances, so no gap stays between it and what stands beside it. */ more?: [right: number[], left: number[]]; up: number; treads: Tread[]; /** Beside a street: which side of the line the houses are on, 1 for the right. */ beside: number };
 
 /** How far stairs are drawn, and how many flights at most. */
 const DESKTOP = { reach: 150, most: 70 }, PHONE = { reach: 80, most: 30 };
@@ -29,6 +32,14 @@ const LIFT = 0.2, RISER = 0.165, DEEP = 0.27, EVERY = 0.25;
 const JOIN = 7;
 /** A long flight is drawn in pieces of at most this length, so none takes long to make. */
 const MOST_LONG = 40;
+/** A terrace on ground that rises more than `STEEP` isn't really level, one that streets run over is left to them, and people can't step up a wall higher than `WALL`. Stairs more than `GRAND` wide have no rails, because the map doesn't say where they stand. Beside those, a gap of up to `GAP` before a terrace or other stairs is filled with steps, or people would fall into it. One that is more than `WAY` wide everywhere is a way through, and stays. */
+const STEEP = 7, WALL = 0.9, GRAND = 4, GAP = 5, CORNER = 3, WAY = 2;
+/** Stairs rise at least `CLIMB`, or `LONG` if they are long and hardly steeper than a path. Where the map's ground is flatter than that, they would lie on it as a slab, so they are left out. */
+const CLIMB = 0.25, LONG = 0.5, PATH = 0.04;
+/** The low wall around a terrace: how far it stands over the floor, and how thick it is. */
+const PARAPET = 0.85, THICK = 0.35;
+/** One straight piece of that wall. `a` and `b` are the ends of its outer face, and `out` points away from the terrace. */
+type Wall = { a: Spot; b: Spot; out: Spot };
 const rgb = (c: string) => new THREE.Color().setStyle(c, THREE.LinearSRGBColorSpace).toArray() as Rgb;
 const STONE = rgb("#a8a59c"), EDGE = rgb("#c4c1b7"), SIDE = rgb("#8d8a82"), EARTH = rgb("#8a7759"), WOOD = rgb("#6d5136"), RAIL = rgb("#4b5052");
 /** Tiled stairs: worn concrete with a warm edge to each step, and pale metal rails. */
@@ -36,12 +47,66 @@ const WORN = rgb("#8d877c"), CURB = rgb("#96928a"), LIP = rgb("#85705f"), PALE =
 /** How far the curb beside tiled stairs reaches out, and what is planted beside them: a color, what flowers on it, and how high and how wide it grows. */
 const OUT = 0.28, PLANTS = [["#4c6336", "", 0.6, 1.5], ["#7f8b6d", "", 0.6, 1.3], ["#62793a", "", 0.8, 1.2], ["#66743f", "#d2a53a", 0.8, 1.3], ["#73836a", "#6f659c", 1.15, 1.4], ["#8a8d62", "#c08a6a", 0.3, 0.9], ["#3f5534", "", 0.5, 1.6]].map(([leaf, bloom, high, wide]) => ({ leaf: rgb(leaf as string), bloom: bloom ? rgb(bloom as string) : undefined, high: high as number, wide: wide as number }));
 
+const within = ([x, z]: Spot, ring: Spot[]) => { let odd = false; for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) { const [ax, az] = ring[i], [bx, bz] = ring[j]; if (az > z !== bz > z && x < ((bx - ax) * (z - az)) / (bz - az) + ax) odd = !odd; } return odd; };
+/** The closest spot on an outline, and how far away it is. */
+function edgeOf([x, z]: Spot, ring: Spot[]) {
+  let off = Infinity, at: Spot = [x, z];
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const [ax, az] = ring[j], dx = ring[i][0] - ax, dz = ring[i][1] - az, t = Math.max(0, Math.min(1, ((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz || 1))), d = Math.hypot(ax + dx * t - x, az + dz * t - z);
+    if (d < off) { off = d; at = [ax + dx * t, az + dz * t]; }
+  }
+  return { off, at };
+}
+const known = new WeakMap<object, Terrace[]>(), levels = new WeakMap<Terrace, { ground: Ground; y: number | null; even: boolean }>(), climbing = new WeakMap<Flight, { ground: Ground; yes: boolean }>();
+/** The terraces of a place, the same ones each time. */
+export function terracesOf(file: StairFile, spot: (at: [number, number]) => readonly [x: number, z: number]): Terrace[] {
+  let list = known.get(file);
+  if (!list) known.set(file, list = (file.terraces ?? []).map(([id, line]) => { const ring = unpack(line).map((p) => [...spot(p)] as Spot), xs = ring.map((p) => p[0]), zs = ring.map((p) => p[1]); return { id, ring, box: [Math.min(...xs), Math.min(...zs), Math.max(...xs), Math.max(...zs)] }; }));
+  return list;
+}
+/** Whether a flight has something to climb: the ground along it rises, or it goes up to a terrace or a landing. */
+function climbs(f: Flight, ground: Ground, roads: Pick<Roads, "near" | "away">): boolean {
+  const old = climbing.get(f);
+  if (old?.ground === ground) return old.yes;
+  const { long, spot } = track(f.line), n = Math.max(2, Math.ceil(long / 0.5)), h = Array.from({ length: n + 1 }, (_, i) => ground(...spot((long * i) / n)));
+  for (const t of f.on ?? []) { const y = t && highOf(t, ground, roads).y; if (typeof y === "number") h.push(y - LIFT); }
+  for (const g of f.joins) { const y = g && levelOf(g, ground); if (typeof y === "number") h.push(y - LIFT); }
+  const yes = Math.max(...h) - Math.min(...h) >= Math.max(CLIMB, Math.min(LONG, long * PATH));
+  climbing.set(f, { ground, yes });
+  return yes;
+}
+/** Whether to draw a flight. A level one stays only where it links two that climb, and a landing beside one that climbs. */
+function drawnAt(f: Flight, ground: Ground, roads: Pick<Roads, "near" | "away">) {
+  if (!f.meets || climbs(f, ground, roads)) return true;
+  const ends = f.meets.map((l) => l.some((g) => climbs(g, ground, roads)));
+  return f.kind === "landing" ? ends[0] || ends[1] : ends[0] && ends[1];
+}
+/** How high a terrace lies, or nothing where it isn't raised. On flat ground it is only drawn if stairs climb to it. */
+export function terraceLevel(t: Terrace, ground: Ground, roads: Pick<Roads, "near" | "away">): number | null {
+  const { y, even } = highOf(t, ground, roads);
+  return even && t.flights && !t.flights.some((f) => climbs(f, ground, roads)) ? null : y;
+}
+/** How high a terrace lies: over all of the map's ground there, so none of it shows through. */
+function highOf(t: Terrace, ground: Ground, roads: Pick<Roads, "near" | "away">) {
+  const old = levels.get(t);
+  if (old?.ground === ground) return old;
+  const h = t.ring.map((p) => ground(...p)), [x0, z0, x1, z1] = t.box;
+  let all = 0, street = 0;
+  for (let x = x0 + 0.5; x < x1; x += 1.5) for (let z = z0 + 0.5; z < z1; z += 1.5) if (within([x, z], t.ring)) { all++; h.push(ground(x, z)); for (const p of roads.near(x, z, 20)) if (roads.away(p, x, z) < p.width / 2) { street++; break; } }
+  // A meter to both sides of its edge, one of which is outside.
+  const around = t.ring.flatMap(([x, z], i) => { const [u, v] = t.ring[(i + 1) % t.ring.length], l = Math.hypot(u - x, v - z) || 1, ox = (v - z) / l, oz = (x - u) / l; return [ground((x + u) / 2 + ox, (z + v) / 2 + oz), ground((x + u) / 2 - ox, (z + v) / 2 - oz)]; });
+  const most = Math.max(...h), rise = most - Math.min(...h), high = { ground, y: rise > STEEP || street > all * 0.1 ? null : LIFT + most, even: rise < CLIMB && most - Math.min(...around) < CLIMB };
+  levels.set(t, high);
+  return high;
+}
+
 export function flightsOf(file: StairFile, spot: (at: [number, number]) => readonly [x: number, z: number]): Flight[] {
   const all = file.flights.flatMap(([id, kind, steps, wide]): Flight[] => {
-    const whole = unpack(steps).map((p) => [...spot(p)] as Spot), w = wide ?? (kind === "trail" ? 1.4 : WIDE.usual), pad = w / 2 + 3 + JOIN, { long, bends, spot: on } = track(whole), n = Math.max(1, Math.ceil(long / MOST_LONG));
+    const whole = unpack(steps).map((p) => [...spot(p)] as Spot), list = Array.isArray(wide) ? wide : undefined, w = list ? Math.max(...list) : (wide as number | undefined) ?? (kind === "trail" ? 1.4 : WIDE.usual), pad = w / 2 + 3 + JOIN, { long, bends, spot: on } = track(whole), n = Math.max(1, Math.ceil(long / MOST_LONG));
     return Array.from({ length: n }, (_, i) => {
       const [a, b] = [(long * i) / n, (long * (i + 1)) / n], line = n < 2 ? whole : [on(a), ...bends(a, b).map((s) => on(s)), on(b)], xs = line.map((p) => p[0]), zs = line.map((p) => p[1]);
-      return { id, kind, line, wide: w, open: [true, true], joins: [null, null], box: [Math.min(...xs) - pad, Math.min(...zs) - pad, Math.max(...xs) + pad, Math.max(...zs) + pad] };
+      const wides = list && [a, ...bends(a, b), b].map((s) => { let k = 1, from = 0; for (; k < whole.length - 1; k++) { const l = Math.hypot(whole[k][0] - whole[k - 1][0], whole[k][1] - whole[k - 1][1]); if (from + l >= s - 1e-6) break; from += l; } const l = Math.hypot(whole[k][0] - whole[k - 1][0], whole[k][1] - whole[k - 1][1]) || 1; return list[k - 1] + (list[k] - list[k - 1]) * Math.max(0, Math.min(1, (s - from) / l)); });
+      return { id, kind, line, wide: w, wides, open: [true, true], joins: [null, null], meets: [[], []], box: [Math.min(...xs) - pad, Math.min(...zs) - pad, Math.max(...xs) + pad, Math.max(...zs) + pad] };
     });
   });
   // Ends are looked up by squares of 2 meters.
@@ -51,13 +116,20 @@ export function flightsOf(file: StairFile, spot: (at: [number, number]) => reado
   each((f, e, [x, z]) => {
     for (const k of new Set([key(x - 0.4, z - 0.4), key(x + 0.4, z - 0.4), key(x - 0.4, z + 0.4), key(x + 0.4, z + 0.4)])) for (const [g, , [gx, gz]] of ends.get(k) ?? []) {
       if (g === f || Math.hypot(gx - x, gz - z) > 0.4) continue;
-      f.open[e] = false;
+      f.open[e] = false; f.meets![e].push(g);
       if ((g.kind === "landing") !== (f.kind === "landing")) f.joins[e] ??= g;
     }
   });
+  const terraces = terracesOf(file, spot);
+  for (const t of terraces) t.flights = [];
+  if (terraces.length) for (const f of all) { const on = [f.line[0], f.line[f.line.length - 1]].map((p) => terraces.find((t) => within(p, t.ring) || edgeOf(p, t.ring).off < 1.2) ?? null); if (on[0] || on[1]) f.on = on as [Terrace | null, Terrace | null]; for (const t of new Set(on)) if (t) (t.flights ??= []).push(f); }
+  for (const f of all) if (f.wides) {
+    const [a, b, c, d] = f.box, close = ({ box }: { box: Box }) => box[0] < c && box[2] > a && box[1] < d && box[3] > b;
+    f.around = { flights: all.filter((g) => g !== f && g.id !== f.id && close(g)), terraces: terraces.filter(close) };
+  }
   return all;
 }
-const awayFrom = ({ box: [a, b, c, d] }: Flight, x: number, z: number) => Math.hypot(Math.max(a - x, 0, x - c), Math.max(b - z, 0, z - d));
+const awayFrom = ({ box: [a, b, c, d] }: { box: Box }, x: number, z: number) => Math.hypot(Math.max(a - x, 0, x - c), Math.max(b - z, 0, z - d));
 /** A line that can be asked for its spot and direction at any distance from its start. */
 export function track(line: Spot[]) {
   const at = [0];
@@ -148,11 +220,17 @@ function levelOf(f: Flight, ground: Ground): number | null {
   return long < 6 && most - Math.min(...h) < 1.5 ? LIFT + most : null;
 }
 
+const between = (list: number[], t: number) => { const v = Math.max(0, Math.min(1, t)) * (list.length - 1), i = Math.min(list.length - 2, Math.floor(v)); return list[i] + (list[i + 1] - list[i]) * (v - i); };
+/** Half the width of a stretch at a distance along its line, on its right with a `side` of 1 and on its left with -1. */
+const halfAt = (s: Stretch, d: number, long: number, side = 0) => (s.halves ? between(s.halves, d / long) + (side && s.more?.[side > 0 ? 0 : 1].length ? between(s.more[side > 0 ? 0 : 1], d / long) : 0) : s.half);
+
 /** Where a flight has room, how wide it is there, and its steps. */
-export function stretchesOf(f: Flight, ground: Ground, room: Room, roads: Pick<Roads, "near">): Stretch[] {
+export function stretchesOf(f: Flight, ground: Ground, room: Room, roads: Pick<Roads, "near" | "away">): Stretch[] {
+  if (!drawnAt(f, ground, roads)) return [];
+  if (f.wides) return grandOf(f, ground, room, roads);
   const along = f.kind === "landing" && !f.joins.some((g) => g && beside(g.line, roads)) ? null : beside(f.line, roads), line = along?.line ?? f.line, { long, spot } = track(line), out: Stretch[] = [];
   if (!(long > 0.4)) return out;
-  const level = levelOf(f, ground), lifts = f.joins.map((g, i) => { const y = g && levelOf(g, ground); return y === null ? 0 : Math.max(0, y - LIFT - ground(...line[i ? line.length - 1 : 0])); });
+  const level = levelOf(f, ground), lifts = f.joins.map((g, i) => { const on = f.on?.[i], top = on && terraceLevel(on, ground, roads); if (typeof top === "number") return top - LIFT - ground(...line[i ? line.length - 1 : 0]); const y = g && levelOf(g, ground); return y === null ? 0 : Math.max(0, y - LIFT - ground(...line[i ? line.length - 1 : 0])); });
   const n = Math.max(2, Math.ceil(long / EVERY)), space = Array.from({ length: n + 1 }, (_, i) => room(...spot((long * i) / n)));
   for (let i = 0; i <= n; i++) {
     if (space[i] < 0.4) continue;
@@ -172,20 +250,100 @@ export function stretchesOf(f: Flight, ground: Ground, room: Room, roads: Pick<R
   if (along || !out.length || f.kind !== "steps") return out;
   for (const [i, at, back] of [[0, line[0], line[1]], [1, line[line.length - 1], line[line.length - 2]]] as const) {
     const on = f.open[i] && onward(at, back, room, roads);
-    if (on) out.push(...stretchesOf({ ...f, kind: "landing", line: on, open: [false, false], joins: [null, null] }, ground, room, roads));
+    if (on) out.push(...stretchesOf({ ...f, kind: "landing", line: on, open: [false, false], joins: [null, null], meets: undefined }, ground, room, roads));
   }
   return out;
+}
+
+/** Whether a spot is on the line of a flight, as wide as the map draws it. */
+function onFlight([x, z]: Spot, { line, wide, wides }: Flight) {
+  for (let i = 1; i < line.length; i++) {
+    const [a, b] = [line[i - 1], line[i]], dx = b[0] - a[0], dz = b[1] - a[1], l = Math.hypot(dx, dz) || 1, t = ((x - a[0]) * dx + (z - a[1]) * dz) / l / l;
+    if (t >= 0 && t <= 1 && Math.abs((x - a[0]) * dz - (z - a[1]) * dx) / l <= (wides ? wides[i - 1] + (wides[i] - wides[i - 1]) * t : wide) / 2) return true;
+  }
+  return false;
+}
+/** How much further wide stairs go on one side, `side`, at even distances along their line, to where a higher terrace or other stairs stand. Between two flights, the shorter one fills the gap. */
+function fillOf(f: Flight, s: Stretch, side: 1 | -1, room: Room, ground: Ground, roads: Pick<Roads, "near" | "away">): number[] {
+  const { spot, long } = track(s.line), n = s.halves!.length - 1, size = (o: Flight) => track(o.line).long, own = size(f), out = s.halves!.map(() => NaN);
+  const xs = s.line.map((p) => p[0]), zs = s.line.map((p) => p[1]), pad = s.half + GAP, close = ({ box: [a, b, c, d] }: { box: Box }) => a < Math.max(...xs) + pad && c > Math.min(...xs) - pad && b < Math.max(...zs) + pad && d > Math.min(...zs) - pad;
+  const higher = f.around!.terraces.filter(close).flatMap((t) => { const y = terraceLevel(t, ground, roads); return y === null ? [] : [{ t, y }]; });
+  const flights = f.around!.flights.filter(close).map((o) => ({ o, box: o.box, gives: Boolean(o.wides) && (size(o) > own || (size(o) === own && o.id > f.id)) }));
+  if (!flights.length && !higher.length) return [];
+  for (let k = 0; k <= n; k += k + 2 > n && k < n ? 1 : 2) {
+    const d = (long * k) / n, tread = s.treads.find((q) => d <= q.to) ?? s.treads[s.treads.length - 1];
+    for (let g = 0; g <= GAP; g += 0.25) {
+      const p = spot(d, side * (s.halves![k] + g)), over = ({ box: [a, b, c, e] }: { box: Box }) => p[0] >= a && p[0] <= c && p[1] >= b && p[1] <= e;
+      const wall = higher.some(({ t, y }) => y > tread.high - 0.05 && over(t) && within(p, t.ring)), other = wall ? undefined : flights.find((v) => over(v) && onFlight(p, v.o));
+      if (!wall && !other) continue;
+      // A house or a street in between keeps its place.
+      let free = wall || other!.gives;
+      for (let v = 0.5; free && v < g; v++) free = room(...spot(d, side * (s.halves![k] + v))) > 0.1;
+      if (free) out[k] = g && g + 0.2;
+      break;
+    }
+  }
+  if (!(Math.min(...out.filter((v) => v >= 0)) < WAY)) return [];
+  // Where a corner is a little too far away, the steps go on between what they reach before and after it.
+  for (let k = 0, last = -1; k <= n; k++) if (out[k] >= 0) { if (last >= 0 && k - last > 1 && k - last <= CORNER / EVERY) for (let i = last + 1; i < k; i++) out[i] = out[last] + ((out[k] - out[last]) * (i - last)) / (k - last); last = k; }
+  return out.map((v) => v || 0);
+}
+
+/** Stairs whose width changes along the way. Each spot is as wide as the room that it has there, so one narrow spot doesn't make all of it narrow. */
+function grandOf(f: Flight, ground: Ground, room: Room, roads: Pick<Roads, "near" | "away">): Stretch[] {
+  const { line } = f, { long, spot } = track(line), out: Stretch[] = [];
+  if (!(long > 0.4)) return out;
+  const n = Math.max(2, Math.ceil(long / EVERY)), at = [0];
+  for (let i = 1; i < line.length; i++) at.push(at[i - 1] + Math.hypot(line[i][0] - line[i - 1][0], line[i][1] - line[i - 1][1]));
+  const wide = Array.from({ length: n + 1 }, (_, i) => {
+    const d = (long * i) / n, k = Math.max(1, at.findIndex((a, j) => j && a >= d - 1e-6)), t = (d - at[k - 1]) / (at[k] - at[k - 1] || 1), most = (f.wides![k - 1] + (f.wides![k] - f.wides![k - 1]) * Math.min(1, t)) / 2;
+    let free = Math.min(most, room(...spot(d)) - 0.03);
+    // `room` looks only a few meters far, so go on from there on both sides.
+    while (free > 0.4 && free < most) { const more = Math.min(room(...spot(d, free)), room(...spot(d, -free))) - 0.03; if (more < 0.25) break; free = Math.min(most, free + more); }
+    return free;
+  });
+  const ends = [0, 1].map((i) => { const on = f.on?.[i]; return on ? terraceLevel(on, ground, roads) : null; });
+  for (let i = 0; i <= n; i++) {
+    if (wide[i] < 0.4) continue;
+    const first = i;
+    while (i < n && wide[i + 1] >= 0.4) i++;
+    if (i - first < 2) continue;
+    const a = (long * first) / n, b = (long * i) / n, piece = [spot(a), ...track(line).bends(a, b).map((s) => spot(s)), spot(b)], halves = wide.slice(first, i + 1), t = track(piece), m = i - first;
+    const over = halves.map((half, k) => { const across = Math.max(1, Math.ceil(half / 1.5)); const g = Array.from({ length: 2 * across + 1 }, (_, j) => ground(...t.spot((t.long * k) / m, half * (j / across - 1)))), most = Math.max(...g);
+      // On a slope that also falls to one side, an end without a terrace comes down to the middle of the slope, so it has no high ledge.
+      const free = Math.min(first || ends[0] === null ? k : m, i < n || ends[1] === null ? m - k : m) * EVERY, mean = g.reduce((s, v) => s + v, 0) / g.length;
+      return LIFT + mean + (most - mean) * Math.min(1, free / 2.5);
+    });
+    const lift = [ends[0] !== null && !first ? ends[0] - over[0] : 0, ends[1] !== null && i === n ? ends[1] - over[m] : 0], h = over.map((y, k) => y + lift[0] * (1 - k / m) + lift[1] * (k / m)), half = Math.max(...halves);
+    const even = Math.max(...h) - Math.min(...h) < 0.3, y = Math.max(...h), s: Stretch = { line: piece, half, halves, up: even ? 0 : h[m] > h[0] ? 1 : -1, beside: 0, treads: even ? [{ from: 0, to: t.long, low: y, high: y }] : treadsOf(h, t.long) };
+    const more: [number[], number[]] = f.around && !even ? [fillOf(f, s, 1, room, ground, roads), fillOf(f, s, -1, room, ground, roads)] : [[], []];
+    out.push(more.some((l) => l.some(Boolean)) ? { ...s, more } : s);
+  }
+  return out;
+}
+
+/** Stairs seldom meet a terrace squarely, so a level piece goes on from their end to under its floor, and no gap is left. */
+function ontoOf(f: Flight, list: Stretch[], ground: Ground, roads: Pick<Roads, "near" | "away">): Stretch[] {
+  return (f.on ?? []).flatMap((t, i) => {
+    const y = t && terraceLevel(t, ground, roads), s = i ? list[list.length - 1] : list[0];
+    if (!t || typeof y !== "number" || !s) return [];
+    const at = s.line[i ? s.line.length - 1 : 0], next = s.line[i ? s.line.length - 2 : 1], top = i ? s.treads[s.treads.length - 1].high : s.treads[0].low, l = Math.hypot(at[0] - next[0], at[1] - next[1]) || 1, half = s.halves?.[i ? s.halves.length - 1 : 0] ?? s.half, on = Math.min(4, 0.8 + half * 0.4);
+    if (Math.abs(top - y) > 0.2 || edgeOf(at, t.ring).off > 1.5) return [];
+    return [{ line: [at, [at[0] + ((at[0] - next[0]) / l) * on, at[1] + ((at[1] - next[1]) / l) * on]] as Spot[], half, up: 0, beside: 0, treads: [{ from: 0, to: on, low: y - 0.012, high: y - 0.012 }] }];
+  });
 }
 
 /** The height of the steps over a spot, or nothing beside them. */
 export function treadAt(s: Stretch, x: number, z: number) {
   let from = 0, best = -Infinity;
+  const long = s.halves ? track(s.line).long : 1;
   for (let i = 1; i < s.line.length; i++) {
-    const [a, b] = [s.line[i - 1], s.line[i]], dx = b[0] - a[0], dz = b[1] - a[1], l = Math.hypot(dx, dz) || 1, t = ((x - a[0]) * dx + (z - a[1]) * dz) / l, off = Math.abs((x - a[0]) * dz - (z - a[1]) * dx) / l;
+    const [a, b] = [s.line[i - 1], s.line[i]], dx = b[0] - a[0], dz = b[1] - a[1], l = Math.hypot(dx, dz) || 1, t = ((x - a[0]) * dx + (z - a[1]) * dz) / l, off = ((z - a[1]) * dx - (x - a[0]) * dz) / l;
     // Around a bend the next piece takes over, so the outer corner belongs to both.
-    const slack = Math.min(s.half, 0.6), before = i > 1 ? slack : 0.05, after = i < s.line.length - 1 ? slack : 0.05;
-    if (off <= s.half && t >= -before && t <= l + after) {
-      const p = from + Math.max(0, Math.min(l, t)), tread = s.treads.find((q) => p <= q.to) ?? s.treads[s.treads.length - 1];
+    const slack = s.halves ? s.half * 0.35 : Math.min(s.half, 0.6), before = i > 1 ? slack : 0.05, after = i < s.line.length - 1 ? slack : 0.05;
+    const p = from + Math.max(0, Math.min(l, t));
+    if (Math.abs(off) <= halfAt(s, p, long, off) && t >= -before && t <= l + after) {
+      const tread = s.treads.find((q) => p <= q.to) ?? s.treads[s.treads.length - 1];
       best = Math.max(best, tread.low + ((tread.high - tread.low) * (p - tread.from)) / (tread.to - tread.from || 1));
     }
     from += l;
@@ -232,6 +390,15 @@ export function plantedOn(s: Stretch, bank: Bank, ground: Ground): Plant[] {
 }
 
 type Sheet = { position: number[]; normal: number[]; color: number[]; tile: number[] };
+/** Moves someone out of a low wall. Whoever is `on` the terrace goes back in, also when the wall around the corner has just pushed them over this one. */
+function aside(p: { x: number; z: number }, { a, b, out }: Wall, radius: number, on: boolean) {
+  const l = Math.hypot(b[0] - a[0], b[1] - a[1]), ex = (b[0] - a[0]) / l, ez = (b[1] - a[1]) / l, x = p.x - a[0], z = p.z - a[1], along = x * ex + z * ez, deep = -(x * out[0] + z * out[1]);
+  const da = along - Math.max(0, Math.min(l, along)), dd = deep - Math.max(0, Math.min(THICK, deep)), off = Math.hypot(da, dd);
+  if (off >= radius) return false;
+  const [u, v] = on && !da ? [0, THICK + radius - deep] : off > 1e-6 ? [(da / off) * (radius - off), (dd / off) * (radius - off)] : [0, THICK + radius - deep];
+  p.x += ex * u - out[0] * v; p.z += ez * u - out[1] * v;
+  return true;
+}
 /** Two colors in two numbers. */
 const packed = (c: Rgb) => c.reduce((n, v) => n * 256 + Math.round(Math.max(0, Math.min(1, v)) * 255), 0);
 /** Draws one stretch into lists of corners. `tint` gives the background and the ribbon of a tiled riser from how high up it is, 0 to 1, and `garden` the planted slopes beside it. */
@@ -243,23 +410,28 @@ export function drawStretch(sheet: Sheet, s: Stretch, kind: Kind, ground: Ground
     for (const p of [a, b, c, a, c, d]) { sheet.position.push(p[0] - ox, p[1] - oy, p[2] - oz); sheet.normal.push(n[0] / l, n[1] / l, n[2] / l); sheet.color.push(...color); sheet.tile.push(...(tile ? tile(p) : [0, 0, 0])); }
   };
   const at = (d: number, u: number, y: number): P => { const [x, z] = spot(d, u); return [x, y, z]; };
+  const blocks = s.halves && (() => [0, 0, 2] as [number, number, number]);
   const low = (d: number, u: number) => ground(...spot(d, u)) - 0.08;
   const soft = kind === "trail", face = soft ? EARTH : tint ? WORN : STONE, foot = Math.min(...treads.map((t) => t.low)), span = Math.max(...treads.map((t) => t.high)) - foot || 1;
   for (const [i, t] of treads.entries()) {
     const cuts = [t.from, ...bends(t.from, t.to), t.to], y = (d: number) => t.low + ((t.high - t.low) * (d - t.from)) / (t.to - t.from), shade = 0.94 + 0.1 * ((Math.abs(Math.sin((i + 1) * 12.9898 + s.line[0][0]) * 43758.5453)) % 1), paint = face.map((v) => v * shade) as Rgb;
     for (let k = 0; k + 1 < cuts.length; k++) {
       const [a, b] = [cuts[k], cuts[k + 1]];
-      quad(at(a, half, y(a)), at(b, half, y(b)), at(b, -half, y(b)), at(a, -half, y(a)), paint);
-      quad(at(a, half, low(a, half)), at(b, half, low(b, half)), at(b, half, y(b)), at(a, half, y(a)), soft ? WOOD : SIDE);
-      quad(at(b, -half, low(b, -half)), at(a, -half, low(a, -half)), at(a, -half, y(a)), at(b, -half, y(b)), soft ? WOOD : SIDE);
+      const v = halfAt(s, a, long, 1), w = halfAt(s, b, long, 1), p = halfAt(s, a, long, -1), q = halfAt(s, b, long, -1);
+      quad(at(a, v, y(a)), at(b, w, y(b)), at(b, -q, y(b)), at(a, -p, y(a)), paint);
+      quad(at(a, v, low(a, v)), at(b, w, low(b, w)), at(b, w, y(b)), at(a, v, y(a)), soft ? WOOD : SIDE, blocks);
+      quad(at(b, -q, low(b, -q)), at(a, -p, low(a, -p)), at(a, -p, y(a)), at(b, -q, y(b)), soft ? WOOD : SIDE, blocks);
     }
     // The riser at its lower end, and at the open ends of the stretch a wall down to the ground.
     const front = (d: number, facing: number, to: number, y0: (u: number) => number, step: boolean) => {
-      const tiles = step && tint?.(Math.max(0, Math.min(1, (to - foot) / span))), e = facing * half;
-      const [foot0, foot1, top1, top0] = [at(d, e, y0(e)), at(d, -e, y0(-e)), at(d, -e, to), at(d, e, to)];
-      quad(foot0, foot1, top1, top0, tiles ? tiles[0] : soft ? WOOD : SIDE.map((v) => v * 0.96) as Rgb, tiles ? (p) => [packed(tiles[1]), p === foot0 || p === top0 ? e : -e, 1] : null);
+      const tiles = step && tint?.(Math.max(0, Math.min(1, (to - foot) / span))), e = facing * halfAt(s, d, long, facing), o = -facing * halfAt(s, d, long, -facing);
+      const [foot0, foot1, top1, top0] = [at(d, e, y0(e)), at(d, o, y0(o)), at(d, o, to), at(d, e, to)];
+      const color = tiles ? tiles[0] : soft ? WOOD : SIDE.map((v) => v * 0.96) as Rgb;
+      quad(foot0, foot1, top1, top0, color, tiles ? (p) => [packed(tiles[1]), p === foot0 || p === top0 ? e : o, 1] : null);
+      // Across a wide staircase only the shade at the foot of each step shows from far away where one ends and the next begins.
+      if (s.halves && step) for (const [k, v] of [0.66, 0.66, 1.12, 0.66, 1.12, 1.12].entries()) for (let c = 0; c < 3; c++) sheet.color[sheet.color.length - 18 + 3 * k + c] = color[c] * v;
       // A lighter edge on each step makes them easy to tell apart from above.
-      if (step && !soft) { const g = d - facing * 0.045; quad(at(d, e, to + 0.003), at(d, -e, to + 0.003), at(g, -e, to + 0.003), at(g, e, to + 0.003), tint ? LIP : EDGE); }
+      if (step && !soft) { const g = d - facing * 0.045; quad(at(d, e, to + 0.003), at(d, o, to + 0.003), at(g, o, to + 0.003), at(g, e, to + 0.003), tint ? LIP : EDGE); }
     };
     // `facing` is 1 for a wall that looks along the line, and -1 for one that looks back.
     const before = treads[i - 1], after = treads[i + 1];
@@ -287,7 +459,7 @@ export function drawStretch(sheet: Sheet, s: Stretch, kind: Kind, ground: Ground
     }
   }
   // A rail on both sides, or beside a street only on the side of the houses. How stairs are railed isn't on the map. A street that climbs gently in long steps has none.
-  if (!up || soft || treads.length < 5 || Math.abs(treads[0].low - treads[treads.length - 1].high) < long * 0.15) return;
+  if (!up || soft || treads.length < 5 || 2 * half > GRAND || Math.abs(treads[0].low - treads[treads.length - 1].high) < long * 0.15) return;
   const top = (d: number) => { const t = treads.find((q) => d <= q.to) ?? treads[treads.length - 1]; return t.high; }, posts = Math.max(1, Math.round(long / 1.9)), stands = Array.from({ length: posts + 1 }, (_, i) => 0.12 + ((long - 0.24) * i) / posts);
   const bar = (a: P, b: P, r: number) => {
     const d = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], l = Math.hypot(...d) || 1, flat = Math.hypot(d[0], d[2]), side = flat > 0.01 ? [-d[2] / flat, 0, d[0] / flat] : [1, 0, 0], over = [(d[1] * side[2]) / l, (d[2] * side[0] - d[0] * side[2]) / l, (-d[1] * side[0]) / l];
@@ -295,10 +467,42 @@ export function drawStretch(sheet: Sheet, s: Stretch, kind: Kind, ground: Ground
     for (let k = 0; k < 4; k++) { const [p, q] = [c[k], c[(k + 1) % 4]], v = (o: P, e: number[]) => o.map((w, j) => w + e[j]) as P; quad(v(a, q), v(b, q), v(b, p), v(a, p), tint ? PALE : RAIL); }
   };
   for (const e of s.beside ? [s.beside] : [1, -1]) {
-    const u = e * (tint ? half + OUT / 2 : half - 0.07);
-    for (const d of stands) bar(at(d, u, top(d) - 0.02), at(d, u, top(d) + 0.92), 0.018);
-    for (let i = 0; i < posts; i++) bar(at(stands[i], u, top(stands[i]) + 0.92), at(stands[i + 1], u, top(stands[i + 1]) + 0.92), 0.022);
+    const u = (d: number) => e * (tint ? half + OUT / 2 : halfAt(s, d, long) - 0.07);
+    for (const d of stands) bar(at(d, u(d), top(d) - 0.02), at(d, u(d), top(d) + 0.92), 0.018);
+    for (let i = 0; i < posts; i++) bar(at(stands[i], u(stands[i]), top(stands[i]) + 0.92), at(stands[i + 1], u(stands[i + 1]), top(stands[i + 1]) + 0.92), 0.022);
   }
+}
+
+/** Draws a terrace: a level floor, walls down to the ground, and a low stone wall along the edge where it stands high. That one is left open where stairs, a path or another terrace go on. Returns the low walls. */
+export function drawTerrace(sheet: Sheet, t: Terrace, y: number, ground: Ground, [ox, oy, oz]: [number, number, number], open: (x: number, z: number, out: Spot) => boolean): Wall[] {
+  const walls: Wall[] = [];
+  type P = [number, number, number];
+  const face = (list: P[], n: P, color: Rgb) => { for (const p of list) { sheet.position.push(p[0] - ox, p[1] - oy, p[2] - oz); sheet.normal.push(...n); sheet.color.push(...color); sheet.tile.push(0, 0, n[1] ? 0 : 2); } }, quad = (a: P, b: P, c: P, d: P, n: P, color: Rgb) => face([a, b, c, a, c, d], n, color);
+  const flat = t.ring.map(([x, z]) => new THREE.Vector2(x, z)), ring = THREE.ShapeUtils.isClockWise(flat) ? t.ring : [...t.ring].reverse();
+  for (const f of THREE.ShapeUtils.triangulateShape(flat, [])) face(f.map((i) => [t.ring[i][0], y, t.ring[i][1]]), [0, 1, 0], STONE);
+  for (let i = 0; i < ring.length; i++) {
+    const a = ring[i], b = ring[(i + 1) % ring.length], l = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    if (l < 0.01) continue;
+    let out: P = [-(b[1] - a[1]) / l, 0, (b[0] - a[0]) / l];
+    if (within([(a[0] + b[0]) / 2 + out[0] * 0.05, (a[1] + b[1]) / 2 + out[2] * 0.05], ring)) out = [-out[0], 0, -out[2]];
+    // Short pieces, cut where an opening begins and ends, so no wall reaches into one.
+    const cells = Math.max(1, Math.ceil(l / 0.3)), free = Array.from({ length: 2 * cells + 1 }, (_, j) => open(a[0] + ((b[0] - a[0]) * j) / (2 * cells), a[1] + ((b[1] - a[1]) * j) / (2 * cells), [out[0], out[2]])), gap = (j: number) => free[2 * j] || free[2 * j + 1] || free[2 * j + 2], cuts = [0];
+    for (let j = 1; j <= cells; j++) if (j === cells || gap(j) !== gap(j - 1) || (j - cuts[cuts.length - 1]) * (l / cells) > 0.95) cuts.push(j);
+    const back: P = [-out[0], 0, -out[2]], on = (k: number, h: number, inward = 0): P => [a[0] + ((b[0] - a[0]) * cuts[k]) / cells - out[0] * inward, h, a[1] + ((b[1] - a[1]) * cuts[k]) / cells - out[2] * inward];
+    let last: Wall | null = null;
+    for (let k = 0; k < cuts.length - 1; k++) {
+      const p = on(k, 0), q = on(k + 1, 0), mid: Spot = [(p[0] + q[0]) / 2, (p[2] + q[2]) / 2], high = y - Math.min(ground(mid[0] + out[0], mid[1] + out[2]), ground(mid[0] + out[0] * 0.3, mid[1] + out[2] * 0.3)) > WALL && !gap(cuts[k]), top = high ? y + PARAPET : y;
+      quad(on(k, Math.min(y, ground(p[0], p[2]) - 0.3)), on(k + 1, Math.min(y, ground(q[0], q[2]) - 0.3)), on(k + 1, top), on(k, top), out, SIDE);
+      if (!high) { last = null; continue; }
+      if (last) { last.b = [q[0], q[2]]; } else walls.push(last = { a: [p[0], p[2]], b: [q[0], q[2]], out: [out[0], out[2]] });
+      quad(on(k, top), on(k + 1, top), on(k + 1, top, THICK), on(k, top, THICK), [0, 1, 0], EDGE);
+      quad(on(k, y, THICK), on(k + 1, y, THICK), on(k + 1, top, THICK), on(k, top, THICK), back, SIDE);
+      const side: P = [(b[0] - a[0]) / l, 0, (b[1] - a[1]) / l];
+      quad(on(k, y), on(k, y, THICK), on(k, top, THICK), on(k, top), [-side[0], 0, -side[2]], SIDE);
+      quad(on(k + 1, y), on(k + 1, y, THICK), on(k + 1, top, THICK), on(k + 1, top), side, SIDE);
+    }
+  }
+  return walls;
 }
 
 const vertex = /* glsl */ `
@@ -325,7 +529,7 @@ const fragment = /* glsl */ `
   void main() {
     vec3 n = normalize(vOut), c = vColor;
     float open = n.y > 0.5 ? 1.0 : 0.86;
-    if (vTile.y > 0.5) {
+    if (vTile.y > 0.5 && vTile.y < 1.5) {
       vec2 here = vec2(vTile.x, vAt.y), p = here / 0.034;
       float row = floor(p.y); p.x += 7.0 * roll(vec2(row, 3.0)) + 0.3 * sin(p.y * 1.7);
       vec2 cell = floor(p), edge = abs(fract(p) - 0.5);
@@ -343,8 +547,15 @@ const fragment = /* glsl */ `
       open = 0.9;
     } else {
       // Concrete and stone are never one flat color.
-      float grain = mix(soft(vAt.xz * 31.0 + vAt.y * 17.0), 0.5, smoothstep(5.0, 18.0, vDist));
-      c *= 0.9 + 0.12 * soft(vAt.xz * 2.1 + vAt.y) + 0.08 * grain;
+      vec2 on = n.y > 0.5 ? vAt.xz : vec2(dot(vAt.xz, vec2(-n.z, n.x)), vAt.y);
+      float grain = mix(soft(on * 31.0), 0.5, smoothstep(5.0, 18.0, vDist));
+      c *= 0.9 + 0.12 * soft(on * 2.1) + 0.08 * grain;
+      // The high walls of a wide staircase are built of blocks.
+      if (vTile.y > 1.5) {
+        vec2 p = on / vec2(0.95, 0.46); float row = floor(p.y); p.x += 0.5 * mod(row, 2.0) + 0.25 * roll(vec2(row, 7.0));
+        vec2 edge = min(fract(p), 1.0 - fract(p)) * vec2(0.95, 0.46);
+        c *= mix(1.0, 0.93 + 0.14 * roll(floor(p)), 1.0 - smoothstep(25.0, 60.0, vDist)) * (1.0 - 0.3 * (1.0 - smoothstep(0.006, 0.02, min(edge.x, edge.y))) * (1.0 - smoothstep(10.0, 30.0, vDist)));
+      }
     }
     gl_FragColor = vec4(far(lit(c, n, open), vDist), 1.0);
   }`;
@@ -353,10 +564,10 @@ const fragment = /* glsl */ `
 export function stairsOf(scene: THREE.Scene, roads: Roads, world: World, uniforms: Record<string, THREE.IUniform>, file: StairFile, spot: (at: [number, number]) => readonly [x: number, z: number], small: boolean, mosaics: Mosaic[] = [], laid?: (x: number, z: number) => boolean) {
   const flights = flightsOf(file, spot), limits = small ? PHONE : DESKTOP, material = new THREE.ShaderMaterial({ vertexShader: vertex, fragmentShader: fragment, uniforms, side: THREE.DoubleSide });
   type Drawn = { mesh: THREE.Mesh | null; stretches: Stretch[]; walls: unknown; is: string };
-  let near: Flight[] = [], todo: Flight[] = [], cx = Infinity, cz = Infinity, walls: unknown = null, room: Room = () => 0;
+  let near: Flight[] = [], todo: Flight[] = [], again: Terrace[] = [], cx = Infinity, cz = Infinity, walls: unknown = null, room: Room = () => 0;
   const look = (): Room => { const free = roomOf(roads, world); return laid ? (x, z) => (laid(x, z) ? 0 : free(x, z)) : free; };
-  const free = (d?: Drawn) => { if (d?.mesh) { d.mesh.removeFromParent(); d.mesh.geometry.dispose(); } };
-  const drawn = new Map<Flight, Drawn>(), tiled = new Map<Flight, { colors: Rgb[]; ribbons: Rgb[]; banks?: [Stretch, Bank][]; low: number; high: number }>(), planted: Plant[] = [];
+  const free = (d?: { mesh: THREE.Mesh | null }) => { if (d?.mesh) { d.mesh.removeFromParent(); d.mesh.geometry.dispose(); } };
+  const terraces = terracesOf(file, spot), floors = new Map<Terrace, { mesh: THREE.Mesh; y: number; walls: Wall[] }>(), drawn = new Map<Flight, Drawn>(), tiled = new Map<Flight, { colors: Rgb[]; ribbons: Rgb[]; banks?: [Stretch, Bank][]; low: number; high: number }>(), planted: Plant[] = [];
   // The colors run over all flights of a mosaic together, and over the landings between them.
   for (const m of mosaics) {
     const own = new Set(m.flights), all = flights.filter((f) => own.has(f.id) || f.joins.some((g) => g && f.kind === "landing" && own.has(g.id))), h = all.flatMap((f) => [f.line[0], f.line[f.line.length - 1]].map((p) => world.ground(...p)));
@@ -386,16 +597,40 @@ export function stairsOf(scene: THREE.Scene, roads: Roads, world: World, uniform
     const foot = Math.min(...s.treads.map((t) => t.low)), span = Math.max(...s.treads.map((t) => t.high)) - foot;
     return (t: number): [Rgb, Rgb] => { const v = (foot + span * t - m.low) / (m.high - m.low || 1); return [along(m.colors, v), along(m.ribbons, v)]; };
   };
+  const put = (sheet: Sheet, from: [number, number, number]) => {
+    const g = new THREE.BufferGeometry(), mesh = new THREE.Mesh(g, material);
+    for (const [name, a, n] of [["position", sheet.position, 3], ["normal", sheet.normal, 3], ["aColor", sheet.color, 3], ["aTile", sheet.tile, 3]] as const) g.setAttribute(name, new THREE.Float32BufferAttribute(a, n));
+    mesh.position.set(...from); mesh.renderOrder = 10; scene.add(mesh);
+    return mesh;
+  };
+  /** A terrace gets its floor at once, and its low walls when the steps around it are known. */
+  const lay = (t: Terrace, done = false) => {
+    const y = terraceLevel(t, world.ground, roads);
+    if (y === null || laid?.((t.box[0] + t.box[2]) / 2, (t.box[1] + t.box[3]) / 2)) return;
+    const sheet: Sheet = { position: [], normal: [], color: [], tile: [] }, from: [number, number, number] = [t.ring[0][0], y, t.ring[0][1]];
+    // The low wall is open only where someone finds a step right behind it.
+    const [x0, z0, x1, z1] = t.box, steps = near.filter(({ box: [a, b, c, d] }) => a < x1 && c > x0 && b < z1 && d > z0).flatMap((f) => (drawn.get(f)?.stretches ?? []).map((v) => ({ v, box: f.box })));
+    const over = ([a, b, c, d]: Box, px: number, pz: number) => px >= a && px <= c && pz >= b && pz <= d;
+    // Where another terrace goes on at about this height, or higher.
+    const beyond = terraces.filter((o) => o !== t && o.box[0] < t.box[2] + 1 && o.box[2] > t.box[0] - 1 && o.box[1] < t.box[3] + 1 && o.box[3] > t.box[1] - 1 && (terraceLevel(o, world.ground, roads) ?? -Infinity) > y - WALL);
+    const walls = drawTerrace(sheet, t, y, world.ground, from, (x, z, out) => {
+      if (!done) return true;
+      const px = x + out[0] * 0.5, pz = z + out[1] * 0.5;
+      return world.ground(px, pz) > y - WALL || beyond.some((o) => over(o.box, px, pz) && within([px, pz], o.ring)) || steps.some(({ v, box }) => over(box, px, pz) && treadAt(v, px, pz) > y - WALL);
+    });
+    const old = floors.get(t);
+    if (old && JSON.stringify(old.walls) === JSON.stringify(walls)) return;
+    free(old); floors.set(t, { mesh: put(sheet, from), y, walls });
+  };
   const make = (f: Flight) => {
-    const stretches = stretchesOf(f, world.ground, room, roads), old = drawn.get(f), is = JSON.stringify(stretches.map((s) => [s.half, s.line, s.treads.length]));
+    const stretches = stretchesOf(f, world.ground, room, roads); stretches.push(...ontoOf(f, stretches, world.ground, roads));
+    const old = drawn.get(f), is = JSON.stringify(stretches.map((s) => [s.half, s.halves, s.more, s.line, s.treads.length]));
     if (old?.is === is) { old.walls = walls; return; }
     let mesh: THREE.Mesh | null = null;
     if (stretches.length) {
       const sheet: Sheet = { position: [], normal: [], color: [], tile: [] }, [ox, oz] = f.line[0], from: [number, number, number] = [ox, world.ground(ox, oz), oz];
       for (const s of stretches) drawStretch(sheet, s, f.kind, world.ground, from, tintOf(f, s), bankBy(f, s));
-      const g = new THREE.BufferGeometry();
-      for (const [name, a, n] of [["position", sheet.position, 3], ["normal", sheet.normal, 3], ["aColor", sheet.color, 3], ["aTile", sheet.tile, 3]] as const) g.setAttribute(name, new THREE.Float32BufferAttribute(a, n));
-      mesh = new THREE.Mesh(g, material); mesh.position.set(...from); mesh.renderOrder = 10; scene.add(mesh);
+      mesh = put(sheet, from);
     }
     free(old); drawn.set(f, { mesh, stretches, walls, is });
   };
@@ -407,16 +642,20 @@ export function stairsOf(scene: THREE.Scene, roads: Roads, world: World, uniform
       if (Math.hypot(x - cx, z - cz) >= 12 || contact !== walls) {
         cx = x; cz = z; walls = contact; room = look();
         near = flights.map((f) => [awayFrom(f, x, z), f] as const).filter(([d]) => d < limits.reach).sort((a, b) => a[0] - b[0]).slice(0, limits.most).map((v) => v[1]);
+        for (const t of terraces) { const here = awayFrom(t, x, z) < limits.reach, d = floors.get(t); if (here && !d) lay(t); else if (!here && d) { free(d); floors.delete(t); } }
+        again = [...floors.keys()];
         const keep = new Set(near);
         for (const [f, d] of drawn) if (!keep.has(f)) { free(d); drawn.delete(f); }
         todo = near.filter((f) => !drawn.has(f) || drawn.get(f)!.walls !== walls);
       }
       const end = performance.now() + 1;
       while (todo.length && performance.now() < end) make(todo.shift()!);
+      if (!todo.length && again.length && performance.now() < end) lay(again.pop()!, true);
     },
     /** What someone at height `y` stands on: a step, where one is higher than `base`. Steps are solid down to the map's ground, so whoever is over that ground stands on top of them, however high they are. In a tunnel below they aren't lifted. */
     floor(x: number, y: number, z: number, base: number) {
       let up = base;
+      for (const [t, d] of floors) if (d.y > up && x >= t.box[0] && x <= t.box[2] && z >= t.box[1] && z <= t.box[3] && Math.max(y, base) > world.ground(x, z) - 0.5 && within([x, z], t.ring) && (y > d.y - WALL || edgeOf([x, z], t.ring).off > 0.5)) up = d.y;
       for (const f of near) {
         const [a, b, c, d] = f.box;
         if (x < a || z < b || x > c || z > d) continue;
@@ -424,6 +663,24 @@ export function stairsOf(scene: THREE.Scene, roads: Roads, world: World, uniform
       }
       return up;
     },
-    dispose() { for (const d of drawn.values()) free(d); drawn.clear(); near = todo = []; material.dispose(); },
+    /** The wall of a terrace stops whoever stands below it, and its low wall whoever stands on it and doesn't jump over. */
+    push(p: { x: number; y: number; z: number }, radius: number) {
+      let touched = false;
+      for (const [t, d] of floors) {
+        if (p.x < t.box[0] - radius || p.x > t.box[2] + radius || p.z < t.box[1] - radius || p.z > t.box[3] + radius) continue;
+        if (p.y > d.y - WALL) {
+          // Twice, because two walls meet in a corner.
+          if (p.y < d.y + PARAPET) { const on = within([p.x, p.z], t.ring); for (let i = 0; i < 2; i++) for (const w of d.walls) touched = aside(p, w, radius, on) || touched; }
+          continue;
+        }
+        const { off, at } = edgeOf([p.x, p.z], t.ring), low = within([p.x, p.z], t.ring), by = low ? -(off + radius) : radius - off;
+        // Under the terrace, or on stairs that go up to it.
+        if (off < 1e-6 || by < -radius - 0.5 || (!low && by <= 0) || d.y - world.ground(...at) < WALL) continue;
+        p.x += ((p.x - at[0]) / off) * by; p.z += ((p.z - at[1]) / off) * by;
+        touched = true;
+      }
+      return touched;
+    },
+    dispose() { for (const d of [...drawn.values(), ...floors.values()]) free(d); drawn.clear(); floors.clear(); near = todo = []; material.dispose(); },
   };
 }

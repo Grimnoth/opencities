@@ -68,6 +68,19 @@ test("mounts the same flat pieces as the square steps and counts compact geometr
   assert.ok(materials.every(count => count() === 1));
 });
 
+test("a train tap stops at a raised road's surface, side or post, not in the space below", async t => {
+  const city = await cityOf(t), square = city.mountSquare(spot, rows, false);
+  const down = new THREE.Ray(new THREE.Vector3(75, 50, -50), new THREE.Vector3(0, -1, 0));
+  const across = (x, y) => city.behindDeck(new THREE.Ray(new THREE.Vector3(x, y, -65), new THREE.Vector3(0, 0, 1)), 30);
+  assert.equal(city.behindDeck(down, 40), true);
+  assert.equal(city.behindDeck(down, 25), false);
+  assert.equal(across(75, 19), true);
+  assert.equal(across(75, 15), false);
+  assert.equal(across(50, 15), true);
+  square.dispose();
+  assert.equal(across(75, 19), false);
+});
+
 test("plain blocks, painted parts and decks share one warmed program through the fade without padding blocks", async t => {
   const city = await cityOf(t), before = [...city.scene.children];
   const square = city.mountSquare(spot, rows, true);

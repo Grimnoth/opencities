@@ -1,0 +1,42 @@
+{
+  "w384061559": {
+    "name": "Shree janata primary school",
+    "use": "school"
+  },
+  "w438227348": {
+    "name": "Chaurjahari Municipal Office",
+    "use": "government",
+    "website": "https://www.chaurjaharimun.gov.np/"
+  },
+  "w438229169": {
+    "name": "Chaurjahari Ward 7 Office",
+    "use": "office"
+  },
+  "w456805468": {
+    "name": "Chaurjahari Ward 9 Office",
+    "use": "office"
+  },
+  "w787364821": {
+    "name": "Jajarkot Hospital",
+    "use": "hospital"
+  },
+  "w1221765667": {
+    "height": 4
+  },
+  "w1231922958": {
+    "name": "Chaurjahari Ward 8 Office",
+    "use": "office"
+  },
+  "w1239367088": {
+    "name": "Durbar Homestay & Hotel Riddhih",
+    "use": "hotel"
+  },
+  "n5545090022": {
+    "name": "Malika Bhagwati",
+    "use": "place_of_worship"
+  },
+  "n6666519639": {
+    "name": "Bijeshwori temple",
+    "use": "place_of_worship"
+  }
+}

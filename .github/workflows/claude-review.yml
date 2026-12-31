@@ -48,7 +48,6 @@ jobs:
           ONLY_CARD: ${{ inputs.card }}
           DECISION_CARDS: ${{ vars.DECISION_CARDS }} # "on" also writes a card for /dev/decisions. See docs/decision-cards.md
           SECOND_READ: ${{ vars.SECOND_READ }} # "on" lets a stronger Claude read site and map code again, from those who can merge everything. It costs more, so it is off without it
-          NAMES_READ: ${{ vars.NAMES_READ }} # "on" lets Claude read the new names of homes and shops, and leaves a doubtful one to a person. It costs about 1 or 2 cents for a new place
           RULES: ${{ vars.RULES }} # "on" tells both reads what always asks a person, and what people on /dev/queue said is fine
           GH_TOKEN: ${{ github.token }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}

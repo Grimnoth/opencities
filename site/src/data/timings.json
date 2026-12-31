@@ -1,20 +1,21 @@
 {
  "$about": [
   "How fast places open and how evenly they move on real graphics cards. Each line is one measurement; a newer one is added, never written over an older one. All values are milliseconds, the middle of `runs` visits, and `each` holds every visit where they were kept.",
-  "`open` is the time until the city shows. `freeze` is the longest stop from the start until 3.5 seconds after everything has loaded. On `mac-mini` both are from `site/scripts/speed.mjs`, which prints the computer to write down in `machines`; on `butter`, `open` is from `site/scripts/frames.mjs`. `frame` is from `site/scripts/frames.mjs` too: the time that 1 frame in 20 goes over, on the worst of its three movements, with the wait for the graphics chip.",
+  "`open` is the time until the city shows. `freeze` is the longest stop from the start until 3.5 seconds after everything has loaded. On `mac-mini` and `mac-mini-2026` both are from `site/scripts/speed.mjs`, which prints the computer to write down in `machines`; on `butter`, `open` is from `site/scripts/frames.mjs`. `frame` is from `site/scripts/frames.mjs` too: the time that 1 frame in 20 goes over, on the worst of its three movements, with the wait for the graphics chip.",
   "The lines from `butter` are the visits to main in https://github.com/andyszy/opencities-timings/blob/main/52306751798-1.json. That it is a MacBook is from its owner. It is no longer used, since December 31, 2026. `null` means that nobody wrote it down. `limits` is true where the limits in \"Speed\" in BUILDING.md apply."
  ],
  "machines": {
   "mac-mini": {"name": "Mac mini (M4)", "system": null, "browser": null, "graphics": null, "limits": true},
+  "mac-mini-2026": {"name": "Mac mini (M4), until December 30", "system": null, "browser": null, "graphics": null, "limits": true},
   "butter": {"name": "Butter, a MacBook (Apple M2)", "system": "Asahi Arch Linux", "browser": "Chromium", "graphics": "Vulkan", "limits": false}
  },
  "timings": [
-  {"place": "pl/warsaw", "metric": "open", "value": 1012, "machine": "mac-mini", "date": "2026-12-29", "commit": "399c4517769712bb6d0a40ba4217f31c9311ebd1", "runs": 9},
-  {"place": "pl/warsaw", "metric": "freeze", "value": 107, "machine": "mac-mini", "date": "2026-12-29", "commit": "399c4517769712bb6d0a40ba4217f31c9311ebd1", "runs": 9},
-  {"place": "fr/paris", "metric": "open", "value": 605, "machine": "mac-mini", "date": "2026-12-29", "commit": "399c4517769712bb6d0a40ba4217f31c9311ebd1", "runs": 9},
-  {"place": "fr/paris", "metric": "freeze", "value": 79, "machine": "mac-mini", "date": "2026-12-29", "commit": "399c4517769712bb6d0a40ba4217f31c9311ebd1", "runs": 9},
-  {"place": "gb/london", "metric": "open", "value": 757, "machine": "mac-mini", "date": "2026-12-29", "commit": "399c4517769712bb6d0a40ba4217f31c9311ebd1", "runs": 9},
-  {"place": "gb/london", "metric": "freeze", "value": 84, "machine": "mac-mini", "date": "2026-12-29", "commit": "399c4517769712bb6d0a40ba4217f31c9311ebd1", "runs": 9},
+  {"place": "pl/warsaw", "metric": "open", "value": 1012, "machine": "mac-mini-2026", "date": "2026-12-29", "commit": "399c4517769712bb6d0a40ba4217f31c9311ebd1", "runs": 9},
+  {"place": "pl/warsaw", "metric": "freeze", "value": 107, "machine": "mac-mini-2026", "date": "2026-12-29", "commit": "399c4517769712bb6d0a40ba4217f31c9311ebd1", "runs": 9},
+  {"place": "fr/paris", "metric": "open", "value": 605, "machine": "mac-mini-2026", "date": "2026-12-29", "commit": "399c4517769712bb6d0a40ba4217f31c9311ebd1", "runs": 9},
+  {"place": "fr/paris", "metric": "freeze", "value": 79, "machine": "mac-mini-2026", "date": "2026-12-29", "commit": "399c4517769712bb6d0a40ba4217f31c9311ebd1", "runs": 9},
+  {"place": "gb/london", "metric": "open", "value": 757, "machine": "mac-mini-2026", "date": "2026-12-29", "commit": "399c4517769712bb6d0a40ba4217f31c9311ebd1", "runs": 9},
+  {"place": "gb/london", "metric": "freeze", "value": 84, "machine": "mac-mini-2026", "date": "2026-12-29", "commit": "399c4517769712bb6d0a40ba4217f31c9311ebd1", "runs": 9},
   {"place": "fr/paris", "metric": "open", "value": 365.5, "machine": "butter", "date": "2026-12-28", "commit": "95a53f47fc5cc553ee066811b7504dc994ee7613", "runs": 14, "each": [373, 366, 364, 371, 365, 361, 374, 352, 370, 369, 358, 347, 1615, 357]},
   {"place": "fr/paris", "metric": "frame", "value": 39.5, "machine": "butter", "date": "2026-12-28", "commit": "95a53f47fc5cc553ee066811b7504dc994ee7613", "runs": 14, "each": [39.3, 39.6, 39.5, 39.2, 39.1, 39.2, 112.5, 39.3, 39.6, 113.3, 39.3, 112.8, 39.6, 112.7]},
   {"place": "gb/london", "metric": "open", "value": 441.0, "machine": "butter", "date": "2026-12-28", "commit": "95a53f47fc5cc553ee066811b7504dc994ee7613", "runs": 14, "each": [1979, 1989, 436, 430, 460, 441, 441, 436, 1993, 432, 442, 454, 437, 434]},

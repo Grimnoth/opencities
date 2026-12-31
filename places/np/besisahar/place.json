@@ -1,0 +1,153 @@
+{
+  "id": "np/besisahar",
+  "name": "Besisahar",
+  "region": "Gandaki Province",
+  "country": "Nepal",
+  "names": {
+    "zh": {
+      "name": "貝西沙爾",
+      "region": "甘达基省"
+    },
+    "es": {
+      "name": "Besisahar",
+      "region": "Provincia de Gandaki"
+    },
+    "fr": {
+      "name": "Besisahar",
+      "region": "Gandaki"
+    },
+    "ja": {
+      "name": "ベシサハル",
+      "region": "ガンダキ州"
+    },
+    "de": {
+      "name": "Besisahar",
+      "region": "Provinz Gandaki"
+    },
+    "pt": {
+      "name": "Besisahar",
+      "region": "Gandaki Pradesh"
+    },
+    "it": {
+      "name": "Besisahar",
+      "region": "Gandaki Pradesh"
+    },
+    "ko": {
+      "name": "Besisahar",
+      "region": "간다키주"
+    },
+    "hi": {
+      "name": "Besisahar",
+      "region": "गण्डकी प्रदेश"
+    },
+    "pl": {
+      "name": "Besisahar",
+      "region": "Prowincja 4"
+    },
+    "ru": {
+      "name": "Besisahar",
+      "region": "Гандаки-Прадеш"
+    },
+    "he": {
+      "name": "Besisahar"
+    },
+    "fi": {
+      "name": "Besisahar"
+    },
+    "ar": {
+      "name": "Besisahar"
+    },
+    "id": {
+      "name": "Besisahar"
+    },
+    "tr": {
+      "name": "Besisahar",
+      "region": "Gandaki"
+    },
+    "vi": {
+      "name": "Besisahar"
+    },
+    "ne": {
+      "name": "बेसीसहर",
+      "region": "गण्डकी प्रदेश"
+    },
+    "th": {
+      "name": "Besisahar"
+    }
+  },
+  "kind": "city",
+  "center": [
+    28.23132,
+    84.37614
+  ],
+  "reach": 2300,
+  "population": 15442,
+  "populationSource": "https://www.openstreetmap.org/node/293621413",
+  "qualifies": "Besisahar has about 15,442 people.",
+  "osm": "node/293621413",
+  "wikidata": "Q829880",
+  "style": "nepal",
+  "maintainers": [
+    "meravi"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 4190,
+    "drawn": 4190,
+    "recorded": 0,
+    "floors": 438,
+    "guessed": 3752,
+    "sections": 3,
+    "bridges": 1,
+    "trees": 44779,
+    "mappedTrees": 2
+  },
+  "relief": 756,
+  "built": "2026-12-31",
+  "added": "2026-12-31",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "view": {
+    "at": [
+      28.23132,
+      84.37614
+    ],
+    "facing": 35,
+    "distance": 600,
+    "rise": 0.35
+  },
+  "landmarks": [
+    {
+      "id": "w336401556",
+      "name": "Besishahar Drinking Water Office"
+    },
+    {
+      "id": "w336388284",
+      "name": "Laxmi Narayan Public Library"
+    },
+    {
+      "id": "w340395015",
+      "name": "Bensi Shahar Municipality"
+    },
+    {
+      "id": "w340778897",
+      "name": "District Administrative Office"
+    },
+    {
+      "id": "w307260027",
+      "name": "Earthly Paradise English Boarding School"
+    }
+  ]
+}

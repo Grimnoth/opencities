@@ -1,12 +1,12 @@
 import { Suspense } from "react";
 import { Footer } from "@/components/header";
-import { Asking, DevHeader, Down } from "@/components/dev";
+import { Asking, DevHeader, Down, Later } from "@/components/dev";
 import { MergeQueue } from "@/components/merge-queue";
 import { T } from "@/components/text";
 import { recorded, recordedTrains, trainsKept } from "@/lib/decided";
 import { queue } from "@/lib/dev";
 import { devMeta } from "@/lib/meta";
-import { soon } from "@/lib/soon";
+import { soon, within } from "@/lib/soon";
 
 // The merge trains: the one that checks now in each lane, what comes next, what is stuck and why, and what landed.
 // Only the project's own pages link here, and search engines are asked to leave it alone. It shows only what GitHub shows anyone.
@@ -17,12 +17,12 @@ export const dynamic = "force-dynamic";
 async function ask() {
   const warn = (e: Error) => (console.warn(`/dev/merge-queue: ${e.message}`), null), kept = await recorded().catch(warn), token = !!process.env.GITHUB_TOKEN;
   // The lists still help while the trains can't be read, so each fails on its own.
-  const [q, now] = kept ? [{ ...kept.queue, pulls: kept.items }, await recordedTrains().catch(warn)] : token ? await Promise.all([queue().catch(warn), trainsKept().catch(warn)]) : [null, null];
+  const [q, now] = kept ? [{ ...kept.queue, pulls: kept.items }, await recordedTrains().catch(warn)] : token ? await Promise.all([within(queue()).catch(warn), within(trainsKept()).catch(warn)]) : [null, null];
   return { q, now, token };
 }
 async function Lanes({ asked }: { asked: ReturnType<typeof ask> }) {
   const { q, now, token } = await asked;
-  return q ? <MergeQueue q={q} first={now} /> : <Down k={token ? "dev.down" : "dev.token"} />;
+  return q ? <MergeQueue q={q} first={now} /> : token ? <Later /> : <Down k="dev.token" />;
 }
 
 export default async function Merges() {

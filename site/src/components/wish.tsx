@@ -3,11 +3,12 @@ import { type FormEvent, useEffect, useId, useState } from "react";
 import { buildersOf } from "@/lib/cities";
 import type { Claim } from "@/lib/claims";
 import { type City, lookUp, nameOf, WISHES } from "@/lib/world";
+import { titled } from "@/lib/results";
 import { useText } from "./text";
 
 /** "Add Lisbon to the map", with two ways: build it, or put it on the wish list and get one email on the day it is here. The wish list shows only for a city that the list of the world's cities knows. Without `onBuild`, somebody is building the city already. */
 export function AddCity({ name, onBuild, className = "" }: { name: string; onBuild?: (name: string) => void; className?: string }) {
-  const { t, language } = useText(), id = useId(), typed = name.trim(), title = typed.replace(/(^|\s)\p{Ll}/gu, (c) => c.toUpperCase()), asked = `${language}|${typed}`, [found, setFound] = useState<{ asked: string; cities: City[] }>({ asked: "", cities: [] }), [openFor, setOpenFor] = useState("");
+  const { t, language } = useText(), id = useId(), typed = name.trim(), title = titled(typed), asked = `${language}|${typed}`, [found, setFound] = useState<{ asked: string; cities: City[] }>({ asked: "", cities: [] }), [openFor, setOpenFor] = useState("");
   useEffect(() => {
     if (!WISHES) return;
     let here = true;

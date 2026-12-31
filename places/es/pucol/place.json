@@ -1,0 +1,221 @@
+{
+  "id": "es/pucol",
+  "name": "Puçol",
+  "region": "Valencian Community",
+  "country": "Spain",
+  "kind": "city",
+  "center": [
+    39.60484,
+    -0.31871
+  ],
+  "reach": 5350,
+  "population": 21685,
+  "populationSource": "https://www.openstreetmap.org/relation/346558",
+  "qualifies": "Puçol has about 21,685 people.",
+  "osm": "relation/346558",
+  "wikidata": "Q23028",
+  "style": "pucol",
+  "maintainers": [
+    "arielelkin"
+  ],
+  "photos": null,
+  "most": 44200,
+  "counts": {
+    "mapped": 5385,
+    "drawn": 18832,
+    "recorded": 1062,
+    "floors": 15944,
+    "guessed": 1826,
+    "sections": 6562,
+    "bridges": 158,
+    "trees": 60621,
+    "mappedTrees": 621,
+    "canopy": 272739
+  },
+  "relief": 269,
+  "built": "2026-12-30",
+  "added": "2026-12-30",
+  "sources": [
+    {
+      "name": "Obra derivada de PNOA-LiDAR MDSn Edificaciones 2009, CC BY 4.0 scne.es",
+      "license": "CC BY 4.0",
+      "url": "https://pnoa.ign.es/pnoa-lidar/modelo-digital-de-superficie-normalizado",
+      "used": "Median interior building heights from the 2.5 m grid where newer measurements were unavailable"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks. Mapped field and orchard outlines"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights along the water"
+    },
+    {
+      "name": "Instituto Geográfico Nacional, PNOA-LiDAR, CC BY 4.0 scne.es, through Mapterhorn",
+      "license": "CC BY 4.0",
+      "url": "https://centrodedescargas.cnig.es/CentroDescargas/",
+      "used": "Ground heights on land"
+    },
+    {
+      "name": "Instituto Geográfico Nacional, CC BY 4.0 ign.es, through the Overture Maps Foundation",
+      "license": "CC BY 4.0",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Buildings that OpenStreetMap doesn't have, and their floors"
+    },
+    {
+      "name": "Contains modified Copernicus Sentinel data 2026; ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.org/en/data-access",
+      "used": "Where the ground is green and trees stand, and where there is farmland. Existing satellite-based field shades used to check mapped farmland"
+    },
+    {
+      "name": "Obra derivada de MDS05 IGN, CC BY 4.0 scne.es",
+      "license": "CC BY 4.0",
+      "url": "https://wcs-mds.idee.es/mds?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=mds05&CRS=EPSG:25830&BBOX=725850,4385930,726350,4386230&WIDTH=100&HEIGHT=60&FORMAT=application/asc",
+      "used": "CV-32 road deck over the A-7"
+    },
+    {
+      "name": "Dirección General del Catastro, INSPIRE Buildings",
+      "license": "CC BY 4.0",
+      "url": "https://ovc.catastro.meh.es/INSPIRE/wfsBU.aspx?service=WFS&request=GetCapabilities",
+      "used": "Checks of survey heights and additional above-ground floor counts and roof subdivisions"
+    },
+    {
+      "name": "Obra derivada de LiDAR-PNOA-cob3 2022-2025 CC BY 4.0 scne.es",
+      "license": "CC BY 4.0",
+      "url": "https://centrodedescargas.cnig.es/CentroDescargas/catalogo.do?Serie=LIDA3",
+      "used": "2023 roof heights above local ground and checks of earlier measurements. Local canopy height estimates from 2023 vegetation and ground returns. 2023 vegetation, ground and building checks on mapped fields and orchards. Local ground corrections beneath industrial roofs"
+    },
+    {
+      "name": "Obra derivada de LiDAR-PNOA-cob2 2015-2021, CC BY 4.0 scne.es",
+      "license": "CC BY 4.0",
+      "url": "https://centrodedescargas.cnig.es/CentroDescargas/catalogo.do?Serie=LIDA2",
+      "used": "2015 roof cross-checks only from CNIG and the Flai Open LiDAR Hub mirror"
+    },
+    {
+      "name": "Obra derivada de PNOA 2015, CC BY 4.0 scne.es",
+      "license": "CC BY 4.0",
+      "url": "https://www.ign.es/wms/pnoa-historico?SERVICE=WMS&REQUEST=GetCapabilities",
+      "used": "Check of pool outlines."
+    },
+    {
+      "name": "Obra derivada de PNOA Máxima Actualidad, CC BY 4.0 scne.es",
+      "license": "CC BY 4.0",
+      "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&REQUEST=GetCapabilities",
+      "used": "Outdoor pool rims and check for exposed water."
+    },
+    {
+      "name": "Generalitat Valenciana, Institut Cartogràfic Valencià, Serie ODCV05, 2025",
+      "license": "CC BY 4.0",
+      "url": "https://terramapas.icv.gva.es/0202_2025PVAL0015?SERVICE=WMS&REQUEST=GetCapabilities",
+      "used": "Check of pool outlines."
+    }
+  ],
+  "names": {
+    "zh": {
+      "name": "Puçol",
+      "region": "Comunitat Valenciana"
+    },
+    "es": {
+      "name": "Puzol",
+      "region": "Comunidad Valenciana"
+    },
+    "fr": {
+      "name": "Puçol",
+      "region": "Communauté Valencienne"
+    },
+    "ja": {
+      "name": "Puçol",
+      "region": "バレンシア州"
+    },
+    "de": {
+      "name": "Puçol",
+      "region": "Valencianische Gemeinschaft"
+    },
+    "pt": {
+      "name": "Puçol",
+      "region": "Comunidade Valenciana"
+    },
+    "it": {
+      "name": "Puçol",
+      "region": "Comunità Valenzana"
+    },
+    "ko": {
+      "name": "Puçol",
+      "region": "Comunitat Valenciana"
+    },
+    "hi": {
+      "name": "Puçol",
+      "region": "Comunitat Valenciana"
+    },
+    "pl": {
+      "name": "Puçol",
+      "region": "Wspólnota Walencka"
+    },
+    "ru": {
+      "name": "Puçol",
+      "region": "Валенсия"
+    },
+    "he": {
+      "name": "Puçol",
+      "region": "Comunitat Valenciana"
+    },
+    "fi": {
+      "name": "Puçol",
+      "region": "Comunitat Valenciana"
+    },
+    "ar": {
+      "name": "Puçol",
+      "region": "منطقة بلنسية"
+    },
+    "id": {
+      "name": "Puçol",
+      "region": "Comunitat Valenciana"
+    },
+    "tr": {
+      "name": "Puçol",
+      "region": "Comunitat Valenciana"
+    },
+    "vi": {
+      "name": "Puçol",
+      "region": "Comunitat Valenciana"
+    },
+    "ne": {
+      "name": "Puçol",
+      "region": "Comunitat Valenciana"
+    },
+    "th": {
+      "name": "Puçol",
+      "region": "Comunitat Valenciana"
+    }
+  },
+  "landmarks": [
+    {"id":"w77707767","name":"Església dels Sants Joans","wikidata":"Q21856357","names":{"es":"Iglesia de los Santos Juanes"}},
+    {"id":"w1175419894","name":"la Torreta"},
+    {"id":"w23320647","name":"Monestir del Puig de Santa Maria","wikidata":"Q528487","names":{"es":"Monasterio de Santa María del Puig","pt":"Mosteiro de Santa Maria, El Puig"}},
+    {"id":"w1201528742","name":"Església de Sant Antoni Abat","wikidata":"Q5909915","names":{"es":"Iglesia de San Antonio Abad","hi":"सेंट एंथनी द ग्रेट चर्च"}},
+    {"id":"w667868474","name":"Parròquia de Sant Josep","wikidata":"Q21856356","names":{"es":"Iglesia de San José"}}
+  ],
+  "view": {
+    "at": [
+      39.616158,
+      -0.300472
+    ],
+    "facing": 325,
+    "distance": 650,
+    "rise": 0.5
+  },
+  "walk": {
+    "at": [
+      39.616347,
+      -0.300854
+    ],
+    "facing": 123
+  },
+  "heights": "PNOA laser surveys provide heights for 1061 buildings (860 from 2023, 201 from 2009). Catastro supplies 14 additional floor counts. Other heights use mapped values, floors or estimates. Older surveys may predate construction.",
+  "private": ["r19870871","r9983193","w1017621931","w1017621938","w1036629435","w1037961817","w1038252601","w1038252604","w1038252608","w1038252609","w1038252617","w1038252620","w1038252626","w1071596432","w1120985502","w1134646159","w1171197254","w1172027684","w1173178723","w1177794099","w1181703060","w1182261521","w1276780719","w1276780720","w1346226805","w1528009887","w1528009889","w155242238","w1597527981","w1597527982","w163036535","w662616497","w662616498","w662616499","w662616500","w662616501","w662618416","w680745699","w699273014","w699273024","w699274889","w699278265","w699475968","w699475969","w699475970","w699475971","w699475972","w699482108","w699482114","w699482125","w699482131","w702230389","w702230394","w702260874","w702260875","w702536612","w702536613","w702536614","w702536615","w702536616","w702536617","w702536618","w702536619","w702536620","w702536621","w704182472","w709885448","w709885450","w709885452","w709885453","w720424465","w724803353","w724803354","w724803355","w724803552","w741106386","w741639715","w741642101","w741651525","w77614927","w815613985","w88761586","w940481542","w996455006"]
+}

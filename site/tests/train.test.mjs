@@ -351,6 +351,20 @@ test("after a failure the others go first, then the suspects by halves until one
   assert.deepEqual([none, out.get(2)], [[], "its checks failed twice when it was alone"]);
   assert.deepEqual(next([2]), [2], "a new version starts again");
 });
+test("once one of a failed train has gone, the others go with everybody again, and only once for each failure", () => {
+  const h = [was("failed", 1, 2, 3, 4)];
+  assert.deepEqual(next([1, 2, 3, 4], ...h), [1, 2]);
+  // Number 1 got a new commit, or nobody has cleared it any more.
+  assert.deepEqual(next([2, 3, 4, 5], ...h), [2, 3, 4, 5]);
+  // It wasn't the cause, so the search by halves starts again.
+  assert.deepEqual(next([2, 3, 4, 5], was("failed", 2, 3, 4, 5), ...h), [2, 3]);
+  // One that has landed passed before, so it says nothing about the others.
+  assert.deepEqual(next([2, 3, 4], was("passed", 1), ...h), [2, 3]);
+  // A push to one that was on its way stops a train, and the others don't pay for it.
+  assert.deepEqual(next([2, 3, 4], was("unclear", 1, 2, 3, 4)), [2, 3, 4]);
+  // One that fails alone twice still stays out.
+  assert.deepEqual(next([2], was("failed", 2), was("failed", 2), was("failed", 1, 2)), []);
+});
 test("no clear answer is no pass, and never a failure", () => {
   assert.deepEqual(next([1, 2], was("unclear", 1, 2)), [1]);
   assert.deepEqual(next([1], was("unclear", 1), was("unclear", 1)), [1]);
@@ -746,6 +760,20 @@ test("a join whose program failed or was stopped halfway never counts, and never
   assert.equal(joinOf({ code: 2, said: "a\n" }), "a\n");
   for (const m of [{ code: 255, said: "" }, { code: 255, said: "a\n" }, { code: 128, said: "a\n" }, { code: null, said: "a\n" }, { said: "" }, { code: 0, said: "" }, { code: 1, said: "a\nhal" }]) assert.equal(joinOf(m), null, JSON.stringify(m));
 });
+test("joining and comparing never bring the whole project into a copy without its files", () => repo(async ({ far, here, make, pull, onMain }) => {
+  const list = (...own) => ["export const LIST = {", ...own, "};", ""].join("\n"), many = Object.fromEntries(Array.from({ length: 30 }, (_, i) => [`places/x/p${i}`, `${i}\n`]));
+  const start = onMain({ ...many, "a.mjs": list(), "b.md": "1\n\n2\n\n3\n" }), edit = pull(2, { "b.md": "1\n\n2\n\n4\n" }, start);
+  pull(1, { "a.mjs": list("  one: 1,") }, start);
+  const main = onMain({ "a.mjs": list("  two: 2,"), "b.md": "0\n\n2\n\n3\n" });
+  git(far, "config", "uploadpack.allowFilter", "true"); git(far, "config", "uploadpack.allowAnySHA1InWant", "true");
+  const lean = join(here, "../lean"); git(make, "clone", "-q", "--filter=blob:none", "--no-checkout", `file://${far}`, lean);
+  // A file of the project that neither side touches must still be missing afterwards.
+  const missing = () => git(lean, "rev-list", "--objects", "--missing=print", start).split("\n").filter((l) => l.startsWith("?")).length, before = missing();
+  const joined = await joinsAs(lean, main, 1);
+  assert.deepEqual(joined.changed.map((c) => c.path), ["a.mjs"]); assert.equal(joined.tree, (await joinsAs(here, main, 1)).tree);
+  await joinsAs(lean, main, 2); assert.deepEqual([...await stillRead(lean, start, main, edit.sha, ["b.md"])], ["b.md"]);
+  assert.ok(before >= 30 && missing() >= 30, `${before} files were missing before, and ${missing()} after`);
+}));
 test("both sides are kept only where both added something of their own", () => {
   const m = (c) => c.repeat(60), said = (ours, base, theirs) => [`top`, `${m("<")} a`, ...ours, `${m("|")} b`, ...base, m("="), ...theirs, `${m(">")} c`, "end", ""].join("\n");
   assert.equal(bothAdded(said(["  be: B,"], [], ["  // Florence.", "  it: F,"])), "top\n  be: B,\n  // Florence.\n  it: F,\nend\n");

@@ -1,0 +1,74 @@
+{
+  "source": "OpenStreetMap contributors",
+  "license": "ODbL",
+  "read": "2026-12-30",
+  "timeZone": "Asia/Kathmandu",
+  "raised": {},
+  "buried": [],
+  "shops": [
+    {
+      "id": "n4746785827",
+      "name": "Mukti General Store",
+      "kind": "convenience",
+      "at": [
+        28.20767,
+        81.34303
+      ]
+    },
+    {
+      "id": "n7376319596",
+      "name": "K.C Bakery and cafe",
+      "kind": "bakery",
+      "at": [
+        28.20588,
+        81.34528
+      ],
+      "address": "Khanepani road"
+    },
+    {
+      "id": "n9794638644",
+      "name": "सोना मेडिकल हल",
+      "kind": "pharmacy",
+      "at": [
+        28.20343,
+        81.34483
+      ]
+    },
+    {
+      "id": "n9794638646",
+      "name": "शिव मेडिकल स्टोर",
+      "kind": "pharmacy",
+      "at": [
+        28.21364,
+        81.33774
+      ]
+    },
+    {
+      "id": "w481157230",
+      "name": "Gulariya Bus Ticket Counter",
+      "kind": "ticket",
+      "at": [
+        28.20537,
+        81.34131
+      ]
+    },
+    {
+      "id": "w481786091",
+      "name": "Atit and Ashis restaurant",
+      "kind": "restaurant",
+      "at": [
+        28.20791,
+        81.34255
+      ]
+    },
+    {
+      "id": "w481786140",
+      "name": "Prabhu Bank",
+      "kind": "bank",
+      "at": [
+        28.20724,
+        81.34342
+      ]
+    }
+  ]
+}

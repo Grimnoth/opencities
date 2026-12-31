@@ -1,0 +1,23 @@
+{
+  "w506465161": {
+    "name": "Tourist House"
+  },
+  "n5765697038": {
+    "name": "Siddhakali Mandir",
+    "use": "place_of_worship"
+  },
+  "w1380063762": {
+    "name": "Bhojpur Rangashala"
+  },
+  "w905791429": {
+    "name": "Bhojpur Municipality",
+    "use": "government"
+  },
+  "n2864061484": {
+    "name": "Bhojpur Khukuri Udyog"
+  },
+  "w524657068": {
+    "name": "Bhojpur Airport",
+    "wikidata": "Q619837"
+  }
+}

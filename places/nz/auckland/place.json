@@ -1,0 +1,197 @@
+{
+  "id": "nz/auckland",
+  "name": "Auckland",
+  "region": "Auckland",
+  "country": "New Zealand",
+  "names": {
+    "zh": {
+      "name": "奥克兰",
+      "region": "奥克兰"
+    },
+    "es": {
+      "name": "Auckland",
+      "region": "Auckland"
+    },
+    "fr": {
+      "name": "Auckland",
+      "region": "Auckland"
+    },
+    "ja": {
+      "name": "オークランド",
+      "region": "オークランド"
+    },
+    "de": {
+      "name": "Auckland",
+      "region": "Auckland"
+    },
+    "pt": {
+      "name": "Auckland",
+      "region": "Auckland"
+    },
+    "it": {
+      "name": "Auckland",
+      "region": "Auckland"
+    },
+    "ko": {
+      "name": "오클랜드",
+      "region": "오클랜드"
+    },
+    "hi": {
+      "name": "ऑक्लैण्ड",
+      "region": "ऑक्लैण्ड"
+    },
+    "pl": {
+      "name": "Auckland",
+      "region": "Auckland"
+    },
+    "ru": {
+      "name": "Окленд",
+      "region": "Окленд"
+    },
+    "he": {
+      "name": "אוקלנד",
+      "region": "אוקלנד"
+    },
+    "fi": {
+      "name": "Auckland",
+      "region": "Auckland"
+    },
+    "ar": {
+      "name": "أوكلاند",
+      "region": "أوكلاند"
+    },
+    "id": {
+      "name": "Auckland",
+      "region": "Auckland"
+    },
+    "tr": {
+      "name": "Auckland",
+      "region": "Auckland"
+    },
+    "vi": {
+      "name": "Auckland",
+      "region": "Auckland"
+    },
+    "ne": {
+      "name": "Auckland",
+      "region": "Auckland"
+    },
+    "th": {
+      "name": "ออกแลนด์",
+      "region": "ออกแลนด์"
+    }
+  },
+  "kind": "city",
+  "center": [
+    -36.85,
+    174.772
+  ],
+  "reach": 4000,
+  "population": 1463000,
+  "populationSource": "https://www.openstreetmap.org/node/292806332",
+  "qualifies": "Auckland has about 1,463,000 people.",
+  "osm": "node/292806332",
+  "wikidata": "Q37100",
+  "style": "auckland",
+  "maintainers": [
+    "trxphxle"
+  ],
+  "photos": [
+    800,
+    1840,
+    4200
+  ],
+  "most": 44200,
+  "counts": {
+    "mapped": 45415,
+    "drawn": 44200,
+    "recorded": 43742,
+    "floors": 7,
+    "guessed": 451,
+    "sections": 16272,
+    "bridges": 428,
+    "trees": 55493,
+    "mappedTrees": 55509,
+    "joined": 1215,
+    "blocks": 660
+  },
+  "relief": 92,
+  "built": "2026-12-31",
+  "added": "2026-12-30",
+  "view": {
+    "at": [
+      -36.8475,
+      174.764
+    ],
+    "facing": 45,
+    "distance": 1150,
+    "rise": 0.2
+  },
+  "walk": {
+    "at": [
+      -36.85905,
+      174.77782
+    ],
+    "facing": 180
+  },
+  "landmarks": [
+    {"id":"r19745928","name":"Sky Tower","wikidata":"Q722125","facing":330,"names":{"zh":"天空塔","es":"Sky Tower","fr":"Sky Tower","ja":"スカイタワー","de":"Sky Tower","pt":"Sky Tower","it":"Sky Tower","ko":"스카이 타워","hi":"स्काई टावर","pl":"Sky Tower","ru":"Скай Тауэр","he":"מגדל סקיי","fi":"Sky Tower","ar":"برج السماء","id":"Sky Tower","tr":"Sky Tower"}},
+    {"id":"w23906678","name":"Auckland War Memorial Museum","wikidata":"Q758657","names":{"zh":"奥克兰战争纪念博物馆","fr":"Musée du mémorial de guerre d'Auckland","ja":"オークランド戦争祈念博物館","de":"Auckland War Memorial Museum","pt":"Museu Memorial de Guerra de Auckland","it":"Auckland War Memorial Museum","ko":"오클랜드 전쟁 기념박물관","ru":"Оклендский военно-исторический музей","he":"מוזיאון המלחמה לזכר הנופלים באוקלנד","ar":"متحف أوكلاند التذكاري للحرب","tr":"Auckland Savaş Anıtı Müzesi"},"facing":200},
+    {"id":"w302049182","name":"Auckland Harbour Bridge","wikidata":"Q758638","names":{"zh":"奧克蘭海灣大橋","es":"Puente del Puerto de Auckland","fr":"Auckland Harbour Bridge","ja":"オークランド ハーバーブリッジ","de":"Auckland Harbour Bridge","pt":"Ponte do Porto de Auckland","it":"Ponte del Porto di Auckland","ko":"오클랜드 하버 브리지","ar":"جسر مرفأ أوكلاند","id":"Jembatan Pelabuhan Auckland","vi":"Cầu Cảng Auckland"}},
+    {"id":"w23904427","name":"Ferry Building","wikidata":"Q4819518","names":{"es":"Terminal de Ferry de Auckland","ja":"フェリービルディング","it":"Stazione marittima di Auckland","ko":"다운타운 페리 터미널","hi":"डाउनटाउन फेरी टर्मिनल"}},
+    {"id":"n578365575","name":"Maungawhau / Mount Eden","wikidata":"Q19875408","facing":10,"shape":[{"ends":[[-36.878073,174.764232],[-36.878073,174.764681]],"width":40,"low":170,"high":196},{"ends":[[-36.874854,174.7642],[-36.874854,174.765323]],"width":100,"low":128,"high":163},{"ends":[[-36.874854,174.765323],[-36.874854,174.766446]],"width":100,"low":119,"high":160},{"ends":[[-36.875753,174.763077],[-36.875753,174.7642]],"width":100,"low":118,"high":162},{"ends":[[-36.875753,174.7642],[-36.875753,174.765323]],"width":100,"low":145,"high":171},{"ends":[[-36.875753,174.765323],[-36.875753,174.766446]],"width":100,"low":106,"high":166},{"ends":[[-36.876651,174.761954],[-36.876651,174.763077]],"width":100,"low":97,"high":178},{"ends":[[-36.876651,174.763077],[-36.876651,174.7642]],"width":100,"low":128,"high":181},{"ends":[[-36.876651,174.7642],[-36.876651,174.765323]],"width":100,"low":145,"high":181},{"ends":[[-36.876651,174.765323],[-36.876651,174.766446]],"width":100,"low":105,"high":178},{"ends":[[-36.877549,174.761954],[-36.877549,174.763077]],"width":100,"low":101,"high":184},{"ends":[[-36.877549,174.763077],[-36.877549,174.7642]],"width":100,"low":145,"high":193},{"ends":[[-36.877549,174.7642],[-36.877549,174.765323]],"width":100,"low":142,"high":194},{"ends":[[-36.877549,174.765323],[-36.877549,174.766446]],"width":100,"low":133,"high":189},{"ends":[[-36.878447,174.761954],[-36.878447,174.763077]],"width":100,"low":99,"high":166},{"ends":[[-36.878447,174.763077],[-36.878447,174.7642]],"width":100,"low":122,"high":193},{"ends":[[-36.878447,174.7642],[-36.878447,174.765323]],"width":100,"low":135,"high":196},{"ends":[[-36.878447,174.765323],[-36.878447,174.766446]],"width":100,"low":101,"high":185},{"ends":[[-36.879346,174.763077],[-36.879346,174.7642]],"width":100,"low":95,"high":155},{"ends":[[-36.879346,174.7642],[-36.879346,174.765323]],"width":100,"low":88,"high":155}],"names":{"zh":"芒格豪","fr":"Mount Eden","ja":"エデン山","de":"Mount Eden","ko":"마운트 에덴","hi":"मौंगावहाउ / माउंट ईडन"}}
+  ],
+  "private": [
+    "w339843048",
+    "w339843159",
+    "w339844399",
+    "w339844507",
+    "w341733161",
+    "w396116728",
+    "w515160790",
+    "w610905583",
+    "w611654533",
+    "w611654541",
+    "w906342452",
+    "w943425813",
+    "w988444553"
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "The mountains beyond the map"
+    },
+    {
+      "name": "Toitū Te Whenua LINZ, Auckland Part 1 LiDAR 1 m (2024), by Woolpert and Regional Software Holdings Limited, edited by OpenCities",
+      "license": "CC BY 4.0",
+      "url": "https://github.com/linz/elevation",
+      "used": "Bare ground, and heights of bridges"
+    },
+    {
+      "name": "Toitū Te Whenua LINZ, Auckland Part 1 LiDAR 1 m (2024), by Woolpert and Regional Software Holdings Limited, edited by OpenCities",
+      "license": "CC BY 4.0",
+      "url": "https://github.com/linz/elevation",
+      "used": "Heights and shapes of roofs"
+    },
+    {
+      "name": "Toitū Te Whenua LINZ, Auckland Part 1 LiDAR 1 m (2024), by Woolpert and Regional Software Holdings Limited, edited by OpenCities",
+      "license": "CC BY 4.0",
+      "url": "https://github.com/linz/elevation",
+      "used": "Positions and heights of trees"
+    },
+    {
+      "name": "Auckland Council and Toitū Te Whenua LINZ, Auckland 0.075 m Urban Aerial Photos (2024-2025), by Aerial Surveys, with the country beyond from the LINZ 10 m Satellite Imagery (2024-2025), edited by OpenCities",
+      "license": "CC BY 4.0",
+      "url": "https://github.com/linz/imagery",
+      "used": "Aerial photos"
+    }
+  ]
+}

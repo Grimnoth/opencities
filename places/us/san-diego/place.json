@@ -149,6 +149,9 @@
     {"id":"w1538967145","name":"San Diego–Coronado Bridge","wikidata":"Q2062395","names":{"zh":"圣迭戈－科罗纳多大桥","es":"Puente del Coronado","fr":"San Diego-Coronado Bridge","de":"San Diego Coronado Bay Bridge","it":"San Diego-Coronado Bridge","he":"גשר סן דייגו-קורונדו","fi":"San Diego–Coronado Bridge","ar":"جسر كورونادو"}}
   ],
   "private": ["w615918882", "w642433088", "w675098449", "w675098877", "w875994321"],
+  "famousTrees": [
+    {"species": "Phoenix dactylifera", "streets": ["West Broadway"], "rows": true, "apart": 9, "tall": 14, "source": "https://sandiegoreader.com/news/2015/may/05/stringers-palms-win-hands-down", "checked": "2026-12-30"}
+  ],
   "sources": [
     {
       "name": "OpenStreetMap contributors",

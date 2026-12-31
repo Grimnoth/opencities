@@ -1,0 +1,20 @@
+{"source":"OpenStreetMap contributors","license":"ODbL","read":"2026-12-31","style":"generic",
+"names":[
+["Mahakali Highway"],
+["ugratara Temple Road"],
+["Rikhola Marg"],
+["Khalanga Road"],
+["Bagarkot Road"]
+],
+"nodes":[
+2587269748,
+3412209455,
+4158255265,
+7859994644
+],
+"corners":[
+[29.328742,80.603719,0,1.8,1,139.9],
+[29.298764,80.588769,0,169.1,2,55.4],
+[29.297637,80.589329,3,88.4,0,125.9],
+[29.296754,80.590910,4,115.8,0,143.1]
+]}

@@ -3,7 +3,7 @@ import type { Item } from "./decisions.ts";
 import { conflicts, REQUIRED, TRAINS, type QueuePull } from "./queue.ts";
 
 // "Don't ask me again" on /dev/approvals-queue: which kinds of pull requests land by themselves. scripts/kinds.mjs has the rules, and the merge trains use the same ones. /api/rules reads and changes them.
-// All of it is off until opencities.dev has the variable RULES set to "on". Until then the page only shows, to people who are signed in, what each choice would let in. The trains have a variable of their own on GitHub.
+// The choices count for the trains while the repository variable RULES is "on" at GitHub. This site can't read that one.
 
 export { CHOICES, FIXED, type Choice, type Kind, type Rules, type TakenBack };
 /** What /api/rules says to anybody. `everything` are the lowercase names of those who can merge everything, whose own code may land by itself. Without `secondRead` code always asks, because nothing gives it the second read that it needs. `off` says that nothing of it is in effect. */

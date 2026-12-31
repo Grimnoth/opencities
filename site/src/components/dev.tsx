@@ -1,5 +1,6 @@
 "use client";
-import { useEffect, useRef } from "react";
+import { useRouter } from "next/navigation";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Header } from "@/components/header";
 import { T, useText } from "@/components/text";
 import { addressIn, DEV, localeOf, type Language } from "@/lib/language";
@@ -50,6 +51,13 @@ export function DevPages() {
 }
 
 export function Down({ k }: { k: "dev.down" | "dev.token" }) { return <p className="rounded-xl border border-line bg-surface p-5"><T k={k} /></p>; }
+/** GitHub took too long for this page. /api/queue may wait longer and keeps what it finds for the page, so it is asked once by itself, and again whenever somebody presses the button. */
+export function Later() {
+  const { t } = useText(), router = useRouter(), [busy, setBusy] = useState(true);
+  const again = useCallback(async () => { setBusy(true); try { if ((await fetch("/api/queue", { cache: "no-store" })).ok) router.refresh(); } catch {} setBusy(false); }, [router]);
+  useEffect(() => { void again(); }, [again]);
+  return <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line bg-surface p-5"><p><T k="dev.down" /></p><button type="button" disabled={busy} onClick={again} className="min-h-11 rounded-lg border border-line px-4 text-base font-medium disabled:text-muted">{t(busy ? "walk.loading" : "dev.toast.again")}</button></div>;
+}
 
 /** While the server asks GitHub. */
 export function Asking() { return <p role="status" className="rounded-xl border border-line bg-surface p-5 text-muted"><T k="walk.loading" /></p>; }

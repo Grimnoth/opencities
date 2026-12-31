@@ -1,0 +1,153 @@
+{
+  "id": "tr/ankara",
+  "name": "Ankara",
+  "region": "Ankara",
+  "country": "Turkey",
+  "names": {
+    "zh": {
+      "name": "安卡拉",
+      "region": "安卡拉省"
+    },
+    "es": {
+      "name": "Ankara",
+      "region": "Ankara"
+    },
+    "fr": {
+      "name": "Ankara",
+      "region": "Ankara"
+    },
+    "ja": {
+      "name": "アンカラ",
+      "region": "Ankara"
+    },
+    "de": {
+      "name": "Ankara",
+      "region": "Ankara"
+    },
+    "pt": {
+      "name": "Ancara",
+      "region": "Ankara"
+    },
+    "it": {
+      "name": "Ankara",
+      "region": "Ankara"
+    },
+    "ko": {
+      "name": "앙카라",
+      "region": "Ankara"
+    },
+    "hi": {
+      "name": "अंकारा",
+      "region": "Ankara"
+    },
+    "pl": {
+      "name": "Ankara",
+      "region": "Ankara"
+    },
+    "ru": {
+      "name": "Анкара",
+      "region": "Анкара"
+    },
+    "he": {
+      "name": "אנקרה",
+      "region": "Ankara"
+    },
+    "fi": {
+      "name": "Ankara",
+      "region": "Ankara"
+    },
+    "ar": {
+      "name": "أنقرة",
+      "region": "Ankara"
+    },
+    "id": {
+      "name": "Ankara",
+      "region": "Ankara"
+    },
+    "tr": {
+      "name": "Ankara",
+      "region": "Ankara"
+    },
+    "vi": {
+      "name": "Ankara",
+      "region": "Ankara"
+    },
+    "ne": {
+      "name": "अङ्कारा",
+      "region": "Ankara"
+    },
+    "th": {
+      "name": "อังการา",
+      "region": "Ankara"
+    }
+  },
+  "kind": "city",
+  "center": [
+    39.922,
+    32.854
+  ],
+  "reach": 4200,
+  "population": 5864049,
+  "populationSource": "https://www.openstreetmap.org/node/25869410",
+  "qualifies": "Ankara has about 5,864,049 people.",
+  "osm": "node/25869410",
+  "wikidata": "Q3640",
+  "style": "ankara",
+  "maintainers": [
+    "amardan"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 33570,
+    "drawn": 26000,
+    "recorded": 443,
+    "floors": 1126,
+    "guessed": 24431,
+    "sections": 408,
+    "bridges": 543,
+    "trees": 48757,
+    "mappedTrees": 1746
+  },
+  "relief": 240,
+  "built": "2026-12-29",
+  "added": "2026-12-29",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "view": {
+    "at": [
+      39.92563,
+      32.83801
+    ],
+    "distance": 185,
+    "facing": 51,
+    "rise": 0.34,
+    "lookUp": 10
+  },
+  "walk": {
+    "at": [
+      39.92507,
+      32.83712
+    ],
+    "facing": 51,
+    "rise": -0.05
+  },
+  "landmarks": [
+    {"id":"w28241512","name":"Anıtkabir","wikidata":"Q615404","facing":51,"names":{"zh":"凱末爾陵寢","es":"Anıtkabir","fr":"Anıtkabir","ja":"アタテュルク廟","de":"Anıtkabir","pt":"Anıtkabir","it":"Anıtkabir","ko":"아느트카비르","hi":"अनुतकबिर","pl":"Anıtkabir","ru":"Аныткабир","he":"אנטקביר","ar":"آنت قبر","id":"Anıtkabir","tr":"Anıtkabir"}},
+    {"id":"r6276462","name":"Kocatepe Mosque","wikidata":"Q853935","names":{"zh":"科札德佩清真寺","es":"Mezquita Kocatepe","fr":"Mosquée Kocatepe","ja":"コジャテペ・モスク","de":"Kocatepe-Moschee","pt":"Mesquita Kocatepe","ko":"코자테페 모스크","hi":"कोजातेपे मस्जिद","pl":"Meczet Kocatepe","ru":"Мечеть Коджатепе","he":"מסגד קוג'אטפה","ar":"جامع خوجه تبه","id":"Masjid Kocatepe","tr":"Kocatepe Camii","vi":"Nhà thờ Hồi giáo Kocatepe"}},
+    {"id":"w681425145","name":"Atakule","wikidata":"Q753230","names":{"zh":"阿塔庫勒","es":"Atakule","ja":"アタクレ","de":"Atakule-Fernsehturm","it":"Atakule","hi":"अताकुले","pl":"Atakule","ru":"Атакуле","he":"מגדל אטאקולה","ar":"برج أتاكولي","tr":"Atakule"}},
+    {"id":"w363095473","name":"Museum of Anatolian Civilizations","wikidata":"Q754322","names":{"zh":"安納托利亞文明博物館","es":"Museo de las Civilizaciones de Anatolia","fr":"Musée des civilisations anatoliennes","ja":"アナトリア文明博物館","de":"Museum für anatolische Zivilisationen","pt":"Museu das Civilizações da Anatólia","it":"Museo delle civiltà anatoliche","ko":"아나톨리아 문명 박물관","pl":"Muzeum Cywilizacji Anatolijskich","ru":"Музей анатолийских цивилизаций","he":"המוזיאון לתרבויות אנטוליה","ar":"متحف الحضارات الأناضولية","tr":"Anadolu Medeniyetleri Müzesi"}},
+    {"id":"w67624843","name":"Grand National Assembly of Turkey","wikidata":"Q25907014","names":{"fr":"Siège de la Grande Assemblée nationale de Turquie","it":"Terzo edificio della Grande assemblea nazionale turca","ru":"Здание Великого национального собрания Турции","tr":"III. TBMM Binası"}}
+  ]
+}

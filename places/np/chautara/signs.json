@@ -1,0 +1,17 @@
+{"source":"OpenStreetMap contributors","license":"ODbL","read":"2026-12-31","style":"generic",
+"names":[
+["Chautara - Dolalghat Highway"],
+["Naubise-Chautara-Melamchi Road"],
+["Chautara - Syaule Road"],
+["Chautara-Naubise Road"]
+],
+"nodes":[
+2230087541,
+3294414580,
+3294414654
+],
+"corners":[
+[27.774848,85.714047,0,64.6,1,86.7],
+[27.777112,85.712160,0,170.4,2,17.7],
+[27.778586,85.713095,2,27,3,52.4]
+]}

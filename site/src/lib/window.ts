@@ -23,23 +23,20 @@ export const timeOf = (s: string) => Date.parse(s.length > 10 ? s : `${s}T00:00:
 export const startOf = (w: Window, now: Date) => w === "all" ? "" : new Date(now.getTime() - DAYS_IN[w] * DAY).toISOString();
 
 /**
- * The change of a series over a window: from the latest measurement made before the window began to the latest one.
- * `higher` says which way is better, or null when neither is.
- * `count` is for a count that grows with every place added: it was 0 before its first point, and with no new point it simply didn't change.
- * Other series are measurements, so without one before the window there is no change to show, and without a newer one nothing new was measured.
- * A measurement older than twice the window is too old to compare with: the change could have come any time since.
+ * The change of a series over a window. `higher` says which way is better, or null when neither is.
+ * `count` is for a count that grows with every place added. It is known at every moment, so its window ends now. It was 0 before its first point, and with no new point it simply didn't change.
+ * Other series are measured in rounds. Their window ends at the latest round, so a day compares it with the round of the day before at any hour, also before today's.
+ * Without a round before the window there is no change to show, and one from more than twice the window ago is too old: the change could have come any time since.
+ * When the latest round is itself that old, nothing new was measured.
  */
 export function change(series: Point[], w: Window, now: Date, higher: boolean | null, count = false): Change {
-  if (!series.length) return { kind: "none" };
-  const last = series.at(-1)!, until = w === "all" ? -Infinity : now.getTime() - DAYS_IN[w] * DAY;
-  let base: Point | undefined = w === "all" ? (count ? undefined : series[0]) : series.findLast((p) => timeOf(p.day) <= until);
-  if (!base && count) base = { day: series[0].day, value: 0 };
-  if (!base) return { kind: "none" };
-  if (base === last && !count) return series.length === 1 ? { kind: "none" } : { kind: "same", since: last.day };
-  // A measurement long before the window can't say what changed within it: the change might have come any time since.
-  if (!count && w !== "all" && timeOf(base.day) < until - DAYS_IN[w] * DAY) return { kind: "none" };
-  const diff = last.value - base.value;
-  return { kind: "diff", since: base.day, from: base.value, diff, pct: base.value > 0 ? (diff / base.value) * 100 : null, better: higher === null || diff === 0 ? null : diff > 0 === higher };
+  if (!series.length || (!count && series.length === 1)) return { kind: "none" };
+  const last = series.at(-1)!, span = DAYS_IN[w] * DAY;
+  if (!count && timeOf(last.day) < now.getTime() - 2 * span) return { kind: "same", since: last.day };
+  const until = (count ? now.getTime() : timeOf(last.day)) - span, base = w === "all" ? (count ? undefined : series[0]) : series.findLast((p) => timeOf(p.day) <= until);
+  if (!count && (!base || (w !== "all" && timeOf(base.day) < until - span))) return { kind: "none" };
+  const { day: since, value: from } = base ?? { day: series[0].day, value: 0 }, diff = last.value - from;
+  return { kind: "diff", since, from, diff, pct: from > 0 ? (diff / from) * 100 : null, better: higher === null || diff === 0 ? null : diff > 0 === higher };
 }
 
 /** How far apart two readings of the same landmark can be from the judge alone. A smaller gain may be noise. */

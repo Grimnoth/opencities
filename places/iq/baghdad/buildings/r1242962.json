@@ -1,0 +1,146 @@
+{
+  "id": "r1242962",
+  "name": "National Museum of Iraq",
+  "by": "dark13b",
+  "facts": {
+    "height": {
+      "value": 14,
+      "source": "https://en.wikipedia.org/wiki/Iraq_Museum",
+      "checked": "2026-12-31"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/relation/1242962",
+    "https://en.wikipedia.org/wiki/Iraq_Museum",
+    "https://commons.wikimedia.org/wiki/File:Iraq_museum.jpg",
+    "https://commons.wikimedia.org/wiki/File:001126-IraqMuseum-IMG_8269-2.jpg"
+  ],
+  "notes": "1966 Mesopotamian-brick museum complex by Werner March (d. 1976). Simple copyright-safe geometric gallery wings around central courtyard plus elevated entrance portal pavilion, scaled to the OpenStreetMap footprint and Wikimedia Commons photos.",
+  "sections": [
+    {
+      "outline": [
+        [
+          33.329435,
+          44.385056
+        ],
+        [
+          33.328141,
+          44.384607
+        ],
+        [
+          33.328071,
+          44.384896
+        ],
+        [
+          33.329365,
+          44.385345
+        ]
+      ],
+      "base": 0,
+      "top": 10.5,
+      "wall": "#c9b18a",
+      "roofColor": "#bdb09b",
+      "windows": "separate"
+    },
+    {
+      "outline": [
+        [
+          33.32905,
+          44.38656
+        ],
+        [
+          33.327768,
+          44.385855
+        ],
+        [
+          33.327755,
+          44.385854
+        ],
+        [
+          33.328979,
+          44.386849
+        ]
+      ],
+      "base": 0,
+      "top": 10.5,
+      "wall": "#c9b18a",
+      "roofColor": "#bdb09b",
+      "windows": "separate"
+    },
+    {
+      "outline": [
+        [
+          33.329376,
+          44.385337
+        ],
+        [
+          33.329135,
+          44.385254
+        ],
+        [
+          33.32886,
+          44.38639
+        ],
+        [
+          33.329101,
+          44.386473
+        ]
+      ],
+      "base": 0,
+      "top": 10.5,
+      "wall": "#c4aa82",
+      "roofColor": "#bdb09b",
+      "windows": "separate"
+    },
+    {
+      "outline": [
+        [
+          33.328326,
+          44.384879
+        ],
+        [
+          33.328085,
+          44.384796
+        ],
+        [
+          33.32779,
+          44.38585
+        ],
+        [
+          33.327946,
+          44.385807
+        ]
+      ],
+      "base": 0,
+      "top": 10.5,
+      "wall": "#c4aa82",
+      "roofColor": "#bdb09b",
+      "windows": "separate"
+    },
+    {
+      "outline": [
+        [
+          33.328915,
+          44.384808
+        ],
+        [
+          33.328691,
+          44.38473
+        ],
+        [
+          33.328661,
+          44.384854
+        ],
+        [
+          33.328885,
+          44.384932
+        ]
+      ],
+      "base": 0,
+      "top": 14,
+      "wall": "#bfa277",
+      "roofColor": "#b59d78",
+      "windows": "none"
+    }
+  ]
+}

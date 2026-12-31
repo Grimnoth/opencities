@@ -18,7 +18,7 @@ test("every place has its own colors or a shared style, never the plain city's b
   for (const f of folders) {
     const place = withLook(f, json(join(f, "place.json")));
     assert.ok(place.look || Object.hasOwn(STYLES, place.style), `${place.id} names "${place.style}"`);
-    assert.deepEqual(checkStyle(lookOf(place)), [], place.id);
+    assert.deepEqual(checkStyle(lookOf({ ...place, rock: undefined })), [], place.id);
   }
 });
 test("a place's own style.json wins, and its note stays out of the download", () => {

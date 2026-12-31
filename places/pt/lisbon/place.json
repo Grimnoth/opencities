@@ -139,6 +139,12 @@
     {"id":"w41683195","name":"Arco da Rua Augusta","names":{"zh":"奥古斯塔街","es":"Arco de la Rua Augusta","fr":"Arc de triomphe de la rue Augusta","ja":"アウグスタ通り","de":"Arco da Rua Augusta","pt":"Arco da Rua Augusta","it":"Arco da Rua Augusta","pl":"Arco da Rua Augusta","ru":"Триумфальная арка на руа Аугушта","tr":"Rua Augusta Takı"}},
     {"id":"w115238861","name":"Elevador de Santa Justa","names":{"zh":"圣胡斯塔升降机","es":"Elevador de Santa Justa","fr":"Ascenseur de Santa Justa","ja":"サンタ・ジュスタのリフト","de":"Aufzug Santa Justa","pt":"Elevador de Santa Justa","it":"Elevador de Santa Justa","ko":"산타주스타 리프트","pl":"Elevador de Santa Justa","ru":"Элевадор-ди-Санта-Жушта","tr":"Elevador de Santa Justa"}}
   ],
+  "blossoms": {"tree": "jacaranda", "from": "05-20", "to": "06-30", "source": "https://www.visitlisboa.com/en/articles/jacarandas-the-purple-lisbon", "checked": "2026-12-30"},
+  "famousTrees": [
+    {"species": "Jacaranda mimosifolia", "streets": ["Avenida Dom Carlos I", "Avenida da Torre de Belém"], "rows": true, "tall": 9, "source": "https://www.visitlisboa.com/en/articles/jacarandas-the-purple-lisbon", "checked": "2026-12-30"},
+    {"species": "Jacaranda mimosifolia", "streets": ["Largo do Carmo", "Largo do Rato"], "source": "https://www.visitlisboa.com/en/articles/jacarandas-the-purple-lisbon", "checked": "2026-12-30"},
+    {"species": "Jacaranda mimosifolia", "parks": [[38.729, -9.153]], "share": 0.15, "source": "https://www.visitlisboa.com/en/articles/jacarandas-the-purple-lisbon", "checked": "2026-12-30"}
+  ],
   "sources": [
     {
       "name": "OpenStreetMap contributors",

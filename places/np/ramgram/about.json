@@ -1,0 +1,1325 @@
+{
+  "source": "OpenStreetMap contributors and Wikidata",
+  "license": "ODbL",
+  "read": "2026-12-30",
+  "buildings": {
+    "w744366343": {
+      "address": "537 Jharai khola"
+    },
+    "w744366345": {
+      "address": "672 Pokharapali chowk"
+    },
+    "w744366346": {
+      "address": "566 Pokharapali chowk"
+    },
+    "w744366347": {
+      "address": "471/451/41 Shantinagar chowk"
+    },
+    "w744366348": {
+      "address": "2304 Jhari Khola road"
+    },
+    "w744366350": {
+      "address": "822 Jhari khola road chock"
+    },
+    "w744366351": {
+      "address": "9 Maheshpuri chock"
+    },
+    "w744366370": {
+      "address": "22 Campusroad chock"
+    },
+    "w744366372": {
+      "address": "1999 Bypass chowk"
+    },
+    "w744366376": {
+      "address": "1412 Bipasa road"
+    },
+    "w744366378": {
+      "address": "253 Kerwani chowk"
+    },
+    "w744366381": {
+      "address": "221 Karbani chock"
+    },
+    "w744366382": {
+      "address": "211 Kerwani chowk"
+    },
+    "w744366384": {
+      "address": "157 Kerwani chowk"
+    },
+    "w744366387": {
+      "address": "53 Kerwani chowk"
+    },
+    "w744366393": {
+      "address": "165 Hatt bazar chowk"
+    },
+    "w744366394": {
+      "address": "181 Hatt bazarchowk"
+    },
+    "w744366395": {
+      "address": "143 Hatt bazar chowk"
+    },
+    "w744366397": {
+      "address": "68 Hatt bazar chowk"
+    },
+    "w744366398": {
+      "address": "79 Jhari khola chock road"
+    },
+    "w744366399": {
+      "address": "87 Jharaikhola pul chowk"
+    },
+    "w744366401": {
+      "address": "55 Hatt bazar chowk"
+    },
+    "w744366402": {
+      "address": "19 Hat bazar chowk"
+    },
+    "w744366405": {
+      "address": "235 Ramchanra khola chock"
+    },
+    "w744366406": {
+      "address": "227 Ramchanara khola chock"
+    },
+    "w744366409": {
+      "address": "240 Parasi Road",
+      "hours": "Su-Fr 10:00-16:00"
+    },
+    "w744366410": {
+      "address": "94 Thulo buddha chwok"
+    },
+    "w744366413": {
+      "address": "2434 Jhari Khola road"
+    },
+    "w744366415": {
+      "address": "156/103/15/9 Pokharapali chock"
+    },
+    "w744366424": {
+      "address": "243/17 Pokhara pali chowk"
+    },
+    "w744366430": {
+      "address": "581/23 Jhari khola chock road"
+    },
+    "w744366432": {
+      "address": "585 Jharaikhola pul chowk"
+    },
+    "w744366435": {
+      "address": "265 Jahari khola road"
+    },
+    "w744366436": {
+      "address": "271 Jhari khola road"
+    },
+    "w744366444": {
+      "address": "177 Chanargadi chowk"
+    },
+    "w744366445": {
+      "address": "1476/99/15 Pokhara pali"
+    },
+    "w744366448": {
+      "address": "849 Ghodpali chowk"
+    },
+    "w744366459": {
+      "address": "140 Jitpur chock"
+    },
+    "w744366465": {
+      "address": "123 Bipasaroad"
+    },
+    "w744366468": {
+      "address": "28/53 Maheshpuri chowk"
+    },
+    "w744366469": {
+      "address": "38 Buddha"
+    },
+    "w744366472": {
+      "address": "1314/69 Bipasaroad"
+    },
+    "w744366473": {
+      "address": "108 Buddha chock"
+    },
+    "w744366477": {
+      "address": "147 Jharikhola chock"
+    },
+    "w744366480": {
+      "address": "471 Jharai khola"
+    },
+    "w744366481": {
+      "address": "629 Jhari khola chock road"
+    },
+    "w744366485": {
+      "address": "1087 Jharai khola"
+    },
+    "w744366488": {
+      "address": "2368 Jhari khola road"
+    },
+    "w744366493": {
+      "address": "226 Mahaspurchock"
+    },
+    "w744366495": {
+      "address": "274 Mahaspuri Chock"
+    },
+    "w744366496": {
+      "address": "198 Mahaspuri Chock"
+    },
+    "w744366502": {
+      "address": "128 Maheshpuri chowk"
+    },
+    "w744366503": {
+      "address": "100 Mahaspur chock"
+    },
+    "w744366504": {
+      "address": "68 Mahaspuri chock"
+    },
+    "w744366505": {
+      "address": "58 Mahaspuri chock"
+    },
+    "w744366506": {
+      "address": "79 Mahespur chock"
+    },
+    "w744366508": {
+      "address": "57 Maheshpuri chowk"
+    },
+    "w744366509": {
+      "address": "75 Mahaspuri chock"
+    },
+    "w744366510": {
+      "address": "85 Maheshpuri chowk"
+    },
+    "w744366511": {
+      "address": "93 Maheshpuri chowk"
+    },
+    "w744366513": {
+      "address": "17 Maheshpuri chowk"
+    },
+    "w744366515": {
+      "address": "17 Thulo buddha chwok"
+    },
+    "w744366516": {
+      "address": "43 thulo buddha chowk"
+    },
+    "w744366518": {
+      "address": "62 Buddha chock"
+    },
+    "w744366519": {
+      "address": "83 Ram khandar.khola chowk"
+    },
+    "w744366520": {
+      "address": "97 Buddha chock road"
+    },
+    "w744366524": {
+      "address": "950 Ramkhanara khola chock"
+    },
+    "w744366528": {
+      "address": "917 Ram khandar.khola chowk"
+    },
+    "w744366529": {
+      "address": "907 Ramkhanara khola road"
+    },
+    "w744366552": {
+      "address": "429 Ramkhanara khola road"
+    },
+    "w744366561": {
+      "address": "270/65/17 Ram khandar.khola chowk"
+    },
+    "w744366564": {
+      "address": "207 Ramchanra khola road"
+    },
+    "w744366569": {
+      "address": "151 Ramchanara khola road"
+    },
+    "w744366575": {
+      "address": "77 Ramchanara khola road"
+    },
+    "w744366576": {
+      "address": "27 Ram khandar.khola chowk"
+    },
+    "w744366577": {
+      "address": "17 Ram khandar.khola chowk"
+    },
+    "w744366581": {
+      "address": "1476/90 Pokharapali chowk"
+    },
+    "w744366582": {
+      "address": "1476/84 Jhairai kholachowk"
+    },
+    "w744366590": {
+      "address": "1476/58/24 Pokharapali chock"
+    },
+    "w744366592": {
+      "address": "471/451/16 Shantinagar chowk"
+    },
+    "w744366595": {
+      "address": "686 Pokharapali chowk"
+    },
+    "w744366596": {
+      "address": "515 shantinagar chowk"
+    },
+    "w744366598": {
+      "address": "511 Pokharapali chowk"
+    },
+    "w744366601": {
+      "address": "435/26 Pokhara Pali chock"
+    },
+    "w744366607": {
+      "address": "404/11 Pokharapali chowk"
+    },
+    "w744366611": {
+      "address": "378/47 Pokharapali chock"
+    },
+    "w744366614": {
+      "address": "378/21/19 Pokharapali chock"
+    },
+    "w744366621": {
+      "address": "348/36 Pokharapali chock"
+    },
+    "w744366625": {
+      "address": "2433/122 Jhari khola road"
+    },
+    "w744366631": {
+      "address": "2195 Jhari khola road"
+    },
+    "w744366639": {
+      "address": "2516 Jhari khola road"
+    },
+    "w744366643": {
+      "address": "2316 Jhari khola road"
+    },
+    "w744366650": {
+      "address": "248/114/29 Pokhara PAli"
+    },
+    "w744366656": {
+      "address": "146 Santinagar chock"
+    },
+    "w744366657": {
+      "address": "102 Santinagar chock"
+    },
+    "w744366658": {
+      "address": "667 Jhari khola road chock"
+    },
+    "w744366659": {
+      "address": "655 Jhari khola road"
+    },
+    "w744366660": {
+      "address": "649 Jhari khola chock road"
+    },
+    "w744366661": {
+      "address": "645 Jhari khola chock road"
+    },
+    "w744366662": {
+      "address": "639 Jhari khola chock road"
+    },
+    "w744366663": {
+      "address": "611 Jhari khola chock road"
+    },
+    "w744366664": {
+      "address": "611 Jhari khola chock road"
+    },
+    "w744366665": {
+      "address": "630 Jharaikhola pul chowk"
+    },
+    "w744366667": {
+      "address": "622 Jharaikhola pul chowk"
+    },
+    "w744366671": {
+      "address": "233 Pokhara pali chowk"
+    },
+    "w744366675": {
+      "address": "234/15 Pokhara pali chowk"
+    },
+    "w744366676": {
+      "address": "234/14 Pokharapali chock6"
+    },
+    "w744366681": {
+      "address": "141/50 Pokharapali chock"
+    },
+    "w744366685": {
+      "address": "120/13 Pokharapali chock"
+    },
+    "w744366700": {
+      "address": "1445 Jharai khola chowk"
+    },
+    "w744366725": {
+      "address": "1314 Jhari khola road chock"
+    },
+    "w744366729": {
+      "address": "`11281 Jharai khola chowk"
+    },
+    "w744366737": {
+      "address": "1068/76 Jhari khola road"
+    },
+    "w744366738": {
+      "address": "1068/70 Jhari khola chock road"
+    },
+    "w744366740": {
+      "address": "1022 Jharai khola chowk"
+    },
+    "w744366742": {
+      "address": "1008 Jhari khola chock road"
+    },
+    "w744366743": {
+      "address": "1000 Jhari khola chock road"
+    },
+    "w744366744": {
+      "address": "992 Jhari khola chock road"
+    },
+    "w744366745": {
+      "address": "986 Jhari khola chock road"
+    },
+    "w744366748": {
+      "address": "978 Jharai khola chowk"
+    },
+    "w744366749": {
+      "address": "958 Jhari khola chock road"
+    },
+    "w744366750": {
+      "address": "931 Jhari khola chock road"
+    },
+    "w744366752": {
+      "address": "928 Jharai khola chowk"
+    },
+    "w744366756": {
+      "address": "916 Jhari khola chock road"
+    },
+    "w744366759": {
+      "address": "780 Jhari khola chock road"
+    },
+    "w744366760": {
+      "address": "724 Jhari khola road"
+    },
+    "w744366761": {
+      "address": "720 Jhari khola chock road"
+    },
+    "w744366762": {
+      "address": "707 Jharaikhola pul chowk"
+    },
+    "w744366763": {
+      "address": "691/16 Jharai khola"
+    },
+    "w744366764": {
+      "address": "690 Jharaikhola pul chowk"
+    },
+    "w744366765": {
+      "address": "682 Jharaikhola pul chowk"
+    },
+    "w744366766": {
+      "address": "707 Jharaikhola pul chowk"
+    },
+    "w744366767": {
+      "address": "711 Jharaikhola pul chowk"
+    },
+    "w744366768": {
+      "address": "545 Jhari khola chock road"
+    },
+    "w744366769": {
+      "address": "549 Jharai khola"
+    },
+    "w744366770": {
+      "address": "555 Jharaikhola pul chowk"
+    },
+    "w744366771": {
+      "address": "559 Jharaikhola pul chowk"
+    },
+    "w744366772": {
+      "address": "565 Jharai khola"
+    },
+    "w744366773": {
+      "address": "571 Jhari khola chock road"
+    },
+    "w744366774": {
+      "address": "575 Jharaikhola pul chowk"
+    },
+    "w744366775": {
+      "address": "541 Jharaikhola pul chowk"
+    },
+    "w744366776": {
+      "address": "531 Jharaikhola pul chowk"
+    },
+    "w744366777": {
+      "address": "527 Jhari khola chock road"
+    },
+    "w744366778": {
+      "address": "523 Jhari khola chock road"
+    },
+    "w744366779": {
+      "address": "517 Jharaikhola pul chowk"
+    },
+    "w744366781": {
+      "address": "463 Jhari khola chock road"
+    },
+    "w744366782": {
+      "address": "451 Jharaikhola pul chowk"
+    },
+    "w744366784": {
+      "address": "442 Jhari khola road chock"
+    },
+    "w744366786": {
+      "address": "342 Jhari khola road chock"
+    },
+    "w744366790": {
+      "address": "319 Jharaikhola pul chowk"
+    },
+    "w744366791": {
+      "address": "323 Jhari khola road"
+    },
+    "w744366792": {
+      "address": "337 Jhari khola road"
+    },
+    "w744366793": {
+      "address": "306 Jharai khola"
+    },
+    "w744366794": {
+      "address": "288 Jharaikhola pul chowk"
+    },
+    "w744366796": {
+      "address": "155/30 Jharaikhola pul chowk"
+    },
+    "w744366797": {
+      "address": "207/182 Jhari Khola road"
+    },
+    "w744366799": {
+      "address": "207/66 Jharaikhola pul chowk"
+    },
+    "w744366805": {
+      "address": "358 Driver Tole"
+    },
+    "w744366820": {
+      "address": "1006 Jharai khola chowk"
+    },
+    "w744366822": {
+      "address": "632 Jharai khola chowk"
+    },
+    "w744366824": {
+      "address": "329 Jhari Khola chock"
+    },
+    "w744366825": {
+      "address": "265 Jhari khola chock"
+    },
+    "w744366826": {
+      "address": "243 Jhari Khola chock"
+    },
+    "w744366853": {
+      "address": "905 Karbani chock"
+    },
+    "w744366856": {
+      "address": "123 Karabani chock"
+    },
+    "w744366863": {
+      "address": "1988 Bipasaroad"
+    },
+    "w744366866": {
+      "address": "1774 Bypass chowk"
+    },
+    "w744366869": {
+      "address": "1778/38 Bypass chowk"
+    },
+    "w744366873": {
+      "address": "269/18 Chanargadiya gau"
+    },
+    "w744366875": {
+      "address": "250 Chanargadi gau chowk"
+    },
+    "w744366878": {
+      "address": "214 Chanargadiya gau"
+    },
+    "w744366880": {
+      "address": "173/120 Chanargadiya gau"
+    },
+    "w744366882": {
+      "address": "173/1110 Chanara Gadi chock"
+    },
+    "w744366884": {
+      "address": "64/21 Chanargadi gau chowk"
+    },
+    "w744366885": {
+      "address": "32/26 Chanargadi gau chowk"
+    },
+    "w744366887": {
+      "address": "50/52 Chanargadi gau chowk"
+    },
+    "w744366894": {
+      "address": "74 Chanara Gadi chock"
+    },
+    "w744366895": {
+      "address": "62 Chanari Gadi chock"
+    },
+    "w744366898": {
+      "address": "25 Chanara Gadi chock"
+    },
+    "w744366899": {
+      "address": "17 Chanargadi gau chowk"
+    },
+    "w744366906": {
+      "address": "1476/99/15 Pokhara pali"
+    },
+    "w744366911": {
+      "address": "274 Chanargadi. Gau chowk"
+    },
+    "w744366914": {
+      "address": "4440 Chanara Gadi chock"
+    },
+    "w744366925": {
+      "address": "1641 Bipasa road"
+    },
+    "w744366941": {
+      "address": "191 Bairihawa"
+    },
+    "w744366951": {
+      "address": "371 Bairihawa chowk"
+    },
+    "w744366953": {
+      "address": "280 Birahaba chock"
+    },
+    "w744366955": {
+      "address": "333 Bairahaba chock"
+    },
+    "w744366965": {
+      "address": "294 Suryapura chowk"
+    },
+    "w744366971": {
+      "address": "1010 Bipasa road"
+    },
+    "w744366972": {
+      "address": "425 Bipasa road"
+    },
+    "w744366973": {
+      "address": "419 Bipasa road"
+    },
+    "w744366974": {
+      "address": "329 Bypass"
+    },
+    "w744366979": {
+      "address": "1476/99/15 Pokhara pali"
+    },
+    "w744366980": {
+      "address": "1008 Ghodapali chowk"
+    },
+    "w744366983": {
+      "address": "956 Jitpur"
+    },
+    "w744366988": {
+      "address": "789 Ghodpali"
+    },
+    "w744366991": {
+      "address": "712 Godapali road"
+    },
+    "w744366993": {
+      "address": "700 Ghodpali chowk"
+    },
+    "w744366994": {
+      "address": "240 Jitpur chowk"
+    },
+    "w744367001": {
+      "address": "103 Jitpur chowk"
+    },
+    "w744367007": {
+      "address": "73 Jitpur chowk"
+    },
+    "w744367011": {
+      "address": "37/21 Jitpur chowk"
+    },
+    "w744367019": {
+      "address": "927 Jharai khola chowk"
+    },
+    "w744367020": {
+      "address": "1209 Campus road chock"
+    },
+    "w744367022": {
+      "address": "1077/100 Campus road chowk"
+    },
+    "w744367023": {
+      "address": "1020/100 Campus"
+    },
+    "w744367033": {
+      "address": "22 Campusroad chock"
+    },
+    "w744367034": {
+      "address": "175/120 Bipasaroad"
+    },
+    "w744367039": {
+      "address": "290/129 Mahaspuri chock"
+    },
+    "w744367040": {
+      "address": "389 Mahesh puri chowk"
+    },
+    "w744367041": {
+      "address": "254 Maheshpuri chowk"
+    },
+    "w744367042": {
+      "address": "235 Mahaspuri chock"
+    },
+    "w744367043": {
+      "address": "173/30 Maheshpuri chowk"
+    },
+    "w744367046": {
+      "address": "46 Maheshpuri chowk"
+    },
+    "w744367048": {
+      "address": "425/16 JhRai khola"
+    },
+    "w744367049": {
+      "address": "2325 Bipasa road"
+    },
+    "w744367050": {
+      "address": "567 Chanargadi chowk"
+    },
+    "w744367051": {
+      "address": "2079 Bypass chowk"
+    },
+    "w744367055": {
+      "address": "2012 Bypass"
+    },
+    "w744367070": {
+      "address": "352 Birahaba chock"
+    },
+    "w744367074": {
+      "address": "311 Bairihawa chowk"
+    },
+    "w744367075": {
+      "address": "287 Bairihawa chowk"
+    },
+    "w744367076": {
+      "address": "338 Bairihawachowk"
+    },
+    "w744367082": {
+      "address": "281 Bairahawa chowk"
+    },
+    "w744367094": {
+      "address": "199 Bairihawa chowk"
+    },
+    "w744367103": {
+      "address": "1381 Buddhachowk"
+    },
+    "w744367112": {
+      "address": "384 Bipasa road"
+    },
+    "w744367113": {
+      "address": "114 Buddha chowk"
+    },
+    "w744367114": {
+      "address": "102 Buddha chowk"
+    },
+    "w744367115": {
+      "address": "520/52 Jharaikhola pul chowk"
+    },
+    "w744367116": {
+      "address": "520/50 Jharai khola"
+    },
+    "w744367117": {
+      "address": "24 Buddha chock"
+    },
+    "w744367118": {
+      "address": "520 Jhari khola chock road"
+    },
+    "w744367119": {
+      "address": "520/24 Jharaikhola pul chowk"
+    },
+    "w744367120": {
+      "address": "520/28 Jharaikhola pul chowk"
+    },
+    "w744367121": {
+      "address": "520/30 Jharai khola"
+    },
+    "w744367127": {
+      "address": "426/40 Jharaikhola pul chowk"
+    },
+    "w744367129": {
+      "address": "426/27 Jhari khola chock road"
+    },
+    "w744367131": {
+      "address": "452 Jharaikhola pul chowk"
+    },
+    "w744367133": {
+      "address": "432 Jharai khola"
+    },
+    "w744367134": {
+      "address": "416 Jhari khola chock road"
+    },
+    "w744367135": {
+      "address": "408 Jharaikhola pul chowk"
+    },
+    "w744367137": {
+      "address": "402 Jharaikhola pul chowk"
+    },
+    "w744367138": {
+      "address": "282 Jharaikhola pul chowk"
+    },
+    "w744367140": {
+      "address": "284 Jharaikhola pul chowk"
+    },
+    "w744367141": {
+      "address": "294 Jharaikhola pul chowk"
+    },
+    "w744367142": {
+      "address": "300 Jharaikhola pul chowk"
+    },
+    "w744367143": {
+      "address": "382 Jharaikhola pul chowk"
+    },
+    "w744367144": {
+      "address": "372 Jhari khola chock road"
+    },
+    "w744367145": {
+      "address": "392 Jhari Khola chock road"
+    },
+    "w744367146": {
+      "address": "342 Jharaikhola pul chowk"
+    },
+    "w744367147": {
+      "address": "338 Jharaikhola pul chowk"
+    },
+    "w744367148": {
+      "address": "238 Jharaikhola pul chowk"
+    },
+    "w744367149": {
+      "address": "115 Jhari khola road"
+    },
+    "w744367154": {
+      "address": "167 Baipasaroad"
+    },
+    "w744367155": {
+      "address": "161 Baipasaroad"
+    },
+    "w744367164": {
+      "address": "781 Jhari khola chock"
+    },
+    "w744367166": {
+      "address": "758 Jharai khola chowk"
+    },
+    "w744367167": {
+      "address": "752 Jharai khola chowk"
+    },
+    "w744367168": {
+      "address": "746 Jhari khola chock"
+    },
+    "w744367169": {
+      "address": "780 Jharai khola chowk"
+    },
+    "w744367171": {
+      "address": "678 Jharai khola chowk"
+    },
+    "w744367172": {
+      "address": "675 Jharai kholachowk"
+    },
+    "w744367174": {
+      "address": "433 Jharai khola chowk"
+    },
+    "w744367175": {
+      "address": "421 Jharikhola chock"
+    },
+    "w744367184": {
+      "address": "120 Buddha chowk"
+    },
+    "w744367212": {
+      "address": "107/67 Buddha"
+    },
+    "w744367215": {
+      "address": "1476/99/15 Pokhara pali"
+    },
+    "w744367223": {
+      "address": "2286 Jhari khola road"
+    },
+    "w744367229": {
+      "address": "199 Jhari Khola chock road"
+    },
+    "w744367231": {
+      "address": "229 Jharai khola"
+    },
+    "w744367232": {
+      "address": "239 Jharaikhola pul chowk"
+    },
+    "w744367233": {
+      "address": "249 Jhari khola road"
+    },
+    "w744367234": {
+      "address": "287 Jhari khola road"
+    },
+    "w744367247": {
+      "address": "299 jhari Khola road"
+    },
+    "w744367248": {
+      "address": "309 Jhari khola road"
+    },
+    "w744367249": {
+      "address": "313 Jharaikhola pul chowk"
+    },
+    "w744367250": {
+      "address": "397 Jhari khola chock road"
+    },
+    "w744367251": {
+      "address": "405 Jhari khola road"
+    },
+    "w744367252": {
+      "address": "353 Jhari khola chock road"
+    },
+    "w744367253": {
+      "address": "371 Jharaikhola pul chowk"
+    },
+    "w744367254": {
+      "address": "361/36 Jharaikhola pul chowk"
+    },
+    "w744367256": {
+      "address": "425/65 Jharaikhola pul chowk"
+    },
+    "w744367257": {
+      "address": "425/17 Jharaikhola pul chowk"
+    },
+    "w744367258": {
+      "address": "425/16 JhRai khola"
+    },
+    "w744367259": {
+      "address": "425/46 Jharai khola chwok"
+    },
+    "w744367262": {
+      "address": "455 Jhari khola chock road"
+    },
+    "w744367263": {
+      "address": "459 Jharaikhola pul chowk"
+    },
+    "w744367264": {
+      "address": "483 Jharaikhola pul chowk"
+    },
+    "w744367265": {
+      "address": "511/23 Jhari khola chock road"
+    },
+    "w744367266": {
+      "address": "511/61 Jharaikhola pul chowk"
+    },
+    "w744367267": {
+      "address": "511/53 Jharai khola"
+    },
+    "w744367268": {
+      "address": "581/39 Jharaikhola pul chowk"
+    },
+    "w744367269": {
+      "address": "511/62 JHARAI KHOLA BRIDGE"
+    },
+    "w744367272": {
+      "address": "591 Jharaikhola pul chowk"
+    },
+    "w744367273": {
+      "address": "603 Jharaikhola pul chowk"
+    },
+    "w744367274": {
+      "address": "602 Jhari khola chock road"
+    },
+    "w744367275": {
+      "address": "618 Jharaikhola pul chowk"
+    },
+    "w744367277": {
+      "address": "683 Jharai khola"
+    },
+    "w744367278": {
+      "address": "675 Jharai khola"
+    },
+    "w744367279": {
+      "address": "691/16 Jharai khola"
+    },
+    "w744367280": {
+      "address": "796 Jharai khola chowk"
+    },
+    "w744367281": {
+      "address": "808 Jhari khola chock road"
+    },
+    "w744367283": {
+      "address": "846 Jhari khola chock road"
+    },
+    "w744367284": {
+      "address": "856 Jhari khola chock road"
+    },
+    "w744367285": {
+      "address": "862 Jhari khola chock road"
+    },
+    "w744367286": {
+      "address": "876 Jahari khola chock road"
+    },
+    "w744367287": {
+      "address": "890 Jhari khola chock"
+    },
+    "w744367288": {
+      "address": "904 Jhari khola chock road"
+    },
+    "w744367293": {
+      "address": "873 Jhari khola chock road"
+    },
+    "w744367294": {
+      "address": "861 Jhari khola chock road"
+    },
+    "w744367295": {
+      "address": "847 Jhari khola chock road"
+    },
+    "w744367296": {
+      "address": "843 Jhari khola chock road"
+    },
+    "w744367297": {
+      "address": "837 Jhari khola road"
+    },
+    "w744367299": {
+      "address": "821 Jharai khola chowk"
+    },
+    "w744367300": {
+      "address": "817 Jharai khola chowk"
+    },
+    "w744367301": {
+      "address": "807 Jharai khola chowk"
+    },
+    "w744367302": {
+      "address": "10 Maheshpuri chowk"
+    },
+    "w744367303": {
+      "address": "24 Maheshpuri Marg"
+    },
+    "w744367304": {
+      "address": "28/8 Maheshpuri chowk"
+    },
+    "w744367305": {
+      "address": "164 Maheshpuri chowk"
+    },
+    "w744367306": {
+      "address": "28/45 Mahaspuri chock"
+    },
+    "w744367311": {
+      "address": "28/28 Mahaspuri chock"
+    },
+    "w744367326": {
+      "address": "899/33 Jharai khola chowk"
+    },
+    "w744367327": {
+      "address": "887 Jharai khola chowk"
+    },
+    "w744367330": {
+      "address": "937 Jhari khola chock road"
+    },
+    "w744367331": {
+      "address": "957 Jharai khola chowk"
+    },
+    "w744367332": {
+      "address": "947 Jhari khola chock road"
+    },
+    "w744367335": {
+      "address": "511/62 Jharaikhola pul chowk"
+    },
+    "w744367336": {
+      "address": "511/100 Jharai khola"
+    },
+    "w744367337": {
+      "address": "511/101 Jhari khola chock road"
+    },
+    "w744367338": {
+      "address": "174/360 Mahaspuri Chock"
+    },
+    "w744367343": {
+      "address": "247 Maheshpuri chowk"
+    },
+    "w744367344": {
+      "address": "271 Maheshpuri chowk"
+    },
+    "w744367401": {
+      "address": "165/35 Driver tole road"
+    },
+    "w744367413": {
+      "address": "1001/50 Jhari khola chock road"
+    },
+    "w744367414": {
+      "address": "1001/33 Jharai khola chowk"
+    },
+    "w744367415": {
+      "address": "1001/25 Jhari khola chock road"
+    },
+    "w744367416": {
+      "address": "1001 /10/34 Jharai khola chowk"
+    },
+    "w744367417": {
+      "address": "1032 Jhari khola chock road"
+    },
+    "w744367448": {
+      "address": "75 Future lite school chowk"
+    },
+    "w744367450": {
+      "address": "100 Future lite school chock"
+    },
+    "w744367451": {
+      "address": "108 Futurelite school chowk"
+    },
+    "w744367457": {
+      "address": "134/29 Future light school"
+    },
+    "w744367477": {
+      "address": "145 Ramchanara khola road"
+    },
+    "w744367480": {
+      "address": "175 Ramchanar khola road"
+    },
+    "w744367483": {
+      "address": "219 Ramchanara khola road"
+    },
+    "w744367484": {
+      "address": "241 Ramchanara khola chock"
+    },
+    "w744367486": {
+      "address": "263 Ramchanara khola road"
+    },
+    "w744367487": {
+      "address": "255 Ramchanara khola road"
+    },
+    "w744367488": {
+      "address": "279 Ramchanara khola road"
+    },
+    "w744367491": {
+      "address": "407 Ramchanara khola road"
+    },
+    "w744367492": {
+      "address": "313/40 Ramkhandar khola"
+    },
+    "w744367505": {
+      "address": "818 Ram khandar.khola chowk"
+    },
+    "w744367510": {
+      "address": "543 Ramkhanara Khola road"
+    },
+    "w744367512": {
+      "address": "401/72 Ramchanara khola road"
+    },
+    "w744367513": {
+      "address": "401/48 Ram khandar.khola chowk"
+    },
+    "w744367514": {
+      "address": "421 Ramkhanara khola road"
+    },
+    "w744367517": {
+      "address": "450 Ram khandar.khola chowk"
+    },
+    "w744367522": {
+      "address": "420 Ramchanara khola road"
+    },
+    "w744367537": {
+      "address": "1476/78/180 Pokharapali chowk"
+    },
+    "w744367542": {
+      "address": "1476/58/54/19 Pokharapali chock"
+    },
+    "w744367548": {
+      "address": "1476/58/54/6/12 Pokharapali chock"
+    },
+    "w744367552": {
+      "address": "85 Ramchanara khola chock"
+    },
+    "w744367553": {
+      "address": "73 Ramchanra khola chock"
+    },
+    "w744367559": {
+      "address": "1243 Jharai khola chowk"
+    },
+    "w744367560": {
+      "address": "1242 Jhari khola road chock"
+    },
+    "w744367562": {
+      "address": "324/21/22 Jhari khola road chock"
+    },
+    "w744367568": {
+      "address": "1384 Jharai khola chowk"
+    },
+    "w744367570": {
+      "address": "1289 Jharai khola chowk"
+    },
+    "w744367573": {
+      "address": "56 Ram khandar.khola chowk"
+    },
+    "w744367583": {
+      "address": "146 Ramchanara khola road"
+    },
+    "w744367585": {
+      "address": "174 Ram khandar.khola chowk"
+    },
+    "w744367592": {
+      "address": "290 Ram khandar.khola chowk"
+    },
+    "w744367593": {
+      "address": "278 Ram khandar.khola chowk"
+    },
+    "w744367594": {
+      "address": "288 Ram khandar.khola chowk"
+    },
+    "w744367600": {
+      "address": "270/84 Ramkhandar khola"
+    },
+    "w744367602": {
+      "address": "1476/99 Jhairai kholachowk"
+    },
+    "w744367603": {
+      "address": "1476/87 Jhairai kholachowk"
+    },
+    "w744367604": {
+      "address": "1476/65 Jhairai kholachowk"
+    },
+    "w744367605": {
+      "address": "1476/57 Pokharapali chock"
+    },
+    "w744367606": {
+      "address": "1476/35 Pokharapali chock"
+    },
+    "w744367610": {
+      "address": "1503 Jhairai kholachowk"
+    },
+    "w744367612": {
+      "address": "1511 Jhairai kholachowk"
+    },
+    "w744367615": {
+      "address": "156/76 Pokharapali chock"
+    },
+    "w744367627": {
+      "address": "305 Santinagara chock"
+    },
+    "w744367635": {
+      "address": "144 Santinagara chock"
+    },
+    "w744367639": {
+      "address": "1755 Jhari khola road"
+    },
+    "w744367648": {
+      "address": "1555 Jhairai kholachowk"
+    },
+    "w744367650": {
+      "address": "51/50 Pokhara pali chowk"
+    },
+    "w744367666": {
+      "address": "49 Pokhara pali chowk"
+    },
+    "w744367667": {
+      "address": "86/15 Pokharapali chock"
+    },
+    "w744367677": {
+      "address": "141/57/5 Pokhara pali chowk"
+    },
+    "w744367686": {
+      "address": "141/26 Pokharapali chock"
+    },
+    "w744367688": {
+      "address": "156 Pokhara pali chowk"
+    },
+    "w744367708": {
+      "address": "293 Pokhara pali chowk"
+    },
+    "w744367709": {
+      "address": "297 Pokhara pali chowk"
+    },
+    "w744367714": {
+      "address": "252 Pokharapali chock"
+    },
+    "w744367715": {
+      "address": "272 Pokharapali chock"
+    },
+    "w744367721": {
+      "address": "348/62 Pokharapali chock"
+    },
+    "w744367730": {
+      "address": "248/114/9 Pokhara pali chowk"
+    },
+    "w744367754": {
+      "address": "356 Pokharapali chock"
+    },
+    "w744367756": {
+      "address": "348/17 Pokharapali chowk"
+    },
+    "w744367757": {
+      "address": "348/23 Pokharapali chowk"
+    },
+    "w744367776": {
+      "address": "435/8 Pokharapali chowk"
+    },
+    "w744367777": {
+      "address": "471/25 Pokharapali chowk"
+    },
+    "w744367782": {
+      "address": "471/87 /15 Pokharapalichowk"
+    },
+    "w744367791": {
+      "address": "471/434 Pakhara pali chowk"
+    },
+    "w744367796": {
+      "address": "471/451/40 Shantinagar chowk"
+    },
+    "w744367825": {
+      "address": "572 Further lite school chock"
+    },
+    "w744367826": {
+      "address": "42 Jitpur chock"
+    },
+    "w744367832": {
+      "address": "1948 Bipasaroad"
+    },
+    "w744367833": {
+      "address": "1330 Bypasss chowk"
+    },
+    "w744367835": {
+      "address": "1371 Bipasaroad"
+    },
+    "w744367837": {
+      "address": "1225/55 Bipasa road"
+    },
+    "w744367838": {
+      "address": "21 Suryapurachowk"
+    },
+    "w744367844": {
+      "address": "842/61 Campus"
+    },
+    "w744367863": {
+      "address": "156/7 Jitpur chowk"
+    },
+    "w744367879": {
+      "address": "961/25 Ghodpali chowk"
+    },
+    "w744367882": {
+      "address": "996 Ghodpali chowk"
+    },
+    "w744367886": {
+      "address": "963 Ghodpali chowk"
+    },
+    "w744367901": {
+      "address": "850 Durga mandir tole"
+    },
+    "w744367905": {
+      "address": "2013 Jhari khola chock road"
+    },
+    "w744367910": {
+      "address": "754 Ghodpali chowk"
+    },
+    "w744367911": {
+      "address": "740 Ghodpali chowk"
+    },
+    "w744367935": {
+      "address": "384 Campus road chock"
+    },
+    "w744367940": {
+      "address": "308 Bypass chowk"
+    },
+    "w744367956": {
+      "address": "237 Kerwani chowk"
+    },
+    "w744367957": {
+      "address": "264 Kerwani chowk"
+    },
+    "w744367963": {
+      "address": "109 Kerwani chowk"
+    },
+    "w744367965": {
+      "address": "51 Kerwani chowk"
+    },
+    "w744367976": {
+      "address": "253 Suryapura"
+    },
+    "w744367978": {
+      "address": "269 Suryapura chowk"
+    },
+    "w744367982": {
+      "address": "348/94 Suryapura"
+    },
+    "w744367984": {
+      "address": "348/85 Suryapura chowk"
+    },
+    "w744367989": {
+      "address": "348/20 Suryapura chock"
+    },
+    "w744367991": {
+      "address": "348/52 Suryapura chowk"
+    },
+    "w744367993": {
+      "address": "348/29 Suryapura"
+    }
+  }
+}

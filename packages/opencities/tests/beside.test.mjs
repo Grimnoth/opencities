@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { closest, drawerOf, fitting, ownerOf, refit, ROOM, sharesOf } from "../src/engine/beside.ts";
+import { apart, closest, drawerOf, fitting, ownerOf, refit, ROOM, sharesOf, standing, WIDER } from "../src/engine/beside.ts";
 
 const west = { id: "west", center: [0, 0], reach: 3000, border: [[[-1, -1], [1, -1], [1, 0.02], [-1, 0.02]]] };
 const east = { id: "east", center: [0, 0.04], reach: 3000, border: [[[-1, 0.02], [1, 0.02], [1, 1], [-1, 1]]] };
@@ -103,6 +103,7 @@ test("the size of a map counts its ground too, and uses the limit every place ha
   const place = withLook((await import("node:url")).fileURLToPath(folder), await read("place.json")), { center } = place, scene = await read("scene.json"), look = lookOf(place);
   const all = await sizeOf(scene, center, look), standing = weightOf(scene, center, look) / 1e6;
   assert.ok(all > standing && all < standing + 30, `${all} MB with the ground, ${standing} without`);
+  assert.ok((await sizeOf(scene, center, look, false, undefined, undefined, [await read("rails.json"), null])) > all, "tracks and trains count too");
   assert.equal("innerWidth" in globalThis, false, "leaves nothing behind");
 });
 
@@ -155,6 +156,20 @@ test("roaming draws the same border samples and camera position from both maps",
     const offset = grids[0][i] - grids[1][i];
     assert.ok(Math.abs(offset - Math.round(offset)) < 1e-8);
   }
+});
+
+test("where a neighbor's map ends, people stand on their own ground, which they see there", async () => {
+  const { blendAt, maskGrid } = await import("../src/engine/beside.ts");
+  // The neighbor covers the south. Its map ends 500 m north of the middle of this one, with no border there.
+  const here = { id: "here", center: [37.87, -122.27], reach: 4300 }, south = { id: "south", center: [37.80, -122.27], reach: 4000, border: [[[37.7, -122.4], [37.7, -122.1], [37.95, -122.1], [37.95, -122.4]]] };
+  const z = (here.center[0] - south.center[0]) * 111320, wide = 111320 * Math.cos(here.center[0] * Math.PI / 180), grid = maskGrid(here.center, [{ x: 0, z, reach: south.reach }]);
+  const owner = (square) => drawerOf([here, south], [here.center[0] - (grid.z0 + (Math.floor(square / grid.cols) + 0.5) * grid.dz) / 111320, here.center[1] + (grid.x0 + (square % grid.cols + 0.5) * grid.dx) / wide]);
+  const share = (x, at) => blendAt(grid, x, at).reduce((sum, [square, part]) => sum + (owner(square) ? part : 0), 0), end = z - south.reach;
+  assert.equal(share(0, end + 100), 1);
+  for (const past of [100, 400, 3000]) assert.equal(share(0, end - past), 0, `${past} m past its end`);
+  // The outermost squares are this map's own, so the picture is the same just inside and just outside of the mask.
+  for (let i = 0; i < grid.cols; i++) for (const j of [0, grid.rows - 1]) assert.equal(owner(j * grid.cols + i), 0);
+  for (let j = 0; j < grid.rows; j++) for (const i of [0, grid.cols - 1]) assert.equal(owner(j * grid.cols + i), 0);
 });
 
 test("very large overlaps stay within the texture budget, and invalid bounds cannot loop", async () => {
@@ -214,6 +229,8 @@ test("the blocks of a large neighbor change as someone moves along it, and never
   assert.equal(changes, 0);
   // Where everything fits, everything is there.
   assert.equal(refit(all, all, [], 170, 170, far(0)).add.length, 20);
+  // Tenths of a megabyte don't add up exactly, and the last square must not stay out for that.
+  for (let n = 1; n < 60; n++) { const some = all.map((s, i) => ({ ...s, mb: ((i * 7 + n) % 23) / 10 })); assert.equal(refit(some, some, [], 66, 66, far(0)).add.length, 20); }
 });
 
 test("a tree on the border is left out or drawn whole, while the ground is cut along the line", async () => {
@@ -230,4 +247,36 @@ test("a tree on the border is left out or drawn whole, while the ground is cut a
   leaveOut(ground);
   assert.equal(ground.vertexShader, "void main() {}");
   assert.match(ground.fragmentShader, /void main\(\) \{ cutOut\(\);/);
+});
+
+test("people near a border stand on the ground they see, whichever map they are on", () => {
+  // Across the border the other map's ground lies 2 m higher, and further on 2 m lower.
+  for (const rise of [2, -2]) for (let share = 0; share <= 1; share += 0.01) {
+    const here = standing(10, [[share, () => 10 + rise]]), there = standing(10 + rise, [[1 - share, () => 10]]);
+    // The same from both maps, so nobody jumps when one hands over to the other.
+    if (Math.abs(share - 0.47) > 0.006 && Math.abs(share - 0.53) > 0.006) assert.equal(here, there, `${share}`);
+    if (share < 0.32) assert.equal(here, 10);
+    else if (share > 0.48 && share < 0.52) assert.equal(here, Math.max(10, 10 + rise));
+    else if (share > 0.54) assert.equal(here, 10 + rise);
+  }
+  // Where three maps meet and none has half of a spot, this one's ground is there.
+  assert.equal(standing(10, [[0.3, () => 20], [0.3, () => 30]]), 10);
+});
+
+test("where two grounds don't meet, only the lower one goes on, so there is no hole and no street is buried", () => {
+  const flat = () => 10, bank = (x) => (x > 100 ? 13 : 10);
+  assert.equal(apart(flat, () => 10.2, 100, 0, [0, 40]), 0);
+  assert.equal(apart(flat, bank, 60, 0, [0, 40]), 0);
+  // Only one end of the side lies under the bank, or only the strip beyond it.
+  assert.equal(apart(flat, bank, 90, 0, [40, 0]), -3);
+  assert.equal(apart(bank, flat, 96, 0, [0, 40]), 3);
+  // This map is lower. It goes on under the neighbor's bank, and people stand on the bank.
+  assert.equal(standing(10, [[0.6, () => 13]], 1), 13);
+  // The bank ends at the line, so on this side people stand on this map's street, which they see.
+  assert.equal(standing(10, [[0.4, () => 13]], 1), 10);
+  // The same from the other map, where the neighbor is the lower one.
+  assert.equal(standing(13, [[0.4, () => 10]], -1), 13);
+  assert.equal(standing(13, [[0.6, () => 10]], -1), 10);
+  // Neither leaves a gap, at any spot.
+  for (let share = 0; share <= 1; share += 0.01) for (const wide of [-1, 0, 1]) assert.ok(Number.isFinite(standing(NaN, [[share, () => 5]], wide)) || share <= 0.6751);
 });

@@ -1,0 +1,78 @@
+{
+ "id": "w320586204",
+ "name": "Summit Lodge",
+ "by": "gdilla",
+ "shapeSources": [
+  "https://open.canada.ca/data/en/dataset/0fe65119-e96e-4a57-8bfe-9d9245fba06b",
+  "https://www.openstreetmap.org/way/320586204"
+ ],
+ "notes": "Heights and roof slopes are read from Natural Resources Canada's laser scan at 1 m. The two leaning roofs follow the scan. The glass, timber and colors are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     49.6711782,
+     -123.1309009
+    ],
+    [
+     49.671213,
+     -123.1311387
+    ],
+    [
+     49.6712253,
+     -123.1311345
+    ],
+    [
+     49.6712275,
+     -123.1311494
+    ],
+    [
+     49.6709802,
+     -123.1310584
+    ],
+    [
+     49.6710834,
+     -123.1308106
+    ]
+   ],
+   "top": 10.8,
+   "roof": "slope",
+   "roofHeight": 4.2,
+   "slopeToward": 4,
+   "wall": "#8b6b4c",
+   "windows": "glass",
+   "roofColor": "#6b6f70"
+  },
+  {
+   "outline": [
+    [
+     49.6712275,
+     -123.1311494
+    ],
+    [
+     49.6712552,
+     -123.1313344
+    ],
+    [
+     49.6710666,
+     -123.1314016
+    ],
+    [
+     49.6709033,
+     -123.1312428
+    ],
+    [
+     49.6709802,
+     -123.1310584
+    ]
+   ],
+   "top": 11.6,
+   "roof": "slope",
+   "roofHeight": 2.7,
+   "slopeToward": 9,
+   "wall": "#8b6b4c",
+   "windows": "glass",
+   "roofColor": "#6b6f70"
+  }
+ ]
+}

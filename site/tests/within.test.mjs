@@ -3,7 +3,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import test from "node:test";
 import { fullName, placeIn, search, where } from "../src/lib/brand.ts";
 import { countryNames } from "../src/lib/countries.ts";
-import { destinations, partsOf, whole } from "../src/lib/find.ts";
+import { partsOf, whole } from "../src/lib/find.ts";
 import { LANGUAGES } from "../src/lib/language.ts";
 
 const root = new URL("../../places/", import.meta.url), names = (dir) => readdirSync(dir).filter((f) => !f.startsWith("."));
@@ -29,15 +29,22 @@ test("a part of a city that shares its name with a country stands without it", (
   for (const l of Object.keys(LANGUAGES)) { assert.equal(fullName(placeIn(p, l)), "Queenstown", l); assert.ok(countryNames("sg").includes(names[l].name)); }
 });
 test("every place is in the list or under its city, and a city with its parts counts once", () => {
-  const cards = destinations(list, "").cards, parts = partsOf(list), seen = [...cards, ...cards.flatMap((p) => parts.get(p.id) ?? [])];
+  const cards = whole(list), parts = partsOf(list), seen = [...cards, ...cards.flatMap((p) => parts.get(p.id) ?? [])];
   assert.deepEqual(seen.map((p) => p.id).sort(), list.map((p) => p.id).sort());
-  assert.equal(whole(list).length, cards.length);
   assert.deepEqual(parts.get("us/new-york").map((p) => p.id).includes("us/flatbush"), true);
   assert.ok(!cards.some((p) => p.id === "us/flatbush"));
-  assert.deepEqual(destinations(list, "  ").cards, cards);
 });
+test("the globe on Explore has one dot for each card, and a part only while someone points at its name", () => {
+  const src = readFileSync(new URL("../src/components/explore.tsx", import.meta.url), "utf8"), body = /pins = useMemo\(\(\) => (\{.*?\}), \[parts, shown, hover\]\)/.exec(src)?.[1];
+  assert.ok(body && /<Globe [^>]*shown=\{pins\}/.test(src), "the globe shows these dots");
+  const dots = (hover) => new Function("parts", "shown", "hover", body)(partsOf(list), whole(list), hover);
+  assert.deepEqual(dots(null), whole(list));
+  assert.deepEqual(dots("us/new-york"), whole(list));
+  assert.deepEqual(dots("us/flatbush").filter((p) => !whole(list).includes(p)).map((p) => p.id), ["us/flatbush"]);
+});
+
 test("a search still finds a part by its own name, its city and its state, and the city comes first", () => {
-  for (const l of ["en", "zh", "ar", "de"]) { const shown = list.map((p) => placeIn(p, l)); for (const [q, id] of [["Flatbush", "us/flatbush"], ["Wilanow", "pl/wilanow"], ["wilanow warsaw", "pl/wilanow"], ["Masovian", "pl/wilanow"], ["Masovian Voivodeship", "pl/wilanow"], ["송파", "kr/songpa"]]) assert.ok(destinations(shown, q).cards.some((p) => p.id === id), `${q} in ${l}`); }
+  for (const l of ["en", "zh", "ar", "de"]) { const shown = list.map((p) => placeIn(p, l)); for (const [q, id] of [["Flatbush", "us/flatbush"], ["Wilanow", "pl/wilanow"], ["wilanow warsaw", "pl/wilanow"], ["Masovian", "pl/wilanow"], ["Masovian Voivodeship", "pl/wilanow"], ["송파", "kr/songpa"]]) assert.ok(search(shown, q).some((p) => p.id === id), `${q} in ${l}`); }
   assert.equal(search(list, "new york")[0].id, "us/new-york"); assert.equal(search(list, "seoul")[0].id, "kr/seoul");
 });
 test("a city that comes later adopts its parts, and until then they stand in the list themselves", () => {

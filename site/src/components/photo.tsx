@@ -64,7 +64,7 @@ function ShareCard({ picture, name, text, className }: { picture: Blob | null; n
     try { await navigator.clipboard.write([new ClipboardItem({ "image/png": png.current! })]); setSaid(t("copy.done")); } catch { if (picture) await keep(picture, name); setSaid(t("walk.photo.saved")); }
   };
   const post = async (url: string) => { await copy(); window.open(url, "_blank", "noopener"); };
-  const row = "flex min-h-11 w-full items-center gap-3 rounded-md px-3 text-start text-[15px] font-medium hover:bg-white/15";
+  const row = "flex min-h-11 w-full items-center gap-3 rounded-md px-3 text-start text-[15px] font-medium hover:bg-black/6";
   const logo = (d: string) => <svg viewBox="0 0 24 24" className="size-5 shrink-0" fill="currentColor" aria-hidden><path d={d} /></svg>;
   return (
     <div ref={box} className="relative">

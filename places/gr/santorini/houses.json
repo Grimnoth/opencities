@@ -1,0 +1,6 @@
+{
+  "about": "Lime-washed houses of the Cyclades. Which rooms have a barrel vault and which a terrace, their doors, windows and steps are typical, because no map records them. Shares and colors were estimated from open photos of Oia and Fira.",
+  "rules": [
+    { "style": "cycladic", "height": [2.5, 18], "size": [12, 4500], "source": "https://www.santorini-view.com/traditional-architecture/", "checked": "2026-12-30" }
+  ]
+}

@@ -81,7 +81,7 @@ function sectionsIn(p: Part[], x: number, z: number, usual: (id: string | 0) => 
 }
 
 /** Edges, stair huts, water tanks, air conditioners and plants on the flat roofs near the camera, of plain and of detailed buildings. `usual` says which buildings may get them, and `stood` what is there already. It stops often, so it never holds up a picture. Says whether it drew any. */
-export function* furnishRoofs(mesh: ReturnType<typeof cornersOf>, rows: Rows[], ground: Ground, x: number, z: number, look: Look, usual: (id: string | 0) => boolean = () => true, stood: Stood = new Map()) {
+export function* furnishRoofs(mesh: ReturnType<typeof cornersOf>, rows: Rows[], ground: Ground, x: number, z: number, look: Look, usual: (id: string | 0) => boolean = () => true, stood: Stood = new Map(), panels?: Set<number>) {
   const near: { row?: Rows["b"][number]; part?: Part; own?: Part[]; d: number }[] = [];
   for (const { b, p } of rows) {
     yield;
@@ -155,6 +155,8 @@ export function* furnishRoofs(mesh: ReturnType<typeof cornersOf>, rows: Rows[], 
         quad([px, y, -py], [qx, y, -qy], [qx + ix, y, -(qy + iy)], [px + ix, y, -(py + iy)], [0, 1, 0], paint);
       }
     });
+    // Solar panels need the whole roof.
+    if (panels?.has(group)) continue;
     // Everything else stands along the walls, where it leaves the middle free.
     const taken = part ? [...before?.taken ?? []] : boxes.map(([bx, by, long, wide]) => [bx, by, Math.hypot(long, wide) / 2]);
     // The map draws the lift housing of a detailed building, so only the air handlers are missing.

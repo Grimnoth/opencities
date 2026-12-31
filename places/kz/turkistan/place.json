@@ -1,0 +1,145 @@
+{
+  "id": "kz/turkistan",
+  "name": "Turkistan",
+  "region": "Turkistan Region",
+  "country": "Kazakhstan",
+  "names": {
+    "zh": {
+      "name": "突厥斯坦",
+      "region": "突厥斯坦州"
+    },
+    "es": {
+      "name": "Turkestan",
+      "region": "Provincia de Turquestán"
+    },
+    "fr": {
+      "name": "Turkestan",
+      "region": "Oblys du Turkestan"
+    },
+    "ja": {
+      "name": "テュルキスタン",
+      "region": "テュルキスタン州"
+    },
+    "de": {
+      "name": "Türkistan",
+      "region": "Gebiet Türkistan"
+    },
+    "pt": {
+      "name": "Turquestão",
+      "region": "Turquestão"
+    },
+    "it": {
+      "name": "Turkistan",
+      "region": "Regione del Turkistan"
+    },
+    "ko": {
+      "name": "투르키스탄",
+      "region": "투르키스탄주"
+    },
+    "hi": {
+      "name": "तुर्किस्तान",
+      "region": "तुर्किस्तान प्रांत"
+    },
+    "pl": {
+      "name": "Turkiestan",
+      "region": "Obwód turkiestański"
+    },
+    "ru": {
+      "name": "Туркестан",
+      "region": "Туркестанская область"
+    },
+    "he": {
+      "name": "טורקיסטן"
+    },
+    "fi": {
+      "name": "Türkistan",
+      "region": "Türkistanin alue"
+    },
+    "ar": {
+      "name": "تركستان",
+      "region": "منطقة تركستان"
+    },
+    "id": {
+      "name": "Turkistan",
+      "region": "Provinsi Turkistan"
+    },
+    "tr": {
+      "name": "Türkistan",
+      "region": "Türkistan Eyaleti"
+    }
+  },
+  "kind": "city",
+  "center": [
+    43.2972,
+    68.274
+  ],
+  "reach": 5000,
+  "population": 228003,
+  "populationSource": "https://www.openstreetmap.org/way/880812236",
+  "qualifies": "Turkistan has about 228,003 people.",
+  "osm": "way/880812236",
+  "wikidata": "Q848638",
+  "style": "turkistan",
+  "maintainers": [
+    "dickinsonre"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 38405,
+    "drawn": 26000,
+    "recorded": 14,
+    "floors": 232,
+    "guessed": 25754,
+    "sections": 63,
+    "bridges": 11,
+    "trees": 6592,
+    "mappedTrees": 0,
+    "joined": 12405,
+    "blocks": 11796
+  },
+  "relief": 37,
+  "built": "2026-12-31",
+  "added": "2026-12-30",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "private": [
+    "w617820548",
+    "w766496620"
+  ],
+  "view": {
+    "at": [
+      43.29725,
+      68.27145
+    ],
+    "facing": 350,
+    "distance": 255,
+    "rise": 0.33
+  },
+  "walk": {
+    "at": [
+      43.29668,
+      68.27235
+    ],
+    "facing": 318,
+    "rise": 0.02
+  },
+  "landmarks": [
+    {"id":"w117854803","name":"Mausoleum of Khoja Ahmed Yasawi","wikidata":"Q46069","names":{"zh":"霍贾·艾哈迈德·亚萨维陵墓","es":"Mausoleo de Khoja Ahmad Yasavi","fr":"Mausolée de Khoja Ahmed Yasavi","ja":"ホージャ・アフマド・ヤサヴィー廟","de":"Mausoleum von Hodscha Ahmad Yasawi","pt":"Mausoléu de Khoja Ahmed Yasawi","it":"Mausoleo di Khoja Ahmed Yasawi","hi":"ख़्वाजा अहमद यसवी का मक़बरा","pl":"Mauzoleum Ahmeda Chodży Jesewi","ru":"Мавзолей Ходжи Ахмеда Ясави","he":"המאוזוליאום של קוז'ה אחמט יסאווי","fi":"Ahmed Jasawin mausoleumi","ar":"ضريح خوجة أحمد يسوي","id":"Mausoleum Khoja Ahmed Yasawi","tr":"Hoca Ahmed Yesevi Türbesi","vi":"Lăng mộ Khoja Ahmed Yasavi","ne":"खोजा अहमद यसावीको चिहान","th":"อนุสาวรีย์บรรจุศพโฆฌา อาฮ์เมียต ยาซาวีย์"}},
+    {"id":"w1375037256","name":"Mausoleum of Rabia Sultan Begim","wikidata":"Q12559483","names":{"fr":"Mausolée de Rabia Soultan Beguim","hi":"राबिया सुल्तान बेगम का मक़बरा","ru":"Мавзолей Рабии султан бегим","tr":"Rabia Sultan Begüm Türbesi"}},
+    {"id":"w1031984039","name":"Altyn Samruk Theater"},
+    {"id":"w1031959453","name":"Khoja Ahmed Yasawi Mosque"},
+    {"id":"w240216090","name":"Turkistan Railway Station","wikidata":"Q99541356","names":{"fr":"Gare de Turkistan","ru":"Вокзал Туркестан"}}
+  ]
+}

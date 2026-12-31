@@ -2,7 +2,7 @@
 import { type RefObject, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import type { CityView, Landmark } from "opencities/engine";
-import { addressIn, localeOf, unitsOf } from "@/lib/language";
+import { addressIn, distance, inMiles } from "@/lib/language";
 import { keeper, landmarkIn, nextOf, type Progress, seenOf, stopOf } from "@/lib/tour";
 import { BAR, Down, ICON } from "./bar";
 import { useText } from "./text";
@@ -21,7 +21,7 @@ type Shared = { place: string; stops: Landmark[] | undefined; aim: string | null
 function Onward({ place, stops, onAim, onBadge }: Omit<Shared, "aim">) {
   const { t, language } = useText(), all = useProgress(), seen = seenOf(all, place, stops).length, next = nextOf(all, place, stops);
   return (
-    <button onClick={() => (next ? onAim(next) : onBadge())} onMouseDown={(e) => e.preventDefault()} className={`flex min-h-12 w-full items-center justify-between gap-3 rounded-lg px-4 py-1.5 mt-1.5 text-start leading-tight font-semibold hover:brightness-110 ${next ? "bg-[#f3c56b] text-black" : "bg-[#1d6b4c] text-white"}`}>
+    <button onClick={() => (next ? onAim(next) : onBadge())} onMouseDown={(e) => e.preventDefault()} className={`flex min-h-12 w-full items-center justify-between gap-3 rounded-lg px-4 py-1.5 mt-1.5 text-start leading-tight font-semibold hover:brightness-110 ${next ? "bg-[#f3c56b]! text-black" : "bg-[#1d6b4c]! text-white"}`}>
       <span className="min-w-0 wrap-anywhere">{next ? t(seen ? "tour.next" : "tour.start", { name: landmarkIn(next, language) }) : t("tour.badge")}</span>
       <svg className="shrink-0 rtl:-scale-x-100" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M4 12h16M13.5 5.5 20 12l-6.5 6.5" /></svg>
     </button>
@@ -37,10 +37,10 @@ function Stops({ place, stops, aim, onAim }: Omit<Shared, "onBadge">) {
         const name = landmarkIn(s, language), been = seen.includes(s.id), flew = all[place]?.seen[s.id]?.flew;
         return (
           <li key={s.id}>
-            <button onClick={() => onAim(s)} onMouseDown={(e) => e.preventDefault()} aria-pressed={aim === s.id} title={t("tour.fly", { name })} className={`flex min-h-11 w-full items-center gap-3 rounded-lg px-2 py-1 text-start leading-tight hover:bg-white/12 ${aim === s.id ? "bg-white/12" : ""}`}>
+            <button onClick={() => onAim(s)} onMouseDown={(e) => e.preventDefault()} aria-pressed={aim === s.id} title={t("tour.fly", { name })} className={`flex min-h-11 w-full items-center gap-3 rounded-lg px-2 py-1 text-start leading-tight hover:bg-black/6 ${aim === s.id ? "bg-black/6" : ""}`}>
               <Check n={i + 1} seen={been} />
               <span className="min-w-0 flex-1 font-medium wrap-anywhere">{name}{been && <span className="sr-only"> ({t("tour.checked", { name })})</span>}</span>
-              {flew && <span className="flex shrink-0 -rotate-3 items-center gap-1 rounded border-2 border-current px-1.5 py-0.5 text-[12px] font-bold text-[#9cc9ee] uppercase">{t("tour.flew")}</span>}
+              {flew && <span className="flex shrink-0 -rotate-3 items-center gap-1 rounded border-2 border-current px-1.5 py-0.5 text-[12px] font-bold text-[#0b4f94] uppercase">{t("tour.flew")}</span>}
             </button>
           </li>
         );
@@ -72,13 +72,12 @@ export function TourButton({ city, roaming, onAgain, onEarly, ...props }: Shared
       const way = city.current?.toward(to);
       if (!way) return setFar(null);
       if (arrow.current) arrow.current.style.transform = `rotate(${way.turn}deg)`;
-      const [m, km] = unitsOf(language);
-      setFar(way.meters < 1000 ? `${Math.max(10, Math.round(way.meters / 10) * 10)} ${m}` : `${new Intl.NumberFormat(localeOf(language), { maximumFractionDigits: 1 }).format(way.meters / 1000)} ${km}`);
+      setFar(distance(way.meters, language, inMiles(place, language)));
     };
     look();
     const every = setInterval(look, 150);
     return () => clearInterval(every);
-  }, [roaming, at, city, language]);
+  }, [roaming, at, city, language, place]);
   useEffect(() => {
     if (!open) return;
     const away = (e: PointerEvent) => { if (!box.current?.contains(e.target as Node)) setOpen(false); };
@@ -93,12 +92,12 @@ export function TourButton({ city, roaming, onAgain, onEarly, ...props }: Shared
   // On the map itself the button is the way in, until there is nothing left to visit.
   const next = nextOf(all, place, stops), more = stops ? next : seen < total, split = !roaming && more, goes = far && said, press = () => { if (onEarly && more) { setEarly(true); onEarly(); } else if (!roaming && next) { setOpen(false); props.onAim(next); } else setOpen(!open); };
   return (
-    <div ref={box} className={`z-20 max-sm:grow lg:relative ${goes ? "min-w-min sm:min-w-0" : "min-w-0"} ${open ? "z-40" : ""}`}>
+    <div ref={box} className={`z-20 lg:relative group-has-data-open/top:hidden ${goes ? "min-w-min sm:min-w-0" : "min-w-0"} ${open ? "z-40" : ""}`}>
       <div className="flex w-full glass rounded-lg sm:w-fit sm:max-w-full lg:max-w-96">
       <button onClick={press} onMouseDown={(e) => e.preventDefault()} aria-busy={early && !stops} aria-expanded={roaming || !more ? open : undefined} aria-label={`${says}. ${t("tour.open", { seen, all: total })}`} title={t("tour")} className={`${BAR} h-11! max-sm:grow max-sm:justify-center ${split ? "pe-0!" : ""} ${goes ? "max-[359px]:px-1" : ""}`}>
         {goes
-          ? <svg ref={arrow} className={ICON} viewBox="0 0 24 24" fill="#f3c56b" aria-hidden><path d="M12 2 20 21 12 16.500 4 21Z" /></svg>
-          : <svg className={`${ICON} ${early && !stops ? "animate-pulse" : ""}`} viewBox="0 0 24 24" fill="#f3c56b" aria-hidden><path d="M12 2.200 15 8.700 22 9.500 16.800 14.300 18.200 21.300 12 17.800 5.800 21.300 7.200 14.300 2 9.500 9 8.700Z" /></svg>}
+          ? <svg ref={arrow} className={ICON} viewBox="0 0 24 24" fill="#f3b93f" stroke="#c98a12" strokeWidth="1.5" strokeLinejoin="round" aria-hidden><path d="M12 2 20 21 12 16.500 4 21Z" /></svg>
+          : <svg className={`${ICON} ${early && !stops ? "animate-pulse" : ""}`} viewBox="0 0 24 24" fill="#f3b93f" stroke="#c98a12" strokeWidth="1.5" strokeLinejoin="round" aria-hidden><path d="M12 2.200 15 8.700 22 9.500 16.800 14.300 18.200 21.300 12 17.800 5.800 21.300 7.200 14.300 2 9.500 9 8.700Z" /></svg>}
         {/* The way to the stop is as wide for every distance, so the buttons beside it stand still. */}
         {goes
           ? <><span className="min-w-0 truncate max-xl:hidden">{said}</span><span className="min-w-12 shrink-0 max-[359px]:min-w-0 text-center tabular-nums xl:min-w-14 xl:font-medium xl:opacity-85">{far}</span></>
@@ -114,8 +113,8 @@ export function TourButton({ city, roaming, onAgain, onEarly, ...props }: Shared
         {seen < stops.length && <p className="px-2 pt-1 pb-1 text-[14px] leading-snug opacity-85">{t("tour.intro")}</p>}
         <Stops {...props} onAim={(s) => { props.onAim(s); setOpen(false); }} />
         <Onward {...props} onAim={(s) => { props.onAim(s); setOpen(false); }} onBadge={() => { setOpen(false); props.onBadge(); }} />
-        {seen === stops.length && <Link href={addressIn(language, "/passport")} className="mt-1 flex min-h-11 items-center justify-center rounded-lg px-4 font-medium hover:bg-white/12">{t("passport.see")}</Link>}
-        {seen > 0 && <button onClick={onAgain} onMouseDown={(e) => e.preventDefault()} className="mt-1 min-h-11 w-full rounded-lg px-4 font-medium hover:bg-white/12"><span aria-hidden>↻ </span>{t("tour.again")}</button>}
+        {seen === stops.length && <Link href={addressIn(language, "/passport")} className="mt-1 flex min-h-11 items-center justify-center rounded-lg px-4 font-medium hover:bg-black/6">{t("passport.see")}</Link>}
+        {seen > 0 && <button onClick={onAgain} onMouseDown={(e) => e.preventDefault()} className="mt-1 min-h-11 w-full rounded-lg px-4 font-medium hover:bg-black/6"><span aria-hidden>↻ </span>{t("tour.again")}</button>}
       </section>}
     </div>
   );
