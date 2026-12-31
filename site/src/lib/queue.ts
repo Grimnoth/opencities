@@ -113,6 +113,8 @@ const placesOf = (paths: string[]) => [...new Set(paths.flatMap((p) => PLACE.exe
 /** What can change while the files stay the same, so it is all that a page asks for again. */
 export type Moving = Pick<PullNode, "number" | "headRefOid" | "isDraft" | "mergeable" | "author" | "labels" | "assignees" | "reviewRequests" | "reviews" | "comments" | "commits">;
 export type Live = Pick<QueuePull, "head" | "review" | "state" | "why" | "checks" | "claude" | "labels" | "assigned" | "draft" | "small" | "slow" | "helper" | "since" | "second" | "spoke" | "owners" | "cleared">;
+/** The label that starts the week for the author, as in site/scripts/stale.mjs. */
+const WAITING = "waiting-on-contributor";
 /** Checks and Claude's review usually take under half an hour together. In December 2026 half of the merge trains came within 26 minutes, and the slowest of 60 after 2 hours. */
 const LONG = 3600_000;
 export const TRAINS = 2 * LONG;
@@ -128,18 +130,20 @@ export function standing(pr: Moving, small: boolean, now: Date): Live {
   // Once the author has pushed again, somebody has to look again. A Not yet from the review queue also leaves a mark on its commit, as nobody can ask themselves for changes.
   const later = mark?.state === "PENDING" && mark.creator?.__typename === "User" ? { who: mark.creator.login, at: mark.createdAt } : null;
   const asked = [...said].filter(([who, s]) => s === "CHANGES_REQUESTED" && about.get(who) === pr.headRefOid && who !== later?.who).map(([who]) => ({ who })), approved = [...said].filter(([, s]) => s === "APPROVED").map(([who]) => who);
-  const author: Why[] = [
-    ...(pr.isDraft ? [{ k: "draft" } as const] : []),
-    ...(pr.mergeable === "CONFLICTING" ? [{ k: "conflicts" } as const] : []),
-    ...checks.filter((c) => REQUIRED.includes(c.name) && c.result === "fail").map((c) => ({ k: "check", name: c.name } as const)),
-    ...(claude === "fail" ? [{ k: "claude" } as const] : []),
-    ...[...asked, ...(later ? [later] : [])].map((x) => ({ k: "changes", ...x } as const)),
-  ];
   // As in auto-merge.mjs: once a maintainer has written on it, or anybody else has reviewed it, or somebody took it off a train, the job for small changes leaves it to them.
   const other = (who: { login: string } | null) => who?.login !== pr.author?.login, helped = list(pr.comments).find((c) => MAINTAINER.test(c.authorAssociation) && other(c.author) && c.author?.login !== "github-actions") ?? reviews.find((r) => other(r.author));
   // Who wrote last about the newest commit: a maintainer, or its author.
   const words = [...list(pr.comments).map((c) => ({ ...c, at: c.createdAt, yes: false })), ...reviews.map((r) => ({ ...r, at: r.submittedAt, yes: r.state === "APPROVED" }))].filter((w) => !!w.at && !!w.author && w.at > (commit?.committedDate ?? "~")).sort((a, b) => a.at!.localeCompare(b.at!));
   const last = words.findLast((w) => !other(w.author) || (MAINTAINER.test(w.authorAssociation) && w.author!.login !== "github-actions")), spoke = last && other(last.author) ? { who: last.author!.login, at: last.at!, yes: last.yes } : null;
+  // The label says that the author has to do something. It counts from what a maintainer wrote about the newest commit until the author answers or pushes, so an old label hides nothing.
+  const waits = spoke && !spoke.yes && labels.includes(WAITING) && ![...asked, ...(later ? [later] : [])].some((x) => x.who === spoke.who) ? { who: spoke.who, at: spoke.at } : null;
+  const author: Why[] = [
+    ...(pr.isDraft ? [{ k: "draft" } as const] : []),
+    ...(pr.mergeable === "CONFLICTING" ? [{ k: "conflicts" } as const] : []),
+    ...checks.filter((c) => REQUIRED.includes(c.name) && c.result === "fail").map((c) => ({ k: "check", name: c.name } as const)),
+    ...(claude === "fail" ? [{ k: "claude" } as const] : []),
+    ...[...asked, ...(later ? [later] : []), ...(waits ? [waits] : [])].map((x) => ({ k: "changes", ...x } as const)),
+  ];
   // A conflict alone sends nothing back: a person can say Go, and the train or an agent solves it.
   const clash = author.filter((w) => w.k === "conflicts"), stops = author.length > clash.length;
   const off = mark?.state === "FAILURE" ? { author: mark.creator } : null, person = off ?? helped, alone = small && !person;
@@ -242,8 +246,8 @@ const BACK = 12;
 /** The question for one page of open pull requests. GitHub gives up after 10 seconds. At the end of 2026, 50 with their checks and files took it 9, and 25 took 5. */
 export const questionFor = (after: string | null) => `{ ${PROJECT} { pullRequests(first: 25, states: OPEN, baseRefName: "main", orderBy: { field: CREATED_AT, direction: ASC }${after ? `, after: ${JSON.stringify(after)}` : ""}) { nodes { ${PULLS} } pageInfo { hasNextPage endCursor } } } }`;
 
-/** The next hundred files of each pull request that has more. */
-export function filesFor(pulls: PullNode[]) {
+/** The next hundred files of each pull request, or the first hundred if none were read yet. */
+export function filesFor(pulls: { number: number; files: { pageInfo?: { endCursor: string | null } } | null }[]) {
   return `{ ${PROJECT} { ${pulls.map((p) => `p${p.number}: pullRequest(number: ${p.number}) { files(first: 100, after: ${JSON.stringify(p.files?.pageInfo?.endCursor ?? null)}) { nodes { path changeType } pageInfo { hasNextPage endCursor } } }`).join(" ")} } }`;
 }
 

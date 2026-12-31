@@ -1,0 +1,174 @@
+{
+  "id": "es/badalona",
+  "name": "Badalona",
+  "region": "Catalonia",
+  "country": "Spain",
+  "names": {
+    "zh": {
+      "name": "巴达洛纳",
+      "region": "加泰罗尼亚"
+    },
+    "es": {
+      "name": "Badalona",
+      "region": "Cataluña"
+    },
+    "fr": {
+      "name": "Badalone",
+      "region": "Catalogne"
+    },
+    "ja": {
+      "name": "バダロナ",
+      "region": "カタルーニャ州"
+    },
+    "de": {
+      "name": "Badalona",
+      "region": "Katalonien"
+    },
+    "pt": {
+      "name": "Badalona",
+      "region": "Catalunha"
+    },
+    "it": {
+      "name": "Badalona",
+      "region": "Catalogna"
+    },
+    "ko": {
+      "name": "바달로나",
+      "region": "카탈루냐"
+    },
+    "hi": {
+      "name": "Badalona",
+      "region": "कैटलोनिया"
+    },
+    "pl": {
+      "name": "Badalona",
+      "region": "Katalonia"
+    },
+    "ru": {
+      "name": "Бадалона",
+      "region": "Каталония"
+    },
+    "he": {
+      "name": "בדאלונה",
+      "region": "קטלוניה"
+    },
+    "fi": {
+      "name": "Badalona",
+      "region": "Katalonia"
+    },
+    "ar": {
+      "name": "بادالونا",
+      "region": "كتالونيا"
+    },
+    "id": {
+      "name": "Badalona",
+      "region": "Katalonia"
+    },
+    "tr": {
+      "name": "Badalona",
+      "region": "Katalonya"
+    },
+    "vi": {
+      "name": "Badalona",
+      "region": "Catalunya"
+    },
+    "ne": {
+      "name": "Badalona",
+      "region": "Catalunya"
+    },
+    "th": {
+      "name": "บาดาโลนา",
+      "region": "แคว้นกาตาลุญญา"
+    }
+  },
+  "kind": "city",
+  "center": [
+    41.4485,
+    2.2375
+  ],
+  "reach": 3500,
+  "population": 230642,
+  "populationSource": "https://www.openstreetmap.org/relation/347954",
+  "qualifies": "Badalona has about 230,642 people.",
+  "osm": "relation/347954",
+  "wikidata": "Q15468",
+  "style": "badalona",
+  "maintainers": [
+    "xaviviro"
+  ],
+  "photos": [
+    700,
+    1610,
+    3675
+  ],
+  "counts": {
+    "mapped": 23722,
+    "drawn": 23722,
+    "recorded": 22197,
+    "floors": 1404,
+    "guessed": 121,
+    "sections": 62445,
+    "bridges": 690,
+    "trees": 90000,
+    "mappedTrees": 113119
+  },
+  "relief": 218,
+  "built": "2026-12-29",
+  "added": "2026-12-28",
+  "view": {
+    "at": [
+      41.4404,
+      2.2466
+    ],
+    "facing": 232,
+    "distance": 520,
+    "rise": 0.2
+  },
+  "walk": {
+    "at": [
+      41.44118,
+      2.24688
+    ],
+    "facing": 122.7,
+    "rise": -0.02
+  },
+  "landmarks": [
+    {"id":"w27633216","name":"Pont del Petroli","wikidata":"Q11942340","names":{"es":"Pont del Petroli","fr":"Pont du Pétrole"}},
+    {"id":"r12359909","name":"Anís del Mono","wikidata":"Q30301775","names":{}},
+    {"id":"w615390879","name":"Museu de Badalona","wikidata":"Q3821843","names":{"es":"Museo de Badalona","fr":"Musée de Badalone","de":"Badalona Museum"}},
+    {"id":"w127993417","name":"Sant Jeroni de la Murtra","wikidata":"Q7080173","names":{"es":"Monasterio de San Jerónimo de la Murtra"}},
+    {"id":"w236210974","name":"Palau Olímpic","wikidata":"Q1412278","names":{"zh":"巴达洛纳市体育馆","es":"Pabellón Olímpico de Badalona","fr":"Pavillon olympique de Badalone","ja":"パベジョン・オリンピコ・デ・バダローナ","de":"Pavelló Olímpic de Badalona","pt":"Palau Municipal d'Esports de Badalona","it":"Pabellón Olímpico de Badalona","he":"האולימפיקו דה בדאלונה","ar":"بابيلون أولمبيكو دي بادالونا","id":"Paviliun Olimpiade Badalona"}}
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Institut Cartogràfic i Geològic de Catalunya (ICGC), LiDAR Territorial v3.1 (2021 to 2023), edited by OpenCities",
+      "license": "CC-BY-4.0",
+      "url": "https://www.icgc.cat/ca/Geoinformacio-i-mapes/Dades-i-productes/Elevacions/Elevacions-territorial/LiDAR-Territorial",
+      "used": "Bare ground, and heights, shapes and colors of roofs"
+    },
+    {
+      "name": "Institut Cartogràfic i Geològic de Catalunya (ICGC), LiDAR Territorial v3.1 (2021 to 2023), edited by OpenCities",
+      "license": "CC-BY-4.0",
+      "url": "https://www.icgc.cat/ca/Geoinformacio-i-mapes/Dades-i-productes/Elevacions/Elevacions-territorial/LiDAR-Territorial",
+      "used": "Positions and heights of trees"
+    },
+    {
+      "name": "OpenCities, drawn in code from published measurements",
+      "license": "MIT",
+      "url": "https://areabadalona.com/diario/2026/10/07/el-pont-del-petroli-entra-en-la-fase-final-de-reconstruccio-amb-la-instal%C2%B7lacio-de-la-nova-plataforma/",
+      "used": "Shape of Pont del Petroli"
+    },
+    {
+      "name": "Institut Cartogràfic i Geològic de Catalunya (ICGC), Ortofoto Territorial",
+      "license": "CC BY 4.0",
+      "url": "https://www.icgc.cat/ca/Geoinformacio-i-mapes/Dades-i-productes/Imatge/Ortofoto-Territorial",
+      "used": "Aerial photos"
+    }
+  ]
+}

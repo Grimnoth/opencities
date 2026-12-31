@@ -1,0 +1,147 @@
+{
+  "id": "np/jaleshwar",
+  "name": "Jaleshwar",
+  "region": "Madhesh Province",
+  "country": "Nepal",
+  "names": {
+    "ja": {
+      "name": "ジャレスワル",
+      "region": "マデシ州"
+    },
+    "hi": {
+      "name": "जलेश्वर",
+      "region": "मधेश प्रदेश"
+    },
+    "ne": {
+      "name": "जलेश्वर",
+      "region": "मधेश प्रदेश"
+    }
+  },
+  "kind": "city",
+  "center": [
+    26.64919,
+    85.80009
+  ],
+  "reach": 2800,
+  "elevation": 67.6,
+  "population": 23533,
+  "populationSource": "https://www.openstreetmap.org/node/2307153775",
+  "qualifies": "Jaleshwar has about 23,533 people.",
+  "osm": "node/2307153775",
+  "wikidata": "Q2514515",
+  "style": "city",
+  "maintainers": [
+    "meravi"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 13683,
+    "drawn": 13683,
+    "recorded": 0,
+    "floors": 0,
+    "guessed": 13683,
+    "sections": 0,
+    "bridges": 5,
+    "trees": 17902,
+    "mappedTrees": 1
+  },
+  "relief": 10,
+  "built": "2026-12-31",
+  "added": "2026-12-31",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "view": {
+    "at": [
+      26.64919,
+      85.80009
+    ],
+    "facing": 35,
+    "distance": 600,
+    "rise": 0.35
+  },
+  "landmarks": [
+    {
+      "id": "w646832846",
+      "name": "Jaleshwor Municipality"
+    },
+    {
+      "id": "w646842483",
+      "name": "Jaleshwar Hospital"
+    },
+    {
+      "id": "n9776058703",
+      "name": "Parichaya Investment Pvt. Ltd",
+      "shape": [
+        {
+          "ends": [
+            [
+              26.64686,
+              85.79956
+            ],
+            [
+              26.647,
+              85.79956
+            ]
+          ],
+          "width": 16,
+          "low": 0,
+          "high": 20
+        }
+      ]
+    },
+    {
+      "id": "n9776058704",
+      "name": "National Life insurance Company",
+      "shape": [
+        {
+          "ends": [
+            [
+              26.64701,
+              85.79951
+            ],
+            [
+              26.64715,
+              85.79951
+            ]
+          ],
+          "width": 16,
+          "low": 0,
+          "high": 20
+        }
+      ]
+    },
+    {
+      "id": "n9776058705",
+      "name": "Laxmi Bank Limited",
+      "shape": [
+        {
+          "ends": [
+            [
+              26.64713,
+              85.79958
+            ],
+            [
+              26.64727,
+              85.79958
+            ]
+          ],
+          "width": 16,
+          "low": 0,
+          "high": 20
+        }
+      ]
+    }
+  ]
+}

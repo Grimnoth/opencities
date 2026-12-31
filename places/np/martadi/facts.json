@@ -1,0 +1,95 @@
+{
+  "w721511094": {
+    "name": "Agriculture Help Centre",
+    "use": "government"
+  },
+  "w721533076": {
+    "name": "Early Child Development",
+    "use": "ngo"
+  },
+  "w721533077": {
+    "name": "Rajali Health Centre",
+    "use": "health_post"
+  },
+  "w721533100": {
+    "name": "ward 3 office",
+    "use": "government"
+  },
+  "w721560581": {
+    "name": "Dristi",
+    "use": "hotel"
+  },
+  "w721570322": {
+    "name": "Badimalika Municipality Office Bajura",
+    "height": 9.5
+  },
+  "w721570326": {
+    "name": "Badimalika Municipality",
+    "height": 10,
+    "use": "government",
+    "website": "https://badimalikamun.gov.np/"
+  },
+  "w721570332": {
+    "name": "District Administration Office Bajura",
+    "height": 12
+  },
+  "w721571911": {
+    "name": "Agriculture Knowledge center,Bajura",
+    "use": "yes"
+  },
+  "w721792097": {
+    "name": "Municipalty Office",
+    "use": "government"
+  },
+  "w721806365": {
+    "name": "Bajura District Hospital",
+    "use": "hospital"
+  },
+  "w721839305": {
+    "name": "Shree Jana Prakash Primary School",
+    "use": "school"
+  },
+  "w835226610": {
+    "name": "Adharbhut Health Post",
+    "use": "health_post"
+  },
+  "w835226611": {
+    "name": "ward 6 office",
+    "use": "government"
+  },
+  "w835226627": {
+    "name": "Gaumul Gaunpalika office",
+    "website": "https://www.gaumulmun.gov.np/"
+  },
+  "w835226631": {
+    "name": "Kumari bank limited",
+    "use": "bank"
+  },
+  "w835509359": {
+    "name": "Shree Kailash Primary School",
+    "use": "school"
+  },
+  "w835667130": {
+    "name": "Administrative Building of Gaumul RM",
+    "height": 15
+  },
+  "w835764101": {
+    "name": "Shree Saraswati Vidhya Mandi Primary School",
+    "use": "school"
+  },
+  "w837015912": {
+    "name": "Badimalika Municipality office",
+    "website": "https://www.badimalikamun.gov.np/"
+  },
+  "w853690123": {
+    "name": "Covered Hall",
+    "height": 15
+  },
+  "w853705273": {
+    "name": "hulak office"
+  },
+  "w854463344": {
+    "name": "District Coordination Committe",
+    "height": 4
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "id": "np/dhulikhel",
+  "name": "Dhulikhel",
+  "region": "Bagmati Province",
+  "country": "Nepal",
+  "names": {
+    "ja": {
+      "name": "ドゥリケル",
+      "region": "バグマティ州"
+    },
+    "hi": {
+      "name": "धुलिखेल",
+      "region": "बागमती प्रदेश"
+    },
+    "ar": {
+      "name": "دوليخيل"
+    },
+    "ne": {
+      "name": "धुलिखेल",
+      "region": "बागमती प्रदेश"
+    }
+  },
+  "kind": "city",
+  "center": [
+    27.61892,
+    85.55292
+  ],
+  "reach": 2200,
+  "population": 14283,
+  "populationSource": "https://www.wikidata.org/wiki/Q576437",
+  "qualifies": "Dhulikhel has about 14,283 people.",
+  "osm": "node/1833834697",
+  "wikidata": "Q576437",
+  "style": "city",
+  "maintainers": [
+    "meravi"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 7341,
+    "drawn": 7341,
+    "recorded": 10,
+    "floors": 45,
+    "guessed": 7286,
+    "sections": 1432,
+    "bridges": 0,
+    "trees": 43306,
+    "mappedTrees": 25
+  },
+  "relief": 598,
+  "built": "2026-12-31",
+  "added": "2026-12-31",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "private": [
+    "w194902257",
+    "w206049826",
+    "w206055926",
+    "w206055933",
+    "w246752596",
+    "w255389683",
+    "w270548549",
+    "w272529790",
+    "w277770586",
+    "w277780431",
+    "w277780446",
+    "w313431723",
+    "w337627808",
+    "w341480554",
+    "w341516716",
+    "w341516726",
+    "w341516737",
+    "w341524415",
+    "w341539864",
+    "w341650220",
+    "w342213267",
+    "w400912294",
+    "w435492239",
+    "w694044190",
+    "w1234555719",
+    "w1377461374",
+    "w1553945143",
+    "w277780429",
+    "w277780432",
+    "w277780439",
+    "w435582663",
+    "w540186434"
+  ],
+  "view": {
+    "at": [
+      27.61892,
+      85.55292
+    ],
+    "facing": 35,
+    "distance": 600,
+    "rise": 0.35
+  },
+  "landmarks": [
+    {
+      "id": "w1240484269",
+      "name": "Kathmandu University School of Law"
+    },
+    {
+      "id": "w506986630",
+      "name": "Exam Controller Office, KU"
+    },
+    {
+      "id": "w930206023",
+      "name": "Kathmandu University Production Unit"
+    },
+    {
+      "id": "w540667619",
+      "name": "Department of Computer Science and Engineering"
+    },
+    {
+      "id": "w230154483",
+      "name": "Kathmandu University High School"
+    }
+  ]
+}

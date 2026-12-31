@@ -1,0 +1,301 @@
+{
+  "w344742985": {
+    "name": "हवन कुण्ड",
+    "use": "place_of_worship"
+  },
+  "w344742987": {
+    "name": "Nilkantha baba dham",
+    "use": "place_of_worship"
+  },
+  "w344742989": {
+    "name": "Nilkantha babadham",
+    "use": "place_of_worship"
+  },
+  "w346088582": {
+    "name": "Janata School",
+    "use": "school"
+  },
+  "w346231706": {
+    "name": "aasish church",
+    "use": "church"
+  },
+  "w353929103": {
+    "name": "Hotel Avenue"
+  },
+  "w610242583": {
+    "height": 4
+  },
+  "w612613582": {
+    "use": "static_caravan"
+  },
+  "w621638469": {
+    "name": "Smrity School",
+    "use": "school"
+  },
+  "w951503459": {
+    "name": "kalika cinema hall",
+    "use": "cinema"
+  },
+  "w970301880": {
+    "name": "लुम्बिनी प्रदेश प्रहरी तालिम केन्द्र बुटवल",
+    "use": "police"
+  },
+  "w972754851": {
+    "name": "DDC Lumbini Milk Supply"
+  },
+  "w972761346": {
+    "name": "Survey Office Butwal"
+  },
+  "w979792048": {
+    "name": "Kalika Manavgyan Secondary School",
+    "use": "school"
+  },
+  "w979792049": {
+    "name": "Kalika Manavgyan Secondary School",
+    "height": 14.2,
+    "use": "school"
+  },
+  "w979792050": {
+    "name": "Kalika Manavgyan Secondary School",
+    "use": "school"
+  },
+  "w979792053": {
+    "name": "Butwal Kalika Campus",
+    "height": 17.6,
+    "use": "school"
+  },
+  "w979792054": {
+    "name": "Butwal Kalika Campus",
+    "height": 17.6,
+    "use": "school"
+  },
+  "w980071745": {
+    "name": "Bohra's Store",
+    "height": 4,
+    "use": "retail"
+  },
+  "w980155005": {
+    "name": "NEA, Butwal Grid division",
+    "use": "government"
+  },
+  "w980174448": {
+    "height": 14.2,
+    "use": "residential"
+  },
+  "w980645435": {
+    "name": "Shree Pragati Secondary School",
+    "height": 4,
+    "use": "school"
+  },
+  "w983647734": {
+    "name": "Acharya Infotech"
+  },
+  "w983647736": {
+    "name": "Sujan and Subham meat shop"
+  },
+  "w983647744": {
+    "name": "Top-one Salon"
+  },
+  "w983647901": {
+    "name": "Shree shantoshi mata gurukul",
+    "use": "school"
+  },
+  "w983647904": {
+    "name": "B.P smriti pustakalaya",
+    "use": "library"
+  },
+  "w983647906": {
+    "name": "Durgamata mandir",
+    "use": "place_of_worship"
+  },
+  "w983647908": {
+    "name": "banpaley",
+    "use": "security"
+  },
+  "w983648074": {
+    "name": "Pathak kirana pasal"
+  },
+  "w983648086": {
+    "name": "GBC Heart Hospital",
+    "use": "hospital"
+  },
+  "w983648178": {
+    "name": "Badimalika stationary shop"
+  },
+  "w983648336": {
+    "name": "Butwal Technologies Pvt Ltd",
+    "height": 10.8
+  },
+  "w983803423": {
+    "name": "UniTech Nepal IT Solution Pvt. Ltd.",
+    "use": "office"
+  },
+  "w984182203": {
+    "name": "NIC ASIA BANK Ltd deepnagar counter",
+    "use": "bank"
+  },
+  "w984196227": {
+    "name": "Naso Specialty Cafe",
+    "use": "cafe"
+  },
+  "w984199940": {
+    "name": "DHL IT Group",
+    "use": "retail"
+  },
+  "w984257683": {
+    "name": "Tiptop Suit Tailor"
+  },
+  "w984257823": {
+    "name": "Babi Meat shop"
+  },
+  "w984257827": {
+    "name": "bhok niwaran kendra",
+    "use": "hotel"
+  },
+  "w984257878": {
+    "name": "suraj grill and metal shop"
+  },
+  "w984257969": {
+    "name": "neupaney dairy shop"
+  },
+  "w984258132": {
+    "name": "Shining Star EBHSS",
+    "use": "school"
+  },
+  "w984258231": {
+    "name": "Sahaj Bachat Tatha Rin Sahakari Sanstha Limited",
+    "use": "company"
+  },
+  "w984436518": {
+    "name": "Canon HSBS",
+    "use": "school"
+  },
+  "w984436520": {
+    "name": "Mens Space"
+  },
+  "w984436536": {
+    "name": "Communists party office( unified marksbaad leninbaad)",
+    "use": "political_party"
+  },
+  "w984460248": {
+    "name": "Paicho Pasal Pvt. Ltd."
+  },
+  "w984464125": {
+    "name": "Regent Hospitality, Butwal"
+  },
+  "w1000926659": {
+    "height": 10.8,
+    "use": "house"
+  },
+  "w1018491243": {
+    "name": "शंखरनगर खानेपानी उपोभक्ता तथा सरसफाइ संस्था",
+    "use": "government"
+  },
+  "w1053819647": {
+    "name": "Shivanagar Mill"
+  },
+  "w1053819653": {
+    "name": "Ban samudayik gaushala",
+    "use": "cowshed"
+  },
+  "w1053827692": {
+    "name": "Nikhil stationary"
+  },
+  "w1118096691": {
+    "name": "Puja samagri pasal"
+  },
+  "w1118403287": {
+    "use": "wilderness_hut"
+  },
+  "w1118404130": {
+    "use": "place_of_worship"
+  },
+  "w1119120692": {
+    "name": "Nuwakot Picnic Place",
+    "use": "hut"
+  },
+  "w1125092710": {
+    "name": "Shree Kanti Secondary School",
+    "use": "school"
+  },
+  "w1125097564": {
+    "name": "sharukhkhan sailoon"
+  },
+  "w1282317090": {
+    "name": "अन्तर्राष्ट्रिय बुद्ध परियात्ति उदय विहार",
+    "use": "place_of_worship"
+  },
+  "w1284104208": {
+    "name": "ज्येष्ठ नागरिक मिलन केन्द्र"
+  },
+  "w1284160889": {
+    "name": "Bishal Petrol Pump",
+    "use": "petrol/gas_station"
+  },
+  "w1319971101": {
+    "name": "Mens Space",
+    "use": "Mens Space"
+  },
+  "w1361196947": {
+    "name": "LPH CANTEEN"
+  },
+  "w1394902259": {
+    "name": "Butwal International Convention Hall",
+    "use": "commercial"
+  },
+  "w1414813119": {
+    "name": "New Horizon School",
+    "height": 21,
+    "use": "school",
+    "website": "https://newhorizon.edu.np/"
+  },
+  "w1453811545": {
+    "name": "Tilottama ward-3 Office",
+    "use": "government"
+  },
+  "w1455381774": {
+    "name": "Hyatt Place Butwal",
+    "height": 41.4,
+    "use": "hotel",
+    "website": "https://www.hyatt.com/hyatt-place/en-US/bwazb-hyatt-place-butwal"
+  },
+  "w1455384911": {
+    "name": "फिल्ड अस्पताल रूपन्देही",
+    "use": "hospital"
+  },
+  "w1455396854": {
+    "name": "नेपाल पुलिस बहुउद्देश्यीय भवन"
+  },
+  "w1457072746": {
+    "name": "बुटवल भैरव मन्दिर",
+    "use": "place_of_worship"
+  },
+  "w1457395726": {
+    "name": "Tilottama View Tower"
+  },
+  "w1457396912": {
+    "name": "Lions Clubs shankarnagar",
+    "use": "social_centre"
+  },
+  "w1457709879": {
+    "name": "Shiva Bhairav Temple",
+    "use": "place_of_worship"
+  },
+  "w1457722585": {
+    "name": "One town cottage and restaurant",
+    "use": "restaurant"
+  },
+  "w1457726009": {
+    "name": "शान्तिदीप खानेपानी विकास निर्माण तथा वातावरण उपोभोक्ता समिती"
+  },
+  "w1458420788": {
+    "name": "Durga mandir",
+    "use": "place_of_worship"
+  },
+  "w1458654981": {
+    "name": "Everest comfort footware pvt. Ltd."
+  },
+  "n12811261101": {
+    "name": "Hill Park"
+  }
+}

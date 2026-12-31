@@ -6,8 +6,8 @@ import type { Roads } from "./roads.ts";
 
 /** An upright post: a trunk, a lamp, a traffic light, a postbox or a street sign. */
 export type Post = { x: number; z: number; r: number; tall: number; to?: { x: number; z: number }; /** A tree's whole height, the shape of its crown, and which way it is turned. */ high?: number; shape?: number; turn?: number };
-/** A hydrant, bin, bench or planter. Before it turns, its front faces -z. */
-export type Furnishing = { kind: "hydrant" | "bin" | "bench" | "planter"; x: number; y: number; z: number; turn: number; posts: Post[] };
+/** A hydrant, bin, bench, planter or Wallace fountain. Before it turns, its front faces -z. */
+export type Furnishing = { kind: "hydrant" | "bin" | "bench" | "planter" | "wallace"; x: number; y: number; z: number; turn: number; posts: Post[] };
 /** A car in traffic. `sin` and `cos` point where it goes. */
 export type Block = { x: number; y: number; z: number; sin: number; cos: number; long?: number; wide?: number; tall?: number; pitch?: number; /** How high its top is, by the meters ahead of its middle and to its side. */ top?: Mover["top"] };
 type Spot = { x: number; y: number; z: number };

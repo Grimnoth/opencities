@@ -1,0 +1,179 @@
+{
+  "source": "OpenStreetMap contributors",
+  "license": "ODbL",
+  "read": "2026-12-30",
+  "timeZone": "Asia/Kathmandu",
+  "raised": {},
+  "buried": [],
+  "shops": [
+    {
+      "id": "n10262092159",
+      "name": "Pooja Computer Consult",
+      "kind": "computer",
+      "at": [
+        27.86772,
+        83.54603
+      ]
+    },
+    {
+      "id": "n11240849037",
+      "name": "Nanglo Bakeries",
+      "kind": "bakery",
+      "at": [
+        27.86863,
+        83.54558
+      ]
+    },
+    {
+      "id": "n11947434469",
+      "name": "SS",
+      "kind": "restaurant",
+      "at": [
+        27.86907,
+        83.54625
+      ]
+    },
+    {
+      "id": "n12188214138",
+      "name": "Mini Nanglo restaurant",
+      "kind": "restaurant",
+      "at": [
+        27.86915,
+        83.54584
+      ]
+    },
+    {
+      "id": "n12193622601",
+      "name": "Mini Nanglo Restaurant",
+      "kind": "restaurant",
+      "at": [
+        27.86912,
+        83.54563
+      ]
+    },
+    {
+      "id": "n12193630801",
+      "name": "Mega Bank",
+      "kind": "bank",
+      "at": [
+        27.86866,
+        83.54547
+      ],
+      "website": "https://www.nimb.com.np/digital-banking/about-us"
+    },
+    {
+      "id": "n2467530814",
+      "name": "Royal Inn",
+      "kind": "restaurant",
+      "at": [
+        27.86896,
+        83.54393
+      ]
+    },
+    {
+      "id": "n2971554785",
+      "name": "Pravash Shopping Center",
+      "kind": "supermarket",
+      "at": [
+        27.84383,
+        83.54363
+      ],
+      "address": "LMC road"
+    },
+    {
+      "id": "n2971554786",
+      "name": "Siddhartha Development Bank Limited",
+      "kind": "bank",
+      "at": [
+        27.84378,
+        83.54365
+      ],
+      "address": "LMC road",
+      "hours": "Mo-Th 10:00-15:00; Fr 10:00-13:00; Sa off"
+    },
+    {
+      "id": "n2971554787",
+      "name": "LMC Food Court",
+      "kind": "restaurant",
+      "at": [
+        27.84387,
+        83.54362
+      ],
+      "cuisine": "regional",
+      "address": "LMC road",
+      "hours": "07:00-21:00"
+    },
+    {
+      "id": "n3356193877",
+      "name": "Palpali Dhaka Topi",
+      "kind": "clothes",
+      "at": [
+        27.86479,
+        83.54718
+      ],
+      "address": "Buspark",
+      "hours": "Su-Fr 07:00-20:00"
+    },
+    {
+      "id": "n4201941890",
+      "name": "santosh cinema hall",
+      "kind": "cinema",
+      "at": [
+        27.86673,
+        83.54437
+      ],
+      "address": "Film Hall",
+      "hours": "Mo-Su 07:00-19:00"
+    },
+    {
+      "id": "n4311627499",
+      "name": "Bartung",
+      "kind": "bookmaker",
+      "at": [
+        27.85639,
+        83.55333
+      ],
+      "address": "Sidhartha Highway"
+    },
+    {
+      "id": "n4316566394",
+      "name": "Hamro Pustak Pasal",
+      "kind": "books",
+      "at": [
+        27.86648,
+        83.54603
+      ],
+      "address": "Makhan Tole, Tansen , Palpa",
+      "website": "https://www.facebook.com/hamropp",
+      "hours": "Su-Fr 07:30-18:30"
+    },
+    {
+      "id": "n567943638",
+      "name": "Nanglo West",
+      "kind": "restaurant",
+      "at": [
+        27.86865,
+        83.54571
+      ],
+      "cuisine": "regional"
+    },
+    {
+      "id": "n9794285019",
+      "name": "cereals and tubers",
+      "kind": "food_court",
+      "at": [
+        27.86643,
+        83.52245
+      ]
+    },
+    {
+      "id": "w344914440",
+      "name": "Upakar Medical Hall",
+      "kind": "pharmacy",
+      "at": [
+        27.86533,
+        83.54718
+      ]
+    }
+  ]
+}

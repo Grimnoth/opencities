@@ -5,8 +5,9 @@
 //   FIRST=1 node site/scripts/speed.mjs fr/paris        as someone's first visit, when the graphics chip knows none of the shaders yet
 //   TOUR=1 node site/scripts/speed.mjs fr/paris        with a pin on each landmark, as the site itself has them
 //   WALK=1 node site/scripts/speed.mjs fr/paris        only how long the page freezes when someone starts to walk 1.5 seconds after it opened. Goes together with FIRST=1 and DESKTOP=1, and needs avatars/a.glb and avatars/clips/{idle,run,jump}.glb from the site in site/public
+//   OUT=out.json node site/scripts/speed.mjs fr/paris    also writes the numbers and the computer to a file. round.mjs uses it
 // One page at a time, so the numbers are fair. Compare two versions on the same computer, never two computers.
-import { existsSync, readdirSync, statSync } from "node:fs";
+import { existsSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { arch, cpus, release, type } from "node:os";
 import { chromium } from "playwright-core";
 import { newShaders } from "./new-shaders.mjs";
@@ -17,7 +18,7 @@ const site = process.env.SITE ?? "http://localhost:3517", desktop = Boolean(proc
 let chip = "unknown";
 /** The page loads the engine that `prepare-data` built. After switching versions it is still the old one, and "before" and "after" would measure the same code. */
 const source = new URL("../../packages/opencities/src/", import.meta.url), built = new URL("../public/opencities.js", import.meta.url);
-if (/\/\/(localhost|127\.0\.0\.1)\b/.test(site) && existsSync(built)) {
+if (/\/\/(localhost|127\.0\.0\.1)\b/.test(site) && existsSync(built) && existsSync(source)) {
   const newest = Math.max(...readdirSync(source, { recursive: true }).map((f) => statSync(new URL(f, source)).mtimeMs));
   if (newest > statSync(built).mtimeMs) console.warn("⚠ The built engine is older than the source, so this measures the old one. Run `npm run prepare-data -w site` first.");
 }
@@ -66,6 +67,8 @@ for (const place of process.argv.slice(2)) {
   await page.evaluate(async ([place, tour]) => {
     document.body.innerHTML = '<div id="city" style="position:fixed;inset:0"></div>';
     const { mountCity } = await import("/opencities.js"), m = window.measured;
+    // Chrome cleans up after the page before this one about a second later. That can stop the page for half a second, which isn't the map's doing.
+    await new Promise((r) => setTimeout(r, 2000));
     m.from = performance.now();
     await new Promise((done, fail) => mountCity("#city", { place, base: "/places", onReady: (c) => { m.city = c; done(); if (tour) c.tour(c.place.landmarks ?? []); }, onError: fail }));
     m.ready = performance.now() - m.from;
@@ -113,6 +116,7 @@ await browser.close();
 console.table(rows);
 // A time means nothing without the computer it was measured on. site/src/data/timings.json keeps this in `machines`.
 console.log(`Measured on ${about}`);
+if (process.env.OUT) writeFileSync(process.env.OUT, JSON.stringify({ about, rows }));
 if (!desktop && !process.env.SLOW && !process.env.WALK) for (const r of rows) {
   const over = Object.entries(MOST).filter(([k, most]) => r[k] > most);
   console.log(over.length ? `✗ ${r.place} is over the limit: ${over.map(([k, most]) => `${k} ${r[k]}, at most ${most}`).join("; ")}` : `✓ ${r.place} is within every limit`);

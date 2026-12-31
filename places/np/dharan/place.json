@@ -1,0 +1,105 @@
+{
+  "id": "np/dharan",
+  "name": "Dharan",
+  "region": "Koshi Province",
+  "country": "Nepal",
+  "names": {
+    "fr": {
+      "name": "Dharan",
+      "region": "Province n°1"
+    },
+    "ja": {
+      "name": "ダーラン",
+      "region": "コシ州"
+    },
+    "hi": {
+      "name": "धरान",
+      "region": "कोशी प्रदेश"
+    },
+    "pl": {
+      "name": "Dharan"
+    },
+    "ar": {
+      "name": "داران"
+    },
+    "ne": {
+      "name": "धरान उपमहानगरपालिका",
+      "region": "कोशी प्रदेश"
+    }
+  },
+  "kind": "city",
+  "center": [
+    26.8129,
+    87.284
+  ],
+  "reach": 6000,
+  "population": 116181,
+  "populationSource": "https://www.wikidata.org/wiki/Q8254",
+  "qualifies": "Dharan has about 116,181 people.",
+  "osm": "relation/12379917",
+  "wikidata": "Q8254",
+  "style": "nepal",
+  "maintainers": [
+    "meravi"
+  ],
+  "view": {
+    "at": [
+      26.8129,
+      87.284
+    ],
+    "facing": 35,
+    "distance": 600,
+    "rise": 0.35
+  },
+  "landmarks": [
+    {
+      "id": "w342038083",
+      "name": "Sabhagriha Bhawan"
+    },
+    {
+      "id": "w1243625111",
+      "name": "Panchkanya Temple"
+    },
+    {
+      "id": "w517605351",
+      "name": "Department of Computer and Electronics, ERC"
+    },
+    {
+      "id": "w1127847947",
+      "name": "4 No. Ward Office, Dharan Sub-Metropolitan City"
+    },
+    {
+      "id": "w466529866",
+      "name": "Hotel Majestic"
+    }
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 48262,
+    "drawn": 26945,
+    "recorded": 0,
+    "floors": 3,
+    "guessed": 26942,
+    "sections": 2,
+    "bridges": 12,
+    "trees": 45273,
+    "mappedTrees": 1
+  },
+  "relief": 1280,
+  "built": "2026-12-31",
+  "added": "2026-12-31",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ]
+}

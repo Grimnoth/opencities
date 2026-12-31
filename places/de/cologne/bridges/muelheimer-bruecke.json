@@ -4,6 +4,7 @@
   "by": "andyszy",
   "type": "suspension",
   "deck": 17,
+  "rails": "road",
   "lowest": 2,
   "width": 22,
   "color": "#6f9a83",

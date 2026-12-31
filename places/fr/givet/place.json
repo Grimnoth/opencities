@@ -1,0 +1,169 @@
+{
+  "id": "fr/givet",
+  "name": "Givet",
+  "region": "Grand Est",
+  "country": "France",
+  "names": {
+    "zh": {
+      "name": "日韦",
+      "region": "大东部大区"
+    },
+    "es": {
+      "name": "Givet",
+      "region": "Gran Este"
+    },
+    "fr": {
+      "name": "Givet",
+      "region": "Grand Est"
+    },
+    "ja": {
+      "name": "ジヴェ",
+      "region": "グラン・テスト"
+    },
+    "de": {
+      "name": "Givet",
+      "region": "Groß-Osten"
+    },
+    "pt": {
+      "name": "Givet",
+      "region": "Grande Leste"
+    },
+    "it": {
+      "name": "Givet",
+      "region": "Grande Est"
+    },
+    "ko": {
+      "name": "Givet",
+      "region": "Grand Est"
+    },
+    "hi": {
+      "name": "Givet",
+      "region": "Grand Est"
+    },
+    "pl": {
+      "name": "Givet",
+      "region": "Grand Est"
+    },
+    "ru": {
+      "name": "Живе",
+      "region": "Гранд-Эст"
+    },
+    "he": {
+      "name": "Givet",
+      "region": "Grand Est"
+    },
+    "fi": {
+      "name": "Givet",
+      "region": "Grand Est"
+    },
+    "ar": {
+      "name": "Givet",
+      "region": "الشرق العظيم"
+    },
+    "id": {
+      "name": "Givet",
+      "region": "Grand Est"
+    },
+    "tr": {
+      "name": "Givet",
+      "region": "Grand Est"
+    },
+    "vi": {
+      "name": "Givet",
+      "region": "Grand Est"
+    },
+    "ne": {
+      "name": "Givet",
+      "region": "Grand Est"
+    },
+    "th": {
+      "name": "Givet",
+      "region": "Grand Est"
+    }
+  },
+  "kind": "city",
+  "center": [
+    50.133,
+    4.823
+  ],
+  "reach": 2500,
+  "population": 6347,
+  "populationSource": "https://www.openstreetmap.org/relation/1336057",
+  "qualifies": "Givet has about 6,347 people.",
+  "osm": "relation/1336057",
+  "wikidata": "Q241940",
+  "style": "givet",
+  "maintainers": [
+    "HackTechDev"
+  ],
+  "photos": [
+    500,
+    1150,
+    2625
+  ],
+  "counts": {
+    "mapped": 5322,
+    "drawn": 5322,
+    "recorded": 5062,
+    "floors": 0,
+    "guessed": 260,
+    "sections": 3981,
+    "bridges": 67,
+    "trees": 60095,
+    "mappedTrees": 95,
+    "canopy": 104515
+  },
+  "relief": 125,
+  "built": "2026-12-31",
+  "added": "2026-12-31",
+  "view": {
+    "at": [
+      50.1353,
+      4.8232
+    ],
+    "facing": 262,
+    "distance": 900,
+    "rise": 0.24
+  },
+  "walk": {
+    "at": [
+      50.13495,
+      4.82405
+    ],
+    "facing": 300,
+    "rise": -0.05
+  },
+  "landmarks": [
+    {"id":"r11502184","name":"Fort de Charlemont","also":["w836944833","w236092972"],"wikidata":"Q3078162","names":{"zh":"查理蒙特","fr":"Fort de Charlemont","de":"Fort de Charlemont"}},
+    {"id":"w99636851","name":"Tour Victoire","wikidata":"Q127414339","names":{"fr":"Tour Victoire de Givet"}},
+    {"id":"w99639974","name":"Église Saint-Hilaire","wikidata":"Q3581772","names":{"fr":"Église Saint-Hilaire de Givet","hi":"सेंट-हिलेयर दे ज़िवे गिरजाघर","tr":"Saint-Hilaire de Givet Kilisesi"}},
+    {"id":"w99635999","name":"Église Notre-Dame","wikidata":"Q3580570","names":{"fr":"Église Notre-Dame de Givet","hi":"नोत्र-दाम दे झिवे चर्च","tr":"Notre-Dame de Givet Kilisesi"}},
+    {"id":"w99634759","name":"Tour Grégoire","wikidata":"Q126191445","names":{"fr":"Tour Grégoire de Givet"}}
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "IGN, LiDAR HD",
+      "license": "Licence Ouverte 2.0",
+      "url": "https://www.data.gouv.fr/datasets/mnt-lidar-hd",
+      "used": "Ground heights"
+    },
+    {
+      "name": "IGN, BD TOPO",
+      "license": "Licence Ouverte 2.0",
+      "url": "https://geoservices.ign.fr/bdtopo",
+      "used": "Heights of buildings up to the gutter, and what their roofs and walls are made of"
+    },
+    {
+      "name": "IGN, BD ORTHO",
+      "license": "Licence Ouverte 2.0",
+      "url": "https://geoservices.ign.fr/bdortho",
+      "used": "Aerial photos, and where trees stand in parks"
+    }
+  ]
+}

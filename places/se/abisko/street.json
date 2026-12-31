@@ -1,0 +1,11 @@
+{"source":"OpenStreetMap contributors","license":"ODbL","read":"2026-12-29","timeZone":"Europe/Stockholm","raised":{},"buried":[],"shops":[
+{"id":"n11652673567","name":"Bistro Storstugan","kind":"restaurant","at":[68.35881,18.78295],"cuisine":"pizza;burger","address":"1 Abisko turiststation","hours":"Mo-Su 14:30-22:00"},
+{"id":"n1884082965","name":"Fjällboden","kind":"convenience","at":[68.35849,18.78375],"hours":"Mo-Su,PH 08:00-20:00","checked":"2026-01-13"},
+{"id":"n289459127","name":"Panorama Café","kind":"cafe","at":[68.36167,18.72337]},
+{"id":"n5484997257","name":"Kungsleden restaurant","kind":"restaurant","at":[68.35876,18.78309],"address":"1 Abisko turiststation","website":"https://www.svenskaturistforeningen.se/boende/stf-abisko-turiststation/mat-dryck/","hours":"Mo-Su,PH 07:00-10:00,11:30-14:00,17:00-22:00","checked":"2026-01-13"},
+{"id":"n884024075","name":"Godisfabriken","kind":"supermarket","at":[68.35031,18.8318],"address":"1 Kalle Jons väg","website":"https://www.godisfabriken.se/supermarket","hours":"Mo-Su 09:00-21:00"},
+{"id":"n9334669817","name":"Brasserie Fjällköket","kind":"restaurant","at":[68.34669,18.83255],"website":"https://abiskomountainlodge.se/brasserie-fjallkoket/"},
+{"id":"n9334683417","name":"Hotell Fjället","kind":"restaurant","at":[68.40675,18.67602]},
+{"id":"w1149868316","name":"Snöbaren","kind":"cafe","at":[68.40135,18.67908],"hours":"11:00-15:00"},
+{"id":"w150741216","name":"Noulja Ski Hut","kind":"yes","at":[68.35958,18.77791],"website":"https://www.svenskaturistforeningen.se/anlaggningar/abiskojakka-stf-fjallstuga/","hours":"closed; Feb 16-Apr 30 Mo-Su,PH 00:00-24:00; Jun 15-Sep 30 Mo-Su,PH 00:00-24:00"}
+]}

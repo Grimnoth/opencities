@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { gradeGround, smoothDecks, smoothPlace } from "../src/builder/smooth.mjs";
-import { groundOf } from "../src/engine/hills.ts";
+import { clearGreenStreet } from "../src/engine/chicago-crossings.ts";
+import { deckGeometry, groundOf } from "../src/engine/hills.ts";
 
 // Heights every 20 m on a square of 400 m, from the northwest.
 const across = 21, half = 200, hillsOf = (up) => { let last = 0; return { half, across, steps: Array.from({ length: across ** 2 }, (_, k) => { const v = Math.round(10 * up((k % across) * 20 - half, half - Math.floor(k / across) * 20)), s = v - last; last = v; return s; }) }; };
@@ -41,4 +42,24 @@ test("a tunnel's road keeps its heights", () => {
   const deck = [10, -200, 0, 12, -100, 0, 14, 0, 0, 11, 100, 0, 14, 200, 0, 12], scene = { roads: [], decks: [deck] }, at = (x) => [0, x / 111320];
   smoothPlace(scene, { center: [0, 0], tunnels: [{ from: at(-100), to: at(100) }] }, { groundOf });
   assert.deepEqual(scene.decks[0], deck);
+});
+
+test("Green Street stays flat across all three tracks before climbing onto the bank", () => {
+  const center = [41.88639671, -87.61990991], road = [9, -4769, 111, -4775, 418];
+  const bank = [7.5, -4774, 391, 0, -4775, 400, 0.6, -4778, 583, 11.5];
+  const prepare = (banks, origin) => {
+    const scene = { roads: [road], banks, decks: [bank] };
+    smoothPlace(scene, { center: origin }, { groundOf });
+    clearGreenStreet(scene, origin);
+    return scene.decks[0];
+  };
+  const ramp = prepare([0], center);
+  assert.deepEqual(ramp.slice(1, 4), [...road.slice(-2), 0]);
+  assert.deepEqual(ramp.slice(-3, -1), bank.slice(-3, -1));
+  assert.ok(ramp.at(-1) > 10, "the far end still meets the raised road");
+  const shape = deckGeometry([ramp], "#444444", [], { banks: [0], ground: groundOf() });
+  shape.computeBoundingBox();
+  assert.equal(shape.boundingBox.min.y, 0, "the bank's sides must not show through the flat street");
+  shape.dispose();
+  assert.deepEqual(prepare([], center), prepare([0], [0, 0]), "leave bridges and unconfirmed crossings alone");
 });

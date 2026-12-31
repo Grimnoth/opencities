@@ -1,0 +1,10 @@
+{
+  "source": "OpenStreetMap contributors and Wikidata",
+  "license": "ODbL",
+  "read": "2026-12-31",
+  "buildings": {
+    "w1052658675": {
+      "hours": "sunrise-sunset"
+    }
+  }
+}

@@ -44,11 +44,11 @@ In the description, say in a line or two what you ran, what you found and what y
 
 ## 3. Show the person
 
-Show them the result on the running site, with the pictures and the speed table. For a new place, name its five landmarks and take the tour. Go on when they agree. If they already saw this version and told you to send it, that is a yes.
+Show them the result on the running site, with the pictures. For a new place, name its five landmarks and take the tour. Go on when they agree. If they already saw this version and told you to send it, that is a yes.
 
 ## 4. Open it
 
-1. Fill in `.github/pull_request_template.md`. For a new place, use the description from `npm run ready` instead. Check that it has a picture, the sources, the speed table and all five landmarks by name.
+1. Fill in `.github/pull_request_template.md`. For a new place, use the description from `npm run ready` instead. Check that it has a picture, the sources and all five landmarks by name.
 2. Tick only what you really did. Say what you didn't.
 3. Write a clear title. For a place, that is "Add Portland, Maine", without the country.
 4. Push the branch to the person's fork, or to the main repository if they work there. Then open the pull request against `main`, and let maintainers edit it:

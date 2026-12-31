@@ -1,0 +1,11 @@
+{
+  "about": "Cream, ocher and salmon stucco and a lot of brown brick, under clay tiles and flat terraces of red-brown tile, between a pale beach and dry green hills.",
+  "walls": ["#ddcdb0", "#d2b48c", "#e3d9c6", "#c99e80", "#b98262", "#a86f55", "#d9c4ac", "#cfcabf"],
+  "roofs": ["#b0846c", "#a57a66", "#b7a18f", "#a8a49b"],
+  "ground": "#aea597",
+  "road": "#66666a",
+  "green": "#6a7b4b",
+  "tiles": ["#b0694c", "#a5654c", "#b97a5a", "#96604a"],
+  "wild": "#747a52",
+  "glass": 0.2
+}

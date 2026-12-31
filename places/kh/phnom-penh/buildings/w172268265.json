@@ -1,0 +1,77 @@
+{
+ "id": "w172268265",
+ "name": "Damnak Chan",
+ "by": "dickinsonre",
+ "facts": {},
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/172268265",
+  "https://commons.wikimedia.org/wiki/File:Throne_Hall_Royal_Palace_Cambodia_0546.jpg"
+ ],
+ "notes": "The outline is from OpenStreetMap. The height, the kind of roof and the colors are typical of the palace and estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     11.5631056,
+     104.9308104
+    ],
+    [
+     11.5629854,
+     104.9308864
+    ],
+    [
+     11.5630357,
+     104.9309693
+    ],
+    [
+     11.5627809,
+     104.9311305
+    ],
+    [
+     11.562878,
+     104.9312904
+    ],
+    [
+     11.562961,
+     104.9312379
+    ],
+    [
+     11.5629392,
+     104.931202
+    ],
+    [
+     11.5631085,
+     104.9310948
+    ],
+    [
+     11.5631335,
+     104.931136
+    ],
+    [
+     11.5632565,
+     104.9310581
+    ],
+    [
+     11.5632354,
+     104.9310234
+    ],
+    [
+     11.5632721,
+     104.9310001
+    ],
+    [
+     11.563206,
+     104.9308913
+    ],
+    [
+     11.563169,
+     104.9309147
+    ]
+   ],
+   "top": 7.9,
+   "wall": "#efe9da",
+   "windows": "separate",
+   "roofColor": "#c08a45"
+  }
+ ]
+}

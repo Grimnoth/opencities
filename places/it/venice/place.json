@@ -1,0 +1,165 @@
+{
+  "id": "it/venice",
+  "name": "Venice",
+  "region": "Veneto",
+  "country": "Italy",
+  "names": {
+    "zh": {
+      "name": "威尼斯",
+      "region": "Veneto"
+    },
+    "es": {
+      "name": "Venecia",
+      "region": "Véneto"
+    },
+    "fr": {
+      "name": "Venise",
+      "region": "Vénétie"
+    },
+    "ja": {
+      "name": "ヴェネツィア",
+      "region": "ヴェネト州"
+    },
+    "de": {
+      "name": "Venedig",
+      "region": "Venetien"
+    },
+    "pt": {
+      "name": "Veneza",
+      "region": "Véneto"
+    },
+    "it": {
+      "name": "Venezia",
+      "region": "Veneto"
+    },
+    "ko": {
+      "name": "베네치아",
+      "region": "베네토"
+    },
+    "hi": {
+      "name": "वेनिस",
+      "region": "Veneto"
+    },
+    "pl": {
+      "name": "Wenecja",
+      "region": "Wenecja Euganejska"
+    },
+    "ru": {
+      "name": "Венеция",
+      "region": "Венето"
+    },
+    "he": {
+      "name": "ונציה",
+      "region": "Veneto"
+    },
+    "fi": {
+      "name": "Venetsia",
+      "region": "Veneto"
+    },
+    "ar": {
+      "name": "البندقية",
+      "region": "فينيتو"
+    },
+    "id": {
+      "name": "Venesia",
+      "region": "Veneto"
+    },
+    "tr": {
+      "name": "Venedik",
+      "region": "Veneto"
+    },
+    "vi": {
+      "name": "Vơ-ni-dơ",
+      "region": "Veneto"
+    },
+    "ne": {
+      "name": "भेनिस",
+      "region": "Veneto"
+    },
+    "th": {
+      "name": "เวนิส",
+      "region": "Veneto"
+    }
+  },
+  "kind": "city",
+  "center": [
+    45.4385,
+    12.3375
+  ],
+  "reach": 3000,
+  "elevation": 0,
+  "population": 252193,
+  "populationSource": "https://www.openstreetmap.org/relation/44741",
+  "qualifies": "Venice has about 252,193 people.",
+  "osm": "relation/44741",
+  "wikidata": "Q641",
+  "style": "venice",
+  "maintainers": [
+    "trxphxle"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 8169,
+    "drawn": 8169,
+    "recorded": 7747,
+    "floors": 48,
+    "guessed": 374,
+    "sections": 34709,
+    "bridges": 824,
+    "trees": 7635,
+    "mappedTrees": 3371
+  },
+  "relief": 7,
+  "built": "2026-12-31",
+  "added": "2026-12-30",
+  "view": {
+    "at": [
+      45.4337,
+      12.3397
+    ],
+    "facing": 340,
+    "distance": 620,
+    "rise": 0.28
+  },
+  "walk": {
+    "at": [
+      45.43355,
+      12.3396
+    ],
+    "facing": 338
+  },
+  "landmarks": [
+    {"id":"w252637693","name":"St Mark's Campanile","names":{"zh":"圣马可钟楼","es":"Campanario de San Marcos","fr":"Campanile de Saint-Marc","ja":"サン・マルコの鐘楼","de":"Markusturm","pt":"Campanário de São Marcos","it":"Campanile di San Marco","ko":"산마르코의 종탑","pl":"Dzwonnica św. Marka w Wenecji","ru":"Кампанила собора Святого Марка","he":"הקמפנילה של סן מרקו","fi":"Pyhän Markuksen kellotorni","id":"Menara Lonceng Santo Markus","tr":"Aziz Mark'ın Çan kulesi","th":"หอระฆังซันมาร์โก"}},
+    {"id":"w138803915","name":"Doge's Palace","names":{"zh":"总督宫","es":"Palacio Ducal de Venecia","fr":"Palais des Doges","ja":"ドゥカーレ宮殿","de":"Dogenpalast","pt":"Palácio Ducal","it":"Palazzo Ducale","ko":"두칼레 궁전","pl":"Pałac Dożów","ru":"Дворец дожей","he":"ארמון הדוג'ה","fi":"Dogen palatsi","ar":"قصر دوجي","id":"Istana Doge","tr":"Doc Sarayı","vi":"Dinh tổng trấn","th":"ปาลัซโซดูกาเล"}},
+    {"id":"w1287188470","name":"Rialto Bridge","wikidata":"Q52505","names":{"zh":"里阿爾托橋","es":"Puente de Rialto","fr":"Pont du Rialto","ja":"リアルト橋","de":"Rialtobrücke","pt":"Ponte de Rialto","it":"Ponte di Rialto","ko":"리알토 교","pl":"Most Rialto","ru":"Мост Риальто","he":"גשר ריאלטו","fi":"Rialton silta","ar":"جسر ريالتو","id":"Jembatan Rialto","tr":"Rialto Köprüsü","vi":"Cầu Rialto","th":"สะพานรีอัลโต"}},
+    {"id":"w138801509","name":"Santa Maria della Salute","names":{"zh":"安康圣母圣殿","es":"Basílica de Santa Maria della Salute","fr":"Basilique Santa Maria della Salute de Venise","ja":"サンタ・マリア・デッラ・サルーテ聖堂","de":"Santa Maria della Salute","pt":"Basílica de Santa Maria della Salute","it":"Basilica di Santa Maria della Salute","ko":"산타 마리아 델라 살루테 성당","pl":"Santa Maria della Salute","ru":"Санта-Мария-делла-Салюте","he":"סנטה מריה דלה סאלוטה","ar":"سانتا ماريا ديلا ساليوت","id":"Santa Maria della Salute","tr":"Santa Maria della Salute Bazilikası","vi":"Vương cung thánh đường Santa Maria della Salute"}},
+    {"id":"w138804537","name":"San Giorgio Maggiore","names":{"zh":"圣乔治马焦雷教堂","es":"Basílica de San Giorgio Maggiore","fr":"Basilique San Giorgio Maggiore de Venise","ja":"サン・ジョルジョ・マッジョーレ聖堂","de":"San Giorgio Maggiore","pt":"Basílica de São Jorge Maior","it":"Basilica di San Giorgio Maggiore","ko":"산조르조 마조레 성당","hi":"सान जॉर्जियो मैजोरे चर्च","pl":"Kościół San Giorgio Maggiore","ru":"Собор Сан-Джорджо-Маджоре","he":"כנסיית סן ג'ורג'ו מג'ורה","fi":"San Giorgio Maggiore","id":"Basilika Santo Georgius Mayor, Venesia","tr":"San Giorgio Maggiore Kilisesi","vi":"Nhà thờ San Giorgio Maggiore"}}
+  ],
+  "private": [
+    "w138801197",
+    "w138841614",
+    "w138841756",
+    "w141982205",
+    "w141989524"
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Regione del Veneto – L.R. n. 28/76 – Formazione della Carta Tecnica Regionale, edited by OpenCities",
+      "license": "IODL 2.0",
+      "url": "https://idt2.regione.veneto.it/geoportal/rest/document?id=r_veneto:c0101101_LOTTI_DBGT",
+      "used": "Heights and shapes of roofs, and heights of bridges"
+    }
+  ]
+}
