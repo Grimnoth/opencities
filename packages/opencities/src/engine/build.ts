@@ -1,6 +1,6 @@
 import { darkens } from "./tunnel-light.ts";
 import * as THREE from "three";
-import { flowers } from "./season.ts";
+import { inSeason } from "./season.ts";
 import { type Drive, driveOf, type Car, copyTraffic, fitBuses, joined, laneCenter, lanesOf, moveCars, type Road, type Rules } from "./traffic.ts";
 import { kindOf, seedOf } from "./fleet-kinds.ts";
 import { placement, spotOf } from "./lanes.ts";
@@ -282,7 +282,7 @@ export async function buildCity(data: SceneData, look: Look, extras: Extras & { 
   const lamp = lampOf(light.uniforms);
   lamp.off();
   scene.add(lamp.group);
-  const storm = { value: 0 }, falling = { value: 0 }, snow = { value: 0 }, bloom = { value: Number(flowers(extras.blossoms, null)) }, merry = { value: 0 };
+  const storm = { value: 0 }, falling = { value: 0 }, snow = { value: 0 }, bloom = { value: Number(inSeason(extras.blossoms)) }, merry = { value: 0 };
   /** What stands on each square, kept so that Christmas lights can be hung on it. */
   const homes: Rows[] = [];
   const tones = { value: ["#ff7a3d", "#ffc93c", "#5aa9ff", "#2fbf71"].map((c) => new THREE.Color(c)) }, helping = { value: 0 };
@@ -628,7 +628,7 @@ export async function buildCity(data: SceneData, look: Look, extras: Extras & { 
     again();
   };
 
-  // Christmas lights. Nobody downloads them before the first night with snow.
+  // Christmas lights. Nobody downloads them before the first night of their season.
   let garlands: ReturnType<typeof import("./festive.ts").festive> | null = null, wished = 0;
   const hangUp = async () => {
     const [{ festive }, r] = await Promise.all([import("./festive.ts"), fetch(`${extras.base}/christmas.json`)]);
@@ -731,7 +731,7 @@ export async function buildCity(data: SceneData, look: Look, extras: Extras & { 
     return { o, level, box };
   };
   const rain = fall(5000, true), flakes = fall(6000, false);
-  let weather: "rain" | "snow" | null = null, gray = 0, flowering = bloom.value;
+  let weather: "rain" | "snow" | null = null, gray = 0, flowering = bloom.value, festal = Number(inSeason(extras.merry)), hung = festal;
 
   let rules: Rules | null = null, lanes: Car[][] = [], gates: Gate[][] | null = null;
   /** Where each car is, for people who bump into it. */
@@ -1132,9 +1132,10 @@ export async function buildCity(data: SceneData, look: Look, extras: Extras & { 
       gray = w ? 1 : overcast(clouds);
       pictures.cover(clouds);
     },
-    /** Brings out the cherry blossoms, or puts them away. Null follows the calendar. */
-    setBloom(on: boolean | null) {
-      flowering = Number(flowers(extras.blossoms, on));
+    /** The time of the year, as "03-22", which blossoms and Christmas lights follow. Null is today. */
+    setDay(day: string | null) {
+      flowering = Number(inSeason(extras.blossoms, day ?? undefined));
+      festal = Number(inSeason(extras.merry, day ?? undefined));
     },
     /** Moves the light and weather a step toward what was chosen. */
     settle(step: number) {
@@ -1174,7 +1175,8 @@ export async function buildCity(data: SceneData, look: Look, extras: Extras & { 
         if (night > 0.02 || performance.now() - since >= 1500) { called = 1; lightStreet().catch(() => setTimeout(() => { called = 0; again(); }, 10_000)); }
       }
       if (extras.christmas) {
-        merry.value = Math.max(0, night * 1.6 - 0.6) * Math.max(0, snow.value * 1.6 - 0.6);
+        hung += (festal - hung) * step;
+        merry.value = Math.max(0, night * 1.6 - 0.6) * hung;
         if (garlands) garlands.glow(merry.value);
         else if (merry.value > 0.05 && !wished) { wished = 1; hangUp().catch(() => setTimeout(() => { wished = 0; }, 10_000)); }
       }
