@@ -1,10 +1,11 @@
 import { unstable_cache } from "next/cache";
 import { github, graph } from "./github.ts";
 import { coverageOf, gainHighlights, placeHighlights, realismOf, timedOf, WINDOWS, type Gain, type Machine, type Merged, type Million, type Place, type Region, type Snapshot, type Timing } from "./dashboard.ts";
+import { measured } from "./measured.ts";
 import { built, readPulse } from "./metrics.ts";
 import million from "../data/million.json";
 import realism from "../data/realism.json";
-import timings from "../data/timings.json";
+import builtTimings from "../data/timings.json";
 import type { Listed } from "./brand.ts";
 import { allPlaces } from "./places.ts";
 import { readQueue } from "./queue.ts";
@@ -35,15 +36,15 @@ export const pulse = keptFor("dev-pulse", 3600, () => readPulse(<T,>(path: strin
 
 /**
  * The three numbers at the top, from the files of this build and the snapshots in src/data, and the highlights of every window, so switching windows asks for nothing new.
- * Kept for an hour, only so the windows move on with the clock. No question to GitHub.
+ * Newer rounds come from the branch `measurements`, see measured.ts. Kept for an hour.
  */
 export const dashboard = unstable_cache(async () => {
-  const now = new Date(), [places, regions, merged] = await Promise.all([built("index.json") as Promise<Place[]>, built("regions.json") as Promise<Region[]>, (built("merged.json") as Promise<Merged[]>).catch(() => [] as Merged[])]);
+  const now = new Date(), [{ timings, machines, snapshots }, places, regions, merged] = await Promise.all([measured(builtTimings as { timings: Timing[]; machines: Record<string, Machine> }, realism.snapshots as Snapshot[]), built("index.json") as Promise<Place[]>, built("regions.json") as Promise<Region[]>, (built("merged.json") as Promise<Merged[]>).catch(() => [] as Merged[])]);
   const cities = million.cities as Million[], gains = realism.gains as Gain[];
   return {
-    at: now.toISOString(), coverage: coverageOf(places, regions, cities, merged, now), load: timedOf(timings.timings as Timing[], "open", timings.machines as Record<string, Machine>), frames: timedOf(timings.timings as Timing[], "frame", timings.machines as Record<string, Machine>), freezes: timedOf(timings.timings as Timing[], "freeze", timings.machines as Record<string, Machine>), realism: realismOf(realism.snapshots as Snapshot[]), all: places.length,
+    at: now.toISOString(), coverage: coverageOf(places, regions, cities, merged, now), load: timedOf(timings, "open", machines), frames: timedOf(timings, "frame", machines), freezes: timedOf(timings, "freeze", machines), realism: realismOf(snapshots), all: places.length,
     places: Object.fromEntries(WINDOWS.map((w) => [w, placeHighlights(places, regions, cities, merged, w, now)])), gains: Object.fromEntries(WINDOWS.map((w) => [w, gainHighlights(gains, w, now)])),
     // Enough of each place to name it in any language, never with its country.
     slugs: Object.fromEntries((places as (Place & Pick<Listed, "names" | "within">)[]).map((p) => [p.id, { id: p.id, slug: p.id.split("/")[1], name: p.name, region: p.region, country: p.country, kind: p.kind, center: p.center, buildings: p.buildings, edits: 0, names: p.names, within: p.within } as Listed & { slug: string }])),
   };
-}, ["dev-dashboard"], { revalidate: 3600 });
+}, ["dev-dashboard-measured"], { revalidate: 3600 });

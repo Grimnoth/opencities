@@ -1,4 +1,4 @@
-// Tools shared by the scripts that draw Stockholm and Gothenburg: a building's own axes, and upright fronts with windows, arches, railings and figures.
+// Tools shared by the scripts that draw places in Sweden: a building's own axes, and upright fronts with windows, arches, railings and figures.
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";

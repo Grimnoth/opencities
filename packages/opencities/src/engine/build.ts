@@ -2,7 +2,7 @@ import { darkens } from "./tunnel-light.ts";
 import * as THREE from "three";
 import { inSeason } from "./season.ts";
 import { type Drive, driveOf, type Car, copyTraffic, fitBuses, joined, laneCenter, lanesOf, moveCars, type Road, type Rules } from "./traffic.ts";
-import { kindOf, seedOf } from "./fleet-kinds.ts";
+import { kindOf, MAP_CAR_HALF, seedOf } from "./fleet-kinds.ts";
 import { placement, spotOf } from "./lanes.ts";
 import { buildLight, type Hour, HOURS } from "./light.ts";
 import { type Lamp, besideRoads, buildMasts } from "./masts.ts";
@@ -330,7 +330,7 @@ export async function buildCity(data: SceneData, look: Look, extras: Extras & { 
   let pendingRoof:ReturnType<typeof dressRoofs>|undefined;
   let fronts: ReturnType<typeof import("./house-fronts.ts").frontsOf> | undefined, dressmaker: Promise<void> | undefined;
   let dressing:THREE.Mesh|undefined, lastX=Infinity,lastZ=Infinity, lastWalking=false;
-  let railClock = 0;
+  let railClock = 0, trainRate = 1;
   /** Tells the light from windows that a building came or went. */
   let spilling = () => {};
   let paveWalks: (is: ((road: number[]) => boolean) | null) => void = () => {};
@@ -541,7 +541,11 @@ export async function buildCity(data: SceneData, look: Look, extras: Extras & { 
     }
     // These stand alone, so their detailed version can take their place.
     for (const group of heavy) { const simple = p.filter((r) => r[8] === group); step(() => partGeometry(simple, known, ground, look), { PAINT: 1 }, group); }
-    if (deckShapes && (spot.d || spot.o)) step(() => deckShapes(spot.d ?? [], spot.o ?? []), { PAINT: 1 });
+    if (deckShapes && (spot.d || spot.o)) step(() => {
+      const shape = deckShapes(spot.d ?? [], spot.o ?? []);
+      shape.name = "deck";
+      return shape;
+    }, { PAINT: 1 });
     for (const [index, model] of m) if (model.open && !model.site) walked.add(index);
     for (const [index, model] of m) step(() => modelGeometry([model], known, [index], true), { PAINT: 1, MODEL: 1 }, index);
     return steps;
@@ -693,8 +697,7 @@ export async function buildCity(data: SceneData, look: Look, extras: Extras & { 
     cars.push({ points: routes[r], heights: raised.get(routes[r]), lengths: weights[r], total: totals[r], at, speed: one ? speed : way * speed, now: 9, route: r, offset: laneCenter(widths[r]), ...(one && { lane: way }), kind, seed, rolled: 0, brake: 0 });
   }
   fitBuses(cars, country);
-  // Real car proportions, in the scene's half meters.
-  const body: THREE.BufferGeometry = new THREE.BoxGeometry(3.8, 3, 9).translate(0, 1.6, 0);
+  const body: THREE.BufferGeometry = new THREE.BoxGeometry(3.8, 3, 2 * MAP_CAR_HALF).translate(0, 1.6, 0);
   const traffic = new THREE.InstancedMesh<THREE.BufferGeometry, THREE.ShaderMaterial>(body, new THREE.ShaderMaterial({ defines: dark, vertexShader: carVertex, fragmentShader: carFragment, uniforms: { ...light.uniforms, uFar } }), cars.length);
   traffic.frustumCulled = false;
   const paints = ["#f1f1ef", "#34363c", "#b8bcc3", "#8f2f28", "#3a557f"].map((c) => new THREE.Color(c));
@@ -757,7 +760,7 @@ export async function buildCity(data: SceneData, look: Look, extras: Extras & { 
         place!(i, p, dt, rules?.who);
         seat.position.set(p.x, p.y, p.z);
         seat.rotation.set(-p.pitch, Math.atan2(p.sin, p.cos), 0, "YXZ");
-        seat.scale.set(p.wide / 1.82, p.tall / 2.86, p.long / 4.5);
+        seat.scale.set(p.wide / 1.82, p.tall / 2.86, p.long / MAP_CAR_HALF);
         seat.updateMatrix();
         traffic.setMatrixAt(i, seat.matrix);
         continue;
@@ -835,18 +838,41 @@ export async function buildCity(data: SceneData, look: Look, extras: Extras & { 
       boats?.follow(distance, eye);
     },
     terrainStatus: () => hills?.status() ?? null,
+    /** Keep the rate across a delayed load or graphics context restore. */
+    trainSpeed(rate?: number) {
+      if (rate !== undefined) {
+        if (!Number.isFinite(rate) || rate < 0 || rate > 2) throw new RangeError("Train speed must be between 0 and 2");
+        trainRate = rate;
+      }
+      return trainRate;
+    },
+    /** A tap on a train must clear the road, its walls and its supports. Rebuild only the squares on the ray, as letGo releases their corners. */
+    behindDeck(ray: THREE.Ray, distance: number) {
+      const caster = new THREE.Raycaster(ray.origin, ray.direction, 0, distance), hit = new THREE.Vector3();
+      for (const piece of standing) {
+        const { solid, box } = piece;
+        if (solid.geometry.name !== "deck" || !solid.visible || held.has(piece)) continue;
+        if (!box.containsPoint(ray.origin) && (!ray.intersectBox(box, hit) || hit.distanceTo(ray.origin) > distance)) continue;
+        const shape = piece.make();
+        const blocked = caster.intersectObject(new THREE.Mesh(shape, solid.material), false).length > 0;
+        shape.dispose();
+        if (blocked) return true;
+      }
+      return false;
+    },
     /** Adds the tracks, trains and aerial lifts of a place that has them. They come after the first view, in a file of their own. */
-    async addRails(data: Rails | null, lifts: Lifts | null, center: [lat: number, lon: number], rest: () => Promise<void>, ready: (what: THREE.Object3D) => Promise<void>) {
-      const { buildRails, withLifts } = await import("./rails.ts"), made = await buildRails(withLifts(data, lifts, center), ground, this.skin, rest, extras.country, { color: look.ground, paint: hills?.paint });
+    async addRails(tracks: Rails | null, lifts: Lifts | null, center: [lat: number, lon: number], rest: () => Promise<void>, ready: (what: THREE.Object3D) => Promise<void>, id?: string) {
+      const { buildRails, withLifts } = await import("./rails.ts"), made = await buildRails(withLifts(tracks, lifts, center), ground, this.skin, rest, extras.country, { color: look.ground, paint: hills?.paint }, { id, center, roads: data.roads });
+      // Prepare the barriers and lights along with the rest of the railway.
+      const streets: { points: THREE.Vector2[]; heights?: number[] }[] = [];
+      for (const c of cars) streets[c.route] ??= c;
+      const found = made.cross(Array.from(streets, (s) => s ?? { points: [] }));
       if (!closed) await ready(made.group);
       if (closed || rails) return made.dispose();
       rails = made;
       if (railClock) made.clock(railClock);
       scene.add(made.group);
-      // Cars wait where a street crosses the tracks.
-      const streets: { points: THREE.Vector2[]; heights?: number[] }[] = [];
-      for (const c of cars) streets[c.route] ??= c;
-      gates = made.cross(Array.from(streets, (s) => s ?? { points: [] }));
+      gates = found;
       if (gates) lanes = lanesOf(cars);
     },
     /** Adds the solar panels of a place that has them. They come after the first view too. */
@@ -1196,7 +1222,7 @@ export async function buildCity(data: SceneData, look: Look, extras: Extras & { 
     update(dt: number) {
       time.value += dt;
       drive(dt);
-      rails?.update(dt);
+      rails?.update(dt, trainRate);
       pools?.update(dt);
     },
     dispose() {

@@ -1,0 +1,187 @@
+{
+  "id": "np/bharatpur",
+  "name": "Bharatpur",
+  "region": "Bagmati Province",
+  "country": "Nepal",
+  "names": {
+    "zh": {
+      "name": "婆罗多布尔",
+      "region": "巴格马蒂省"
+    },
+    "fr": {
+      "name": "Bhâratpur",
+      "region": "Bagmati"
+    },
+    "ja": {
+      "name": "バラトプル",
+      "region": "バグマティ州"
+    },
+    "hi": {
+      "name": "भरतपुर",
+      "region": "बागमती प्रदेश"
+    },
+    "pl": {
+      "name": "Bharatpur"
+    },
+    "ru": {
+      "name": "Бхаратпур",
+      "region": "Багмати-Прадеш"
+    },
+    "ar": {
+      "name": "باراتبور"
+    },
+    "ne": {
+      "name": "भरतपुर",
+      "region": "बागमती प्रदेश"
+    }
+  },
+  "kind": "city",
+  "center": [
+    27.68119,
+    84.43017
+  ],
+  "reach": 6000,
+  "population": 369268,
+  "populationSource": "https://www.openstreetmap.org/node/567090203",
+  "qualifies": "Bharatpur has about 369,268 people.",
+  "osm": "node/567090203",
+  "wikidata": "Q250220",
+  "style": "city",
+  "maintainers": [
+    "meravi"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 68326,
+    "drawn": 26625,
+    "recorded": 24,
+    "floors": 6394,
+    "guessed": 20207,
+    "sections": 6355,
+    "bridges": 10,
+    "trees": 46119,
+    "mappedTrees": 290
+  },
+  "relief": 259,
+  "built": "2026-12-31",
+  "added": "2026-12-31",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "private": [
+    "w302528695",
+    "w302528732",
+    "w302528764",
+    "w327555387",
+    "w327556553",
+    "w327917521",
+    "w327917527",
+    "w327917534",
+    "w327996991",
+    "w327997003",
+    "w327997019",
+    "w327997039",
+    "w328098329",
+    "w328299643",
+    "w328332435",
+    "w328526036",
+    "w328526082",
+    "w328526167",
+    "w329434643",
+    "w330461149",
+    "w330637611",
+    "w331180139",
+    "w332084128",
+    "w338596983",
+    "w341131987",
+    "w341131995",
+    "w341131998",
+    "w341132006",
+    "w341139520",
+    "w343718797",
+    "w343720274",
+    "w343768854",
+    "w348414448",
+    "w349495678",
+    "w362689586",
+    "w399035798",
+    "w527203443",
+    "w583843990",
+    "w777434287",
+    "w779046699",
+    "w780407777",
+    "w826167777",
+    "w826334917",
+    "w964908030",
+    "w1135836593",
+    "w1366746039",
+    "w245135382",
+    "w314973380",
+    "w327730144",
+    "w327920806",
+    "w329749284",
+    "w330460047",
+    "w338432145",
+    "w338566489",
+    "w338566493",
+    "w338723358",
+    "w338723365",
+    "w338723366",
+    "w338723368",
+    "w338723369",
+    "w338723372",
+    "w338723373",
+    "w338725628",
+    "w338725632",
+    "w338732381",
+    "w343739345",
+    "w344812672",
+    "w344825447",
+    "w887057041",
+    "w912384743",
+    "w1228874577",
+    "w779046676"
+  ],
+  "view": {
+    "at": [
+      27.68119,
+      84.43017
+    ],
+    "facing": 35,
+    "distance": 600,
+    "rise": 0.35
+  },
+  "landmarks": [
+    {
+      "id": "w185667222",
+      "name": "Narayani Kala Mandir"
+    },
+    {
+      "id": "w815069766",
+      "name": "Birendra Multiple Campus IT block"
+    },
+    {
+      "id": "w398866647",
+      "name": "Lumbini ICT College"
+    },
+    {
+      "id": "w1282232762",
+      "name": "Asha Hospital"
+    },
+    {
+      "id": "w245109726",
+      "name": "Birendra Multiple Campus Science Block"
+    }
+  ]
+}

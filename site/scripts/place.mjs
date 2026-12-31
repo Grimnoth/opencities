@@ -12,6 +12,7 @@ import { addSites } from "../../packages/opencities/src/builder/sites.mjs";
 import { settleWater } from "../../packages/opencities/src/builder/water.mjs";
 import { withoutWindows } from "../../packages/opencities/src/builder/windowless.mjs";
 import { placeLandmarks } from "../../packages/opencities/src/builder/tour.mjs";
+import { clearGreenStreet } from "../../packages/opencities/src/engine/chicago-crossings.ts";
 import { applyEdits, flatten, howKnown, withoutBuildings } from "../../packages/opencities/src/engine/data.ts";
 import { walksOf } from "../../packages/opencities/src/engine/freeways.ts";
 import { smallOnes } from "../../packages/opencities/src/engine/heavy.ts";
@@ -75,6 +76,7 @@ export async function makePlace({ id, folder, shared: whole, near, spans, touche
   // The files keep the heights that were measured or worked out. What people see and drive on has no lumps.
   const seam = beside.length && data.hills ? seamOf({ ...area, zero: zeroOf(data.hills, place) }, beside.map((o) => ({ ...o.area, ...(o.scene && groundBeside(json(scenes[o.area.id]), o)) }))) : undefined;
   const smoothed = smoothPlace(data, place, { groundOf, rails: existsSync(join(folder, "rails.json")) && json(join(folder, "rails.json")), models: read("models"), bridges: read("bridges"), spans, seam });
+  if (id === "us/chicago") clearGreenStreet(data, place.center);
   const sites = addSites(folder, place, data, groundOf);
   const scene = shared || smoothed || sites || calm || walks.length || buried.length || blank.length ? JSON.stringify(data) : raw;
   if (scene !== raw) files.set("scene.json", scene);

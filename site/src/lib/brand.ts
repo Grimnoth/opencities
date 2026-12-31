@@ -4,8 +4,9 @@ import { countryNames } from "./countries.ts";
 
 export const NAME = "OpenCities";
 export type Person = { name: string; /** A square picture in `site/public/brand/builders`, 464 pixels wide, that they agreed to. Their initials show without it. */ photo?: string; linkedin?: string; /** Their other pages, only ones they list themselves on GitHub or their own site. */ github: string; x?: string; youtube?: string; website?: string };
-/** The people who run it, named equally on the About and Privacy pages. */
+/** The people who run it, on the About page in this order. */
 export const BUILDERS: (Person & { photo: string; linkedin: string })[] = [
+  { name: "Andy Szybalski", photo: "/brand/builders/andy-szybalski.webp", linkedin: "https://www.linkedin.com/in/andyszy", github: "https://github.com/andyszy", x: "https://x.com/andyszy", website: "https://andy.bigwhitebox.org/" },
   { name: "William Zhu", photo: "/brand/builders/william-zhu.webp", linkedin: "https://www.linkedin.com/in/william-wei-zhu/", github: "https://github.com/william-wei-zhu", x: "https://x.com/WilliamZhu3541", youtube: "https://www.youtube.com/channel/UCfMZjG2MKviY-Y70d6SRx9w", website: "https://williamzhu.ai" },
   { name: "Boxuan Zhou", photo: "/brand/builders/boxuan-zhou.webp", linkedin: "https://www.linkedin.com/in/boxuan-zhou", github: "https://github.com/zhou-boxuan" },
   { name: "Ben Young", photo: "/brand/builders/ben-young.webp", linkedin: "https://www.linkedin.com/in/obenyoung/", github: "https://github.com/Grimnoth", website: "https://benyoung.ai" },
@@ -16,8 +17,8 @@ export const REVIEWERS: Person[] = [
   { name: "Sze Wong", photo: "/brand/builders/sze-wong.webp", linkedin: "https://www.linkedin.com/in/szeywong/", github: "https://github.com/szewong", website: "https://www.szewong.com" },
   { name: "Anushk Pokharna", photo: "/brand/builders/anushk-pokharna.webp", linkedin: "https://www.linkedin.com/in/anushk05", github: "https://github.com/AnushkCoder", x: "https://x.com/pokharna_anushk", website: "https://anushk.tech" },
 ];
-const [a, b, c, d] = BUILDERS;
-/** Their names and links, for a sentence with `<a>{a}</a>`, `<b>{b}</b>`, `<c>{c}</c>` and `<d>{d}</d>`. */
+const [a, b, c, d] = ["William Zhu", "Boxuan Zhou", "Ben Young", "Rafael Kovashikawa"].map((name) => BUILDERS.find((p) => p.name === name)!);
+/** The core builders to write to about privacy. Somebody joins them only after agreeing to it. Their names and links are for a sentence with `<a>{a}</a>`, `<b>{b}</b>`, `<c>{c}</c>` and `<d>{d}</d>`. */
 export const PEOPLE = { values: { a: a.name, b: b.name, c: c.name, d: d.name }, links: { a: a.linkedin, b: b.linkedin, c: c.linkedin, d: d.linkedin } };
 export const TAGLINE = "Build our cities in 3D, together.";
 export const SITE = "https://opencities.dev";

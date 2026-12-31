@@ -1,0 +1,139 @@
+{
+  "id": "w138841364",
+  "name": "Campanile di Santo Stefano",
+  "by": "trxphxle",
+  "facts": {
+    "height": {
+      "value": 57.2,
+      "source": "https://idt2.regione.veneto.it/geoportal/rest/document?id=r_veneto:c0101101_LOTTI_DBGT",
+      "checked": "2026-12-30"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/138841364",
+    "https://idt2.regione.veneto.it/geoportal/rest/document?id=r_veneto:c0101101_LOTTI_DBGT"
+  ],
+  "notes": "The outlines are from OpenStreetMap. The top at 57.2 m and the level at 49.4 m are from the region's survey. The level between the square shaft and the eight-sided room, the two small roofs and the colors are estimated.",
+  "sections": [
+    {
+      "outline": [
+        [
+          45.433272,
+          12.331893
+        ],
+        [
+          45.433263,
+          12.331957
+        ],
+        [
+          45.433258,
+          12.331989
+        ],
+        [
+          45.433326,
+          12.332008
+        ],
+        [
+          45.43333,
+          12.331982
+        ],
+        [
+          45.433339,
+          12.331912
+        ]
+      ],
+      "top": 44,
+      "roof": "pointed",
+      "roofHeight": 2,
+      "wall": "#97604e",
+      "roofColor": "#9aa3aa",
+      "windows": "none"
+    },
+    {
+      "outline": [
+        [
+          45.433267,
+          12.331957
+        ],
+        [
+          45.433281,
+          12.331982
+        ],
+        [
+          45.433303,
+          12.331989
+        ],
+        [
+          45.433326,
+          12.331969
+        ],
+        [
+          45.43333,
+          12.331937
+        ],
+        [
+          45.433317,
+          12.331912
+        ],
+        [
+          45.433294,
+          12.331905
+        ],
+        [
+          45.433272,
+          12.331925
+        ]
+      ],
+      "base": 42,
+      "top": 49.4,
+      "roof": "pointed",
+      "roofHeight": 2,
+      "wall": "#97604e",
+      "roofColor": "#9aa3aa",
+      "windows": "none"
+    },
+    {
+      "outline": [
+        [
+          45.433308,
+          12.331931
+        ],
+        [
+          45.433294,
+          12.331925
+        ],
+        [
+          45.433285,
+          12.331937
+        ],
+        [
+          45.433285,
+          12.33195
+        ],
+        [
+          45.43329,
+          12.331963
+        ],
+        [
+          45.433299,
+          12.331969
+        ],
+        [
+          45.433308,
+          12.331957
+        ],
+        [
+          45.433312,
+          12.331944
+        ]
+      ],
+      "base": 47.4,
+      "top": 57.2,
+      "roof": "pointed",
+      "roofHeight": 3,
+      "wall": "#97604e",
+      "roofColor": "#9aa3aa",
+      "windows": "none"
+    }
+  ]
+}

@@ -120,6 +120,9 @@ export async function stillRead(cwd, read, main, sha, paths) {
   const trees = [];
   for (const on of [read, main]) { const r = await run("git", args(["merge-tree", "--write-tree", on, sha]), { cwd, env: PLAIN }), tree = r.said.split("\n")[0]; if (!r.ok || !SHA.test(tree)) return held; trees.push(tree); }
   const [was, now] = trees, entry = async (at, path) => (await git(cwd, "--literal-pathspecs", "ls-tree", "-z", at, "--", path)).split("\t")[0];
+  // Gets all their versions at once. The job's copy has none of them, and one by one, 40 files took 13 seconds.
+  const compared = asked.filter((p) => !decides(p));
+  if (compared.length) for (const [from, to] of [[read, was], [main, now]]) await git(cwd, "--literal-pathspecs", "diff-tree", "-r", "--numstat", "--no-renames", "--no-ext-diff", "--no-textconv", from, to, "--", ...compared);
   for (const path of asked) {
     const [own, there, before, after] = await Promise.all([sha, main, was, now].map((at) => entry(at, path)));
     if (own && own === there && before === after && own === after) { held.add(path); continue; }
@@ -204,7 +207,8 @@ export async function solved(cwd, tip, sha) {
       const blob = await must("git", args(["hash-object", "-w", "--no-filters", join(dir, "joined")]), { cwd, env: PLAIN });
       await must("git", args(["update-index", "--cacheinfo", `100644,${blob},${path}`]), { cwd, env });
     }
-    return await must("git", args(["write-tree"]), { cwd, env });
+    // Without `--missing-ok` git first downloads every file of the project into the copy without them that the job works in, which took four minutes.
+    return await must("git", args(["write-tree", "--missing-ok"]), { cwd, env });
   } finally { await rm(dir, { recursive: true, force: true }); }
 }
 
@@ -288,7 +292,7 @@ export function waitsFor(ready, history, now = Date.now()) {
 }
 
 /** Who goes next. `ready` is in the order they came, and `history` is newest first.
- *  Those that weren't in a failed train go together, first come first served. In between, a failed train is tried again by halves, until one fails alone. Only that one stays out, and only after two tries, because main itself can be broken for a moment. One without a clear answer three times only rests for an hour. */
+ *  Those that weren't in a failed train go together, first come first served. In between, a failed train is tried again by halves, until one fails alone, unless one of it has left since. Only one that fails alone stays out, and only after two tries, because main itself can be broken for a moment. One without a clear answer three times only rests for an hour. */
 export function nextTrain(ready, history, now = Date.now()) {
   const out = new Map(), alone = (key, result) => history.filter((t) => t.result === result && t.cars.length === 1 && t.cars[0] === key);
   const left = ready.filter((p) => {
@@ -298,9 +302,11 @@ export function nextTrain(ready, history, now = Date.now()) {
   });
   // The last train that each was in. A pass clears it.
   const last = new Map(left.map((p) => [keyOf(p), history.find((t) => t.cars.includes(keyOf(p)))]));
-  const suspect = (p) => { const t = last.get(keyOf(p)); return Boolean(t && t.result !== "passed"); };
+  // Once one of a failed train has a new commit or isn't ready any more, and it never passed since, the others may go with everybody again. It was most likely the cause, and by halves each of them would cost a whole train. If not, that next train fails and its halves find out.
+  const here = new Set(ready.map(keyOf)), freed = (t) => t.cars.some((k) => !here.has(k) && history.find((h) => h.cars.includes(k)) === t);
+  const suspect = (p) => { const t = last.get(keyOf(p)); return Boolean(t && t.result !== "passed" && !freed(t)); };
   // Those that passed but didn't land get up to half of the seats, whoever missed it first, so a stream of new ones never leaves them behind, and ten that keep missing it never hold up the rest.
-  const missed = (p) => last.get(keyOf(p)), all = left.filter((p) => !suspect(p)), back = all.filter(missed).sort((a, b) => history.indexOf(missed(b)) - history.indexOf(missed(a))), first = all.filter((p) => !missed(p));
+  const missed = (p) => (last.get(keyOf(p))?.result === "passed" ? last.get(keyOf(p)) : undefined), all = left.filter((p) => !suspect(p)), back = all.filter(missed).sort((a, b) => history.indexOf(missed(b)) - history.indexOf(missed(a))), first = all.filter((p) => !missed(p));
   const half = Math.max(Math.floor(MOST / 2), MOST - first.length), fresh = [...back.slice(0, half), ...first, ...back.slice(half)], suspects = left.filter(suspect);
   // They take turns, so neither waits for the other forever. The last train was a second try when one in it had gone wrong before that.
   const again = history[0]?.cars.some((k) => { const before = history.slice(1).find((t) => t.cars.includes(k)); return before && before.result !== "passed"; });

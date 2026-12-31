@@ -1,0 +1,32 @@
+{
+  "about": "Stained timber, gray stone and warm plaster under steep brown, green and gray roofs, among fir and hemlock below bare volcanic and granite summits.",
+  "walls": [
+    "#b29a78",
+    "#8e7359",
+    "#cdbfa3",
+    "#97938a",
+    "#7a6250",
+    "#bdb09a",
+    "#a7836a"
+  ],
+  "roofs": [
+    "#6d6f70",
+    "#5f665f",
+    "#7c756c"
+  ],
+  "ground": "#95958a",
+  "green": "#567545",
+  "tiles": [
+    "#50555a",
+    "#4f5f57",
+    "#5f5049",
+    "#6a5a4e"
+  ],
+  "wild": "#4b6241",
+  "rock": "#8f8b84",
+  "glass": 0.25,
+  "road": "#646568",
+  "conifers": true,
+  "clear": 40000,
+  "photo": 0.5
+}

@@ -1,0 +1,182 @@
+{
+  "id": "np/tansen",
+  "name": "Tansen",
+  "region": "Lumbini Province",
+  "country": "Nepal",
+  "names": {
+    "zh": {
+      "name": "Tansen",
+      "region": "蓝毗尼省"
+    },
+    "es": {
+      "name": "Tansen",
+      "region": "Provincia de Lumbini"
+    },
+    "fr": {
+      "name": "Tansen",
+      "region": "Lumbini"
+    },
+    "ja": {
+      "name": "タンセン",
+      "region": "ルンビニ州"
+    },
+    "de": {
+      "name": "Tansen",
+      "region": "Provinz Lumbini"
+    },
+    "pt": {
+      "name": "Tansen",
+      "region": "Província de Lumbini"
+    },
+    "it": {
+      "name": "Tansen",
+      "region": "Provincia No. 5"
+    },
+    "ko": {
+      "name": "Tansen",
+      "region": "룸비니주"
+    },
+    "hi": {
+      "name": "Tansen",
+      "region": "लुम्बिनी प्रदेश"
+    },
+    "pl": {
+      "name": "Tansen"
+    },
+    "ru": {
+      "name": "Tansen",
+      "region": "Лумбини-Прадеш"
+    },
+    "he": {
+      "name": "Tansen"
+    },
+    "fi": {
+      "name": "Tansen"
+    },
+    "ar": {
+      "name": "Tansen"
+    },
+    "id": {
+      "name": "Tansen",
+      "region": "Provinsi Nomor 5"
+    },
+    "tr": {
+      "name": "Tansen",
+      "region": "Lumbini"
+    },
+    "vi": {
+      "name": "Tansen"
+    },
+    "ne": {
+      "name": "तानसेन",
+      "region": "लुम्बिनी प्रदेश"
+    },
+    "th": {
+      "name": "Tansen"
+    }
+  },
+  "kind": "city",
+  "center": [
+    27.86637,
+    83.54691
+  ],
+  "reach": 4000,
+  "population": 29095,
+  "populationSource": "https://www.wikidata.org/wiki/Q1499762",
+  "qualifies": "Tansen has about 29,095 people.",
+  "osm": "node/296197839",
+  "wikidata": "Q1499762",
+  "style": "city",
+  "maintainers": [
+    "meravi"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 17199,
+    "drawn": 17199,
+    "recorded": 0,
+    "floors": 2,
+    "guessed": 17197,
+    "sections": 5,
+    "bridges": 0,
+    "trees": 51987,
+    "mappedTrees": 0
+  },
+  "relief": 766,
+  "built": "2026-12-30",
+  "added": "2026-12-30",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "private": [
+    "w278148740",
+    "n4311731489"
+  ],
+  "view": {
+    "at": [
+      27.86721,
+      83.54532
+    ],
+    "facing": 0,
+    "distance": 350,
+    "rise": 0.3
+  },
+  "walk": {
+    "at": [
+      27.86701,
+      83.54532
+    ],
+    "facing": 0
+  },
+  "landmarks": [
+    {
+      "id": "r3173245",
+      "name": "Palpa Darbar"
+    },
+    {
+      "id": "w239160142",
+      "name": "Amar Narayan Temple",
+      "wikidata": "Q109321229"
+    },
+    {
+      "id": "n4635088992",
+      "name": "Shreenagar View Tower",
+      "shape": [
+        {
+          "ends": [
+            [
+              27.87406,
+              83.54818
+            ],
+            [
+              27.8742,
+              83.5483
+            ]
+          ],
+          "width": 14,
+          "low": 750,
+          "high": 770
+        }
+      ]
+    },
+    {
+      "id": "r13007985",
+      "name": "Tribhuvan Multiple Campus"
+    },
+    {
+      "id": "w344918746",
+      "name": "United Mission Tansen Hospital"
+    }
+  ]
+}

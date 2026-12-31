@@ -1,0 +1,13 @@
+{
+  "id": "w150243180",
+  "name": "Nuolja chairlift, lower station",
+  "by": "jgerell",
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/150243180",
+    "https://commons.wikimedia.org/wiki/File:Abisko_Nationalpark_4.jpg"
+  ],
+  "notes": "Black boards under a tall gable, with low wings. The heights are estimated from the photo.",
+  "sections": [
+    {"outline":[[68.3618155,18.768633],[68.361738,18.7686293],[68.3617363,18.7689027],[68.3618137,18.7689064]],"top":7.5,"roof":"gable","roofHeight":4.6,"roofColor":"#4c5053","wall":"#2c2a29","windows":"none"}
+  ]
+}

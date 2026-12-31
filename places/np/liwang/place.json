@@ -1,0 +1,183 @@
+{
+  "id": "np/liwang",
+  "name": "Liwang",
+  "region": "Lumbini Province",
+  "country": "Nepal",
+  "names": {
+    "hi": {
+      "name": "लिवाङ्",
+      "region": "लुम्बिनी प्रदेश"
+    },
+    "ne": {
+      "name": "लिवाङ्",
+      "region": "लुम्बिनी प्रदेश"
+    }
+  },
+  "kind": "city",
+  "center": [
+    28.30343,
+    82.63709
+  ],
+  "reach": 4000,
+  "population": 35376,
+  "populationSource": "https://www.citypopulation.de/en/nepal/admin/lumbini/5507__rolpa/",
+  "qualifies": "Liwang is a college town.",
+  "osm": "node/1958230582",
+  "wikidata": null,
+  "style": "city",
+  "maintainers": [
+    "meravi"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 4073,
+    "drawn": 4073,
+    "recorded": 0,
+    "floors": 0,
+    "guessed": 4073,
+    "sections": 0,
+    "bridges": 0,
+    "trees": 0,
+    "mappedTrees": 0
+  },
+  "relief": 1200,
+  "built": "2026-12-30",
+  "added": "2026-12-30",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "view": {
+    "at": [
+      28.30444,
+      82.63826
+    ],
+    "facing": 315,
+    "distance": 380,
+    "rise": 0.3
+  },
+  "walk": {
+    "at": [
+      28.3048,
+      82.6378
+    ],
+    "facing": 135
+  },
+  "landmarks": [
+    {
+      "id": "n8708945746",
+      "name": "Libang Tundikhel",
+      "shape": [
+        {
+          "ends": [
+            [
+              28.30431,
+              82.63826
+            ],
+            [
+              28.30457,
+              82.63826
+            ]
+          ],
+          "width": 24,
+          "low": 496,
+          "high": 500
+        }
+      ]
+    },
+    {
+      "id": "n9785610970",
+      "name": "Jaljala Multiple Campus",
+      "shape": [
+        {
+          "ends": [
+            [
+              28.30794,
+              82.6297
+            ],
+            [
+              28.30816,
+              82.6297
+            ]
+          ],
+          "width": 16,
+          "low": 592,
+          "high": 602
+        }
+      ]
+    },
+    {
+      "id": "w816072223",
+      "name": "Bal Kalyan Namuna School",
+      "shape": [
+        {
+          "ends": [
+            [
+              28.30755,
+              82.63295
+            ],
+            [
+              28.30779,
+              82.63295
+            ]
+          ],
+          "width": 16,
+          "low": 457,
+          "high": 467
+        }
+      ]
+    },
+    {
+      "id": "n5984614706",
+      "name": "Peepal Chautara",
+      "shape": [
+        {
+          "ends": [
+            [
+              28.30521,
+              82.63336
+            ],
+            [
+              28.30531,
+              82.63336
+            ]
+          ],
+          "width": 12,
+          "low": 501,
+          "high": 507
+        }
+      ]
+    },
+    {
+      "id": "n9785610973",
+      "name": "Rolpa Polytechnic Institute",
+      "shape": [
+        {
+          "ends": [
+            [
+              28.29506,
+              82.64273
+            ],
+            [
+              28.2953,
+              82.64273
+            ]
+          ],
+          "width": 16,
+          "low": 604,
+          "high": 614
+        }
+      ]
+    }
+  ]
+}

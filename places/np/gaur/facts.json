@@ -1,0 +1,23 @@
+{
+  "w436186408": {
+    "name": "Gaur Hospital",
+    "use": "hospital"
+  },
+  "w701601547": {
+    "name": "Gaur Municipality",
+    "use": "government",
+    "website": "https://www.gaurmun.gov.np/"
+  },
+  "n13599861801": {
+    "name": "Prabhu Bank",
+    "use": "bank"
+  },
+  "n5420140143": {
+    "name": "Agricultural Development Bank Limited",
+    "use": "bank"
+  },
+  "n5420159852": {
+    "name": "Shanta Cinema Hall",
+    "use": "cinema"
+  }
+}
