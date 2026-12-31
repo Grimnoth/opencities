@@ -106,8 +106,8 @@ export function* houseFronts(squares: Rows[], ground: Ground, x: number, z: numb
       if (len < 0.4 || (i !== front && (!(HOUSES[style].around || (HOUSES[style].wings && street)) || !open))) continue;
       const spaces = spacesOn(a, b, foot, shops);
       walls.push([a, b]);
-      const k = kit(mesh, { a, dx: (b.x - a.x) / len, dy: (b.y - a.y) / len, len, foot }, seed, spaces);
-      draw({ k, len, eaves, wall: rgb(part[6] || HOUSES[style].walls[0]), roof: rgb(part[7] || HOUSES[style].roofs[0]), roll: (salt) => rollOf(group, salt), front: i === front, street, beside: i === beside ? sides[front].len : 0, gap: gap / 10, shop: shop === 1 || spaces.length > 0, fine: away < FINE, base: part[1] ? part[1] / 2 + rise : 0, lift: rise, round: part[2] === ROOF.vault, nth: mark[1] * 9 + i, walk: walk / 10, gable: gableOn(ring, part, i, eaves) });
+      const dx = (b.x - a.x) / len, dy = (b.y - a.y) / len, k = kit(mesh, { a, dx, dy, len, foot }, seed, spaces);
+      draw({ k, len, eaves, wall: rgb(part[6] || HOUSES[style].walls[0]), roof: rgb(part[7] || HOUSES[style].roofs[0]), roll: (salt) => rollOf(group, salt), front: i === front, street, beside: i === beside ? sides[front].len : 0, gap: gap / 10, shop: shop === 1 || spaces.length > 0, fine: away < FINE, base: part[1] ? part[1] / 2 + rise : 0, lift: rise, under: (u, v) => ground(a.x + dx * u + dy * v, -(a.y + dy * u - dx * v)) - foot, round: part[2] === ROOF.vault, nth: mark[1] * 9 + i, walk: walk / 10, gable: gableOn(ring, part, i, eaves) });
     }
     if (mesh.used() < Math.min(left, BATCH * 3)) continue;
     left -= mesh.used();
