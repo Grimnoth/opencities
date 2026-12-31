@@ -1611,7 +1611,11 @@ async function start(el: HTMLElement, { place: id, base = "https://opencities.de
     seek(kind: Moment) {
       if (person || enteringStreet || this.special().includes(kind)) return;
       const best = kind === "christmas" ? null : thickest(grown()), lit = place.merry?.spots?.[0];
-      if (best) Object.assign(goal, { x: best.x, z: best.z, distance: 700, rise: 0.45 });
+      if (best) {
+        // Fewer trees need a closer look before anyone notices them.
+        const around = grown().reduce((sum, g) => sum + (Math.hypot(g.x - best.x, g.z - best.z) < 200 ? g.count : 0), 0);
+        Object.assign(goal, { x: best.x, z: best.z, distance: Math.min(700, Math.max(220, 65 * Math.sqrt(around))), rise: 0.45 });
+      }
       else if (kind === "christmas" && lit) { const [e, n] = flat([lit[0], lit[1]]); Object.assign(goal, { x: e / 2, z: -n / 2, distance: 900, rise: 0.45 }); }
       else return;
       nudge();
