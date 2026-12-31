@@ -53,7 +53,7 @@ OpenCities takes no side on which country a place belongs to. The same rule hold
 3. **Set three things in `place.json`:** `maintainers` with your person's GitHub username, `view` on the best-known landmark, and `landmarks`, the five for the tour.
 4. **Improve two or three landmarks.** Simple shapes are fine, and anyone can add detail later.
 5. **Look at it** with `npm run dev`, and take the whole tour.
-6. **Run `npm run ready -- us/portland`.** It compares your branch with the newest rules, fills in names, runs every check, measures the speed, takes the pictures and writes the description of the pull request. Fix what it names and run it again.
+6. **Run `npm run ready -- us/portland`.** It compares your branch with the newest rules, fills in names, runs every check, takes the pictures and writes the description of the pull request. Fix what it names and run it again.
 7. **Open the pull request** with that description. If `main` moves while you wait, a maintainer merges it for you. There is no limit for cities and buildings. Of app-level pull requests we review at most 2 per person per day, so if your person has more of those open, tell them that the rest wait for the next day.
 
 `places/fi/turku` ([#31](https://github.com/william-wei-zhu/opencities/pull/31)) is a good one to copy. What we corrected most often:
@@ -76,6 +76,8 @@ OpenCities takes no side on which country a place belongs to. The same rule hold
 | `npm run one-way -- places/us/boston` | Find which of a place's main roads are one-way, so its cars drive the right way. It changes nothing else. `npm run new` and `npm run roads` already do this |
 | `npm run road-facts -- places/us/boston` | Read what the map says about a place's streets again: names, one-way streets, lanes, speed limits, sidewalks and bike lanes. It changes nothing else. `npm run new` and `npm run roads` already do this |
 | `npm run trains -- places/us/boston` | Lay a place's railways again, with their platforms, lines and trains. It changes only `rails.json`. `npm run new` already does this. Run it again after `npm run roads` or a change of the ground. See "Tracks and trains" |
+| `npm run backdrop -- places/kr/seoul` | Draw the mountains behind a city whose map ends before them, as `backdrop` in its file in `builder/cities/` describes them. It changes only the country past the edge. `npm run new` already does this. See "Mountains" |
+| `npm run woods -- places/kr/seoul` | Give a mountain's woods the plants that `woods` in `place.json` names. Run it again after `npm run new`, `npm run measure` or `npm run tree-shapes`. See "Mountains" |
 | `npm run lifts -- places/us/portland` | Read a place's cable cars and gondolas again. It changes only `lifts.json`. `npm run new` already does this |
 | `npm run viaducts -- places/fr/paris` | Put a place's metro viaducts at the right height again after its ground has changed. `npm run trains` already does this. See "Tracks and trains" |
 | `npm run houses -- places/us/daly-city` | Add the houses that a map built before December 30, 2026 left out, when it had more than it could draw. They are joined into blocks. It changes nothing else, except that trees inside them go. `npm run new` already does this |
@@ -98,7 +100,7 @@ OpenCities takes no side on which country a place belongs to. The same rule hold
 | `node --experimental-strip-types packages/opencities/tests/crowns.mjs` | Compare trees at 6 and 15 m in `.cache/crowns.png` and all versions at 30, 60 and 120 m in `.cache/middle.png`. No browser needed |
 | `npm run languages -- places/us/boston` | Add names in languages the site has learned since the place was built, and name its five landmarks in every language |
 | `npm run areas -- places/jp/tokyo` | Find the neighborhood of each named building again, in countries where streets have no names. `npm run new` already does this |
-| `npm run speed -- fr/paris` | Measure how fast a place opens and how much memory it takes, with the site running. Says when it is over a limit. With `WALK=1` in front, it measures only the freeze when someone starts to walk 1.5 seconds after a place opened. That needs `avatars/a.glb` and its clips in `site/public` |
+| `npm run speed -- fr/paris` | Measure how fast a place opens and how much memory it takes, with the site running. Says when it is over a number in "Speed" in `BUILDING.md`. A place doesn't need it, and a change to code that every place uses does. With `WALK=1` in front, it measures only the freeze when someone starts to walk 1.5 seconds after a place opened. That needs `avatars/a.glb` and its clips in `site/public` |
 | `npm run border -- places/us/camden` | Read a city's border again. `npm run new` already does this |
 | `npm run elevation -- places/us/chicago` | Work out how high above the sea a map's zero is, when its ground heights don't say. `npm run new` already does this |
 | `npm run neighbors -- us/camden` | Check that a place lines up with the maps it overlaps |
@@ -167,7 +169,7 @@ OpenCities takes no side on which country a place belongs to. The same rule hold
 | `site/src/lib/merged.ts`, `site/scripts/merged.mjs` | Saves the list of merged pull requests and the files that their certificates need each time the site is built, so the contributors pages and the certificates never wait for GitHub. Only a pull request that merged after the last build is asked for, and its certificate says "ready soon" if GitHub refuses. An empty or broken list is never saved |
 | `site/src/lib/claims.ts` | Reads which places people are building now from the open issues and pull requests, for the search and the list of places |
 | `site/src/lib/daily.ts` | The cities that the home page opens on, a different one each day and the same one for everybody, from midnight UTC. No deploy is needed for it: the page knows all of them and chooses by the date. Links to a place and "Closest to me" come first. Only add a city that is well within the limits for speed on a first visit, and whose first view people know |
-| `site/src/lib/find.ts`, `site/src/components/finds.ts` | What the search finds besides places: the five landmarks of every place, and the buildings, streets and shops of the city on the screen, also with a typing mistake. It all happens in the browser. **Never send what someone types anywhere**, because the privacy page promises that. `site/scripts/prepare.mjs` makes the lists: `shops.json` for each place and one `landmarks/<language>.json` for all of them. They load only once someone types |
+| `site/src/lib/find.ts`, `site/src/lib/results.ts`, `site/src/components/finds.ts`, `site/src/components/search.tsx` | The one search box. It stands in the map's top row in every view, also over the globe, and always says and finds the same, so never add a second one. It finds cities, the five landmarks of every place, and the buildings, streets and shops of the city on the screen, also with a typing mistake. Street names come from `road-facts.json`, or from `signs.json` where a place has only that. It all happens in the browser. **Never send what someone types anywhere**, because the privacy page promises that. `site/scripts/prepare.mjs` makes the lists: `shops.json` for each place and one `landmarks/<language>.json` for all of them. They load only once someone opens the search |
 | `site/src/i18n/` | Every word on the site, one file per language |
 | `live/` | The small Cloudflare server that lets people who roam the same map see each other. `live/src/rules.ts` holds the message format, the limits and the list of emoji. See [live/README.md](live/README.md) |
 | `site/src/lib/live.ts` | Connects a roaming visitor to that server. It is off unless `NEXT_PUBLIC_LIVE_URL` is set, so forks and local copies connect to nothing. **Never send anything a visitor types**: only the avatar, its place on the map, the numbers of a name and an emoji from fixed lists, and whom they ask for a ride. It also holds private rooms and invitations: Public is the room that everybody on a map shares, and Private is a room of one's own for whoever has its link. With the address goes a random id that the browser keeps, so the server can allow each device two avatars. Never use it for anything else. The names are `walk.names` in `site/src/i18n/`, 100 in every language and in the same order. Never move or remove one, and keep them kind in every language. If you change what others can see or what the server keeps, change the `privacy.live` lines in every language too |
@@ -287,7 +289,7 @@ npm run landmark -- places/us/chicago tower.glb --building w123456 --name "Examp
 The command makes three versions of the model, puts them on the map in place of the plain block, and adds your source to `place.json`:
 
 - **From far away:** a light shape that loads with the city, in `models/<id>.json`.
-- **Up close:** the full shape, textures and shading, in `near/<id>.bin`. It loads only when someone comes within about 600 meters, and it doesn't count toward the 10 MB limit.
+- **Up close:** the full shape, textures and shading, in `near/<id>.bin`. It loads only when someone comes within about 600 meters, and it doesn't count toward the 10 MB goal.
 - **Up close on a phone:** a smaller file, `near/<id>-small.bin`.
 
 So a city can have many detailed landmarks and still open quickly. `places/gb/london` has 30 examples.
@@ -322,6 +324,19 @@ So a city can have many detailed landmarks and still open quickly. `places/gb/lo
 - `gates` lets people walk through a model that is solid otherwise, such as under the arch of a city gate. Each has a `width` and a `height` above the model's street in meters, and two `ends`, each about 1 m outside the wall: `"gates": [{ "width": 3.9, "height": 4.6, "ends": [[52.250633, 21.01005], [52.250656, 21.009989]] }]`. Or add `--gate "3.9, 4.6, 52.250633, 21.01005, 52.250656, 21.009989"` to the command. Then walk through it both ways.
 - `source`, `license` and `notes` are required. The license must be an open one. Credit the project in `sources` in `place.json`, and keep its notice in `SOURCES.md` in the place's folder.
 - `near` is true when the model has a detailed version. One light model can be at most 600 KB.
+
+## Mountains
+
+Granite, sandstone and limestone look nothing alike, so a place says which its mountains are, in `place.json`:
+
+```json
+"rock": { "kind": "domes", "color": "#cbc1b2", "source": "https://example.org/the-exact-page", "checked": "2026-12-30" }
+```
+
+- **`kind`** is `granite` (sheer walls with cracks and streaks, as on El Capitan), `domes` (rounded granite, as in Rio), `tuff` (volcanic ash cut by rills, as on Diamond Head), `beds` (level sandstone, as on Table Mountain) or `karst` (pitted limestone, as at Krabi). `color` is optional. `open` shows all of the photo above that many meters over the map's zero.
+- **With an aerial photo,** walls are drawn as rock, and gentler ground keeps the photo's colors. Without one, rock shows on the steepest ground, or where the satellite's picture of a `backdrop` sees no leaves.
+- **Mountains just past the edge** go in `backdrop` in the city's file in `builder/cities/`: how far to `reach`, the `step` between heights, the `peaks` whose summits the world's heights cut off, and `photo`, the name of a Sentinel-2 picture without clouds. `kr-seoul.mjs` is the example. Then run `npm run backdrop`.
+- **Which trees grow wild there** goes in `woods` in `place.json`, a list with a `mix` of plants from the catalog and their shares, and the page that names them. `ridges` names the plant that likes ridges. `above`, `slope` and `area` say where it holds, `bare` takes trees off bare rock, and `scrub` plants bushes where the aerial photo shows leaves. The shares are usually an estimate, so say so in the pull request. Then run `npm run woods`. It never changes a tree whose kind is known.
 
 ## Tracks and trains
 
@@ -427,8 +442,7 @@ Every street gets the generic lamp, a pole with an arm over the road. A street k
 
 - **Which streets** is in `LAMPED` in `engine/lamp-kinds.mjs`, by place and the whole name the map gives the street, with the source that says what stands there. A place or street that isn't there keeps the generic lamp, because we never make a local design up.
 - **What they look like** is in `LAMP_LOOKS` in `engine/explore/posts.ts`, drawn from openly licensed photos of the real lamps (Wikimedia Commons) and the description in the source named in `lamp-kinds.mjs`, and kept low-poly, because every lamp of a kind is drawn at once.
-- **The street registry says what a lamp looks like, never where lamps stand or how many there are.** Spots still come from the street layout, so an entry cannot invent a position or a count. Where sources disagree on a count, record neither.
-- **A lamp that is itself a monument** — Gaudí's candelabra in Plaça Reial, a mapped pair flanking a fountain, where no street layout would ever put a lamp — goes in `PLACED` in the same file instead: one entry per real lamp, with its OpenStreetMap node id, its mapped spot, the way its shield faces, and the source. It is never filled in, moved, or copied to another street. Correct its spot on OpenStreetMap first.
+- **The registry says what a lamp looks like, never where lamps stand or how many there are.** Spots still come from the street layout, so an entry cannot invent a position or a count. Where sources disagree on a count, record neither.
 
 ## Stairs
 
@@ -504,8 +518,7 @@ Every city and park follows the same rules, so they all stay fast and can join i
 | --- | --- |
 | **It qualifies:** 5,000 people or more, a college town, a national or major protected park, or a maintainer's approval | `npm run check` |
 | **It has a real position on Earth:** it sits on the world grid, and says how high above the sea its zero is | `npm run check` |
-| **It is light:** at most 10 MB to open, and within the graphics memory limit | `npm run check` |
-| **It is fast:** within every limit in "Speed" in `BUILDING.md` | You, with `npm run speed` |
+| **It is light:** within the graphics memory limit. The goal is at most 10 MB to open | `npm run check` |
 | **It lists its five landmarks,** and a click opens each one | `npm run check` for the list. You, for the clicks |
 | **It lines up with its neighbors:** ground, bridges and wide roads meet where two maps overlap | `npm run neighbors`. Then you, by crossing both ways |
 | **Its shapes and heights have sources,** no other building facts are filled in, and nothing is copied from Google, Apple, Bing, Yelp or Tripadvisor | `npm run check` for the source and date. You, for whether they are right. A reviewer only looks for what is plainly wrong |
@@ -553,8 +566,8 @@ npm run new -- "Kyoto, Japan" --reach 3000
 - **List its five landmarks.** Every new place needs them, and `npm run check` fails without them. See "List its five landmarks" below.
 - **Every place must be ready to join one shared map,** as planned in [docs/shared-map.md](docs/shared-map.md). `npm run new` does all of it, and `npm run check` says if something is missing. You don't need to run `npm run tiles`. If you change the code or add a new kind of data, first read "Keep every place ready for the shared map" in `BUILDING.md`.
 - Improve two or three landmarks before opening the pull request. A simple shape is enough, and a landmark that still has its plain block never holds up a merge.
-- **Every new place must stay within the speed limits** in "Speed" in `BUILDING.md`. With the site running, `npm run speed -- us/portland` measures it. Put the table it prints in the pull request.
-- A place's map, photos and trees can be at most 10 MB, counted after compression. `npm run check` measures it. `street.json`, `furniture.json`, `signs.json`, `postboxes.json`, `gardens.json`, `piers.json`, `stairs.json`, `lifts.json`, `fences.json`, `road-facts.json`, `about.json` and `sights.json` load later or are tiny on the site, so they don't count, but each can be at most 6 MB before compression.
+- **A place needs no speed test.** The numbers in "Speed" in `BUILDING.md` are goals for it, so one that is over can go live, and anyone can make it faster later. If it feels slow, `npm run speed -- us/portland` shows why, with the site running.
+- The goal for a place's map, photos and trees is at most 10 MB, counted after compression. `npm run check` tells you when it is over. `street.json`, `furniture.json`, `signs.json`, `postboxes.json`, `gardens.json`, `piers.json`, `stairs.json`, `lifts.json`, `fences.json`, `road-facts.json`, `about.json` and `sights.json` load later or are tiny on the site, so they don't count, but each can be at most 6 MB before compression.
 
 ### Is it part of a city?
 
@@ -660,7 +673,7 @@ A change to walls, trees, cars or the ground is also seen from the street. Press
 For a place, `npm run ready -- us/portland` does steps 1, 2 and 5 and tells you what is left.
 
 1. Your branch has the newest `main`, because every pull request follows the newest rules. `npm run check`, `npm run neighbors` and `npm test` all pass.
-2. You measured the load speed. With the site running, run `npm run speed -- us/portland gb/london`, with your place first. Show your person the table it prints, and put it in the pull request. If a place is over a limit, fix that first. GitHub measures only the sizes, so it can't replace this. For a city that changes no shared code, nobody measures it again: we trust your numbers, so give the ones you got.
+2. If you changed code that other places use, such as the engine or the builder, you measured the load speed. With the site running, run `npm run speed -- fr/paris gb/london`. Show your person the table it prints, and put it in the pull request. If a place is over a limit, fix that first. A city or a building needs no speed test.
 3. You looked at the result on the running site and compared it with your sources. You also reviewed the whole change yourself, as "Review it before anybody else does" in `.agents/skills/submit-pr/SKILL.md` says, and each mistake that you fixed in the code has a test.
 4. The person you are helping has seen it and agrees.
 5. The pull request has a picture and lists the sources. An app-level one says [which KPI it moves](CONTRIBUTING.md#what-happens-to-your-pull-request).

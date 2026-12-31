@@ -1,4 +1,4 @@
-import type { Look } from "./shaders.ts";
+import type { Look, Stone } from "./shaders.ts";
 
 const terrace = { bay: 2.8, inset: 0.29, sill: 0.23, frame: 0.32, brick: 1.35 };
 const balcony = { bay: 3.2, inset: 0.26, sill: 0.18, frame: 0.16, brick: 1.9, balconies: true };
@@ -86,7 +86,7 @@ export const COUNTRY_ROOFS: Record<string, Pick<Look, "roofs" | "tiles" | "pitch
   np: { roofs: ["#a9a59c", "#928e87", "#bcb7ad"], tiles: ["#9aa0a1", "#8a8f90", "#6d8799", "#8a6052", "#6f8a78"], pitched: 0.5, tanks: { colors: ["#2c2d2e"], share: 0.5 } },
 };
 
-type Styled = { look?: Look; style: string; id?: string };
+type Styled = { look?: Look; style: string; id?: string; /** What the place's bare rock is. It belongs to the mountain and not to the style, which places far apart can share. */ rock?: { kind: Stone; color?: string; open?: number } };
 const sharedStyle = (style: string) => STYLES[style] ?? STYLES.city;
 /** The look that belongs to this place alone: its own colors, or a shared style under its country's usual roofs. The first part of a place's id is its country. Without either, it looks just like its shared style. */
 export const ownLook = ({ look, style, id }: Styled): Look | undefined => {
@@ -95,7 +95,10 @@ export const ownLook = ({ look, style, id }: Styled): Look | undefined => {
   const { tiles, clay, ...rest } = shared;
   return look ?? (local && { ...rest, ...local });
 };
-/** How a place looks. */
-export const lookOf = (place: Styled): Look => ownLook(place) ?? sharedStyle(place.style);
+/** How a place looks, with the rock of its mountains. */
+export const lookOf = (place: Styled): Look => {
+  const usual = ownLook(place) ?? sharedStyle(place.style), { rock } = place;
+  return rock ? { ...usual, stone: rock.kind, rock: rock.color ?? usual.rock, ...(rock.open !== undefined && { open: rock.open }) } : usual;
+};
 /** The six shades that the shader picks from, whatever the length of the list, each as often as in the list. */
 export const roofTones = (roofs: string[]) => Array.from({ length: 6 }, (_, i) => roofs[Math.floor((i * roofs.length) / 6)]);

@@ -30,5 +30,5 @@ test("a place that can't be made says why, and the others go on, also after a th
 }));
 
 test("it takes no more places at once than fit into the memory, and always one", () => {
-  assert.deepEqual([[4, 16e9], [8, 8e9], [2, 64e9], [4, 1e9]].map(([cores, memory]) => roomFor({ cores, memory })), [4, 2, 2, 1]);
+  assert.deepEqual([[4, 16e9], [8, 8e9], [2, 64e9], [4, 1e9]].map(([cores, memory]) => roomFor({ cores, memory })), [4, 3, 2, 1]);
 });

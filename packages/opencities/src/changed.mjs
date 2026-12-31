@@ -48,8 +48,11 @@ export const citesWiki = (x, old) => { const had = new Set([old?.source, ...(old
 
 /** Whose GitHub repository a 3D model comes from. Someone else may import it, and the maker still gets the credit. */
 const makerOf = (x) => (x.faces && /^https:\/\/github\.com\/([^/]+)\/[^/]+/i.exec(x.source ?? "")?.[1]) || null;
+/** Whether a 3D model was imported from its maker's own project. Models drawn for OpenCities, in any copy of this repository, weren't. */
+export const isImported = (x) => typeof x.by === "string" && makerOf(x)?.toLowerCase() === x.by.toLowerCase() && !/^https:\/\/github\.com\/[^/]+\/opencities(?=[/.#?]|$)/i.test(x.source);
 
-/** What is wrong with one contributed file, compared with how it was. */
+/** What is wrong with one contributed file, compared with how it was.
+ *  @param {any} x @param {any} old @param {{ author?: string, maintainers?: string[] }} [who] */
 export function checkContribution(x, old, { author, maintainers = [] } = {}) {
   const bad = [], fresh = (get) => get(x) !== undefined && JSON.stringify(get(x)) !== JSON.stringify(old ? get(old) : undefined);
   const added = Object.keys(x.facts ?? {}).filter((k) => fresh((b) => b.facts?.[k])), extra = added.filter((k) => k !== "height" && !(typeof x.facts[k]?.corrects === "string" && x.facts[k].corrects.trim()));

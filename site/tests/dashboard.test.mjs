@@ -32,6 +32,15 @@ test("a change needs an earlier measurement, and says which way is better", () =
   assert.deepEqual(change([{ day: "2026-12-01", value: 5 }, { day: "2026-12-02", value: 6 }], "7d", NOW, true), { kind: "same", since: "2026-12-02" });
 });
 
+test("a daily round is compared with the day before at any hour, also before today's", () => {
+  const days = [["2026-12-28", 60], ["2026-12-29", 64], ["2026-12-30", 66]].map(([day, value]) => ({ day, value }));
+  for (const now of ["2026-12-30T00:30:00Z", "2026-12-30T23:30:00Z", "2026-12-31T20:00:00Z"]) assert.deepEqual([change(days, "1d", new Date(now), true).since, change(days, "1d", new Date(now), true).diff], ["2026-12-29", 2], now);
+  assert.equal(change([days[0], days[2]], "1d", NOW, true).diff, 6, "one missed day is no gap");
+  assert.equal(change(days, "1d", new Date("2027-01-01T00:00:00Z"), true).kind, "diff");
+  assert.deepEqual(change(days, "1d", new Date("2027-01-01T01:00:00Z"), true), { kind: "same", since: "2026-12-30" }, "two days without a round");
+  assert.deepEqual(change([{ day: "2026-12-26", value: 1 }, days[2]], "1d", NOW, true), { kind: "none" }, "four days ago is not yesterday");
+});
+
 test("a count starts from nothing, and a percentage of nothing isn't shown", () => {
   const c = change([{ day: "2026-12-30T01:00:00Z", value: 3 }], "1d", NOW, true, true);
   assert.equal(c.kind, "diff");

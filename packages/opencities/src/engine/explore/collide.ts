@@ -131,6 +131,11 @@ export function worldOf(solids: Solid[], earth: Ground, decks: Deck[], roof: (s:
       }
       return Math.max(up, bridge(x, y, z));
     },
+    /** The top of the wall at the edge of a roof. A flat roof lies a meter below it. */
+    brim(x: number, y: number, z: number) {
+      for (const s of at(walls, x, z)) if (inside(s, x, z) && Math.abs(roof(s, x, z) - y) < 0.1 && Math.abs(s.high - y - 1) < 0.1) return s.high;
+      return y;
+    },
     bridge,
     /** The height of each raised road over a spot, from the lowest up. */
     levels(x: number, z: number) {

@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 import { nameInFacts } from "../src/builder/tour.mjs";
-import { adviseOn, asBefore, checkContribution, citesWiki, placesTouched, swellAt } from "../src/changed.mjs";
+import { adviseOn, asBefore, checkContribution, citesWiki, isImported, placesTouched, swellAt } from "../src/changed.mjs";
 import { sizeLine } from "../src/check.mjs";
 
 const height = { value: 20, source: "https://example.org/a", checked: "2026-12-25" }, year = { ...height, value: 1931 };
@@ -54,6 +54,8 @@ test("the author gets the credit", () => {
   // A 3D model that someone else imported credits its maker, and only when the repository is theirs.
   const model = { id: "hall", by: "Some-Studio", source: "https://github.com/some-studio/city-3d", faces: [] };
   assert.equal(said(model, null, { author: "other" }), "");
+  assert.equal(isImported(model), true);
+  for (const x of [{ ...model, by: "someone" }, { ...model, source: "https://github.com/some-studio/opencities/blob/main/hall.mjs" }, { ...b, source: undefined }]) assert.equal(isImported(x), false);
   for (const x of [{ ...model, by: "someone" }, { ...model, source: "https://github.com/some-studio" }, { ...model, source: "https://example.org/?https://github.com/some-studio/city-3d" }, { ...b, by: "some-studio", source: model.source }]) assert.match(said(x, null, { author: "other" }), /"by" is/);
   assert.equal(said(b, b, { author: "other" }), "");
 });
@@ -85,7 +87,7 @@ test("a pull request checks its own places, and every place once shared code cha
 
 test("a changed place says how large it is, what the change adds and what is allowed", () => {
   const limits = { download: 10, shapes: 250 };
-  assert.equal(sizeLine({ download: 3.44, shapes: 84 }, { download: 3.1, shapes: 96.5 }, limits), "To open it, a visitor downloads 3.4 MB, 0.3 MB more than before (at most 10). Its shapes take 84.0 MB, 12.5 MB less than before (at most 250) of graphics memory.");
+  assert.equal(sizeLine({ download: 3.44, shapes: 84 }, { download: 3.1, shapes: 96.5 }, limits), "To open it, a visitor downloads 3.4 MB, 0.3 MB more than before (goal: at most 10). Its shapes take 84.0 MB, 12.5 MB less than before (at most 250) of graphics memory.");
   assert.match(sizeLine({ download: 3.44, shapes: 84 }, { download: 3.42, shapes: 84 }, limits), /3\.4 MB, as before \(.*84\.0 MB, as before/);
   assert.doesNotMatch(sizeLine({ download: 3.44, shapes: 84 }, null, limits), /before/, "a new place has nothing to compare with");
 });

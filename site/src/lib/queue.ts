@@ -66,7 +66,7 @@ export type PullNode = {
   files: (Node<File> & { pageInfo?: { hasNextPage: boolean; endCursor: string | null } }) | null; reviews: Node<{ state: string; authorAssociation: string; submittedAt?: string | null; author: { login: string } | null; commit: { oid: string } | null }>; comments?: Node<{ authorAssociation: string; createdAt?: string; author: { login: string } | null }>;
   commits: Node<{ commit: { committedDate?: string; status: { context: Mark | null } | null; statusCheckRollup: { contexts: Node<Context> } | null } }>;
 };
-type Commit = { oid: string; statusCheckRollup: { contexts: Node<Context> } | null };
+type Commit = { oid: string; message?: string; committer?: { email: string | null } | null; parents?: { nodes: { oid: string }[] }; statusCheckRollup?: { contexts: Node<Context> } | null };
 export type Answer = { repository: {
   pullRequests: { nodes: PullNode[]; pageInfo: { hasNextPage: boolean; endCursor: string | null } };
   defaultBranchRef?: { target: { history: { nodes: Commit[] } } } | null;
@@ -176,12 +176,27 @@ export function landingOf(n: Pick<Landed, "mergedAt" | "mergedBy" | "mergeCommit
   return { at: n.mergedAt, how: go ? "go" : itself ? "itself" : "hand", by: go ?? (itself ? null : n.mergedBy?.login ?? null), commit: n.mergeCommit?.oid ?? null };
 }
 
-/** main's newest finished run of Check, and whether a newer one is still running. */
+/** The commits that main itself was at, the newest first. The others in its history came in with a merge, and their checks were about a pull request. */
+export function chainOf(history: Commit[]): Commit[] {
+  const known = new Map(history.map((c) => [c.oid, c])), chain: Commit[] = [];
+  for (let c: Commit | undefined = history[0]; c; c = known.get(c.parents?.nodes[0]?.oid ?? "")) chain.push(c);
+  return chain;
+}
+/** Whether a train put this commit on main just as it had checked it. Check skips its three jobs by the same rule, in the first lines of .github/workflows/check.yml. */
+const byTrain = (c: Commit) => c.committer?.email === "41898282+github-actions[bot]@users.noreply.github.com" && !!c.message?.trimEnd().endsWith("Checked: by its merge train");
+/**
+ * main's newest finished run of Check, and whether a newer one is still running.
+ * After a train landed exactly what it had checked, main skips all three, and that counts as passed. Skipped for any other reason, an older commit counts.
+ */
 function mainOf(history: Commit[]): { main: Queue["main"]; running: boolean } {
   let running = false;
-  for (const c of history) {
+  for (const c of chainOf(history)) {
     const contexts = list(c.statusCheckRollup?.contexts), results = REQUIRED.map((name) => checkOf(contexts, name, "Check"));
     if (results.every((r) => r === "none")) continue;
+    if (REQUIRED.every((name) => { const all = contexts.filter((x) => x.name === name && x.checkSuite?.workflowRun?.workflow.name === "Check"); return all.length > 0 && all.every((x) => x.conclusion === "SKIPPED"); })) {
+      if (byTrain(c)) return { main: { result: "pass", sha: c.oid }, running };
+      continue;
+    }
     if (results.includes("fail")) return { main: { result: "fail", sha: c.oid }, running };
     if (results.includes("wait") || results.includes("none")) { running = true; continue; }
     return { main: { result: "pass", sha: c.oid }, running };
@@ -215,16 +230,20 @@ const PULLS = `${MOVING} title createdAt baseRefName files(first: 100) { totalCo
 const mergedSince = (since: string, after: string | null) => `search(type: ISSUE, first: 50, query: ${JSON.stringify(`repo:${owner}/${name} is:pr is:merged merged:>=${since.slice(0, 19)}Z sort:updated-desc`)}${after ? `, after: ${JSON.stringify(after)}` : ""}) { issueCount pageInfo { hasNextPage endCursor } nodes { ... on PullRequest { number title ${HOW} author { login } labels(first: 20) { nodes { name } } files(first: 20) { totalCount nodes { path } } commits(last: 1) { nodes { commit { ${TRAIN} } } } } } }`;
 /** The question for the next page of what merged. */
 export const mergedFor = (since: string, after: string) => `{ ${mergedSince(since, after)} }`;
-/** The question for main's checks, how far release is behind, and what merged since `since`. */
+/** The question for main's newest commits, how far release is behind, and what merged since `since`. */
 export const mainFor = (since: string) => `{ ${PROJECT} {
-    defaultBranchRef { target { ... on Commit { history(first: 8) { nodes { oid statusCheckRollup { ${CONTEXTS} } } } } } }
+    defaultBranchRef { target { ... on Commit { history(first: 100) { nodes { oid message committer { email } parents(first: 1) { nodes { oid } } } } } } }
     ref(qualifiedName: "refs/heads/release") { compare(headRef: "main") { aheadBy } } }
   ${mergedSince(since, null)} }`;
+/** The question for the checks of some commits of main. */
+export const checksOfMain = (oids: string[]) => `{ ${PROJECT} { ${oids.map((oid, i) => `c${i}: object(oid: "${oid}") { ... on Commit { oid statusCheckRollup { ${CONTEXTS} } } }`).join(" ")} } }`;
+/** A train brings up to ten merges, and only the last of them has checks. */
+const BACK = 12;
 /** The question for one page of open pull requests. GitHub gives up after 10 seconds. At the end of 2026, 50 with their checks and files took it 9, and 25 took 5. */
 export const questionFor = (after: string | null) => `{ ${PROJECT} { pullRequests(first: 25, states: OPEN, baseRefName: "main", orderBy: { field: CREATED_AT, direction: ASC }${after ? `, after: ${JSON.stringify(after)}` : ""}) { nodes { ${PULLS} } pageInfo { hasNextPage endCursor } } } }`;
 
-/** The next hundred files of each pull request that has more. */
-export function filesFor(pulls: PullNode[]) {
+/** The next hundred files of each pull request, or the first hundred if none were read yet. */
+export function filesFor(pulls: { number: number; files: { pageInfo?: { endCursor: string | null } } | null }[]) {
   return `{ ${PROJECT} { ${pulls.map((p) => `p${p.number}: pullRequest(number: ${p.number}) { files(first: 100, after: ${JSON.stringify(p.files?.pageInfo?.endCursor ?? null)}) { nodes { path changeType } pageInfo { hasNextPage endCursor } } }`).join(" ")} } }`;
 }
 
@@ -244,7 +263,11 @@ export async function readQueue(ask: (query: string) => Promise<unknown>, live: 
     }
   };
   const merged = async () => {
-    const first = await ask(mainFor(since)) as Pick<Answer, "search"> & { repository: Omit<Answer["repository"], "pullRequests"> };
+    const first = await ask(mainFor(since)) as Pick<Answer, "search"> & { repository: Omit<Answer["repository"], "pullRequests"> }, newest = chainOf(first.repository.defaultBranchRef?.target.history.nodes ?? []).slice(0, BACK);
+    if (newest.length) {
+      const answer = (await ask(checksOfMain(newest.map((c) => c.oid))) as { repository: Record<string, Commit | null> }).repository;
+      newest.forEach((c, i) => { c.statusCheckRollup = answer[`c${i}`]?.statusCheckRollup ?? null; });
+    }
     for (let next = first.search?.pageInfo, i = 0; next?.hasNextPage && next.endCursor && i < 9; i++) {
       const { search } = await ask(mergedFor(since, next.endCursor)) as { search: Found };
       first.search!.nodes.push(...search.nodes);
@@ -269,6 +292,10 @@ export async function readQueue(ask: (query: string) => Promise<unknown>, live: 
 
 /** What a page that is open asks for again: the pull requests it shows as they are now, and which commits of main the live site doesn't have yet, or null when that isn't known. */
 export type LiveAnswer = { /** When the whole list was last read, so a page with an older one knows. */ read: string; waiting: string[] | null; pulls: Record<number, Live & { landing: Landing | null; closed: boolean }> };
+/** The list is read again after 5 minutes. One that is older than this waits for somebody to come by, so a page doesn't call it live. */
+export const isOld = (read: string, now: number) => now - Date.parse(read) > 10 * 60_000;
+/** Whether a pull request on a page whose list was read at `at` is no longer open. One that a newer list doesn't have has landed or closed meanwhile. */
+export const isGone = (l: LiveAnswer | null | undefined, number: number, at: string) => { const now = l?.pulls[number]; return now ? !!now.landing || now.closed : !!l && l.read > at; };
 const EACH = 25;
 // A merge train's commits can carry an earlier date than what landed before them, so only the history says what the live site has.
 const HISTORY = "... on Commit { history(first: 100) { nodes { oid } } }";

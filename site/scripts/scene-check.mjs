@@ -1,9 +1,10 @@
 // Compares the map of a place in a pull request with the same place on main, and lists what a person would otherwise have to find by looking:
-// buildings that are gone, drawn twice, in the air, in the ground, in water or on a road, models that never reached the map, landmarks under the ground, and bridges beside their road.
+// buildings that are gone, drawn twice, in the air, in the ground, in water or on a road, models that never reached the map, landmarks under the ground, bridges beside their road, and steps in a track.
 //
 //   node site/scripts/scene-check.mjs 996                 a pull request, against main as it is now
 //   node site/scripts/scene-check.mjs 996 --json out.json  the same, and everything it found as JSON. "-" prints only the JSON
 //   node site/scripts/scene-check.mjs --head <commit> --main <commit> [--place in/kovalam]
+// With --new it looks only at places that main doesn't have yet.
 //
 // It reads files from git as data. It never runs or checks out anything from the pull request, and it changes nothing on GitHub or in your files.
 // A shallow copy gets only the commits it asks for, without what came before them, so run `git fetch --unshallow` there before you merge main.
@@ -36,6 +37,8 @@ export const LIMITS = {
   road: 0.5, middle: 3,
   /** How far the middle of a contributed bridge may be from the middle of its road. One that was sent back was 6 m off, and most that were merged are within 3. */
   aside: 4,
+  /** How far apart in height two tracks may meet. One that was sent back had steps of 1.0 and 1.2 m, and 241 of the 243 places with trains have none this large. */
+  step: 0.8,
   /** The same room as `checkBuilding` leaves between a height and a shape. */
   height: (said) => Math.max(3, said * 0.05),
 };
@@ -368,7 +371,22 @@ function besideIn({ now, version }) {
   });
 }
 
-const ORDER = ["error", "warning", "info"], KINDS = ["missing-model", "disappeared", "landmark", "bridge", "floating", "buried", "under-model", "twice", "height", "in-water", "on-road"];
+/** Spots where one track ends and the next begins at another height, so trains jump. A switch or a crossing joins more than two tracks, and says less. */
+function steppedIn({ version }) {
+  const ends = new Map();
+  for (const [, ...l] of version.rails?.()?.tracks ?? []) {
+    if (l.length < 6 || l.length % 3 || !l.every(Number.isFinite)) continue;
+    const last = [0, 0, 0];
+    l.forEach((v, i) => { last[i % 3] += v; });
+    for (const [x, y, up] of [l.slice(0, 3), last]) { const k = `${Math.round(x / 5)},${Math.round(y / 5)}`; ends.set(k, [...(ends.get(k) ?? []), up / 10]); }
+  }
+  return [...ends].flatMap(([k, l]) => {
+    const step = l.length === 2 ? Math.abs(l[0] - l[1]) : 0;
+    return step >= LIMITS.step ? [{ kind: "track", severity: "warning", who: k, bad: step, slack: 0.3, id: null, name: "A track", spot: k.split(",").map(Number), numbers: { step: round(step) }, text: `has a step of ${round(step)} m where it meets the next one, so trains jump there` }] : [];
+  });
+}
+
+const ORDER = ["error", "warning", "info"], KINDS = ["missing-model", "disappeared", "landmark", "bridge", "track", "floating", "buried", "under-model", "twice", "height", "in-water", "on-road"];
 
 /**
  * Everything worth a look in a place. `head` and `main` are the place as `versionAt` reads it, and `main` is null for a new one.
@@ -376,7 +394,7 @@ const ORDER = ["error", "warning", "info"], KINDS = ["missing-model", "disappear
  */
 export async function findingsIn({ head, main = null, base = null }) {
   const now = await standingOn(head), was = main && (await standingOn(main)), old = base && (await standingOn(base));
-  const faults = (map, version) => [missingIn, hiddenIn, besideIn, footingsIn, doubledIn, heightsIn, misplacedIn].flatMap((kind) => kind({ now: map, version })), found = faults(now, head), fresh = new Set(found), key = (f) => `${f.kind} ${f.who}`;
+  const faults = (map, version) => [missingIn, hiddenIn, besideIn, steppedIn, footingsIn, doubledIn, heightsIn, misplacedIn].flatMap((kind) => kind({ now: map, version })), found = faults(now, head), fresh = new Set(found), key = (f) => `${f.kind} ${f.who}`;
   // Main can have the same fault already, and then this pull request didn't bring it. A block that stays where it is still counts when the ground, the water or a road under it changed.
   // Each fault there stands for one here, the nearest of the same building that isn't clearly worse: by 0.1 for a share, and by its `slack` in meters.
   for (const [map, version] of [[was, main], [old, base]]) if (map) {
@@ -433,8 +451,11 @@ async function leftAt(main, head) {
   return base;
 }
 
-/** Checks every place that a pull request changes, and returns what the JSON holds. */
-export async function sceneCheck({ pr = null, head, main, place }) {
+/** The places to look at: all that changed, or with `fresh` only those that main lacks. A pull request that joined many others changed 250 places beside one new city, and looking at all of them took too long. */
+export const placesToCheck = (changed, fresh, onMain) => (fresh ? changed.filter((p) => !onMain(p)) : changed);
+
+/** Checks every place that a pull request changes, or with `fresh` only those that main lacks, and returns what the JSON holds. */
+export async function sceneCheck({ pr = null, head, main, place, fresh = false }) {
   const full = (c) => say("rev-parse", "--verify", "--end-of-options", `${c}^{commit}`);
   if (pr) {
     const { mainRemote } = await import("./pull-request.mjs"), remote = await mainRemote(ROOT);
@@ -447,9 +468,9 @@ export async function sceneCheck({ pr = null, head, main, place }) {
   [head, main] = [full(head), full(main)];
   const base = await leftAt(main, head);
   if (base === head && !place) throw new Error("Main has everything of this pull request already. To check it as it was, add --main with the commit before its merge.");
-  const changed = place ? [place] : [...new Set(say("diff", "--name-only", "--no-renames", "-z", base, head).split("\0").flatMap((f) => /^places\/[^/]+\/[^/]+(?=\/(place|scene)\.json$|\/(buildings|bridges|models)\/)/.exec(f)?.[0] ?? []))].sort();
+  const changed = place ? [place] : [...new Set(say("diff", "--name-only", "--no-renames", "-z", base, head).split("\0").flatMap((f) => /^places\/[^/]+\/[^/]+(?=\/(place|scene|rails)\.json$|\/(buildings|bridges|models)\/)/.exec(f)?.[0] ?? []))].sort();
   const places = [];
-  for (const p of changed) {
+  for (const p of placesToCheck(changed, fresh, (p) => quiet(() => say("cat-file", "-e", `${main}:${p}/place.json`)) !== null)) {
     const about = { place: p, new: false, findings: [], problem: null };
     places.push(about);
     try {
@@ -485,9 +506,10 @@ export function reportOf({ pr, head, main, places }, few = 3) {
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const args = process.argv.slice(2), take = (name) => { const i = args.indexOf(`--${name}`); if (i < 0) return undefined; const [, v] = args.splice(i, 2); if (!v) throw new Error(`--${name} needs a value`); return v; };
   try {
+    const fresh = args.includes("--new"); if (fresh) args.splice(args.indexOf("--new"), 1);
     const [head, main, json, where] = ["head", "main", "json", "place"].map(take), pr = args.shift()?.replace(/^#/, ""), place = where && `places/${where.replace(/^places\/|\/$/g, "")}`;
     if (args.length || (pr && !/^\d+$/.test(pr)) || (!pr && !(head && main)) || (place && !PLACE.test(place))) throw new Error("Use it like this: node site/scripts/scene-check.mjs 996 [--json out.json] [--place in/kovalam] [--main <commit>], or with --head and --main instead of a number");
-    const found = await sceneCheck({ pr: pr ? Number(pr) : null, head, main, place });
+    const found = await sceneCheck({ pr: pr ? Number(pr) : null, head, main, place, fresh });
     if (json !== "-") console.log(reportOf(found));
     if (json) (json === "-" ? process.stdout.write.bind(process.stdout) : (s) => writeFileSync(json, s))(`${JSON.stringify(found, null, 2)}\n`);
     if (found.places.some((p) => p.problem !== null)) process.exitCode = 1;

@@ -1,0 +1,40 @@
+{
+  "source": "OpenStreetMap contributors",
+  "license": "ODbL",
+  "read": "2026-12-31",
+  "timeZone": "Asia/Kathmandu",
+  "raised": {},
+  "buried": [],
+  "shops": [
+    {
+      "id": "n6321822724",
+      "name": "Gopal Mobile",
+      "kind": "mobile_phone",
+      "at": [
+        27.64779,
+        84.13031
+      ]
+    },
+    {
+      "id": "n9130143123",
+      "name": "Goldstar Authorized Showroom",
+      "kind": "yes",
+      "at": [
+        27.64388,
+        84.12782
+      ],
+      "address": "Kawasoti Mahendra Highway",
+      "hours": "Mo-Sa 08:00-20:00"
+    },
+    {
+      "id": "w345695421",
+      "name": "Bank",
+      "kind": "bank",
+      "at": [
+        27.64065,
+        84.11978
+      ],
+      "hours": "Su-Fr 08:30-20:00; Sa 08:00-15:00; PH off"
+    }
+  ]
+}

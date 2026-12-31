@@ -1,13 +1,10 @@
 // Which street lamps a place is known for, and where in it. The builder, the checks and the viewer share this list, as with postbox-kinds.mjs.
 // A place or street that isn't here keeps the generic lamp, because we never make a local design up.
-// LAMPED says what a lamp on a named street looks like, never where lamps stand or how many
-// there are: spots still come from the street layout, so a street entry cannot invent a
-// position or a count. PLACED is the narrow exception for a lamp that is itself a monument:
-// each entry is one mapped lamp, by its OpenStreetMap node, so its position is recorded, not
-// invented, and no other lamp of that kind is ever added.
+// This says what a lamp on a named street looks like, never where lamps stand or how many there are:
+// spots still come from the street layout, so a registry entry cannot invent a position or a count.
 
 /** What a street lamp is. "generic" is the ordinary arm-over-the-road lamp every place gets. */
-export const KINDS = ["generic", "falques-lluis-companys", "gaudi-placa-reial"];
+export const KINDS = ["generic", "falques-lluis-companys"];
 
 /** Places with a lamp of their own, by the street it stands on. `street` must match the whole name the map gives the road.
  * @type {Record<string, { kind: string, street: RegExp, source: string }[]>} */

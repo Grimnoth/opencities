@@ -171,6 +171,8 @@ export function othersOf({ scene, light, renderer, ground, folder, car, named }:
     host(id: string, now = performance.now() / 1000) { const o = all.get(id); return o ? hostOf(o, now) : null; },
     /** Everybody here, however far, where their last word puts them. */
     everybody() { return [...all].map(([id, o]) => ({ id, name: o.name, on: o.on, x: o.now.x, y: o.now.y, z: o.now.z, turn: o.now.turn, air: o.now.air })); },
+    /** Where everybody within so many meters is now, and how fast they move. */
+    around(reach: number, now = performance.now() / 1000) { return [...all.values()].filter((o) => o.far <= reach).map((o) => { const { x, y, z, speed } = o.track.at(now); return { x, y, z, speed }; }); },
     /** Everybody within so many meters, nearest first. */
     near(reach: number) { return [...all].filter(([, o]) => o.far <= reach).sort((a, b) => a[1].far - b[1].far).map(([id, o]) => ({ id, far: o.far, way: o.now.way, on: o.on })); },
     say(id: string, emoji: string) { const o = all.get(id); o?.bubble.say(emoji); },

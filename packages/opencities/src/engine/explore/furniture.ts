@@ -39,7 +39,7 @@ function grid<T extends Point>() {
 }
 
 /** Index the edges by row. A single shore can run the length of the map. */
-function areas() {
+export function areas() {
   const rows = new Map<number, Map<number[], number[]>>();
   return {
     *add(ring: number[]) {

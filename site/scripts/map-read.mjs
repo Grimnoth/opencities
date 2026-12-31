@@ -13,9 +13,9 @@ const SHOWN = 8;
 /** Whether a pull request may bring a new place. A list that isn't whole may leave out the file that says so. */
 export const mayAddPlace = (files, all) => !all || files.some((f) => /^places\/[^/]+\/[^/]+\/place\.json$/.test(f.filename) && f.status === "added");
 
-/** Runs the check in a program of its own, which gets none of our keys, and is stopped after three minutes: a map can be made to take forever. */
+/** Runs the check on the new places alone, because one pull request can also change hundreds of others. It is a program of its own, which gets none of our keys, and is stopped after three minutes: a map can be made to take forever. */
 async function lookAt(number, sha, env = process.env) {
-  const { stdout } = await promisify(execFile)(process.execPath, [CHECK, String(number), "--head", sha, "--json", "-"], { timeout: 180_000, killSignal: "SIGKILL", maxBuffer: 1 << 26, env: Object.fromEntries(Object.entries(env).filter(([k]) => NEEDS.test(k))) })
+  const { stdout } = await promisify(execFile)(process.execPath, [CHECK, String(number), "--head", sha, "--new", "--json", "-"], { timeout: 180_000, killSignal: "SIGKILL", maxBuffer: 1 << 26, env: Object.fromEntries(Object.entries(env).filter(([k]) => NEEDS.test(k))) })
     // It also ends badly when one of several places couldn't be read, and then it still says what it found.
     .catch((e) => { if (e.stdout && !e.killed) return e; throw e; });
   return JSON.parse(stdout);

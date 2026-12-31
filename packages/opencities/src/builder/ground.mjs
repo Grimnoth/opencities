@@ -1,6 +1,7 @@
 // Ground heights and aerial photos from free public services.
 import { writeFileSync } from "node:fs";
 import sharp from "sharp";
+import { AUCKLAND, AUCKLAND_PHOTO, aucklandPhoto } from "./auckland.mjs";
 import { bareGround, levelWater } from "./bare.mjs";
 import { BAVARIA_PHOTO } from "./bavaria.mjs";
 import { BERN_PHOTO } from "./bern.mjs";
@@ -26,10 +27,12 @@ import { paintLawns } from "./lawns.mjs";
 import { getBytes } from "./net.mjs";
 import { MILFORD, milfordPhoto, PHOTO } from "./newzealand.mjs";
 import { MUNNAR, MUNNAR_PHOTO, munnarPhoto } from "./munnar.mjs";
+import { sentinelCredit, sentinelPhoto } from "./sentinel.mjs";
 import { NRW_PHOTO, nrwPaths } from "./nrw.mjs";
 import { DUTCH_PHOTO } from "./netherlands.mjs";
 import { PRAGUE_PHOTO } from "./prague.mjs";
 import { VIENNA_PHOTO } from "./austria.mjs";
+import { saxonPhotos } from "./saxony.mjs";
 import { PHOTO as SWISS_PHOTO, swissPhotos } from "./switzerland.mjs";
 import { HESSEN_PHOTO } from "./hessen.mjs";
 import { FRANKFURT_PHOTO } from "./frankfurt.mjs";
@@ -140,9 +143,9 @@ export function noSpikes(up, across) {
 }
 
 /** The country around a mountain map, seen but never visited: coarse heights that line up with the map's edge, above the same `low`. */
-export async function beyondFor(center, hills, { reach = Math.max(20_000, hills.half + 12_000), step = 210 } = {}) {
+export async function beyondFor(center, hills, { reach = Math.max(20_000, hills.half + 12_000), step = 210, zoom = 11 } = {}) {
   const inner = Math.round((2 * hills.half) / step), cell = (2 * hills.half) / inner, ring = Math.ceil((reach - hills.half) / cell), across = inner + 2 * ring + 1, half = hills.half + ring * cell;
-  return { half, across, ring, steps: stepsOf(noSpikes(await tiled(center, half, across, 11), across), hills.low) };
+  return { half, across, ring, steps: stepsOf(noSpikes(await tiled(center, half, across, zoom), across), hills.low) };
 }
 
 /** Paints the large lakes of the country beyond the edge in the map's own water color. From space a deep lake is nearly black, so the water would change color along a straight line where the map ends. A lake is where the coarse ground is level over `least` square meters or more, and its shore follows the dark blue pixels nearby. `rgb` is a square photo, `size` pixels wide, of the same ground as `beyond`. */
@@ -186,6 +189,11 @@ export function toneOf(small, n) {
 /** One day's pictures from the Sentinel-2 satellites, as kept by Microsoft's Planetary Computer: a layer for each of the satellite's own tiles. The curve keeps detail in both sunlit snow and dark rock, which the ready-made color picture burns out. `reproject` blends the satellite's 10 m squares into each other, because without it they lie on the ground like tiles. */
 const satellite = (items, { range = "1000,12500", gamma = 1.9, bands = ["B04", "B03", "B02"] } = {}) => (box, size) => items.map((item) => `https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/${box.map((v) => v.toFixed(6)).join(",")}/${size}x${size}.png?${new URLSearchParams([["collection", "sentinel-2-l2a"], ["item", item], ...bands.map((b) => ["assets", b]), ["rescale", range], ["nodata", "0"], ["resampling", "bilinear"], ["reproject", "bilinear"], ["color_formula", `Gamma RGB ${gamma}`]])}`);
 
+/** One clear day from Sentinel-2 as a place's own photo, where no open aerial photo exists. The picture is made bright for looking at land from space. `deep` above 1 darkens its rock and soil and keeps its white houses white, and `saturation` below 1 calms its colors. */
+const oneDay = (name, { deep = 1, saturation = 1, most = 1 } = {}) => async ([w, s, e, n], size) => {
+  const picture = await (await sentinelPhoto(name, [(s + n) / 2, (w + e) / 2], ((n - s) / 2) * METERS, size)).raw().toBuffer(), curve = Uint8Array.from({ length: 256 }, (_, i) => Math.round(255 * most * (i / 255) ** deep));
+  return sharp(picture.map((v) => curve[v]), { raw: { width: size, height: size, channels: 3 } }).modulate({ saturation }).png({ compressionLevel: 1 }).toBuffer();
+};
 /** Where open aerial photos come from, by country. `box` is for a photo of one city only, `[south, west, north, east]`, `area` is the same for photos that need no filling or brightening, `leaves` is for photos that show treetops, by infrared light or by sharp ones taken in summer, and `snowy` keeps the photo's own light, because evening it out turns snow gray and its shade yellow. Each answers with the address of one square photo between two corners, [west, south, east, north], or with several to lay over each other. With `read` it makes the photo itself instead, also of the country past the map's edge. */
 export const PHOTOS = {
   saoPaulo: SAO_PAULO_PHOTO,
@@ -207,6 +215,8 @@ export const PHOTOS = {
   },
   // Only around Munnar, whose tea estates and forest no open photo shows in more detail. The satellite's own light stays, because evening it out turns dark forest gray.
   munnar: { country: "in", area: MUNNAR, snowy: true, fine: true, read: munnarPhoto, source: MUNNAR_PHOTO },
+  // Only around Santorini, whose cliffs need a photo to be drawn as rock. June 15, 2026 had no cloud over the island, and the sun stood 70 degrees high, so the walls of the caldera have little shade.
+  santorini: { country: "gr", area: [36.3, 25.28, 36.56, 25.56], snowy: true, fine: true, read: oneDay("S2C_35SLA_20260615_0_L2A", { deep: 2.6, saturation: 0.4, most: 0.74 }), source: sentinelCredit(2026) },
   // Only around Dallas, where the photo above was taken in a drought.
   dallas: { country: "us", area: DALLAS, leaves: true, read: (box, size) => dallasPhoto(box, size, { space: satellite(DALLAS_DAY, { range: "1000,6000", gamma: 1, bands: ["B08", "B04", "B03"] }), air: PHOTOS.us.at }), source: DALLAS_PHOTO },
   // `year` picks an older photo, because the newest may show a building site or a passing event.
@@ -263,6 +273,8 @@ export const PHOTOS = {
   },
   // Around Milford Sound.
   nz: { box: MILFORD, leaves: true, read: milfordPhoto, source: PHOTO },
+  // Only around Auckland.
+  auckland: { country: "nz", area: AUCKLAND, fine: true, read: aucklandPhoto, source: AUCKLAND_PHOTO },
   // Only around Cologne, whose own photos were taken in summer.
   cologne: COLOGNE_PHOTO,
   // Only around Herborn and Dillenburg. It comes before North Rhine-Westphalia, because that state's box reaches across the border.
@@ -300,6 +312,8 @@ export const PHOTOS = {
   bern: BERN_PHOTO,
   // Only around Berlin, whose own photos were taken in summer.
   berlin: BERLIN_PHOTO,
+  // Only around Dresden so far. Saxony shares its photos for the whole state, and the newest ones here have leaves on the trees.
+  dresden: saxonPhotos([51.0, 13.66, 51.1, 13.85], "May 2026"),
   // Only Vienna's own.
   at: VIENNA_PHOTO,
   // Only around Zurich so far. The survey shares its photos for the whole country, but each region was flown in another month, and the ones of May 2022 have leaves here. May 30, 2025 had no clouds over the hills around it.
@@ -319,6 +333,12 @@ export const PHOTOS = {
     area: [27.75, 86.6, 28.25, 87.15], snowy: true,
     at: satellite(["S2B_MSIL2A_20220318T044659_R076_T45RVL_20240525T223128", "S2B_MSIL2A_20220318T044659_R076_T45RVM_20240525T223128"]),
     source: { name: "Contains modified Copernicus Sentinel data 2022", license: "Copernicus Sentinel data terms (free, full and open)", url: "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice" },
+  },
+  // Only around Whistler, for the forests, the ski runs and the bare summits. August 22, 2025 had no clouds and little snow.
+  whistler: {
+    country: "ca", area: [49.98, -123.13, 50.23, -122.77], snowy: true,
+    at: satellite(["S2C_MSIL2A_20250822T190931_R056_T10UDA_20250822T235612", "S2C_MSIL2A_20250822T190931_R056_T10UEA_20250822T235612"], { range: "1000,5000", gamma: 1.6 }),
+    source: { name: "Contains modified Copernicus Sentinel data 2025", license: "Copernicus Sentinel data terms (free, full and open)", url: "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice" },
   },
   // Only around Cape Town, for the mountain and the coast. January 14, 2026 had no clouds, and little of the cliffs was in the shade.
   za: {
@@ -343,6 +363,12 @@ export const PHOTOS = {
     country: "ca", area: [51.0, -115.85, 51.37, -115.24], snowy: true,
     at: satellite(["S2B_MSIL2A_20240823T183919_R070_T11UNS_20240824T000559", "S2B_MSIL2A_20240823T183919_R070_T11UPS_20240824T000559"], { range: "1000,7000", gamma: 1.7 }),
     source: { name: "Contains modified Copernicus Sentinel data 2024", license: "Copernicus Sentinel data terms (free, full and open)", url: "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice" },
+  },
+  // Only around Abisko, for the birch woods, the bare fells and the lake. July 27, 2019 had no clouds, a high sun and little snow left. Pictures from before 2022 start at 0, not at 1000. A pixel is as wide as the main road, so the roads are painted in.
+  abisko: {
+    country: "se", area: [68.2, 18.4, 68.5, 19.3], snowy: true, roads: { color: "#47494c", strength: 0.85 },
+    at: satellite(["S2B_MSIL2A_20190727T104029_R008_T33WXS_20201106T033138", "S2B_MSIL2A_20190727T104029_R008_T33WXR_20201106T033134"], { range: "0,2900", gamma: 1.85 }),
+    source: { name: "Contains modified Copernicus Sentinel data 2019", license: "Copernicus Sentinel data terms (free, full and open)", url: "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice" },
   },
   // Only around Lagos, for the color of the ground. May 5, 2023 had almost no clouds here and none of the dust that the dry season brings.
   ng: {

@@ -1,6 +1,7 @@
 // Draws the fronts of styled houses near the camera. Each style has its own file in fronts/.
 import * as THREE from "three";
 import { cornersOf } from "./corners.ts";
+import { ARCH } from "./cubes.ts";
 import { pairs, rollOf } from "./facades.ts";
 import { footing, type Ground } from "./hills.ts";
 import { HOUSES, type Mark } from "./houses.ts";
@@ -11,6 +12,7 @@ import { craftsman, plantation } from "./fronts/bungalow.ts";
 import { halfTimbered } from "./fronts/half-timbered.ts";
 import { canalHouse } from "./fronts/canal-house.ts";
 import { flats } from "./fronts/chicago.ts";
+import { cycladic } from "./fronts/cycladic.ts";
 import { georgian } from "./fronts/georgian.ts";
 import { machiya } from "./fronts/machiya.ts";
 import { spanishRevival, whitewashed } from "./fronts/spanish.ts";
@@ -31,7 +33,7 @@ const FINE = 90;
 /** One mesh holds about this many triangles, so none takes long to finish. */
 const BATCH = 12_000;
 
-const FRONTS: { [style: string]: (house: House) => void } = { brownstone, "half-timbered": halfTimbered, shophouse, italianate, stick, "queen-anne": queenAnne, "sunset-row": sunset, "little-box": littleBox, "french-quarter": quarter, "creole-cottage": cottage, shotgun, "art-deco": artDeco, craftsman, plantation, "tokyo-concrete": tokyoConcrete, "two-flat": flats, georgian, "canal-house": canalHouse, "stepped-gable": steppedGable, machiya, "spanish-revival": spanishRevival, whitewashed };
+const FRONTS: { [style: string]: (house: House) => void } = { brownstone, "half-timbered": halfTimbered, shophouse, italianate, stick, "queen-anne": queenAnne, "sunset-row": sunset, "little-box": littleBox, "french-quarter": quarter, "creole-cottage": cottage, shotgun, "art-deco": artDeco, craftsman, plantation, "tokyo-concrete": tokyoConcrete, "two-flat": flats, georgian, "canal-house": canalHouse, "stepped-gable": steppedGable, machiya, "spanish-revival": spanishRevival, whitewashed, cycladic };
 /** The styles whose fronts exist, for the tests. */
 export const DRAWN = Object.keys(FRONTS);
 
@@ -43,13 +45,14 @@ function gableOn(ring: THREE.Vector2[], part: Part, i: number, eaves: number): [
   if (part[2] === ROOF.slope) {
     const way = (part[4] * Math.PI) / 180, [dx, dy] = [Math.sin(way), Math.cos(way)], [low, high] = reach(dx, dy), up = (p: THREE.Vector2) => eaves + (rise * (high - p.x * dx - p.y * dy)) / (high - low || 1);
     line = [[0, up(a)], [len, up(b)]];
-  } else if (part[2] === ROOF.gable) {
+  } else if (part[2] === ROOF.gable || part[2] === ROOF.vault) {
     let x = 1, y = 0, longest = 0;
     ring.forEach((c, n) => { const d = ring[(n + 1) % ring.length], l = c.distanceTo(d); if (l > longest) { longest = l; x = (d.x - c.x) / l; y = (d.y - c.y) / l; } });
     let [ax, ay] = [-y, x];
     const [l0, l1] = reach(x, y), [w0, w1] = reach(ax, ay);
     if ((w1 - w0 > l1 - l0) !== (part[4] === 1)) [ax, ay] = [x, y];
     const [low, high] = reach(ax, ay), ridge = (low + high) / 2, half = (high - low) / 2 || 1, p = a.x * ax + a.y * ay - ridge, q = b.x * ax + b.y * ay - ridge, up = (off: number) => eaves + rise * (1 - Math.abs(off) / half);
+    if (part[2] === ROOF.vault) return Math.abs(p - q) < half ? undefined : ARCH.map(([s, h]) => [s * len, eaves + rise * h]);
     line = [[0, up(p)], ...(p * q < 0 ? [[(len * p) / (p - q), eaves + rise] as [number, number]] : []), [len, up(q)]];
   } else return;
   return line.some(([, h]) => h > eaves + 0.3) ? line : undefined;
@@ -72,7 +75,7 @@ const side = (ring: THREE.Vector2[], i: number) => (i < 0 ? undefined : ring[(i 
 type Wall = [a: THREE.Vector2, b: THREE.Vector2];
 /** Draws the fronts of the houses near a spot, nearest first. Give it the squares around the view. It yields each finished batch, and nothing after a step without one. */
 export function* houseFronts(squares: Rows[], ground: Ground, x: number, z: number, walking: boolean, small: boolean, shops: readonly ShopSpace[] = [], /** Collects the walls that got a front. */ walls: Wall[] = []): Generator<THREE.BufferGeometry | undefined, void> {
-  const near: { away: number; style: string; mark: Mark; part: Part; all: Part[] }[] = [], reach = walking ? REACH.walking : REACH.above;
+  const near: { away: number; style: string; mark: Mark; part: Part; all: Part[] }[] = [], reach = (style: string) => Math.max(walking ? REACH.walking : REACH.above, HOUSES[style].reach ?? 0);
   for (const rows of squares) {
     yield;
     if (!rows.h) continue;
@@ -82,7 +85,7 @@ export function* houseFronts(squares: Rows[], ground: Ground, x: number, z: numb
       const all = groups.get(mark[0]), part = all?.[mark[1]];
       if (!part) continue;
       const away = Math.hypot((part[10] as number) / 2 - x, (part[11] as number) / 2 + z);
-      if (away < reach) near.push({ away, style, mark, part, all: all! });
+      if (away < reach(style)) near.push({ away, style, mark, part, all: all! });
     }
   }
   near.sort((a, b) => a.away - b.away);
@@ -104,7 +107,7 @@ export function* houseFronts(squares: Rows[], ground: Ground, x: number, z: numb
       const spaces = spacesOn(a, b, foot, shops);
       walls.push([a, b]);
       const k = kit(mesh, { a, dx: (b.x - a.x) / len, dy: (b.y - a.y) / len, len, foot }, seed, spaces);
-      draw({ k, len, eaves, wall: rgb(part[6] || HOUSES[style].walls[0]), roof: rgb(part[7] || HOUSES[style].roofs[0]), roll: (salt) => rollOf(group, salt), front: i === front, street, beside: i === beside ? sides[front].len : 0, gap: gap / 10, shop: shop === 1 || spaces.length > 0, fine: away < FINE, walk: walk / 10, gable: gableOn(ring, part, i, eaves) });
+      draw({ k, len, eaves, wall: rgb(part[6] || HOUSES[style].walls[0]), roof: rgb(part[7] || HOUSES[style].roofs[0]), roll: (salt) => rollOf(group, salt), front: i === front, street, beside: i === beside ? sides[front].len : 0, gap: gap / 10, shop: shop === 1 || spaces.length > 0, fine: away < FINE, far: away > REACH.above, round: part[2] === ROOF.vault, nth: mark[1] * 9 + i, walk: walk / 10, gable: gableOn(ring, part, i, eaves) });
     }
     if (mesh.used() < Math.min(left, BATCH * 3)) continue;
     left -= mesh.used();
@@ -135,7 +138,7 @@ export function frontsOf(scene: THREE.Scene, ground: Ground, paint: () => THREE.
         at = { x, z, made, walking };
         old.push(...drawn);
         drawn = [];
-        const far = 2 * REACH.above;
+        const far = 2 * Math.max(REACH.above, ...squares.flatMap(({ rows }) => Object.keys(rows.h ?? {}).map((s) => HOUSES[s]?.reach ?? 0)));
         making = houseFronts(squares.filter(({ box: b }) => b[0] <= 2 * x + far && b[2] >= 2 * x - far && b[1] <= -2 * z + far && b[3] >= -2 * z - far).map((s) => s.rows), ground, x, z, walking, small, shops, walls);
       }
       if (!making) return false;

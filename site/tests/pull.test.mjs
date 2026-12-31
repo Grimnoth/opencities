@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { ownOf, plain, sizeOf, tell } from "../src/lib/pull.ts";
+import { ownOf, plain, sizeOf, tell, withoutImports } from "../src/lib/pull.ts";
 
 const places = [{ id: "ca/vancouver", name: "Vancouver" }, { id: "us/boston", name: "Boston" }];
 const works = { "ca/vancouver/buildings/w1": { name: "Vancouver House", id: "w1", size: 9 }, "ca/vancouver/models/vh": { name: "Vancouver House", id: "w1", size: 50 }, "ca/vancouver/buildings/w2": { name: "The Stack", id: "w2", size: 3 }, "ca/vancouver/buildings/w3": { name: "Canada Place", id: "w3", size: 20 }, "ca/vancouver/bridges/lions-gate": { name: "Lions Gate Bridge", id: "lions-gate", size: 0 }, "us/boston/businesses/cafe": { name: "Example Cafe", id: "cafe", size: 0 } };
@@ -56,4 +56,15 @@ test("a postcard shows the thing the headline names first, a new place's opening
   assert.deepEqual(shows([["modified", v("scene")]]), { places: ["ca/vancouver"] });
   assert.deepEqual(shows([["modified", v("signs")], ["modified", "places/us/boston/signs.json"], ["modified", "site/src/app/page.tsx"]]), { places: ["ca/vancouver", "us/boston"] });
   assert.deepEqual(shows([["modified", "site/src/app/page.tsx"]]), { places: [] });
+});
+test("an imported building is its maker's work, not that of whoever opened the pull request", () => {
+  const file = (status, f) => ({ status, filename: `places/us/boston/${f}.json` }), all = { "us/boston/models/hall": { name: "Hall", id: "w5", size: 9, by: "Some-Studio", imported: true }, "us/boston/buildings/w6": { name: "Inn", id: "w6", size: 2, by: "ana" } };
+  const hall = file("added", "models/hall"), inn = file("added", "buildings/w6"), map = file("modified", "scene"), details = file("modified", "place"), code = { status: "modified", filename: "site/x.ts" };
+  const left = (user, ...files) => withoutImports(user, files, all);
+  assert.equal(left("ana", hall, map, details), null, "she only brought it here");
+  assert.deepEqual(left("ana", hall, inn, map), [inn, map], "her own building stays");
+  assert.deepEqual(left("ana", hall, code), [code]);
+  assert.deepEqual(left("some-studio", hall, map), [hall, map], "the maker brought it");
+  assert.deepEqual(left("ana", file("modified", "models/hall")), [file("modified", "models/hall")], "she improved it later");
+  assert.deepEqual(left("ana", map, details), [map, details], "nothing was imported");
 });

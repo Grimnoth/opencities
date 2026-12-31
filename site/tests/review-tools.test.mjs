@@ -4,7 +4,7 @@ import { chmodSync, cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rm
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
-import { changesOf, privateIn, sharedOf } from "../scripts/findings.mjs";
+import { changesOf, privateIn, sharedOf, slowsOthers } from "../scripts/findings.mjs";
 import { askMerge, backToPull, bare, cleanUp, diffCommand, failed, gently, handedOver, isLive, mainRemote, memoryFor, mergeOf, must, mustGently, newCode, onlyHere, pool, readForTrain, REPO, roomFor, stateOf, stillRead, tested, watch } from "../scripts/pull-request.mjs";
 import { ownRuns, ranOn } from "../scripts/auto-merge.mjs";
 import { READING } from "../scripts/claude-review.mjs";
@@ -15,6 +15,7 @@ test("only what other cities can feel is shared", () => {
   const own = [c("places/it/rome/scene.json"), c("site/scripts/art/rome.mjs", "A", 0), c("packages/opencities/src/builder/lazio.mjs", "A", 0), c("places/it/rome/style.json", "A", 0), c("DATA-LICENSE.md", "M", 0)];
   const shared = [c("packages/opencities/src/builder/cities/it-rome.mjs", "A", 0), c("packages/opencities/src/builder/cities/it-rome.mjs"), c("packages/opencities/src/builder/records.mjs", "M", 0), c("packages/opencities/src/builder/sections.mjs"), c("packages/opencities/src/engine/styles.ts", "M", 0), c("AGENTS.md", "M", 0), c("package.json"), c("site/src/app/new.tsx", "A", 0), c("site/scripts/art/tools.mjs")];
   assert.deepEqual(sharedOf([...own, ...shared]), shared);
+  assert.deepEqual(slowsOthers([...own, ...shared]), shared.filter(({ file }) => !/it-rome|AGENTS/.test(file)), "a city with a file of its own needs no speed test");
 });
 test("git's two lists become one", () => {
   assert.deepEqual(changesOf("M\0a b.md\0A\0x.bin\0", "3\t1\ta b.md\0-\t-\tx.bin\0"), [{ status: "M", file: "a b.md", added: 3, removed: 1 }, { status: "A", file: "x.bin", added: 0, removed: 0 }]);
@@ -317,6 +318,9 @@ test("a thank-you says soon until the site has the merge", async () => {
   assert.equal(await posted("live", false, [{ name: "taken-back" }]), undefined);
   for (const words of [await posted("not yet"), await posted("unknown"), await posted("live", true)]) { assert.match(words, /is on its way to the map:[\s\S]*Soon anyone can[\s\S]*as soon as your change is live/); assert.doesNotMatch(words, /is live now|can now/); }
   assert.match(thanksOf({ user: "ann", number: "7", places: [], soon: true }), /on its way to the live site/);
+  const imported = (user) => thanksOf({ user, number: "7", places: [{ slug: "austin", name: "Austin", full: "Austin, Texas", added: false, landmarks: [], works: [{ name: "Frost Tower", building: "w12", maker: "Some-Studio" }] }] });
+  assert.equal(imported("ann"), "Thank you, @ann! You imported 1 building by Some-Studio, who is credited on the map and among our contributors.");
+  assert.match(imported("some-studio"), /certificate for this work/, "its own maker brought it");
 });
 const check = (name, status, conclusion = null) => ({ __typename: "CheckRun", name, status, conclusion }), status = (state, context = "Vercel") => ({ __typename: "StatusContext", context, state });
 const answer = (...nodes) => ({ data: { repository: { object: { statusCheckRollup: { contexts: { nodes } } } } } });
