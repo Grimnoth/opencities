@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import * as THREE from "three";
-import { KINDS, LAMPED, kindOf } from "../src/engine/lamp-kinds.mjs";
+import { KINDS, LAMPED, PLACED, kindOf, placedOf } from "../src/engine/lamp-kinds.mjs";
 import { LAMP_LOOKS, lampGeometry } from "../src/engine/explore/posts.ts";
 
 test("a lamp is the kind its place and street say, and generic otherwise", () => {
