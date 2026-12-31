@@ -201,14 +201,50 @@ const poolFragment = /* glsl */ `
   }
 `;
 
-/** How high someone stands on what is in a port, or -Infinity beside it: on the containers, on the deck of a ship, or against the legs of a crane. */
-export function portTop(solids: Solid[]) {
-  const CELL = 64, cells = new Map<string, Solid[]>();
-  for (const s of solids) { const r = Math.abs(s.long * s.ux) + Math.abs(s.wide * s.uz), q = Math.abs(s.long * s.uz) + Math.abs(s.wide * s.ux); for (let i = Math.floor((s.x - r) / CELL); i <= Math.floor((s.x + r) / CELL); i++) for (let j = Math.floor((s.z - q) / CELL); j <= Math.floor((s.z + q) / CELL); j++) { const k = `${i},${j}`, l = cells.get(k); if (l) l.push(s); else cells.set(k, [s]); } }
-  return (x: number, z: number) => {
-    let up = -Infinity;
-    for (const s of cells.get(`${Math.floor(x / CELL)},${Math.floor(z / CELL)}`) ?? []) { const dx = x - s.x, dz = z - s.z; if (s.top > up && Math.abs(dx * s.ux + dz * s.uz) <= s.long && Math.abs(dz * s.ux - dx * s.uz) <= s.wide) up = s.top; }
-    return up;
+export type PortFooting = ReturnType<typeof portFooting>;
+/** What people land on and bump into in a port: containers, the legs of cranes, light masts and ships. Like buildings, they hold whoever comes down on top of them and stop everybody else. */
+export function portFooting(solids: Solid[]) {
+  const CELL = 64, REACH = 2, cells = new Map<string, Solid[]>();
+  for (const s of solids) {
+    const r = Math.abs(s.long * s.ux) + Math.abs(s.wide * s.uz) + REACH, q = Math.abs(s.long * s.uz) + Math.abs(s.wide * s.ux) + REACH;
+    for (let i = Math.floor((s.x - r) / CELL); i <= Math.floor((s.x + r) / CELL); i++) for (let j = Math.floor((s.z - q) / CELL); j <= Math.floor((s.z + q) / CELL); j++) { const k = `${i},${j}`, l = cells.get(k); if (l) l.push(s); else cells.set(k, [s]); }
+  }
+  const near = (x: number, z: number) => cells.get(`${Math.floor(x / CELL)},${Math.floor(z / CELL)}`) ?? [];
+  const along = (s: Solid, x: number, z: number) => (x - s.x) * s.ux + (z - s.z) * s.uz, aside = (s: Solid, x: number, z: number) => (z - s.z) * s.ux - (x - s.x) * s.uz;
+  const over = (s: Solid, x: number, z: number) => Math.abs(along(s, x, z)) <= s.long && Math.abs(aside(s, x, z)) <= s.wide;
+  return {
+    /** The highest top under someone at this height, who can step up this far, or -Infinity. */
+    deck(x: number, y: number, z: number, step: number) {
+      let up = -Infinity;
+      for (const s of near(x, z)) if (s.top > up && s.top <= y + step && over(s, x, z)) up = s.top;
+      return up;
+    },
+    /** Moves a round body out of everything that is too high to step on. */
+    push(p: { x: number; y: number; z: number }, radius: number, step: number) {
+      let touched = false;
+      for (let round = 0; round < 3; round++) {
+        let moved = false;
+        for (const s of near(p.x, p.z)) {
+          if (s.top <= p.y + step) continue;
+          const a = along(s, p.x, p.z), b = aside(s, p.x, p.z), da = Math.abs(a) - s.long, db = Math.abs(b) - s.wide;
+          if (da >= radius || db >= radius) continue;
+          let to: [number, number];
+          if (da > 0 || db > 0) {
+            const ox = Math.max(0, da), oz = Math.max(0, db), far = Math.hypot(ox, oz);
+            if (far >= radius) continue;
+            to = [a + (Math.sign(a) * ox * (radius - far)) / far, b + (Math.sign(b) * oz * (radius - far)) / far];
+          } else {
+            // Out by the nearest side with nothing behind it, because containers stand against each other.
+            const ways = ([[s.long + radius, b], [-s.long - radius, b], [a, s.wide + radius], [a, -s.wide - radius]] as [number, number][]).sort((m, n) => Math.hypot(m[0] - a, m[1] - b) - Math.hypot(n[0] - a, n[1] - b));
+            to = ways.find(([m, n]) => { const x = s.x + s.ux * m - s.uz * n, z = s.z + s.uz * m + s.ux * n; return !near(x, z).some((o) => o.top > p.y + step && over(o, x, z)); }) ?? ways[0];
+          }
+          p.x = s.x + s.ux * to[0] - s.uz * to[1]; p.z = s.z + s.uz * to[0] + s.ux * to[1];
+          moved = touched = true;
+        }
+        if (!moved) break;
+      }
+      return touched;
+    },
   };
 }
 
@@ -266,7 +302,7 @@ export function buildPorts(file: YardFile, ground: Ground, skin: Skin) {
     if (what === "mast") { const pool = new THREE.InstancedMesh(pools, glow, list.length); list.forEach(({ at: [x, y, z] }, i) => { seat.position.set(x, y + 0.7, z); seat.rotation.set(0, 0, 0); seat.updateMatrix(); pool.setMatrixAt(i, seat.matrix); }); pool.computeBoundingSphere(); pool.renderOrder = 10; disposable.push(pool); group.add(pool); }
   }
   return {
-    group, top: portTop(solids),
+    group, footing: portFooting(solids),
     /** Leaves out what is too small to see from far away. */
     follow(distance: number) { group.visible = distance < SEEN; },
     dispose() { group.removeFromParent(); for (const d of disposable) d.dispose(); },
