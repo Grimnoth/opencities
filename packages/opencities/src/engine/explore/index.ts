@@ -341,7 +341,7 @@ export async function explorer({ mappedSidewalks, cobbles, fineGround, furniture
   const cars = city.readyClose();
   addTraveler(stage, avatar.group, avatar.jets, bubble.sprite, label.sprite);
   const marks = marksOf(id, left), raised = city.country ? undefined : deckPaint(stage, decks, city.skin, marks, { single: oneWayDecks && new Set(oneWayDecks), paths: deckPaths, ownLines });
-  const streets = streetsOf(stage, roads, green, city.ground, city.skin, city.country, pits, arms, city.closeUp.small, junctions, marks, new Set(oneWay ? oneWay.map((i) => roads[i]) : roads.filter(([w]) => w >= FOUR_LANES)), walks, Boolean(city.look.concrete), city.look.street), surface = { ...city.skin.uniforms, ...city.light }, posts = postsOf(stage, net, walls, surface, city.spots, city.dim, left, things.stand, city.country, junctions, LAMPED[id] ? roadsOf(roads) : undefined, city.look.street?.twinLamps,
+  const streets = streetsOf(stage, roads, green, city.ground, city.skin, city.country, pits, arms, city.closeUp.small, junctions, marks, new Set(oneWay ? oneWay.map((i) => roads[i]) : roads.filter(([w]) => w >= FOUR_LANES)), walks, Boolean(city.look.concrete), city.look.street), surface = { ...city.skin.uniforms, ...city.light }, posts = postsOf(stage, net, walls, surface, city.spots, city.dim, left, things.stand, city.country, junctions, city.look.street?.twinLamps, LAMPED[id] ? roadsOf(roads) : undefined,
     // Placed monument lamps, at their mapped spots. `facing` is degrees clockwise from north;
     // a lamp's shield faces +z, and scene z runs south, so the turn is pi minus the bearing.
     placedOf(id).map((lamp) => { const [x, z] = spot(lamp.at); return { kind: lamp.kind, x, z, turn: Math.PI - (lamp.facing * Math.PI) / 180 }; }));

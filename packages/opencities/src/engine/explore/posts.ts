@@ -234,7 +234,7 @@ export function lampBody(kind: string, x: number, z: number, turn: number): Post
  * `roads` is not: it is main streets first. Kinds are looked up by that order, so a lamp is never
  * given the design of a different street that happens to share its place in the other list. */
 export type PlacedLamp = { kind: string; x: number; z: number; turn: number };
-export function postsOf(scene: THREE.Scene, roads: Roads, world: World, uniforms: Record<string, THREE.IUniform>, spots: LampSpot[], dim: (which: Set<number>) => void, left: boolean, stand: (list: Post[]) => void, country = false, junctions?: (x: number, z: number) => Junctions, namedRoads?: Roads, twins = false, placed: PlacedLamp[] = []) {
+export function postsOf(scene: THREE.Scene, roads: Roads, world: World, uniforms: Record<string, THREE.IUniform>, spots: LampSpot[], dim: (which: Set<number>) => void, left: boolean, stand: (list: Post[]) => void, country = false, junctions?: (x: number, z: number) => Junctions, twins = false, namedRoads?: Roads, placed: PlacedLamp[] = []) {
   const box = boxAt, pole = (h: number, r: number) => new THREE.CylinderGeometry(r * 0.7, r, h + 0.5, 7).translate(0, h / 2 - 0.25, 0);
   const lens = (y: number, c: string, n: number): [THREE.BufferGeometry, string, number] => [new THREE.CylinderGeometry(0.11, 0.11, 0.05, 12).rotateX(Math.PI / 2).translate(0, y, 0.19), c, n];
   const signal = join([[pole(4.4, 0.08), "#3a3f42"], [box(0.36, 1.08, 0.28, 0, 3.8, 0.02), "#24282a"], lens(4.14, "#8a2d26", 0), lens(3.8, "#8a6c24", 1), lens(3.46, "#1f7a4c", 2)]);
@@ -249,9 +249,9 @@ export function postsOf(scene: THREE.Scene, roads: Roads, world: World, uniforms
     scene.add(m);
     return { m, first };
   };
-  const fixed = [signal, name].map(mesh), twinMesh = twinGeometry ? mesh(twinGeometry) : null;
-  // One instanced mesh per lamp kind, made when the first lamp of that kind comes near, so a place
-  // with no lamp of its own only ever pays for the generic one.
+  // One instanced mesh per lamp kind. The generic one is made first, as the single lamp mesh
+  // was before kinds, so the scene keeps its order (lamp, signal, name, twin); a kind of a
+  // place's own is made when its first lamp comes near, so other places never pay for it.
   const lamps = new Map<string, Mesh & { kind: string }>();
   const lampMesh = (kind: string) => {
     const own = LAMP_LOOKS[kind] ? kind : "generic";
@@ -259,6 +259,8 @@ export function postsOf(scene: THREE.Scene, roads: Roads, world: World, uniforms
     if (!found) { found = { ...mesh(lampGeometry(own)), kind: own }; lamps.set(own, found); }
     return found;
   };
+  lampMesh("generic");
+  const fixed = [signal, name].map(mesh), twinMesh = twinGeometry ? mesh(twinGeometry) : null;
   const all = () => [...lamps.values(), ...(twinMesh ? [twinMesh] : []), ...fixed];
   const seat = new THREE.Object3D(), indoors = (x: number, z: number) => world.floor(x, world.ground(x, z) + 0.5, z) > world.ground(x, z) + 0.45 || world.push({ x, y: world.ground(x, z), z }, 0.1, 2);
   let paths: Roads | undefined, names: ((x: number, z: number, far: number) => { x: number; z: number }[]) | undefined;
