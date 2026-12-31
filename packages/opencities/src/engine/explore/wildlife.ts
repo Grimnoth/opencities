@@ -114,6 +114,8 @@ export function wildlifeOf(scene: THREE.Scene, world: Pick<World, "ground" | "fl
   pose.rotation.order = "YXZ";
   let time = 0, tick = 0, seen = 0, scares: readonly Scare[] = [], me: Spot = spot();
   const inView = (x: number, y: number, z: number, r = 1) => { ball.center.set(x, y, z); ball.radius = r; return frustum.intersectsSphere(ball); };
+  /** How far to a side the picture reaches: a phone held upright shows less. */
+  const side = small ? 0.3 : 0.6;
   /** Which way someone looks, and how fast they go. */
   let ahead = 0, pace = 0, calls = false;
   /** The meters left to whoever is nearest. Someone who comes fast counts as nearer, by up to 12 times `early` meters. */
@@ -134,9 +136,10 @@ export function wildlifeOf(scene: THREE.Scene, world: Pick<World, "ground" | "fl
     const seat = pick(Object.entries(habit.seats).filter(([s]) => !low || LOW_SEATS.has(s)).map(([s, n]) => [s as Seat, high && (s === "roof" || s === "tree" || s === "lamp") ? n * 3 : n] as const)), wide = rows.get(id)?.measures.tip ?? 0.3;
     if (!seat) return null;
     // Water and its edges are rare, so it looks for them in more spots.
-    for (let k = seat === "shore" || seat === "water" ? 10 : seat === "lawn" ? 4 : 2; k > 0; k--) {
+    for (let k = seat === "shore" || seat === "water" ? 10 : low ? 9 : seat === "lawn" ? 4 : 2; k > 0; k--) {
       // More of them close by than an even spread would give.
-      const a = off === undefined ? Math.random() * TAU : off + between(-aside, aside), d = between(near, far), places = seats.find(seat, me.x + Math.sin(a) * d, me.z + Math.cos(a) * d, count, wide, taken);
+      // In front of someone, first to one side or the other: the camera is behind them, and they hide what is straight ahead. From a narrow sidewalk, that is across the street.
+      const a = off === undefined ? Math.random() * TAU : off + (low && k > 1 ? (Math.random() < 0.5 ? -1 : 1) * between(0.2, aside) : between(-aside, aside)), d = low && k > 1 && k < 6 ? between(far, far * 2) : between(near, far), places = seats.find(seat, me.x + Math.sin(a) * d, me.z + Math.cos(a) * d, count, wide, taken);
       if (!places || places.some((p) => room(p) < habit.shy + 2) || (hidden && d < TINY && places.some((p) => inView(p.x, p.y, p.z, 1.5)))) continue;
       return { places, seat: places[0].stem ? "stem" : seat };
     }
@@ -222,7 +225,7 @@ export function wildlifeOf(scene: THREE.Scene, world: Pick<World, "ground" | "fl
     return false;
   };
   /** Whether a flock, or more, is on the ground in front of someone, near enough to see it well. */
-  const company = (most = 1) => flocks.filter((l) => l.on && l.slot === "land" && !l.gone && l.birds.some((b) => LOW_SEATS.has(b.seat) && Math.hypot(b.home.x - me.x, b.home.z - me.z) < 14 && Math.abs(turned(ahead, Math.atan2(b.home.x - me.x, b.home.z - me.z))) < 0.7)).length >= most;
+  const company = (most = 1) => flocks.filter((l) => l.on && l.slot === "land" && !l.gone && l.birds.some((b) => { const off = Math.abs(turned(ahead, Math.atan2(b.home.x - me.x, b.home.z - me.z))); return LOW_SEATS.has(b.seat) && Math.hypot(b.home.x - me.x, b.home.z - me.z) < 27 && off > 0.1 && off < side + 0.1; })).length >= most;
   /** Someone came too near, or it is time to look elsewhere. */
   const leave = (l: Flock, away: Scare | null) => {
     l.stay = between(25, 80);
@@ -241,7 +244,7 @@ export function wildlifeOf(scene: THREE.Scene, world: Pick<World, "ground" | "fl
     // Not so far that nobody can follow them, and back to where someone stands still.
     const joins = !away && pace < 2 && !company();
     for (let k = 0; k < 4; k++) {
-      const place = joins && k < 2 ? landing(l.id, l.habit, l.birds.length, 5, 12, false, false, ahead, 0.45, true) : landing(l.id, l.habit, l.birds.length, away ? 12 : 8, away ? 45 : 40, false, Boolean(away), away && k < 3 ? beyond(l.birds[0], away) : undefined);
+      const place = joins && k < 2 ? landing(l.id, l.habit, l.birds.length, 5, 13, false, false, ahead, side, true) : landing(l.id, l.habit, l.birds.length, away ? 12 : 8, away ? 45 : 40, false, Boolean(away), away && k < 3 ? beyond(l.birds[0], away) : undefined);
       if (!place) continue;
       if (settle(l, l.birds, place, away, (b) => lateness(b, away))) return;
     }
@@ -288,7 +291,7 @@ export function wildlifeOf(scene: THREE.Scene, world: Pick<World, "ground" | "fl
     }
     // The first few are on the ground in front of whoever arrives. Later more turn up ahead of someone who walks, or they would only ever pass the same ones.
     const i = flocks.indexOf(l), first = early && (l.id === "chicken" || (i < 5 && !company(2)));
-    const place = first ? landing(l.id, habit, birds.length, 5, 13, false, false, ahead, 0.45, true) : early ? landing(l.id, habit, birds.length, 5, 40, false) : pace > 4 && i % 2 ? landing(l.id, habit, birds.length, TINY, 95, true, false, ahead, 0.5) : landing(l.id, habit, birds.length, 24, 80, true);
+    const place = first ? landing(l.id, habit, birds.length, 5, 13, false, false, ahead, side, true) : early ? landing(l.id, habit, birds.length, 5, 40, false) : pace > 4 && i % 2 ? landing(l.id, habit, birds.length, TINY, 95, true, false, ahead, 0.5) : landing(l.id, habit, birds.length, 24, 80, true);
     // Another kind may like it better here.
     if (!place) { if (Math.random() < 0.34) l.birds = []; return; }
     birds.length = Math.min(birds.length, place.places.length);

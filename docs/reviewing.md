@@ -9,22 +9,22 @@ For maintainers and their AI agents. This is the order that worked, so a review 
 | Code that is unsafe, or that you haven't read | A height that is somewhat off, or sources that disagree a little |
 | Names, addresses or phone numbers of private people | A name that is slightly wrong, or missing in some languages |
 | Anything copied or traced from Google, Apple, Bing, Yelp or Tripadvisor, or without an open license | A source that could be better, such as Wikipedia |
-| A failed check, a shared change over the speed limits, or a tour that doesn't work | A plain shape, an estimated color, a wrong Wikidata number, or a place that opens slowly |
+| A failed check, or a shared change over the speed limits | A plain shape, an estimated color, a wrong Wikidata number, or a place that opens slowly |
 | Something plainly broken on the map, such as a tower in the air or a false hill | Anything else that a contributor can fix later |
 
 If you happen to notice something from the right side, mention it in the thank-you comment as an idea. Don't go looking for it, and don't fix it first.
 
 Every pull request is merged under the newest rules. Main moves quickly, so if the work is good, bring it up to date yourself and tell the contributor what you changed.
 
-**When it doesn't meet a requirement, ask the contributor to fix it,** such as a logo or a source without an open license. Say in one comment what to change and why, and let them handle it. Bringing it up to date with `main` stays your job.
+**In a city or a building, fix it yourself and merge it** (William, December 31, 2026). Send it back only for a clear rejection. [Fix it and merge it](#fix-it-and-merge-it) says how, and what still goes back.
 
-**The exception is a small privacy issue in a city or a building,** which the reviewer fixes instead of sending the work back. It means a home that says who lives there, or a phone number or an email address that a mapper typed into the open data. [Fix a small privacy issue](#fix-a-small-privacy-issue) has the steps. Every other check of the review stays as it is.
+**In a change to the whole site, ask the contributor to fix what doesn't meet a requirement.** Say in one comment what to change and why, and let them handle it. Bringing it up to date with `main` stays your job.
 
 ## Our six principles
 
 **Have a question? Try these first,** whether you are a person or an AI agent. If a rule on this page or one of these principles answers it, go ahead without asking. Ask William only when it is still unclear, and say which principles you tried and what you suggest. What "Always ask William" lists below still goes to him. [CONTRIBUTING.md](../CONTRIBUTING.md#our-six-principles) has them for contributors.
 
-The order matters: when two of them pull against each other, the higher one wins. Every check in a review serves one of them, so each is listed under its principle. Copy them into your notes for each review. `npm run review` does most of them for you.
+The order matters: when two of them pull against each other, the higher one wins. Every check in a review serves one of them, so each is listed under its principle. Copy them into your notes for each review. [A city](#the-review-of-a-city) needs only a few of them. `npm run review` does most of them for you.
 
 ### 1. Openness
 
@@ -47,7 +47,7 @@ The order matters: when two of them pull against each other, the higher one wins
 - [ ] You read every changed line of code before it ran, scripts too, because they are someone else's code
 - [ ] `npm run check`, `npm run neighbors`, `npm test` and `npm run typecheck -w site` pass. They don't depend on each other
 - [ ] The checks on GitHub pass. For someone's first pull request they wait for an approval, so the same checks passing in your worktree are enough. The Vercel check on a fork fails until someone authorizes it, and that says nothing about the code; there is no Vercel check on a pull request, because Vercel builds only `slim`. To see a change live, run it locally with `npm run dev`
-- [ ] The tour works up to the badge
+- [ ] The tour works up to the badge. For a city, the contributor's own tour before the pull request is enough
 - [ ] A shared change leaves the other cities unchanged, and a test covers it. "What you can decide yourself" below says when a small improvement that other cities feel is fine too
 
 ### 3. Speed
@@ -106,9 +106,9 @@ The order matters: when two of them pull against each other, the higher one wins
 
 - **The scripts know people only by their username.** Trains and `npm run finish` read the usernames in this table, not GitHub's number for each account. If someone renames their account, or a deleted name is taken by somebody else, the table would count the wrong person. Change the table on the day somebody renames their account or leaves. The limit is small, because putting a status on a pull request needs write access to the repository, which GitHub gives to an account, not to a name.
 - **Ben, Boxuan, Rafael, AnushkCoder, szewong and derlewis take cities and parks, and the few buildings that still need a person** (William, December 27, 2026): one that Claude isn't sure about, or one with a detailed 3D model. All other buildings [merge by themselves](#small-changes-merge-by-themselves), so leave them unassigned.
-- **Claim it first.** Assign the pull request to yourself on GitHub before you start, so nobody reviews the same one twice. Skip one that is assigned to somebody else.
+- **Claim it first.** Assign the pull request to yourself on GitHub before you start, so nobody reviews the same one twice. Skip one that is assigned to somebody else. **A city or a building doesn't have to wait for that person, though:** anybody whose row lets them clear it may approve it on `/dev/approvals-queue`, which shows whom it is assigned to. An app-level one stays with whom it is assigned to.
 - **Everybody in this table decides about licenses and privacy,** in any pull request that their row lets them merge (William, December 31, 2026). "Licenses and privacy" below says how.
-- **When you may land it, land it yourself** (Andy, December 31, 2026). Clear it for a train or press Go on `/dev/approvals-queue`, and don't ask Andy, Sze or William for a second yes. Hand one over only for what your row leaves out, and say which file or question that is. If it is only a drawing script that doesn't start with the place's name, ask the contributor to rename it.
+- **When you may land it, land it yourself** (Andy, December 31, 2026). Clear it for a train or press Go on `/dev/approvals-queue`, and don't ask Andy, Sze or William for a second yes. Hand one over only for what your row leaves out, and say which file or question that is. If it is only a drawing script that doesn't start with the place's name, rename it yourself.
 - **Never merge your own.** Ask one of the others. Only Andy, Sze and William may.
 - **First-time contributors go first.** Where you can, take a pull request from somebody with nothing merged yet before the others. This changes only the order: every rule on this page still applies. Among app-level ones, [Claude's order](#the-order-of-app-level-pull-requests) comes after this.
 - **There is no limit for cities and buildings** (William, December 27, 2026). **Review at most 2 app-level changes a day from one contributor,** counting what all of us reviewed, merged or not, so everyone gets a turn.
@@ -128,8 +128,8 @@ The order matters: when two of them pull against each other, the higher one wins
   - **No sign from you on GitHub for 4 hours,** such as a merge, a comment or a push: you get nothing new until you are back. That's fine, and you don't have to explain it.
   - **What you haven't started may move** to somebody else when you hold too many, or after 4 quiet hours. A comment or a commit from you shows that you started.
   - **What you started stays yours,** unless the contributor has waited 24 hours for your answer. Then somebody else goes on from your notes.
-  - **To keep one,** comment "keeping this" on it.
-  - **Before you merge, check that it is still assigned to you.**
+  - **To keep one,** comment "keeping this" on it. While it is assigned to you, nobody else can approve it on the page then. Start the comment with these words.
+  - **Before you merge, check that it is still assigned to you,** and that nobody else has approved it.
 - **Shared code, copyright and names** have rules of their own, in "What you can decide yourself" below.
 - **Read every line of code before you run it on your computer or merge it yourself.** A Go on the [review queue](decision-cards.md#submit-on-the-page) relies on Claude's review instead. Whatever is on `main` runs when the site is built, and that build can read the site's secrets.
 - **Everything on `main` goes live by itself,** but not at once. While the repository variable `SLIM_RELEASE` is `on`, the live site waits for the next [release](#the-release-branch), which comes at most every `RELEASE_MINUTES` minutes and after a full check. A change to shared code can take Vercel 25 minutes more. For a merged fix that can't wait, use the `publish-now` skill. You don't need an account or a key for Vercel or Cloudflare: the build sends the map files to Cloudflare by itself. A job makes a small copy of the version that goes live on the branch `slim`, and Vercel builds the site from that, so never push to `slim` by hand. [docs/shared-map.md](shared-map.md#storage-and-hosting) says how. If a merge breaks something, revert it on `main`, and the site goes back.
@@ -140,7 +140,7 @@ GitHub can't tell these kinds of change apart, so it lets everyone in this table
 
 **A clear go is merged, without asking anyone.** When a pull request passes every check and your recommendation is clearly go, merge it right away with the usual credit and thank-you, also when it changes the whole site. Every check stays: this saves only the wait for a yes. Bring William only:
 
-- a no go. Ask the contributor right away for what they can fix, without waiting for him
+- a no go. In a city or a building, first [fix what you can](#fix-it-and-merge-it). Otherwise ask the contributor right away for what they can fix, without waiting for him
 - what "Always ask William" and "Flag these for William too" list below
 
 **On a close call, decide by the six principles,** go with your own recommendation, and tell William afterwards. Ask him only when the principles don't settle it. Example: the Royal Yacht Britannia (#289).
@@ -168,7 +168,7 @@ Contributors shouldn't wait for an answer that you can give. These rules come fr
 
 **Copyright and names**
 
-- **When there is a real copyright doubt about a model, it gets a simple shape,** without asking William. This goes for a recent building and for a monument that may still be protected. Ask the contributor to make it simple. If even a simple shape would copy a statue or artwork, leave it out. `BUILDING.md` says what we found for each country. Examples: the Wawel Dragon (#174), and the Elisabeth Bridge and Liberty Statue (#164).
+- **When there is a real copyright doubt about a model, it gets a simple shape,** without asking William. This goes for a recent building and for a monument that may still be protected. In a city or a building you [make it simple yourself](#fix-it-and-merge-it). If even a simple shape would copy a statue or artwork, leave it out. `BUILDING.md` says what we found for each country. Examples: the Wawel Dragon (#174), and the Elisabeth Bridge and Liberty Statue (#164).
 - **A detailed model that is already on the map isn't permission** to add more detail to it, or to make another one like it. Example: The Shard (#228).
 - **A working ship in the UK may have a detailed model,** also when its designer died less than 70 years ago, because we read UK law as treating the shape of a useful object differently from a building. We checked only UK law. Example: the Royal Yacht Britannia (#289).
 - **The outside of a place of worship goes ahead like any other building,** also while it is in use, without asking William or anybody there (William, December 30, 2026). If somebody there objects later, it becomes a plain block. Examples: Kodungallur (#1116) and Ponnani (#1117). Only [the inside](#the-inside-of-a-building) of one that may not welcome this goes to William.
@@ -191,16 +191,77 @@ Decide which kind it is before you start, because each has its own review.
 | Kind | What it changes | How it is reviewed |
 | --- | --- | --- |
 | **A building** | One building, landmark model or business in a place that is already live, with no effect on anything else | Most [merge by themselves](#small-changes-merge-by-themselves), and nobody has to do anything. The others take the fast lane below: no speed test, no live check and two pictures, several together. A cloud session can do it |
-| **A city** | A new place, or a large change to one | [Claude reads it first](#claude-reads-every-pull-request). Then every check under the six principles. Several places from one contributor can [go together](#several-places-together). A cloud session can do it |
+| **A city** | A new place, or a large change to one | [Claude reads it first](#claude-reads-every-pull-request). Then [the review of a city](#the-review-of-a-city), which is short. A cloud session can do it |
 | **The whole site** | Code, or anything else that other places can feel | Claude reads it too. Every check under the six principles, on your own computer. Merge it when the recommendation is very clear, as "What you can decide yourself" says. Never review or merge it in a cloud session |
 
 When in doubt, take the slower kind.
 
+### The review of a city
+
+GitHub's checks and Claude's review, which looks at the map of a new place too, have to pass or leave it to a person, as for every pull request. A person still decides about every new place.
+
+| What it changes | What you do |
+| --- | --- |
+| Only files in `places/` | Decide from its card on `/dev/approvals-queue`. It needs no session |
+| Also the city's own files: its file for the builder, that file's data, its test or its drawing scripts | Read the new code, then approve it. Without a card, use `npm run review -- 31 --train`, which runs none of it |
+| Also something that other places use | That part gets the full review and the speed limits of a change to the whole site |
+
+- **Always look at** privacy, licenses and copyright, and once at the pictures in the description.
+- **Leave out** the tour, a walk, pictures of your own, the checks on your own computer, comparing heights and sources, and a look at the live page.
+- **A small mistake on the map never sends a city back.** Merge it as it is. Something plainly broken, as in "Always stop for" above, has to be fixed first, and [you fix it](#fix-it-and-merge-it).
+
+### Fix it and merge it
+
+For cities and buildings, by reviewers who may merge them under [Who can merge](#who-can-merge). The goal is as little back and forth as possible: anyone can add something back later, with a source.
+
+**When you aren't sure, take the doubtful part out and merge the rest.** Don't ask the contributor to find out.
+
+| What you find | What you do |
+| --- | --- |
+| A name, phone number or email address that is private, or that may be | Take it out, as in [Fix a small privacy issue](#fix-a-small-privacy-issue) |
+| A building or monument that may still be protected | Give it a simple shape, or take the model out so that its plain block stays. Leave a statue or an artwork out |
+| A logo, or one model, picture or list without an open license | Take it out, with its credit |
+| A landmark that is under the ground, can't be clicked or is in another town | Correct its height, or choose another well-known one that is on the map |
+| A wrong number, name or link, such as the population of the whole district | Correct it from an open source. If you find none, take it out where the checks allow that |
+
+**Send it back only for a clear rejection:**
+
+- most of it is copied or traced from Google, Apple, Bing, Yelp or Tripadvisor, or its main data has no open license
+- its code is unsafe
+- it doesn't qualify as a place, or it is already on the map
+- it is broken so badly that it has to be built again
+- the contributor doesn't allow maintainers to edit the branch. Then ask for everything in one comment
+
+**How to fix it**
+
+1. **Look whether the contributor has already fixed it,** and start from the newest version.
+2. **Change only what is needed.** Take a part out rather than make a new one.
+3. **What may not be in the project may not be in its history either,** such as private details or something without an open license. If an older commit of the branch holds it, make one new commit, as in step 3 of [Fix a small privacy issue](#fix-a-small-privacy-issue). For anything else, add an ordinary commit.
+4. **Don't comment on an ordinary fix.** The thank-you says what you changed and why, and how they can add it back. Only [a replaced branch](#when-you-replace-the-branch) gets a note before that.
+5. **The new version needs its own checks and Claude's review.** Then clear it. Never merge over a failed check or another maintainer's open "changes requested". When you did what that maintainer asked for, show it to them, or to somebody with "Everything", to settle it.
+
 **After every merge, of any kind:** check that the contributor is on https://opencities.dev/contributors, and that the thank-you comment is on the pull request. `npm run finish` posts it. Neither is ever skipped. The page updates itself, usually within an hour.
+
+**A city or a building gets only these comments from a reviewer** (William, December 31, 2026):
+
+- a clear rejection, with everything that is wrong in one comment
+- the note about a replaced branch, below
+- the thank-you with the certificate
+- a short reason where this page or GitHub asks for one, such as for a license decision, or before you clear one that Claude wasn't sure about
+
+#### When you replace the branch
+
+This is for a branch whose older commits hold something that may not be in the project, so that it becomes one new commit.
+
+- **Leave it alone while the contributor is still working on it,** such as when they pushed or wrote today that more is coming.
+- **Keep them as the author, and keep their own pull request open.** Never close it and open one of yours instead: their certificate and their place on the contributors page come from the merged pull request.
+- **Post this note once,** after the push and before you clear it, because a maintainer's comment afterwards takes the clearing back. Name only the kind of detail, never the detail itself:
+
+> Hi @USERNAME, PLACE is nearly ready to merge. An older version on this branch still held KIND OF DETAIL, so we replaced the branch with one clean version. You're still the author, and this is still your pull request, so you'll get your certificate once it's merged and live. There's nothing you need to do. Please don't push your old copy. If you'd like to change more, start from the new version here.
 
 ## Start with one command
 
-`npm run review -- 31` does most of the checks: it makes a worktree in `../opencities-pr-31`, merges the newest main, runs every check, measures the speed if something shared changes, takes a picture of each landmark, flies the tour up to the badge, and writes one report in `.cache/review/31/`. It never pushes, merges or comments.
+A city needs this only with `--train`, or not at all: see [the review of a city](#the-review-of-a-city). For the rest, `npm run review -- 31` does most of the checks: it makes a worktree in `../opencities-pr-31`, merges the newest main, runs every check, measures the speed if something shared changes, takes a picture of each landmark, flies the tour up to the badge, and writes one report in `.cache/review/31/`. It never pushes, merges or comments.
 
 The report starts with what needs a person:
 
@@ -240,9 +301,9 @@ Review several places from one contributor together, and put them live at once. 
 
 Commands by hand on this page use `upstream` for the main repository, `https://github.com/william-wei-zhu/opencities`, because `origin` can be your fork. `git remote -v` shows its name. If it has none, add it once: `git remote add upstream https://github.com/william-wei-zhu/opencities.git`.
 
-1. **Read every one first:** its description, comments, code, licenses, and anything private. If one has a problem, leave it out, ask the contributor, and go on with the rest. [A small privacy issue](#fix-a-small-privacy-issue) you fix yourself
+1. **Read every one first:** its description, comments, code, licenses, and anything private. If one has a problem, [fix it](#fix-it-and-merge-it). If it has to go back, leave it out and go on with the rest
 2. **Make one worktree from the newest `main`.** Merge the newest commit of each pull request into it, one merge each, as in the fast lane below: `git merge --no-ff COMMIT -m "Merge pull request #56 from USERNAME/BRANCH" -m "TITLE"`
-3. **Check them all at once:** `npm ci`, `npm run check -- places/us/portland` for each place, then `npm run neighbors`, `npm test` and `npm run typecheck -w site` once. Look for phone numbers and email addresses, because only `npm run review` finds them by itself. Start the site, look at each place's landmarks, and fly its tour
+3. **Check them all at once:** `npm ci`, `npm run check -- places/us/portland` for each place, then `npm run neighbors`, `npm test` and `npm run typecheck -w site` once. Look for phone numbers and email addresses, because only `npm run review` finds them by itself
 4. **If one fails,** make the group again without it
 5. **Push them together,** so the site deploys once: `git fetch upstream main`, merge `upstream/main` in if it moved and repeat the checks it touches, then `git push upstream HEAD:main`, never with force
 6. **Afterwards,** see that the checks on `main` pass and that each place opens on the live site. Then thank everyone with `npm run thank -- 56 59 63`, and remove the worktree
@@ -311,7 +372,7 @@ Trains leave in two lanes, and neither waits for the other or starts over becaus
 
 | | Fast lane | Slow lane |
 | --- | --- | --- |
-| What rides | Changes of places only, with their own file for the builder, its data and their drawing scripts. It is the same rule as for "Cities and parks" in [Who can merge](#who-can-merge) | Everything else, and whatever takes a change back |
+| What rides | Changes of places only, with their own file for the builder, its data, their own test and their drawing scripts. It is the same rule as for "Cities and parks" in [Who can merge](#who-can-merge) | Everything else, and whatever takes a change back |
 | What is built | The places that it changes, and one of each kind, as for a pull request | Every place |
 | When it leaves | As soon as one is ready | When three are ready, or one was cleared an hour ago. One that no person had to clear, or that was in a train before, doesn't wait |
 
@@ -334,7 +395,7 @@ When one lane lands while the other is still checking, the second joins the new 
 
 First `npm run review -- 31 --train` prepares everything to read, as the usual review does, but runs none of the pull request's code: no install, checks, site or pictures. What you read is the pull request's own commit joined with `main` by git alone. It refuses a worktree with changes or commits of its own, and a branch from before the file for each city, which its contributor brings up to date with `npm run split` first, since a train never moves those lines. Where it changes code, it lists the files and stops until you read them and add the `--read COMMIT:MAIN` it prints, the pull request's commit and the `main` it was shown with. When `main` has changed one of its files since, it shows them again and asks for a new one. It records which commit you read. Then `npm run finish -- 31 --train --at COMMIT` pushes nothing and runs none of its code either. `COMMIT` is the whole commit, all 40 characters, that you said yes to, and it refuses if the pull request is at another one, or if the review recorded another one. It checks that the files in the worktree are still the ones you read, and waits until the jobs places, tests and build of GitHub's own checks each ran and passed on that commit. One that was skipped or is missing doesn't count. A plain `npm run finish -- 31` never takes that record, because nothing ran: it needs `npm run review -- 31`. It marks that exact commit with the status `train`, which names #31, its address and the first 12 characters of the `main` you read it on, and the next train takes it, also when it is a city or code. `npm run finish -- 31 --not` takes that back until the train lands it.
 
-- **Only people in "Who can merge" count,** and only those whose row starts with "Everything" for their own. Those whose row starts with "Cities and parks" clear only pull requests that change places, and for a place that they change, its own file in `packages/opencities/src/builder/cities/`, that file's data in `cities/data/`, and the drawing scripts in `site/scripts/art/` that start with its name (William, December 30, 2026). A drawing script whose name also fits another place just as well doesn't count. Docs, tests, other scripts, the engine, workflows and anything else need somebody with "Everything". A row that starts with other words clears nothing. Every train reads the table again on the exact `main` that it pushes onto, so keep its form: the name in bold, then the username in code, and those first words
+- **Only people in "Who can merge" count,** and only those whose row starts with "Everything" for their own. Those whose row starts with "Cities and parks" clear only pull requests that change places, and for a place that they change, its own file in `packages/opencities/src/builder/cities/`, that file's data in `cities/data/`, and the drawing scripts in `site/scripts/art/` that start with its name (William, December 30, 2026). The place's own test in `packages/opencities/tests/` counts too: it has the place's whole name, such as `lyon.test.mjs` or `fr-lyon.test.mjs`, and tests that place's own file for the builder. A drawing script or a test whose name also fits another place just as well doesn't count. Docs, other tests, other scripts, the engine, workflows and anything else need somebody with "Everything". A row that starts with other words clears nothing. Every train reads the table again on the exact `main` that it pushes onto, so keep its form: the name in bold, then the username in code, and those first words
 - **When an agent clears it under a standing yes,** without asking about this very commit, the pull request has to say so, because nobody else can see that conversation (Andy, December 29, 2026). Right before it clears, the agent comments whose yes it was, the whole commit, and how each condition of that yes holds for it. The [`land` skill](../.agents/skills/land/SKILL.md) says how
 - **To clear one from the page,** sign in on `/dev/approvals-queue`, choose Go and press Submit. It sets the same mark in your name, for the same people and by the same rules below, but it doesn't ask for `npm run review` or whether anybody read the change (Andy, December 30, 2026). See ["Submit on the page"](decision-cards.md#submit-on-the-page)
 - **To have an agent clear several that got a Go there,** save the copied JSON and run `npm run decided -- decisions.json`. It says which of them may be cleared, which you have to read first and which it leaves alone, and with `--go 31@COMMIT` for each one that you mean, it says on the pull request whose Go it was, runs the same `finish` command, and takes its own mark back if somebody stepped in meanwhile. It changes none of the rules here. See "Land what got a Go" in [decision-cards.md](decision-cards.md#land-what-got-a-go)
@@ -430,7 +491,7 @@ A second, deeper reader that also runs the code is a trial, and it is off. It ch
 | What the check shows | What it means |
 | --- | --- |
 | Green tick | Claude found nothing to stop it |
-| Red cross, "Claude found something to change" | The contributor changes it, or answers that Claude is wrong |
+| Red cross, "Claude found something to change" | The contributor changes it, or answers that Claude is wrong. In a city or a building that you are on, [fix it yourself](#fix-it-and-merge-it) |
 | Yellow dot, "Claude isn't sure, so a person decides" | A person answers the question in its first finding, such as a source without a license. A phone number or an email address in the map data shows up here too, and [the reviewer takes it out](#fix-a-small-privacy-issue). Size, a walk that nobody took yet or "somebody should look" is no such question. Don't wait for the dot to change, because it stays until there is a new version |
 | Yellow dot, "Claude is reading it" | Wait a few minutes |
 | Yellow dot, "Two reviews answered at once, so Claude reads it again" | Wait for the next round. Nobody has to start it |
@@ -460,16 +521,16 @@ Claude doesn't look for private homes, because it can't tell a family's name fro
 
 ### Fix a small privacy issue
 
-This is for cities and buildings, by reviewers who may merge them under [Who can merge](#who-can-merge). If the contributor doesn't allow maintainers to edit the branch, or you aren't sure whether something is private, ask the contributor instead.
+This is for cities and buildings, by reviewers who may merge them under [Who can merge](#who-can-merge). If you aren't sure whether something is private, take it out: the building stays on the map, and anyone can add its name back with a source that shows it is public. Ask the contributor only when they don't allow maintainers to edit the branch.
 
 1. **See whether the contributor has already fixed it,** and start from the newest version.
 2. **Take it out of the files.** For a home, follow "Keep private homes out" in [AGENTS.md](../AGENTS.md#keep-private-homes-out), its map id under `private` included. For a phone number or an email address, take out only that and keep the rest of the address.
 3. **Look at the older commits of the branch too.** If one of them holds it, a merge would keep it in the project for good. Then make the branch one new commit on the newest `main`, with the contributor as its author. Compare it with the version before: only your fix and what is new on `main` may differ. Keep the old commit on your own computer until the merge, and push with `--force-with-lease`, never with `--force`.
 4. **Never write the name, number or address** in a commit message or a comment. Use the map id.
-5. **Tell the contributor in a kind comment** what you changed, and that they should fetch the branch again before they go on working on it.
+5. **Say in the thank-you what you changed.** If you made the branch one new commit, post [the note about a replaced branch](#when-you-replace-the-branch) before you clear it.
 6. **The new version needs its own checks and Claude's review,** like any other new commit. It merges only when the whole review is good.
 
-This is only for private details. A license, a copyright doubt or data that we turned down still goes back to the contributor.
+[Fix it and merge it](#fix-it-and-merge-it) says what to do about a license, a copyright doubt or anything else.
 
 ## The fast lane for buildings
 
@@ -535,6 +596,7 @@ An inside is reviewed like the outside, under the [six principles](#our-six-prin
 
 A place stays claimed while its pull request is open, so one that stands still keeps everyone else from it.
 
+- **First see whether you can [fix it yourself](#fix-it-and-merge-it)** in a city or a building. Most of the time you can.
 - **When the next step is the contributor's,** write what you need in a file outside the project and run `npm run back -- 31 note.md`. It works from the cloud too. It writes a review that asks for changes and adds the label `waiting-on-contributor`, which starts the week. "Send back to author" on `/dev/approvals-queue` asks for changes too, without the label.
 - **Never only write a comment.** To the queue it is only an answer, so the pull request stays under "Needs a person".
 - **Don't send it back while the next step is yours,** such as a speed test or a look at the map.
@@ -551,7 +613,7 @@ A place stays claimed while its pull request is open, so one that stands still k
 
 Don't repeat what the command already did:
 
-| Step | How much |
+| Step | How much, except for a city, whose [review](#the-review-of-a-city) is shorter |
 | --- | --- |
 | The pictures in the report | Look once at the sheet, and at a single picture only when something on it looks odd. The command flies the tour, so open Chrome only if it fails, or the change touches the tour or the viewer |
 | Speed | Only for a change to something shared, never for a building or a city. `npm run review` measures once, and skips it when nothing shared changes. The speed test is two runs before and two after, and one of each two is a first visit, as "Speed" above says |
@@ -594,7 +656,7 @@ The checks themselves are under "Our six principles".
 1. **Pick one.** First-time contributors first, then [Claude's order](#the-order-of-app-level-pull-requests) for app-level ones, then the oldest open pull request: `gh pr list --state open --json number,title,createdAt --jq 'sort_by(.createdAt)'`
 2. **Read before you run.** Read the description, and every change outside `places/`. See what changed in the rules since the branch started: `git fetch upstream main && git diff $(git merge-base upstream/main <branch>) upstream/main -- AGENTS.md BUILDING.md`
 3. **Merge `main` into it, in a separate worktree.** Fix conflicts by keeping both sides' intent. Run `npm ci` in the worktree, because a link to another folder's `node_modules` tests that folder's code instead
-4. **Run the checks and look at the pictures.** Bring it up to today's rules where `npm run check` fails. Its warnings and ideas can wait
+4. **Run the checks and look at the pictures.** For a city, do only [its own review](#the-review-of-a-city), also instead of step 3. Bring it up to today's rules where `npm run check` fails. Its warnings and ideas can wait
    - If the pull request improves a place that is already live, look only at what it changed
    - The contributor's before and after pictures show that a shared change leaves other places as they were. Open another city yourself only when they are missing or look wrong
    - Don't write extra tests for something the pull request's own tests cover. If something odd happens, try it once more first
