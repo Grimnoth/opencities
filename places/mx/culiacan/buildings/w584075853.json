@@ -1,0 +1,100 @@
+{
+ "id": "w584075853",
+ "name": "Torre Tres Afluencias",
+ "by": "eduardoemb",
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/584075853"
+ ],
+ "notes": "No openly licensed photo was found, so only the outline and the three heights, read from Google Open Buildings 2.5D Temporal (2023), are true to the place. Windows and color are typical ones.",
+ "sections": [
+  {
+   "outline": [
+    [
+     24.8183755,
+     -107.4052515
+    ],
+    [
+     24.8182075,
+     -107.4046369
+    ],
+    [
+     24.8182605,
+     -107.4046201
+    ],
+    [
+     24.8182354,
+     -107.4045478
+    ],
+    [
+     24.8184554,
+     -107.4044687
+    ],
+    [
+     24.818663,
+     -107.4051892
+    ]
+   ],
+   "top": 68,
+   "windows": "auto",
+   "wall": "#d6d3cb",
+   "roofColor": "#c9c4b8"
+  },
+  {
+   "outline": [
+    [
+     24.8184204,
+     -107.4054267
+    ],
+    [
+     24.8183755,
+     -107.4052515
+    ],
+    [
+     24.818663,
+     -107.4051892
+    ],
+    [
+     24.8186091,
+     -107.4052802
+    ],
+    [
+     24.8184995,
+     -107.4053248
+    ],
+    [
+     24.8185138,
+     -107.4053941
+    ]
+   ],
+   "top": 74,
+   "windows": "auto",
+   "wall": "#d6d3cb",
+   "roofColor": "#c9c4b8"
+  },
+  {
+   "outline": [
+    [
+     24.8183611,
+     -107.4051328
+    ],
+    [
+     24.8182982,
+     -107.4048754
+    ],
+    [
+     24.8184779,
+     -107.404826
+    ],
+    [
+     24.8185587,
+     -107.4050734
+    ]
+   ],
+   "base": 68,
+   "top": 79,
+   "windows": "auto",
+   "wall": "#d6d3cb",
+   "roofColor": "#c9c4b8"
+  }
+ ]
+}

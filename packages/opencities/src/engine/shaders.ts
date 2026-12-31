@@ -225,7 +225,7 @@ export const buildingFragment = /* glsl */ `
   ${photo}
   ${sunlight}
   ${skylight}
-  uniform vec3 uTone[4]; uniform float uHelp; uniform float uShow; uniform vec3 uWalls[6]; uniform vec3 uRoofs[6]; uniform float uStorm; uniform float uHours; uniform vec3 uSky;
+  uniform vec3 uTone[4]; uniform float uHelp; uniform float uShow; uniform vec3 uWalls[6]; uniform vec3 uRoofs[6]; uniform float uStorm; uniform float uHours; uniform vec3 uSky; uniform vec3 uFaced; // where houses have real fronts: the middle, and how far they reach
   ${mirror}
   // The shared map draws many places at once, so it has no style of its own.
   #ifdef TILED
@@ -417,6 +417,28 @@ export const buildingFragment = /* glsl */ `
     else if (facade > 3.5) {
       float w = fwidth(vWall.y / 0.6);
       if (facade < 4.5) paint *= 1.0 - 0.3 * band(vWall.y / 0.6, 0.0, 0.45, w);
+      else if (tall < 0.0) {
+        // A lime-washed cube, see parts.ts. Few and small openings, a door in some of the lowest rooms, and often a base of dark lava stone where the ground falls away.
+        float ground = mod(-tall, 1000.0) * 0.1, high = floor(-tall / 1000.0) * 0.1, up = vWall.y - ground, floors = max(1.0, floor(high / 3.0 + 0.5)), storey = high / floors;
+        storey = max(storey, 1.0);
+        float wy = max(fwidth(vWall.y), 0.001);
+        // A wall without any height over the ground is all stone.
+        if (pick < 0.55 || high < 0.05) {
+          float row = floor(vWall.y / 0.28), rough = mix(0.5, hash(vec3(floor(vWall.x * 7.0 + hash(vec3(row, seed, 1.0))), row, seed)), 1.0 - smoothstep(0.1, 0.35, wy));
+          paint = mix(paint, mix(vec3(0.27, 0.23, 0.20), vec3(0.37, 0.30, 0.25), min(1.0, pick / 0.55)) * (0.78 + 0.44 * rough), 1.0 - smoothstep(-0.35 - wy, -0.35 + wy, up));
+        }
+        vec2 at = vec2(vWall.x, up / storey), px = fwidth(at), cell = floor(at);
+        float dice = hash(vec3(cell, seed)), odd = hash(vec3(cell.yx, seed + 4.0)), door = cell.y < 0.5 ? step(dice, 0.2) : 0.0, any = max(door, step(dice, 0.66)), small = (1.0 - door) * step(0.52, dice);
+        float wide = mix(mix(0.34, 0.4, door), 0.2, small), low = mix(mix(0.32, 0.0, door), 0.5, small), top = mix(0.72, 0.68, small);
+        vec2 half2 = vec2(0.5 * wide, 0.0);
+        float one = any * band(at.x, 0.5 - half2.x, 0.5 + half2.x, px.x) * band(at.y, low, top, px.y), far = smoothstep(0.4, 1.1, max(px.x, px.y));
+        // Within reach of the real fronts, those take over.
+        float open2 = smoothstep(-1.0, 1.0, distance(vPos.xz, uFaced.xy) - uFaced.z) * step(0.0, up) * step(cell.y, floors - 0.5);
+        pane = mix(one, 0.11, far) * open2;
+        vec3 wood = pick < 0.3 ? vec3(0.03, 0.11, 0.35) : pick < 0.5 ? vec3(0.12, 0.28, 0.42) : pick < 0.75 ? vec3(0.15, 0.05, 0.02) : vec3(0.05, 0.16, 0.11);
+        glass = mix(mix(vec3(0.03, 0.035, 0.045), wood, max(door, step(0.82, odd))), vec3(0.05, 0.055, 0.07), far);
+        lamp = mix(step(0.35, odd) * (0.7 + 0.5 * dice), 0.6, far);
+      }
     } else {
       vec3 storeys = floorsOf(tall);
       float base = storeys.x, top = tall > 7.0 ? 1.2 : 0.3, span = storeys.y, floors = storeys.z;

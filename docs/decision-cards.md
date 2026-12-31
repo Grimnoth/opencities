@@ -101,7 +101,7 @@ Under "Needs a person" the rows come in five parts, in this order. `sectionOf` i
 | **Needs a decision** | Everything else |
 | **Already answered** | A maintainer wrote about the newest commit, and the author has done nothing since. Hidden until somebody ticks the box beside "Show", which the browser remembers (Andy, December 31, 2026) |
 
-- **A row says early why a Go can't be sent yet:** `hold`, a failed check, a change to `.github/`, someone else it is assigned to, or a person who may not clear it. Nobody can approve those, so they are left out of "Needs a person", its number and the stack until somebody can, and wait under All with the reason. One that you have open, or answered as it is now, stays. Submit still asks GitHub again.
+- **A row says early why a Go can't be sent yet:** `hold`, a failed check, a change to `.github/`, an app-level one that is assigned to someone else, a city or a building that someone else is [keeping](reviewing.md#who-can-merge), or a person who may not clear it. Nobody can approve those, so they are left out of "Needs a person", its number and the stack until somebody can, and wait under All with the reason. One that you have open, or answered as it is now, stays. Submit still asks GitHub again.
 - **Whoever approved an earlier version is told so** on the card, with a link to what changed since. Only the browser where they chose knows it.
 - **A conflict with `main` stops no Go** (Andy, December 30, 2026). The row says that there is one, and the [merge train](reviewing.md#when-a-cleared-one-conflicts) solves it or leaves it for a person. One that hasn't landed 2 hours after its Go is back under "Needs a person".
 - **Submit counts only what can be sent.** Beside it stands how many aren't ready, which opens the first of them, such as one that still needs a note to its author. Nobody has to write a note to themselves.
@@ -226,7 +226,7 @@ It never merges, pushes or changes a label. To take one back later, run `npm run
 - a Go on [a card by Claude](#cards-by-claude), because no maintainer has checked that card. Read the change, then clear it by hand, or post a card of your own and decide again
 - everything that stops a train: `hold`, a draft, a conflict that the train can't solve, a check or a review by Claude that didn't pass, somebody who asked for changes, a change to `.github/`, or a mark that somebody took back
 - one where a maintainer wrote something, or anyone but its author wrote a review, after the board was read or in that same second. Your own words count too
-- one that is assigned only to others, or that your login may not clear
+- an app-level one that is assigned only to others, a city or a building that one of them is keeping, or one that your login may not clear
 
 **Where Claude isn't sure,** a Go isn't enough, because the reason has to be on the pull request before it is cleared. Write a comment of your own that starts with exactly `Clearing COMMIT: `, with the whole commit, and then why it may go in. What the card says about it doesn't count. Then run the command again.
 

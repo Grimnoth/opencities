@@ -132,11 +132,11 @@ export async function hillsFor(center, half, step = 32, { survey = false, keep =
   return { relief, survey: sharpest, hills: { half, across, low: Math.round(low * 10) / 10, ...(level && { level }), steps: stepsOf(up, low) } };
 }
 
-/** Sinks the coarse country around a map wherever the coastline says there is sea, because those heights blur the shore. `onLand` takes half meters, and gives null where it can't tell. */
-export function sinkSea(beyond, low, onLand) {
+/** Sinks the coarse country around a map wherever the coastline says there is sea, because those heights blur the shore. `onLand` takes half meters, and gives null where it can't tell. With `level`, ground there at the height of the sea is the sea. It would stand above the water around a map with ground below the sea, such as Trapani's salt pans. */
+export function sinkSea(beyond, low, onLand, level = false) {
   const { half, across, steps } = beyond, cell = (2 * half) / (across - 1);
   let sum = 0;
-  const up = steps.map((s, k) => { sum += s; const v = low + sum / 10, land = onLand([((k % across) * cell - half) * 2, (half - Math.floor(k / across) * cell) * 2]); return land === null ? v : land ? Math.max(v, 1.5) : Math.min(v, -6); });
+  const up = steps.map((s, k) => { sum += s; const v = low + sum / 10, land = onLand([((k % across) * cell - half) * 2, (half - Math.floor(k / across) * cell) * 2]); return land === null ? (level && Math.abs(v) < 0.3 ? -6 : v) : land ? Math.max(v, 1.5) : Math.min(v, -6); });
   return { ...beyond, steps: stepsOf(up, low) };
 }
 

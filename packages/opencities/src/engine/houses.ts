@@ -2,7 +2,8 @@ import * as THREE from "three";
 import type { SceneData } from "./build.ts";
 import { CONTRIBUTED, flatten } from "./data.ts";
 import { pairs, rollOf } from "./facades.ts";
-import { cubesOf } from "./cubes.ts";
+import { cubesOf, pergolas } from "./cubes.ts";
+import { sidewalkWidth } from "./explore/sidewalk-width.ts";
 import { ROOF, type Part, setBack } from "./parts.ts";
 
 /** A rule in a place's houses.json. The first one that fits a building wins. `area` is a ring of [latitude, longitude], `height` in meters, `size` the footprint in square meters, and `share` how many of the buildings that fit get the style. `skip` leaves them as they are. `streets` are the names of the streets that the houses stand on, as road-facts.json has them. `buildings` are the map ids of single houses that a source describes, so they get the style even where Wikidata knows them. `facing` says for some of those which way the front looks, as a compass bearing. `walls` and `roofs` are local colors in place of the style's own. `years` are the first and last year that such a house was built, as the city's records in years.json have it: a building without a record never fits. `front` is what those records say its front is made of. */
@@ -21,8 +22,8 @@ type HouseStyle = {
   also?: string[];
   /** For `cubes`, how many of the narrow rooms have a barrel vault, from 0 to 1. */
   vaults?: number;
-  /** How far away its front still shows, in meters. For plain walls, whose windows are only on the front. */
-  reach?: number;
+  /** For `cubes`, how many of the larger terraces have a pergola, and its usual colors. */
+  shade?: { share: number; colors: string[] };
   /** How steep the roof is, as rise over run, and the most it rises in meters. */
   pitch: number; most: number;
   /** The recorded height goes to the ridge, so the roof is part of it. The walls stay at least this high, in meters. */
@@ -66,7 +67,7 @@ export const HOUSES: { [name: string]: HouseStyle } = {
   "stepped-gable": { walls: ["#9a6a52", "#a87a5e", "#8d5f4b", "#b08a68", "#e9e6dd", "#a8604e"], roofs: ["#a05a43", "#8f523f", "#b0664c", "#7d4a3b"], roof: "street", pitch: 1.2, most: 7, within: 3.4 },
   machiya: { walls: ["#d9cfb9", "#c9b48f", "#e4dfd2", "#b89a72", "#cdbfa4", "#a68a66"], roofs: ["#55595d", "#5f6367", "#4c5054"], roof: "along", pitch: 0.45, most: 2.6, within: 4.9 },
   "spanish-revival": { walls: ["#f3ead8", "#efe0c4", "#f6f1e6", "#ead2b0", "#f0d9c4", "#e8dcc6", "#f4e6cf"], roofs: ["#a8573d", "#b5654a", "#98503a", "#b0735a"], roof: "along", pitch: 0.36, most: 1.9, within: 3 },
-  cycladic: { walls: [...Array(40).fill("#fdfcf8"), "#f4e9d2", "#efdfc0", "#ead5b4", "#f1e6d6", "#e3bfa8", "#dfb868", "#c48f76", "#d3dbe2"], roofs: ["#f6f4ee", "#fbfaf6", "#efece4", "#d9d4c9"], roof: "cubes", vaults: 0.42, also: ["hotel", "hostel", "guest_house", "restaurant", "bar", "cafe", "bank", "pharmacy", "apartment", "apartments", "residential", "car_rental", "left_luggage", "reception_desk", ...CHAPELS], pitch: 0, most: 0, around: true, reach: 700 },
+  cycladic: { walls: [...Array(40).fill("#fdfcf8"), ...Array(5).fill("#f1ece0"), ...Array(3).fill("#e4dccb"), "#cbbfa9", "#b7a98f", "#f4e9d2", "#efdfc0", "#ead5b4", "#e3bfa8", "#dfb868", "#a5483a", "#c48f76", "#d3dbe2"], roofs: ["#f6f4ee", "#fbfaf6", "#efece4", "#d9d4c9"], roof: "cubes", vaults: 0.42, also: ["hotel", "hostel", "guest_house", "restaurant", "bar", "cafe", "bank", "pharmacy", "apartment", "apartments", "residential", "car_rental", "left_luggage", "reception_desk", ...CHAPELS], pitch: 0, most: 0, around: true, shade: { share: 0.3, colors: ["#efe7d6", "#e6dac0", "#f4f0e6", "#cdb891", "#bfa57c"] } },
   whitewashed: { walls: ["#f6f4ee", "#f3efe5", "#faf8f3", "#f1e9da", "#f7f2e8"], roofs: ["#a9765a", "#b58466", "#9a6a52", "#bb8f70"], roof: "along", pitch: 0.35, most: 1.8, within: 3 },
 };
 
@@ -162,7 +163,7 @@ export function styleHouses(data: SceneData, center: [number, number], { rules }
   const look = (ring: THREE.Vector2[], eaves: number, group: number, around = false, row = 0, facing?: number, past = false) => {
     const turn = facing === undefined ? 0 : (facing * Math.PI) / 180;
     const fronts: { i: number; gap: number; len: number }[] = [];
-    let front = -1, free = 0, gap = 0, best = Infinity;
+    let front = -1, free = 0, gap = 0, best = Infinity, /** How wide the sidewalk of the street in front is drawn, in meters. */ beside = 0;
     const n = ring.length;
     if (n > SIDES) return;
     for (let i = 0; i < n; i++) {
@@ -181,12 +182,12 @@ export function styleHouses(data: SceneData, center: [number, number], { rules }
         // A corner house has its door on the narrow side, unless that is much farther from a street.
         nearest = Math.min(nearest, away - w.half);
         const score = away - w.half + len * 0.25;
-        if (away - w.half < 28 && score < best) { best = score; front = i; gap = away - w.half; }
+        if (away - w.half < 28 && score < best) { best = score; front = i; gap = away - w.half; beside = sidewalkWidth(w.half * 2); }
       }
       if (row && len > row * 1.5 && nearest < 14) fronts.push({ i, gap: nearest, len });
     }
     // A back wing has no door side, but the timber goes on around it.
-    if (front < 0) return around && free ? { front, free, gap: 0, shop: 0 as 0 | 1, len: 0, more: [] } : undefined;
+    if (front < 0) return around && free ? { front, free, gap: 0, beside: 0, shop: 0 as 0 | 1, len: 0, more: [] } : undefined;
     const doorOn = (front: number, gap: number) => {
       const a = ring[front], b = ring[(front + 1) % n], len = a.distanceTo(b), nx = (b.y - a.y) / len, ny = (a.x - b.x) / len;
       // A shop on the street stands just inside this wall.
@@ -202,11 +203,11 @@ export function styleHouses(data: SceneData, center: [number, number], { rules }
       if (len < 2.8 || Math.floor(free / 2 ** i) % 2 === 0 || way(i).dot(way(front)) < STRAIGHT) break;
       if (!fronts.some((f) => f.i === i)) fronts.push({ i, gap, len });
     }
-    return { ...doorOn(front, gap), more: fronts.filter((f) => f.i !== front).map((f) => doorOn(f.i, f.gap)) };
+    return { ...doorOn(front, gap), beside, more: fronts.filter((f) => f.i !== front).map((f) => doorOn(f.i, f.gap)) };
   };
 
   const plain = (id: string | 0, height: number, outline: number[], number: number, own: Shape, group = 100_000 + number, painted = "", tiled = "") => {
-    const { group: itself } = own, { name, style, chapel, facing } = styleFor(id, number, own.ring, height) ?? {}, ring = style?.roof === "cubes" ? fewer(own.ring) : own.ring, seen = style && !(style.plaster && painted && bright(painted) < PLASTER) && (look(ring, height, own.group, style.roof === "cubes", style.row, facing, style.past) ?? (style.roof === "cubes" ? { front: -1, free: 0, gap: 0, shop: 0 as 0 | 1, len: 0, more: [] } : undefined));
+    const { group: itself } = own, { name, style, chapel, facing } = styleFor(id, number, own.ring, height) ?? {}, ring = style?.roof === "cubes" ? fewer(own.ring) : own.ring, seen = style && !(style.plaster && painted && bright(painted) < PLASTER) && (look(ring, height, own.group, style.roof === "cubes", style.row, facing, style.past) ?? (style.roof === "cubes" ? { front: -1, free: 0, gap: 0, beside: 0, shop: 0 as 0 | 1, len: 0, more: [] } : undefined));
     if (!name || !style || !seen) return;
     const pick = (list: string[], salt: number) => list[Math.floor(rollOf(number, salt) * list.length)], wall = painted || (style.roof === "cubes" && (chapel || Math.abs(THREE.ShapeUtils.area(ring)) > 400) ? style.walls[0] : pick(style.walls, 31)), tile = tiled || pick(style.roofs, 37), mark = [seen.front, seen.free, seen.gap, seen.shop] as const;
     if (style.roof === "cubes") {
@@ -214,7 +215,7 @@ export function styleHouses(data: SceneData, center: [number, number], { rules }
       const front = seen.front >= 0 ? seen.front : Math.max(0, ring.findIndex((a, i) => Math.floor(seen.free / 2 ** i) % 2 === 1 && a.distanceTo(ring[(i + 1) % ring.length]) > 2.2));
       // Without a street, the open ground in front counts, up to 3 m.
       const { x: ax, y: ay } = ring[front], { x: bx, y: by } = ring[(front + 1) % ring.length], across = Math.hypot(bx - ax, by - ay) || 1, taken = [1, 2, 3].find((out) => [0.15, 0.5, 0.85].some((t) => { const x = ax + (bx - ax) * t + ((by - ay) / across) * out, y = ay + (by - ay) * t - ((bx - ax) / across) * out; return shapes.at(x, y).some((s) => s.group !== itself && inside(x, y, s.ring)); })) ?? 4;
-      const gap = Math.min(seen.front >= 0 ? seen.gap : 30, taken * 10 - 10);
+      const gap = Math.min(seen.front >= 0 ? Math.max(0, seen.gap - seen.beside * 10) : 30, taken * 10 - 10);
       const cubes = cubesOf(ring, height, number, front, style.vaults ?? 0, chapel), own: Mark[] = [], way = ring[(front + 1) % ring.length].clone().sub(ring[front]).normalize();
       cubes.forEach((c, nth) => {
         const n = c.ring.length;
@@ -231,6 +232,11 @@ export function styleHouses(data: SceneData, center: [number, number], { rules }
         });
         if (free) own.push([group, nth, door, free, gap, seen.shop, Math.round(up * 10)]);
         split.push([Math.round(c.top * 20) / 10, 0, c.roof, Math.round(c.rise * 20) / 10, c.turn, 3, wall, c.roof === ROOF.vault || wall !== style.walls[0] ? wall : tile, group, id, ...c.ring.flatMap((p) => [Math.round(p.x * 20) / 10, Math.round(p.y * 20) / 10])] as Part);
+      });
+      if (style.shade) pergolas(cubes, number, style.shade.share).forEach(({ ring: over, deck, base, top }, i) => {
+        // Its posts are drawn up close.
+        own.push([group, cubes.length + i, 0, 15, 0, 0, Math.round(deck * 10)]);
+        split.push([Math.round(top * 20) / 10, Math.round(base * 20) / 10, 0, 0, 0, 3, pick(style.shade!.colors, 33), pick(style.shade!.colors, 33), group, id, ...over.flatMap((p) => [Math.round(p.x * 20) / 10, Math.round(p.y * 20) / 10])] as Part);
       });
       marks.set(group, [name, own]);
       return true;

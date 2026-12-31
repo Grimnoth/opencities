@@ -1,0 +1,270 @@
+{
+  "id": "w28241512",
+  "name": "Anıtkabir",
+  "by": "amardan",
+  "facts": {
+    "height": {
+      "value": 22.8,
+      "source": "https://en.wikipedia.org/wiki/An%C4%B1tkabir",
+      "checked": "2026-12-29"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/28241512",
+    "https://www.anitkabir.tsk.tr/02_insaasi/anit_blok_hakkinda.html",
+    "https://www.anitkabir.tsk.tr/02_insaasi/mimari_ozellikleri.html",
+    "https://commons.wikimedia.org/wiki/File:Ataturk%27s_Mausoleum_(6225341313).jpg"
+  ],
+  "notes": "Simplified massing keeping the verified 22.8 m foundation-up height (Wikipedia) and Eskipazar travertine/lead colors: a plain main block with a plain solid porch volume around it on its podium and three wide steps, without the 44 columns. Turkey protects buildings for 70 years after the last architect's death and its public-place exception covers drawings and photos rather than 3D models.",
+  "sections": [
+    {
+      "outline": [
+        [
+          39.925279,
+          32.837912
+        ],
+        [
+          39.925626,
+          32.838479
+        ],
+        [
+          39.925988,
+          32.838102
+        ],
+        [
+          39.925641,
+          32.837535
+        ]
+      ],
+      "top": 1.4,
+      "wall": "#9e8b6f",
+      "roofColor": "#cfc0a3",
+      "windows": "none"
+    },
+    {
+      "outline": [
+        [
+          39.925284,
+          32.837914
+        ],
+        [
+          39.925626,
+          32.838472
+        ],
+        [
+          39.925983,
+          32.8381
+        ],
+        [
+          39.925641,
+          32.837542
+        ]
+      ],
+      "base": 1.4,
+      "top": 5.8,
+      "wall": "#cfc0a3",
+      "roofColor": "#c9b99b",
+      "windows": "none"
+    },
+    {
+      "outline": [
+        [
+          39.925251,
+          32.837859
+        ],
+        [
+          39.925284,
+          32.837914
+        ],
+        [
+          39.925389,
+          32.837805
+        ],
+        [
+          39.925355,
+          32.83775
+        ]
+      ],
+      "base": 0,
+      "top": 5.8,
+      "wall": "#cea76d",
+      "roofColor": "#cfc0a3",
+      "windows": "none"
+    },
+    {
+      "outline": [
+        [
+          39.925503,
+          32.837596
+        ],
+        [
+          39.925536,
+          32.837651
+        ],
+        [
+          39.925641,
+          32.837542
+        ],
+        [
+          39.925607,
+          32.837487
+        ]
+      ],
+      "base": 0,
+      "top": 5.8,
+      "wall": "#cea76d",
+      "roofColor": "#cfc0a3",
+      "windows": "none"
+    },
+    {
+      "outline": [
+        [
+          39.925344,
+          32.837731
+        ],
+        [
+          39.925392,
+          32.837809
+        ],
+        [
+          39.925539,
+          32.837656
+        ],
+        [
+          39.925491,
+          32.837578
+        ]
+      ],
+      "base": 0,
+      "top": 1.9,
+      "wall": "#d8cbb2",
+      "roofColor": "#d8cbb2",
+      "windows": "none"
+    },
+    {
+      "outline": [
+        [
+          39.92536,
+          32.837757
+        ],
+        [
+          39.925392,
+          32.837809
+        ],
+        [
+          39.925539,
+          32.837656
+        ],
+        [
+          39.925507,
+          32.837603
+        ]
+      ],
+      "base": 0,
+      "top": 3.8,
+      "wall": "#d8cbb2",
+      "roofColor": "#d8cbb2",
+      "windows": "none"
+    },
+    {
+      "outline": [
+        [
+          39.925375,
+          32.837783
+        ],
+        [
+          39.925392,
+          32.837809
+        ],
+        [
+          39.925539,
+          32.837656
+        ],
+        [
+          39.925523,
+          32.837629
+        ]
+      ],
+      "base": 0,
+      "top": 5.4,
+      "wall": "#d8cbb2",
+      "roofColor": "#d8cbb2",
+      "windows": "none"
+    },
+    {
+      "outline": [
+        [
+          39.925292,
+          32.837915
+        ],
+        [
+          39.925627,
+          32.838462
+        ],
+        [
+          39.925975,
+          32.838099
+        ],
+        [
+          39.92564,
+          32.837552
+        ]
+      ],
+      "base": 5.8,
+      "top": 20.2,
+      "wall": "#d6b882",
+      "roofColor": "#dfc796",
+      "windows": "none"
+    },
+    {
+      "outline": [
+        [
+          39.925284,
+          32.837914
+        ],
+        [
+          39.925626,
+          32.838472
+        ],
+        [
+          39.925983,
+          32.8381
+        ],
+        [
+          39.925641,
+          32.837542
+        ]
+      ],
+      "base": 20.2,
+      "top": 22.4,
+      "wall": "#dfc796",
+      "roofColor": "#6f7479",
+      "windows": "none"
+    },
+    {
+      "outline": [
+        [
+          39.925315,
+          32.837919
+        ],
+        [
+          39.925629,
+          32.838431
+        ],
+        [
+          39.925952,
+          32.838095
+        ],
+        [
+          39.925638,
+          32.837583
+        ]
+      ],
+      "base": 22.4,
+      "top": 22.8,
+      "wall": "#6f7479",
+      "roofColor": "#6f7479",
+      "windows": "none"
+    }
+  ]
+}
