@@ -17,6 +17,7 @@ export function qualifies({ name, kind, population = null, colleges = 0 }) {
 }
 
 const TOWNS = new Set(["city", "town", "village", "borough", "suburb", "municipality", "hamlet", "quarter", "neighbourhood", "statistical", "city_district", "county"]);
+const PARTS = new Set(["borough", "suburb", "quarter", "neighbourhood", "city_district"]);
 /** National parks and wilderness areas: classes 1 and 2 of the international list of protected areas. */
 export const isPark = (r) => { const t = r.extratags ?? {}; return r.type === "national_park" || t.boundary === "national_park" || (t.boundary === "protected_area" && /^(1|1a|1b|2)$/i.test(t.protect_class ?? "")) || /national[ _]park/i.test(t.protection_title ?? ""); };
 /** Tokyo is a province on the map, linked to the city it is. */
@@ -46,8 +47,10 @@ export async function lookUp(query, approved = false) {
     const best = (item?.claims?.P1082 ?? []).filter((c) => c.mainsnak.datavalue).sort((a, b) => (b.rank === "preferred") - (a.rank === "preferred") || year(b).localeCompare(year(a)))[0];
     if (best) [population, populationSource] = [Math.round(Number(best.mainsnak.datavalue.value.amount)), `https://www.wikidata.org/wiki/${wikidata}`];
   }
-  const a = hit.address ?? {};
-  return { name: hit.name, ...countryOf(a), center: [Number(hit.lat), Number(hit.lon)], kind, population, populationSource, wikidata, osm: `${hit.osm_type}/${hit.osm_id}` };
+  const a = hit.address ?? {}, city = a.city ?? a.municipality;
+  // Only a hint: maps name the parts of a city differently from place to place.
+  const around = PARTS.has(hit.addresstype) && city && slug(city) !== slug(hit.name) ? city : null;
+  return { name: hit.name, around, district: PARTS.has(hit.addresstype) || hit.addresstype === "county", ...countryOf(a), center: [Number(hit.lat), Number(hit.lon)], kind, population, populationSource, wikidata, osm: `${hit.osm_type}/${hit.osm_id}` };
 }
 
 /** What other languages call a place and its region, from OpenStreetMap. The site has a file for each of these languages. */

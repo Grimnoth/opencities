@@ -212,6 +212,11 @@ function Body({ i, c, set, now, rulesAllowed, rule, setRule, no, next, brief }: 
     </>
   );
 }
+/** What a card says, large, where there is no picture to show. */
+function Says({ i }: { i: Item }) {
+  const { t } = useText(), card = i.card;
+  return <><span className={`justify-self-start ${CHIP}`} dir="auto">{card?.kind || t(`dev.kind.${i.kind}`)}</span><p dir="auto">{card ? card.summary : t("dev.decisions.nocard")}</p>{card?.risk && <p className="text-lg"><b>{t("dev.decisions.risk")}</b> <span dir="auto">{card.risk}</span></p>}</>;
+}
 type One = Rulable & { i: RuleItem; at: string; c: Choice | undefined; set: (c: Choice) => void; writes: boolean };
 const Pull = ({ n }: { n: number }) => <a className="text-link no-underline hover:underline" href={`${REPO}/pull/${n}`} target="_blank" rel="noopener noreferrer" dir="ltr">#{n}</a>;
 const VOICE = { pass: "good", unsure: "unsure", fail: "bad", reading: "go", none: "off" } as const;
@@ -226,7 +231,7 @@ function Card({ i, at, open, turn, next, no, ...body }: One & { open: boolean; t
     <li id={`pr-${i.number}`} className="scroll-mt-20 border-b border-line last:border-0">
       <h3 className="m-0 font-normal">
         <button type="button" aria-expanded={open} onClick={turn} className="flex min-h-11 w-full cursor-pointer items-start gap-3 py-3 text-start">
-          {picture ? <img src={picture.url} alt="" loading="lazy" referrerPolicy="no-referrer" className="h-12 w-16 shrink-0 rounded-md border border-line object-cover" /> : <span aria-hidden="true" className="h-12 w-16 shrink-0 rounded-md bg-line/50" />}
+          {picture ? <img src={picture.url} alt="" loading="lazy" referrerPolicy="no-referrer" className="h-12 w-16 shrink-0 rounded-md border border-line object-cover lg:h-24 lg:w-36" /> : <span aria-hidden="true" className="h-12 w-16 shrink-0 rounded-md bg-line/50 lg:h-24 lg:w-36" />}
           <span className="grid min-w-0 flex-1 gap-0.5">
             <span className={`text-base font-medium ${open ? "" : "line-clamp-2"}`}><span className="text-muted" dir="ltr">#{i.number}</span> <span dir="auto">{i.title || t(`dev.kind.${i.kind}`)}</span></span>
             <span className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5 text-sm text-muted">{chosen && <Chosen o={chosen} />}{i.author && <span dir="ltr">{i.author}</span>}<Voice i={i} /></span>
@@ -337,6 +342,8 @@ export function ReviewQueue({ b }: { b: Review }) {
   useEffect(() => () => { alive.current = false; }, []);
   // What this browser kept. Read after the first paint, so the server's page and the browser's agree. Where storage is blocked, a new reading of the list keeps what is on the page.
   useEffect(() => { setChoices((all) => aged(restore(b.items, { ...all, ...read(KEY, {}) }), b.at)); setWho(String(read(WHO, ""))); }, [b.items]);
+  // A computer gets the stack above the list. Only after what this browser kept is read, or the first card could be one that is answered already.
+  useEffect(() => { const big = matchMedia("(min-width: 64rem)"), is = () => setWide(big.matches); is(); big.addEventListener("change", is); return () => big.removeEventListener("change", is); }, []);
   // What another tab keeps or takes back is so in this one too, and never comes back from here.
   useEffect(() => {
     const other = (e: StorageEvent) => { if (e.key === KEY || e.key === null) setChoices(aged(restore(b.items, read(KEY, {})), b.at)); };
@@ -366,9 +373,12 @@ export function ReviewQueue({ b }: { b: Review }) {
   const answered = (i: Item) => !!(choices[i.number]?.choice || choices[i.number]?.note), home = (i: Item): Tab => stay[i.number] ?? (answered(i) ? "person" : i.tab);
   // The open tab is in the address, as in #landed, and #pr-123 opens the tab where that pull request is, whoever is chosen under "Show".
   // #swipe opens them one at a time, and going back closes that.
-  const [swiping, setSwiping] = useState(false), [more, setMore] = useState(false), show = (to: Shown | "", n = 0) => { setPicked(to); setOpen(n); setStay({}); };
+  const [swiping, setSwiping] = useState(false), [wide, setWide] = useState(false), [more, setMore] = useState(false), show = (to: Shown | "", n = 0) => { setPicked(to); setOpen(n); setStay({}); };
   useEffect(() => {
     const go = () => { const h = location.hash.slice(1); setSwiping(h === "swipe"); const n = +(/^pr-(\d+)$/.exec(h)?.[1] ?? 0); if (n) show("", n); else show(h === "all" || (TABS as readonly string[]).includes(h) ? h as Shown : "person"); };
+    // A phone starts with them one at a time, while there is one to answer. Any other address, and closing it, shows the list.
+    const kept = restore(b.items, read(KEY, {}));
+    if (!location.hash && matchMedia("(max-width: 40rem)").matches && b.items.some((i) => i.tab === "person" && i.section !== "answered" && !(answers(kept[i.number], i) && kept[i.number].choice))) history.replaceState(null, "", "#swipe");
     go();
     addEventListener("hashchange", go);
     return () => removeEventListener("hashchange", go);
@@ -490,14 +500,26 @@ export function ReviewQueue({ b }: { b: Review }) {
   const landedRows = (some: Merged[]) => <ul>{some.map((m) => <Done key={m.number} m={m} at={at} live={landedLive(m, live)} now={rulesNow} writes={writes} action={ruleActions[`next:${m.number}`]} next={(kinds) => void runRules(`next:${m.number}`, kinds.map((kind) => ({ kind, on: false })))} />)}</ul>;
   const nothing = <p className="rounded-xl border border-line bg-surface p-5 text-base">{t(tab === "person" ? "dev.decisions.none" : "dev.empty")}</p>;
   const box = "rounded-xl border border-line bg-surface px-5 py-2", itself = landed.filter((m) => m.how === "itself"), asked = landed.filter((m) => m.how !== "itself"), listed = how === "itself" ? itself : how === "asked" ? asked : landed;
+  const swipes = {
+    order: deck, find: (n: number) => items.find((i) => i.number === n), choices, can: (i: Item) => (no(i) ? "no" as const : goOf(i) ? "yes" as const : "which" as const), set: mark, back,
+    line: (i: Item) => { const x = no(i); return x ? <><Spot tone="unsure" /> <NoGo no={x} /></> : <Line i={i} now={rulesNow} />; }, word: (i: Item) => <Voice i={i} />, mark: (i: Item) => (decided(i) ? <Chosen o={choices[i.number].choice} /> : null),
+    sheet: (i: Item, all: boolean, next: () => void) => <>{all && <><Facts i={i} at={at} /><Why i={i} now={rulesNow} /></>}<Body {...oneProps(i)} no={no(i)} next={next} brief={!all} />{all && <p><a className={LINK} href={`${REPO}/pull/${i.number}`} target="_blank" rel="noopener noreferrer">{t("dev.submit.see")}</a></p>}</>,
+  };
   return (
     <div className="ph-no-capture grid grid-cols-1 gap-5">
       {(sent.length > 0 || ruleSent.length > 0) && <Happened sent={sent} rules={ruleSent} all={all} landed={landed} live={live} clock={clock} saw={(s) => saw(s.said.number, s.heard)} undone={(s, a) => { setSent((old) => old.map((x) => (x === s ? { ...x, answer: a, at: Date.now() } : x))); if (a) undone(a); again(); }} undoRuleResult={(rule) => void undoRuleResult(rule)} close={() => { setSent([]); setRuleSent([]); }} />}
       {asking && account?.who && <Confirm list={asking} me={account.who.login} now={rulesNow} needs={inTab("person")} close={() => setAsking(null)} saw={(d, at) => saw(d.number, at)} told={(a) => told(a, asking)} undone={undone} send={(list, asked) => void send(list, asked)} />}
-      {tab === "person" && left > 0 && <a href="#swipe" onClick={swipe} className={`flex min-h-14 items-center justify-center text-lg no-underline ${MAIN}`}>{t("dev.swipe", { n: number(language, left) })}</a>}
+      {tab === "person" && !wide && left > 0 && <a href="#swipe" onClick={swipe} className={`flex min-h-14 items-center justify-center text-lg no-underline ${MAIN}`}>{t("dev.swipe", { n: number(language, left) })}</a>}
       <nav aria-label={t("dev.queue")} className="flex flex-wrap gap-2">
         {([...TABS, "all"] as const).map((x) => <a key={x} href={`#${x}`} aria-current={x === tab} className={PILL} onClick={(e) => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); history.pushState(null, "", `#${x}`); show(x); }}>{t(`dev.tab.${x}`)} <b className="font-normal opacity-70">{number(language, counts[x])}</b></a>)}
       </nav>
+      {swiping ? <Swipe {...swipes} close={stop}
+        send={main === "submit" ? <button type="button" className={`min-h-14 w-full text-lg ${MAIN}`} disabled={!ready || sending} onClick={() => { stop(); ask(); }}>{count("dev.submit", ready)}</button> : main === "signin" ? <SignIn className={`flex min-h-14 items-center justify-center text-lg no-underline ${MAIN}`}>{t("dev.submit.signin")}</SignIn> : null} />
+        : wide && tab === "person" && deck.length > 0 && (
+          <div className="mx-[calc(50%-50vw)] overflow-x-clip px-[max(2rem,calc(50vw-44rem))]">
+            <Swipe key={filter} {...swipes} send={null} close={() => {}} wide={{ line: (i) => { const words = i.card?.questions[0] || (i.pictures.length ? i.card?.summary : ""); return !no(i) && words ? <span className="line-clamp-6" dir="auto">{words}</span> : swipes.line(i); }, about: (i) => <Facts i={i} at={at} />, says: (i) => <Says i={i} /> }} />
+          </div>
+        )}
       <div className="flex flex-wrap items-center justify-between gap-x-5 gap-y-2 text-[15px] text-muted">
         <p className="flex items-baseline gap-2"><span aria-hidden="true" className={`size-[9px] shrink-0 rounded-full ${live && !down ? "bg-good" : "bg-muted"}`} />{t(live && !down ? "dev.live" : "dev.live.old", { ago: `\u2068${ago(language, at, since)}\u2069` })}</p>
         <label className="flex flex-wrap items-center gap-2">
@@ -512,10 +534,6 @@ export function ReviewQueue({ b }: { b: Review }) {
       {b.cut && <p className="text-base text-muted"><T k="dev.decisions.cut" /></p>}
       {(tab === "landed" || tab === "all") && <Main q={b.queue} />}
       {tab === "auto" && inTab("auto").length > 0 && <p className="text-base text-muted">{t("dev.auto")}</p>}
-      {swiping && <Swipe order={deck} find={(n) => items.find((i) => i.number === n)} choices={choices} can={(i) => (no(i) ? "no" : goOf(i) ? "yes" : "which")} set={mark} back={back} close={stop}
-        send={main === "submit" ? <button type="button" className={`min-h-14 w-full text-lg ${MAIN}`} disabled={!ready || sending} onClick={() => { stop(); ask(); }}>{count("dev.submit", ready)}</button> : main === "signin" ? <SignIn className={`flex min-h-14 items-center justify-center text-lg no-underline ${MAIN}`}>{t("dev.submit.signin")}</SignIn> : null}
-        line={(i) => { const x = no(i); return x ? <><Spot tone="unsure" /> <NoGo no={x} /></> : <Line i={i} now={rulesNow} />; }} word={(i) => <Voice i={i} />} mark={(i) => (decided(i) ? <Chosen o={choices[i.number].choice} /> : null)}
-        sheet={(i, all, next) => <>{all && <><Facts i={i} at={at} /><Why i={i} now={rulesNow} /></>}<Body {...oneProps(i)} no={no(i)} next={next} brief={!all} />{all && <p><a className={LINK} href={`${REPO}/pull/${i.number}`} target="_blank" rel="noopener noreferrer">{t("dev.submit.see")}</a></p>}</>} />}
       {tab === "person" && (order.length ? parts.map(({ x, some }) => (
         <section key={x} className="grid grid-cols-1 gap-2">
           <h2 className="text-2xl font-semibold">{t(`dev.part.${x}`)} <span className="text-muted">{number(language, some.length)}</span></h2>

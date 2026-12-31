@@ -1,0 +1,30 @@
+{
+  "about": "White and cream plaster under red Mangalore clay tiles, with gray flat roofs between them, on sandy ground among coconut palms and big shade trees near the backwaters.",
+  "walls": [
+    "#ece7dc",
+    "#e4d8bd",
+    "#d9c8a8",
+    "#e8e3d9",
+    "#d6c6b2",
+    "#c9cbc6",
+    "#dccdb8"
+  ],
+  "roofs": [
+    "#a8a39a",
+    "#8d8983",
+    "#bfb9ae"
+  ],
+  "ground": "#a3987a",
+  "road": "#626467",
+  "green": "#4e7a3d",
+  "tiles": [
+    "#a5523b",
+    "#904735",
+    "#b2644b",
+    "#8c8983",
+    "#a7a299",
+    "#7c5e50"
+  ],
+  "wild": "#4d733d",
+  "glass": 0.2
+}

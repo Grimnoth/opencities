@@ -23,7 +23,7 @@ const CODE = /^(?:site\/src\/(?:app|components|lib)|packages\/opencities\/src\/(
 /** What always asks among those: whatever decides what lands, signs people in, keeps or counts something about visitors, holds a secret, costs money or draws the map. A file that reads the computer's settings asks too, which `textAsks` finds. */
 const ALWAYS = [
   /^docs\/(?:reviewing|decision-cards|shared-map)\.md$/,
-  /^site\/tests\/(?:auto-merge|buildings-lane|by-rule|claude-review|clearing|decide|kinds|merged|place-lane|release|review-tools|rules|second-read|sign-in|take-back|train)\.test\.mjs$/,
+  /^site\/tests\/(?:auto-merge|buildings-lane|by-rule|claude-review|clearing|decide|kinds|merged|place-words|release|review-tools|rules|second-read|sign-in|take-back|train)\.test\.mjs$/,
   /^site\/src\/app\/(?:api|dev|privacy|\[place\]\/(?:dev|privacy))\//,
   /^site\/src\/components\/(?:account|dev|review|rules|submit|swipe)\.tsx$/,
   /^site\/src\/lib\/(?:analytics|ask|daily|dashboard|database|decide|decided|decisions|dev|dev-page|explorers|firestore|github|invite|limits|live|mail|mcp|mcp-count|metrics|more|queue|report|reports|rule-desk|rules|sign-in|wish-desk|wishes)\.ts$/,

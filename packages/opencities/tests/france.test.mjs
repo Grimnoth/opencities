@@ -53,6 +53,11 @@ test("a bridge closed to cars is one deck, as wide as its outline", () => {
   assert.ok(Math.abs(decks[0].tags.across - 30) <= 1, String(decks[0].tags.across));
   assert.equal(bridgesIn([...ways, way(4, { highway: "primary", bridge: "yes" }, [-60, 0], [60, 0])], "city", p).length, 1, "a path beside a road belongs to its bridge");
 });
+test("a footbridge that the map calls a road is closed to cars where its city says so", () => {
+  const p = project([10.824, 75.945]), way = (id) => ({ id, type: "way", tags: { highway: "tertiary", bridge: "yes", name: "Hanging Bridge" }, geometry: [[-49, 0], [49, 0]].map(([x, y]) => p.from([x * 2, y * 2])) });
+  assert.deepEqual(bridgesIn([way(386667955)], "city", p).map((w) => [w.tags.highway, w.tags.loose]), [["pedestrian", true]]);
+  assert.deepEqual(bridgesIn([way(1)], "city", p).map((w) => [w.tags.highway, w.tags.loose]), [["tertiary", undefined]]);
+});
 test("a bridge closed to cars comes down to the street at both ends", () => {
   const p = project([48.86, 2.32]), way = (id, tags, ...q) => ({ id, tags: { highway: "primary", ...tags }, nodes: q.map((_, i) => `${id}.${i}`), geometry: q.map(([x, y]) => p.from([x * 2, y * 2])) });
   const r = levels([way(1, { bridge: "yes", loose: true, highway: "pedestrian" }, [-60, 0], [60, 0]), way(2, {}, [-52, -200], [-52, 200])], { to: (q) => p.to(q).map((v) => v / 2), ground: () => 26, wet: ([x]) => Math.abs(x) < 45 });

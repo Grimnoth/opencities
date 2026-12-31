@@ -46,3 +46,17 @@ test("streets that change are laid again while the old ones stay", () => {
   for (let i = 0; i < 1000; i++) streets.follow(0, 0, solids, 0);
   assert.ok(scene.children[0].geometry.index.count < old.index.count);
 });
+
+test("on hilly ground people stand on asphalt and on paved squares, not in them", () => {
+  const { streets } = make(), base = (x, z) => streets.floor(x, ground(x, z), z) - ground(x, z);
+  streets.paths({ walk: [], cycles: [], blue: [], plazas: [[60, 60, 160, 60, 160, 160, 60, 160]] });
+  streets.follow(0, 0, []);
+  for (let k = 0; k <= 40; k++) {
+    assert.ok(Math.abs(base(-40 + k * 0.9, 1.3) - 0.03) < 0.005, `street, ${k}`);
+    assert.ok(Math.abs(base(31 + k * 0.8, -(33 + k * 1.1)) - 0.03) < 0.005, `square, ${k}: ${base(31 + k * 0.8, -(33 + k * 1.1))}`);
+  }
+  assert.equal(base(-40, -60), 0);
+  // Paving that a landmark's own model draws holds people by itself, as on Lisbon's Pink Street. The two never add up.
+  assert.equal(streets.floor(-30, ground(-30, 1.3) + 0.24, 1.3), ground(-30, 1.3) + 0.24);
+  streets.dispose();
+});

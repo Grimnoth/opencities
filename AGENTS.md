@@ -40,7 +40,7 @@ The rest of this file is about adding to OpenCities. If you are building somethi
 
 OpenCities takes no side on which country a place belongs to. The same rule holds for every place, so none is singled out.
 
-- **On the site,** show the city, and its state or province when it has one. Never a country's name, code, flag or border. Use `where` and `fullName` in `site/src/lib/brand.ts`.
+- **On the site,** show the city, and its state or province when it has one. A [part of a city](#is-it-part-of-a-city) shows that city instead, as in "Flatbush, New York", and Explore lists it under that city. Never a country's name, code, flag or border. Use `where` and `fullName` in `site/src/lib/brand.ts`.
 - **In issues and pull request titles,** write "Add Portland, Maine". The contributors page shows those titles.
 - **Behind the scenes** a place still has its country, in its folder and in `country` in `place.json`. Search uses it, so "Japan" finds Tokyo, and so do the builder and the cars, which need the right side of the road.
 - **A page's address is the last part of the folder's name:** `places/us/boston` is at `/boston`, and `/boston/zh` in Chinese. It must be the only one, so a second Portland is `places/us/portland-maine`. `npm run check` says when an address is taken.
@@ -517,6 +517,7 @@ npm run new -- "Kyoto, Japan" --reach 3000
 - `--at` centers the map on a landmark or on `"lat, lon"`. Parks usually need it. South of the equator, join it with an equals sign, as in `--at="-33.861,151.2153"`.
 - **National parks** also get their mountains beyond the edge, waterfalls and the names of peaks. Tapping a name opens its page, like a building's, and `?building=n6256710614` links to it. `places/us/yosemite` is the example, and `BUILDING.md` has what it taught us.
 - **Name a camp or an icefall in a park** with `"named": [{ "id": "n5225912921", "kind": "camp", "name": "Everest Base Camp" }]` in `place.json`, the most important first. `kind` is `camp` or `icefall`, and `id` is its OpenStreetMap node. Then run `npm run sights`, which reads where it is and how high. `places/np/sagarmatha-everest` has six.
+- `--within "New York"` says which city the place is a part of. See [Is it part of a city?](#is-it-part-of-a-city)
 - `--name` sets a shorter name, such as `--name London` when the map says Greater London.
 - `--reach` is the distance in meters from the center to the edge, from 1000 to 15000. Above 6000, a map may draw more buildings. A wide map still draws at most 44200, so give a dense suburb its own map, or a smaller reach.
 - `--near` and `--mid` are for wide maps. Each takes a spot, like `--at`, and puts one of the two sharper photos there instead of at the center.
@@ -544,6 +545,36 @@ npm run new -- "Kyoto, Japan" --reach 3000
 - Improve two or three landmarks before opening the pull request. A simple shape is enough, and a landmark that still has its plain block never holds up a merge.
 - **Every new place must stay within the speed limits** in "Speed" in `BUILDING.md`. With the site running, `npm run speed -- us/portland` measures it. Put the table it prints in the pull request.
 - A place's map, photos and trees can be at most 10 MB, counted after compression. `npm run check` measures it. `street.json`, `furniture.json`, `signs.json`, `postboxes.json`, `gardens.json`, `piers.json`, `stairs.json`, `lifts.json`, `fences.json`, `road-facts.json`, `about.json` and `sights.json` load later or are tiny on the site, so they don't count, but each can be at most 6 MB before compression.
+
+### Is it part of a city?
+
+Boroughs, wards and districts work differently everywhere, so one question decides for every place on Earth. **Read the first sentence of its Wikipedia article. If it says that the place is part of a city, whatever that part is called, it belongs to that city.** Otherwise it stands alone, with its state or province.
+
+| The first sentence says | So |
+| --- | --- |
+| "a neighborhood in the New York City borough of Brooklyn" | Flatbush is part of New York |
+| "a municipal district of Beijing" | Haidian is part of Beijing |
+| "a district of Lima" | Miraflores is part of Lima, also with a mayor of its own |
+| "an unincorporated, census-designated place in southern Montgomery County, Maryland" | Bethesda stands alone |
+| "a city and municipality in the autonomous community of Catalonia" | L'Hospitalet stands alone, though it touches Barcelona |
+
+- **A metro area, a county, a state and a province are not cities,** so a town that is only in one of them stands alone.
+- **"In the city of" counts too,** as for a resort or a quarter that lies in one.
+- **Name the city, never a district in between:** Flatbush is part of New York, not of Brooklyn.
+- **When it is unclear, or sources disagree about which city, it stands alone.** That can change later, and no link breaks.
+- **It still gets a map, an address, a tour, a certificate and a maintainer of its own.** Credit follows whoever built the map, never the city around it.
+
+`npm run new -- "Flatbush, Brooklyn" --within "New York"` writes the answer into `place.json`, and `--within none` says that it stands alone. By hand it is one of these:
+
+```json
+"within": { "city": "New York", "wikidata": "Q60", "source": "https://en.wikipedia.org/wiki/Flatbush", "checked": "2026-12-30" }
+```
+
+```json
+"within": null, "alone": { "source": "https://en.wikipedia.org/wiki/...", "checked": "2026-12-30" }
+```
+
+The city doesn't have to be on the map yet. `npm run check` asks for an answer only when the middle of a place's map lies inside the border of a larger one.
 
 ## List its five landmarks
 

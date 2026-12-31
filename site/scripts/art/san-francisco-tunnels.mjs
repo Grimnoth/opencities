@@ -102,9 +102,12 @@ export function putRoads({ ends: [south, north], along, long }, wide, from, to) 
     // It goes on for 1.5 m over the road outside. If both ended at the same spot, a strip of the ground would show between them. There it goes down into that road, so its end never stands up as a pale line.
     const [start, stop] = side ? [south[side].end, north[side].end] : [north[side].end, south[side].end], over = 1.5 / hypot(stop[0] - start[0], stop[1] - start[1]);
     const [a, b] = [[start, stop], [stop, start]].map(([p, q]) => [p[0] + (p[0] - q[0]) * over, p[1] + (p[1] - q[1]) * over]), deck = [wide], parts = round(long / 40), put = (p, over) => deck.push(round(p[0] * 2), round(p[1] * 2), round((from + ((to - from) * along(p)) / long + over) * 20) / 10);
-    put(a, -0.05);
+    // A road is level from side to side and the ground isn't, so its end goes under the lowest spot there.
+    const across = [(b[1] - a[1]) / hypot(b[0] - a[0], b[1] - a[1]), (a[0] - b[0]) / hypot(b[0] - a[0], b[1] - a[1])], up = groundOf(scene.hills);
+    const tip = (p) => deck.push(round(p[0] * 2), round(p[1] * 2), floor((min(...Array.from({ length: 9 }, (_, i) => ((i / 4 - 1) * (wide + 2)) / 2).map((d) => up(p[0] + across[0] * d, -(p[1] + across[1] * d)))) - 0.05) * 20) / 10);
+    tip(a);
     for (let i = 0; i <= parts; i++) put([start[0] + ((stop[0] - start[0]) * i) / parts, start[1] + ((stop[1] - start[1]) * i) / parts], 0.1);
-    put(b, -0.05);
+    tip(b);
     const near = (d, n) => hypot(d.at(n) - deck.at(n), d.at(n + 1) - deck.at(n + 1)) < 8, old = scene.decks.findIndex((d) => near(d, 1) && near(d, -3)), k = old < 0 ? scene.decks.length : old;
     scene.decks[k] = deck;
     // `oneWay` only lists roads of 9 m and wider, which have cars.

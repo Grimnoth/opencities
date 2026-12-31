@@ -92,6 +92,7 @@
   "qualifies": "Wilanów has about 28,314 people.",
   "osm": "relation/2536108",
   "wikidata": "Q1887504",
+  "within": { "city": "Warsaw", "wikidata": "Q270", "source": "https://en.wikipedia.org/wiki/Wilan%C3%B3w", "checked": "2026-12-30" },
   "style": "warsaw",
   "maintainers": [
     "pablo-mano"

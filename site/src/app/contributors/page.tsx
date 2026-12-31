@@ -12,6 +12,6 @@ export const revalidate = 3600;
 export default async function Contributors() {
   const [people, places, all] = await Promise.all([contributors(), allPlaces(), changes()]);
   // Only what the globe and the lists show, so the page stays light.
-  const shown = places.map(({ id, name, region, country, names, kind, center, picture, added }) => ({ id, name, region, country, names, kind, center, picture, added, buildings: null, edits: 0 }));
+  const shown = places.map(({ id, name, region, country, names, within, kind, center, picture, added }) => ({ id, name, region, country, names, within, kind, center, picture, added, buildings: null, edits: 0 }));
   return <Leaderboard changes={listed(all, FOUNDER)} places={shown} leaders={leaders(people)} />;
 }

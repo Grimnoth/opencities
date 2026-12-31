@@ -92,17 +92,18 @@ export function streetsOf(scene: THREE.Scene, roads: Road[], green: number[][], 
   const again = () => { changed = true; next = undefined; };
   let sourceFile: Lights | null = null, sources: NightSource[] = [], fixed: NightSource[] = [], lastLights = -Infinity;
 
-  // Index the actual sidewalk triangles, including the lowered crossings and rounded corners.
-  // Store just their index offsets. Heights come from the same packed vertices we draw.
-  let cells = new Map<number, number[]>();
+  // Index the actual triangles people stand on: sidewalks, with the lowered crossings and rounded corners, and the asphalt and paving, which lie 3 cm over the ground and would cover their soles.
+  // Store just their index offsets, for each layer. Heights come from the same packed vertices we draw.
+  let cells: Map<number, number[]>[] = [];
   const cell = (v: number) => Math.floor(v / 8);
-  function* indexSides({ geometry: g, at, scale }: Laid) {
+  function* index({ geometry: g, at, scale }: Laid, cx: number, cz: number, reach: number) {
     const cells = new Map<number, number[]>(), ids = g.index!.array, pos = g.getAttribute("position");
     const x = (i: number) => cell(at.x + pos.getX(ids[i]) * scale.x);
     const z = (i: number) => cell(at.z + pos.getZ(ids[i]) * scale.z);
     for (let i = 0; i < ids.length; i += 3) {
       if (i % 1500 === 0) yield;
       const a = x(i), b = x(i+1), c = x(i+2), u = z(i), v = z(i+1), w = z(i+2);
+      if (Math.max(a,b,c) < cell(cx - reach) || Math.min(a,b,c) > cell(cx + reach) || Math.max(u,v,w) < cell(cz - reach) || Math.min(u,v,w) > cell(cz + reach)) continue;
       for (let j = Math.min(a,b,c); j <= Math.max(a,b,c); j++) for (let k = Math.min(u,v,w); k <= Math.max(u,v,w); k++) {
         const key = j * 65536 + k, list = cells.get(key);
         if (list) list.push(i); else cells.set(key, [i]);
@@ -465,7 +466,9 @@ export function streetsOf(scene: THREE.Scene, roads: Road[], green: number[][], 
       if (i === 1) geometry.setAttribute("aMark", new THREE.Float32BufferAttribute(sets[i].mark, 3));
       laid.push({ geometry, at, scale });
     }
-    const found = yield* indexSides(laid[0]);
+    // Sidewalks everywhere. The rest only as far as someone goes before the paving is laid again.
+    const found: typeof cells = [];
+    for (const [i, own] of laid.entries()) found.push(yield* index(own, cx, cz, i ? AGAIN + 20 : REACH + 20));
     for (const [i, { geometry, at, scale }] of laid.entries()) {
       layers[i].geometry.dispose();
       layers[i].geometry = geometry; layers[i].position.copy(at); layers[i].scale.copy(scale);
@@ -491,20 +494,25 @@ export function streetsOf(scene: THREE.Scene, roads: Road[], green: number[][], 
       return height;
     },
     floor(x: number, base: number, z: number) {
-      const list = cells.get(cell(x) * 65536 + cell(z));
-      if (!list || Math.abs(base - ground(x,z)) > 0.05) return base;
-      const pos = sides.geometry.getAttribute("position"), ids = sides.geometry.index!.array;
-      const px = (x - sides.position.x) / sides.scale.x, pz = (z - sides.position.z) / sides.scale.z;
+      if (!cells.length || Math.abs(base - ground(x,z)) > 0.05) return base;
+      const key = cell(x) * 65536 + cell(z);
       let top = base;
-      for (const i of list) {
-        const a = ids[i], b = ids[i+1], c = ids[i+2];
-        const ax = pos.getX(a), az = pos.getZ(a), bx = pos.getX(b)-ax, bz = pos.getZ(b)-az;
-        const cx = pos.getX(c)-ax, cz = pos.getZ(c)-az, det = bx*cz-bz*cx;
-        if (Math.abs(det) < 1e-8) continue;
-        const u = ((px-ax)*cz-(pz-az)*cx)/det, v = (bx*(pz-az)-bz*(px-ax))/det;
-        if (u < -1e-6 || v < -1e-6 || u+v > 1.000001) continue;
-        const y = sides.position.y + sides.scale.y * (pos.getY(a)*(1-u-v) + pos.getY(b)*u + pos.getY(c)*v);
-        if (y <= base + 0.6) top = Math.max(top, y);
+      for (const [n, own] of cells.entries()) {
+        const list = own.get(key);
+        if (!list) continue;
+        const { geometry, position: at, scale } = layers[n], pos = geometry.getAttribute("position"), ids = geometry.index!.array;
+        const px = (x - at.x) / scale.x, pz = (z - at.z) / scale.z;
+        for (const i of list) {
+          const a = ids[i], b = ids[i+1], c = ids[i+2];
+          const ax = pos.getX(a), az = pos.getZ(a), bx = pos.getX(b)-ax, bz = pos.getZ(b)-az;
+          const cx = pos.getX(c)-ax, cz = pos.getZ(c)-az, det = bx*cz-bz*cx;
+          if (Math.abs(det) < 1e-8) continue;
+          const u = ((px-ax)*cz-(pz-az)*cx)/det, v = (bx*(pz-az)-bz*(px-ax))/det;
+          if (u < -1e-6 || v < -1e-6 || u+v > 1.000001) continue;
+          const y = at.y + scale.y * (pos.getY(a)*(1-u-v) + pos.getY(b)*u + pos.getY(c)*v);
+          // A sidewalk may be a step. The rest lies on the ground, and where the edge of an upper road leans over a wall, nobody is lifted onto it.
+          if (y <= base + (n ? 0.05 : 0.6)) top = Math.max(top, y);
+        }
       }
       return top;
     },
@@ -558,6 +566,6 @@ export function streetsOf(scene: THREE.Scene, roads: Road[], green: number[][], 
     },
     /** Chooses the lights to mirror around a spot. Cars move, so this runs every frame. */
     lights(signs: readonly NightSource[], cars: readonly VehicleSpot[], x: number, z: number) { mirror.lights(nearbyLights(signs, cars, x, z)); },
-    dispose() { next = undefined; cells.clear(); mirror.dispose(); for (const m of layers) { m.removeFromParent(); m.geometry.dispose(); m.material.dispose(); } },
+    dispose() { next = undefined; cells = []; mirror.dispose(); for (const m of layers) { m.removeFromParent(); m.geometry.dispose(); m.material.dispose(); } },
   };
 }

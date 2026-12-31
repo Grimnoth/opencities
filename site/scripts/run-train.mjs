@@ -10,8 +10,9 @@ import { rulesOnce } from "./by-rule.mjs";
 import { must, REPO, run } from "./pull-request.mjs";
 import { textBetween } from "./only-text.mjs";
 import { thank } from "./thank.mjs";
+import { isMain, mainChecks, newestFirst } from "./release.mjs";
 import { blame, fullFor, mends, noteOf, standing } from "./take-back.mjs";
-import { alsoChanged, confirm, git, historyOf, joinCars, joinsAs, keyOf, makeTrain, nameOf, readTrain } from "./train.mjs";
+import { alsoChanged, confirm, git, historyOf, isBack, joinCars, joinsAs, keyOf, makeTrain, nameOf, readTrain } from "./train.mjs";
 
 const HERE = process.env.GITHUB_RUN_ID ? `https://github.com/${REPO}/actions/runs/${process.env.GITHUB_RUN_ID}` : "", LAND = process.env.TRAINS?.toLowerCase() === "land";
 /** Whether the repository variable TAKE_BACK is on. Without it, no pull request that takes something back lands, even one opened before it was switched off. */
@@ -40,8 +41,8 @@ async function history() {
   }
   return historyOf(runs);
 }
-/** The newest clear answer of the checks on main itself, from the runs that only a push to main starts. The very newest commit is usually still being checked, so an older answer counts until then: "success", "failure" or undefined. */
-export const mainSays = (runs) => runs.filter((r) => r.head_branch === "main" && r.event === "push" && /^(success|failure)$/.test(r.conclusion)).sort((a, b) => b.run_number - a.run_number)[0]?.conclusion;
+/** The newest clear answer of the checks on main itself, from the runs that a push to main starts and from the full checks before a release. The very newest commit is usually still being checked, so an older answer counts until then: "success", "failure" or undefined. */
+export const mainSays = (runs) => runs.filter((r) => isMain(r) && /^(success|failure)$/.test(r.conclusion)).sort(newestFirst)[0]?.conclusion;
 const RED = "the checks on main itself fail", readBack = async (number) => (await ask(`pullRequest(number: ${number}) { body state isDraft baseRefName lastEditedAt headRefName headRefOid labels(first: 100) { nodes { name } } author { __typename login } }`)).pullRequest;
 /** While the checks on main fail, a train may carry only the pull request that takes back the merge that broke them, and nothing with it, so main can work again. It lands only on the version of main that it was checked on, so `moved` stops it. Null when `cars` is just that, or why not.
  *  What it let through goes into `grant`, with the main it was asked on as `base`, and only that lets `stands` push while main fails. `read` and `found` are only for the tests. */
@@ -56,10 +57,10 @@ export async function whileRed(cwd, cars, { moved = false, read = readBack, foun
   return null;
 }
 
-const PASS = "the checks on main pass now, so nothing needs taking back", isBack = (c) => /\/take-back\/\d+$/.test(c.from);
+const PASS = "the checks on main pass now, so nothing needs taking back";
 /** What the checks on main allow these cars, from their newest clear answer `main`. A pull request that takes something back goes only while the failure that it mends still stands. */
 export const byMain = async (cwd, cars, main, at = {}) => main === "success" ? (cars.some(isBack) && `${PASS}, and ${cars.filter(isBack).map((c) => `#${c.number}`).join(", ")} would take a change back`) || null : main ? await whileRed(cwd, cars, at) : "the checks on main gave no answer yet";
-const mainRuns = async () => JSON.parse(await must("gh", ["api", `repos/${REPO}/actions/workflows/check.yml/runs?branch=main&event=push&per_page=100`])).workflow_runs;
+const mainRuns = () => mainChecks();
 /** Asked last, right before the push, because each can change while the others are asked: the failed check that a take-back mends is still that very attempt, finished and failed, too many were not taken back meanwhile, and the newest clear answer of the checks on main still fails for a take-back and passes for anything else. From that same last list of the checks on main, the failed check that a take-back mends must still be the first failure after the newest pass, at that attempt, so a rerun started meanwhile, or a newer version that passed, stops it even when a later one fails too. Every car is read, so a branch with another name can't slip past, and one that was closed, made a draft or got the label "hold" meanwhile lands nothing. While main fails, only `grant`, what `whileRed` let through on the main `base` in this same try, may go. Null when all of it stands, or why not. The other options are only for the tests. */
 export async function stands(cars, { grant = null, base = null, read = readBack, runOf = async (id) => JSON.parse(await must("gh", ["api", `repos/${REPO}/actions/runs/${id}`])), halt = () => broken(), cap = (pr, c) => fullFor(pr.author?.login, c.number), runsOf = mainRuns, first = () => standing(process.cwd()), on = taking() } = {}) {
   // Only what `whileRed` let through in this same try may land while main fails. Nothing in a pull request's own text counts for that, as somebody can change it.
@@ -147,7 +148,7 @@ export async function land(cwd, train, { go = false, why = (c, changed, main, be
     if (tip && (await run("git", ["merge-base", "--is-ancestor", tip, main], { cwd })).ok) break;
     if (main === base) throw new Error("The push didn't work, and main didn't move.");
     if (!left) return later("main kept moving during the push");
-    const joined = main === train.base ? { train, out: new Map(), changed: first } : await joinCars(cwd, { ...train, base: main });
+    const joined = main === train.base ? { train, out: new Map(), changed: first } : await joinCars(cwd, { ...train, base: main, moved: true });
     if (joined.out.size) return later(`main moved, and ${[...joined.out].map(([n, r]) => `#${n} stays out because ${r}`).join(", ")}`);
     // Every file has to be the same as when it was checked. Main can hold it unchanged and still give git another starting point, so the results are compared too.
     const files = [...first.values(), ...joined.changed.values()].flat(), twice = main !== train.base && (await alsoChanged(cwd, train.base, main, files) ?? await alsoChanged(cwd, train.tip, joined.train.tip, files));
