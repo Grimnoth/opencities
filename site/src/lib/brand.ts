@@ -41,13 +41,13 @@ export const placeIn = (p: Listed, language: string): Listed => { const n = p.na
   return { ...p, name: n?.name ?? p.name, region: p.within ? city ?? (p.region === p.within.city ? n?.region : null) ?? p.within.city : n?.region ?? p.region, english: p.name, state: p.within?.city ?? p.region, ...(p.within && { wider: [p.region, n?.region].filter(Boolean).join(" ") }) };
 };
 /** Countries of their own to many people, though the map files them as regions. */
-const NATIONS = ["England", "Scotland", "Wales", "Northern Ireland"];
+export const NATIONS = ["England", "Scotland", "Wales", "Northern Ireland"];
 /** The city that a place is part of, or else its state or province. Nothing when it has none or shares its name. Never its country, so the map takes no side on whose a place is. */
 export const where = (p: Listed) => { const said = p.state === undefined ? p.within?.city ?? p.region : p.region, state = p.state ?? said; return !said || !state || state === p.country || NATIONS.includes(state) || state === (p.english ?? p.name) || said === p.name ? "" : said; };
 /** "Boston, Massachusetts", or "Hong Kong" alone. */
 export const fullName = (p: Listed) => [p.name, where(p)].filter(Boolean).join(", ");
-/** Letters only, without accents, so "sao paulo" finds São Paulo. */
-export const plain = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+/** Letters only, without accents, so "sao paulo" finds São Paulo. The ʻokina goes too, so "kaalawai" finds Kaʻalāwai. */
+export const plain = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f\u02bb\u02bc]/g, "").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
 const words = new WeakMap<Listed, string>();
 /** The country behind a place, in every language. Hong Kong and Jerusalem are found by both of their names. */
 const countryOf = (p: Listed) => { const code = p.id.split("/")[0]; return [p.country, ...countryNames(code), ...(code === "gb" ? ["UK"] : []), ...(code === "hk" ? countryNames("cn") : []), ...(p.id === "il/jerusalem" ? [...countryNames("ps"), ...countryNames("ps", "short")] : [])].join(" "); };

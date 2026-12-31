@@ -1,0 +1,183 @@
+{
+  "id": "ug/kampala",
+  "name": "Kampala",
+  "region": "Central Region",
+  "country": "Uganda",
+  "names": {
+    "zh": {
+      "name": "坎帕拉",
+      "region": "中部区"
+    },
+    "es": {
+      "name": "Kampala",
+      "region": "Central Region"
+    },
+    "fr": {
+      "name": "Kampala",
+      "region": "Central Region"
+    },
+    "ja": {
+      "name": "カンパラ",
+      "region": "Central Region"
+    },
+    "de": {
+      "name": "Kampala",
+      "region": "Zentral-Region"
+    },
+    "pt": {
+      "name": "Kampala",
+      "region": "Central Region"
+    },
+    "it": {
+      "name": "Kampala",
+      "region": "Regione Centrale"
+    },
+    "ko": {
+      "name": "캄팔라",
+      "region": "Central Region"
+    },
+    "hi": {
+      "name": "कंपाला",
+      "region": "Central Region"
+    },
+    "pl": {
+      "name": "Kampala",
+      "region": "Central Region"
+    },
+    "ru": {
+      "name": "Кампала",
+      "region": "Central Region"
+    },
+    "he": {
+      "name": "קמפלה",
+      "region": "Central Region"
+    },
+    "fi": {
+      "name": "Kampala",
+      "region": "Central Region"
+    },
+    "ar": {
+      "name": "كمبالا",
+      "region": "Central Region"
+    },
+    "id": {
+      "name": "Kampala",
+      "region": "Central Region"
+    },
+    "tr": {
+      "name": "Kampala",
+      "region": "Central Region"
+    },
+    "vi": {
+      "name": "Kampala",
+      "region": "Central Region"
+    },
+    "ne": {
+      "name": "Kampala",
+      "region": "Central Region"
+    },
+    "th": {
+      "name": "กัมปาลา",
+      "region": "Central Region"
+    }
+  },
+  "kind": "city",
+  "center": [
+    0.3163,
+    32.5822
+  ],
+  "reach": 6000,
+  "population": 1516210,
+  "populationSource": "https://www.openstreetmap.org/relation/5457274",
+  "qualifies": "Kampala has about 1,516,210 people.",
+  "osm": "relation/5457274",
+  "wikidata": "Q926417",
+  "style": "kampala",
+  "maintainers": [
+    "gdilla"
+  ],
+  "photos": null,
+  "most": 38000,
+  "counts": {
+    "mapped": 326420,
+    "drawn": 38000,
+    "recorded": 35706,
+    "floors": 1271,
+    "guessed": 1023,
+    "sections": 1240,
+    "bridges": 125,
+    "trees": 76690,
+    "mappedTrees": 16690,
+    "joined": 372803,
+    "blocks": 125020,
+    "canopy": 168128
+  },
+  "relief": 120,
+  "built": "2026-12-29",
+  "added": "2026-12-28",
+  "view": {
+    "at": [
+      0.3155,
+      32.5683
+    ],
+    "facing": 80,
+    "distance": 320,
+    "rise": 0.25
+  },
+  "walk": {
+    "at": [
+      0.3152,
+      32.5672
+    ],
+    "facing": 78
+  },
+  "landmarks": [
+    {"id":"w129123580","name":"Uganda National Mosque","wikidata":"Q4022677","names":{"es":"Mezquita Nacional de Uganda","ko":"우간다 국립 모스크","ru":"Национальная мечеть Уганды","ar":"مسجد أوغندا الوطني"}},
+    {"id":"w52866980","name":"Kasubi Tombs","wikidata":"Q309426","names":{"zh":"卡苏比王陵","es":"Tumbas de los reyes de Buganda en Kasubi","fr":"Tombeaux des rois du Buganda à Kasubi","ja":"カスビのブガンダ歴代国王の墓","de":"Gräber der Buganda-Könige in Kasubi","pt":"Túmulos dos Reis do Buganda em Kasubi","it":"Tombe di Kasubi","ko":"카수비 묘","pl":"Kasubi","ru":"Захоронение королей Буганды в Касуби","he":"קברי מלכי בוגנדה בקסובי","fi":"Bugandan kuninkaallinen mausoleumi","ar":"قبور كاسوبي","id":"Makam Kasubi","tr":"Kasubi Mezarları","vi":"Lăng mộ Kasubi"}},
+    {"id":"w129123588","name":"Namirembe Cathedral","wikidata":"Q16895659","names":{"es":"Catedral de San Pablo"}},
+    {"id":"w207230274","name":"Rubaga Cathedral","wikidata":"Q16899506","names":{"es":"Catedral de Santa María","fr":"Cathédrale Sainte-Marie de Kampala","ru":"Кафедральный собор Кампалы","id":"Katedral Kampala"}},
+    {"id":"w44111742","name":"Bahá'í House of Worship","wikidata":"Q7186495","names":{"he":"בית התפילה הבהאי בקמפלה"}}
+  ],
+  "unfinished": [
+    {
+      "id": "w395075589",
+      "why": "Pension Towers is still being built. Its owner's page says that construction is ongoing.",
+      "source": "https://nssfug.org/real-estate/properties/pension-towers",
+      "checked": "2026-12-28"
+    }
+  ],
+  "private": ["n3371640395", "w117940991", "w1221385092", "w1279629707", "w133030889", "w133861163", "w1392751641", "w146166527", "w148426910", "w1509779152", "w1510485623", "w157841700", "w226734284", "w226734285", "w244646341", "w263311165", "w297883138", "w309980069", "w323538090", "w325004706", "w328717953", "w345612327", "w345612465", "w345612759", "w345613925", "w346561479", "w356951331", "w356967202", "w375782610", "w377451387", "w395171643", "w395377801", "w399064446", "w406142241", "w406142243", "w442895884", "w445308957", "w500757552", "w572474348", "w649106569", "w649382394", "w651017681", "w707584549"],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights along the water"
+    },
+    {
+      "name": "OpenGeoHub, GEDTM30 v1.2, edited by OpenCities",
+      "license": "CC BY 4.0",
+      "url": "https://zenodo.org/records/18887460",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Overture Maps Foundation, from Microsoft Global ML Building Footprints and Google Open Buildings, with heights from Google Open Buildings 2.5D Temporal (2023)",
+      "license": "ODbL-1.0 (Microsoft); CC BY 4.0, also offered under ODbL-1.0 (Google)",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Houses that OpenStreetMap doesn't have, and heights that nobody recorded"
+    },
+    {
+      "name": "Contains modified Copernicus Sentinel data 2025; ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.org/en/data-access",
+      "used": "Where the ground is green and trees stand, and where there is farmland"
+    }
+  ],
+  "heights": "Floors or heights on the map where there are any, and satellite estimates from 2023, corrected, for nearly every other building"
+}

@@ -8,8 +8,10 @@
 - **The map's height was wrong for two well-known towers.** It gives Sussex Place 63 m and the Marriott 55 m, and the scan sees nothing above 57.4 and 48 m.
 - **The statue on the Parliament dome is at 42.6 m in the scan,** 6 m higher than on the map. The [Skyscraper Center](https://www.skyscrapercenter.com/city/victoria) says 50.3 m, which the scan doesn't support.
 - **Sngequ House's page said 11.1 m,** the height of its lower floors, beside a tower of 37 m. That number was taken out of `facts.json` by hand. Check it after building the place again.
+- **Some big flat roofs are bare ground in the scan,** so false hills stood where stores should be. Since December 31, 2026 the builder takes them out. A few are still partly there, as at `w169025299` and `w448588319`. The scan's ground also holds the roofs of two low decks beside a slope, 812 Wharf Street and a parking deck, so their heights are set by hand in `buildings/`.
+- **The map leaves its footpaths out for now.** `npm run new` writes 5,732 of them, but on December 31, 2026 the viewer finished their graphics program at the first picture that showed one, which froze a slowed phone for 185 to 335 ms on a first visit, against about 75 ms without them. Add `footpaths.json` once a visit with it stays under 200 ms.
 
-The five landmarks and the five corrected towers are in `buildings/`, so they stay when the map is built again:
+The five landmarks, the five corrected towers and the two low decks are in `buildings/`, so they stay when the map is built again:
 
 ```sh
 npm run new -- "Victoria, British Columbia" --at "48.432,-123.36" --reach 4500 --most 44200

@@ -10,8 +10,8 @@ import { pathToFileURL } from "node:url";
 import { placesTouched } from "../../packages/opencities/src/changed.mjs";
 import { touch } from "./check-neighbors.mjs";
 
-/** Built for every pull request, so a change to the code meets each kind of place: the largest city, tunnels, lights, cherry trees, a park, a mountain, metro viaducts, an inside, trains from a script of their own, a sunken square, a contributed shop, and a part of a city. Warsaw has much of this, but its models take minutes. lean.test.mjs says when a new kind is missing. */
-export const SAMPLE = ["us/new-york", "us/san-francisco", "us/las-vegas", "us/washington", "us/yosemite", "np/sagarmatha-everest", "fr/paris", "it/rome", "gb/durham", "fr/rouen", "fr/elven", "kr/songpa"];
+/** Built for every pull request, so a change to the code meets each kind of place: the largest city, tunnels, lights, cherry trees, a park, a mountain, metro viaducts, an inside, trains from a script of their own, a sunken square, a contributed shop, footpaths and swimming pools, and a part of a city. Warsaw has much of this, but its models take minutes. lean.test.mjs says when a new kind is missing. */
+export const SAMPLE = ["us/new-york", "us/san-francisco", "us/las-vegas", "us/washington", "us/yosemite", "np/sagarmatha-everest", "fr/paris", "it/rome", "gb/durham", "fr/rouen", "fr/elven", "kr/songpa", "fr/metz"];
 /** What is read from every place, also when others are checked. */
 const ALWAYS = ["place.json", "border.json", "style.json", "buildings/*"];
 const ID = /^[a-z0-9-]+\/[a-z0-9-]+$/;

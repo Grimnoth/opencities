@@ -101,13 +101,14 @@ Under "Needs a person" the rows come in five parts, in this order. `sectionOf` i
 | **Needs a decision** | Everything else |
 | **Already answered** | A maintainer wrote about the newest commit, and the author has done nothing since. Hidden until somebody ticks the box beside "Show", which the browser remembers (Andy, December 31, 2026) |
 
-- **A row says early why a Go can't be sent yet:** `hold`, a failed check, a change to `.github/`, someone else it is assigned to, or a person who may not clear it. Those come last in their part. Submit still asks GitHub again.
+- **A row says early why a Go can't be sent yet:** `hold`, a failed check, a change to `.github/`, an app-level one that is assigned to someone else, a city or a building that someone else is [keeping](reviewing.md#who-can-merge), or a person who may not clear it. Nobody can approve those, so they are left out of "Needs a person", its number and the stack until somebody can, and wait under All with the reason. One that you have open, or answered as it is now, stays. Submit still asks GitHub again.
+- **Whoever approved an earlier version is told so** on the card, with a link to what changed since. Only the browser where they chose knows it.
 - **A conflict with `main` stops no Go** (Andy, December 30, 2026). The row says that there is one, and the [merge train](reviewing.md#when-a-cleared-one-conflicts) solves it or leaves it for a person. One that hasn't landed 2 hours after its Go is back under "Needs a person".
 - **Submit counts only what can be sent.** Beside it stands how many aren't ready, which opens the first of them, such as one that still needs a note to its author. Nobody has to write a note to themselves.
 - **The question comes first.** When something is in question, the front of the card has the question in full, with the `fact` under it and what the card suggests. The picture gets smaller for it (Andy, December 31, 2026). Nobody should have to open a card to learn what they are deciding. `frontOf` in `site/src/lib/decisions.ts` chooses the words.
 - **One press sends it back.** When the card suggests "Not yet" and has a `draft`, its front has a button that does so, with that note on it. A phone shows the first lines without the thanks, and the question before Submit shows all of it. "More" is the way to change the words first. On a computer the N key presses the same button.
 - **On a computer the same ones lie in a stack above the list.** Approve and Skip are in the same spot on every card, so the next one lands under the pointer. The keys are → for Approve, ← for Skip, N to send one back, X to close it, Z for Undo and the space bar to read everything. Closing opens the note first, and so does sending back without a note on the card, and Escape there takes the choice back. The keys rest while somebody writes or has scrolled down to the list. A press only marks, as a swipe does.
-- **On a phone you can swipe.** The page opens with them one at a time, the easy ones first, while there is one to answer. The × shows the list, where "Swipe through" brings them back. `/dev/approvals-queue#person` opens the list at once, and `/dev/approvals-queue#swipe` the swiping. To the right marks a Go. To the left leaves one untouched in the queue. A tap shows everything, and "More" sends one back or closes it. A swipe only marks, so nothing goes to GitHub before Submit, and Undo takes the last one back. One that can't take a Go springs back and says why. When somebody pushes while you look, you have to read it again first.
+- **On a phone you can swipe.** The page opens with them one at a time, while there is one to answer. The × shows the list, where "Swipe through" brings them back. `/dev/approvals-queue#person` opens the list at once, and `/dev/approvals-queue#swipe` the swiping. To the right marks a Go. To the left leaves one untouched in the queue. A tap shows everything, and "More" sends one back or closes it. A swipe only marks, so nothing goes to GitHub before Submit, and Undo takes the last one back. One that can't take a Go springs back and says why. When somebody pushes while you look, you have to read it again first.
 - **After Go or Close the next row opens.** "Send back to author" stays open, with Claude's draft in the note, and one tap adds each thing that a card found or asks.
 - **The page says "Send back to author" and "Close" for Not yet and No.** A card's `options` and the copied JSON keep the old words.
 
@@ -218,14 +219,14 @@ It never merges, pushes or changes a label. To take one back later, run `npm run
 
 **It leaves these alone,** and says why:
 
-- anything but a plain Go: Not yet, No, or a choice in the card's own words
+- anything but a plain Go: Not yet, No, or a choice in the card's own words. Send each Not yet back with `npm run back -- 31 note.md` and the person's note, never with a comment alone
 - a Go with a note, because a note can change what it means. Read it, and do that one by hand
 - a pull request with a newer commit than the one on the card, or a card that is new, changed or gone since the board was read
 - a card that says something has to happen `first`, that is about another commit, or that has no plain Go among its choices
 - a Go on [a card by Claude](#cards-by-claude), because no maintainer has checked that card. Read the change, then clear it by hand, or post a card of your own and decide again
 - everything that stops a train: `hold`, a draft, a conflict that the train can't solve, a check or a review by Claude that didn't pass, somebody who asked for changes, a change to `.github/`, or a mark that somebody took back
 - one where a maintainer wrote something, or anyone but its author wrote a review, after the board was read or in that same second. Your own words count too
-- one that is assigned only to others, or that your login may not clear
+- an app-level one that is assigned only to others, a city or a building that one of them is keeping, or one that your login may not clear
 
 **Where Claude isn't sure,** a Go isn't enough, because the reason has to be on the pull request before it is cleared. Write a comment of your own that starts with exactly `Clearing COMMIT: `, with the whole commit, and then why it may go in. What the card says about it doesn't count. Then run the command again.
 

@@ -11,8 +11,8 @@ export const LIGHT = { sky: "#4a80b4", mid: "#9dbfd6", horizon: "#ecdcc6", storm
 /** Where the sun is: east, up, south. Shadows on the ground use the same direction. */
 export const SUN = [-0.62, 0.6, 0.5] as const;
 
-/** The kinds of rock that can be drawn: sheer `granite` walls, rounded granite `domes`, volcanic `tuff`, level `beds` of sandstone, and `karst`, which is pitted limestone. */
-export type Stone = "granite" | "domes" | "tuff" | "beds" | "karst";
+/** The kinds of rock that can be drawn: sheer `granite` walls, rounded granite `domes`, volcanic `tuff`, level `beds` of sandstone, `karst`, which is pitted limestone, and `caldera`, the cut edge of a volcano: lava, red cinder and pale ash in layers. */
+export type Stone = "granite" | "domes" | "tuff" | "beds" | "karst" | "caldera";
 /** The number each kind has in the shader, its color where the style gives none, and how level ground may be and still show it, as the upward part of its slope: all of it below the first, none above the second. */
 export const STONES: Record<Stone, { kind: number; color: string; shows: [number, number] }> = {
   granite: { kind: 1, color: "#c6c1b6", shows: [0.72, 0.9] },
@@ -20,6 +20,7 @@ export const STONES: Record<Stone, { kind: number; color: string; shows: [number
   tuff: { kind: 3, color: "#a08a6c", shows: [0.8, 0.95] },
   beds: { kind: 4, color: "#a39b8d", shows: [0.68, 0.85] },
   karst: { kind: 5, color: "#b9b3a6", shows: [0.7, 0.88] },
+  caldera: { kind: 6, color: "#6d5549", shows: [0.9, 0.985] },
 };
 
 /** How common each thing is on small houses, from 0 to 1. */
@@ -224,7 +225,7 @@ export const buildingFragment = /* glsl */ `
   ${photo}
   ${sunlight}
   ${skylight}
-  uniform vec3 uTone[4]; uniform float uHelp; uniform float uShow; uniform vec3 uWalls[6]; uniform vec3 uRoofs[6]; uniform float uStorm; uniform float uHours; uniform vec3 uSky;
+  uniform vec3 uTone[4]; uniform float uHelp; uniform float uShow; uniform vec3 uWalls[6]; uniform vec3 uRoofs[6]; uniform float uStorm; uniform float uHours; uniform vec3 uSky; uniform vec3 uFaced; // where houses have real fronts: the middle, and how far they reach
   ${mirror}
   // The shared map draws many places at once, so it has no style of its own.
   #ifdef TILED
@@ -416,6 +417,28 @@ export const buildingFragment = /* glsl */ `
     else if (facade > 3.5) {
       float w = fwidth(vWall.y / 0.6);
       if (facade < 4.5) paint *= 1.0 - 0.3 * band(vWall.y / 0.6, 0.0, 0.45, w);
+      else if (tall < 0.0) {
+        // A lime-washed cube, see parts.ts. Few and small openings, a door in some of the lowest rooms, and often a base of dark lava stone where the ground falls away.
+        float ground = mod(-tall, 1000.0) * 0.1, high = floor(-tall / 1000.0) * 0.1, up = vWall.y - ground, floors = max(1.0, floor(high / 3.0 + 0.5)), storey = high / floors;
+        storey = max(storey, 1.0);
+        float wy = max(fwidth(vWall.y), 0.001);
+        // A wall without any height over the ground is all stone.
+        if (pick < 0.55 || high < 0.05) {
+          float row = floor(vWall.y / 0.28), rough = mix(0.5, hash(vec3(floor(vWall.x * 7.0 + hash(vec3(row, seed, 1.0))), row, seed)), 1.0 - smoothstep(0.1, 0.35, wy));
+          paint = mix(paint, mix(vec3(0.27, 0.23, 0.20), vec3(0.37, 0.30, 0.25), min(1.0, pick / 0.55)) * (0.78 + 0.44 * rough), 1.0 - smoothstep(-0.35 - wy, -0.35 + wy, up));
+        }
+        vec2 at = vec2(vWall.x, up / storey), px = fwidth(at), cell = floor(at);
+        float dice = hash(vec3(cell, seed)), odd = hash(vec3(cell.yx, seed + 4.0)), door = cell.y < 0.5 ? step(dice, 0.2) : 0.0, any = max(door, step(dice, 0.66)), small = (1.0 - door) * step(0.52, dice);
+        float wide = mix(mix(0.34, 0.4, door), 0.2, small), low = mix(mix(0.32, 0.0, door), 0.5, small), top = mix(0.72, 0.68, small);
+        vec2 half2 = vec2(0.5 * wide, 0.0);
+        float one = any * band(at.x, 0.5 - half2.x, 0.5 + half2.x, px.x) * band(at.y, low, top, px.y), far = smoothstep(0.4, 1.1, max(px.x, px.y));
+        // Within reach of the real fronts, those take over.
+        float open2 = smoothstep(-1.0, 1.0, distance(vPos.xz, uFaced.xy) - uFaced.z) * step(0.0, up) * step(cell.y, floors - 0.5);
+        pane = mix(one, 0.11, far) * open2;
+        vec3 wood = pick < 0.3 ? vec3(0.03, 0.11, 0.35) : pick < 0.5 ? vec3(0.12, 0.28, 0.42) : pick < 0.75 ? vec3(0.15, 0.05, 0.02) : vec3(0.05, 0.16, 0.11);
+        glass = mix(mix(vec3(0.03, 0.035, 0.045), wood, max(door, step(0.82, odd))), vec3(0.05, 0.055, 0.07), far);
+        lamp = mix(step(0.35, odd) * (0.7 + 0.5 * dice), 0.6, far);
+      }
     } else {
       vec3 storeys = floorsOf(tall);
       float base = storeys.x, top = tall > 7.0 ? 1.2 : 0.3, span = storeys.y, floors = storeys.z;
@@ -752,8 +775,11 @@ export const flatFragment = /* glsl */ `
     vec3 c = uColor;
     #ifdef SHORE
     // Where the picture on the hills has a beach. Its edge fades into the empty sea, which is taken out.
-    vec4 plain = texture2D(uPaint, vec2(vPos.x, -vPos.z) / (2.0 * uHalf) + 0.5);
-    float beach = plain.a < 0.1 ? 0.0 : 1.0 - smoothstep(0.05, 0.15, distance(plain.rgb / plain.a, uSandColor));
+    float beach = 0.0;
+    if (uWater < 0.5) {
+      vec4 plain = texture2D(uPaint, vec2(vPos.x, -vPos.z) / (2.0 * uHalf) + 0.5);
+      if (plain.a >= 0.1) beach = 1.0 - smoothstep(0.05, 0.15, distance(plain.rgb / plain.a, uSandColor));
+    }
     #endif
     if (uWater > 0.5) {
       float open = 1.0;
@@ -899,7 +925,23 @@ const stones = /* glsl */ `
     c *= 1.0 - 0.30 * fine * (1.0 - smoothstep(0.0, 0.13, abs(thin - 0.5)));
     c *= 1.0 - 0.24 * mid * smoothstep(0.62, 0.80, soft(vec2(q.x / 10.0, q.y / 55.0) + 23.0));
     return c * (1.0 + 0.5 * grit);
-    #else
+    #elif STONE == 6
+    // The cut edge of a volcano. Every eruption left a layer: gray lava that stands out in crags, red cinder, and pale ash that crumbles. Gullies cut through all of them and spill rubble.
+    float bend = p.y + 26.0 * (soft(p / vec2(420.0, 300.0)) - 0.5) + 7.0 * (rough(p / 38.0) - 0.5), kind = soft(vec2(p.x / 900.0, bend / 21.0) + 3.0), thin = soft(vec2(p.x / 240.0, bend / 5.0) + 9.0);
+    float lava = smoothstep(0.52, 0.62, kind), ash = 1.0 - smoothstep(0.26, 0.36, kind);
+    vec3 c = mix(vec3(1.00, 0.95, 0.89), vec3(1.16, 0.90, 0.78), smoothstep(0.45, 0.75, soft(p / vec2(260.0, 40.0) + 13.0)));
+    c = mix(c, vec3(1.42, 1.38, 1.28), 0.8 * ash);
+    c = mix(c, vec3(0.62, 0.64, 0.68), 0.9 * lava);
+    c *= 1.0 + 0.30 * mid * (thin - 0.5) * (1.0 - 0.6 * lava);
+    // Shade under each shelf of lava.
+    c *= 1.0 - 0.40 * mid * smoothstep(0.44, 0.52, kind) * (1.0 - smoothstep(0.52, 0.60, kind));
+    // Crags: the side toward the light is bright and the other dark.
+    vec2 f = q / mix(vec2(34.0, 44.0), vec2(17.0, 21.0), lava), g = q / 5.5;
+    c *= 1.0 + mid * (0.7 + 0.8 * lava) * (rough(f) - rough(f + vec2(0.16, -0.2))) * 3.0 + fine * (rough(g) - rough(g + vec2(0.2, -0.25))) * 1.6;
+    float gully = abs(soft(vec2(q.x / 46.0, q.y / 330.0) + 17.0) - 0.5) * 2.0;
+    c *= 1.0 - 0.42 * mid * (1.0 - smoothstep(0.02, 0.26, gully)) + 0.10 * mid * smoothstep(0.26, 0.40, gully) * (1.0 - smoothstep(0.40, 0.6, gully));
+    return c * (1.0 + 0.6 * grit);
+    #elif STONE == 5
     // Limestone: white where it broke, gray where it weathered, with ochre and black drips and dark hollows.
     vec3 c = mix(vec3(0.72, 0.74, 0.76), vec3(1.22, 1.18, 1.08), smoothstep(0.34, 0.66, rough(q / vec2(42.0, 70.0))));
     c = mix(c, vec3(1.18, 0.88, 0.60), 0.6 * smoothstep(0.56, 0.74, soft(q / vec2(15.0, 95.0) + 11.0)) * smoothstep(0.4, 0.7, soft(q / 80.0)));
@@ -1051,6 +1093,13 @@ export const terrainFragment = /* glsl */ `
     #ifdef SAND
     // Beaches are painted in one color too. Wet sand in a photo can look as green as a lawn, so it keeps only the light and dark.
     float beach = 1.0 - smoothstep(0.05, 0.15, distance(plain.rgb, uSandColor));
+    #ifdef STONE
+    #if STONE == 6
+    // Narrow beaches lie at the foot of these cliffs. The heights are too coarse to show them level, so where the ground is steep it is the cliff. The photo's black sea also reaches over the shore.
+    beach *= smoothstep(0.80, 0.93, n.y);
+    real = max(real, uRock * 0.4);
+    #endif
+    #endif
     real = mix(real, sandy(uSandColor, real), beach);
     #endif
     #ifdef STRAW
@@ -1126,6 +1175,20 @@ export const terrainFragment = /* glsl */ `
     #endif
     // The edge of a wall is ragged.
     if (wall > 0.0 && wall < 1.0) wall = smoothstep(0.0, 1.0, wall + (rough(vPos.xz / 21.0 + vPos.y / 33.0) - 0.5) * 1.3 * smoothstep(0.0, 0.3, wall) * (1.0 - smoothstep(0.8, 1.0, wall)));
+    #if STONE == 6
+    // Lime-washed yards and stairs are no rock.
+    float washed = smoothstep(0.42, 0.62, dot(real, vec3(0.3, 0.6, 0.1)));
+    stony *= 1.0 - washed;
+    // From space a slope is only a smear, so most of its light and dark comes from the rock that is drawn.
+    real = mix(real, uRock * (0.75 + 0.9 * dot(real, vec3(0.3, 0.6, 0.1))), 0.62 * stony * (1.0 - leafy));
+    // Dry ground between the bushes: dust, gravel, and loose stones that catch the light.
+    if (vDist < 420.0) {
+      float close = 1.0 - smoothstep(120.0, 420.0, vDist), hand = (1.0 - smoothstep(0.04, 0.3, px)) * (1.0 - washed);
+      real *= 1.0 + close * (1.0 - leafy) * (1.0 - 0.7 * washed) * (0.5 * (rough(vPos.xz / 9.0) - 0.5) + 0.55 * (rough(vPos.xz / 1.7 + 4.0) - 0.5));
+      float lump = rough(vPos.xz * 1.6 + 31.0), beside = rough((vPos.xz - uSun.xz * 0.12) * 1.6 + 31.0);
+      real *= 1.0 + hand * clamp(2.6 * (lump - beside), -0.35, 0.35) + 0.22 * hand * smoothstep(0.62, 0.72, lump);
+    }
+    #endif
     wall = max(wall, rim);
     // Under leaves none of the marks show, and they are the slowest part of the ground.
     if (max(stony * (1.0 - leafy), wall) > 0.004) {
@@ -1243,7 +1306,10 @@ export const beyondFragment = /* glsl */ `
     // These heights are too coarse for a wall, so bare rock shows on gentler slopes than on the map itself.
     vec3 lie = normalize(vNormal2);
     float px = length(fwidth(vPos.xz)), leafy = smoothstep(1.02, 1.13, c.g / max(max(c.r, c.b), 0.001)), stony = (1.0 - smoothstep(SHOWS.x + 0.04, SHOWS.y + 0.03, lie.y)) * (1.0 - leafy) * uSeen;
+    // The layers of a caldera end with it. The mountain behind can be another rock, so it keeps its photo.
+    #if STONE != 6
     if (stony > 0.0) c = mix(c, mix(c, uRock, 0.35) * stoneOn(vPos, lie, px), stony);
+    #endif
     #ifdef CANOPY
     float woods = leafy * uSeen * (1.0 - smoothstep(0.10, 0.22, c.g)) * (1.0 - smoothstep(2.5, 9.0, px));
     if (woods > 0.0) c *= mix(1.0, crowns(vPos.xz / 9.0, uSun.xz), woods);

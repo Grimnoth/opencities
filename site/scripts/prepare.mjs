@@ -125,7 +125,7 @@ await keptOrMade(places, make, async (id, made) => {
   // `data` is there only for a saved result. A place that was made again shows its address anew.
   if (!made.data) sent.delete(id);
   const small = (name) => !sent.has(id) || !isLarge(name);
-  cpSync(folders.get(id), target, { recursive: true, filter: (f) => small(relative(folders.get(id), f).replaceAll("\\", "/")) && !/\/(buildings|businesses|bridges|models|about\.json|border\.json|sites\.json|style\.json|SOURCES\.md|LESSONS\.md)$/.test(f) });
+  cpSync(folders.get(id), target, { recursive: true, filter: (f) => small(relative(folders.get(id), f).replaceAll("\\", "/")) && !/\/(buildings|businesses|bridges|models|about\.json|years\.json|border\.json|sites\.json|style\.json|SOURCES\.md|LESSONS\.md)$/.test(f) });
   for (const [name, data] of made.files) if (small(name)) { mkdirSync(dirname(join(target, name)), { recursive: true }); writeFileSync(join(target, name), data); }
   facts[id] = made.facts;
 }, { keeper, before: fetchFor, many: makers?.many });

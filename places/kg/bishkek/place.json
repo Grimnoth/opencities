@@ -1,0 +1,199 @@
+{
+  "id": "kg/bishkek",
+  "name": "Bishkek",
+  "region": null,
+  "country": "Kyrgyzstan",
+  "names": {
+    "zh": {
+      "name": "比什凯克",
+      "region": null
+    },
+    "es": {
+      "name": "Biskek",
+      "region": null
+    },
+    "fr": {
+      "name": "Bichkek",
+      "region": null
+    },
+    "ja": {
+      "name": "ビシュケク",
+      "region": null
+    },
+    "de": {
+      "name": "Bischkek",
+      "region": null
+    },
+    "pt": {
+      "name": "Bisqueque",
+      "region": null
+    },
+    "it": {
+      "name": "Biškek",
+      "region": null
+    },
+    "ko": {
+      "name": "비슈케크",
+      "region": null
+    },
+    "hi": {
+      "name": "बिश्केक",
+      "region": null
+    },
+    "pl": {
+      "name": "Biszkek",
+      "region": null
+    },
+    "ru": {
+      "name": "Бишкек",
+      "region": null
+    },
+    "he": {
+      "name": "בישקק",
+      "region": null
+    },
+    "fi": {
+      "name": "Biškek",
+      "region": null
+    },
+    "ar": {
+      "name": "بيشكك",
+      "region": null
+    },
+    "id": {
+      "name": "Bishkek",
+      "region": null
+    },
+    "tr": {
+      "name": "Bişkek",
+      "region": null
+    },
+    "vi": {
+      "name": "Bishkek",
+      "region": null
+    },
+    "ne": {
+      "name": "विस्केक",
+      "region": null
+    },
+    "th": {
+      "name": "บิชเคก",
+      "region": null
+    }
+  },
+  "kind": "city",
+  "center": [
+    42.876,
+    74.6037
+  ],
+  "reach": 5000,
+  "population": 1012500,
+  "populationSource": "https://www.openstreetmap.org/relation/8493930",
+  "qualifies": "Bishkek has about 1,012,500 people.",
+  "osm": "relation/8493930",
+  "wikidata": "Q9361",
+  "within": null,
+  "alone": {
+    "source": "https://www.openstreetmap.org/relation/8493930",
+    "checked": "2026-12-31"
+  },
+  "style": "bishkek",
+  "maintainers": [
+    "dickinsonre"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 69564,
+    "drawn": 26000,
+    "recorded": 46,
+    "floors": 5124,
+    "guessed": 20830,
+    "sections": 371,
+    "bridges": 61,
+    "trees": 50746,
+    "mappedTrees": 1441,
+    "joined": 43564,
+    "blocks": 36356
+  },
+  "relief": 188,
+  "built": "2026-12-31",
+  "added": "2026-12-31",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "w36823758",
+      "name": "National Historical Museum",
+      "wikidata": "Q4221185",
+      "names": {
+        "zh": "国家历史博物馆",
+        "es": "Museo Histórico Nacional",
+        "ja": "国立歴史博物館",
+        "de": "Historisches Nationalmuseum",
+        "ru": "Государственный исторический музей",
+        "ar": "المتحف التاريخي الوطني",
+        "tr": "Devlet Tarih Müzesi"
+      }
+    },
+    {
+      "id": "r5382742",
+      "name": "Imam Sarakhsi Central Mosque"
+    },
+    {
+      "id": "w36823765",
+      "name": "Opera and Ballet Theater"
+    },
+    {
+      "id": "w36825046",
+      "name": "Philharmonic Hall",
+      "wikidata": "Q85775219",
+      "names": {
+        "zh": "国家音乐厅",
+        "ja": "国立フィルハーモニー・ホール",
+        "de": "Staatliche Philharmonie Bischkek",
+        "ru": "Национальная филармония им. Т. Сатылганова"
+      }
+    },
+    {
+      "id": "w177274786",
+      "name": "Resurrection Cathedral",
+      "wikidata": "Q4126235",
+      "names": {
+        "it": "Cattedrale della Resurrezione",
+        "ru": "Воскресенский собор"
+      }
+    }
+  ],
+  "view": {
+    "at": [
+      42.883,
+      74.619
+    ],
+    "facing": 30,
+    "distance": 230,
+    "rise": 0.33
+  },
+  "walk": {
+    "at": [
+      42.8765,
+      74.6038
+    ],
+    "facing": 0,
+    "rise": 0.1
+  },
+  "private": [
+    "w181221656"
+  ]
+}

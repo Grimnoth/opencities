@@ -1,0 +1,121 @@
+{
+  "id": "np/gorkha",
+  "name": "Gorkha",
+  "region": "Gandaki Province",
+  "country": "Nepal",
+  "names": {
+    "ja": {
+      "name": "ゴルカ",
+      "region": "ガンダキ州"
+    },
+    "de": {
+      "name": "Gorkha",
+      "region": "Provinz Gandaki"
+    },
+    "hi": {
+      "name": "गोरखा",
+      "region": "गण्डकी प्रदेश"
+    },
+    "pl": {
+      "name": "Gorkha",
+      "region": "Prowincja 4"
+    },
+    "ne": {
+      "name": "गोरखा",
+      "region": "गण्डकी प्रदेश"
+    }
+  },
+  "kind": "city",
+  "center": [
+    28.0005,
+    84.629
+  ],
+  "reach": 6000,
+  "population": 52468,
+  "populationSource": "https://www.citypopulation.de/en/nepal/mun/admin/gorkha/3607__gorkha/",
+  "qualifies": "Gorkha Municipality has about 52,468 people.",
+  "osm": "relation/10524445",
+  "wikidata": "Q262223",
+  "style": "city",
+  "maintainers": [
+    "meravi"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 23169,
+    "drawn": 23169,
+    "recorded": 0,
+    "floors": 3,
+    "guessed": 23166,
+    "sections": 1,
+    "bridges": 0,
+    "trees": 45931,
+    "mappedTrees": 16
+  },
+  "relief": 843,
+  "built": "2026-12-31",
+  "added": "2026-12-31",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "private": [
+    "w341114984",
+    "w341325222",
+    "w341503402",
+    "w343099026",
+    "w343099027",
+    "w343099029",
+    "w343099030",
+    "w343099031",
+    "w343099032",
+    "w343099593",
+    "w343101927",
+    "w343101928",
+    "w343101934",
+    "w343101935",
+    "w343101938",
+    "w443964834"
+  ],
+  "view": {
+    "at": [
+      28.0005,
+      84.629
+    ],
+    "facing": 35,
+    "distance": 600,
+    "rise": 0.35
+  },
+  "landmarks": [
+    {
+      "id": "r4839941",
+      "name": "Tallo Durbar Prithivi Museum"
+    },
+    {
+      "id": "w340429950",
+      "name": "Gorkha District Hospital"
+    },
+    {
+      "id": "w340872547",
+      "name": "Gorkha Municipality"
+    },
+    {
+      "id": "w966471806",
+      "name": "Gorkha Museum"
+    },
+    {
+      "id": "w340892694",
+      "name": "Gorkha Post Office"
+    }
+  ]
+}

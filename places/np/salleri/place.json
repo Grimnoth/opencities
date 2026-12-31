@@ -1,0 +1,80 @@
+{
+  "id": "np/salleri",
+  "name": "Salleri",
+  "region": "Koshi Province",
+  "country": "Nepal",
+  "kind": "city",
+  "center": [
+    27.5034,
+    86.58604
+  ],
+  "reach": 5900,
+  "population": 25678,
+  "populationSource": "https://www.citypopulation.de/en/nepal/mun/admin/11__solukhumbu/",
+  "qualifies": "Salleri has about 25,678 people.",
+  "osm": "relation/10420457",
+  "style": "city",
+  "maintainers": [
+    "meravi"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 5277,
+    "drawn": 5277,
+    "recorded": 0,
+    "floors": 0,
+    "guessed": 5277,
+    "sections": 0,
+    "bridges": 0,
+    "trees": 44624,
+    "mappedTrees": 0
+  },
+  "relief": 1480,
+  "built": "2026-12-31",
+  "added": "2026-12-31",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "view": {
+    "at": [
+      27.5034,
+      86.58604
+    ],
+    "facing": 35,
+    "distance": 600,
+    "rise": 0.35
+  },
+  "landmarks": [
+    {
+      "id": "w907661028",
+      "name": "Solu Dhudhakunda Municipal Office"
+    },
+    {
+      "id": "w312966050",
+      "name": "Phaplu Hospital"
+    },
+    {
+      "id": "w344431576",
+      "name": "Dorpu Primary School"
+    },
+    {
+      "id": "w342139484",
+      "name": "Land Revenue Office, Solukhumbu"
+    },
+    {
+      "id": "w828385179",
+      "name": "Upper Solu Hydro Electric COmpany limited,Site office"
+    }
+  ]
+}
