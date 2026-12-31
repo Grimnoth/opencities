@@ -3,7 +3,7 @@ import { allowed, change, readNow, type Desk } from "@/lib/rule-desk";
 import { changeOf, type Changed, type RulesNow } from "@/lib/rules";
 import { appOf, fresh, keep, ownPage, sessionOf } from "@/lib/sign-in";
 
-// "Don't ask me again" on /dev/queue: reads and changes which pull requests land by themselves. See lib/rule-desk.ts.
+// "Don't ask me again" on /dev/approvals-queue: reads and changes which pull requests land by themselves. See lib/rule-desk.ts.
 // Anybody may read that, because it is all public on GitHub. While RULES is off, only people who are signed in get it, marked as off, and nobody can change it. Only our own pages may change it, and only for somebody who is signed in and can write to the repository on GitHub. Letting more land takes somebody who can merge everything.
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;

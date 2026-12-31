@@ -5,7 +5,7 @@ import { T, useText } from "@/components/text";
 import { doesOf, goOf } from "@/lib/decide";
 import { answers, cardKeyOf, optionsOf, type Choice, type Item } from "@/lib/decisions";
 
-// The same pull requests as the list of /dev/queue, one at a time: full screen on a phone, and as a stack above the list on a computer. To the right marks a Go, and to the left leaves one untouched in the queue.
+// The same pull requests as the list of /dev/approvals-queue, one at a time: full screen on a phone, and as a stack above the list on a computer. To the right marks a Go, and to the left leaves one untouched in the queue.
 // A swipe only marks, as a tap in the list does, so nothing goes to GitHub before Submit. A finger, a mouse, two fingers on a trackpad and the arrow keys all do it.
 
 /** So far, or so fast, a finger has to go before it counts. A drag that starts this close to the edge is the browser's own way back. */
@@ -265,7 +265,7 @@ export function Swipe({ order, find, choices, can, asks, tells, line, word, mark
     </section>
   );
   return (
-    <dialog ref={(e) => { box.current = e; }} tabIndex={-1} onClose={(e) => { if (e.target === box.current) close(); }} aria-label={t("dev.queue")} className="ph-no-capture m-0 h-dvh max-h-none w-full max-w-none overflow-hidden overscroll-none bg-page p-0 text-ink outline-none">
+    <dialog ref={(e) => { box.current = e; }} tabIndex={-1} onClose={(e) => { if (e.target === box.current) close(); }} aria-label={t("dev.approvals-queue")} className="ph-no-capture m-0 h-dvh max-h-none w-full max-w-none overflow-hidden overscroll-none bg-page p-0 text-ink outline-none">
       <div className="mx-auto grid h-full max-w-lg grid-cols-1 grid-rows-[auto_minmax(0,1fr)] gap-3 px-4 pt-[max(.625rem,env(safe-area-inset-top))] pb-[max(1rem,env(safe-area-inset-bottom))]">
         <header className="flex items-center gap-2">
           <button type="button" aria-label={t("walk.close")} className="-ms-2 grid size-11 place-items-center text-2xl text-muted" onClick={() => dialog()?.close()}>×</button>

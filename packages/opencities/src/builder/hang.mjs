@@ -2,6 +2,7 @@
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { roadHeights, shapeBridge } from "./bridges.mjs";
+import { clearRoads } from "./blocked.mjs";
 import { project } from "./geo.mjs";
 import { fingerprint } from "../engine/road-facts.ts";
 
@@ -130,14 +131,14 @@ export function hang(scene, bridges, center) {
   return counts;
 }
 
-/** With `only`, the files to draw, every other bridge stays as it is. */
+/** With `only`, the files to draw, every other bridge stays as it is. What stands across a road is cut under all of them. */
 export function hangBridges(folder, say = () => {}, only = []) {
   const from = join(folder, "bridges");
   if (!existsSync(from)) throw new Error(`${folder} has no bridges folder. AGENTS.md says how to write one, under "Add a famous bridge".`);
   const read = (f) => JSON.parse(readFileSync(f, "utf8")), files = readdirSync(from).filter((f) => f.endsWith(".json")).sort(), named = only.map((f) => f.replace(/^.*\//, "").replace(/(\.json)?$/, ".json")), missing = named.find((f) => !files.includes(f));
   if (missing) throw new Error(`${from} has no ${missing}.`);
   const bridges = files.filter((f) => !named.length || named.includes(f)).map((f) => read(join(from, f)));
-  const place = read(join(folder, "place.json")), file = join(folder, "scene.json"), scene = read(file), listed = join(folder, "road-facts.json"), about = existsSync(listed) ? read(listed) : null, fits = about?.fits === fingerprint(scene), counts = hang(scene, bridges, place.center);
+  const place = read(join(folder, "place.json")), file = join(folder, "scene.json"), scene = read(file), listed = join(folder, "road-facts.json"), about = existsSync(listed) ? read(listed) : null, fits = about?.fits === fingerprint(scene), counts = hang(scene, bridges, place.center), cleared = clearRoads(scene, files.map((f) => read(join(from, f))), place.center);
   writeFileSync(file, JSON.stringify(scene));
   // The facts of each street are listed in the order of the roads. The cables have none.
   if (fits) {
@@ -147,5 +148,5 @@ export function hangBridges(folder, say = () => {}, only = []) {
   // Nothing on the map has these any more, so the search must not find them.
   const known = join(folder, "facts.json");
   if (counts.ids && existsSync(known)) { const facts = read(known); for (const id of counts.ids) delete facts[id]; writeFileSync(known, `{\n${Object.entries(facts).map(([k, v]) => `${JSON.stringify(k)}:${JSON.stringify(v)}`).join(",\n")}\n}\n`); }
-  say(`Bridges of ${folder}: ${bridges.length}, with ${counts.ropes} towers, ropes and bars. ${counts.blocks} plain blocks of their towers are gone.`);
+  say(`Bridges of ${folder}: ${bridges.length}, with ${counts.ropes} towers, ropes and bars. ${counts.blocks} plain blocks of their towers are gone.${cleared ? ` ${cleared} blocks no longer stand across a road.` : ""}`);
 }

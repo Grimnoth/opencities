@@ -3,7 +3,7 @@ import { kindsIf, type FileKind } from "../../scripts/kinds.mjs";
 import { type Listed, REPO } from "./brand.ts";
 import { titled } from "./titled.ts";
 
-// The review queue at /dev/queue: every open pull request and where it stands, read from GitHub in a few questions.
+// The review queue at /dev/approvals-queue: every open pull request and where it stands, read from GitHub in a few questions.
 // It shows only what GitHub shows anyone: numbers, titles, public usernames, labels, the results of checks, and who wrote last. Never the text of a pull request, a comment or a review.
 
 /** Where a pull request stands. The first that fits wins, in this order. */
@@ -20,7 +20,7 @@ export type Spoke = { who: string; at: string; yes: boolean } | null;
 /** What its files need: only places with their own scripts, more than that, or `.github`, which no merge train takes. */
 export type Reach = "places" | "site" | "github";
 /** `review` is the link of Claude's check, which no other review of any version has. */
-export type QueuePull = { number: number; head: string; review: string | null; title: string; author: string | null; created: string; kind: Kind; /** What its files are, for the rules of lib/rules.ts, which know who can merge. */ kinds?: FileKind[]; state: State; why: Why[]; checks: { name: string; result: Result }[]; claude: Claude; labels: string[]; assigned: string[]; draft: boolean; /** The job for small changes may land it by itself. */ small: boolean; /** Its checks, Claude's review or a merge train haven't come for over an hour, so somebody has to look. */ slow: boolean; /** Somebody else wrote on it or reviewed it, or took it off a train, so the job for small changes leaves it to them. */ helper: string | null; /** When its last check ended. */ since?: number | null; /** The second read left it to a person. */ second?: boolean; spoke?: Spoke; reach?: Reach; /** Those of "assigned" whom it is assigned to, and not only asked for a review. */ owners?: string[] };
+export type QueuePull = { number: number; head: string; review: string | null; title: string; author: string | null; created: string; kind: Kind; /** What its files are, for the rules of lib/rules.ts, which know who can merge. */ kinds?: FileKind[]; state: State; why: Why[]; checks: { name: string; result: Result }[]; claude: Claude; labels: string[]; assigned: string[]; draft: boolean; /** The job for small changes may land it by itself. */ small: boolean; /** Its checks, Claude's review or a merge train haven't come for over an hour, so somebody has to look. */ slow: boolean; /** Somebody else wrote on it or reviewed it, or took it off a train, so the job for small changes leaves it to them. */ helper: string | null; /** When its last check ended. */ since?: number | null; /** The second read left it to a person. */ second?: boolean; spoke?: Spoke; reach?: Reach; /** Those of "assigned" whom it is assigned to, and not only asked for a review. */ owners?: string[]; /** Who approved the newest commit for a merge train, and when, also when something else keeps it off. */ cleared?: { who: string; at: string } | null };
 /** How a pull request got into main: by itself, on somebody's Go with a merge train, or merged by hand. `commit` is when its merge commit was made, to tell whether the live site has it. */
 export type Landing = { at: string; how: "itself" | "go" | "hand"; by: string | null; commit: string | null };
 export type Merged = { number: number; title: string; author: string | null; kinds?: FileKind[] } & Landing;
@@ -112,7 +112,7 @@ const placesOf = (paths: string[]) => [...new Set(paths.flatMap((p) => PLACE.exe
 
 /** What can change while the files stay the same, so it is all that a page asks for again. */
 export type Moving = Pick<PullNode, "number" | "headRefOid" | "isDraft" | "mergeable" | "author" | "labels" | "assignees" | "reviewRequests" | "reviews" | "comments" | "commits">;
-export type Live = Pick<QueuePull, "head" | "review" | "state" | "why" | "checks" | "claude" | "labels" | "assigned" | "draft" | "small" | "slow" | "helper" | "since" | "second" | "spoke" | "owners">;
+export type Live = Pick<QueuePull, "head" | "review" | "state" | "why" | "checks" | "claude" | "labels" | "assigned" | "draft" | "small" | "slow" | "helper" | "since" | "second" | "spoke" | "owners" | "cleared">;
 /** Checks and Claude's review usually take under half an hour together. In December 2026 half of the merge trains came within 26 minutes, and the slowest of 60 after 2 hours. */
 const LONG = 3600_000;
 export const TRAINS = 2 * LONG;
@@ -159,7 +159,7 @@ export function standing(pr: Moving, small: boolean, now: Date): Live {
   const slow = state === "train" ? now.getTime() - Date.parse(mark?.createdAt ?? "") > TRAINS : !checks.some((c) => c.result === "wait") && (!passed(checks) || claude === "none" || claude === "reading") && now.getTime() - since > LONG;
   // The second read of site and map code, which is a no as soon as it says anything but yes. A person's Go doesn't need it.
   const again = contexts.find((c) => c.context === "claude-second-read" && c.creator?.login === "github-actions"), second = !!again && again.state !== "SUCCESS" && (again.state !== "PENDING" || UNSURE.test(again.description ?? ""));
-  return { head: pr.headRefOid, review: claudesCheck(contexts)?.targetUrl ?? null, state, why, checks, claude, labels, assigned, draft: pr.isDraft, small: alone, slow, helper: person ? person.author?.login ?? "?" : null, since: Number.isFinite(since) ? since : null, second, spoke, owners: list(pr.assignees).map((a) => a.login) };
+  return { head: pr.headRefOid, review: claudesCheck(contexts)?.targetUrl ?? null, state, why, checks, claude, labels, assigned, draft: pr.isDraft, small: alone, slow, helper: person ? person.author?.login ?? "?" : null, since: Number.isFinite(since) ? since : null, second, spoke, owners: list(pr.assignees).map((a) => a.login), cleared: mark?.state === "SUCCESS" ? { who: mark.creator?.login ?? "?", at: mark.createdAt ?? "" } : null };
 }
 /** One open pull request as the page shows it. `places` are the ones on the map, for their names. */
 export function pullOf(pr: PullNode, live: (id: string) => boolean, places: Listed[] = [], now = new Date()): QueuePull {

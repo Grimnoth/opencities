@@ -4,6 +4,7 @@ import { trianglesOf } from "./engine/heavy.ts";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 import { gunzipSync, gzipSync } from "node:zlib";
+import { blockedRoads } from "./builder/blocked.mjs";
 import { area, inside, METERS, project } from "./builder/geo.mjs";
 import { KINDS as FURNITURE, mayFill, PAINTS } from "./builder/furniture.mjs";
 import { latin, signPlace, signStyle, twoLines } from "./builder/signs.mjs";
@@ -1038,8 +1039,11 @@ export function checkChanges(folder, base, files, author) {
   if (author && !old && ![author, ...OWNERS].some((n) => place.maintainers?.some((m) => m.toLowerCase() === n.toLowerCase()))) bad.push(`place.json: "maintainers" must list ${author}, who opened the pull request, so the contributors page credits them`);
   for (const f of mine) if (/\/(buildings|bridges|businesses|models)\/[^/]+\.json$/.test(f)) { const x = json(f); if (!x) continue; const was = before(base, f); if (citesWiki(x, was)) wiki.push(x.name ?? f); for (const m of checkContribution(x, was, { author, maintainers: place.maintainers })) bad.push(`${f.slice(path.length + 1)}: ${m}`); }
   const cited = wiki.length ? [`Wikipedia or Wikidata is a source for ${wiki.slice(0, 5).join(", ")}${wiki.length > 5 ? ` and ${wiki.length - 5} more` : ""}. That is fine, but if you know a better page, such as the building's own site, link that instead`] : [];
-  if (!mine.some((f) => /\/(place|scene|facts)\.json$/.test(f))) return { bad, look: cited, ideas: [] };
-  const scene = json(join(folder, "scene.json")), list = (kind) => (existsSync(join(folder, kind)) ? readdirSync(join(folder, kind)).filter((f) => f.endsWith(".json")).map((f) => json(join(folder, kind, f))).filter(Boolean) : []);
+  const list = (kind) => (existsSync(join(folder, kind)) ? readdirSync(join(folder, kind)).filter((f) => f.endsWith(".json")).map((f) => json(join(folder, kind, f))).filter(Boolean) : []);
+  const bridges = mine.some((f) => /\/(scene\.json|(bridges|buildings)\/[^/]+\.json)$/.test(f)) ? list("bridges").filter((b) => b.ends?.length === 2) : [], full = mine.some((f) => /\/(place|scene|facts)\.json$/.test(f)), scene = full || bridges.length ? json(join(folder, "scene.json")) : null;
+  const across = bridges.length ? blockedRoads(scene, bridges, place.center, list("buildings")) : [];
+  if (across.length) cited.push(`${across.slice(0, 5).join(", ")}${across.length > 5 ? ` and ${across.length - 5} more` : ""} stand${across.length > 1 ? "" : "s"} across the road of a bridge, so nobody can pass. End it below the road, or leave an opening`);
+  if (!full) return { bad, look: cited, ideas: [] };
   const shaped = new Set([...list("buildings").map((b) => b.id), ...list("models").flatMap((m) => [m.building, ...(m.replaces ?? [])])]);
   try { const { look, ideas } = adviseOn(place, scene, { facts: json(join(folder, "facts.json")) ?? {}, sights: json(join(folder, "sights.json"))?.sights ?? {}, outlines: outlinesOf(scene), shaped }); return { bad, look: [...cited, ...look], ideas }; } catch (e) { return { bad: [...bad, `can't be compared: ${e.message}`], look: cited, ideas: [] }; }
 }

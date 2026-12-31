@@ -9,6 +9,7 @@
 import { existsSync, readdirSync, statSync } from "node:fs";
 import { arch, cpus, release, type } from "node:os";
 import { chromium } from "playwright-core";
+import { newShaders } from "./new-shaders.mjs";
 
 /** What a place may take, as a phone sees it. Times depend on the computer, so these allow for one a little slower than ours. */
 const MOST = { "opens ms": 2000, "longest freeze ms": 200, "shapes MB": 250, "page MB": 150, "data to open MB": 2.5 };
@@ -19,18 +20,6 @@ const source = new URL("../../packages/opencities/src/", import.meta.url), built
 if (/\/\/(localhost|127\.0\.0\.1)\b/.test(site) && existsSync(built)) {
   const newest = Math.max(...readdirSync(source, { recursive: true }).map((f) => statSync(new URL(f, source)).mtimeMs));
   if (newest > statSync(built).mtimeMs) console.warn("⚠ The built engine is older than the source, so this measures the old one. Run `npm run prepare-data -w site` first.");
-}
-/** A computer remembers every shader it has prepared, also for a new browser. This puts a number into each one that nobody used before, without changing what it draws. It notes what kind each shader is when the page makes it: asking the graphics chip later would stop the page until the chip is free, and that wait isn't the site's. */
-function newShaders(n) {
-  const GL = WebGL2RenderingContext.prototype, old = GL.shaderSource, make = GL.createShader, kinds = new WeakMap();
-  GL.createShader = function (kind) { const shader = make.call(this, kind); if (shader) kinds.set(shader, kind); return shader; };
-  window.newShaders = 0;
-  GL.shaderSource = function (shader, code) {
-    const line = kinds.get(shader) === this.FRAGMENT_SHADER ? `if (gl_FragCoord.x < -${n}.0) return;` : `if (gl_VertexID < -${n}) return;`;
-    const next = code.replace(/void\s+main\s*\(\s*(void)?\s*\)\s*\{/, (start) => `${start} ${line}`);
-    if (next !== code) window.newShaders++;
-    return old.call(this, shader, next);
-  };
 }
 // Playwright closes its browser on its way out, also after `npm run review` or `npm run ready` stopped this because it froze.
 process.on("SIGTERM", () => process.exit(1));

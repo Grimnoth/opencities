@@ -9,7 +9,7 @@ import type { Listed } from "./brand.ts";
 import { allPlaces } from "./places.ts";
 import { readQueue } from "./queue.ts";
 
-// What /dev/queue and /dev/metrics show, read on the server and shared by every visitor for a while, so GitHub is asked once per while however many people look.
+// What /dev/approvals-queue, /dev/merge-queue and /dev/metrics show, read on the server and shared by every visitor for a while, so GitHub is asked once per while however many people look.
 // A failed answer isn't kept, so the next visit asks again. Neither page starts a build of the site.
 // Visitors who come while a server is already asking wait for that answer instead of asking again.
 
@@ -23,7 +23,7 @@ export function once<T>(read: () => Promise<T>): () => Promise<T> {
 export const queue = unstable_cache(once(async () => {
   const places = await allPlaces(), ids = new Set(places.map((p) => p.id));
   return readQueue(graph, (id) => ids.has(id), new Date(), places);
-}), ["review-queue-swipe-kinds"], { revalidate: 300 });
+}), ["review-queue-cleared"], { revalidate: 300 });
 
 /** The pulse, kept for an hour. About 10 questions to GitHub's REST answers, at most 36, and it works without a token. */
 export const pulse = unstable_cache(once(() => readPulse(<T,>(path: string) => github<T>(path, { cache: "no-store" })).then((p) => ({ at: new Date().toISOString(), ...p }))), ["dev-pulse"], { revalidate: 3600 });

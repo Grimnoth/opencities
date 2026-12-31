@@ -1,7 +1,7 @@
-import { BATCH, doesOf, type Answer, type No, type Said } from "./decide.ts";
+import { BATCH, doesOf, type Answer, type No, type Said, type Undo } from "./decide.ts";
 import { signing, type Locks } from "./one.ts";
 
-// How /dev/queue sends decisions to /api/decide and hears what became of them. The page's own part is components/submit.tsx.
+// How /dev/approvals-queue sends decisions to /api/decide and hears what became of them. The page's own part is components/submit.tsx.
 
 type Ways = { post?: typeof fetch; locks?: Locks };
 
@@ -14,6 +14,11 @@ export async function ask(body: object, post: typeof fetch = fetch, locks?: Lock
   // Another tab may have renewed the sign-in a moment ago, and then the second try works.
   const twice = async () => { const first = await once(); return first?.status === 401 ? once() : first; };
   return signing(twice, locks);
+}
+/** Takes a Go back or opens a closed one again, and says what became of it. A Go that no answer came for may still land. */
+export async function undo(u: Undo, ways: Ways = {}): Promise<Answer> {
+  const r = await ask({ undo: u }, ways.post, ways.locks);
+  return await r?.json().catch(() => null) ?? { number: u.number, why: r?.status === 401 ? "signin" : u.what === "back" ? "still" : "down" };
 }
 /** Runs one Submit at a time in all tabs, to the end of its answer, so that no two of them send the same decision. Take back never waits for it. */
 export const alone = <T,>(work: () => Promise<T>, locks: Locks | undefined = navigator.locks): Promise<T> => (locks ? locks.request("opencities-submit", work) as Promise<T> : work());

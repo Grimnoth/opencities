@@ -154,7 +154,7 @@ test("when Claude isn't sure, a Go says so in a comment first, as a train asks f
   const h = hub([{ number: 1, claude: ["PENDING", "Claude isn't sure, so a person decides"] }, { number: 2, claude: ["PENDING", "Claude isn't sure, so a person decides"] }]);
   const got = await send(h, [said(1), said(2, "Go", { note: "The sizes are fine." })]);
   assert.deepEqual([got[1].ok, got[2].ok], ["train", "train"]);
-  assert.equal(h.wrote[0], `POST issues/1/comments Clearing ${headOf(1)}: andyszy decided it on the review queue, https://opencities.dev/dev/queue.`);
+  assert.equal(h.wrote[0], `POST issues/1/comments Clearing ${headOf(1)}: andyszy decided it on the approvals queue, https://opencities.dev/dev/approvals-queue.`);
   assert.equal(h.wrote[1], `POST issues/2/comments Clearing ${headOf(2)}: The sizes are fine.`);
   assert.equal(h.train(1), "takes it");
 });
