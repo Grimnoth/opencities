@@ -1,0 +1,57 @@
+name: Deep reader, one test on old pull requests
+# Lets the deep reader read 20 old pull requests with mistakes that we know, started by hand. site/scripts/deep-reader-test.mjs has the list and the limit of $12. See docs/deep-reader.md.
+# It uses the key of Claude's review for this one test. The list is fixed, so nobody can hand it other code, and each part runs only once. Remove this file when the test is over.
+# As in deep-reader.yml, the code of a pull request only runs in a container without network and keys. Keep it that way.
+on:
+  workflow_dispatch:
+    inputs:
+      part:
+        description: The first one alone, to see that it works, or the rest
+        type: choice
+        options: [first, rest]
+        required: true
+permissions: # Nothing to write
+  contents: read
+  pull-requests: read
+  actions: read # Which part has run
+concurrency: deep-reader # One at a time, together with the trial
+jobs:
+  test:
+    if: github.repository == 'william-wei-zhu/opencities' && github.ref == 'refs/heads/main' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/places/
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          docker pull --quiet node:22-bookworm
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm install --prefix "$RUNNER_TEMP/claude" --ignore-scripts --no-audit --no-fund @anthropic-ai/sdk@1.25.0
+          node site/scripts/deep-reader-test.mjs --trees "$PART" "$RUNNER_TEMP/deep"
+        env:
+          PART: ${{ inputs.part }}
+          GH_TOKEN: ${{ github.token }}
+      - id: read
+        run: node site/scripts/deep-reader-test.mjs --read "$PART" "$RUNNER_TEMP/deep"
+        timeout-minutes: 320
+        env:
+          PART: ${{ inputs.part }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ANTHROPIC_SDK: ${{ runner.temp }}/claude/node_modules/@anthropic-ai/sdk/index.mjs
+      # Also after a failure, because it may have cost something, and then this part can't run again
+      - if: ${{ always() && steps.read.outcome != 'skipped' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: deep-reader-test-${{ inputs.part }}
+          path: ${{ runner.temp }}/deep/answers.json
+          retention-days: 90

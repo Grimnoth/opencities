@@ -1,0 +1,53 @@
+{
+  "id": "oberkasseler-bruecke",
+  "name": "Oberkasseler Brücke",
+  "by": "andyszy",
+  "type": "stayed",
+  "facts": {
+    "height": {
+      "value": 103,
+      "source": "https://de.wikipedia.org/wiki/Oberkasseler_Br%C3%BCcke",
+      "checked": "2026-12-30"
+    }
+  },
+  "deck": 11,
+  "width": 30,
+  "cables": [
+    0
+  ],
+  "color": "#d5d8d6",
+  "stays": 4,
+  "cableThickness": 0.4,
+  "mast": {
+    "base": 2.2,
+    "tip": 1.6
+  },
+  "attach": [
+    42,
+    101
+  ],
+  "towers": [
+    {
+      "at": [
+        51.23161,
+        6.7668
+      ],
+      "top": 103
+    }
+  ],
+  "ends": [
+    [
+      51.23159,
+      6.7631
+    ],
+    [
+      51.23163,
+      6.7705
+    ]
+  ],
+  "shapeSources": [
+    "https://de.wikipedia.org/wiki/Oberkasseler_Br%C3%BCcke",
+    "https://www.openstreetmap.org/way/369744128"
+  ],
+  "notes": "Wikipedia gives one mast 103 m high in shallow water off the left bank, in the middle of the road, a main span of 257.75 m and four double cables on each side in a nearly symmetric harp. The mast is placed 262 m from the bridge's western end, by the left bank of the river on the map. The thickness of the steel and the colors are estimated."
+}

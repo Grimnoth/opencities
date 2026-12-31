@@ -71,13 +71,19 @@ function hullOf(name: string) {
     const h = Math.max(v, 0), full = sail ? 0.8 + 0.2 * Math.sqrt(h) - Math.max(-v, 0) * 0.5 : 0.84 + 0.16 * h - Math.max(-v, 0) * 0.3, sharp = 0.35 + 0.65 * h ** 1.4 - Math.max(-v, 0) * 0.4, y = v < 0 ? v * 0.1 : v * deck(u);
     return [k * beam(u) * mix(full, sharp, ease(0.4, 1, u)), y, -0.5 + (sail ? 0.035 * h * (1 - u) : 0) + u * (1 - rake * (1 - v) - (sail ? 0 : 0))];
   };
+  /** How far the side is from the middle at some height, where the hull is `z` along. */
+  const beyond = (z: number, y: number) => {
+    let u = z + 0.5;
+    for (let i = 0; i < 6; i++) u += z - side(u, y / deck(u))[2];
+    return side(u, y / deck(u))[0];
+  };
   /** How far along `u` lies at the deck. */
-  return { wide, deck, beam, side, at: (z: number) => z + 0.5 };
+  return { wide, deck, beam, side, beyond, at: (z: number) => z + 0.5 };
 }
 
 /** A boat 1 m long with its bow at +z and the water at 0. `rig` is only the mast and what hangs on it. `fine` is the boat as seen from a dock, with its rails, ropes and windows. */
 export function boatShape(name: string, rig = false, fine = false) {
-  const s = new Shape(), { wide, deck, beam, side, at } = hullOf(name), sail = name === "sail", open = name === "open";
+  const s = new Shape(), { wide, deck, beam, side, beyond, at } = hullOf(name), sail = name === "sail", open = name === "open";
   if (sail && rig) {
     const top = 1.28, r = fine ? 0.0062 : 0.0075;
     s.tube(MAST, [[0, 0.13, 0.084], [0, top * 0.75, 0.082], [0, top, 0.079]], r, fine ? 8 : 4, r * 0.65);
@@ -126,7 +132,12 @@ export function boatShape(name: string, rig = false, fine = false) {
     for (const k of [-1, 1]) {
       s.tube(sail ? TEAK : STEEL, rail(-0.46, 0.485, 0.002, 14, k, 1), 0.0028, 4);
       for (const z of [-0.42, 0.02, 0.34]) { const y = deck(at(z)) + 0.006, x = k * beam(at(z)) * 0.88; s.block(STEEL, z - 0.011, z + 0.011, y, y + 0.003, 0, 0); s.tube(STEEL, [[x, y, z - 0.011], [x, y + 0.002, z], [x, y, z + 0.011]], 0.0016, 4); }
-      for (const z of open ? [-0.2, 0.15] : [-0.3, -0.05, 0.18]) { const x = k * (beam(at(z)) + 0.012), y = deck(at(z)); s.tube(FENDER, [[x, y - 0.075, z], [x, y - 0.07, z], [x, y - 0.055, z], [x, y - 0.03, z], [x, y - 0.018, z], [x, y - 0.012, z]].map((p, i) => [p[0], p[1], p[2] + 0 * i] as P), 0.0085, 7, 0.0085); s.tube(FENDER, [[x, y - 0.014, z], [k * beam(at(z)) * 0.97, y + 0.012, z]], 0.0009, 3); }
+      for (const z of open ? [-0.25, 0.05] : [-0.32, -0.12, 0.08]) {
+        // They lie against the side, which leans in below the deck.
+        const y = deck(at(z)), r = 0.0085, hang = (down: number): P => [k * (beyond(z, y - down) + r * 0.9), y - down, z];
+        s.tube(FENDER, [0.075, 0.055, 0.03, 0.012].map(hang), r, 7);
+        s.tube(FENDER, [hang(0.014), [k * beam(at(z)), y + 0.003, z], [k * beam(at(z)) * 0.97, y + 0.012, z]], 0.0009, 3);
+      }
     }
     // The anchor on its roller.
     if (!open) { const y = deck(1); s.block(STEEL, 0.44, 0.507, y + 0.003, y + 0.009, 0.007, 0.007); s.tube(STEEL, [[0, y + 0.012, 0.44], [0, y + 0.006, 0.515], [0, y - 0.02, 0.503]], 0.0028, 4); s.block(STEEL, 0.49, 0.512, y - 0.026, y - 0.014, 0.014, 0.004); }

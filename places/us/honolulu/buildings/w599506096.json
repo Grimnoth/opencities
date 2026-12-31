@@ -1,0 +1,144 @@
+{
+ "id": "w599506096",
+ "name": "Nordstrom",
+ "by": "andyszy",
+ "facts": {
+  "height": {
+   "value": 25.9,
+   "source": "https://www.usgs.gov/3d-elevation-program",
+   "checked": "2026-12-30"
+  }
+ },
+ "shapeSources": [
+  "https://www.usgs.gov/3d-elevation-program",
+  "https://www.openstreetmap.org/way/599506096",
+  "https://commons.wikimedia.org/wiki/Category:Ala_Moana_Center"
+ ],
+ "notes": "The department store at the mall's Ewa end. Outlines and heights are from the 2020 laser scan. Colors, and which walls are glass, are estimated from photos. Simple shapes, because parts of the mall were built after 1990.",
+ "sections": [
+  {
+   "outline": [
+    [
+     21.2927358,
+     -157.8461799
+    ],
+    [
+     21.2929826,
+     -157.8467393
+    ],
+    [
+     21.2922597,
+     -157.8471106
+    ],
+    [
+     21.2920129,
+     -157.8465511
+    ]
+   ],
+   "top": 3.5,
+   "wall": "#c4b49c",
+   "windows": "bands",
+   "roofColor": "#c9c6bd"
+  },
+  {
+   "outline": [
+    [
+     21.2927358,
+     -157.8461799
+    ],
+    [
+     21.2929826,
+     -157.8467393
+    ],
+    [
+     21.2922597,
+     -157.8471106
+    ],
+    [
+     21.2920129,
+     -157.8465511
+    ]
+   ],
+   "base": 3.5,
+   "top": 7.9,
+   "wall": "#7e8a8c",
+   "windows": "glass",
+   "roofColor": "#c9c6bd"
+  },
+  {
+   "outline": [
+    [
+     21.2927358,
+     -157.8461799
+    ],
+    [
+     21.2929826,
+     -157.8467393
+    ],
+    [
+     21.2922597,
+     -157.8471106
+    ],
+    [
+     21.2920129,
+     -157.8465511
+    ]
+   ],
+   "base": 7.9,
+   "top": 21.5,
+   "wall": "#e4ded2",
+   "windows": "none",
+   "roofColor": "#c9c6bd"
+  },
+  {
+   "outline": [
+    [
+     21.2925814,
+     -157.8466855
+    ],
+    [
+     21.2925249,
+     -157.8465542
+    ],
+    [
+     21.2928021,
+     -157.8464167
+    ],
+    [
+     21.2928587,
+     -157.846548
+    ]
+   ],
+   "base": 21.5,
+   "top": 25.9,
+   "wall": "#e4ded2",
+   "windows": "none",
+   "roofColor": "#c9c6bd"
+  },
+  {
+   "outline": [
+    [
+     21.2925864,
+     -157.8465131
+    ],
+    [
+     21.2925072,
+     -157.8463293
+    ],
+    [
+     21.2927029,
+     -157.8462323
+    ],
+    [
+     21.2927821,
+     -157.8464161
+    ]
+   ],
+   "base": 21.5,
+   "top": 23.9,
+   "wall": "#e4ded2",
+   "windows": "none",
+   "roofColor": "#c9c6bd"
+  }
+ ]
+}

@@ -167,10 +167,22 @@ export async function newCode(cwd, reviewed, main) {
 /** The same, for one that has to work. */
 export const mustGently = async (cwd, what, ...a) => { const r = await gently(cwd, what, ...a); if (!r.ok) throw new Error(`git ${what} stopped in ${cwd}, maybe so as not to overwrite a file that git ignores. Move it, then run this again.\n${r.out}`); return r.said; };
 
-/** The commit on main that brought in `head`. When main moved after a review, GitHub can name the merge of main into the branch instead, which never deploys. */
-export async function mergeOf(head, main, cwd) {
-  const list = async (...a) => (await must("git", ["rev-list", ...a, main, `^${head}`], { cwd })).split("\n").filter(Boolean), after = new Set(await list("--ancestry-path"));
-  return (await list("--first-parent")).findLast((c) => after.has(c)) ?? null;
+/** The commit on main that brought in `head`, or null. When main moved after a review, GitHub can name the merge of main into the branch instead, which never deploys.
+ *  Main's first line doesn't say it: when somebody else joined main into their own work and pushed that, this merge is on a side line, and a later one on the first line brought in other people's cities too.
+ *  So with `number` it looks for the merge that says so, anywhere on main. Without one, it is the oldest merge that `head` came into from the side. */
+export async function mergeOf(head, main, cwd, number) {
+  const within = async (a, b) => { const { code, out } = await run("git", ["merge-base", "--is-ancestor", a, b], { cwd }); if (code !== 0 && code !== 1) throw new Error(`git can't compare ${a} and ${b}\n${out}`); return code === 0; };
+  /** Whether `m` brought in `c`, which its first parent didn't have. */
+  const brought = async (m, c) => !(await within(c, m.parents[0])) && within(c, m.sha);
+  const merges = (await must("git", ["log", "--merges", "--topo-order", "--reverse", "--ancestry-path", "--format=%H%x09%P%x09%s", main, `^${head}`], { cwd })).split("\n").filter(Boolean)
+    .map((l) => { const [sha, parents, ...title] = l.split("\t"); return { sha, parents: parents.split(" "), title: title.join("\t") }; });
+  const said = number ? merges.filter((m) => new RegExp(`^Merge pull request #${number}(?: from |: )`).test(m.title)) : [];
+  let found;
+  // A title alone isn't enough: the merge has to bring `head` in too. Somebody can merge on their own computer, and then merge that merge into a newer main. The last of them is the one that landed.
+  for (const m of said) if (await brought(m, found ?? head)) found = m.sha;
+  if (found) return found;
+  for (const m of merges) if (await brought(m, head)) return m.sha;
+  return null;
 }
 
 /** The remote that is the main repository, because "origin" is a fork for many people. Both its addresses have to name it, so nothing is ever pushed anywhere else. */
@@ -265,10 +277,27 @@ export function stateOf(answer) {
     deploy: said.find((s) => s === "failure" || s === "error") ?? (said.length && said.every((s) => s === "success") ? "success" : null),
   };
 }
+/** Whether the project's own checks ran on that commit, or still do. Other jobs run there too, such as the one for trains. */
+export const tested = (answer) => (answer?.data?.repository?.object?.statusCheckRollup?.contexts?.nodes ?? []).some((n) => n.__typename === "CheckRun" && n.name === "tests");
+/** Whether a check on that commit failed, also while others still run. */
+export const failed = (answer) => (answer?.data?.repository?.object?.statusCheckRollup?.contexts?.nodes ?? []).some((n) => n.__typename === "CheckRun" && n.status === "COMPLETED" && !/^(success|skipped|neutral)$/i.test(n.conclusion ?? ""));
 /** Asks GitHub once. Null means that it refused, or couldn't be reached. */
 export async function askGitHub(commit, cwd) {
   const [owner, name] = REPO.split("/"), r = await run("gh", ["api", "graphql", "-f", `query=${QUESTION}`, "-f", `owner=${owner}`, "-f", `name=${name}`, "-f", `sha=${commit}`], { cwd });
-  try { return r.ok ? stateOf(JSON.parse(r.said)) : null; } catch { return null; }
+  try { const a = JSON.parse(r.said); return r.ok ? { ...stateOf(a), tested: tested(a), failed: failed(a) } : null; } catch { return null; }
+}
+/** Asks about a merge on main. GitHub only checks the newest commit of a push, so a merge in the middle of a train, or on somebody's side line, never gets checks of its own. Then the first later commit on main that was tested speaks for it, because it has the merge in it, and `from` names it. A failure of the merge's own always counts.
+ * @returns {Promise<{ checks: { name: string, result: string }[] | null, deploy: string | null, tested: boolean, failed: boolean, from?: string } | null>} */
+export async function askMerge(merge, main, cwd, ask = askGitHub) {
+  const own = await ask(merge, cwd);
+  if (!own || own.tested || own.failed) return own;
+  const list = async (...a) => (await must("git", ["rev-list", ...a, main, `^${merge}`], { cwd })).split("\n").filter(Boolean), after = new Set(await list("--ancestry-path"));
+  for (const c of (await list("--first-parent")).filter((c) => after.has(c)).reverse().slice(0, 10)) {
+    const a = await ask(c, cwd);
+    if (!a) return null;
+    if (a.tested) return { ...own, checks: a.checks, from: c };
+  }
+  return own;
 }
 /** Looks every 30 seconds until the checks and the deploy are over, or the time is up. After a refusal it waits a minute, because asking again at once only makes it worse. */
 export function watch(ask, { minutes = 8, sleep = wait, now = Date.now, say = console.log } = {}) {

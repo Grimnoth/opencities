@@ -1,0 +1,210 @@
+{
+  "id": "us/cleveland",
+  "name": "Cleveland",
+  "region": "Ohio",
+  "country": "United States",
+  "names": {
+    "zh": {
+      "name": "克利夫兰",
+      "region": "俄亥俄州"
+    },
+    "es": {
+      "name": "Cleveland",
+      "region": "Ohio"
+    },
+    "fr": {
+      "name": "Cleveland",
+      "region": "Ohio"
+    },
+    "ja": {
+      "name": "クリーヴランド",
+      "region": "オハイオ州"
+    },
+    "de": {
+      "name": "Cleveland",
+      "region": "Ohio"
+    },
+    "pt": {
+      "name": "Cleveland",
+      "region": "Ohio"
+    },
+    "it": {
+      "name": "Cleveland",
+      "region": "Ohio"
+    },
+    "ko": {
+      "name": "클리블랜드",
+      "region": "오하이오"
+    },
+    "hi": {
+      "name": "क्लीवलैंड",
+      "region": "ओहायो"
+    },
+    "pl": {
+      "name": "Cleveland",
+      "region": "Ohio"
+    },
+    "ru": {
+      "name": "Кливленд",
+      "region": "Огайо"
+    },
+    "he": {
+      "name": "קליבלנד",
+      "region": "אוהיו"
+    },
+    "fi": {
+      "name": "Cleveland",
+      "region": "Ohio"
+    },
+    "ar": {
+      "name": "كليفلاند",
+      "region": "أوهايو"
+    },
+    "id": {
+      "name": "Cleveland",
+      "region": "Ohio"
+    },
+    "tr": {
+      "name": "Cleveland",
+      "region": "Ohio"
+    },
+    "vi": {
+      "name": "Cleveland",
+      "region": "Ohio"
+    },
+    "ne": {
+      "name": "Cleveland",
+      "region": "Ohio"
+    },
+    "th": {
+      "name": "คลีฟแลนด์",
+      "region": "รัฐโอไฮโอ"
+    }
+  },
+  "kind": "city",
+  "center": [
+    41.6,
+    -81.5335
+  ],
+  "reach": 15000,
+  "population": 372624,
+  "populationSource": "https://www.wikidata.org/wiki/Q37320",
+  "qualifies": "Cleveland has about 372,624 people.",
+  "osm": "relation/182130",
+  "wikidata": "Q37320",
+  "style": "city",
+  "maintainers": [
+    "tbrecheisen"
+  ],
+  "photos": [
+    1200,
+    1380,
+    15750
+  ],
+  "photoSpots": {
+    "near": [
+      41.501,
+      -81.681
+    ],
+    "mid": [
+      41.62568,
+      -81.36226
+    ]
+  },
+  "counts": {
+    "mapped": 82600,
+    "drawn": 44200,
+    "recorded": 46,
+    "floors": 1988,
+    "guessed": 42166,
+    "sections": 8071,
+    "bridges": 952,
+    "trees": 89204,
+    "mappedTrees": 13296,
+    "joined": 38400,
+    "blocks": 27545,
+    "canopy": 1157520,
+    "measured": 69235,
+    "notMeasured": 1098
+  },
+  "relief": 174,
+  "built": "2026-12-29",
+  "added": "2026-12-29",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "USDA NAIP through USGS",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+      "used": "Aerial photos, and where trees stand in parks"
+    },
+    {
+      "name": "US Geological Survey 3DEP",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "used": "Building heights, ground heights and trees from the 2019 laser scan"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/kirtland-temple.mjs",
+      "used": "Shape of Kirtland Temple"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/kirtland-temple-grounds.mjs",
+      "used": "Shape of Kirtland Temple grounds"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/playhouse-square.mjs",
+      "used": "Shape of B. F. Keith Building"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/terminal-tower.mjs",
+      "used": "Shape of Terminal Tower"
+    }
+  ],
+  "view": {
+    "at": [
+      41.501257,
+      -81.68046
+    ],
+    "facing": 279,
+    "distance": 285,
+    "rise": 0.2
+  },
+  "walk": {
+    "at": [
+      41.500961,
+      -81.680472
+    ],
+    "facing": 333,
+    "rise": -0.18
+  },
+  "landmarks": [
+    {"id":"w367476614","name":"Playhouse Square","wikidata":"Q7203365","also":["w367476616","w367476611","w99653003","w255085689"],"names":{"ja":"クリーブランド・シアター・ディストリクト","de":"Playhouse Square"}},
+    {"id":"w402804027","name":"Kirtland Temple","names":{"zh":"柯特蘭聖殿","es":"Templo de Kirtland","fr":"Kirtland Temple","ja":"カートランド神殿","de":"Kirtland-Tempel","pt":"Templo de Kirtland","pl":"Świątynia Kirtland"}},
+    {"id":"w333475727","name":"Terminal Tower","names":{"zh":"終端塔","es":"Terminal Tower","fr":"Terminal Tower","ja":"ターミナル・タワー","de":"Terminal Tower","it":"Terminal Tower","pl":"Terminal Tower","ru":"Terminal Tower","he":"מגדל טרמינל"}},
+    {"id":"r10703171","name":"Rock & Roll Hall of Fame","names":{"zh":"摇滚名人堂","es":"Salón de la Fama del Rock","fr":"Rock and Roll Hall of Fame","ja":"ロックの殿堂","de":"Rock and Roll Hall of Fame","pt":"Rock and Roll Hall of Fame","it":"Rock and Roll Hall of Fame","ko":"로큰롤 명예의 전당","hi":"रॉक एंड रोल हॉल ऑफ़ फ़ेम","pl":"Rock and Roll Hall of Fame","ru":"Зал славы рок-н-ролла","he":"היכל התהילה של הרוק אנד רול","fi":"Rock and Roll Hall of Fame","ar":"الصالة الفخرية للروك آند رول","id":"Rock and Roll Hall of Fame","tr":"Rock and Roll Hall of Fame","vi":"Đại sảnh Danh vọng Rock and Roll","th":"หอเกียรติยศร็อกแอนด์โรล"}},
+    {"id":"w109114109","name":"Cleveland Museum of Art","names":{"zh":"克利夫兰艺术博物馆","es":"Museo de Arte de Cleveland","fr":"Musée d'Art de Cleveland","ja":"クリーヴランド美術館","de":"Cleveland Museum of Art","pt":"Museu de Arte de Cleveland","it":"Cleveland Museum of Art","ko":"클리블랜드 미술관","pl":"Cleveland Museum of Art","ru":"Художественный музей Кливленда","he":"מוזיאון קליבלנד לאמנות","fi":"Clevelandin taidemuseo","ar":"متحف كليفلاند للفنون","id":"Museum Seni Cleveland","tr":"Cleveland Museum of Art","vi":"Bảo tàng Nghệ thuật Cleveland"}}
+  ],
+  "private": ["w981090400", "w463523573", "w529460505", "w919844688", "w1222060042"],
+  "measured": "2026-12-29",
+  "heights": "Measured by the 2019 laser scan where possible, otherwise from OpenStreetMap or estimated"
+}

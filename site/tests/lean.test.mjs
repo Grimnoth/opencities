@@ -32,12 +32,12 @@ test("a checkout holds what changed, a little of the rest, and every map that ov
   const at = mkdtempSync(join(tmpdir(), "lean-")), git = (...a) => execFileSync("git", ["-c", "user.name=a", "-c", "user.email=a@example.com", ...a], { cwd: at, encoding: "utf8" }).trim();
   try {
     const put = (file, x) => { mkdirSync(dirname(join(at, file)), { recursive: true }); writeFileSync(join(at, file), JSON.stringify(x)); };
-    for (const [id, lat] of [["us/a", 40], ["us/b", 40.02], ["us/c", 50]]) { put(`places/${id}/place.json`, { center: [lat, -75], reach: 2000 }); for (const f of ["scene.json", "facts.json", "models/x.json", "buildings/w1.json"]) put(`places/${id}/${f}`, {}); }
+    for (const [id, lat] of [["us/a", 40], ["us/b", 40.02], ["us/c", 50]]) { put(`places/${id}/place.json`, { center: [lat, -75], reach: 2000 }); for (const f of ["scene.json", "facts.json", "border.json", "models/x.json", "buildings/w1.json"]) put(`places/${id}/${f}`, {}); }
     put("site/a.json", {}); git("init", "-q"); git("add", "-A"); git("commit", "-qm", "1");
     put("places/us/a/models/x.json", { changed: 1 }); git("commit", "-qam", "2");
     const env = join(at, ".git/env"), run = (...a) => { writeFileSync(env, ""); execFileSync("node", [script, ...a], { cwd: at, env: { ...process.env, GITHUB_ENV: env } }); return readFileSync(env, "utf8"); }, here = (f) => existsSync(join(at, f));
     assert.equal(run("places", "HEAD^1", "HEAD"), "NEIGHBORS_OF=us/a\n");
-    for (const f of ["site/a.json", "places/us/a/models/x.json", "places/us/a/scene.json", "places/us/b/scene.json", "places/us/c/place.json", "places/us/c/buildings/w1.json"]) assert.ok(here(f), f);
+    for (const f of ["site/a.json", "places/us/a/models/x.json", "places/us/a/scene.json", "places/us/b/scene.json", "places/us/c/place.json", "places/us/c/border.json", "places/us/c/buildings/w1.json"]) assert.ok(here(f), f);
     for (const f of ["places/us/b/models/x.json", "places/us/b/facts.json", "places/us/c/scene.json"]) assert.ok(!here(f), f);
     assert.equal(run("these", "us/c"), "PREPARE_ONLY=us/c\n");
     assert.ok(here("places/us/c/scene.json") && !here("places/us/a/scene.json"));

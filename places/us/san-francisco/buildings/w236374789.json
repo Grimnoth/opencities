@@ -1,0 +1,36 @@
+{
+  "id": "w236374789",
+  "name": "Center Anchorage",
+  "by": "andyszy",
+  "shapeSources": [
+    "https://npgallery.nps.gov/NRHP/GetAsset/NRHP/00000525_text",
+    "https://www.openstreetmap.org/way/236374789"
+  ],
+  "notes": "One block of bare concrete that holds the cables of both suspension bridges. The outline is OpenStreetMap's. The register says that it rises nearly 300 ft over the water. It is drawn 78 m high, so that the upper road runs over it. The color is estimated.",
+  "sections": [
+    {
+      "outline": [
+        [
+          37.797836,
+          -122.377938
+        ],
+        [
+          37.798312,
+          -122.377432
+        ],
+        [
+          37.798541,
+          -122.377779
+        ],
+        [
+          37.79807,
+          -122.378285
+        ]
+      ],
+      "top": 78,
+      "wall": "#a9a59b",
+      "roof": "flat",
+      "windows": "none"
+    }
+  ]
+}

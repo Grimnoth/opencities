@@ -7,7 +7,7 @@ Helpointa on antaa tekoälysi hoitaa valmistelut. Kopioi kehote osoitteesta [ope
 ## Kuusi periaatettamme
 
 1. **Avoimuus.** Älä lisää mitään laitonta tai yksityistä. Lisää vain sellaista, mitä kaikki saavat käyttää: omaa työtäsi tai avoimesti lisensoituja lähteitä, jotka mainitset. Älä koskaan kopioi Googlen, Applen tai muiden suljettuja karttoja. Jos et ole varma oikeuksista, jätä se pois.
-   - **[Älä koskaan näytä maata](../../AGENTS.md#name-places-without-a-country)** sivustolla: ei nimeä, koodia, lippua eikä rajaa, vain kaupunki ja sen osavaltio tai maakunta.
+   - **[Älä koskaan näytä maata](../../AGENTS.md#name-places-without-a-country)** sivustolla: ei nimeä, koodia, lippua eikä rajaa, vain kaupunki ja sen osavaltio tai maakunta, tai [kaupunki, jonka osa paikka on](../../AGENTS.md#is-it-part-of-a-city).
 2. **Se toimii eikä riko mitään.** Kaikki tarkistukset menevät läpi, kierros toimii ja muut paikat pysyvät ennallaan.
 3. **Nopeus.** Jokainen paikka pysyy [nopeusrajoissamme](../../README.md#keep-every-place-fast), myös puhelimella. Sen ei tarvitse olla mahdollisimman nopea.
 4. **Uskollisuus oikealle paikalle.** Älä näytä mitään selvästi väärää äläkä johda ketään tahallaan harhaan. Pienet virheet eivät haittaa, sillä ne voi korjata myöhemmin.

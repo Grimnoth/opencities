@@ -2,6 +2,8 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { daysTo, flowsOf, groundOf, pulseOf, readPulls } from "../src/lib/metrics.ts";
 import { filesFor, kindOf, landingOf, pullOf, questionFor, readLive, readQueue, shapeQueue, tabOf } from "../src/lib/queue.ts";
+import { kindsOf } from "../scripts/kinds.mjs";
+import { byItself, kindsBy, letsIn, offers } from "../src/lib/rules.ts";
 import { titled } from "../src/lib/titled.ts";
 
 // Answers as GitHub gives them, cut down to what the pages read.
@@ -110,6 +112,13 @@ test("a person is asked only about what nothing else will move", () => {
   assert.equal(tab({ ...SITE, contexts: [done[0], done[1], run("build", null)] }, 9), "auto", "a check that still runs isn't slow: GitHub stops it");
   const none = (hours) => { const n = node({ ...SITE, contexts: [] }); n.commits.nodes[0].commit.committedDate = "2026-05-01T12:00:00Z"; return tabOf(pullOf(n, live, [], at(hours))); };
   assert.deepEqual([none(0.5), none(2)], ["auto", "person"], "checks that never started");
+});
+
+test("a second read leaves one to a person when it says anything but yes", () => {
+  const read = (state, description, login) => pullOf(node({ contexts: [...PASSED, { ...claude(state, description, login), context: "claude-second-read" }] }), live).second;
+  assert.equal(pullOf(node(), live).second, false);
+  assert.deepEqual([read("SUCCESS", "Claude found nothing to stop it"), read("PENDING", "Claude is reading it again"), read("FAILURE", "Claude found something to change", "ana")], [false, false, false], "nor does anybody else's word count");
+  assert.deepEqual([read("FAILURE", "Claude found something to change"), read("ERROR", "Claude couldn't review it, so a person decides"), read("PENDING", "Claude isn't sure, so a person decides")], [true, true, true]);
 });
 
 const mark = (state, login = "andyszy", type = "User") => ({ nodes: [{ commit: { status: { context: { state, creator: { login, __typename: type } } } } }] });
@@ -330,6 +339,18 @@ test("a window is compared with the one before it, with or without pull request 
   assert.equal(flowsOf([], closed, null, 30, now, read).now, null);
   assert.equal(flowsOf([], closed, saved.slice(0, 2), 30, now, read).now, null, "a list that ends before GitHub was asked leaves a gap");
   assert.equal(flowsOf([], closed, saved.slice(0, 2), 1, now, read).now.people, null, "someone could have merged first in that gap");
+});
+
+test("the lists show a newcomer's guide as asking a person, and their translation as landing by itself", () => {
+  const now = (on) => ({ everything: ["ann"], back: [], secondRead: false, rules: { kinds: { words: { on, by: null, at: null } }, first: [], known: [] } });
+  const guide = "BUILDING.md", french = "site/src/i18n/fr.json", one = (login, ...paths) => pullOf(node({ author: { login }, files: { totalCount: paths.length, nodes: paths.map((path) => ({ path, changeType: "MODIFIED" })) } }), live);
+  for (const [who, paths, lands] of [["ana", [guide], false], ["Ann", [guide], true], ["ana", [french], true], ["ana", [french, guide], false], ["Ann", [french, guide], true]]) {
+    const p = one(who, ...paths), said = `${who}: ${paths}`;
+    assert.equal(byItself(p, now(true)), lands, said);
+    assert.deepEqual([letsIn([p], now(false), ["words"]), offers(p, now(false))], lands ? [[1], ["words"]] : [[], null], said);
+    // The same as what a merge train says about it.
+    assert.deepEqual(kindsBy(p, now(true)), kindsOf(paths, { author: who, people: new Map([["ann", "all"]]), live }), said);
+  }
 });
 
 test("the queue says when a maintainer spoke last about the newest commit, until its author answers", () => {

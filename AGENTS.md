@@ -40,7 +40,7 @@ The rest of this file is about adding to OpenCities. If you are building somethi
 
 OpenCities takes no side on which country a place belongs to. The same rule holds for every place, so none is singled out.
 
-- **On the site,** show the city, and its state or province when it has one. Never a country's name, code, flag or border. Use `where` and `fullName` in `site/src/lib/brand.ts`.
+- **On the site,** show the city, and its state or province when it has one. A [part of a city](#is-it-part-of-a-city) shows that city instead, as in "Flatbush, New York", and Explore lists it under that city. Never a country's name, code, flag or border. Use `where` and `fullName` in `site/src/lib/brand.ts`.
 - **In issues and pull request titles,** write "Add Portland, Maine". The contributors page shows those titles.
 - **Behind the scenes** a place still has its country, in its folder and in `country` in `place.json`. Search uses it, so "Japan" finds Tokyo, and so do the builder and the cars, which need the right side of the road.
 - **A page's address is the last part of the folder's name:** `places/us/boston` is at `/boston`, and `/boston/zh` in Chinese. It must be the only one, so a second Portland is `places/us/portland-maine`. `npm run check` says when an address is taken.
@@ -160,7 +160,8 @@ OpenCities takes no side on which country a place belongs to. The same rule hold
 | `site/scripts/maps.mjs` | Sends each place's large files to file storage when opencities.dev is built, and only those that changed. It does nothing unless `MAPS_URL` is set, so forks, local copies and pull requests need no keys. See "Storage and hosting" in [docs/shared-map.md](docs/shared-map.md) |
 | `site/scripts/slim.mjs`, `site/scripts/bring.mjs` | Make the branch `slim`, a copy of `main` without its largest map files, which Vercel builds opencities.dev from, and get those files back from GitHub for a place that changed. `.github/workflows/slim.yml` moves it after every push to `main`. Never push to it by hand. See "Storage and hosting" in [docs/shared-map.md](docs/shared-map.md) |
 | `site/src/lib/github.ts` | Asks GitHub about claims and merged pull requests, for the site. It works without a token. opencities.dev sets `GITHUB_TOKEN`, which only reads public repositories, because GitHub answers few requests without one |
-| `site/src/lib/sign-in.ts`, `site/src/lib/decide.ts` | Sign-in with GitHub, for the few who may merge, and what Submit on `/dev/queue` writes in their name. Off unless `GITHUB_APP_CLIENT_ID` and `GITHUB_APP_SECRET` are set, so forks and local copies need nothing. If you change what a cookie holds or what is written, change the `privacy.sign` lines in every language too. See "Submit on the page" in [docs/decision-cards.md](docs/decision-cards.md) |
+| `site/src/lib/sign-in.ts`, `site/src/lib/decide.ts` | Sign-in with GitHub, for those who may merge, and what Submit on `/dev/queue` writes in their name. Off unless `GITHUB_APP_CLIENT_ID` and `GITHUB_APP_SECRET` are set, so forks and local copies need nothing. If you change what a cookie holds or what is written, change the `privacy.sign` lines in every language too. See "Submit on the page" in [docs/decision-cards.md](docs/decision-cards.md) |
+| `site/scripts/kinds.mjs`, `site/scripts/by-rule.mjs`, `site/src/lib/rule-desk.ts` | Which kinds of pull request land by themselves: the kinds and how a choice is kept, what merge trains ask before they land one, and the page `/dev/queue/rules` where anybody who can write to the repository chooses. Off unless the variable `RULES` is `on`. A new file or folder of the site asks a person until `kinds.mjs` knows it. See "When to ask a person" in [docs/reviewing.md](docs/reviewing.md#when-to-ask-a-person) |
 | `site/src/lib/makers.ts` | Who built each place and whose 3D model each building has, for the city's panel and the building's page. It comes from `by` on each file and `maintainers` in `place.json`, so there is no list to edit |
 | `site/src/lib/merged.ts`, `site/scripts/merged.mjs` | Saves the list of merged pull requests and the files that their certificates need each time the site is built, so the contributors pages and the certificates never wait for GitHub. Only a pull request that merged after the last build is asked for, and its certificate says "ready soon" if GitHub refuses. An empty or broken list is never saved |
 | `site/src/lib/claims.ts` | Reads which places people are building now from the open issues and pull requests, for the search and the list of places |
@@ -181,6 +182,8 @@ OpenCities takes no side on which country a place belongs to. The same rule hold
 
 1. **Never copy or trace anything** from Google Maps, Google Earth, Street View, Apple Maps, Bing Maps, Yelp or Tripadvisor. This includes looking at them to draw a shape.
 2. Good sources are the building's or business's own website, city open data, planning and landmark records, and openly licensed photos such as Wikimedia Commons. Any search tool works. Wikipedia and Wikidata are allowed when you find nothing better. Their footnotes often lead to the better page.
+   - **Photos** may be in the public domain or under CC0, CC BY or CC BY-SA. Name the author, the license and the link of each in `SOURCES.md`. **Data and 3D models** may be under CC BY too: also say what you changed. For those under CC BY-SA, ask first.
+   - **The outside of a temple, church, mosque or other place of worship** is fine, and you don't have to ask anybody. Its inside follows [docs/interiors.md](docs/interiors.md).
 3. Every fact needs the exact page you found it on and the date you looked.
 4. If two good sources disagree, use the more official one and mention it in the pull request.
 5. Never add private phone numbers, reviews, ads or anything about private people. **An address from OpenStreetMap or other open data is fine without a person's name, homes included,** so leave those addresses in. If a home carries the name of the people who live there, take out both, as "Keep private homes out" below says.
@@ -514,6 +517,7 @@ npm run new -- "Kyoto, Japan" --reach 3000
 - `--at` centers the map on a landmark or on `"lat, lon"`. Parks usually need it. South of the equator, join it with an equals sign, as in `--at="-33.861,151.2153"`.
 - **National parks** also get their mountains beyond the edge, waterfalls and the names of peaks. Tapping a name opens its page, like a building's, and `?building=n6256710614` links to it. `places/us/yosemite` is the example, and `BUILDING.md` has what it taught us.
 - **Name a camp or an icefall in a park** with `"named": [{ "id": "n5225912921", "kind": "camp", "name": "Everest Base Camp" }]` in `place.json`, the most important first. `kind` is `camp` or `icefall`, and `id` is its OpenStreetMap node. Then run `npm run sights`, which reads where it is and how high. `places/np/sagarmatha-everest` has six.
+- `--within "New York"` says which city the place is a part of. See [Is it part of a city?](#is-it-part-of-a-city)
 - `--name` sets a shorter name, such as `--name London` when the map says Greater London.
 - `--reach` is the distance in meters from the center to the edge, from 1000 to 15000. Above 6000, a map may draw more buildings. A wide map still draws at most 44200, so give a dense suburb its own map, or a smaller reach.
 - `--near` and `--mid` are for wide maps. Each takes a spot, like `--at`, and puts one of the two sharper photos there instead of at the center.
@@ -541,6 +545,36 @@ npm run new -- "Kyoto, Japan" --reach 3000
 - Improve two or three landmarks before opening the pull request. A simple shape is enough, and a landmark that still has its plain block never holds up a merge.
 - **Every new place must stay within the speed limits** in "Speed" in `BUILDING.md`. With the site running, `npm run speed -- us/portland` measures it. Put the table it prints in the pull request.
 - A place's map, photos and trees can be at most 10 MB, counted after compression. `npm run check` measures it. `street.json`, `furniture.json`, `signs.json`, `postboxes.json`, `gardens.json`, `piers.json`, `stairs.json`, `lifts.json`, `fences.json`, `road-facts.json`, `about.json` and `sights.json` load later or are tiny on the site, so they don't count, but each can be at most 6 MB before compression.
+
+### Is it part of a city?
+
+Boroughs, wards and districts work differently everywhere, so one question decides for every place on Earth. **Read the first sentence of its Wikipedia article. If it says that the place is part of a city, whatever that part is called, it belongs to that city.** Otherwise it stands alone, with its state or province.
+
+| The first sentence says | So |
+| --- | --- |
+| "a neighborhood in the New York City borough of Brooklyn" | Flatbush is part of New York |
+| "a municipal district of Beijing" | Haidian is part of Beijing |
+| "a district of Lima" | Miraflores is part of Lima, also with a mayor of its own |
+| "an unincorporated, census-designated place in southern Montgomery County, Maryland" | Bethesda stands alone |
+| "a city and municipality in the autonomous community of Catalonia" | L'Hospitalet stands alone, though it touches Barcelona |
+
+- **A metro area, a county, a state and a province are not cities,** so a town that is only in one of them stands alone.
+- **"In the city of" counts too,** as for a resort or a quarter that lies in one.
+- **Name the city, never a district in between:** Flatbush is part of New York, not of Brooklyn.
+- **When it is unclear, or sources disagree about which city, it stands alone.** That can change later, and no link breaks.
+- **It still gets a map, an address, a tour, a certificate and a maintainer of its own.** Credit follows whoever built the map, never the city around it.
+
+`npm run new -- "Flatbush, Brooklyn" --within "New York"` writes the answer into `place.json`, and `--within none` says that it stands alone. By hand it is one of these:
+
+```json
+"within": { "city": "New York", "wikidata": "Q60", "source": "https://en.wikipedia.org/wiki/Flatbush", "checked": "2026-12-30" }
+```
+
+```json
+"within": null, "alone": { "source": "https://en.wikipedia.org/wiki/...", "checked": "2026-12-30" }
+```
+
+The city doesn't have to be on the map yet. `npm run check` asks for an answer only when the middle of a place's map lies inside the border of a larger one.
 
 ## List its five landmarks
 
@@ -616,7 +650,7 @@ A change to walls, trees, cars or the ground is also seen from the street. Press
 For a place, `npm run ready -- us/portland` does steps 1, 2 and 5 and tells you what is left.
 
 1. Your branch has the newest `main`, because every pull request follows the newest rules. `npm run check`, `npm run neighbors` and `npm test` all pass.
-2. You measured the load speed. With the site running, run `npm run speed -- us/portland gb/london`, with your place first. Show your person the table it prints, and put it in the pull request. If a place is over a limit, fix that first. GitHub measures only the sizes, so it can't replace this.
+2. You measured the load speed. With the site running, run `npm run speed -- us/portland gb/london`, with your place first. Show your person the table it prints, and put it in the pull request. If a place is over a limit, fix that first. GitHub measures only the sizes, so it can't replace this. For a city that changes no shared code, nobody measures it again: we trust your numbers, so give the ones you got.
 3. You looked at the result on the running site and compared it with your sources. You also reviewed the whole change yourself, as "Review it before anybody else does" in `.agents/skills/submit-pr/SKILL.md` says, and each mistake that you fixed in the code has a test.
 4. The person you are helping has seen it and agrees.
 5. The pull request has a picture and lists the sources. An app-level one says [which KPI it moves](CONTRIBUTING.md#what-happens-to-your-pull-request).

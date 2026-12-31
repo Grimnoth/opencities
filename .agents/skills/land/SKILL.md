@@ -117,7 +117,7 @@ To take it back, run `npm run finish -- 31 --not`.
 ## 5. After the merge
 
 1. From the worktree of step 0, after a new fetch, run `npm run finish -- 31`, without `--train`. On a merged pull request it skips the merge, waits for the deploy, checks the live pages, the certificate and the checks on `main`, thanks the contributor if nobody has, and cleans up.
-2. If it says that the change isn't live yet, the site may still be waiting for the checks on `main`, about 14 minutes. Run it again after that. If it stops for another reason, solve what it says and run it again. Never delete a folder with work in it to make it pass.
+2. If it says that the change isn't live yet, the site may still be waiting for its next release: see "The release branch" in `docs/reviewing.md`. Run it again after that. If it stops for another reason, solve what it says and run it again. Never delete a folder with work in it to make it pass.
 3. Check that the contributor is on https://opencities.dev/contributors.
 4. Report in three lines: what is live, with the link, whether the thank-you is posted, and what is left.
 

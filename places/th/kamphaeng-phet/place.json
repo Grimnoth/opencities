@@ -36,7 +36,7 @@
   "populationSource": "https://www.openstreetmap.org/node/409704578",
   "qualifies": "Kamphaeng Phet has about 30,114 people.",
   "osm": "node/409704578",
-  "wikidata": null,
+  "wikidata": "Q2960445",
   "style": "ayutthaya",
   "maintainers": [
     "MrBigleg"

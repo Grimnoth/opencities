@@ -9,7 +9,7 @@ import { leave } from "@/lib/one";
 // "Sign in" in the header, and the small menu of somebody who is signed in. See lib/sign-in.ts.
 // The page asks /api/auth itself, once, because the server's page is the same for everyone. Where the site has no sign-in, nothing shows.
 
-export type Account = { on: boolean; who: { login: string; id: number; may: boolean } | null };
+export type Account = { on: boolean; who: { login: string; id: number; may: boolean; writes: boolean } | null };
 const NOBODY: Account = { on: false, who: null };
 let now: Account | null = null, asked = false;
 const listeners = new Set<() => void>();

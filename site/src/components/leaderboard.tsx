@@ -5,6 +5,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { type Listed, plain, textOf } from "@/lib/brand";
 import type { Columns } from "@/lib/columns";
 import type { Change } from "@/lib/contributors";
+import { whole } from "@/lib/find";
 import { localeOf, pathOf } from "@/lib/language";
 import { type Leader, matches, onMap, type Ranking, RANKINGS, ranked, type Type, typeOf, TYPES } from "@/lib/leaders";
 import { pagesIn } from "@/lib/paging";
@@ -103,7 +104,7 @@ export function Leaderboard({ changes, leaders, places: listed }: { changes: Cha
   const visit = (user: string) => { history.pushState(null, "", `${location.pathname}${location.search}#${user}`); setWho(user.toLowerCase()); setPage(0); setOpen(null); setGrowing(false); setDay(null); top.current?.scrollIntoView(); };
   const leave = () => { address(tab); setWho(""); setPage(0); setOpen(null); };
   const pick = (r: Row) => { if (r.rank) return visit(r.user); setGrowing(false); setDay(null); setOpen(open === r.key ? null : r.key); };
-  const shown = places.filter((p) => onMap(p.added, day)).length;
+  const shown = whole(places.filter((p) => onMap(p.added, day))).length;
   return (
     <>
       <div className="z-20 min-[900px]:sticky min-[900px]:top-0"><Header /></div>

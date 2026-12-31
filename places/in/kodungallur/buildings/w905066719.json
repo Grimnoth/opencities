@@ -1,0 +1,64 @@
+{
+ "id": "w905066719",
+ "name": "Building at Thiruvanchikulam Temple",
+ "by": "rajivjc",
+ "facts": {},
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/905066719"
+ ],
+ "notes": "Drawn low with tiled roofs, as the houses along the temple's wall look in photos. The usual guess for a building this wide was two floors of glass. Its height is estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     10.2103684,
+     76.206049
+    ],
+    [
+     10.2103684,
+     76.2061202
+    ],
+    [
+     10.2107092,
+     76.2061202
+    ],
+    [
+     10.2107092,
+     76.206049
+    ]
+   ],
+   "top": 6.4,
+   "roof": "gable",
+   "roofHeight": 2.8,
+   "wall": "#e6dcc4",
+   "roofColor": "#a2513a",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     10.210646,
+     76.2061202
+    ],
+    [
+     10.210646,
+     76.2062516
+    ],
+    [
+     10.2107101,
+     76.2062516
+    ],
+    [
+     10.2107101,
+     76.2061202
+    ]
+   ],
+   "top": 6.4,
+   "roof": "gable",
+   "roofHeight": 2.8,
+   "wall": "#e6dcc4",
+   "roofColor": "#a2513a",
+   "windows": "separate"
+  }
+ ]
+}

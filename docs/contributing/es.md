@@ -7,7 +7,7 @@ Lo más fácil es dejar que tu IA lo prepare todo. Copia un prompt de [opencitie
 ## Nuestros seis principios
 
 1. **Apertura.** No añadas nada ilegal ni privado. Añade solo lo que todo el mundo puede usar: tu propio trabajo o fuentes con licencia abierta, citándolas. Nunca copies de Google, Apple u otros mapas cerrados. Si tienes dudas sobre los derechos, no lo incluyas.
-   - **[Nunca muestres un país](../../AGENTS.md#name-places-without-a-country)** en el sitio: ni su nombre, código, bandera o frontera, solo la ciudad y su estado o provincia.
+   - **[Nunca muestres un país](../../AGENTS.md#name-places-without-a-country)** en el sitio: ni su nombre, código, bandera o frontera, solo la ciudad y su estado o provincia, o [la ciudad de la que el lugar forma parte](../../AGENTS.md#is-it-part-of-a-city).
 2. **Funciona y no rompe nada.** Se superan todas las comprobaciones, el recorrido funciona y los demás lugares quedan como están.
 3. **Velocidad.** Cada lugar se mantiene dentro de nuestros [límites de velocidad](../../README.md#keep-every-place-fast), también en el móvil. No hace falta que sea lo más rápido posible.
 4. **Fiel al lugar real.** No muestres nada claramente falso ni engañes a propósito. Los errores pequeños no importan, porque se pueden corregir más adelante.

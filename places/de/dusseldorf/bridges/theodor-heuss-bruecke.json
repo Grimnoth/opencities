@@ -1,0 +1,51 @@
+{
+  "id": "theodor-heuss-bruecke",
+  "name": "Theodor-Heuss-Brücke",
+  "by": "andyszy",
+  "type": "stayed",
+  "deck": 15.1,
+  "width": 19,
+  "towerWidth": 23,
+  "color": "#d5d8d6",
+  "stays": 3,
+  "cableThickness": 0.3,
+  "crossbars": [],
+  "legThickness": 1.1,
+  "attach": [
+    30,
+    55
+  ],
+  "towers": [
+    {
+      "at": [
+        51.2477,
+        6.7605
+      ],
+      "top": 57,
+      "deck": 15.1
+    },
+    {
+      "at": [
+        51.24612,
+        6.75775
+      ],
+      "top": 57,
+      "deck": 11
+    }
+  ],
+  "ends": [
+    [
+      51.24835,
+      6.76164
+    ],
+    [
+      51.24546,
+      6.75661
+    ]
+  ],
+  "shapeSources": [
+    "https://de.wikipedia.org/wiki/Theodor-Heuss-Br%C3%BCcke_(D%C3%BCsseldorf)",
+    "https://www.openstreetmap.org/way/369745779"
+  ],
+  "notes": "Wikipedia gives spans of 108, 260 and 108 m, two pairs of slender steel stems about 44 m high without a bar between them, and three parallel cables. The outline on OpenStreetMap shows where the main bridge starts, 333 m from its eastern end. The stems are counted from the road, whose height is the map's. The thickness of the steel and the colors are estimated."
+}

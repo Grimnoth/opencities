@@ -1,0 +1,57 @@
+{
+  "id": "bay-bridge-west",
+  "name": "San Francisco–Oakland Bay Bridge, first suspension bridge",
+  "by": "andyszy",
+  "type": "suspension",
+  "facts": {
+    "height": {
+      "value": 158,
+      "source": "https://npgallery.nps.gov/NRHP/GetAsset/NRHP/00000525_text",
+      "checked": "2026-12-30"
+    }
+  },
+  "deck": 78,
+  "lowest": 2,
+  "width": 20,
+  "ropes": 9.14,
+  "color": "#8f979c",
+  "legs": 2,
+  "legThickness": 3,
+  "towerWidth": 22,
+  "crossbars": [],
+  "braced": [
+    2,
+    3
+  ],
+  "towers": [
+    {
+      "at": [
+        37.7908,
+        -122.38577
+      ],
+      "top": 144.6
+    },
+    {
+      "at": [
+        37.79569,
+        -122.38052
+      ],
+      "top": 158
+    }
+  ],
+  "ends": [
+    [
+      37.78837,
+      -122.38837
+    ],
+    [
+      37.79811,
+      -122.37792
+    ]
+  ],
+  "shapeSources": [
+    "https://npgallery.nps.gov/NRHP/GetAsset/NRHP/00000525_text",
+    "https://www.openstreetmap.org/way/432712478"
+  ],
+  "notes": "The register gives 612 cable bands on four cables of 4,630 ft, so the ropes stand about 30 ft apart. It gives the outer towers as 44 ft lower than the inner ones. The laser scan has the inner ones at 158 m and shows the same step. Leg width, bracing thickness and color are estimated."
+}

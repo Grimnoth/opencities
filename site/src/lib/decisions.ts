@@ -200,6 +200,8 @@ function sectionOf(p: QueuePull, own: Shown | null, card: Shown | null, over: Ov
   if (own) return GO.test(own.recommendation ?? "") ? "ready" : "decide";
   return p.claude === "pass" && (!card?.claude || card.recommendation === "Go") ? "go" : "decide";
 }
+/** What the files of a pull request say about it. New commits can bring other files, so none of it counts for them until the whole list has been read again. */
+const filesOf = (p: QueuePull, head: string): Pick<QueuePull, "small" | "kinds"> => (p.head === head ? { small: p.small, kinds: p.kinds } : { small: false, kinds: undefined });
 /**
  * What stands in the way of a Go already, as far as the page knows, in the order of `whyNot` in decide.ts, which asks GitHub again at every Submit.
  * `me` is who is signed in and may submit, if anybody, and `full` are the people who may merge everything.
@@ -220,7 +222,7 @@ export function barred(i: Item, me: string | null, full: string[]): No | null {
   return small && owners.length && !owners.some(is) ? { why: "assigned", who: owners.join(", ") } : null;
 }
 /** Whether it conflicts with main. A Go counts all the same. */
-export const clashes = (i: Pick<Item, "why">) => i.why.some((w) => w.k === "conflicts");
+export { conflicts as clashes } from "./queue.ts";
 /** What can go into a note to the author with a tap: what was found, and what the card asks. What Claude couldn't read and what the page adds from GitHub are no news to an author. */
 export const pointsOf = (i: Item): string[] => (i.card ? [...new Set([...i.card.evidence.filter((e) => !i.card!.claude || e.startsWith("Claude found ")), ...i.card.questions])] : []);
 /** The note with that line, or without it when it is there already. A line that no longer fits stays out. */
@@ -246,7 +248,7 @@ export function boardOf(raw: RawPull[], queue: QueuePull[], trusted: string[], a
     if (r && (r.baseRefName !== "main" || (r.state && r.state !== "OPEN") || !SHA.test(r.headRefOid))) continue;
     // The two are read at different moments. Claude's card shows only beside its own commit and the answer of the very review that wrote it, never beside another's.
     const last = r && asked <= at ? r : null, head = last?.headRefOid ?? q.head, comments = r?.comments?.nodes ?? [], own = newestCard(comments, trusted, q.number), written = r && (r.claude !== undefined ? r.claude : claudeCardOf(r)), claude = !own && q.head === head && written?.review === q.review && written?.says === q.claude ? written : null, card = own ?? (claude && { ...claude, evidence: [...claude.evidence, ...wordsOf(comments, trusted)] }) ?? null;
-    const p = { ...q, head, draft: last?.isDraft ?? q.draft }, over = overOf(comments, trusted, q.author);
+    const p = { ...q, ...filesOf(q, head), head, draft: last?.isDraft ?? q.draft }, over = overOf(comments, trusted, q.author);
     items.push({ ...p, ...placed(p, card, over), over, card, pictures: [card?.pictures ?? [], r?.pictures ?? picturesIn(r?.body ?? null)].map((l) => l.filter((x) => ours(x.url, q.author))).find((l) => l.length) ?? [] });
   }
   const at0 = new Map(queue.map((q, n) => [q.number, n])), rank = (i: Item) => TABS.indexOf(i.tab) * 10 + (i.tab === "person" ? SECTIONS.indexOf(i.section) + ORDER.indexOf(i.group) / 10 : 0);
@@ -258,8 +260,13 @@ export type Review = Board & { queue: Omit<Queue, "pulls">; /** Who may merge ev
 /** An item as GitHub says it is now. Its card stays, with a word that it is older when new commits came, but Claude's goes once Claude answered again. */
 export function refreshed(i: Item, l: LiveAnswer["pulls"][number] | undefined): Item {
   if (!l) return i;
-  const { landing: _, closed: __, ...now } = l, p = { ...i, ...now }, card = i.card?.claude && l.head === i.card.sha && (l.review !== i.card.review || l.claude !== i.card.says) ? null : i.card;
+  const { landing: _, closed: __, ...now } = l, p = { ...i, ...now, kinds: filesOf(i, l.head).kinds }, card = i.card?.claude && l.head === i.card.sha && (l.review !== i.card.review || l.claude !== i.card.says) ? null : i.card;
   return { ...p, card, ...placed(p, card, i.over) };
+}
+/** The pull requests as they stand this minute, so that the question before a choice names the right ones. Without an answer, as the page has them. */
+export async function itemsNow(b: Review | null, get: typeof fetch = fetch): Promise<Item[]> {
+  const said = await get("/api/queue").then((r) => (r.ok ? r.json() as Promise<LiveAnswer & { at: string }> : null)).catch(() => null), pulls = b && said && said.at > b.queue.at ? said.pulls : {};
+  return (b?.items ?? []).filter((i) => !pulls[i.number]?.landing && !pulls[i.number]?.closed).map((i) => refreshed(i, pulls[i.number]));
 }
 
 /** A reader's choice and note for one pull request, kept in their browser for the commit and the exact card they saw. `head` was the newest commit then, which can be newer than the card's, `read` is when that page was read from GitHub, and `main` its newest commit of main. */

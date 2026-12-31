@@ -134,5 +134,8 @@
       "url": "https://sites.research.google/gr/open-buildings/temporal/",
       "used": "Heights that nobody recorded"
     }
+  ],
+  "hillsInWater": [
+    { "at": [8.3335, 98.487], "radius": 2200, "why": "OpenStreetMap's coastline leaves out this shore with its mangroves and two limestone hills" }
   ]
 }

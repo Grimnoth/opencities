@@ -35,7 +35,7 @@
   "populationSource": "https://www.openstreetmap.org/node/366477502",
   "qualifies": "Chonburi has about 70,364 people.",
   "osm": "node/366477502",
-  "wikidata": null,
+  "wikidata": "Q138589",
   "style": "bangkok",
   "maintainers": [
     "MrBigleg"

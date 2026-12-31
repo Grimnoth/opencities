@@ -1,0 +1,39 @@
+{
+ "id": "w475691356",
+ "name": "Parish hall of the basilica",
+ "by": "rajivjc",
+ "facts": {},
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/475691356",
+  "https://commons.wikimedia.org/wiki/File:Church_manjumatha.jpg"
+ ],
+ "notes": "A plain block under a long gray roof, as its edge looks in photos of the basilica. Its height and windows are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     10.1678649,
+     76.1826106
+    ],
+    [
+     10.1680014,
+     76.1829502
+    ],
+    [
+     10.1681859,
+     76.1828744
+    ],
+    [
+     10.1680494,
+     76.182534
+    ]
+   ],
+   "top": 8.6,
+   "roof": "gable",
+   "roofHeight": 3,
+   "wall": "#eeeeea",
+   "roofColor": "#8d8a84",
+   "windows": "separate"
+  }
+ ]
+}
