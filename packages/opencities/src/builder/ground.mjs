@@ -349,6 +349,12 @@ export const PHOTOS = {
     read: (box, size) => capePhoto(box, size, satellite(["S2C_MSIL2A_20260114T082311_R121_T34HBH_20260114T115510"], { range: "1000,5000", gamma: 1.6 })),
     source: { name: "Contains modified Copernicus Sentinel data 2026", license: "Copernicus Sentinel data terms (free, full and open)", url: "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice" },
   },
+  // Only around Kelowna, for the dry hills, the orchards and the lake. August 24, 2025 had no clouds.
+  kelowna: {
+    country: "ca", area: [49.78, -119.68, 49.99, -119.31], snowy: true,
+    at: satellite(["S2B_MSIL2A_20250824T185919_R013_T10UGA_20250824T224700", "S2B_MSIL2A_20250824T185919_R013_T11ULR_20250824T224700"], { range: "1000,5000", gamma: 1.6 }),
+    source: { name: "Contains modified Copernicus Sentinel data 2025", license: "Copernicus Sentinel data terms (free, full and open)", url: "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice" },
+  },
   // Only around Bariloche, for the forests and mountains. January 9, 2026 had no clouds, and little snow was left. The curve is brighter than Everest's, because little here is white.
   ar: {
     area: [-41.2, -71.4, -41.07, -71.22],

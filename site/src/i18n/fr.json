@@ -809,6 +809,7 @@
   "dev.decisions.why.unsure": "La relecture automatique l’a laissée à une personne",
   "dev.decisions.stale": "Cette fiche décrit le commit {card}, et la pull request en est maintenant à {head}. Regarde les nouveaux commits avant de décider.",
   "dev.decisions.moved": "Elle a changé depuis que tu l'as regardée. Regarde-la à nouveau, puis choisis.",
+  "dev.decisions.before": "Tu as approuvé une version précédente. <a>Voir ce qui a changé depuis</a>",
   "dev.decisions.nocard": "Pas encore de fiche, donc seulement ce que montre GitHub. Un agent peut en écrire une avec site/scripts/decision-card.mjs.",
   "dev.decisions.nopicture": "Pas d’image.",
   "dev.decisions.risk": "Risque :",

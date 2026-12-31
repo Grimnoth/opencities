@@ -809,6 +809,7 @@
   "dev.decisions.why.unsure": "Automaattinen arvio jätti tämän ihmiselle",
   "dev.decisions.stale": "Tämä kortti kuvaa committia {card}, ja pull request on nyt kohdassa {head}. Katso uudet commitit ennen kuin päätät.",
   "dev.decisions.moved": "Se on muuttunut sen jälkeen, kun katsoit sitä. Katso uudelleen ja valitse sitten.",
+  "dev.decisions.before": "Hyväksyit aiemman version. <a>Katso, mikä on muuttunut sen jälkeen</a>",
   "dev.decisions.nocard": "Ei vielä korttia, joten näkyy vain se, mitä GitHub näyttää. Agentti voi kirjoittaa sellaisen komennolla site/scripts/decision-card.mjs.",
   "dev.decisions.nopicture": "Ei kuvaa.",
   "dev.decisions.risk": "Riski:",

@@ -809,6 +809,7 @@
   "dev.decisions.why.unsure": "Tinjauan otomatis menyerahkannya kepada manusia",
   "dev.decisions.stale": "Kartu ini menjelaskan commit {card}, dan pull request-nya kini di {head}. Lihat commit yang baru sebelum memutuskan.",
   "dev.decisions.moved": "Ini berubah sejak kamu melihatnya. Lihat lagi, lalu pilih.",
+  "dev.decisions.before": "Kamu menyetujui versi sebelumnya. <a>Lihat apa yang berubah sejak itu</a>",
   "dev.decisions.nocard": "Belum ada kartu, jadi hanya yang ditampilkan GitHub. Agen bisa menulisnya dengan site/scripts/decision-card.mjs.",
   "dev.decisions.nopicture": "Tidak ada gambar.",
   "dev.decisions.risk": "Risiko:",

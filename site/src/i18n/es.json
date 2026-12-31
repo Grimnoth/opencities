@@ -809,6 +809,7 @@
   "dev.decisions.why.unsure": "La revisión automática lo dejó a una persona",
   "dev.decisions.stale": "Esta ficha describe el commit {card}, y el pull request ahora está en {head}. Mira los commits nuevos antes de decidir.",
   "dev.decisions.moved": "Ha cambiado desde que lo miraste. Míralo otra vez y elige.",
+  "dev.decisions.before": "Aprobaste una versión anterior. <a>Mira qué cambió desde entonces</a>",
   "dev.decisions.nocard": "Aún no hay ficha, así que solo se ve lo que muestra GitHub. Un agente puede escribir una con site/scripts/decision-card.mjs.",
   "dev.decisions.nopicture": "Sin imagen.",
   "dev.decisions.risk": "Riesgo:",

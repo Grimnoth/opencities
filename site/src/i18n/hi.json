@@ -809,6 +809,7 @@
   "dev.decisions.why.unsure": "स्वचालित समीक्षा ने इसे किसी व्यक्ति पर छोड़ा",
   "dev.decisions.stale": "यह कार्ड commit {card} के बारे में है, और pull request अब {head} पर है। निर्णय लेने से पहले नए commits देखें।",
   "dev.decisions.moved": "आपके देखने के बाद यह बदल गया। फिर से देखें, फिर चुनें।",
+  "dev.decisions.before": "आपने पिछले संस्करण को मंज़ूरी दी थी। <a>देखें कि उसके बाद क्या बदला</a>",
   "dev.decisions.nocard": "अभी कोई कार्ड नहीं है, इसलिए सिर्फ़ वही दिखता है जो GitHub दिखाता है। एजेंट site/scripts/decision-card.mjs से कार्ड लिख सकता है।",
   "dev.decisions.nopicture": "कोई तस्वीर नहीं।",
   "dev.decisions.risk": "जोखिम:",

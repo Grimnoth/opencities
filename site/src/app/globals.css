@@ -41,6 +41,8 @@ h1, h2, .serif { font-family: var(--font-geist-serif-regular), serif; font-weigh
 }
 /* The page waits a moment for its language, so it never flashes English first. */
 html[data-wait] body { visibility: hidden; }
+/* On a page where a sideways swipe chooses, one that misses the card must not go back a page. Chrome reads this from the root alone, and Safari ignores it there. */
+html:has([data-sideways]) { overscroll-behavior-x: none; }
 /* Geist has no Chinese, Japanese, Korean, Hindi, Nepali, Thai, Hebrew or Arabic letters, and its serif has no Russian ones. */
 :root:lang(zh) { --cjk: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", "Noto Sans CJK SC"; --cjk-serif: "Songti SC", "Noto Serif SC", "Noto Serif CJK SC", "SimSun"; }
 :root:lang(ja) { --cjk: "Hiragino Sans", "Yu Gothic", "Meiryo", "Noto Sans JP", "Noto Sans CJK JP"; --cjk-serif: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", "Noto Serif CJK JP"; }
