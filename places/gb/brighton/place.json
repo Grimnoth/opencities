@@ -143,6 +143,12 @@
       "license": "Copernicus Sentinel data terms",
       "url": "https://dataspace.copernicus.eu",
       "used": "Colors of the ground. Contains modified Copernicus Sentinel data 2022 and 2023"
+    },
+    {
+      "name": "Overture Maps Foundation, from OpenStreetMap",
+      "license": "ODbL-1.0",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Which main roads are one-way"
     }
   ],
   "landmarks": [

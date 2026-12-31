@@ -1,0 +1,56 @@
+{
+ "id": "w1387571416",
+ "name": "Ray Phoenix",
+ "by": "gdilla",
+ "shapeSources": [
+  "https://www.wallpaper.com/architecture/residential/ray-phoenix-johnston-marklee-usa",
+  "https://claycorp.com/project/vela-phoenix",
+  "https://www.openstreetmap.org/way/1387571416"
+ ],
+ "notes": "Finished in 2026: a slim tower of 26 floors on a wide base with a garage of four floors, in green metal, as Wallpaper and its builder write. Wikipedia's list gives 89 m without a source, so 83 m is worked out from the floors, and the tower's place and width are estimated. The building is newer than the USGS laser scan of 2020. Windows and colors are typical.",
+ "sections": [
+  {
+   "outline": [
+    [
+     33.4564884,
+     -112.073237
+    ],
+    [
+     33.4564882,
+     -112.0736813
+    ],
+    [
+     33.4556778,
+     -112.073668
+    ],
+    [
+     33.4556747,
+     -112.0732434
+    ]
+   ],
+   "top": 15
+  },
+  {
+   "outline": [
+    [
+     33.4558723,
+     -112.0736167
+    ],
+    [
+     33.4558723,
+     -112.0733016
+    ],
+    [
+     33.4562908,
+     -112.0733016
+    ],
+    [
+     33.4562908,
+     -112.0736167
+    ]
+   ],
+   "base": 15,
+   "top": 83
+  }
+ ]
+}

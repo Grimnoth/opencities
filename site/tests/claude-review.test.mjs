@@ -50,10 +50,10 @@ test("a pull request passes only when each of its parts does", () => {
   assert.equal(together([a("pass"), a("unsure")]).verdict, "unsure");
   assert.equal(together([a("pass"), a("pass")]).verdict, "pass");
 });
-test("docks, solar panels, fences and stairs count as made by a command, but only as a place's own file", () => {
+test("docks, solar panels, fences, stairs and footpaths count as made by a command, but only as a place's own file", () => {
   const file = (filename) => ({ filename, status: "added", changes: 9 });
-  assert.deepEqual(textOf({ title: "T", files: ["piers", "solar", "fences", "stairs"].map((f) => file(`places/a/b/${f}.json`)) }).unread, []);
-  const others = ["site/src/solar.json", "site/src/stairs.json", "places/a/b/buildings/fences.json", "places/a/b/my-piers.json"];
+  assert.deepEqual(textOf({ title: "T", files: ["piers", "solar", "fences", "stairs", "footpaths"].map((f) => file(`places/a/b/${f}.json`)) }).unread, []);
+  const others = ["site/src/solar.json", "site/src/stairs.json", "site/src/footpaths.json", "places/a/b/buildings/fences.json", "places/a/b/my-piers.json"];
   assert.deepEqual(textOf({ title: "T", files: others.map(file) }).unread, others);
 });
 test("the map files of a city's second map count as made by a command, and nothing else in examples", () => {

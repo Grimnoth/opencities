@@ -1,0 +1,13 @@
+{
+  "id": "w560609939",
+  "name": "Horizons 101 Tower 2",
+  "by": "gdilla",
+  "facts": {
+    "height": {
+      "value": 157,
+      "source": "https://www.skyscrapercenter.com/city/cebu/buildings",
+      "checked": "2026-12-28"
+    }
+  },
+  "notes": "OpenStreetMap and Wikipedia say 167 m. The Skyscraper Center is used instead."
+}

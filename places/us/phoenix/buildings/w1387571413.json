@@ -1,0 +1,38 @@
+{
+ "id": "w1387571413",
+ "name": "Moontower Phoenix",
+ "by": "gdilla",
+ "shapeSources": [
+  "https://dtphx.org/development/moontower",
+  "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+  "https://www.openstreetmap.org/way/1387571413"
+ ],
+ "notes": "A plain block on the map's outline. The height is an estimate: 24 floors at 3.45 m, as in PALMtower and Adeline nearby. The building is newer than the USGS laser scan of 2020. Windows and colors are typical.",
+ "sections": [
+  {
+   "outline": [
+    [
+     33.4568339,
+     -112.0698624
+    ],
+    [
+     33.456835,
+     -112.0696183
+    ],
+    [
+     33.4568341,
+     -112.0693954
+    ],
+    [
+     33.4573708,
+     -112.0693924
+    ],
+    [
+     33.4573663,
+     -112.0698666
+    ]
+   ],
+   "top": 83
+  }
+ ]
+}

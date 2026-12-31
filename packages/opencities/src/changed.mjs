@@ -31,12 +31,15 @@ const isWiki = (url) => WIKI.test(quiet(() => new URL(url).hostname) ?? "");
 /** Whether a file newly cites Wikipedia or Wikidata. That is allowed, and a better page is welcome. */
 export const citesWiki = (x, old) => { const had = new Set([old?.source, ...(old?.shapeSources ?? []), ...Object.values(old?.facts ?? {}).map((f) => f?.source)]); return [x.source, ...(x.shapeSources ?? []), ...Object.values(x.facts ?? {}).map((f) => f?.source)].some((s) => isWiki(s) && !had.has(s)); };
 
+/** Whose GitHub repository a 3D model comes from. Someone else may import it, and the maker still gets the credit. */
+const makerOf = (x) => (x.faces && /^https:\/\/github\.com\/([^/]+)\/[^/]+/i.exec(x.source ?? "")?.[1]) || null;
+
 /** What is wrong with one contributed file, compared with how it was. */
 export function checkContribution(x, old, { author, maintainers = [] } = {}) {
   const bad = [], fresh = (get) => get(x) !== undefined && JSON.stringify(get(x)) !== JSON.stringify(old ? get(old) : undefined);
   const added = Object.keys(x.facts ?? {}).filter((k) => fresh((b) => b.facts?.[k])), extra = added.filter((k) => k !== "height" && !(typeof x.facts[k]?.corrects === "string" && x.facts[k].corrects.trim()));
   if (extra.length) bad.push(`please remove ${extra.join(", ")}. The site looks facts up by itself, so you only need to give the height. If the site shows a wrong one, keep yours and add "corrects": "what the site said"`);
-  if (author && !old && ![author, ...maintainers, ...OWNERS].some((n) => n.toLowerCase() === x.by?.toLowerCase())) bad.push(`"by" is ${x.by}, but ${author} opened the pull request. Use your GitHub username, or list both people in "maintainers" in place.json`);
+  if (author && !old && ![author, ...maintainers, ...OWNERS, makerOf(x)].some((n) => n?.toLowerCase() === x.by?.toLowerCase())) bad.push(`"by" is ${x.by}, but ${author} opened the pull request. Use your GitHub username, or list both people in "maintainers" in place.json. For a 3D model that you imported, use the owner of the repository in "source"`);
   return bad;
 }
 

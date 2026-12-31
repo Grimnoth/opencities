@@ -10,7 +10,7 @@ import { T, useText } from "@/components/text";
 import { alone } from "@/lib/ask";
 import { REPO } from "@/lib/brand";
 import { aged, closedSince, doesOf, goOf, isSent, saidOf, withoutGo, type Answer, type No } from "@/lib/decide";
-import { answers, barred, cardKeyOf, clashes, copied, glanceOf, keptOf, optionsOf, PLAIN, pointsOf, refreshed, restore, SECTIONS, shaOf, withPoint, type Choice, type Item, type Review } from "@/lib/decisions";
+import { answers, barred, cardKeyOf, clashes, backOf, copied, frontOf, glanceOf, keptOf, optionsOf, PLAIN, pointsOf, refreshed, restore, SECTIONS, shaOf, withPoint, type Choice, type Item, type Review } from "@/lib/decisions";
 import { addressIn, type Key } from "@/lib/language";
 import { GITHUB } from "@/lib/logos";
 import { type LiveAnswer, type Merged, type Tab, TABS, type Why } from "@/lib/queue";
@@ -141,6 +141,21 @@ const useMine = (i: Item) => { const login = useAccount()?.who?.login; return !!
 const toAuthor = (choice = "") => ["not yet", "no"].includes(doesOf(choice) ?? "");
 /** The note that goes with a new choice. Not yet and No start with the card's own draft to the author, which goes again with a Go, unless somebody has changed it. */
 const noteFor = (i: Item, choice: string, note: string) => (toAuthor(choice) ? (note.trim() ? note : i.card?.draft ?? "") : note === i.card?.draft ? "" : note);
+/** What somebody has to answer first, with what the answer hangs on: the question on the front of a card, and all of them at the top of an open one. */
+function Question({ i, all }: { i: Item; all?: boolean }) {
+  const f = frontOf(i);
+  return f && (
+    <div className="grid gap-1.5">
+      {f.asks && (all ? i.card!.questions : [f.asks]).map((q, n) => <p key={n} className="text-xl leading-snug font-semibold" dir="auto">{q}{!all && f.of > 1 && <span className="text-base font-normal text-muted" dir="ltr"> 1/{f.of}</span>}</p>)}
+      {f.fact && <p className={f.asks ? "text-base" : "text-xl leading-snug font-semibold"} dir="auto">{f.fact}</p>}
+    </div>
+  );
+}
+/** What the card would do, in one word, for the front of it. */
+function Suggests({ i }: { i: Item }) {
+  const c = i.card;
+  return c?.recommendation ? <span className="text-ink"><span className="font-normal text-muted"><T k={c.claude ? "dev.decisions.suggests" : "dev.decisions.recommendation"} /></span> <Label o={c.recommendation} /></span> : null;
+}
 /** Everything a decision needs: what the card says, its pictures, and the choices. `next` is called after a choice by hand that needs nothing more, and `brief` leaves out all but the choices. */
 function Body({ i, c, set, now, rulesAllowed, rule, setRule, no, next, brief }: Rulable & { i: Item; c: Choice | undefined; set: (c: Choice) => void; no?: No | null; next?: () => void; brief?: boolean }) {
   const { t } = useText(), may = !!useAccount()?.who?.may, card = i.card, sha = shaOf(i), key = cardKeyOf(i), options = optionsOf(i), chosen = answers(c, i) ? c : undefined, view = `${sha} ${key}`, [saw, setSaw] = useState(view);
@@ -161,6 +176,7 @@ function Body({ i, c, set, now, rulesAllowed, rule, setRule, no, next, brief }: 
       {((c?.choice && !chosen) || saw !== view) && <p role="status" className="rounded-lg border border-unsure p-3 text-base">{t(saw === view && c?.card === "old" ? "dev.cannot.old" : "dev.decisions.moved")}</p>}
       {!brief && <>
       {card?.claude && <p className="rounded-lg border border-line p-3 text-base text-muted"><T k="dev.decisions.claude" values={{ take: t("dev.decisions.take") }} /></p>}
+      <Question i={i} all />
       {card ? <p dir="auto">{card.summary}</p> : <p className="text-base text-muted"><T k="dev.decisions.nocard" /></p>}
       {i.pictures.length > 0 ? (
         <div className={`grid gap-3 ${i.pictures.length >= 3 ? "sm:grid-cols-3" : i.pictures.length === 2 ? "sm:grid-cols-2" : ""}`}>
@@ -175,12 +191,6 @@ function Body({ i, c, set, now, rulesAllowed, rule, setRule, no, next, brief }: 
       {card && card.evidence.length > 0 && <ul className="list-disc ps-5 text-base">{card.evidence.map((e, n) => <li key={n} dir="auto">{e}</li>)}</ul>}
       {card?.risk && <p className="text-base"><b><T k="dev.decisions.risk" /></b> <span dir="auto">{card.risk}</span></p>}
       {card?.first && <First says={card.first} />}
-      {card && card.questions.length > 0 && (
-        <div className="grid gap-1.5 text-base">
-          <p className="font-bold"><T k="dev.decisions.questions" /></p>
-          <ul className="list-disc ps-5">{card.questions.map((q, n) => <li key={n} dir="auto">{q}</li>)}</ul>
-        </div>
-      )}
       {(card?.recommendation || card?.why) && <p className={`text-base ${card.claude ? "" : "text-good"}`}><b><T k={card.claude ? "dev.decisions.suggests" : "dev.decisions.recommendation"} /></b> <span dir="auto">{[card.recommendation, card.why].filter(Boolean).join(". ")}</span></p>}
       {card?.draft && (
         <details className="text-base">
@@ -502,7 +512,7 @@ export function ReviewQueue({ b }: { b: Review }) {
   const box = "rounded-xl border border-line bg-surface px-5 py-2", itself = landed.filter((m) => m.how === "itself"), asked = landed.filter((m) => m.how !== "itself"), listed = how === "itself" ? itself : how === "asked" ? asked : landed;
   const swipes = {
     order: deck, find: (n: number) => items.find((i) => i.number === n), choices, can: (i: Item) => (no(i) ? "no" as const : goOf(i) ? "yes" as const : "which" as const), set: mark, back,
-    line: (i: Item) => { const x = no(i); return x ? <><Spot tone="unsure" /> <NoGo no={x} /></> : <Line i={i} now={rulesNow} />; }, word: (i: Item) => <Voice i={i} />, mark: (i: Item) => (decided(i) ? <Chosen o={choices[i.number].choice} /> : null),
+    line: (i: Item) => { const x = no(i); return x ? <><Spot tone="unsure" /> <NoGo no={x} /></> : frontOf(i) ? null : <Line i={i} now={rulesNow} />; }, word: (i: Item) => (frontOf(i) && i.card?.recommendation ? <Suggests i={i} /> : <Voice i={i} />), asks: (i: Item) => (frontOf(i) ? <Question i={i} /> : null), tells: (i: Item) => (may ? backOf(i) : null), mark: (i: Item) => (decided(i) ? <Chosen o={choices[i.number].choice} /> : null),
     sheet: (i: Item, all: boolean, next: () => void) => <>{all && <><Facts i={i} at={at} /><Why i={i} now={rulesNow} /></>}<Body {...oneProps(i)} no={no(i)} next={next} brief={!all} />{all && <p><a className={LINK} href={`${REPO}/pull/${i.number}`} target="_blank" rel="noopener noreferrer">{t("dev.submit.see")}</a></p>}</>,
   };
   return (
@@ -517,7 +527,7 @@ export function ReviewQueue({ b }: { b: Review }) {
         send={main === "submit" ? <button type="button" className={`min-h-14 w-full text-lg ${MAIN}`} disabled={!ready || sending} onClick={() => { stop(); ask(); }}>{count("dev.submit", ready)}</button> : main === "signin" ? <SignIn className={`flex min-h-14 items-center justify-center text-lg no-underline ${MAIN}`}>{t("dev.submit.signin")}</SignIn> : null} />
         : wide && tab === "person" && deck.length > 0 && (
           <div className="mx-[calc(50%-50vw)] overflow-x-clip px-[max(2rem,calc(50vw-44rem))]">
-            <Swipe key={filter} {...swipes} send={null} close={() => {}} wide={{ line: (i) => { const words = i.card?.questions[0] || (i.pictures.length ? i.card?.summary : ""); return !no(i) && words ? <span className="line-clamp-6" dir="auto">{words}</span> : swipes.line(i); }, about: (i) => <Facts i={i} at={at} />, says: (i) => <Says i={i} /> }} />
+            <Swipe key={filter} {...swipes} send={null} close={() => {}} wide={{ line: (i) => { const words = i.pictures.length ? i.card?.summary : ""; return !no(i) && words ? <span className="line-clamp-6" dir="auto">{words}</span> : swipes.line(i); }, about: (i) => <Facts i={i} at={at} />, says: (i) => <Says i={i} /> }} />
           </div>
         )}
       <div className="flex flex-wrap items-center justify-between gap-x-5 gap-y-2 text-[15px] text-muted">

@@ -1,0 +1,63 @@
+3d city three.js license:mit
+3d city openstreetmap three.js
+city 3d model glb landmark
+landmark 3d model blender building real
+procedural landmark three.js
+famous buildings three.js
+3d map of city blender glb MIT
+photorealistic city three.js real city
+digital twin city three.js buildings glb
+topic:3d-city
+topic:digital-twin topic:threejs
+topic:3d-buildings
+topic:city topic:threejs
+topic:landmark topic:threejs
+topic:architecture topic:glb
+三维 城市 three.js
+智慧城市 three.js 建筑 模型
+3D 도시 three.js
+3D 都市 three.js 建物
+ciudad 3d three.js
+cidade 3d three.js
+ville 3d three.js
+stadt 3d three.js
+walk around city three.js real openstreetmap
+jetpack city three.js
+fly over city three.js landmarks
+3d walking tour city three.js
+interactive 3d city landmarks react-three-fiber
+real buildings blender three.js campus 3d
+campus 3d map three.js
+university campus 3d model blender
+temple 3d model three.js
+mosque 3d three.js
+cathedral 3d model
+castle 3d model glb
+stadium 3d model three.js
+Taj Mahal three.js
+Eiffel Tower three.js
+Colosseum three.js 3d
+skyline three.js real
+manhattan three.js 3d
+tokyo three.js 3d city
+istanbul 3d three.js
+singapore 3d three.js
+topic:openstreetmap topic:threejs
+topic:landmarks topic:3d
+topic:3d-models topic:architecture
+city built with claude code three.js 3d real
+topic:3d-models city
+buildings glb real city game
+gta my city three.js real openstreetmap
+flight simulator real city three.js landmarks MIT
+driving game real city three.js osm
+bangkok OR delhi OR lagos 3d three.js
+new york city 3d buildings hand modeled
+minecraft real city voxel three.js
+opencities in:name,description
+world landmarks 3d models
+monument 3d three.js
+topic:gltf topic:buildings
+топ 3D город three.js
+kota 3d three.js
+şehir 3d three.js

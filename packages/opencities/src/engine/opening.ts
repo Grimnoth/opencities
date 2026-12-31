@@ -1,4 +1,5 @@
 import { flatten, type Place } from "./data.ts";
+import { fileOf } from "./pack.ts";
 import { turnOf } from "./squares.ts";
 
 /** Where the camera starts: the place's own opening view. */
@@ -20,5 +21,5 @@ export function firstFiles(place: Place, base: string): { folder: string; at: st
   const from = eyeOf(homeOf(place), ...NARROW);
   const seen = plan.spots.map((s) => [turnOf(s, from), s] as const).filter(([turn]) => turn < 0).sort((a, b) => a[0] - b[0]);
   const folder = `${base}/${place.id}`;
-  return { folder, at: `${place.files ?? folder}/squares/${plan.made}`, names: [plan.packed ? "base-packed" : "base", ...seen.map(([, s]) => (s.packed ? `${s.key}-packed` : s.key))] };
+  return { folder, at: `${place.files ?? folder}/squares/${plan.made}`, names: [plan.packed ? "base-packed" : "base", ...seen.map(([, s]) => fileOf(s))] };
 }

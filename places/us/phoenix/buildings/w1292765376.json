@@ -1,0 +1,41 @@
+{
+ "id": "w1292765376",
+ "name": "ALCAL Specialty Contracting Phoenix",
+ "by": "gdilla",
+ "shapeSources": [
+  "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+  "https://www.openstreetmap.org/way/1292765376"
+ ],
+ "notes": "The USGS laser scan of 2020 saw an empty lot here, and the map got this building after it. Its height is only typical for a building of this size.",
+ "sections": [
+  {
+   "outline": [
+    [
+     33.4074556,
+     -112.054741
+    ],
+    [
+     33.4074557,
+     -112.0544932
+    ],
+    [
+     33.4072219,
+     -112.054493
+    ],
+    [
+     33.407222,
+     -112.0544285
+    ],
+    [
+     33.406956,
+     -112.0544283
+    ],
+    [
+     33.4069558,
+     -112.0547407
+    ]
+   ],
+   "top": 11.5
+  }
+ ]
+}

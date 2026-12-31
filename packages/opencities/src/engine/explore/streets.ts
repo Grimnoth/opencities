@@ -86,7 +86,7 @@ export function streetsOf(scene: THREE.Scene, roads: Road[], green: number[][], 
   let sidewalks: Map<Road, Sidewalk> | undefined;
   const freeways = new Map(walks.map(([i, left, right]) => [roads[i], { left: !!left, right: !!right }]));
   const beside = (road: Road): Sidewalk | undefined => sidesOf(road[0], sidewalks?.get(road) ?? freeways.get(road));
-  let cobbled: Set<Road> | undefined;
+  let cobbled: Set<Road> | undefined, walked: ((road: Road) => boolean) | undefined;
   // Where the paving on the screen was laid around, and the next one while it is being laid. After a change of the streets it is laid again.
   let cx = Infinity, cz = Infinity, next: { x: number; z: number; work: Generator<void, void> } | undefined, changed = false, mirrored: Solid[] | undefined;
   const again = () => { changed = true; next = undefined; };
@@ -126,7 +126,7 @@ export function streetsOf(scene: THREE.Scene, roads: Road[], green: number[][], 
     const center=vec(cx,-cz)
     // A single broad pass keeps each original road object for junction keys.
     const close = (line: Road) => nearRoad(line, cx, cz, REACH);
-    const local=roads.filter(close), { boxes, middles } = junctions(cx, cz);
+    const local=roads.filter((r) => close(r) && !walked?.(r)), { boxes, middles } = junctions(cx, cz);
     // On the quays, long stretches of the two carriageways run side by side
     // at different heights. Stop the paving at the next roadway on each side.
     // This index is just for the streets being drawn, in their original order.
@@ -517,6 +517,8 @@ export function streetsOf(scene: THREE.Scene, roads: Road[], green: number[][], 
       return top;
     },
     materials: () => layers.map((m) => m.material),
+    /** Leaves out the streets that are only for walking, where the footpaths draw their paving. Otherwise a plaza would get asphalt and curbs. */
+    walking(is: (road: Road) => boolean) { walked = is; again(); },
     sidewalks(read: (i: number) => Sidewalk | undefined) {
       sidewalks = new Map();
       for (const [i, road] of roads.entries()) {

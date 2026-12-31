@@ -34,7 +34,7 @@ The order matters: when two of them pull against each other, the higher one wins
 - [ ] Nothing is copied or traced from Google, Apple, Bing, Yelp or Tripadvisor
 - [ ] No business names or logos on buildings, except where the signs themselves are the landmark, as "No ads or logos" in [STYLE.md](../STYLE.md) says
 - [ ] A model with a real copyright doubt is a simple shape. See "Copyright and names" below
-- [ ] The credit matches the author of the pull request: their GitHub username is in `by`, and in `maintainers` for a new place
+- [ ] The credit matches the author of the pull request: their GitHub username is in `by`, and in `maintainers` for a new place. For a 3D model imported from another project, `by` is the owner of the repository in `source`
 - [ ] The site [never shows a country](../AGENTS.md#name-places-without-a-country): no name, code, flag or border, only the city and its state or province, or the city that it is part of
 - [ ] A place that is [part of a city](../AGENTS.md#is-it-part-of-a-city) says so in `within`. On a borderline case, decide by the rule there. If it stays unclear, the place stands alone
 

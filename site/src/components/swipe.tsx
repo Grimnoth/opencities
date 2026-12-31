@@ -19,39 +19,53 @@ const STILL = 140;
 /** An arrow that says which way to swipe. It is a button too, for whoever can't swipe, but it doesn't look like one. */
 function Way({ right, calls, off, does, children }: { right: boolean; /** It moves a little, to show what to do. */ calls: boolean; off: boolean; does: () => void; children: ReactNode }) {
   return (
-    <button type="button" disabled={off} onClick={does} className={`flex min-h-14 cursor-pointer items-center gap-3 px-2 text-xl font-semibold disabled:cursor-default disabled:opacity-35 ${right ? "justify-end text-good" : "text-muted"}`}>
+    <button type="button" disabled={off} onClick={does} className={`flex min-h-14 cursor-pointer items-center gap-2 px-1 text-xl whitespace-nowrap font-semibold disabled:cursor-default disabled:opacity-35 ${right ? "justify-end text-good" : "text-muted"}`}>
       {right && children}
       <span data-way={right ? "go" : "skip"} aria-hidden="true" className={right ? "" : "order-first -scale-x-100"}>
-        <svg width="56" height="28" viewBox="0 0 56 28" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" className={calls && !off ? "motion-safe:animate-[way_1.1s_ease-in-out_3]" : ""}><path d="M3 14h49M41 3l11 11-11 11" /></svg>
+        <svg width="38" height="28" viewBox="0 0 38 28" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" className={calls && !off ? "motion-safe:animate-[way_1.1s_ease-in-out_3]" : ""}><path d="M3 14h31M23 3l11 11-11 11" /></svg>
       </span>
       {!right && children}
     </button>
   );
 }
 
-type Shows = { i: Item; line: ReactNode; word: ReactNode; mark: ReactNode; moved: boolean };
-function Face({ i, line, word, mark, moved }: Shows) {
+/** Sends one back to its author with the note that is on the button, as the card suggests. */
+type Back = { note: string; short: string; does: () => void } | null;
+type Shows = { i: Item; back: Back; /** The question that has to be answered first. It takes the place of the line, and the picture gets smaller for it. */ asks: ReactNode; line: ReactNode; word: ReactNode; mark: ReactNode; moved: boolean };
+/** One press accepts it, or opens the note when the card has none. It shows what the author will read, most of it on a phone and all of it on a computer. */
+function Accept({ back, off, wide }: { back: NonNullable<Back>; off: boolean; wide?: boolean }) {
+  return (
+    <button type="button" data-back disabled={off} aria-keyshortcuts={wide ? "n" : undefined} onClick={back.does} className="grid w-full cursor-pointer gap-1 rounded-xl border border-line bg-page px-4 py-3 text-start hover:border-link disabled:cursor-default disabled:opacity-40">
+      <span className="flex items-center justify-between gap-2 text-lg font-semibold text-link"><T k="dev.decisions.choice.notyet" />{wide ? <Key k="N" /> : <span aria-hidden="true">↩</span>}</span>
+      {back.note && <span className={`text-[15px] leading-snug text-muted ${wide ? "" : "line-clamp-3"}`} dir="auto">{wide ? back.note : back.short}</span>}
+    </button>
+  );
+}
+function Face({ i, back, asks, line, word, mark, moved }: Shows) {
   const { t } = useText(), picture = i.pictures[0], [broken, setBroken] = useState(false);
   return (
     <>
-      {picture && !broken ? <img src={picture.url} alt="" draggable={false} referrerPolicy="no-referrer" onError={() => setBroken(true)} className="pointer-events-none block h-full min-h-0 w-full object-cover" /> : <span aria-hidden="true" className="grid place-items-center bg-line/40 text-2xl text-muted">{t(`dev.kind.${i.kind}`)}</span>}
+      {picture && !broken ? <img src={picture.url} alt="" draggable={false} referrerPolicy="no-referrer" onError={() => setBroken(true)} className="pointer-events-none block h-full min-h-0 w-full object-cover" /> : asks && i.card ? <div className="grid min-h-0 content-center overflow-hidden bg-line/25 px-5 py-3"><p className="line-clamp-6 text-base text-muted" dir="auto">{i.card.summary}</p></div> : <span aria-hidden="true" className="grid place-items-center bg-line/40 text-2xl text-muted">{t(`dev.kind.${i.kind}`)}</span>}
+      {/* Without a picture, what it changes takes that place when there is a question below. */}
       {/* It can scroll, so it needs the touch rule of its card too, or a swipe that starts on the words does nothing. */}
-      <div className="flex max-h-full flex-col gap-1.5 touch-pan-y overflow-y-auto p-5 *:shrink-0">
-        <h2 className="line-clamp-3 pb-0.5 text-[1.75rem] leading-[1.15]" dir="auto">{i.title || t(`dev.kind.${i.kind}`)}</h2>
-        <p className="line-clamp-3 text-lg" dir="auto">{line}</p>
-        <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-base font-medium">{word}{mark}</p>
+      <div className={`flex max-h-full flex-col touch-pan-y overflow-y-auto p-5 *:shrink-0 ${asks ? "gap-3" : "gap-1.5"}`}>
+        <h2 className={`pb-0.5 ${asks ? "line-clamp-2 text-[1.375rem] leading-tight" : "line-clamp-3 text-[1.75rem] leading-[1.15]"}`} dir="auto">{i.title || t(`dev.kind.${i.kind}`)}</h2>
+        {asks}
+        {line && <p className="line-clamp-3 text-lg" dir="auto">{line}</p>}
+        {back ? <Accept back={back} off={moved} /> : <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-base font-medium">{word}{mark}</p>}
         {moved && <p role="status" className="rounded-lg border border-unsure px-3 py-2 text-base">{t("dev.decisions.moved")}</p>}
       </div>
     </>
   );
 }
 
+const Key = ({ k }: { k: string }) => <kbd aria-hidden="true" className="rounded-md border border-current px-1.5 font-sans text-xs leading-5 font-medium opacity-60">{k}</kbd>;
 /** A button of the stack, with the key that does the same. */
 function Act({ k, name, off, does, className, children }: { k: string; /** What `aria-keyshortcuts` calls it. */ name: string; off?: boolean; does: () => void; className: string; children: ReactNode }) {
-  return <button type="button" disabled={off} aria-keyshortcuts={name} onClick={does} className={`flex cursor-pointer items-center justify-center gap-2.5 rounded-xl font-semibold transition-[filter,background-color] disabled:cursor-default disabled:opacity-40 ${className}`}>{children}<kbd aria-hidden="true" className="rounded-md border border-current px-1.5 font-sans text-xs leading-5 font-medium opacity-60">{k}</kbd></button>;
+  return <button type="button" disabled={off} aria-keyshortcuts={name} onClick={does} className={`flex cursor-pointer items-center justify-center gap-2.5 rounded-xl font-semibold transition-[filter,background-color] disabled:cursor-default disabled:opacity-40 ${className}`}>{children}<Key k={k} /></button>;
 }
 /** The same for a computer: large pictures on one side, and the words and the buttons on the other. Every card has its buttons in the same spot. */
-function Wide({ i, line, word, mark, moved, about, says, top, acts }: Shows & { /** How far along, and Undo. */ top: ReactNode; about: ReactNode; /** Fills the place of the pictures where there are none. */ says: ReactNode; acts: ReactNode }) {
+function Wide({ i, back, asks, line, word, mark, moved, about, says, top, acts }: Shows & { /** How far along, and Undo. */ top: ReactNode; about: ReactNode; /** Fills the place of the pictures where there are none. */ says: ReactNode; acts: ReactNode }) {
   const { t } = useText(), [n, setN] = useState(0), [broken, setBroken] = useState<string[]>([]), pictures = i.pictures.filter((p) => !broken.includes(p.url)), picture = pictures[Math.min(n, pictures.length - 1)];
   return (
     <>
@@ -65,8 +79,9 @@ function Wide({ i, line, word, mark, moved, about, says, top, acts }: Shows & { 
         <div className="flex min-h-12 items-center justify-between px-6 pt-3 text-base text-muted">{top}</div>
         <div className="flex min-h-0 flex-col gap-3 overflow-y-auto px-6 pt-1 pb-5 *:shrink-0">
           <h2 className="text-2xl leading-tight font-semibold" dir="auto">{i.title || t(`dev.kind.${i.kind}`)}</h2>
-          <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-base font-medium">{word}{mark}</p>
-          <p className="text-lg" dir="auto">{line}</p>
+          {asks}
+          {back ? <Accept back={back} off={moved} wide /> : <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-base font-medium">{word}{mark}</p>}
+          {line && <p className={asks ? "text-base" : "text-lg"} dir="auto">{line}</p>}
           {moved && <p role="status" className="rounded-lg border border-unsure px-3 py-2 text-base">{t("dev.decisions.moved")}</p>}
           {about}
         </div>
@@ -76,10 +91,10 @@ function Wide({ i, line, word, mark, moved, about, says, top, acts }: Shows & { 
   );
 }
 
-export function Swipe({ order, find, choices, can, line, word, mark, set, back, sheet, send, close, wide }: {
+export function Swipe({ order, find, choices, can, asks, tells, line, word, mark, set, back, sheet, send, close, wide }: {
   /** What is there to go through, the easy ones first. */ order: Item[]; /** One that is open, wherever it is in the list by now. */ find: (n: number) => Item | undefined; choices: Record<number, Choice>;
   /** Whether a Go can be marked, or its card has more than one, so somebody has to read which. */ can: (i: Item) => "yes" | "which" | "no";
-  line: (i: Item) => ReactNode; word: (i: Item) => ReactNode; mark: (i: Item) => ReactNode;
+  /** The note to the author when the card suggests sending it back, or null. */ tells: (i: Item) => { note: string; short: string } | null; /** What somebody has to answer first, or null. */ asks: (i: Item) => ReactNode; /** The line under the title, or null where the question says enough. */ line: (i: Item) => ReactNode; word: (i: Item) => ReactNode; mark: (i: Item) => ReactNode;
   set: (i: Item, choice: string) => void; /** Puts back what was chosen before. */ back: (n: number, before: Choice | undefined) => void;
   /** Everything about one, to read or to answer. `next` goes on after an answer that needs nothing more. */ sheet: (i: Item, all: boolean, next: () => void) => ReactNode;
   /** The button that sends them or signs in, across the bottom, or null where neither works. */ send: ReactNode; close: () => void;
@@ -128,6 +143,15 @@ export function Swipe({ order, find, choices, can, line, word, mark, set, back, 
     if (el && wait) { stamps(right ? 90 : -90); el.style.transition = `transform ${wait}ms ease-in`; el.style.transform = `translateX(${right ? 130 : -130}%) rotate(${right ? 14 : -14}deg)`; }
     setTimeout(() => { if (right) set(i, goOf(i)!); go(i); rested(); }, wait);
   };
+  /** Sends it back with the note that the card shows. The card leaves upwards, so it doesn't look like a Go or a Skip. */
+  const accept = (x: Item, o: string) => {
+    if (busy || moved || x !== i) return;
+    setBusy(true);
+    const el = top.current, wait = still() ? 0 : flies;
+    if (el && wait) { el.style.transition = `transform ${wait}ms ease-in`; el.style.transform = "translateY(-120%)"; }
+    setTimeout(() => { set(x, o); go(x); rested(); }, wait);
+  };
+  const backs = (x: Item): Back => { const o = option(x, "not yet"), says = tells(x); return says && o && !choices[x.number]?.note.trim() ? { ...says, does: () => (says.note ? accept(x, o) : sendBack(o)) } : null; };
   const undo = () => {
     const last = past.at(-1), x = last && find(last.n);
     if (!last || busy) return;
@@ -155,7 +179,8 @@ export function Swipe({ order, find, choices, can, line, word, mark, set, back, 
     const w = top.current?.clientWidth ?? 1, much = Math.abs(d.dx) > w * FAR || (Math.abs(d.dx) > 50 && Math.abs(d.dx) / Math.max(1, e.timeStamp - d.at) > FAST);
     if (d.moved && much) return fly(d.dx > 0);
     settle();
-    if (!d.moved) setMore("all");
+    // A tap on its button is for the button.
+    if (!d.moved && !(e.target as Element).closest("button")) setMore("all");
   };
   useEffect(() => {
     const keys = (e: KeyboardEvent) => {
@@ -165,7 +190,7 @@ export function Swipe({ order, find, choices, can, line, word, mark, set, back, 
         if (e.metaKey || e.ctrlKey || e.altKey || e.defaultPrevented || !seat || seat.top > innerHeight / 2 || seat.bottom < (i ? innerHeight / 2 : 0) || document.querySelector("dialog[open]") || at?.closest("input, textarea, select, [contenteditable]")) return;
         // The letters are where they are on the keyboard when it types another alphabet.
         const k = /^[a-z]$/i.test(e.key) ? e.key.toLowerCase() : /^Key[A-Z]$/.test(e.code) ? e.code[3].toLowerCase() : e.key;
-        const does = { n: () => sendBack(i && option(i, "not yet")), x: () => sendBack(i && option(i, "no")), z: undo, " ": () => { if (i && !busy) setMore("all"); } }[k];
+        const does = { n: () => { const b = i && backs(i); if (b) b.does(); else sendBack(i && option(i, "not yet")); }, x: () => sendBack(i && option(i, "no")), z: undo, " ": () => { if (i && !busy) setMore("all"); } }[k];
         if (does && !(k === " " && at?.closest("button, a, summary"))) { e.preventDefault(); if (!e.repeat) does(); return; }
       }
       if (more || !["ArrowRight", "ArrowLeft"].includes(e.key)) return; e.preventDefault(); if (!e.repeat) fly(e.key === "ArrowRight");
@@ -195,19 +220,19 @@ export function Swipe({ order, find, choices, can, line, word, mark, set, back, 
   const card = "absolute inset-0 grid grid-rows-[minmax(0,1fr)_auto] overflow-hidden rounded-3xl border border-line bg-surface text-ink", all = past.length + rest.length + (held ? 1 : 0);
   const undoes = past.length > 0 && <button type="button" aria-keyshortcuts="z" className="flex cursor-pointer items-center gap-2 font-medium text-link" onClick={undo}><T k="dev.swipe.undo" /><kbd aria-hidden="true" className="rounded-md border border-current px-1.5 font-sans text-xs leading-5 opacity-60">Z</kbd></button>;
   const stack = (x: Item, m: boolean) => (
-    <Wide i={x} line={wide!.line(x)} word={word(x)} mark={mark(x)} moved={m} about={wide!.about(x)} says={wide!.says(x)} top={<><span dir="ltr">{`${past.length + 1} / ${all}`}</span>{undoes}</>} acts={(
+    <Wide i={x} back={backs(x)} asks={asks(x)} line={wide!.line(x)} word={word(x)} mark={mark(x)} moved={m} about={wide!.about(x)} says={wide!.says(x)} top={<><span dir="ltr">{`${past.length + 1} / ${all}`}</span>{undoes}</>} acts={(
       <div dir="ltr" className="grid grid-cols-[2fr_3fr] gap-2.5 border-t border-line p-4 max-xl:grid-cols-2">
         <Act k="←" name="ArrowLeft" does={() => fly(false)} className="min-h-16 bg-line/50 px-2 text-lg hover:bg-line max-xl:text-base"><T k="dev.swipe.skip" /></Act>
         <Act k="→" name="ArrowRight" off={m || can(x) === "no"} does={() => fly(true)} className="min-h-16 bg-good text-xl text-page hover:brightness-110"><T k="dev.decisions.choice.go" /></Act>
         <div className="col-span-2 grid grid-flow-col gap-2.5 text-[15px] leading-tight max-xl:text-sm">
-          {option(x, "not yet") && <Act k="N" name="n" off={m} does={() => sendBack(option(x, "not yet"))} className="min-h-11 border border-line px-2 hover:bg-line/50"><T k="dev.decisions.choice.notyet" /></Act>}
+          {option(x, "not yet") && !backs(x) && <Act k="N" name="n" off={m} does={() => sendBack(option(x, "not yet"))} className="min-h-11 border border-line px-2 hover:bg-line/50"><T k="dev.decisions.choice.notyet" /></Act>}
           {option(x, "no") && <Act k="X" name="x" off={m} does={() => sendBack(option(x, "no"))} className="min-h-11 border border-line px-2 hover:bg-line/50"><T k="dev.decisions.choice.no" /></Act>}
           <Act k="␣" name="Space" does={() => { if (!busy) setMore("all"); }} className="min-h-11 border border-line px-2 hover:bg-line/50"><T k="dev.decisions.more" /></Act>
         </div>
       </div>
     )} />
   );
-  const leave = () => inner.current?.close(), face = (x: Item, m: boolean) => <Face i={x} line={line(x)} word={word(x)} mark={mark(x)} moved={m} />;
+  const leave = () => inner.current?.close(), face = (x: Item, m: boolean) => <Face i={x} back={backs(x)} asks={asks(x)} line={line(x)} word={word(x)} mark={mark(x)} moved={m} />;
   const sheets = i && more && (
     <dialog ref={inner} onClose={(e) => { e.stopPropagation(); setMore(""); unsend(i); if (held && moved) look(i, on?.before); }} onClick={(e) => { if (e.target === inner.current) leave(); }} onKeyDown={(e) => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey) && chosen(i)) { e.preventDefault(); go(i); } }} aria-label={i.title || `#${i.number}`} className={`max-h-[90dvh] w-full overflow-y-auto overscroll-contain border ${wide ? "ph-no-capture m-auto max-w-2xl rounded-3xl" : "mx-auto mt-auto mb-0 max-w-lg rounded-t-3xl"} border-line bg-page p-0 text-ink backdrop:bg-black/50`}>
       <div className="grid grid-cols-1 gap-3 p-5 pb-0 text-lg wrap-anywhere">
@@ -228,7 +253,7 @@ export function Swipe({ order, find, choices, can, line, word, mark, set, back, 
           {/* The furthest first. Each keeps its key on the way up, so it moves there on a spring. */}
           {[third, under, i].map((x, n) => x && (
             <article key={x.number} ref={x === i ? top : undefined} inert={x !== i} aria-hidden={x !== i} onPointerDown={x === i ? down : undefined} onPointerMove={x === i ? move : undefined} onPointerUp={x === i ? up : undefined} onPointerCancel={x === i ? () => { drag.current = null; settle(); } : undefined}
-              className={`absolute inset-0 grid origin-bottom grid-cols-[minmax(0,1fr)_24rem] overflow-hidden rounded-3xl border border-line bg-surface text-ink shadow-xl transition-[scale,translate] duration-300 ease-[cubic-bezier(.3,1.5,.5,1)] select-none motion-reduce:transition-none xl:grid-cols-[minmax(0,1fr)_27rem] ${["translate-y-6 scale-[.95]", "translate-y-3 scale-[.975]", "translate-y-0 scale-100 cursor-grab"][n]}`}>
+              className={`absolute inset-0 grid origin-bottom grid-cols-[minmax(0,1fr)_24rem] overflow-hidden rounded-3xl border border-line bg-surface text-ink shadow-xl transition-[scale,translate] duration-300 ease-[cubic-bezier(.3,1.5,.5,1)] select-none motion-reduce:transition-none xl:grid-cols-[minmax(0,1fr)_31rem] ${["translate-y-6 scale-[.95]", "translate-y-3 scale-[.975]", "translate-y-0 scale-100 cursor-grab"][n]}`}>
               {stack(x, x === i && moved)}
               {x === i && <><span aria-hidden="true" data-stamp="go" style={{ opacity: 0 }} className="absolute top-6 left-6 rounded-xl bg-good px-5 py-2 text-4xl font-semibold text-page"><T k="dev.decisions.choice.go" /></span><span aria-hidden="true" data-stamp="skip" style={{ opacity: 0 }} className="absolute top-6 left-6 rounded-xl bg-ink px-5 py-2 text-4xl font-semibold text-page"><T k="dev.swipe.skip" /></span></>}
             </article>
@@ -250,7 +275,7 @@ export function Swipe({ order, find, choices, can, line, word, mark, set, back, 
         {i ? (
           <>
             <div className="relative">
-              {under && <article key={under.number} aria-hidden="true" className={`${card} translate-y-2.5 scale-[.96]`}>{face(under, false)}</article>}
+              {under && <article key={under.number} inert aria-hidden="true" className={`${card} translate-y-2.5 scale-[.96]`}>{face(under, false)}</article>}
               <article key={i.number} ref={top} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={() => { drag.current = null; settle(); }} className={`${card} cursor-grab touch-pan-y shadow-xl select-none will-change-transform`}>
                 {face(i, moved)}
                 <span aria-hidden="true" data-stamp="go" style={{ opacity: 0 }} className="absolute top-6 left-5 rounded-xl bg-good px-4 py-1.5 text-3xl font-semibold text-page"><T k="dev.decisions.choice.go" /></span>
@@ -259,7 +284,7 @@ export function Swipe({ order, find, choices, can, line, word, mark, set, back, 
               <p role="status" className="sr-only">{i.title}</p>
             </div>
             {/* The arrows point where the finger goes, in every language. */}
-            <footer dir="ltr" className="grid grid-cols-[1fr_auto_1fr] items-center gap-2">
+            <footer dir="ltr" className="grid grid-cols-[auto_1fr_auto] items-center">
               <Way right={false} calls={!past.length} off={false} does={() => fly(false)}><T k="dev.swipe.skip" /></Way>
               <button type="button" className="min-h-14 px-3 text-base font-medium text-link" onClick={() => { if (!busy) setMore("answer"); }}><T k="dev.decisions.more" /></button>
               <Way right calls={!past.length} off={may === "no"} does={() => fly(true)}><T k="dev.decisions.choice.go" /></Way>
