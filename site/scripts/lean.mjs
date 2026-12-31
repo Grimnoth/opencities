@@ -1,7 +1,6 @@
-// Downloads only the places that a check of a pull request needs, because all of them together are over 4 GB. Main and the merge trains still check every place.
+// Downloads only the places that a check of a pull request needs, because all of them together are over 4 GB. The merge trains build every place, and the full check before a release checks them all too.
 //   node site/scripts/lean.mjs places FROM TO   the places that changed, and the maps that they overlap
 //   node site/scripts/lean.mjs build FROM TO    the places that changed, and SAMPLE
-//   node site/scripts/lean.mjs sizes FROM TO    the places that sizes.mjs measures
 //   node site/scripts/lean.mjs these ID...      these places
 // Run it from the top of a checkout made with `sparse-checkout`. It tells the next steps on GitHub which places they are, and downloads everything when it can't tell.
 import { execFileSync } from "node:child_process";
@@ -10,12 +9,11 @@ import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { placesTouched } from "../../packages/opencities/src/changed.mjs";
 import { touch } from "./check-neighbors.mjs";
-import { measured } from "./sizes.mjs";
 
-/** Built for every pull request, so a change to the code meets each kind of place: the largest city, tunnels, lights, cherry trees, a park, a mountain, metro viaducts, an inside, trains from a script of their own, a sunken square, and a contributed shop. Warsaw has much of this, but its models take minutes. lean.test.mjs says when a new kind is missing. */
-export const SAMPLE = ["us/new-york", "us/san-francisco", "us/las-vegas", "us/washington", "us/yosemite", "np/sagarmatha-everest", "fr/paris", "it/rome", "gb/durham", "fr/rouen", "fr/elven"];
+/** Built for every pull request, so a change to the code meets each kind of place: the largest city, tunnels, lights, cherry trees, a park, a mountain, metro viaducts, an inside, trains from a script of their own, a sunken square, a contributed shop, and a part of a city. Warsaw has much of this, but its models take minutes. lean.test.mjs says when a new kind is missing. */
+export const SAMPLE = ["us/new-york", "us/san-francisco", "us/las-vegas", "us/washington", "us/yosemite", "np/sagarmatha-everest", "fr/paris", "it/rome", "gb/durham", "fr/rouen", "fr/elven", "kr/songpa"];
 /** What is read from every place, also when others are checked. */
-const ALWAYS = ["place.json", "style.json", "buildings/*"];
+const ALWAYS = ["place.json", "border.json", "style.json", "buildings/*"];
 const ID = /^[a-z0-9-]+\/[a-z0-9-]+$/;
 
 const folders = (path) => readdirSync(path, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name);
@@ -24,10 +22,9 @@ const folders = (path) => readdirSync(path, { withFileTypes: true }).filter((d) 
 export function need(kind, files) {
   const changed = [...new Set(files.flatMap((f) => /^places\/([^/]+\/[^/]+)\//.exec(f)?.[1] ?? []))].sort();
   if (!changed.every((id) => ID.test(id))) return null;
-  if (kind === "sizes") return measured(files);
   if (kind === "build") return [...new Set([...changed, ...SAMPLE])];
   if (kind === "places") return placesTouched(files) && !files.some((f) => /^site\/scripts\/(check-neighbors|lean)\.mjs$/.test(f)) ? changed : null;
-  throw new Error("Use places, build, sizes or these");
+  throw new Error("Use places, build or these");
 }
 /** The lines for `git sparse-checkout`: everything but the places, a little of every place, and all of some. The last line that fits a file counts. */
 export const lines = (whole = [], scenes = []) => ["/*", "!/places/*/*/*", ...ALWAYS.map((f) => `/places/*/*/${f}`), ...scenes.map((id) => `/places/${id}/scene.json`), ...whole.map((id) => `/places/${id}/**`)];

@@ -1,0 +1,256 @@
+{
+  "id": "in/idukki",
+  "name": "Idukki",
+  "region": "Kerala",
+  "country": "India",
+  "names": {
+    "zh": {
+      "name": "Idukki",
+      "region": "喀拉拉邦"
+    },
+    "es": {
+      "name": "Idukki",
+      "region": "Kerala"
+    },
+    "fr": {
+      "name": "Idukki",
+      "region": "Kérala"
+    },
+    "ja": {
+      "name": "Idukki",
+      "region": "ケーララ州"
+    },
+    "de": {
+      "name": "Idukki",
+      "region": "Kerala"
+    },
+    "pt": {
+      "name": "Idukki",
+      "region": "Querala"
+    },
+    "it": {
+      "name": "Idukki",
+      "region": "Kerala"
+    },
+    "ko": {
+      "name": "Idukki",
+      "region": "케랄라"
+    },
+    "hi": {
+      "name": "Idukki",
+      "region": "केरल"
+    },
+    "pl": {
+      "name": "Idukki",
+      "region": "Kerala"
+    },
+    "ru": {
+      "name": "Idukki",
+      "region": "Керала"
+    },
+    "he": {
+      "name": "Idukki",
+      "region": "קרלה"
+    },
+    "fi": {
+      "name": "Idukki",
+      "region": "Kerala"
+    },
+    "ar": {
+      "name": "Idukki",
+      "region": "كيرلا"
+    },
+    "id": {
+      "name": "Idukki",
+      "region": "Kerala"
+    },
+    "tr": {
+      "name": "Idukki",
+      "region": "Kerala"
+    },
+    "vi": {
+      "name": "Idukki",
+      "region": "Kerala"
+    },
+    "ne": {
+      "name": "Idukki",
+      "region": "Kerala"
+    },
+    "th": {
+      "name": "Idukki",
+      "region": "Kerala"
+    }
+  },
+  "kind": "city",
+  "center": [
+    9.839,
+    76.965
+  ],
+  "reach": 9500,
+  "population": 21724,
+  "populationSource": "https://census2011.co.in/data/village/628099-idukki-kerala.html",
+  "qualifies": "Idukki had 21,724 people in the 2011 census.",
+  "osm": "node/316417407",
+  "wikidata": "Q1756169",
+  "style": "idukki",
+  "maintainers": [
+    "rajivjc"
+  ],
+  "photos": [
+    1900,
+    4370,
+    9975
+  ],
+  "photoSpots": {
+    "near": [
+      9.846,
+      76.972
+    ]
+  },
+  "counts": {
+    "mapped": 644,
+    "drawn": 26768,
+    "recorded": 2,
+    "floors": 23,
+    "guessed": 26743,
+    "sections": 45,
+    "bridges": 6,
+    "trees": 105925,
+    "mappedTrees": 109976
+  },
+  "relief": 704,
+  "built": "2026-12-29",
+  "added": "2026-12-29",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights along the water"
+    },
+    {
+      "name": "OpenGeoHub, GEDTM30 v1.2, edited by OpenCities",
+      "license": "CC BY 4.0",
+      "url": "https://zenodo.org/records/18887460",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Overture Maps Foundation, from Microsoft Global ML Building Footprints and Google Open Buildings",
+      "license": "ODbL-1.0 (Microsoft); CC BY 4.0, also offered under ODbL-1.0 (Google)",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Houses that OpenStreetMap doesn't have"
+    },
+    {
+      "name": "Meta and World Resources Institute, Canopy Height Maps v2 (2026), source imagery © 2016 Vantor",
+      "short": "Meta & WRI CHMv2, imagery © 2016 Vantor",
+      "license": "CC BY 4.0",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "used": "Where trees stand and how tall they are, estimated from canopy peaks"
+    },
+    {
+      "name": "Contains modified Copernicus Sentinel data 2026",
+      "license": "Copernicus Sentinel data terms (free, full and open)",
+      "url": "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice",
+      "used": "Aerial photos"
+    },
+    {
+      "name": "jiju M Iype / Wikimedia Commons",
+      "license": "CC BY 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Arch_dam_idukki_-_panoramio.jpg",
+      "used": "Photo that Idukki Arch Dam is drawn after"
+    },
+    {
+      "name": "Jaseem Hamza / Wikimedia Commons",
+      "license": "CC BY 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Idukki_Arch_Dam_-_panoramio.jpg",
+      "used": "Photo that Idukki Arch Dam is drawn after"
+    },
+    {
+      "name": "Jayeshj at Malayalam Wikipedia / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Idukkidam1.jpg",
+      "used": "Photo that Idukki Arch Dam is drawn after"
+    },
+    {
+      "name": "Hoshosh / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:IdukkiDamConcaveSide.jpg",
+      "used": "Photo that Idukki Arch Dam is drawn after"
+    },
+    {
+      "name": "KSEB / Wikimedia Commons",
+      "license": "CC BY-SA 2.5 IN",
+      "url": "https://commons.wikimedia.org/wiki/File:Idukki001.jpg",
+      "used": "Photo that Idukki Arch Dam is drawn after"
+    },
+    {
+      "name": "Rameshng / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Idukki_arch_Dam_view_2616.JPG",
+      "used": "Photo that the rock hills are drawn after"
+    },
+    {
+      "name": "Hatesens / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Cheruthoni.jpg",
+      "used": "Photo that Cheruthoni Dam is drawn after"
+    },
+    {
+      "name": "Rameshng / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Cheruthony_dam_near_Idukki_arch_Dam_view_5888.JPG",
+      "used": "Photo that Cheruthoni Dam is drawn after"
+    },
+    {
+      "name": "rajivjc",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/idukki.mjs",
+      "used": "Shape of Idukki Arch Dam"
+    }
+  ],
+  "view": {
+    "at": [
+      9.8437,
+      76.9768
+    ],
+    "facing": 250,
+    "distance": 700,
+    "rise": 0.1
+  },
+  "walk": {
+    "at": [
+      9.84486,
+      76.97623
+    ],
+    "facing": 190
+  },
+  "landmarks": [
+    {"id":"w1173090303","name":"Idukki Arch Dam","wikidata":"Q1656950","names":{"fr":"Barrage d'Idukki","de":"Idukki-Talsperre","hi":"इदुक्की बांध","pl":"Zapora Idukki"},"facing":250},
+    {"id":"w1173097200","name":"Cheruthoni Dam","names":{},"facing":135,"wikidata":"Q5092629"},
+    {"id":"n3753001462","name":"Kuravan Mala","names":{},"facing":230},
+    {"id":"n3753001463","name":"Kurathi Mala","names":{},"facing":290},
+    {"id":"n12541001884","name":"Calvary Mount","names":{},"facing":300}
+  ],
+  "private": [
+    "w798735743",
+    "w799305714",
+    "w799317624",
+    "w921676683",
+    "w921695932",
+    "w921698714",
+    "w1126133633",
+    "w1167935015",
+    "w1171090882",
+    "w1171270829",
+    "w799617123",
+    "w798112475",
+    "w895473282",
+    "w802122447"
+  ]
+}

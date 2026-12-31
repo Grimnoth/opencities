@@ -1,0 +1,235 @@
+{
+  "id": "es/valencia",
+  "name": "Valencia",
+  "region": "Valencian Community",
+  "country": "Spain",
+  "names": {
+    "zh": {
+      "name": "瓦伦西亚",
+      "region": "Comunitat Valenciana"
+    },
+    "es": {
+      "name": "Valencia",
+      "region": "Comunidad Valenciana"
+    },
+    "fr": {
+      "name": "Valence",
+      "region": "Communauté Valencienne"
+    },
+    "ja": {
+      "name": "バレンシア",
+      "region": "バレンシア州"
+    },
+    "de": {
+      "name": "Valencia",
+      "region": "Valencianische Gemeinschaft"
+    },
+    "pt": {
+      "name": "Valência",
+      "region": "Comunidade Valenciana"
+    },
+    "it": {
+      "name": "Valencia",
+      "region": "Comunità Valenzana"
+    },
+    "ko": {
+      "name": "발렌시아",
+      "region": "Comunitat Valenciana"
+    },
+    "hi": {
+      "name": "वेलेंसिया",
+      "region": "Comunitat Valenciana"
+    },
+    "pl": {
+      "name": "Walencja",
+      "region": "Wspólnota Walencka"
+    },
+    "ru": {
+      "name": "Валенсия",
+      "region": "Валенсийское сообщество"
+    },
+    "he": {
+      "name": "ולנסיה",
+      "region": "Comunitat Valenciana"
+    },
+    "fi": {
+      "name": "Valencia",
+      "region": "Comunitat Valenciana"
+    },
+    "ar": {
+      "name": "بلنسية",
+      "region": "منطقة بلنسية"
+    },
+    "id": {
+      "name": "Valencia",
+      "region": "Comunitat Valenciana"
+    },
+    "tr": {
+      "name": "Valensiya",
+      "region": "Comunitat Valenciana"
+    },
+    "vi": {
+      "name": "Valencia",
+      "region": "Comunitat Valenciana"
+    },
+    "ne": {
+      "name": "València",
+      "region": "Comunitat Valenciana"
+    },
+    "th": {
+      "name": "บาเลนเซีย",
+      "region": "Comunitat Valenciana"
+    }
+  },
+  "kind": "city",
+  "center": [
+    39.464,
+    -0.364
+  ],
+  "reach": 4500,
+  "population": 841558,
+  "populationSource": "https://www.openstreetmap.org/relation/344953",
+  "qualifies": "Valencia has about 841,558 people.",
+  "osm": "relation/344953",
+  "wikidata": "Q8818",
+  "style": "valencia",
+  "maintainers": [
+    "gdilla"
+  ],
+  "photos": null,
+  "most": 44200,
+  "counts": {
+    "mapped": 37895,
+    "drawn": 42566,
+    "recorded": 6334,
+    "floors": 22410,
+    "guessed": 13822,
+    "sections": 91274,
+    "bridges": 636,
+    "trees": 93200,
+    "mappedTrees": 67063,
+    "canopy": 53200
+  },
+  "relief": 30,
+  "built": "2026-12-28",
+  "added": "2026-12-28",
+  "view": {
+    "at": [
+      39.4565,
+      -0.353
+    ],
+    "facing": 315,
+    "distance": 900,
+    "rise": 0.25
+  },
+  "walk": {
+    "at": [
+      39.47655,
+      -0.37505
+    ],
+    "facing": 190
+  },
+  "landmarks": [
+    {"id":"w23433774","name":"City of Arts and Sciences","also":["w23433773","r14693200","w37523471"],"wikidata":"Q239935","names":{"zh":"艺术科学城","es":"Ciudad de las Artes y las Ciencias","fr":"Cité des arts et des sciences","ja":"芸術科学都市","de":"Stadt der Künste und Wissenschaften","pt":"Cidade das Artes e das Ciências","it":"Ciutat de les Arts i les Ciències","ko":"예술 과학 도시","pl":"Ciudad de las Artes y las Ciencias","ru":"Город искусств и наук","he":"עיר האמנויות והמדעים","ar":"مدينة الفنون والعلوم","id":"Kota Seni dan Sains"}},
+    {"id":"w135630267","name":"Valencia Cathedral","names":{"zh":"巴伦西亚主教座堂","es":"Catedral de Santa María de Valencia","fr":"Cathédrale Sainte-Marie de Valence","ja":"バレンシア大聖堂","de":"Kathedrale von Valencia","pt":"Catedral de Valência","it":"Cattedrale di Valencia","ko":"발렌시아 대성당","hi":"वालेंसिया बड़ा गिरजाघर","pl":"Katedra w Walencji","ru":"Валенсийский собор","he":"קתדרלת ולנסיה","ar":"كاتدرائية بلنسية","id":"Katedral Valencia","tr":"Valensiya Katedrali","vi":"Nhà thờ chính tòa Valencia"}},
+    {"id":"w23377876","name":"Llotja de la Seda","names":{"zh":"巴倫西亞絲綢交易所","es":"Lonja de la Seda","fr":"Lonja de la seda","ja":"ラ・ロンハ・デ・ラ・セダ","de":"Seidenbörse von Valencia","pt":"Lonja de la Seda","it":"Loggia della Seta","ko":"라 론하 데 라 세다","hi":"ल्लोत्ज़ा दे ला सीदा","pl":"Lonja de la Seda","ru":"Лонха-де-ла-Седа","he":"בורסת המשי בוולנסיה","fi":"Lonja de la Seda","ar":"سوق الحرير","id":"Llotja de la Seda","tr":"Llotja de la Seda","vi":"Llotja de la Seda"}},
+    {"id":"w10153012","name":"Estació del Nord","names":{"zh":"瓦倫西亞北站","es":"Estación del Norte","fr":"València-nord","de":"Bahnhof Valencia Nord","it":"Stazione del Nord","pl":"València Norte","ru":"Северный вокзал"}},
+    {"id":"w9281502","name":"Torres de Serrans","names":{"zh":"塞拉诺塔","es":"Torres de Serranos","fr":"Tours de Serranos","de":"Serrano-Türme","it":"Torres de Serrans","pl":"Torres de Serranos","ru":"Торрес-де-Серранос","he":"טורס דה סרנוס"}}
+  ],
+  "unfinished": [
+    {
+      "id": "r7893215",
+      "why": "Nou Mestalla is still being built. Work started again in January 2025 and should finish in the summer of 2027.",
+      "source": "https://es.wikipedia.org/wiki/Nou_Mestalla",
+      "checked": "2026-12-30"
+    }
+  ],
+  "private": ["r10919611", "r10922219", "r17313401", "r20114862", "r9482139", "w1037796873", "w1038364629", "w1053997892", "w1258211100", "w1272898379", "w1272904844", "w1272904847", "w1272904852", "w1272904855", "w1272904864", "w1272904866", "w1272904867", "w1272904869", "w1272904870", "w1272906774", "w1272906775", "w1272906789", "w1272906790", "w1272989272", "w1273037405", "w1273055241", "w1273055246", "w1273055252", "w1273061027", "w1273061043", "w1273061045", "w1273061056", "w1273061069", "w1273078404", "w1273078409", "w1273078410", "w1273195852", "w1273368890", "w1273542007", "w1273729308", "w1275078808", "w1275859153", "w1280932567", "w1292856858", "w1330350073", "w1330469205", "w1330469212", "w1340298275", "w1415415187", "w1415415189", "w1468758549", "w1571449532", "w168588996", "w168594979", "w168601801", "w168605635", "w168610886", "w168610887", "w168719637", "w183291295", "w187025450", "w187025451", "w187025454", "w187025456", "w187025457", "w187025463", "w187025464", "w187025470", "w187025471", "w187025478", "w187025492", "w187025493", "w187025494", "w187027118", "w187027121", "w187027127", "w187058405", "w187058406", "w187058407", "w187058408", "w187058410", "w187058411", "w187058413", "w187058422", "w187058426", "w187058427", "w187058429", "w187058431", "w187058434", "w187058438", "w187058440", "w187058441", "w187058446", "w187058448", "w187058449", "w187156487", "w187156489", "w187156493", "w187156494", "w187156498", "w187156499", "w187156501", "w187156511", "w187156512", "w187156516", "w187156518", "w187156522", "w187156523", "w187156525", "w187156526", "w187156537", "w187156539", "w187156540", "w187156545", "w187156549", "w187156556", "w187156558", "w187156560", "w187156562", "w187156564", "w187156573", "w187156575", "w187156577", "w187156579", "w187156583", "w187156585", "w187156586", "w187156587", "w187156597", "w187156606", "w187156607", "w187156615", "w187156618", "w187156619", "w187156620", "w187156625", "w187156627", "w187156629", "w187156630", "w187156631", "w187156632", "w187156633", "w187156637", "w187156639", "w187156644", "w187422551", "w217845124", "w217845137", "w217845171", "w217845187", "w217845196", "w217846170", "w217846171", "w217846174", "w217846181", "w217846184", "w217846186", "w217846187", "w217846190", "w217846194", "w217846200", "w217846201", "w217878296", "w217878299", "w217878303", "w217878305", "w217878311", "w217878312", "w217878313", "w217878319", "w217878324", "w217878325", "w217878328", "w217878330", "w217878332", "w217878345", "w217878348", "w217878359", "w217878360", "w217879407", "w217879432", "w217879434", "w217879437", "w217879438", "w217909004", "w217909013", "w217936864", "w217936871", "w217936872", "w217936873", "w217936876", "w217936879", "w217936887", "w218414297", "w218414300", "w218414305", "w218414306", "w218414309", "w218414314", "w218414319", "w218414324", "w218414326", "w218414327", "w218414328", "w218414330", "w218414445", "w218418086", "w218418088", "w218418091", "w218418093", "w218418094", "w218418095", "w218418098", "w218418101", "w218418102", "w218418105", "w218418106", "w218418113", "w218418114", "w218418118", "w218418119", "w218418122", "w218418126", "w218418128", "w218418129", "w277513380", "w36964649", "w391408905", "w413146306", "w468947550", "w483387089", "w483387091", "w483387092", "w485373781", "w538980912", "w566742877", "w603858751", "w683680014", "w688589760", "w688589762", "w688589789", "w688589800", "w688589836", "w688589904", "w688590019", "w688590069", "w688590081", "w688590086", "w688590098", "w688590108", "w740806213", "w888915868", "w888928723", "w888928739", "w888928740", "w888928747", "w888928750", "w888928752", "w888928755", "w888928756", "w888928758", "w888928761", "w888928766", "w888928767", "w888928768", "w888928781", "w888928782", "w888928783", "w889027759", "w889027761", "w893539313", "w927383780", "w993317535"],
+  "sources": [
+    {
+      "name": "Obra derivada de LiDAR-PNOA-cob3 2022-2025 CC BY 4.0 scne.es",
+      "license": "CC BY 4.0",
+      "url": "https://centrodedescargas.cnig.es/CentroDescargas/catalogo.do?Serie=LIDA3",
+      "used": "2023 building and ground returns for roof heights"
+    },
+    {
+      "name": "Obra derivada de PNOA-LiDAR MDSn Edificaciones 2009, CC BY 4.0 scne.es",
+      "license": "CC BY 4.0",
+      "url": "https://pnoa.ign.es/pnoa-lidar/modelo-digital-de-superficie-normalizado",
+      "used": "Typical roof heights above ground on plain buildings"
+    },
+    {
+      "name": "Dirección General del Catastro, INSPIRE Buildings",
+      "license": "CC BY 4.0",
+      "url": "https://ovc.catastro.meh.es/INSPIRE/wfsBU.aspx?service=WFS&request=GetCapabilities",
+      "used": "Cross-checks against above-ground floor counts"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights along the water"
+    },
+    {
+      "name": "Instituto Geográfico Nacional, PNOA-LiDAR, CC BY 4.0 scne.es, through Mapterhorn",
+      "license": "CC BY 4.0",
+      "url": "https://centrodedescargas.cnig.es/CentroDescargas/",
+      "used": "Ground heights on land"
+    },
+    {
+      "name": "Instituto Geográfico Nacional, CC BY 4.0 ign.es, through the Overture Maps Foundation",
+      "license": "CC BY 4.0",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Buildings that OpenStreetMap doesn't have, and their floors"
+    },
+    {
+      "name": "Contains modified Copernicus Sentinel data 2026; ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.org/en/data-access",
+      "used": "Where the ground is green and trees stand, and where there is farmland"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/135630267",
+      "used": "Shape of Valencia Cathedral and the Micalet"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/23377876",
+      "used": "Shape of Llotja de la Seda"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/9281502",
+      "used": "Shape of Torres de Serrans"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/13073736",
+      "used": "Shape of Torres de Quart"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/10153012",
+      "used": "Shape of Estació del Nord"
+    },
+    {
+      "name": "Ajuntament de València, Arbratge",
+      "license": "CC BY 4.0",
+      "url": "https://opendata.vlci.valencia.es/es/dataset/arbratge-arbolado",
+      "used": "Tree shapes in Benimaclet from the species in the municipal inventory"
+    }
+  ],
+  "heights": "5207 roof heights from the 2023 PNOA laser survey and 873 from 2009. Other buildings use recorded heights, floor counts or estimates from nearby buildings"
+}

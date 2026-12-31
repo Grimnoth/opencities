@@ -26,8 +26,8 @@ export type Landing = { at: string; how: "itself" | "go" | "hand"; by: string | 
 export type Merged = { number: number; title: string; author: string | null; kinds?: FileKind[] } & Landing;
 export type Queue = { at: string; pulls: QueuePull[]; merged: Merged[]; mergedCount: number; /** There are more open pull requests than were read, so these are only the oldest. */ more: boolean; main: { result: Result; sha: string } | null; /** The newest commit of main when this was read. A Go says that its reader saw the pull request beside it. */ tip: string | null; running: boolean; behind: number | null };
 
-/** The checks that must pass before a merge, from the workflow Check, and the one that only informs, from Sizes. */
-export const CHECKS = [["places", "Check"], ["tests", "Check"], ["build", "Check"], ["sizes", "Sizes"]] as const;
+/** The checks that must pass before a merge, and their workflow. */
+export const CHECKS = [["places", "Check"], ["tests", "Check"], ["build", "Check"]] as const;
 export const REQUIRED = ["places", "tests", "build"];
 /** As in scripts/auto-merge.mjs: a small change, which the job for small changes may land by itself. */
 const SMALL = /^places\/([a-z]{2}\/[a-z0-9-]+)\/(?:(?:buildings|bridges|businesses)\/[a-z0-9-]+\.json|postboxes\.json|SOURCES\.md|LESSONS\.md)$/, MOST = 40;
@@ -119,7 +119,7 @@ export const TRAINS = 2 * LONG;
 /** Where a pull request stands. `small` says whether its files alone make it a small change. */
 export function standing(pr: Moving, small: boolean, now: Date): Live {
   const commit = list(pr.commits)[0]?.commit, contexts = list(commit?.statusCheckRollup?.contexts), labels = list(pr.labels).map((l) => l.name);
-  const checks = CHECKS.map(([name, workflow]) => ({ name, result: checkOf(contexts, name, workflow) })).filter((c) => c.name !== "sizes" || c.result !== "none");
+  const checks = CHECKS.map(([name, workflow]) => ({ name, result: checkOf(contexts, name, workflow) }));
   const claude = claudeOf(contexts, pr.number), mark = commit?.status?.context;
   // The latest say of each maintainer who isn't the author, as auto-merge.mjs reads it.
   const said = new Map<string, string>(), about = new Map<string, string | undefined>();

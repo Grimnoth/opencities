@@ -71,7 +71,7 @@ export type RuleItem = Item & { ruleAsk?: "first" | "kinds" | "second" };
 export function rulesTab(i: Item, now: RulesNow | null, at: number): RuleItem {
   if (!now || i.state === "hold" || i.state === "author" || i.state === "train") return i;
   if (now.rules.first.includes(i.number)) return i.tab === "auto" ? { ...i, tab: "person", ask: { k: "kind" }, ruleAsk: "first" } : i;
-  if (conflicts(i) || i.claude !== "pass" || i.checks.some((c) => c.name !== "sizes" && c.result !== "pass")) return i;
+  if (conflicts(i) || i.claude !== "pass" || i.checks.some((c) => c.result !== "pass")) return i;
   if (byItself(i, now)) {
     const stop = i.small ? null : stopped(i, now, at);
     // What the second read found stands against the first read's yes, so it doesn't belong under "Claude says go".

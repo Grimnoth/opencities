@@ -4,7 +4,7 @@ import { caughtUp, handed, prepare } from "./prepare.ts";
 import type { Part } from "./parts.ts";
 import { nearFragment, nearVertex } from "./near-shaders.ts";
 import { lawn, patches, patchFor } from "./lawn.ts";
-import { PAVED } from "./paved.ts";
+import { OWN_GROUND, PAVED } from "./paved.ts";
 
 /** What the city offers a detailed landmark: its light, and a way to put the plain shape away while the detailed one shows. */
 export type Host = { scene: THREE.Scene; small: boolean; skin: { defines: Record<string, number>; uniforms: Record<string, THREE.IUniform> }; swap: (index: number, detailed: boolean) => void; /** Shows a building's sections in place of its simple version, and returns how to put that back. */ sections: (index: number, parts: Part[], known: number) => () => void };
@@ -282,7 +282,7 @@ export function nearby(spots: Spot[], folder: string, host: Host, wake: () => vo
         if (solid) return new THREE.ShaderMaterial({ ...look, defines: { ...host.skin.defines, SOLID: 1 } });
         return new THREE.ShaderMaterial({ ...look, defines: host.skin.defines, alphaToCoverage: true, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.ZeroFactor, blendSrcAlpha: THREE.ZeroFactor, blendDstAlpha: THREE.OneFactor });
       });
-      if (head.paving) for (const m of materials) m.setValues(PAVED);
+      for (const m of materials) m.setValues(head.paving ? PAVED : OWN_GROUND);
       const mesh = new THREE.Mesh(g, materials);
       mesh.position.set(spot.at.x + head.low[0], spot.at.y + head.low[1], spot.at.z + head.low[2]);
       mesh.scale.setScalar(head.step);

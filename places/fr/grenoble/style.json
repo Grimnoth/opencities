@@ -1,0 +1,12 @@
+{
+  "about": "Gray and cream render, molded gray cement and pale concrete, with some ocher and pink in the old town, under brown and gray tiles, below limestone mountains. Typical and not measured.",
+  "walls": ["#cfcabd", "#b9b5aa", "#ddd2ba", "#d3b795", "#a9a69e", "#d0ad98"],
+  "roofs": ["#9a958b", "#827d75", "#bfb9ae"],
+  "ground": "#a5a094",
+  "road": "#65666a",
+  "green": "#5f7b47",
+  "tiles": ["#8a6656", "#74685f", "#9b7564", "#625f5d"],
+  "wild": "#5c7349",
+  "rock": "#b3aea2",
+  "glass": 0.4
+}

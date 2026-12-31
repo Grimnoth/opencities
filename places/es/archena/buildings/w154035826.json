@@ -1,0 +1,37 @@
+{
+  "id": "w154035826",
+  "name": "Ermita de la Virgen de la Salud",
+  "by": "jjabenza",
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/154035826"
+  ],
+  "notes": "Height estimated for a traditional Spanish chapel/hermitage (Cadastre/OSM lacked measured height).",
+  "sections": [
+    {
+      "outline": [
+        [
+          38.127538,
+          -1.303723
+        ],
+        [
+          38.127663,
+          -1.303555
+        ],
+        [
+          38.127606,
+          -1.303486
+        ],
+        [
+          38.127481,
+          -1.303654
+        ]
+      ],
+      "top": 10,
+      "roof": "gable",
+      "roofHeight": 2.2,
+      "wall": "#f0e6d2",
+      "roofColor": "#a85f42",
+      "windows": "separate"
+    }
+  ]
+}

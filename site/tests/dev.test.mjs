@@ -155,11 +155,11 @@ test("an open page reads its list again by number, 25 at a time", async () => {
 });
 
 test("checks, Claude and who is asked are read as they are", () => {
-  const p = pullOf(node({ contexts: [...PASSED, run("tests", "FAILURE"), run("sizes", "SUCCESS", "Sizes"), run("places", "SUCCESS", "Other"), claude("PENDING")], assignees: { nodes: [{ login: "will" }] }, reviewRequests: { nodes: [{ requestedReviewer: { login: "andyszy" } }, { requestedReviewer: { login: "will" } }, { requestedReviewer: null }] } }), live);
-  assert.deepEqual(p.checks, [{ name: "places", result: "pass" }, { name: "tests", result: "fail" }, { name: "build", result: "pass" }, { name: "sizes", result: "pass" }], "two runs of one job must both pass");
+  const p = pullOf(node({ contexts: [...PASSED, run("tests", "FAILURE"), run("counts", "FAILURE", "Other"), run("places", "SUCCESS", "Other"), claude("PENDING")], assignees: { nodes: [{ login: "will" }] }, reviewRequests: { nodes: [{ requestedReviewer: { login: "andyszy" } }, { requestedReviewer: { login: "will" } }, { requestedReviewer: null }] } }), live);
+  assert.deepEqual(p.checks, [{ name: "places", result: "pass" }, { name: "tests", result: "fail" }, { name: "build", result: "pass" }], "two runs of one job must both pass");
   assert.equal(p.claude, "reading");
   assert.deepEqual(p.assigned, ["will", "andyszy"]);
-  assert.deepEqual(pullOf(node({ contexts: [] }), live).checks.map((c) => c.result), ["none", "none", "none"], "sizes is left out when it didn't run");
+  assert.deepEqual(pullOf(node({ contexts: [] }), live).checks.map((c) => c.result), ["none", "none", "none"]);
 });
 
 test("titles are shown without a country, as on the contributors page", () => {

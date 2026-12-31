@@ -42,7 +42,7 @@ cd ../opencities-land && git status --short                   # must print nothi
    gh api "repos/william-wei-zhu/opencities/contents/docs/reviewing.md?ref=main" -H "Accept: application/vnd.github.raw"
    ```
 
-3. Check three things there: the person is in the table, the table lets them merge this kind, and it isn't their own, unless the table allows that. For a train, a row that starts with "Cities and parks" clears only pull requests that change nothing but places, with the build script and drawing scripts of a place that they change.
+3. Check three things there: the person is in the table, the table lets them merge this kind, and it isn't their own, unless the table allows that. For a train, a row that starts with "Cities and parks" clears only pull requests that change nothing but places, with the build script, its data and the drawing scripts of a place that they change.
 4. Check that it isn't assigned to somebody else. Assign it to this person if nobody has it.
 
 The commands below find the main repository by its address, also when `origin` is a fork. If they say that git doesn't know it, add it as they say.
@@ -111,13 +111,13 @@ To take it back, run `npm run finish -- 31 --not`.
 - Don't push to the pull request or comment on it while it waits. Both mean that it has to be cleared again.
 - Wait in the background if your tool can, or end your turn and say what you wait for. "Ask GitHub sparingly" says how often to look.
 - **It merged:** go to step 5.
-- **It fell out:** the summary of the last "Merge small changes" run on GitHub says why. If the fault is in this pull request, ask the contributor, or fix it, and start again at step 2. If the train failed for another reason, leave it for the next one. After two failures for the same reason, tell the maintainer.
+- **It fell out:** the summary of the last "Fast lane" or "Slow lane" run on GitHub says why. If the fault is in this pull request, ask the contributor, or fix it, and start again at step 2. If the train failed for another reason, leave it for the next one. After two failures for the same reason, tell the maintainer.
 - **A new commit arrived:** it is no longer cleared. Start again at step 2.
 
 ## 5. After the merge
 
 1. From the worktree of step 0, after a new fetch, run `npm run finish -- 31`, without `--train`. On a merged pull request it skips the merge, waits for the deploy, checks the live pages, the certificate and the checks on `main`, thanks the contributor if nobody has, and cleans up.
-2. If it says that the change isn't live yet, the site may still be waiting for the checks on `main`, about 14 minutes. Run it again after that. If it stops for another reason, solve what it says and run it again. Never delete a folder with work in it to make it pass.
+2. If it says that the change isn't live yet, the site may still be waiting for its next release: see "The release branch" in `docs/reviewing.md`. Run it again after that. If it stops for another reason, solve what it says and run it again. Never delete a folder with work in it to make it pass.
 3. Check that the contributor is on https://opencities.dev/contributors.
 4. Report in three lines: what is live, with the link, whether the thank-you is posted, and what is left.
 

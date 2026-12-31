@@ -136,15 +136,16 @@ test("those who merge only cities and parks clear only files of places, all of t
 });
 test("they also clear a place's own build script and drawing scripts, when the place itself changes and it is clear whose they are", () => {
   const main = ["pl/krakow", "us/san-jose", "mx/san-jose-del-cabo", "es/granada", "ni/granada", "us/portland", "us/bath"], ok = (files, login = "ann", author = "cat", places = main) => mayClear(people, login, author, files, places);
-  const krakow = "places/pl/krakow/scene.json", builder = (id) => `packages/opencities/src/builder/cities/${id}.mjs`, art = (name) => `site/scripts/art/${name}`;
-  for (const extra of [builder("pl-krakow"), art("krakow.mjs"), art("krakow.json"), art("krakow-old-town.mjs")]) assert.ok(ok([krakow, extra]), extra);
+  const krakow = "places/pl/krakow/scene.json", builder = (id) => `packages/opencities/src/builder/cities/${id}.mjs`, art = (name) => `site/scripts/art/${name}`, data = (name) => `packages/opencities/src/builder/cities/data/${name}.json`;
+  for (const extra of [builder("pl-krakow"), art("krakow.mjs"), art("krakow.json"), art("krakow-old-town.mjs"), art("krakow-plan.py"), data("pl-krakow"), data("pl-krakow-roofs")]) assert.ok(ok([krakow, extra]), extra);
   assert.ok(ok([krakow, builder("pl-krakow"), art("krakow-wawel.mjs"), art("krakow-wawel.json")]));
   assert.equal(ok([builder("pl-krakow"), art("krakow.mjs")]), false, "scripts alone");
   assert.equal(ok([krakow, art("krakow.mjs")], "ann", "Ann"), false, "their own");
+  assert.equal(ok([data("pl-krakow")]), false, "data alone");
   assert.equal(ok([krakow, art("krakow.mjs")], "cy"), false, "somebody in another row");
   assert.equal(ok([krakow, art("krakow.mjs")], "ann", "cat", []), false, "without the places on main nobody knows whose it is");
   // Another place's, shared code, and everything else.
-  for (const extra of [builder("us-bath"), art("bath.mjs"), builder("us-krakow"), art("krakowska.mjs"), art("car.mjs"), art("deep/krakow.mjs"), art("krakow.sh"), "packages/opencities/src/builder/cities/data/pl-krakow.json", "packages/opencities/src/builder/cities/pl-krakow.json", "packages/opencities/src/builder/poland.mjs", "packages/opencities/src/engine/x.ts", "packages/opencities/tests/krakow.test.mjs", "site/tests/krakow.test.mjs", "BUILDING.md", "package.json", ".github/workflows/check.yml", "site/scripts/art/../krakow.mjs", "site/scripts/krakow.mjs"]) assert.equal(ok([krakow, builder("pl-krakow"), extra]), false, extra);
+  for (const extra of [builder("us-bath"), art("bath.mjs"), builder("us-krakow"), art("krakowska.mjs"), art("car.mjs"), art("deep/krakow.mjs"), art("krakow.sh"), data("us-bath"), data("us-krakow"), data("pl-krakowska"), data("deep/pl-krakow"), "packages/opencities/src/builder/cities/data/pl-krakow.mjs", "packages/opencities/src/builder/cities/pl-krakow.json", "packages/opencities/src/builder/poland.mjs", "packages/opencities/src/engine/x.ts", "packages/opencities/tests/krakow.test.mjs", "site/tests/krakow.test.mjs", "BUILDING.md", "package.json", ".github/workflows/check.yml", "site/scripts/art/../krakow.mjs", "site/scripts/krakow.mjs"]) assert.equal(ok([krakow, builder("pl-krakow"), extra]), false, extra);
   // Names that begin alike: the longest that fits decides.
   const jose = "places/us/san-jose/scene.json", cabo = "places/mx/san-jose-del-cabo/scene.json";
   assert.ok(ok([jose, art("san-jose-cathedral.mjs")])); assert.ok(ok([cabo, art("san-jose-del-cabo-church.mjs")]));
@@ -152,7 +153,9 @@ test("they also clear a place's own build script and drawing scripts, when the p
   assert.equal(ok([jose, builder("mx-san-jose-del-cabo")]), false);
   // The same name in two countries: a drawing script could be either's, but the builder's file names the country.
   const granada = "places/es/granada/scene.json";
-  assert.equal(ok([granada, art("granada-alhambra.mjs")]), false); assert.equal(ok([granada, "places/ni/granada/scene.json", art("granada.mjs")]), false); assert.ok(ok([granada, builder("es-granada")]));
+  assert.equal(ok([granada, art("granada-alhambra.mjs")]), false); assert.equal(ok([granada, "places/ni/granada/scene.json", art("granada.mjs")]), false); assert.ok(ok([granada, builder("es-granada"), data("es-granada-walls")]));
+  assert.equal(ok(["places/us/portland-maine/place.json", data("us-portland-maine")]), false, "data that could be Portland's");
+  assert.ok(ok(["places/fr/albi/place.json", data("fr-albi-walls")]));
   // A new place counts with its place.json, and also makes a name unclear.
   assert.ok(ok(["places/fr/albi/place.json", builder("fr-albi"), art("albi.mjs"), art("albi-cathedral.mjs")]));
   assert.equal(ok(["places/us/krakow-wawel/place.json", art("krakow-wawel.mjs")]), false, "a new place never takes a script that fits a place on main");

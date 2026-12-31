@@ -21,17 +21,19 @@ const WORDS = /^site\/src\/i18n\/[a-z-]+\.json$/;
 const TESTS = /^(?:(?:site|packages\/opencities)\/tests\/[a-z0-9-]+\.test\.mjs|site\/scripts\/art\/[a-z0-9./-]+\.(?:mjs|json))$/;
 const CODE = /^(?:site\/src\/(?:app|components|lib)|packages\/opencities\/src\/(?:engine|builder|plants))\/[a-z0-9./[\]_-]+\.(?:ts|tsx|mjs|css)$/i;
 /** What always asks among those: whatever decides what lands, signs people in, keeps or counts something about visitors, holds a secret, costs money or draws the map. A file that reads the computer's settings asks too, which `textAsks` finds. */
-const ALWAYS = [
+const DECIDES = [
   /^docs\/(?:reviewing|decision-cards|shared-map)\.md$/,
-  /^site\/tests\/(?:auto-merge|buildings-lane|by-rule|claude-review|clearing|decide|kinds|merged|place-lane|release|review-tools|rules|second-read|sign-in|take-back|train)\.test\.mjs$/,
+  /^site\/tests\/(?:alone|auto-merge|buildings-lane|by-rule|claude-review|clearing|decide|kinds|merged|place-words|release|review-tools|rules|second-read|sign-in|take-back|train)\.test\.mjs$/,
   /^site\/src\/app\/(?:api|dev|privacy|\[place\]\/(?:dev|privacy))\//,
   /^site\/src\/components\/(?:account|dev|review|rules|submit|swipe)\.tsx$/,
   /^site\/src\/lib\/(?:analytics|ask|daily|dashboard|database|decide|decided|decisions|dev|dev-page|explorers|firestore|github|invite|limits|live|mail|mcp|mcp-count|metrics|more|queue|report|reports|rule-desk|rules|sign-in|wish-desk|wishes)\.ts$/,
-  // What draws the map in every city. A mistake there slows all of them down, and nothing here can tell whether we timed the change ourselves.
-  /^packages\/opencities\/src\/engine\//,
   // What the jobs with a key to main or to Claude run too. The tests follow their imports.
-  /^(?:site\/src\/lib\/(?:brand|countries|language|pull|titled)\.ts)$/,
+  /^(?:site\/src\/lib\/(?:brand|countries|language|pull|titled)\.ts|packages\/opencities\/src\/builder\/languages\.mjs)$/,
 ];
+// What draws the map in every city. A mistake there slows all of them down, and nothing here can tell whether we timed the change ourselves.
+const ALWAYS = [...DECIDES, /^packages\/opencities\/src\/engine\//];
+/** Whether a file helps to decide what lands and who may land it, or signs people in. The jobs and scripts, their tests and settings, every page in docs, and our skills count too, so a person reads such a file again whenever `main` changed it. Drawing scripts don't. */
+export const decides = (path) => odd(path) || /^\.|^docs\/|^CONTRIBUTING\.md$|^site\/(?:scripts\/(?!art\/)|tests\/)|(?:^|\/)(?:package(?:-lock)?|tsconfig)\.json$|^[^/]*\.config\.\w+$|^site\/[^/]*$/.test(path) || DECIDES.some((x) => x.test(path));
 const odd = (path) => path.split("/").some((part) => part === "" || part === "." || part === "..");
 
 /** The kind of one file. Only its path counts, never what the pull request says about itself.

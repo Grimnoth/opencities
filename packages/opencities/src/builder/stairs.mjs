@@ -9,7 +9,7 @@ import { overtureRows } from "./overture.mjs";
 
 export const COLUMNS = ["class", "subclass", "names", "sources", "connectors", "road_surface", "road_flags", "level_rules", "width_rules", "geometry"];
 const HIDDEN = /tunnel|indoor|covered|construction|abandoned/, SOFT = /unpaved|dirt|gravel/;
-const wayOf = (r) => r.sources?.find((s) => s.dataset === "OpenStreetMap")?.record_id?.match(/^w\d+/)?.[0];
+export const wayOf = (r) => r.sources?.find((s) => s.dataset === "OpenStreetMap")?.record_id?.match(/^w\d+/)?.[0];
 /** Whether people see it from the street. Stairs in stations and passages lie on other levels. */
 const open = (r) => !r.road_flags?.some((f) => f.values?.some((v) => HIDDEN.test(v))) && !r.level_rules?.some((l) => l.value);
 

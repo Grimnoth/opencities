@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { answers, barred, boardOf, cardOf, CLAUDE, claudeCardOf, clean, copied, FIND, glanceOf, MARKER, newestCard, ours, pictureOf, picturesIn, pointsOf, readPulls, refreshed, restore, revisionOf, RULES, slim, trustedOf, trusts, withPoint } from "../src/lib/decisions.ts";
+import { answers, backOf, barred, boardOf, cardOf, CLAUDE, claudeCardOf, clean, copied, FIND, frontOf, glanceOf, MARKER, newestCard, ours, pictureOf, picturesIn, pointsOf, readPulls, refreshed, restore, revisionOf, RULES, slim, trustedOf, trusts, withPoint } from "../src/lib/decisions.ts";
 import { mergersOf } from "../scripts/auto-merge.mjs";
 import { goOf } from "../src/lib/decide.ts";
 import { chosen, decisionsIn, notGo } from "../scripts/decided.mjs";
@@ -361,6 +361,25 @@ test("what was found goes into the note to the author with a tap, and out with a
   assert.equal(both, "Thank you!\n\n- It is 12 m too tall (w1).\n- Is the photo free?");
   assert.deepEqual([withPoint(both, a), withPoint(one, a), withPoint(withPoint("", a), a)], ["Thank you!\n\n- Is the photo free?", "Thank you!", ""]);
   assert.equal(withPoint("x".repeat(3995), a).length, 3995, "a line that no longer fits stays out");
+});
+
+test("The front of a card has its whole question, with what the answer hangs on", () => {
+  const front = (more, claude = "unsure") => frontOf({ claude, card: more && { questions: [], fact: "", risk: "", by: CLAUDE, claude: true, ...more } }), long = `Is ${"a very long question ".repeat(9)}fine?`;
+  assert.deepEqual(front({ questions: [long, "Is the photo free?"], fact: "It dates from 1954.", risk: "Slower phones." }), { asks: long, of: 2, fact: "It dates from 1954." });
+  assert.equal(front({ questions: ["Is it fine?"], risk: "Slower phones. And more." }).fact, "Slower phones.", "an older card has no fact");
+  assert.deepEqual(front({ risk: "Slower phones." }), { asks: "", of: 0, fact: "Slower phones." }, "unsure without a question");
+  assert.equal(front({ questions: ["Is it fine?"], claude: false }, "pass").asks, "Is it fine?", "a maintainer's card");
+  for (const none of [front(null), front({}), front({ risk: "Slower phones." }, "pass"), front({ risk: "Slower phones.", claude: false })]) assert.equal(none, null);
+  assert.equal(cardOf(body(card({ fact: "x".repeat(200) }))).fact.length, 160);
+});
+
+test("A card that suggests sending it back has the note for its button", () => {
+  const back = (draft, recommendation = "Not yet") => backOf({ card: { draft, recommendation } });
+  assert.deepEqual(back("Thanks for adding Florence. Could you name the photos? And their licenses?"), { note: "Thanks for adding Florence. Could you name the photos? And their licenses?", short: "… Could you name the photos? And their licenses?" });
+  assert.equal(back("Could you name the photos? Thank you!").short, "Could you name the photos? Thank you!", "what is asked stays");
+  assert.equal(back("Thanks!").short, "Thanks!");
+  assert.deepEqual(back(""), { note: "", short: "" }, "somebody has to write it");
+  for (const none of [back("Hi.", "Go"), back("Hi.", null), backOf({ card: null })]) assert.equal(none, null);
 });
 
 test("A row and a swipe have one line of at most 90 characters, and a question comes before a summary", () => {

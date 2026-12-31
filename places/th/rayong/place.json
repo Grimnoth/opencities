@@ -130,6 +130,12 @@
       "license": "ODbL-1.0",
       "url": "https://commons.wikimedia.org/wiki/File:(2022)_%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B9%80%E0%B8%88%E0%B8%94%E0%B8%B5%E0%B8%A2%E0%B9%8C%E0%B8%81%E0%B8%A5%E0%B8%B2%E0%B8%87%E0%B8%99%E0%B9%89%E0%B8%B3_%E0%B8%AD.%E0%B9%80%E0%B8%A1%E0%B8%B7%E0%B8%AD%E0%B8%87_%E0%B8%88.%E0%B8%A3%E0%B8%B0%E0%B8%A2%E0%B8%AD%E0%B8%87_(1).jpg",
       "used": "Shape of Phra Chedi Klang Nam"
+    },
+    {
+      "name": "Overture Maps Foundation, from OpenStreetMap",
+      "license": "ODbL-1.0",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Which main roads are one-way"
     }
   ]
 }

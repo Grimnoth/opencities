@@ -25,6 +25,7 @@ const HELP = `OpenCities: build our cities in 3D, together.
   opencities new "Portland, Maine"       Build a city, town or national park from open map data
       --at "Yosemite Village"             Center the map on a spot, or on "lat, lon"
       --name London                       Call it this, if the map's name isn't the usual one
+      --within "New York"                 The city that it is a part of, or "none" if it stands alone
       --reach 3000                        Meters from the center to the edge (1000 to 15000)
       --extract city.osm.pbf              Read a downloaded map file instead of asking the free service
       --most 40000                        Draw up to this many buildings, for a dense city (at most 44200)
@@ -56,11 +57,13 @@ const HELP = `OpenCities: build our cities in 3D, together.
       --extract city.osm.pbf              Read a downloaded map file instead of asking the free service
   opencities postboxes places/us/portland
                                          Read where its postboxes stand ("new" already does this)
+  opencities pools places/us/portland    Read its splash pools and fountains ("new" already does this)
   opencities gardens places/us/portland  Read its hedges, shrubs, flower beds and tall grass ("new" already does this)
   opencities stairs places/us/portland   Read its outdoor stairs ("new" already does this)
   opencities fences places/us/portland   Read its fences and walls again ("new" already does this)
       --extract city.osm.pbf              Read a downloaded map file instead of asking the free service
       --extract city.osm.pbf              Read a downloaded map file instead of asking the free service
+  opencities footpaths places/us/portland  Read its footpaths, bike paths and squares ("new" already does this)
   opencities piers places/us/portland    Read its piers, floating docks and marinas ("new" already does this)
       --extract city.osm.pbf              Read a downloaded map file instead of asking the free service
   opencities about places/us/portland    Read what the building panel says: address, hours, record, website ("new" already does this)
@@ -88,7 +91,7 @@ const HELP = `OpenCities: build our cities in 3D, together.
       --credit "Project name"  --notes "What was estimated"
   opencities check [places/us/portland]   Check one place, or all of them
 `;
-const { values, positionals: [command, target, file, ...others] } = parseArgs({ allowPositionals: true, options: { at: { type: "string" }, reach: { type: "string" }, extract: { type: "string" }, approved: { type: "string" }, near: { type: "string" }, mid: { type: "string" }, most: { type: "string" }, "photo-year": { type: "string" }, name: { type: "string" }, ...Object.fromEntries(["building", "by", "source", "license", "turn", "scale", "replaces", "credit", "notes"].map((k) => [k, { type: "string" }])), partly: { type: "boolean" }, hollow: { type: "boolean" }, open: { type: "boolean" }, under: { type: "boolean" }, houses: { type: "boolean" }, areas: { type: "boolean" }, stations: { type: "boolean" }, gate: { type: "string", multiple: true }, help: { type: "boolean", short: "h" } } });
+const { values, positionals: [command, target, file, ...others] } = parseArgs({ allowPositionals: true, options: { at: { type: "string" }, reach: { type: "string" }, extract: { type: "string" }, approved: { type: "string" }, near: { type: "string" }, mid: { type: "string" }, most: { type: "string" }, "photo-year": { type: "string" }, name: { type: "string" }, within: { type: "string" }, ...Object.fromEntries(["building", "by", "source", "license", "turn", "scale", "replaces", "credit", "notes"].map((k) => [k, { type: "string" }])), partly: { type: "boolean" }, hollow: { type: "boolean" }, open: { type: "boolean" }, under: { type: "boolean" }, houses: { type: "boolean" }, areas: { type: "boolean" }, stations: { type: "boolean" }, gate: { type: "string", multiple: true }, help: { type: "boolean", short: "h" } } });
 const say = (...m) => console.log(...m);
 
 async function create(query) {
@@ -107,6 +110,11 @@ async function create(query) {
   if (values.name) place.name = values.name;
   const id = `${place.code}/${slug(place.name)}`, folder = join("places", id);
   const old = existsSync(join(folder, "place.json")) ? JSON.parse(readFileSync(join(folder, "place.json"), "utf8")) : null;
+  // One rule for every place: its article says whether it is part of a city. Asked before the long work starts.
+  const { answerOf, introOf, placesIn } = await import("../src/within.mjs"), { getJson } = await import("../src/builder/net.mjs"), { placeFolders } = await import("../src/check.mjs");
+  const unasked = place.kind === "city" && !values.within && !old, intro = values.within || unasked ? await introOf(place.wikidata, getJson) : null;
+  const part = await answerOf(values.within, place, old, { find: lookUp, intro, today: new Date().toISOString().slice(0, 10), all: values.within ? placesIn(placeFolders()) : [] });
+  if (unasked) say(`Is ${place.name} part of a city?${intro ? ` Its Wikipedia article starts: "${intro.text}" (${intro.source})` : " No Wikipedia article was found."}${place.around ? ` The map puts it in ${place.around}.` : ""}\nIf it is, stop here and run this again with --within "the city". If the city is unclear, or it is a town of its own, go on. See "Is it part of a city?" in AGENTS.md.`);
   // Only places made by this command have a "built" date. The first four hold laser scan detail it can't make again.
   if (old && !old.built) throw new Error(`${place.name} was made with laser scans, and rebuilding it here would replace them with estimates. Improve its buildings instead, as described in AGENTS.md.`);
   const center = (values.at ? await spot(values.at) : place.center).map((n) => Math.round(n * 1e5) / 1e5);
@@ -193,7 +201,7 @@ async function create(query) {
   const about = {
     id, name: place.name, region: old?.region ?? place.region, country: place.country, ...(names && { names }), kind: place.kind, center, reach, ...(flat && { elevation: elevationOf(flat.up, flat, scene) }), ...(old?.completed && { completed: old.completed }),
     population: place.population, populationSource: place.populationSource, qualifies: rule.ok ? rule.why : `Approved in ${values.approved}`,
-    osm: place.osm, wikidata: place.wikidata, style: old?.style ?? (place.kind === "park" ? "park" : "city"), maintainers: old?.maintainers ?? [], photos, ...(photos && photo.year && { photoYear: photo.year }), ...(looked.length && { photoSpots: spots }), ...(most !== mostFor(reach) && { most }), counts, relief: Math.round(relief), built: today, added: old ? old.added : today, ...(old?.access && { access: old.access }), ...(old?.view && { view: old.view }), ...(old?.walk && { walk: old.walk }), ...(old?.mappedSidewalks && { mappedSidewalks: old.mappedSidewalks }), ...(old?.landmarks && { landmarks: old.landmarks }), ...(old?.named && { named: old.named }), ...(old?.tallGrass && { tallGrass: old.tallGrass }), ...(old?.wildGrass && { wildGrass: old.wildGrass }), ...(old?.unfinished && { unfinished: old.unfinished }), ...(old?.private && { private: old.private }), ...(old?.ownHouses && { ownHouses: old.ownHouses }),
+    osm: place.osm, wikidata: place.wikidata ?? old?.wikidata ?? null, ...part, style: old?.style ?? (place.kind === "park" ? "park" : "city"), maintainers: old?.maintainers ?? [], photos, ...(photos && photo.year && { photoYear: photo.year }), ...(looked.length && { photoSpots: spots }), ...(most !== mostFor(reach) && { most }), counts, relief: Math.round(relief), built: today, added: old ? old.added : today, ...(old?.access && { access: old.access }), ...(old?.view && { view: old.view }), ...(old?.walk && { walk: old.walk }), ...(old?.mappedSidewalks && { mappedSidewalks: old.mappedSidewalks }), ...(old?.landmarks && { landmarks: old.landmarks }), ...(old?.named && { named: old.named }), ...(old?.tallGrass && { tallGrass: old.tallGrass }), ...(old?.wildGrass && { wildGrass: old.wildGrass }), ...(old?.unfinished && { unfinished: old.unfinished }), ...(old?.private && { private: old.private }), ...(old?.ownHouses && { ownHouses: old.ownHouses }),
     sources: [
       { name: "OpenStreetMap contributors", license: "ODbL-1.0", url: "https://www.openstreetmap.org/copyright", used: "Buildings, streets, water, parks" },
       // A city whose own ground covers the whole map uses none of these, unless mountains stand around it.
@@ -229,8 +237,10 @@ async function create(query) {
   await (await import("../src/builder/street.mjs")).addStreet(folder, say, { extract: values.extract });
   await (await import("../src/builder/postboxes.mjs")).addPostboxes(folder, say, { extract: values.extract }).catch((e) => say(`Its postboxes couldn't be read (${e.message}). To try again: npm run postboxes -- ${folder}`));
   await (await import("../src/builder/gardens.mjs")).addGardens(folder, say, { extract: values.extract }).catch((e) => say(`Its gardens couldn't be read (${e.message}). To try again: npm run gardens -- ${folder}`));
+  await (await import("../src/builder/pools.mjs")).addPools(folder, say, { extract: values.extract }).catch((e) => say(`Its splash pools couldn't be read (${e.message}). To try again: npm run pools -- ${folder}`));
   await (await import("../src/builder/stairs.mjs")).addStairs(folder, say).catch((e) => say(`Its stairs couldn't be read (${e.message}). To try again: npm run stairs -- ${folder}`));
   await (await import("../src/builder/fences.mjs")).addFences(folder, say, { extract: values.extract }).catch((e) => say(`Its fences couldn't be read (${e.message}). To try again: npm run fences -- ${folder}`));
+  await (await import("../src/builder/footpaths.mjs")).addFootpaths(folder, say).catch((e) => say(`Its footpaths couldn't be read (${e.message}). To try again: npm run footpaths -- ${folder}`));
   await (await import("../src/builder/piers.mjs")).addPiers(folder, say, { extract: values.extract }).catch((e) => say(`Its piers couldn't be read (${e.message}). To try again: npm run piers -- ${folder}`));
   // The streets are still here from reading the map, so nothing is asked twice.
   if (place.kind === "city") await (await import("../src/builder/road-facts.mjs")).addRoadFacts(folder, say, { ways: map.ground }).catch((e) => say(`The map is saved, but not what is known about its streets (${e.message}). To try again: npm run road-facts -- ${folder}`));
@@ -291,11 +301,13 @@ try {
   else if (command === "border" && target) await addBorder(target.replace(/\/$/, ""));
   else if (command === "elevation" && target) await (await import("../src/builder/elevation.mjs")).addElevation(target.replace(/\/$/, ""), say);
   else if (command === "street" && target) await (await import("../src/builder/street.mjs")).addStreet(target.replace(/\/$/, ""), say, { extract: values.extract });
+  else if (command === "pools" && target) await (await import("../src/builder/pools.mjs")).addPools(target.replace(/\/$/, ""), say, { extract: values.extract });
   else if (command === "houses" && target) await (await import("../src/builder/houses.mjs")).addHouses(target.replace(/\/$/, ""), say);
   else if (command === "gardens" && target) await (await import("../src/builder/gardens.mjs")).addGardens(target.replace(/\/$/, ""), say, { extract: values.extract });
   else if (command === "stairs" && target) await (await import("../src/builder/stairs.mjs")).addStairs(target.replace(/\/$/, ""), say);
   else if (command === "fences" && target) await (await import("../src/builder/fences.mjs")).addFences(target.replace(/\/$/, ""), say, { extract: values.extract });
   else if (command === "lifts" && target) await (await import("../src/builder/lifts.mjs")).addLifts(target.replace(/\/$/, ""), say, { extract: values.extract });
+  else if (command === "footpaths" && target) await (await import("../src/builder/footpaths.mjs")).addFootpaths(target.replace(/\/$/, ""), say);
   else if (command === "piers" && target) await (await import("../src/builder/piers.mjs")).addPiers(target.replace(/\/$/, ""), say, { extract: values.extract });
   else if (command === "postboxes" && target) await (await import("../src/builder/postboxes.mjs")).addPostboxes(target.replace(/\/$/, ""), say, { extract: values.extract });
   else if (command === "furniture" && target) await (await import("../src/builder/furniture.mjs")).addFurniture(target.replace(/\/$/, ""), say);

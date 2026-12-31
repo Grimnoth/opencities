@@ -25,10 +25,20 @@ const square = {
 
 test("a packed square comes back exactly as it was", () => {
   const packed = packRows(square);
-  assert.deepEqual(packed.packed, ["b", "t", "m"]);
-  assert.deepEqual(packed.b[1], [9, 0, 12, 20, -38, 10, 0, 0, 13]);
+  assert.deepEqual([packed.packed, packed.fine], [["b", "p", "t", "m"], ["p"]]);
+  assert.deepEqual(packed.b, [[4, 1, 30, 0, 0, 40, 0, 0, 30], [5, null, 12, 20, -38, 10, 0, 0, 13]]);
+  assert.deepEqual(packed.p[0], [30, 0, 0, 0, 0, 1, "", "", 7, 2, 50, 0, 850, 0, 0, 900]);
   assert.deepEqual(packed.m[0][1].faces, [["#cdc3b1", "stone", 0, 1, 1], ["", "windows", 0, -1, -1]]);
   assert.deepEqual(unpackRows(JSON.parse(JSON.stringify(packed))), square);
+});
+
+test("every kind of id comes back, and sections of one building name it once", () => {
+  const section = (nth, id, ...ring) => [30, 0, 0, 0, 0, 1, "", "", nth, id, ...ring], many = { b: [], t: [], p: [section(8, "r5", 1, 2, 3, 4, 5, 6), section(9, "w70", 1.25, -2.5, 3, 4, 5, 6.01), section(9, "w70", 0, 0, 1, 0, 1, 1), section(12, 0, 0, 0, 1, 0, 1, 1), section(12, "w70", 0, 0, 1, 0, 1, 1), section(3, "w9", 0, 0, 1, 0, 1, 1), section(4, "w012", 0, 0, 1, 0, 1, 1)] };
+  const packed = packRows(many);
+  assert.deepEqual(packed.p.map((r) => r[9]), ["r5", 70, 0, null, 0, -61, "w012"]);
+  assert.deepEqual(unpackRows(JSON.parse(JSON.stringify(packed))), many);
+  const finer = { ...many, p: [section(1, "w1", 0.125, 0, 1, 0, 1, 1)] };
+  assert.deepEqual(packRows(finer), finer);
 });
 
 test("a square that isn't packed, or can't be, stays the same", () => {
@@ -38,7 +48,8 @@ test("a square that isn't packed, or can't be, stays the same", () => {
 });
 
 test("a square is read from its smaller file only where it has one", async () => {
-  const asked = [], read = squaresFrom([{ key: "a", packed: true }, { key: "b" }], async (name) => { asked.push(name); return JSON.parse(JSON.stringify(name === "a-packed" ? packRows(square) : square)); });
+  const asked = [], read = squaresFrom([{ key: "a", steps: true }, { key: "b" }, { key: "c", packed: true }], async (name) => { asked.push(name); return JSON.parse(JSON.stringify(/-steps$/.test(name) ? packRows(square) : name === "c-packed" ? { ...square, b: [[4, "w1", 30, 0, 0, 40, 0, 0, 30]], packed: ["b"] } : square)); });
   assert.deepEqual([await read("a"), await read("b"), await read("a-small")], [square, square, square]);
-  assert.deepEqual(asked, ["a-packed", "b", "a-small"]);
+  assert.deepEqual((await read("c")).b, [square.b[0]]);
+  assert.deepEqual(asked, ["a-steps", "b", "a-small", "c-packed"]);
 });

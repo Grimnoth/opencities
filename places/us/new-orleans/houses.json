@@ -1,0 +1,11 @@
+{
+  "about": "Townhouses with galleries in the French Quarter, and Creole cottages and shotgun houses in the Marigny and Trem\u00e9. Which house has which type isn't recorded here, so it follows the height, and the galleries, colors and shutters are typical.",
+  "rules": [
+    {"style": "french-quarter", "height": [6.2, 15], "size": [40, 900], "area": [[29.9552, -90.0718], [29.9657, -90.0632], [29.9612, -90.0572], [29.9508, -90.0655]], "source": "https://nola.gov/nola/media/VCC/Documents/Design%20Guidelines/Townhouse-Handout.pdf", "checked": "2026-12-30"},
+    {"style": "creole-cottage", "height": [3.4, 6.2], "size": [40, 900], "area": [[29.9552, -90.0718], [29.9657, -90.0632], [29.9612, -90.0572], [29.9508, -90.0655]], "source": "https://nola.gov/nola/media/HDLC/Guidelines/03-Architectural-Styles.pdf", "checked": "2026-12-30"},
+    {"style": "shotgun", "height": [3.4, 10], "size": [40, 2600], "share": 0.5, "area": [[29.966, -90.0637], [29.9612, -90.0565], [29.962, -90.046], [29.9684, -90.0472]], "source": "https://nola.gov/nola/media/HDLC/Historic%20Districts/Faubourg-Marigny.pdf", "checked": "2026-12-30"},
+    {"style": "creole-cottage", "height": [3.4, 10], "size": [40, 2600], "area": [[29.966, -90.0637], [29.9612, -90.0565], [29.962, -90.046], [29.9684, -90.0472]], "source": "https://nola.gov/nola/media/HDLC/Historic%20Districts/Faubourg-Marigny.pdf", "checked": "2026-12-30"},
+    {"style": "shotgun", "height": [3.4, 8], "size": [40, 900], "share": 0.55, "area": [[29.9557, -90.0726], [29.966, -90.0637], [29.9765, -90.0785], [29.9708, -90.0828], [29.9625, -90.0785]], "source": "https://nola.gov/nola/media/HDLC/Guidelines/03-Architectural-Styles.pdf", "checked": "2026-12-30"},
+    {"style": "creole-cottage", "height": [3.4, 8], "size": [40, 900], "area": [[29.9557, -90.0726], [29.966, -90.0637], [29.9765, -90.0785], [29.9708, -90.0828], [29.9625, -90.0785]], "source": "https://nola.gov/nola/media/HDLC/Guidelines/03-Architectural-Styles.pdf", "checked": "2026-12-30"}
+  ]
+}

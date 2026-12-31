@@ -92,6 +92,7 @@
   "qualifies": "Vizhinjam, the harbor town on this map, had 20,714 people in 2011.",
   "osm": "node/304916587",
   "wikidata": "Q1785641",
+  "within": { "city": "Trivandrum", "wikidata": "Q167715", "source": "https://en.wikipedia.org/wiki/Kovalam", "checked": "2026-12-30" },
   "style": "kovalam",
   "maintainers": [
     "rajivjc"

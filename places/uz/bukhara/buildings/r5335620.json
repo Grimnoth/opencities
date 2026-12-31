@@ -1,0 +1,17 @@
+{
+  "id": "r5335620",
+  "name": "Kalyan Mosque",
+  "by": "Nuruddinjr",
+  "facts": {
+    "height": {
+      "value": 30,
+      "source": "https://en.wikipedia.org/wiki/Po-i-Kalyan",
+      "checked": "2026-12-30"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/relation/5335620",
+    "https://commons.wikimedia.org/wiki/File:Kalan_Minaret_02.jpg"
+  ],
+  "notes": "The 3D model is in models/kalyan-mosque.json. The height is that of the blue dome without its finial. OpenStreetMap has 38 m, which looks too high beside the minaret in photos."
+}

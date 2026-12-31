@@ -1,0 +1,87 @@
+{
+ "id": "w699964447",
+ "name": "Tower",
+ "by": "gdilla",
+ "shapeSources": [
+  "https://www.usgs.gov/3d-elevation-program",
+  "https://www.openstreetmap.org/way/699964447"
+ ],
+ "notes": "A plain shape. The outline and top of every step were read from the USGS laser scan AZ_MaricopaPinal_1_2020, whose highest point here, masts and equipment included, is 51.7 m above the ground around it. Windows and colors are typical, not counted.",
+ "sections": [
+  {
+   "outline": [
+    [
+     33.4606144,
+     -112.0757952
+    ],
+    [
+     33.4606144,
+     -112.0755045
+    ],
+    [
+     33.4605066,
+     -112.0755045
+    ],
+    [
+     33.4605066,
+     -112.0756983
+    ],
+    [
+     33.4604527,
+     -112.0757198
+    ],
+    [
+     33.4604527,
+     -112.0758706
+    ],
+    [
+     33.4606055,
+     -112.0758706
+    ]
+   ],
+   "top": 44.8
+  },
+  {
+   "outline": [
+    [
+     33.4605965,
+     -112.0758598
+    ],
+    [
+     33.4605965,
+     -112.075526
+    ],
+    [
+     33.4605066,
+     -112.075526
+    ],
+    [
+     33.4605066,
+     -112.0755583
+    ],
+    [
+     33.4605246,
+     -112.0755583
+    ],
+    [
+     33.4605246,
+     -112.0756337
+    ],
+    [
+     33.4605156,
+     -112.0756875
+    ],
+    [
+     33.4604707,
+     -112.0757198
+    ],
+    [
+     33.4604617,
+     -112.075849
+    ]
+   ],
+   "base": 44.8,
+   "top": 48.1
+  }
+ ]
+}

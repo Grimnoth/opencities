@@ -1,0 +1,49 @@
+{
+ "id": "w1105641694",
+ "name": "Building",
+ "by": "gdilla",
+ "shapeSources": [
+  "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+  "https://www.openstreetmap.org/way/1105641694"
+ ],
+ "notes": "The USGS laser scan of 2020 saw an empty lot here, and the map got this building after it. Its height is only typical for a building of this size.",
+ "sections": [
+  {
+   "outline": [
+    [
+     33.4346655,
+     -112.0715863
+    ],
+    [
+     33.4341431,
+     -112.0715825
+    ],
+    [
+     33.4341512,
+     -112.0700077
+    ],
+    [
+     33.43469,
+     -112.0700116
+    ],
+    [
+     33.4346892,
+     -112.0701808
+    ],
+    [
+     33.4347551,
+     -112.0701813
+    ],
+    [
+     33.4347527,
+     -112.0711587
+    ],
+    [
+     33.4346598,
+     -112.0711609
+    ]
+   ],
+   "top": 9.5
+  }
+ ]
+}

@@ -108,15 +108,15 @@
     "floors": 1268,
     "guessed": 448,
     "sections": 599,
-    "bridges": 22,
-    "trees": 84107,
+    "bridges": 26,
+    "trees": 84125,
     "mappedTrees": 24175,
-    "joined": 49041,
-    "blocks": 25595,
-    "canopy": 1591095
+    "joined": 49035,
+    "blocks": 25583,
+    "canopy": 1591002
   },
   "relief": 247,
-  "built": "2026-12-28",
+  "built": "2026-12-30",
   "added": "2026-12-28",
   "view": {
     "at": [

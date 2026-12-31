@@ -1,0 +1,90 @@
+{
+ "id": "w799140758",
+ "name": "Building beside Bhagavathy Temple",
+ "by": "rajivjc",
+ "facts": {},
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/799140758"
+ ],
+ "notes": "Drawn low with tiled roofs, because photos of the temple beside it show no tall building behind it. The usual guess for a building this wide was four floors. Its height is estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     10.2263645,
+     76.1981115
+    ],
+    [
+     10.2263645,
+     76.1984738
+    ],
+    [
+     10.2264748,
+     76.1984738
+    ],
+    [
+     10.2264748,
+     76.1981115
+    ]
+   ],
+   "top": 6.4,
+   "roof": "gable",
+   "roofHeight": 2.8,
+   "wall": "#e6dcc4",
+   "roofColor": "#a2513a",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     10.2261755,
+     76.1982429
+    ],
+    [
+     10.2261755,
+     76.1983789
+    ],
+    [
+     10.2263645,
+     76.1983789
+    ],
+    [
+     10.2263645,
+     76.1982429
+    ]
+   ],
+   "top": 6.4,
+   "roof": "gable",
+   "roofHeight": 2.8,
+   "wall": "#e6dcc4",
+   "roofColor": "#a2513a",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     10.2261366,
+     76.1983972
+    ],
+    [
+     10.2261366,
+     76.1985423
+    ],
+    [
+     10.2262768,
+     76.1985423
+    ],
+    [
+     10.2262768,
+     76.1983972
+    ]
+   ],
+   "top": 6.4,
+   "roof": "gable",
+   "roofHeight": 2.8,
+   "wall": "#e6dcc4",
+   "roofColor": "#a2513a",
+   "windows": "separate"
+  }
+ ]
+}

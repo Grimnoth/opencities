@@ -14,6 +14,12 @@ test("each map of a city on two maps knows the buildings of the other, and where
   assert.deepEqual(JSON.parse(factsText(city)), city);
 });
 
+test("a building that a 3D model stands in for has a spot too", () => {
+  const models = [{ id: "w5", corners: [-22264, 0, 11132, 200, 300, 0, 0, 0, 200] }, { id: "w6", corners: [0, 0, 0] }];
+  // The middle of the model, 2,216.4 m west and 1,123.2 m north of the center. One without facts has no page to lead to.
+  assert.deepEqual(spotsOf({ buildings: [], models }, [0, 0], { w5: { name: "Beach Hotel" } }), { w5: [0.01009, -0.01991] });
+});
+
 test("people on either map of a city are on the one that draws the ground under them", () => {
   // The city's border reaches past its first map, over all of the second one.
   const first = { id: "city", center: [37.8, -122.425], reach: 6000, border: [[[37.7, -122.6], [37.9, -122.6], [37.9, -122.35], [37.7, -122.35]]] };

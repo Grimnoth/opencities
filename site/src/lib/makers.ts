@@ -1,10 +1,11 @@
 import type { Did } from "./contributors";
+import type { Listed } from "./brand.ts";
 import type { Works } from "./pull.ts";
 
 /** Someone who helped build a place: what they did, and their most detailed work by name. */
 export type Maker = { user: string; did: Did; names: string[] };
 /** Everyone who built one place, and whose shape each building has, by its map id. */
-export type Makers = { people: Maker[]; shapes: Record<string, string> };
+export type Makers = { people: Maker[]; shapes: Record<string, string>; /** The parts of this city with a map of their own, and who built each. They are credited there, never for the whole city. */ parts?: { id: string; name: string; names?: Listed["names"]; users: string[] }[] };
 
 const NAMES = 3, USER = /^[a-z\d][a-z\d-]{0,38}$/i;
 
@@ -29,4 +30,10 @@ export function makersOf(id: string, { added, works }: { /** Who added the place
     })),
     shapes: Object.fromEntries([...best].map(([k, { user }]) => [k, user])),
   };
+}
+
+/** The same, with who built each part of this city. `of` says who built a place. */
+export function withParts(city: Makers, parts: Listed[], of: (id: string) => Makers): Makers {
+  const built = parts.map((p) => ({ id: p.id, name: p.name, names: p.names, users: of(p.id).people.map((m) => m.user) })).filter((p) => p.users.length);
+  return built.length ? { ...city, parts: built } : city;
 }

@@ -1,0 +1,108 @@
+{
+ "id": "w148407715",
+ "name": "3300 Tower",
+ "by": "gdilla",
+ "facts": {
+  "height": {
+   "value": 108.5,
+   "source": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Phoenix",
+   "checked": "2026-12-28"
+  }
+ },
+ "shapeSources": [
+  "https://www.usgs.gov/3d-elevation-program",
+  "https://www.openstreetmap.org/way/148407715"
+ ],
+ "notes": "A plain shape. The outline and top of every step were read from the USGS laser scan AZ_MaricopaPinal_1_2020, whose highest point here, masts and equipment included, is 114.0 m above the ground around it. The published height is 108.5 m. Windows and colors are typical, not counted.",
+ "sections": [
+  {
+   "outline": [
+    [
+     33.4872583,
+     -112.0742769
+    ],
+    [
+     33.4869757,
+     -112.0739824
+    ],
+    [
+     33.4867103,
+     -112.0743484
+    ],
+    [
+     33.4869929,
+     -112.0746429
+    ]
+   ],
+   "top": 101.1
+  },
+  {
+   "outline": [
+    [
+     33.4872499,
+     -112.0742916
+    ],
+    [
+     33.4869978,
+     -112.0739895
+    ],
+    [
+     33.4867445,
+     -112.0742932
+    ],
+    [
+     33.4869965,
+     -112.0745953
+    ]
+   ],
+   "base": 101.1,
+   "top": 108.5
+  },
+  {
+   "outline": [
+    [
+     33.4871146,
+     -112.0742986
+    ],
+    [
+     33.4871146,
+     -112.0742663
+    ],
+    [
+     33.4870428,
+     -112.0742555
+    ],
+    [
+     33.4870248,
+     -112.0742124
+    ],
+    [
+     33.4869799,
+     -112.0742124
+    ],
+    [
+     33.4869799,
+     -112.0742447
+    ],
+    [
+     33.4869529,
+     -112.0742447
+    ],
+    [
+     33.4869529,
+     -112.0743955
+    ],
+    [
+     33.4870517,
+     -112.0743739
+    ],
+    [
+     33.4870787,
+     -112.0742986
+    ]
+   ],
+   "base": 108.5,
+   "top": 111.4
+  }
+ ]
+}

@@ -1,0 +1,45 @@
+{
+ "id": "w332605327",
+ "name": "Powder magazine of Fort Louis",
+ "by": "demetree",
+ "facts": {
+  "height": {
+   "value": 3.6,
+   "source": "https://cartes.gouv.fr/rechercher-une-donnee/dataset/IGNF_MNS-CORREL",
+   "checked": "2026-12-30"
+  }
+ },
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/332605327",
+  "https://cartes.gouv.fr/rechercher-une-donnee/dataset/IGNF_MNS-CORREL",
+  "https://geoservices.ign.fr/bdortho"
+ ],
+ "notes": "A plain block with a flat, pale roof beside the ruins, as IGN's aerial photos show it. The outline is from OpenStreetMap, and the height is from IGN's surface heights over the lowest ground beside it. The walls' color is estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     18.0708017,
+     -63.0852538
+    ],
+    [
+     18.0707542,
+     -63.085238
+    ],
+    [
+     18.070766,
+     -63.085199
+    ],
+    [
+     18.0708135,
+     -63.0852148
+    ]
+   ],
+   "top": 3.6,
+   "roof": "flat",
+   "windows": "none",
+   "wall": "#9a8d76",
+   "roofColor": "#cfcabd"
+  }
+ ]
+}

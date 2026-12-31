@@ -1,0 +1,95 @@
+{
+ "id": "w700578847",
+ "name": "Phoenix Corporate Tower",
+ "by": "gdilla",
+ "shapeSources": [
+  "https://www.usgs.gov/3d-elevation-program",
+  "https://www.openstreetmap.org/way/700578847"
+ ],
+ "notes": "A plain shape. The outline and top of every step were read from the USGS laser scan AZ_MaricopaPinal_1_2020, whose highest point here, masts and equipment included, is 101.7 m above the ground around it. Windows and colors are typical, not counted.",
+ "sections": [
+  {
+   "outline": [
+    [
+     33.4828117,
+     -112.0734803
+    ],
+    [
+     33.4828117,
+     -112.072802
+    ],
+    [
+     33.4825153,
+     -112.072802
+    ],
+    [
+     33.4825153,
+     -112.0734803
+    ]
+   ],
+   "top": 96.4
+  },
+  {
+   "outline": [
+    [
+     33.4827488,
+     -112.0732434
+    ],
+    [
+     33.4827488,
+     -112.0731357
+    ],
+    [
+     33.4827129,
+     -112.0731142
+    ],
+    [
+     33.4827129,
+     -112.0730388
+    ],
+    [
+     33.482686,
+     -112.0730388
+    ],
+    [
+     33.482686,
+     -112.0729635
+    ],
+    [
+     33.48265,
+     -112.0729635
+    ],
+    [
+     33.482641,
+     -112.0730388
+    ],
+    [
+     33.4826231,
+     -112.0730388
+    ],
+    [
+     33.4826231,
+     -112.0732434
+    ],
+    [
+     33.48265,
+     -112.0732542
+    ],
+    [
+     33.48265,
+     -112.0733188
+    ],
+    [
+     33.482686,
+     -112.0733188
+    ],
+    [
+     33.482686,
+     -112.0732542
+    ]
+   ],
+   "base": 96.4,
+   "top": 100.7
+  }
+ ]
+}

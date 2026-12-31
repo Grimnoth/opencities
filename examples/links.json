@@ -1,4 +1,5 @@
 {
   "connector/bay-bridge": "examples/bay/bridge",
-  "us/san-francisco-ocean-beach": "examples/ocean-beach/map"
+  "us/san-francisco-ocean-beach": "examples/ocean-beach/map",
+  "us/honolulu-kahala": "examples/kahala/map"
 }

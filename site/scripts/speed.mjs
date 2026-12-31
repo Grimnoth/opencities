@@ -5,9 +5,8 @@
 //   FIRST=1 node site/scripts/speed.mjs fr/paris        as someone's first visit, when the graphics chip knows none of the shaders yet
 //   TOUR=1 node site/scripts/speed.mjs fr/paris        with a pin on each landmark, as the site itself has them
 //   WALK=1 node site/scripts/speed.mjs fr/paris        only how long the page freezes when someone starts to walk 1.5 seconds after it opened. Goes together with FIRST=1 and DESKTOP=1, and needs avatars/a.glb and avatars/clips/{idle,run,jump}.glb from the site in site/public
-//   SIZES=out.json node site/scripts/speed.mjs fr/paris  writes only the numbers to a file, on a computer without a graphics card. sizes.mjs uses it
 // One page at a time, so the numbers are fair. Compare two versions on the same computer, never two computers.
-import { existsSync, readdirSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, readdirSync, statSync } from "node:fs";
 import { arch, cpus, release, type } from "node:os";
 import { chromium } from "playwright-core";
 
@@ -35,7 +34,7 @@ function newShaders(n) {
 }
 // Playwright closes its browser on its way out, also after `npm run review` or `npm run ready` stopped this because it froze.
 process.on("SIGTERM", () => process.exit(1));
-const browser = await chromium.launch({ channel: process.env.CHANNEL, args: [...(process.env.SIZES ? ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--disable-dev-shm-usage"] : ["--use-angle=metal", "--enable-gpu"]), "--ignore-gpu-blocklist", "--enable-precise-memory-info", "--js-flags=--expose-gc"] });
+const browser = await chromium.launch({ channel: process.env.CHANNEL, args: ["--use-angle=metal", "--enable-gpu", "--ignore-gpu-blocklist", "--enable-precise-memory-info", "--js-flags=--expose-gc"] });
 for (const place of process.argv.slice(2)) {
   const context = await browser.newContext(desktop ? { viewport: { width: 1200, height: 750 } } : { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
   const page = await context.newPage(), wire = await context.newCDPSession(page), names = new Map();
@@ -125,7 +124,6 @@ await browser.close();
 console.table(rows);
 // A time means nothing without the computer it was measured on. site/src/data/timings.json keeps this in `machines`.
 console.log(`Measured on ${about}`);
-if (process.env.SIZES) { writeFileSync(process.env.SIZES, JSON.stringify(rows)); process.exit(); }
 if (!desktop && !process.env.SLOW && !process.env.WALK) for (const r of rows) {
   const over = Object.entries(MOST).filter(([k, most]) => r[k] > most);
   console.log(over.length ? `✗ ${r.place} is over the limit: ${over.map(([k, most]) => `${k} ${r[k]}, at most ${most}`).join("; ")}` : `✓ ${r.place} is within every limit`);
