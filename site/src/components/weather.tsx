@@ -4,6 +4,7 @@ import { inBloom } from "opencities/season";
 import type { Report } from "@/lib/weather";
 import type { Key } from "@/lib/language";
 import { T, useText } from "./text";
+import { Icon, useOutside } from "./tool";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 
 /** "live" is the real weather there now, and in the other menu the real sun. */
@@ -30,17 +31,11 @@ const TIMES: Choice<Hour>[] = [
   { value: "night", name: "time.night", d: MOON },
   LIVE,
 ];
-const Icon = ({ d }: { d: string }) => <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d={d} /></svg>;
 
 /** A small button that shows what is chosen now, and opens a short list to change it. */
 function Menu<T>({ label, live, choices, value, onChange, below, children }: { /** More to choose below the list. It gets a way to close the menu. */ children?: (close: () => void) => ReactNode; label: Key; /** What "Live" shows now, for the button. */ live?: string; choices: Choice<T>[]; value: T; onChange: (value: T) => void; /** The button is near the top of the screen, so the list opens downward. */ below?: boolean }) {
   const { t } = useText(), [open, setOpen] = useState(false), box = useRef<HTMLDivElement>(null), button = useRef<HTMLButtonElement>(null), now = choices.find((c) => c.value === value)!;
-  useEffect(() => {
-    if (!open) return;
-    const outside = (e: PointerEvent) => { if (!box.current?.contains(e.target as Node)) setOpen(false); };
-    document.addEventListener("pointerdown", outside, true);
-    return () => document.removeEventListener("pointerdown", outside, true);
-  }, [open]);
+  useOutside(box, open, setOpen);
   const close = () => { setOpen(false); button.current?.focus({ preventScroll: true }); };
   return (
     // On a short phone the list lines up with the whole group of buttons, so it stays on the map.
