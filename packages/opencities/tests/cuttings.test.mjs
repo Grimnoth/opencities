@@ -45,3 +45,24 @@ test("the openings in the ground face up, so from a cutting people see the sky",
   assert.ok(dig.lids.length > 0);
   for (let i = 0; i < dig.lids.length; i += 9) { const [ax, , az, bx, , bz, cx, , cz] = dig.lids.slice(i, i + 9); assert.ok((bz - az) * (cx - ax) - (bx - ax) * (cz - az) > 0); }
 });
+test("a yard stays level where only its side tracks run under a building", () => {
+  const yard = (tags) => map(way(1, 0, -80, 0, { railway: "rail", service: "yard", tunnel: "yes", ...tags }), { ...way(2, 0, 0, 600, { railway: "rail", service: "yard" }), nodes: [11, 21] });
+  const { tracks } = dug(rails(track(0, 0, 600)), yard(), place, scene);
+  assert.ok(Math.abs(upAt(tracks, 1, 0) - 0.3) < 0.01);
+  assert.ok(tracks.every((t) => t[0] < 8), "nothing is dug");
+  assert.ok(upAt(dug(rails(track(0, 0, 600)), yard({ service: undefined }), place, scene).tracks, 1, 0) < -4.5, "a main line does go down");
+});
+test("no wall and no block of ground stands between two tracks in one cutting", async () => {
+  /** The spots across the cutting where walls stand, and whether the ground is open at a spot, for two tracks this far from each other. */
+  const between = async (apart, lower = 0) => {
+    const quads = [], dig = cuttings(() => 0, () => ({ quad: (a, b, c, d, normal) => quads.push({ z: a.z, tall: Math.max(a.y, b.y, c.y, d.y) - Math.min(a.y, b.y, c.y, d.y), normal }) })), edge = { wide: 2.3, up: 0, shared: false };
+    for (const [z, y] of [[0, -5], [apart, -5 - lower]]) dig.add({ line: [0, 20, 40].map((x) => ({ x, y, z })), edges: [0, 1, 2].map(() => [edge, edge]), sides: [0, 1, 2].map(() => [0, 1]), dark: [], gravel: 20 });
+    await dig.finish(async () => {});
+    const open = (x, z) => { for (let i = 0; i < dig.lids.length; i += 9) { const [ax, , az, bx, , bz, cx, , cz] = dig.lids.slice(i, i + 9), s = [[ax, az, bx, bz], [bx, bz, cx, cz], [cx, cz, ax, az]].map(([p, q, r, t]) => (r - p) * (z - q) - (t - q) * (x - p)); if (s.every((v) => v >= 0) || s.every((v) => v <= 0)) return true; } return false; };
+    return { inner: quads.filter((q) => Math.abs(q.normal[2]) === 1 && q.z > 1 && q.z < apart - 1), open: open(21, apart / 2) };
+  };
+  assert.deepEqual(await between(4), { inner: [], open: true });
+  assert.deepEqual(await between(9), { inner: [], open: true });
+  const far = await between(20); assert.ok(far.inner.length > 0 && !far.open, "wide ground stays, with its walls");
+  const step = await between(4, 2); assert.ok(step.inner.length > 0 && step.inner.every((q) => q.tall < 2.5), "a higher track has a wall under it, no higher than itself");
+});

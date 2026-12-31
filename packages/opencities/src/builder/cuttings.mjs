@@ -18,6 +18,9 @@ const BESIDE = 12;
 const CELL = 24;
 const easy = (l) => EASY[l.kind] ?? EASY.other, steep = (l) => STEEP[l.kind] ?? STEEP.other;
 
+/** The tracks of a yard, which lie level, so wagons don't roll away. */
+const side = (l) => l.kind === "rail" && /^(yard|siding|spur)$/.test(l.tags?.service ?? "");
+
 /** Works out how deep each point of the net of tracks lies at most, as `cap`, and which links are `roofed`: streets or a hill lie over them. `streets(a, b)` gives the street on the ground that crosses the piece of track between two points, if one does. */
 export function dig({ nodes, links }, ground, streets) {
   const seen = new Set(), groups = [];
@@ -27,6 +30,8 @@ export function dig({ nodes, links }, ground, streets) {
     if (!under(first) || seen.has(first)) continue;
     const group = [first], at = new Set(), mouths = new Set(); seen.add(first);
     for (const l of group) for (const n of [l.a, l.b]) { at.add(n); for (const i of nodes[n].links) { const o = links[i]; if (!under(o)) mouths.add(n); else if (!seen.has(o)) { seen.add(o); group.push(o); } } }
+    // Where only side tracks go in, something stands over them, such as a building or a deck. They stay level, and end there unless it is a hill.
+    if (mouths.size && group.every((l) => side(l) || l.tags?.service === "crossover") && group.some(side)) { for (const l of group) l.level = true; continue; }
     if (mouths.size) groups.push({ group, at, mouths, long: group.some((l) => l.tunnel) });
   }
   // Tracks can't go down where a street crosses them or a bridge carries them.
@@ -36,6 +41,8 @@ export function dig({ nodes, links }, ground, streets) {
   // Beside a tunnel, a street that leaves no room to get down goes over the tracks. Trams and light rail do climb right up to a crossing.
   const near = spread(groups.flatMap((g) => [...g.mouths].map((n) => [n, 0])), () => 1, (v, had) => v < (had ?? 200), (l) => !under(l)), over = [];
   for (const [l, street] of crossed) if (l.kind !== "light_rail" && min(near.get(l.a) ?? Infinity, near.get(l.b) ?? Infinity) * steep(l) < LEAST) over.push([l, street]); else { fixed.add(l.a); fixed.add(l.b); }
+  // The other tracks of a yard stay up where the way down to the tunnel is long enough without them.
+  for (const l of links) if (side(l) && !under(l) && !l.bridge) for (const n of [l.a, l.b]) if ((near.get(n) ?? Infinity) * steep(l) >= DEEP) fixed.add(n);
   const floorOf = spread([...fixed].map((n) => [n, nodes[n].links.some((i) => links[i].bridge) ? max(nodes[n].over, nodes[n].up ?? -Infinity) : nodes[n].over]), (l) => -steep(l), (v, had) => v > (had ?? -Infinity) && v > -1e4, () => true);
   const kept = [];
   for (const g of groups) {
@@ -171,7 +178,7 @@ function leadsOf({ nodes, links }, ground) {
         const best = next.reduce((i, j) => (ahead(j) > ahead(i) ? j : i)); if (ahead(best) < 0.8) break;
         at = o; by = best;
       }
-      out.push({ line, link: links[first] });
+      if (!links[first].level || line.some((p) => ground(p.x, p.y) - p.up > LEAST)) out.push({ line, link: links[first] });
     }
   });
   return out;
