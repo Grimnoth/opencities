@@ -105,7 +105,7 @@ The order matters: when two of them pull against each other, the higher one wins
 | **William** (`william-wei-zhu`) | Everything. Obvious screen changes and new gear go to him, Andy or Sze, and so do close calls that the six principles don't settle. Only he, Andy and Sze decide about secrets, costs and who may merge |
 
 - **The scripts know people only by their username.** Trains and `npm run finish` read the usernames in this table, not GitHub's number for each account. If someone renames their account, or a deleted name is taken by somebody else, the table would count the wrong person. Change the table on the day somebody renames their account or leaves. The limit is small, because putting a status on a pull request needs write access to the repository, which GitHub gives to an account, not to a name.
-- **Ben, Boxuan, Rafael, AnushkCoder, szewong and derlewis take cities and parks, and the few buildings that still need a person** (William, December 27, 2026): one that Claude isn't sure about, or one with a detailed 3D model. All other buildings [merge by themselves](#small-changes-merge-by-themselves), so leave them unassigned.
+- **Ben, Boxuan, Rafael, AnushkCoder, szewong and derlewis take cities and parks, and the few changes to a live place that still need a person** (William, December 27, 2026), such as one that Claude isn't sure about. All others [merge by themselves](#small-changes-merge-by-themselves), so leave them unassigned.
 - **Claim it first.** Assign the pull request to yourself on GitHub before you start, so nobody reviews the same one twice. Skip one that is assigned to somebody else. **A city or a building doesn't have to wait for that person, though:** anybody whose row lets them clear it may approve it on `/dev/approvals-queue`, which shows whom it is assigned to. An app-level one stays with whom it is assigned to.
 - **Everybody in this table decides about licenses and privacy,** in any pull request that their row lets them merge (William, December 31, 2026). "Licenses and privacy" below says how.
 - **When you may land it, land it yourself** (Andy, December 31, 2026). Clear it for a train or press Go on `/dev/approvals-queue`, and don't ask Andy, Sze or William for a second yes. Hand one over only for what your row leaves out, and say which file or question that is. If it is only a drawing script that doesn't start with the place's name, rename it yourself.
@@ -324,7 +324,9 @@ William decided this on December 27, 2026: single buildings, and small features 
 - Nothing in it links to a closed map or site, has a phone number or an email address, or says that it is a private home
 - No reviewer has commented on it, and it has at most 100 comments, so that the job can read them all
 
-**Everything else waits for a person:** new places, detailed 3D models, a place's map and facts, and all code, unless [somebody chose otherwise for its kind](#when-to-ask-a-person). To hold one back, comment on it or add the label `hold`.
+**A live place's map, facts and detailed 3D models go in by themselves too** (William, December 31, 2026), once GitHub's checks and Claude's review pass. He chose that under [When to ask a person](#when-to-ask-a-person), which has the exact rules, and the page there shows whether it is still so.
+
+**Everything else waits for a person:** new places and all code, also a place's own builder file and drawing scripts, unless [somebody chose otherwise for its kind](#when-to-ask-a-person). To hold one back, comment on it or add the label `hold`.
 
 **Afterwards:**
 
@@ -534,7 +536,7 @@ This is for cities and buildings, by reviewers who may merge them under [Who can
 
 ## The fast lane for buildings
 
-**This is only for buildings that didn't [merge by themselves](#small-changes-merge-by-themselves):** one that Claude isn't sure about, one with a detailed 3D model, or one that a person has started on. If Claude found something to change, wait for the contributor instead.
+**This is only for buildings that didn't [merge by themselves](#small-changes-merge-by-themselves):** one that Claude isn't sure about, or one that a person has started on. If Claude found something to change, wait for the contributor instead.
 
 A pull request that only adds or changes files in `buildings/` can't break the site, so it skips most of the checks. Do all the waiting ones together, in a minute or two:
 
