@@ -24,6 +24,12 @@ export async function cityTrees(center, box, shapesOnly = false, say) {
 /** A survey that names trees already on the map, without planting new ones. */
 export const treeSurveyIn = (center) => cityAt(center)?.survey;
 
+/** Whether a city's own data takes precedence over a shared inventory. */
+export const hasCityTreeInventory = (center) => {
+  const city = cityAt(center);
+  return Boolean(city?.trees || city?.survey);
+};
+
 /** Whether mountains stand inside this city, so it needs finer ground and the country around it. */
 export const hasMountains = (center) => Boolean(cityAt(center)?.mountains);
 
