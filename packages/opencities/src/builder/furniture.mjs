@@ -4,7 +4,7 @@ import { inside, METERS } from "./geo.mjs";
 import { overpass, RECENT } from "./net.mjs";
 import { binsIn, furnishedIn, furnitureIn } from "./records.mjs";
 
-export const KINDS = ["hydrant", "bin", "bench", "planter"];
+export const KINDS = ["hydrant", "bin", "bench", "planter", "wallace"];
 const compass = "N NNE NE ENE E ESE SE SSE S SSW SW WSW W WNW NW NNW".split(" ");
 function direction(value) {
   const s = String(value).trim().toUpperCase(), i = compass.indexOf(s);
@@ -57,7 +57,7 @@ export function paintOf(tags) {
 }
 
 /** How many of a kind the map needs per square kilometer before we add more. Tokyo has few public bins, and its map says so. */
-const COMMON = { hydrant: 5, bin: 5, bench: 5, planter: 0.4 };
+const COMMON = { hydrant: 5, bin: 5, bench: 5, planter: 0.4, wallace: Infinity }; // Wallace fountains are never estimated: only mapped ones stand.
 export const mayFill = (kind, n, reach, typed, pillars) => n >= 20 && n >= COMMON[kind] * (reach / 500) ** 2 && (kind !== "hydrant" || (typed >= 20 && pillars * 2 > typed));
 
 export function furnitureFrom(elements, { center: [lat, lon], reach }, { builtIn, benchFacing } = {}) {
@@ -66,7 +66,7 @@ export function furnitureFrom(elements, { center: [lat, lon], reach }, { builtIn
   let typed = 0, pillars = 0;
   const untyped = [], tags = new Map();
   for (const e of elements) {
-    const t = e.tags ?? {}, kind = t.emergency === "fire_hydrant" ? "hydrant" : t.amenity === "waste_basket" ? "bin" : t.amenity === "bench" ? "bench" : t.man_made === "planter" || t.barrier === "planter" ? "planter" : null;
+    const t = e.tags ?? {}, kind = t.fountain === "wallace" && !/petit/i.test(`${t.name ?? ""} ${t.note ?? ""}`) ? "wallace" : t.emergency === "fire_hydrant" ? "hydrant" : t.amenity === "waste_basket" ? "bin" : t.amenity === "bench" ? "bench" : t.man_made === "planter" || t.barrier === "planter" ? "planter" : null;
     if (!kind) continue;
     counts[kind]++;
     const type = t["fire_hydrant:type"];
@@ -112,7 +112,7 @@ export async function addFurniture(folder, say, building = false) {
   if (place.kind !== "city") return say(`Street furniture is only read for cities. Skipping ${place.name}.`);
   const [lat, lon] = place.center, up = place.reach / METERS, side = up / Math.cos(lat * Math.PI / 180);
   const box = [lat - up, lon - side, lat + up, lon + side].map((n) => n.toFixed(7)).join(",");
-  const tags = ['"emergency"="fire_hydrant"', '"amenity"~"^(waste_basket|bench)$"', '"man_made"="planter"', '"barrier"="planter"'];
+  const tags = ['"emergency"="fire_hydrant"', '"amenity"~"^(waste_basket|bench)$"', '"man_made"="planter"', '"barrier"="planter"', '"fountain"="wallace"'];
   const query = `[out:json][timeout:180];(${tags.map((t) => `nwr[${t}](${box});`).join("")});out body geom;`;
   const own = binsIn(place.center), rules = furnitureIn(place, folder);
   const read = furnitureFrom(await overpass(query, { maxAge: RECENT, rounds: building ? 1 : 3 }), place, rules), { counts } = read;

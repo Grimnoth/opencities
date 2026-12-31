@@ -1,0 +1,131 @@
+{
+  "id": "w61538958",
+  "name": "Tower Theatre",
+  "by": "fredericktommymartinez",
+  "facts": {
+    "height": {
+      "value": 24.4,
+      "source": "https://en.wikipedia.org/wiki/Tower_Theatre_(Fresno,_California)",
+      "checked": "2026-12-31"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/61538958",
+    "https://en.wikipedia.org/wiki/Tower_Theatre_(Fresno,_California)",
+    "https://historicfresno.org/nrhp/tower.htm",
+    "https://commons.wikimedia.org/wiki/File:Tower_Theatre_Fresno_2.jpg",
+    "https://www.usgs.gov/3d-elevation-program"
+  ],
+  "notes": "Wikipedia and Historic Fresno give the tower as 80 feet. The 2021 scan drew the building at 7.5 m and missed the tower. The tower stands at the Wishon and Olive entrance corner, as the photo shows. Cream walls and the pale tower are from that photo. The marquee and neon are left out.",
+  "sections": [
+    {
+      "outline": [
+        [
+          36.7582417,
+          -119.8016278
+        ],
+        [
+          36.7581024,
+          -119.8018016
+        ],
+        [
+          36.7580979,
+          -119.801796
+        ],
+        [
+          36.758062,
+          -119.8018296
+        ],
+        [
+          36.7579946,
+          -119.8017456
+        ],
+        [
+          36.7580216,
+          -119.8016951
+        ],
+        [
+          36.7579048,
+          -119.801555
+        ],
+        [
+          36.7579048,
+          -119.8017287
+        ],
+        [
+          36.7577835,
+          -119.8017287
+        ],
+        [
+          36.757779,
+          -119.8012691
+        ],
+        [
+          36.7577835,
+          -119.8012523
+        ],
+        [
+          36.7578015,
+          -119.8012243
+        ],
+        [
+          36.7578239,
+          -119.8012131
+        ],
+        [
+          36.7578823,
+          -119.8012243
+        ],
+        [
+          36.7582102,
+          -119.8012243
+        ],
+        [
+          36.7582102,
+          -119.8014261
+        ],
+        [
+          36.7581204,
+          -119.8014261
+        ],
+        [
+          36.7581159,
+          -119.8014317
+        ],
+        [
+          36.7582417,
+          -119.8015886
+        ]
+      ],
+      "top": 7.5,
+      "wall": "#e4d5be",
+      "roofColor": "#cfc3b0",
+      "windows": "separate"
+    },
+    {
+      "outline": [
+        [
+          36.7578542,
+          -119.8012968
+        ],
+        [
+          36.7578542,
+          -119.8012565
+        ],
+        [
+          36.7578218,
+          -119.8012565
+        ],
+        [
+          36.7578218,
+          -119.8012968
+        ]
+      ],
+      "base": 7.5,
+      "top": 24.4,
+      "wall": "#f3efe6",
+      "roofColor": "#f3efe6",
+      "windows": "none"
+    }
+  ]
+}

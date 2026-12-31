@@ -1,0 +1,91 @@
+{
+  "w343329092": {
+    "name": "District Medicine Store House",
+    "use": "warehouse"
+  },
+  "w344342137": {
+    "name": "Manju Hotel",
+    "use": "restaurant"
+  },
+  "w344845438": {
+    "name": "Poultry"
+  },
+  "w361656700": {
+    "name": "Sahid Memorial Hospital",
+    "use": "hospital"
+  },
+  "w361863793": {
+    "name": "Shree Unity Sahakari",
+    "use": "bank"
+  },
+  "w361863829": {
+    "name": "Uttam Enterprises"
+  },
+  "w512433353": {
+    "name": "Om Shanti Film Hall",
+    "use": "cinema"
+  },
+  "w516281371": {
+    "name": "Dhading Supplier"
+  },
+  "w520179577": {
+    "name": "Copper Craft"
+  },
+  "w520202385": {
+    "name": "IME Bank",
+    "use": "bank"
+  },
+  "w521460630": {
+    "name": "bangur form"
+  },
+  "w531637321": {
+    "name": "Dhading Mini Market"
+  },
+  "w532895183": {
+    "name": "Surachhit Aaprawasan Suchana tatha Paraamarasha Kendra",
+    "use": "ngo"
+  },
+  "w534189592": {
+    "name": "Nilkhantha Municipality office",
+    "website": "https://www.nilkanthamun.gov.np/"
+  },
+  "w544704395": {
+    "name": "Shree Krishna Plastic Suppliers",
+    "use": "hotel"
+  },
+  "w544956873": {
+    "name": "Abises Dham",
+    "use": "place_of_worship"
+  },
+  "w909306124": {
+    "name": "SIVA TEMPLE",
+    "use": "temple"
+  },
+  "w1001617311": {
+    "name": "shrestha store house",
+    "use": "hut"
+  },
+  "w1001617312": {
+    "name": "lama tol"
+  },
+  "w1001667274": {
+    "name": "new vairade wiring and cleaning center",
+    "use": "garages"
+  },
+  "w1001673674": {
+    "name": "Sherok Dasna Udyog"
+  },
+  "w1001766558": {
+    "name": "shrestha saplayers"
+  },
+  "w1001966257": {
+    "name": "Shree Sidhe Binayak Ganesh Mandir",
+    "use": "place_of_worship"
+  },
+  "w1002491584": {
+    "name": "shrestha block udyog"
+  },
+  "w1002493325": {
+    "name": "new kalika bade center"
+  }
+}

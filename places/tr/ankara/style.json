@@ -1,0 +1,15 @@
+{
+  "about": "Warm cream and ochre plaster apartments, pink-brown Anatolian andesite stone, and travertine public buildings under terracotta clay tiles and flat dusty concrete roofs, on semi-arid central Anatolian hills.",
+  "front": { "bay": 3.0, "inset": 0.27, "sill": 0.22, "frame": 0.16, "brick": 1.65, "balconies": true },
+  "walls": ["#e2d9c8", "#d7c9b0", "#e9e3d7", "#ccb89a", "#bfa88c", "#c69e82", "#d0cdc6"],
+  "roofs": ["#b5aa9c", "#a3998e", "#c4bab0"],
+  "ground": "#b4a78f",
+  "road": "#666568",
+  "green": "#627848",
+  "tiles": ["#ad6849", "#9e5c41", "#b87654", "#925840", "#a67155"],
+  "clay": ["#b26f4e", "#a26145", "#bc7c5a", "#965b42"],
+  "wild": "#8e8864",
+  "rock": "#9c8575",
+  "glass": 0.25,
+  "clear": 30000
+}

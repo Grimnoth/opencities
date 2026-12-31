@@ -1,0 +1,403 @@
+{
+  "w180774227": {
+    "name": "Adarsha Madhyamik School Main Building"
+  },
+  "w182027522": {
+    "name": "Rotary Club Library",
+    "use": "community_centre"
+  },
+  "w219073191": {
+    "use": "house"
+  },
+  "w254340987": {
+    "use": "house"
+  },
+  "w254468115": {
+    "use": "house"
+  },
+  "w301227630": {
+    "name": "Neuro Hospital",
+    "height": 17.6,
+    "use": "hospital"
+  },
+  "w301894339": {
+    "name": "Nepal Chemists and Druggists Association (NCDA)",
+    "height": 10.8,
+    "use": "yes"
+  },
+  "w311100420": {
+    "name": "Jeevan Bikas Samaj",
+    "use": "company",
+    "website": "https://jeevanbikas.org.np/"
+  },
+  "w339330585": {
+    "name": "Biratnagar Jaycees",
+    "use": "association"
+  },
+  "w356296836": {
+    "name": "Gurash Pustakalaya",
+    "use": "library"
+  },
+  "w356298370": {
+    "name": "Communist Party of Unified Marxist Leninist",
+    "use": "political_party"
+  },
+  "w356299572": {
+    "name": "जनपथ स्कुल मा. वि.",
+    "use": "school"
+  },
+  "w356303676": {
+    "name": "Sansari Maisthan Temple",
+    "use": "place_of_worship"
+  },
+  "w409875640": {
+    "name": "Dhankuta Lodge",
+    "use": "hotel"
+  },
+  "w409875643": {
+    "name": "Delhi Public School, Biratnagar",
+    "use": "school"
+  },
+  "w409875659": {
+    "name": "Delhi Public School, Biratnagar",
+    "use": "school"
+  },
+  "w409879995": {
+    "name": "Rebant Smart Home Automation"
+  },
+  "w410117507": {
+    "name": "biratnagarPunarawedan Adalat",
+    "use": "courthouse"
+  },
+  "w426101736": {
+    "name": "Biratnagar Eye Hospital",
+    "use": "hospital",
+    "website": "https://www.erec-p.org/"
+  },
+  "w426271607": {
+    "name": "Taparia Eye Care",
+    "use": "hospital"
+  },
+  "w426718613": {
+    "use": "residential"
+  },
+  "w439688004": {
+    "name": "O.B. Media Pvt. Ltd.",
+    "use": "advertising_agency",
+    "website": "http://obmedia.com.np"
+  },
+  "w439840224": {
+    "name": "Koshi Zonal Hospital",
+    "use": "hospital"
+  },
+  "w439840414": {
+    "name": "Brahmakumari",
+    "height": 10.8
+  },
+  "w439849295": {
+    "name": "Kali Mandir",
+    "use": "place_of_worship"
+  },
+  "w442731938": {
+    "use": "place_of_worship"
+  },
+  "w460715032": {
+    "name": "teacher office"
+  },
+  "w463856542": {
+    "name": "Pokhariya School",
+    "use": "school"
+  },
+  "w480776825": {
+    "name": "Nepal Oil Corporatioin",
+    "use": "parking"
+  },
+  "w515195399": {
+    "use": "house"
+  },
+  "w515333494": {
+    "name": "Devkota Chok Water Tank"
+  },
+  "w515524903": {
+    "name": "Siddheshwor Shiva Mandir",
+    "use": "temple"
+  },
+  "w515792410": {
+    "use": "detached"
+  },
+  "w516248616": {
+    "name": "Katahari Gaunpalika Office",
+    "use": "house",
+    "website": "https://www.kataharimun.gov.np/"
+  },
+  "w516486402": {
+    "name": "Gurukul (Drama House)",
+    "use": "house"
+  },
+  "w516486618": {
+    "name": "Manokamana Rice Mill"
+  },
+  "w516487157": {
+    "name": "Radha krishna temple",
+    "use": "church"
+  },
+  "w517072806": {
+    "name": "Siddhartha Bank",
+    "use": "bank"
+  },
+  "w517072813": {
+    "name": "Birat Aushadi",
+    "use": "clinic"
+  },
+  "w517072814": {
+    "name": "Online Pharma",
+    "use": "clinic"
+  },
+  "w517072833": {
+    "name": "Ward No 4 Ward Office",
+    "use": "government"
+  },
+  "w517072835": {
+    "name": "Kopila hotel",
+    "use": "hotel"
+  },
+  "w517077560": {
+    "name": "Everest Bank",
+    "use": "bank"
+  },
+  "w517456316": {
+    "name": "Neharika College",
+    "use": "college"
+  },
+  "w517511222": {
+    "name": "Survey Office Biratnagar",
+    "use": "government"
+  },
+  "w517632802": {
+    "name": "civil block",
+    "height": 3
+  },
+  "w517668746": {
+    "name": "eastern college of engineering administrative block",
+    "height": 12
+  },
+  "w517673559": {
+    "name": "SOS Youth Care Biratnagar Girl's Facility",
+    "use": "residential"
+  },
+  "w518109754": {
+    "name": "Nosana Kirana Pasal",
+    "use": "grocery"
+  },
+  "w518737757": {
+    "name": "Mantra Coaching Center"
+  },
+  "w518896060": {
+    "name": "Banaskhandi Mahadev Mandir",
+    "use": "place_of_worship"
+  },
+  "w519180928": {
+    "name": "Casa Dei Montessori Children House",
+    "use": "school"
+  },
+  "w520273653": {
+    "name": "Saraswati Temple",
+    "use": "place_of_worship"
+  },
+  "w520294764": {
+    "name": "Morang Cooperative Hospital",
+    "use": "hospital"
+  },
+  "w520418225": {
+    "name": "building in progres"
+  },
+  "w520418228": {
+    "name": "buildingproject"
+  },
+  "w521209528": {
+    "name": "Maya Boutique"
+  },
+  "w744428217": {
+    "name": "Toren"
+  },
+  "w750123954": {
+    "name": "Rathi Switch And Lights Office",
+    "use": "company",
+    "website": "https://www.rathielectricals.com"
+  },
+  "w750234759": {
+    "name": "Khatu Shyam Mandir",
+    "use": "place_of_worship"
+  },
+  "w750234764": {
+    "name": "Eastern City Apartment",
+    "use": "apartments"
+  },
+  "w750234765": {
+    "name": "Eastern City Apartment",
+    "use": "apartments"
+  },
+  "w750903223": {
+    "name": "Biratnagar Metropolitian Office",
+    "use": "house",
+    "website": "https://www.biratnagarmun.gov.np/"
+  },
+  "w808966104": {
+    "name": "Family Sweet house",
+    "use": "hotel"
+  },
+  "w887416020": {
+    "name": "Science Block, MMAMC",
+    "height": 7.4
+  },
+  "w909825963": {
+    "name": "Ram Janki Oil Trade Centre",
+    "use": "fuel"
+  },
+  "w953328945": {
+    "name": "Kanchaneshwor Mahadev Temple",
+    "use": "place_of_worship"
+  },
+  "w953329458": {
+    "name": "Rastriya Samachar Samiti",
+    "height": 7.4
+  },
+  "w953378352": {
+    "name": "National Human Right Commsion",
+    "use": "ngo"
+  },
+  "w953381610": {
+    "name": "Max Hospital",
+    "height": 10.8,
+    "use": "hospital"
+  },
+  "w990107428": {
+    "name": "Nepal Red cross society",
+    "use": "commercial"
+  },
+  "w990108478": {
+    "name": "Laxmi-Narayan mandir",
+    "use": "place_of_worship"
+  },
+  "w990108743": {
+    "name": "Birateshwor mandir",
+    "use": "place_of_worship"
+  },
+  "w990126836": {
+    "name": "Satanarayan mandir",
+    "use": "place_of_worship"
+  },
+  "w1018451134": {
+    "name": "Hamro Bhanja Ghar Restaurant",
+    "use": "restaurant"
+  },
+  "w1046727177": {
+    "name": "Ganesh Mandir",
+    "use": "place_of_worship"
+  },
+  "w1117542942": {
+    "name": "Yours Cafe",
+    "use": "cafe"
+  },
+  "w1236559701": {
+    "name": "Eastern City Apartment",
+    "use": "apartments"
+  },
+  "w1236560204": {
+    "name": "WakeUp Cafe",
+    "use": "cafe"
+  },
+  "w1236560205": {
+    "name": "City Cinema",
+    "use": "cinema"
+  },
+  "w1332834168": {
+    "name": "Manokamana Rice"
+  },
+  "w1346774541": {
+    "name": "Ward Office (biratnagar-03)",
+    "use": "government"
+  },
+  "w1418811470": {
+    "name": "Central Mall"
+  },
+  "w1421764407": {
+    "name": "Tiwari Complex",
+    "use": "commercial"
+  },
+  "w1531718079": {
+    "name": "Nanglo",
+    "use": "house"
+  },
+  "w1531995211": {
+    "name": "Shyam Mandir Bhawan",
+    "use": "place_of_worship"
+  },
+  "w1553818018": {
+    "name": "Golden Coin Casino",
+    "use": "house"
+  },
+  "w1553818022": {
+    "name": "Deurali Guest House and Restaurant",
+    "use": "house"
+  },
+  "w1553818023": {
+    "name": "Pathivara Guest House and Restaurant",
+    "use": "hotel"
+  },
+  "w1553818025": {
+    "name": "Apsara Guest House and Lodge",
+    "use": "hotel"
+  },
+  "w1553819837": {
+    "name": "Koshi Workshop"
+  },
+  "w1553820632": {
+    "name": "Lake View Restro and Bar",
+    "use": "restaurant"
+  },
+  "w1553827665": {
+    "name": "Radio Purbanchal",
+    "use": "studio"
+  },
+  "w1553827667": {
+    "name": "Collective Campaign for Peace",
+    "use": "ngo"
+  },
+  "w1554293676": {
+    "name": "Manhendra Morang Canteen",
+    "use": "house"
+  },
+  "w1554293678": {
+    "name": "Mahendra Morang College Library",
+    "use": "library"
+  },
+  "w1564653798": {
+    "name": "Hotel Swagatam",
+    "use": "hotel"
+  },
+  "w1575641084": {
+    "name": "heritage international school",
+    "use": "school"
+  },
+  "w1577847635": {
+    "name": "Morang Sahakari Hospital",
+    "height": 10.8,
+    "use": "hospital"
+  },
+  "w1597870526": {
+    "name": "Birat Sports Zone",
+    "use": "sports_centre"
+  },
+  "w1597906392": {
+    "name": "Select Society (Old Holyland School)",
+    "use": "restaurant"
+  },
+  "w171774810": {
+    "name": "Sahid Rangasala"
+  },
+  "w166020871": {
+    "name": "Biratnagar Airport",
+    "wikidata": "Q598652"
+  }
+}

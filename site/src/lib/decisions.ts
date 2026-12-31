@@ -1,4 +1,5 @@
 import { REPO } from "./brand.ts";
+import { heldBy, keepersOf } from "../../scripts/clearing.mjs";
 import type { No } from "./decide.ts";
 import { isGone, REQUIRED, TABS, tabOf, type Claude, type LiveAnswer, type Queue, type QueuePull, type Tab } from "./queue.ts";
 
@@ -38,7 +39,7 @@ export type Over = { who: string; at: string; sha: string | null } | null;
 /** Why a person is asked: a maintainer wrote a card or handed it over, a maintainer wrote last, somebody approved it and nobody has said Go, Claude isn't sure, nothing has moved for an hour, or what it changes. */
 export type Ask = { k: "card" | "approved" | "started" | "ready" | "answered"; who: string } | { k: "unsure" | "slow" | "kind" } | { k: "changed"; file: string };
 /** An open pull request as /dev/approvals-queue shows it, with its card. */
-export type Item = QueuePull & { tab: Tab; section: Section; over: Over; ask: Ask | null; group: Group; card: Shown | null; pictures: Picture[] };
+export type Item = QueuePull & { tab: Tab; section: Section; over: Over; ask: Ask | null; group: Group; card: Shown | null; pictures: Picture[]; /** Reviewers who said that they are keeping it. */ keepers?: string[] };
 export type Board = { at: string; revision: string; items: Item[]; trusted: string[]; cut: boolean };
 
 const SHA = /^[0-9a-f]{40}$/, MAINTAINER = /^(OWNER|MEMBER|COLLABORATOR)$/;
@@ -218,8 +219,8 @@ export function barred(i: Item, me: string | null, full: string[]): No | null {
   if (i.claude === "reading" || i.claude === "none") return { why: "waiting" };
   const asked = i.why.find((w) => w.k === "changes" && !is(w.who));
   if (asked && "who" in asked) return { why: "changes", who: asked.who };
-  const owners = i.owners ?? [];
-  return small && owners.length && !owners.some(is) ? { why: "assigned", who: owners.join(", ") } : null;
+  const held = small ? heldBy(i.owners ?? [], me, i.reach === "places", i.keepers ?? []) : [];
+  return held.length ? { why: "assigned", who: held.join(", ") } : null;
 }
 /** Whether it conflicts with main. A Go counts all the same. */
 export { conflicts as clashes } from "./queue.ts";
@@ -249,7 +250,7 @@ export function boardOf(raw: RawPull[], queue: QueuePull[], trusted: string[], a
     // The two are read at different moments. Claude's card shows only beside its own commit and the answer of the very review that wrote it, never beside another's.
     const last = r && asked <= at ? r : null, head = last?.headRefOid ?? q.head, comments = r?.comments?.nodes ?? [], own = newestCard(comments, trusted, q.number), written = r && (r.claude !== undefined ? r.claude : claudeCardOf(r)), claude = !own && q.head === head && written?.review === q.review && written?.says === q.claude ? written : null, card = own ?? (claude && { ...claude, evidence: [...claude.evidence, ...wordsOf(comments, trusted)] }) ?? null;
     const p = { ...q, ...filesOf(q, head), head, draft: last?.isDraft ?? q.draft }, over = overOf(comments, trusted, q.author);
-    items.push({ ...p, ...placed(p, card, over), over, card, pictures: [card?.pictures ?? [], r?.pictures ?? picturesIn(r?.body ?? null)].map((l) => l.filter((x) => ours(x.url, q.author))).find((l) => l.length) ?? [] });
+    items.push({ ...p, ...placed(p, card, over), over, card, keepers: keepersOf(comments), pictures: [card?.pictures ?? [], r?.pictures ?? picturesIn(r?.body ?? null)].map((l) => l.filter((x) => ours(x.url, q.author))).find((l) => l.length) ?? [] });
   }
   const at0 = new Map(queue.map((q, n) => [q.number, n])), rank = (i: Item) => TABS.indexOf(i.tab) * 10 + (i.tab === "person" ? SECTIONS.indexOf(i.section) + ORDER.indexOf(i.group) / 10 : 0);
   items.sort((a, b) => rank(a) - rank(b) || at0.get(a.number)! - at0.get(b.number)!);
@@ -280,6 +281,8 @@ export const cardKeyOf = (i: Item) => (i.card ? `${i.card.url}@${i.card.at}` : "
 /** Whether a kept choice still answers this card, and nothing was pushed since. */
 export const answers = (c: Choice | undefined, i: Item): c is Choice => !!c && c.sha === shaOf(i) && c.card === cardKeyOf(i) && (!c.head || c.head === i.head);
 export const optionsOf = (i: Item): string[] => i.card?.options ?? [...PLAIN];
+/** The commit that somebody approved here before the author pushed again, or null. */
+export const approvedBefore = (c: Choice | undefined, i: Pick<Item, "head">): string | null => (c && /^go(?=:|$)/i.test(c.choice) && c.head && SHA.test(c.head) && c.head !== i.head ? c.head : null);
 /** At most `most` characters. What is too long ends at a word. */
 const cutAt = (s: string, most: number) => (s.length <= most ? s : `${s.slice(0, most - 1).replace(/\s+\S*$/u, "")}…`);
 const firstOf = (text: string, most: number) => cutAt(text.split(/(?<=[.!?])\s+(?=\p{Lu})/u)[0].trim(), most);
@@ -305,6 +308,8 @@ export function backOf(i: Pick<Item, "card">): { note: string; short: string } |
   const c = i.card, note = c?.draft ?? "", said = (c?.recommendation ?? "").toLowerCase(), [first, ...rest] = note.split(/(?<=[.!?])\s+(?=\p{Lu})/u);
   return said === "not yet" ? { note, short: rest.length && !first.includes("?") ? `… ${rest.join(" ")}` : note } : null;
 }
+/** The map ids in what a card says, such as w123456, and the words between them, in order. An id inside a path isn't one. */
+export const idsIn = (text: string) => text.split(/(?<![\w/.-])([wrn]\d{5,12})(?![\w/-]|\.\w)/).map((words, n) => ({ words, id: n % 2 === 1 }));
 /**
  * One line that says what it changes or what is in question, for a row or a swipe. A question always comes before a summary, so that nobody says Go past one.
  * What is too long ends at a word.

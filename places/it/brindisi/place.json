@@ -1,0 +1,222 @@
+{
+  "id": "it/brindisi",
+  "name": "Brindisi",
+  "region": "Apulia",
+  "country": "Italy",
+  "names": {
+    "zh": {
+      "name": "布林迪西",
+      "region": "Puglia"
+    },
+    "es": {
+      "name": "Bríndisi",
+      "region": "Apulia"
+    },
+    "fr": {
+      "name": "Brindisi",
+      "region": "Pouilles"
+    },
+    "ja": {
+      "name": "Brindisi",
+      "region": "プッリャ州"
+    },
+    "de": {
+      "name": "Brindisi",
+      "region": "Apulien"
+    },
+    "pt": {
+      "name": "Brindisi",
+      "region": "Apúlia"
+    },
+    "it": {
+      "name": "Brindisi",
+      "region": "Puglia"
+    },
+    "ko": {
+      "name": "브린디시",
+      "region": "아풀리아"
+    },
+    "hi": {
+      "name": "Brindisi",
+      "region": "Puglia"
+    },
+    "pl": {
+      "name": "Brindisi",
+      "region": "Apulia"
+    },
+    "ru": {
+      "name": "Бриндиз",
+      "region": "Апулия"
+    },
+    "he": {
+      "name": "Brindisi",
+      "region": "Puglia"
+    },
+    "fi": {
+      "name": "Brindisi",
+      "region": "Apulia"
+    },
+    "ar": {
+      "name": "أبرنطس",
+      "region": "بوليا"
+    },
+    "id": {
+      "name": "Brindisi",
+      "region": "Puglia"
+    },
+    "tr": {
+      "name": "Brindisi",
+      "region": "Puglia"
+    },
+    "vi": {
+      "name": "Brindisi",
+      "region": "Puglia"
+    },
+    "ne": {
+      "name": "Brindisi",
+      "region": "Puglia"
+    },
+    "th": {
+      "name": "Brindisi",
+      "region": "Puglia"
+    }
+  },
+  "kind": "city",
+  "center": [
+    40.6415,
+    17.9475
+  ],
+  "reach": 4200,
+  "population": 81946,
+  "populationSource": "https://www.openstreetmap.org/relation/40545",
+  "qualifies": "Brindisi has about 81,946 people.",
+  "osm": "relation/40545",
+  "wikidata": "Q13496",
+  "style": "brindisi",
+  "maintainers": [
+    "Razdnut"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 9127,
+    "drawn": 9127,
+    "recorded": 12,
+    "floors": 501,
+    "guessed": 8614,
+    "sections": 367,
+    "bridges": 294,
+    "trees": 9089,
+    "mappedTrees": 0
+  },
+  "relief": 35,
+  "built": "2026-12-30",
+  "added": "2026-12-29",
+  "view": {
+    "at": [
+      40.64455,
+      17.94703
+    ],
+    "facing": 212,
+    "distance": 345,
+    "rise": 0.25
+  },
+  "landmarks": [
+    {"id":"w267756655","also":["r14680797"],"name":"Monumento al Marinaio d'Italia","names":{"ja":"イタリア人水夫記念碑","de":"Monumento al Marinaio d’Italia","it":"Monumento al Marinaio d'Italia"}},
+    {"id":"w422354188","name":"Cattedrale di Brindisi","names":{"zh":"布林迪西主教座堂","fr":"Cathédrale de Brindisi","de":"Kathedrale von Brindisi","it":"Cattedrale di Brindisi","id":"Katedral Brindisi","tr":"Brindisi Katedrali"}},
+    {"id":"w257650846","name":"Castello Svevo","names":{"es":"Castillo Suabo de Brindisi","fr":"Château Suève de Brindisi","de":"Castello Svevo","it":"Castello svevo","tr":"Svevo Kalesi, Brindisi"}},
+    {"id":"w422354215","name":"Santa Maria del Casale","wikidata":"Q3673720","names":{"es":"Iglesia de Santa María del Casale","de":"Santa Maria di Casale","it":"Chiesa di Santa Maria del Casale","hi":"सांता मारिया देल कासाले"}},
+    {"id":"r6279079","name":"Castello Alfonsino","names":{"fr":"Château Alfonsino","de":"Castello Alfonsino","it":"Castello alfonsino","tr":"Alfonsino Kalesi"}}
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Tree positions and known species"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/node/2714492696",
+      "used": "Shape of Colonne Romane e Scalinata Virgiliana"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/267756655",
+      "used": "Shape of Monumento al Marinaio d'Italia"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/relation/14680797",
+      "used": "Shape of Terrazza del Monumento al Marinaio"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/relation/6279079",
+      "used": "Shape of Castello Alfonsino"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/422354196",
+      "used": "Shape of Forte a Mare"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/422354215",
+      "used": "Shape of Santa Maria del Casale"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/422354188",
+      "used": "Shape of Cattedrale di Brindisi"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/257650846",
+      "used": "Shape of Castello Svevo"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/700374070",
+      "used": "Shape of Parcheggi P8 e P9"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/86637124",
+      "used": "Shape of Parcheggio Aeroporto"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/86637189",
+      "used": "Shape of Piazzale dell'aeroporto"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/422355482",
+      "used": "Shape of Chiostro di Santa Maria del Casale"
+    }
+  ]
+}

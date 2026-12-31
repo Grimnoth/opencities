@@ -1,0 +1,27 @@
+{
+  "about": "León, in a wide warm valley: cream, sand and pale painted plaster with some ocher, pink and rust red, over low houses with flat roofs. Roof decks are pale concrete and white or brick red waterproofing. The colors are typical, chosen from openly licensed and public aerial photos.",
+  "walls": [
+    "#e4ded2",
+    "#d8cfc0",
+    "#dfd2b8",
+    "#d3bf9c",
+    "#c8c3b9",
+    "#d3ab8c",
+    "#b9836a",
+    "#ece8e0"
+  ],
+  "roofs": [
+    "#a9a59c",
+    "#c9c4b9",
+    "#b4694e",
+    "#dedad1",
+    "#c48a6c",
+    "#968c80"
+  ],
+  "ground": "#aea38f",
+  "road": "#66666a",
+  "green": "#6b7f48",
+  "wild": "#7f8157",
+  "clear": 26000,
+  "glass": 0.25
+}

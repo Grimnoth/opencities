@@ -284,3 +284,21 @@ test("both maps that draw the Bay Bridge hang the same picture on its cables", (
   assert.deepEqual(joining.lights.films, city.lights.films);
   assert.ok(joining.lights.strings.length > 200);
 });
+
+test("floodlight only adds to a wall, and a sparkle follows the clock", () => {
+  const value = (v) => ({ value: v }), shared = { uNight: value(1), uFar: value(6000), uTime: value(0), uScale: value(1) }, tower = { washes: [{ ...lights.washes[0], crown: undefined, base: 20, look: "light" }], bulbs: [{ ...lights.bulbs[0], flash: 5 }] };
+  assert.deepEqual(checkLights({ ...lights, ...tower }, about), []);
+  assert.match(checkLights({ ...lights, bulbs: [{ ...lights.bulbs[0], flash: 90 }] }, about).join(" "), /bulbs 1/);
+  const made = neon(tower, about.center, () => 0, shared, false), wall = made.group.children[0], spark = made.group.children.find((o) => o.isPoints), now = Date.now;
+  assert.equal(wall.material.blending, THREE.CustomBlending);
+  assert.ok(!wall.material.depthWrite, "the wall behind it still shows");
+  try {
+    for (const [minute, shown] of [[0, true], [4.9, true], [5, false], [59, false], [60, true]]) { Date.now = () => minute * 60_000; made.night(true); assert.equal(spark.visible, shown, `${minute} minutes past`); assert.ok(wall.visible); }
+  } finally { Date.now = now; }
+  made.dispose();
+});
+
+test("New York's lights are all on its map", () => {
+  const read = (f) => JSON.parse(readFileSync(new URL(`../../../places/us/new-york/${f}`, import.meta.url), "utf8"));
+  assert.deepEqual(checkLights(read("lights.json"), { center: read("place.json").center, reach: 6000 }), []);
+});

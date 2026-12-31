@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { answers, backOf, barred, boardOf, cardOf, CLAUDE, claudeCardOf, clean, copied, FIND, frontOf, glanceOf, MARKER, newestCard, ours, pictureOf, picturesIn, pointsOf, readPulls, refreshed, restore, revisionOf, RULES, slim, trustedOf, trusts, withPoint } from "../src/lib/decisions.ts";
+import { answers, approvedBefore, backOf, barred, boardOf, cardOf, CLAUDE, claudeCardOf, clean, copied, FIND, frontOf, glanceOf, idsIn, MARKER, newestCard, ours, pictureOf, picturesIn, pointsOf, readPulls, refreshed, restore, revisionOf, RULES, slim, trustedOf, trusts, withPoint } from "../src/lib/decisions.ts";
 import { mergersOf } from "../scripts/auto-merge.mjs";
 import { goOf } from "../src/lib/decide.ts";
 import { chosen, decisionsIn, notGo } from "../scripts/decided.mjs";
@@ -16,6 +16,20 @@ const body = (c) => `${MARKER}\n**${FIND}** for /dev/queue\n\n\`\`\`json\n${JSON
 const comment = (c, more = {}) => ({ body: typeof c === "string" ? c : body(c), url: `${PR}/7#issuecomment-1`, updatedAt: "2026-12-29T01:00:00Z", authorAssociation: "MEMBER", author: { login: "andyszy" }, editor: null, ...more });
 const raw = (number, comments = [], more = {}) => ({ number, isDraft: false, state: "OPEN", baseRefName: "main", headRefOid: HEAD, body: "", comments: { nodes: comments }, ...more });
 const queued = (number, more = {}) => ({ number, head: HEAD, review: `${PR}/${number}#review-r1`, title: `Pull ${number}`, author: "ana", created: `2026-12-0${number}T00:00:00Z`, kind: "site", state: "reviewer", why: [], checks: ["places", "tests", "build"].map((name) => ({ name, result: "pass" })), claude: "pass", labels: [], assigned: [], draft: false, small: false, slow: false, helper: null, ...more });
+
+test("an approval of an earlier version is remembered with its commit", () => {
+  const c = (more) => ({ sha: OLD, card: "", choice: "Go", note: "", head: OLD, ...more });
+  assert.equal(approvedBefore(c(), { head: HEAD }), OLD);
+  for (const x of [undefined, c({ head: HEAD }), c({ choice: "Not yet" }), c({ head: undefined })]) assert.equal(approvedBefore(x, { head: HEAD }), null);
+});
+
+test("map ids in what a card says are found, and those inside a path are not", () => {
+  const ids = (text) => idsIn(text).filter((x) => x.id).map((x) => x.words), text = "Is w123456 (a house), n654321, or r98765? See buildings/w111111.json and w1234.";
+  assert.deepEqual(ids(text), ["w123456", "n654321", "r98765"]);
+  assert.equal(idsIn(text).map((x) => x.words).join(""), text);
+  assert.deepEqual(ids("It ends with w123456."), ["w123456"]);
+  assert.deepEqual(ids("new123456, w1234567890123 and /way/w123456"), []);
+});
 
 test("the people who may write cards are read from docs/reviewing.md as the trains read them", () => {
   const page = readFileSync(new URL("../../docs/reviewing.md", import.meta.url), "utf8"), people = trustedOf(page);
@@ -348,6 +362,12 @@ test("a card says up front why a Go can't be sent", () => {
   assert.equal(why({ owners: ["szewong", "AndySzy"] }), null, "assigned to them too, in any case");
   assert.equal(why({ assigned: ["szewong"] }), null, "somebody who was only asked for a review holds nothing");
   assert.equal(why({ owners: ["szewong"] }, null), null, "nobody is signed in, so it is nobody else's");
+  const city = { reach: "places", owners: ["szewong"] }, keeping = (author, more) => barred(boardOf([raw(1, [comment("Keeping this, I am halfway.", { author: { login: author } })])], [queued(1, { ...city, ...more })], TRUSTED, "").items[0], "grimnoth", FULL);
+  assert.deepEqual([why(city), why(city, "grimnoth")], [null, null], "a city or a building that is assigned to somebody else");
+  assert.deepEqual(why({ ...city, author: "Grimnoth" }, "grimnoth"), { why: "role" }, "but never their own");
+  assert.deepEqual(why({ ...city, state: "author", why: [{ k: "changes", who: "szewong" }] }, "grimnoth"), { why: "changes", who: "szewong" }, "nor one with changes requested");
+  assert.deepEqual(keeping("szewong"), { why: "assigned", who: "szewong" }, "nor one that somebody is keeping");
+  assert.deepEqual([keeping("andyszy"), keeping("szewong", { owners: ["andyszy"] })], [null, null], "only for whom it is assigned to");
   assert.deepEqual([why({}, "grimnoth"), why({ reach: "places" }, "grimnoth"), why({ reach: "places", author: "Grimnoth" }, "grimnoth")], [{ why: "role" }, null, { why: "role" }], "people trusted with cities clear only those, and never their own");
   const asked = { state: "author", why: [{ k: "changes", who: "andyszy" }] };
   assert.deepEqual([why(asked), why(asked, "william-wei-zhu")], [null, { why: "changes", who: "andyszy" }], "whoever asked for the changes may say Go");

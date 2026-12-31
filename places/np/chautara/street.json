@@ -1,0 +1,372 @@
+{
+  "source": "OpenStreetMap contributors",
+  "license": "ODbL",
+  "read": "2026-12-31",
+  "timeZone": "Asia/Kathmandu",
+  "raised": {},
+  "buried": [],
+  "shops": [
+    {
+      "id": "n14391195954",
+      "name": "River View",
+      "kind": "restaurant",
+      "at": [
+        27.69811,
+        85.75237
+      ],
+      "cuisine": "local"
+    },
+    {
+      "id": "n9783639250",
+      "name": "Daduwa Saving and Credit Cooperative Ltd",
+      "kind": "bank",
+      "at": [
+        27.71741,
+        85.69315
+      ],
+      "address": "Daduwa,chhap,ashine,Ranitar ,jholenge,harya road"
+    },
+    {
+      "id": "n9783639251",
+      "name": "Gaaule Community Forest Saving and Credit Cooperative Ltd",
+      "kind": "bank",
+      "at": [
+        27.71761,
+        85.69313
+      ]
+    },
+    {
+      "id": "n9783639252",
+      "name": "Batase United Saving and Credit Cooperative Ltd",
+      "kind": "bank",
+      "at": [
+        27.80406,
+        85.74445
+      ]
+    },
+    {
+      "id": "n9783639253",
+      "name": "Mega Bank ATM",
+      "kind": "bank",
+      "at": [
+        27.73532,
+        85.71136
+      ]
+    },
+    {
+      "id": "n9783639254",
+      "name": "Naya Krishi Aviyaan Saving and Credit Cooperative Ltd",
+      "kind": "bank",
+      "at": [
+        27.73784,
+        85.70618
+      ]
+    },
+    {
+      "id": "n9783639255",
+      "name": "Aalopaalo Cooperative Ltd",
+      "kind": "bank",
+      "at": [
+        27.73951,
+        85.69493
+      ]
+    },
+    {
+      "id": "n9783639256",
+      "name": "Samaj Rupaantaran Cooperative Ltd",
+      "kind": "bank",
+      "at": [
+        27.73658,
+        85.70702
+      ]
+    },
+    {
+      "id": "n9783639257",
+      "name": "Sana Kishaan Cooperative Ltd",
+      "kind": "bank",
+      "at": [
+        27.73592,
+        85.70965
+      ]
+    },
+    {
+      "id": "n9783639262",
+      "name": "Maitri Small Farmer Agriculture Cooperative Ltd",
+      "kind": "bank",
+      "at": [
+        27.76034,
+        85.70514
+      ]
+    },
+    {
+      "id": "n9783639263",
+      "name": "Maitri Saving and Credit Cooperative Ltd",
+      "kind": "bank",
+      "at": [
+        27.76033,
+        85.70512
+      ]
+    },
+    {
+      "id": "n9783639264",
+      "name": "Kubinde Milk Production Cooperative Ltd.",
+      "kind": "bank",
+      "at": [
+        27.77467,
+        85.75967
+      ]
+    },
+    {
+      "id": "n9783639265",
+      "name": "Manushi Laghubitta Bittiya Sanstha Ltd.",
+      "kind": "bank",
+      "at": [
+        27.7721,
+        85.71874
+      ]
+    },
+    {
+      "id": "n9783639266",
+      "name": "Rastriya Banijya Bank",
+      "kind": "bank",
+      "at": [
+        27.77207,
+        85.71938
+      ]
+    },
+    {
+      "id": "n9783639267",
+      "name": "Purbeli Saving and Credit Cooperative Ltd",
+      "kind": "bank",
+      "at": [
+        27.77305,
+        85.71746
+      ]
+    },
+    {
+      "id": "n9783639268",
+      "name": "NMB Laghubita Bittiya Sanstha Ltd",
+      "kind": "bank",
+      "at": [
+        27.77295,
+        85.71732
+      ]
+    },
+    {
+      "id": "n9783639269",
+      "name": "Laxmi Bank Ltd",
+      "kind": "bank",
+      "at": [
+        27.77438,
+        85.71463
+      ]
+    },
+    {
+      "id": "n9783639270",
+      "name": "Sindhu Bikash Bank Ltd",
+      "kind": "bank",
+      "at": [
+        27.77466,
+        85.71434
+      ]
+    },
+    {
+      "id": "n9783639271",
+      "name": "Nepal Bank Ltd",
+      "kind": "bank",
+      "at": [
+        27.77484,
+        85.71435
+      ]
+    },
+    {
+      "id": "n9783639272",
+      "name": "IME Chautara",
+      "kind": "bank",
+      "at": [
+        27.7763,
+        85.71275
+      ]
+    },
+    {
+      "id": "n9783639273",
+      "name": "Shree Mahakali Multipurpose Co. Ltd",
+      "kind": "bank",
+      "at": [
+        27.77139,
+        85.72018
+      ]
+    },
+    {
+      "id": "n9783639274",
+      "name": "Shree Mahila Multipurpose Co. Ltd",
+      "kind": "bank",
+      "at": [
+        27.77181,
+        85.71976
+      ]
+    },
+    {
+      "id": "n9783639275",
+      "name": "Chhimek Laghubitta Bittiya Sanstha Limited",
+      "kind": "bank",
+      "at": [
+        27.77398,
+        85.71511
+      ]
+    },
+    {
+      "id": "n9783639276",
+      "name": "Nepal Credit and Commerce Bank Ltd",
+      "kind": "bank",
+      "at": [
+        27.77406,
+        85.7151
+      ]
+    },
+    {
+      "id": "n9783639277",
+      "name": "Global IME Bank Ltd.",
+      "kind": "bank",
+      "at": [
+        27.77401,
+        85.71544
+      ]
+    },
+    {
+      "id": "n9783639278",
+      "name": "Mega Bank Ltd.",
+      "kind": "bank",
+      "at": [
+        27.77343,
+        85.71615
+      ]
+    },
+    {
+      "id": "n9783639279",
+      "name": "Agriculture Development Bank Limited Chautara Branch",
+      "kind": "bank",
+      "at": [
+        27.77336,
+        85.71677
+      ]
+    },
+    {
+      "id": "n9783640023",
+      "name": "Bandevi Polyclinic pvt. Ltd",
+      "kind": "pharmacy",
+      "at": [
+        27.77469,
+        85.71461
+      ]
+    },
+    {
+      "id": "n9783640024",
+      "name": "Shree Prayas Pharma",
+      "kind": "pharmacy",
+      "at": [
+        27.77491,
+        85.71424
+      ]
+    },
+    {
+      "id": "n9783640025",
+      "name": "Harisiddhi Medical Hall",
+      "kind": "pharmacy",
+      "at": [
+        27.77677,
+        85.71252
+      ]
+    },
+    {
+      "id": "n9783640047",
+      "name": "Pipaldada Ayurved Aushadhalaya",
+      "kind": "pharmacy",
+      "at": [
+        27.77558,
+        85.69645
+      ]
+    },
+    {
+      "id": "n9796191783",
+      "name": "Bhotekoshi Resort",
+      "kind": "restaurant",
+      "at": [
+        27.70414,
+        85.76044
+      ]
+    },
+    {
+      "id": "n9796200626",
+      "name": "Tip Top Hotel",
+      "kind": "restaurant",
+      "at": [
+        27.74733,
+        85.74888
+      ]
+    },
+    {
+      "id": "n9796200627",
+      "name": "Jugal Inn",
+      "kind": "restaurant",
+      "at": [
+        27.76968,
+        85.72355
+      ]
+    },
+    {
+      "id": "n9796200628",
+      "name": "Nasika Hotel and Lodge",
+      "kind": "restaurant",
+      "at": [
+        27.76956,
+        85.72314
+      ]
+    },
+    {
+      "id": "n9796200629",
+      "name": "Hotel Langtang",
+      "kind": "restaurant",
+      "at": [
+        27.77085,
+        85.72407
+      ]
+    },
+    {
+      "id": "n9796200630",
+      "name": "Hotel Dragon",
+      "kind": "restaurant",
+      "at": [
+        27.77245,
+        85.71894
+      ]
+    },
+    {
+      "id": "n9796200631",
+      "name": "Hotel Bishal and Lodge",
+      "kind": "restaurant",
+      "at": [
+        27.77795,
+        85.71281
+      ]
+    },
+    {
+      "id": "n9796200632",
+      "name": "Chautara Guest House",
+      "kind": "restaurant",
+      "at": [
+        27.77389,
+        85.71535
+      ]
+    },
+    {
+      "id": "n9796200633",
+      "name": "New Hotel Gaurishankar and Lodge",
+      "kind": "restaurant",
+      "at": [
+        27.77323,
+        85.71692
+      ]
+    }
+  ]
+}

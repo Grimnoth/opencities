@@ -1,0 +1,28 @@
+{
+  "about": "Pink-orange, buff and cream plaster with bare brick and gray concrete, under flat pale roofs, on a dry sandy plain between scrub-covered ridges. Estimated, not measured.",
+  "walls": [
+    "#dfae96",
+    "#e0c9ab",
+    "#d9a48c",
+    "#e6dac8",
+    "#cbbca9",
+    "#e0ba9c",
+    "#c3b8aa"
+  ],
+  "roofs": [
+    "#bbb2a4",
+    "#a49b90",
+    "#cabfae"
+  ],
+  "ground": "#ab9b80",
+  "road": "#6a686a",
+  "green": "#897f58",
+  "tiles": [
+    "#b3a898",
+    "#a2988b",
+    "#c0b3a0",
+    "#a87660"
+  ],
+  "wild": "#988a62",
+  "glass": 0.2
+}

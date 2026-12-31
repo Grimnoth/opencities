@@ -1,0 +1,168 @@
+{
+ "id": "w222340979",
+ "name": "Vattanac Capital",
+ "by": "dickinsonre",
+ "facts": {
+  "height": {
+   "value": 184.7,
+   "source": "https://www.skyscrapercenter.com/building/wd/9239",
+   "checked": "2026-12-31"
+  }
+ },
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/222340979",
+  "https://www.skyscrapercenter.com/building/wd/9239"
+ ],
+ "notes": "Kept plain. The outline of the base is from OpenStreetMap. Where the tower stands on it was read from its shadow in a Sentinel-2 picture. The tower's width, its steps at the top and the height of the base are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     11.5731113,
+     104.9181191
+    ],
+    [
+     11.5733226,
+     104.9195101
+    ],
+    [
+     11.5738739,
+     104.9194231
+    ],
+    [
+     11.5736626,
+     104.9180322
+    ]
+   ],
+   "top": 22,
+   "wall": "#b9c2c6",
+   "windows": "glass",
+   "roofColor": "#a5a39c"
+  },
+  {
+   "outline": [
+    [
+     11.5733782,
+     104.9189168
+    ],
+    [
+     11.5734442,
+     104.9193517
+    ],
+    [
+     11.573711,
+     104.9193096
+    ],
+    [
+     11.5736449,
+     104.9188747
+    ]
+   ],
+   "top": 150,
+   "wall": "#8fa6b3",
+   "windows": "glass",
+   "base": 22,
+   "roofColor": "#7f8c94"
+  },
+  {
+   "outline": [
+    [
+     11.5733837,
+     104.918953
+    ],
+    [
+     11.5734442,
+     104.9193517
+    ],
+    [
+     11.573711,
+     104.9193096
+    ],
+    [
+     11.5736504,
+     104.9189109
+    ]
+   ],
+   "top": 162,
+   "wall": "#8fa6b3",
+   "windows": "glass",
+   "base": 150,
+   "roofColor": "#7f8c94"
+  },
+  {
+   "outline": [
+    [
+     11.5733905,
+     104.9189983
+    ],
+    [
+     11.5734442,
+     104.9193517
+    ],
+    [
+     11.573711,
+     104.9193096
+    ],
+    [
+     11.5736573,
+     104.9189562
+    ]
+   ],
+   "top": 172,
+   "wall": "#8fa6b3",
+   "windows": "glass",
+   "base": 162,
+   "roofColor": "#7f8c94"
+  },
+  {
+   "outline": [
+    [
+     11.5733988,
+     104.9190527
+    ],
+    [
+     11.5734442,
+     104.9193517
+    ],
+    [
+     11.573711,
+     104.9193096
+    ],
+    [
+     11.5736656,
+     104.9190106
+    ]
+   ],
+   "top": 179,
+   "wall": "#8fa6b3",
+   "windows": "glass",
+   "base": 172,
+   "roofColor": "#7f8c94"
+  },
+  {
+   "outline": [
+    [
+     11.5734084,
+     104.9191161
+    ],
+    [
+     11.5734442,
+     104.9193517
+    ],
+    [
+     11.573711,
+     104.9193096
+    ],
+    [
+     11.5736752,
+     104.919074
+    ]
+   ],
+   "top": 184.7,
+   "wall": "#8fa6b3",
+   "windows": "glass",
+   "base": 179,
+   "roofColor": "#7f8c94"
+  }
+ ]
+}

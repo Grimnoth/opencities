@@ -1,0 +1,25 @@
+{
+  "w236963297": {
+    "name": "Mechi immigration office"
+  },
+  "w263397366": {
+    "name": "NMC Coop",
+    "height": 10.8
+  },
+  "w519726571": {
+    "name": "schuur of stal"
+  },
+  "w906079337": {
+    "name": "Mechinagar Municipal Office",
+    "use": "house",
+    "website": "https://mechinagarmun.gov.np/"
+  },
+  "n9800889852": {
+    "name": "Nepal Bank Ltd, Dhulabari",
+    "use": "bank"
+  },
+  "n9800889856": {
+    "name": "Global IME Bank, Dhulabari Branch",
+    "use": "bank"
+  }
+}

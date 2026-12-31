@@ -31,7 +31,10 @@ export const hasMountains = (center) => Boolean(cityAt(center)?.mountains);
 export const backdropIn = (center) => cityAt(center)?.backdrop;
 
 /** Whether this city's summits are raised to the heights on the map, as a park's are. */
-export const raisesPeaks = (center) => Boolean(cityAt(center)?.peaks);
+export const raisesPeaks = (center) => Boolean(cityAt(center)?.peaks) && cityAt(center).peaks !== "named";
+
+/** Whether this city's summits are on its map. With `peaks: "named"` the ground stays as it was measured. */
+export const namesPeaks = (center) => Boolean(cityAt(center)?.peaks);
 
 /** Whether this city's waterfalls are drawn, as a park's are. */
 export const drawsFalls = (center) => Boolean(cityAt(center)?.falls);
@@ -67,9 +70,14 @@ export const binsIn = (center) => cityAt(center)?.bins ?? null;
 export const furnitureIn = ({ center, id }, folder) => cityAt(center)?.furniture?.(folder, id);
 /** Whether lawns that the map draws as a relation, with gaps for roads and buildings, are read too. */
 export const lawnsIn = (center) => Boolean(cityAt(center)?.lawns);
+/** Whether the ponds of a salt works are drawn, as water. */
+export const saltIn = (center) => Boolean(cityAt(center)?.salt);
 
 /** Dry docks that stay full of water, such as one with a museum ship in it, by map id. */
 export const floodedIn = (center) => cityAt(center)?.flooded ?? [];
+
+/** Parks that are really paved squares, by map id. They aren't drawn green, and the map draws each of their lawns by itself. */
+export const bareParksIn = (center) => cityAt(center)?.bareParks ?? [];
 
 /** The metro viaducts of a city that describes them, for `viaducts.mjs`. */
 export const viaductsIn = (center) => cityAt(center)?.viaducts;
@@ -300,8 +308,10 @@ export async function addRecords(buildings, center, box, country, say, drawn = [
       if (said > 0 && city.wrong?.(b.tags, said, m)) { delete b.tags.height; said = NaN; }
       if (!(said > 0)) { if (city.doubt?.(b.tags, m)) continue; if (city.roof) { b.official = city.roof(b.tags, line, m); added++; continue; } b.tags.height = m.toFixed(1); if (city.middle) b.middle = true; added++; const top = b.tags["roof:shape"] ? null : roofAt(line, m); if (top) { b.tags["roof:shape"] = top.roof; b.tags["roof:height"] ??= String(top.rise); if (top.colour && !b.tags["roof:material"]) b.tags["roof:colour"] ??= top.colour; } } else if (Math.abs(said - m) > Math.max(15, m * 0.3)) differ.push([Math.abs(said - m), `${b.type[0]}${b.id} ${b.tags["name:en"] ?? b.tags.name ?? ""} (map ${said} m, city ${m} m)`]);
     }
+    // Where the map draws a whole block as one building, a city may know the houses in it.
+    const split = await city.split?.(buildings, center, box, say);
     const extra = { sections: city.sections?.(pieces, buildings, drawn) ?? [], houses: city.houses?.(pieces, buildings.filter((b) => !isUndrawn(b.tags)).map(lineOf).filter((l) => l.length > 3), { center, ground }) ?? [] };
-    return added || extra.houses.length ? { added, source: city.source, ...extra, differ: differ.sort((a, b) => b[0] - a[0]).map(([, d]) => d) } : null;
+    return added || split?.houses || extra.houses.length ? { added, source: city.source, ...(split?.source && { also: [split.source] }), ...extra, differ: differ.sort((a, b) => b[0] - a[0]).map(([, d]) => d) } : null;
   }
   if (!city.read) return null;
   // Numbers ending in 000000 stand for "not known" and are shared by many buildings.
@@ -325,3 +335,5 @@ export async function addRecords(buildings, center, box, country, say, drawn = [
 /** Whether trees that stand in a lane move to the curb, for a city whose trees are the tops of crowns that a laser scan found. */
 export const curbsTreesIn = (center) => Boolean(cityAt(center)?.trees?.curb);
 
+/** A city's own records of when its buildings were built, the best first. Before the year `rough`, a list is only right to about a decade. */
+export const yearsIn = (center) => cityAt(center)?.years ?? null;

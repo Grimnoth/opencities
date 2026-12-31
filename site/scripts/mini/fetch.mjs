@@ -47,6 +47,12 @@ export function nextRound(artifacts, done, runOf, now = Date.now()) {
   return null;
 }
 
+/** One more start of a job. A download that fails gets two more chances, and then the next job has its turn. */
+export function another(starts, id) {
+  const now = Object.fromEntries([...Object.entries(starts).filter(([k]) => k !== String(id)).slice(-50), [id, (starts[id] ?? 0) + 1]]);
+  return { starts: now, last: now[id] >= 3 };
+}
+
 const gh = (path) => JSON.parse(execFileSync("gh", ["api", path], { encoding: "utf8", maxBuffer: 1 << 28, timeout: 60_000 }));
 /** Asks GitHub about a fork's pull request. Without an answer it isn't timed, and the next turn asks again. */
 function read({ number, head }) {
@@ -65,17 +71,14 @@ export function roundOf(answer, commit) {
   return lines;
 }
 
-/** The test program from main, without a sign-in. It only ever runs in the other account. */
+/** The test program from main, one file at a time, because the whole project is gigabytes. It only ever runs in the other account. */
 function program() {
-  const git = join(STATE, "main.git"), g = (...args) => execFileSync("/usr/bin/git", ["-c", "credential.helper=", "--git-dir", git, ...args], { timeout: 300_000, maxBuffer: 1 << 28 });
-  if (!existsSync(git)) execFileSync("/usr/bin/git", ["init", "-q", "--bare", git]);
-  g("fetch", "-q", "--depth", "1", `https://github.com/${REPO}`, "main");
+  const main = gh(`repos/${REPO}/git/ref/heads/main`).object.sha;
   const files = ["frames", "frame-sandbox", "frame-stats", "new-shaders", "mini/run"].map((f) => `site/scripts/${f}.mjs`);
+  const texts = files.map((f) => execFileSync("gh", ["api", "-H", "Accept: application/vnd.github.raw+json", `repos/${REPO}/contents/${f}?ref=${main}`], { maxBuffer: 1 << 24, timeout: 60_000 }));
   rmSync(join(IN, "site"), { recursive: true, force: true });
-  for (const f of files) {
-    mkdirSync(join(IN, "site/scripts/mini"), { recursive: true });
-    writeFileSync(join(IN, f), g("show", `FETCH_HEAD:${f}`), { mode: 0o644 });
-  }
+  mkdirSync(join(IN, "site/scripts/mini"), { recursive: true });
+  files.forEach((f, i) => writeFileSync(join(IN, f), texts[i], { mode: 0o644 }));
 }
 
 /** One test at a time, also with the ones that people start. A lock that this program left behind when it was stopped goes. */
@@ -88,7 +91,8 @@ function locked() {
 }
 
 function turn() {
-  const file = join(STATE, "done.json"), done = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : [];
+  const kept = (name, none) => { try { return JSON.parse(readFileSync(join(STATE, name), "utf8")); } catch { return none; } }, keep = (name, what) => writeFileSync(join(STATE, name), JSON.stringify(what));
+  const done = kept("done.json", []), starts = kept("starts.json", {}), finish = (id) => keep("done.json", [...done, id].slice(-500));
   const packs = (name) => gh(`repos/${REPO}/actions/artifacts?name=${name}&per_page=50`).artifacts, tests = packs("speed-test"), pulls = [];
   if (tests.some((a) => !a.expired && !done.includes(a.id))) for (let page = 1; page <= 10; page++) { const list = gh(`repos/${REPO}/pulls?state=open&per_page=100&page=${page}`); pulls.push(...list); if (list.length < 100) break; }
   const job = next(tests, pulls, done, read) ?? nextRound(packs("daily-round"), done, (id) => gh(`repos/${REPO}/actions/runs/${id}`));
@@ -97,13 +101,16 @@ function turn() {
   try {
     if (spawnSync("/bin/bash", [join(TOOLS, "quiet.sh")], { stdio: ["ignore", 2, 2] }).status !== 0) return console.log("The computer is busy");
     console.log(`${job.round ? "The daily round" : `Pull request ${job.pr}`}, ${job.head}`);
+    const start = another(starts, job.id);
+    keep("starts.json", start.starts);
+    if (start.last) finish(job.id);
+    program();
     const zip = join(IN, "bundle.zip"), fd = openSync(`${zip}.part`, "w", 0o644);
     try { execFileSync("gh", ["api", `repos/${REPO}/actions/artifacts/${job.id}/zip`], { stdio: ["ignore", fd, 2], timeout: 1_800_000 }); } finally { closeSync(fd); }
     chmodSync(`${zip}.part`, 0o644);
     renameSync(`${zip}.part`, zip);
-    program();
     // Once only, also when it fails: a page that crashes the test would otherwise keep the computer busy for good.
-    writeFileSync(file, JSON.stringify([...done, job.id].slice(-500)));
+    finish(job.id);
     // This account can't stop a program of the other one, so a second program asks for that when the time is up.
     const alarm = spawn("/bin/sh", ["-c", `sleep ${LONGEST}; exec /usr/bin/sudo -n -u ${USER} ${START} stop`], { stdio: "ignore", detached: true });
     let ran;
@@ -123,7 +130,11 @@ function turn() {
 function check() {
   const say = (what, ok) => { console.log(`${ok ? "ok  " : "FAIL"} ${what}`); if (!ok) process.exitCode = 1; };
   const works = (f) => { try { return f() !== false; } catch { return false; } };
-  say("GitHub answers with this account's sign-in", works(() => gh(`repos/${REPO}`).permissions.push));
+  // Without a sign-in GitHub answers too, because the project is public, but it doesn't say what this account may do.
+  let may;
+  try { may = gh(`repos/${REPO}`).permissions; } catch (e) { console.log(`     ${String(e.stderr || e.message).split("\n")[0]}`); }
+  say(`GitHub answers with this account's sign-in${may ? "" : ", which can't be opened from here"}`, may?.push === true);
+  say("the test program comes from main", works(program));
   say("the test account starts", works(() => other("check", { stdio: "inherit" }).status === 0));
   say("the other tests' lock and quiet check are there", existsSync(TOOLS) && existsSync(join(TOOLS, "quiet.sh")));
 }

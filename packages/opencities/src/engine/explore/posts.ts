@@ -76,9 +76,9 @@ type Part = [g: THREE.BufferGeometry, color: string, lens?: number];
 const IRON = "#93aca8", STONE = "#cfc0aa", STONE_DARK = "#b3a189", GLASS = "#e8e2d2";
 const boxAt = (w: number, h: number, d: number, x: number, y: number, z: number) => new THREE.BoxGeometry(w, h, d).translate(x, y, z);
 /** A straight iron bar between two points. Open-ended: its ends are buried in what it joins. */
-const bar = (ax: number, ay: number, az: number, bx: number, by: number, bz: number, r: number) => {
+const bar = (ax: number, ay: number, az: number, bx: number, by: number, bz: number, r: number, seg = 5) => {
   const a = new THREE.Vector3(ax, ay, az), b = new THREE.Vector3(bx, by, bz), mid = a.clone().add(b).multiplyScalar(0.5);
-  return new THREE.CylinderGeometry(r, r, a.distanceTo(b), 5, 1, true)
+  return new THREE.CylinderGeometry(r, r, a.distanceTo(b), seg, 1, true)
     .applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), b.sub(a).normalize()))
     .translate(mid.x, mid.y, mid.z);
 };
@@ -149,6 +149,162 @@ const falques = (): Part[] => {
   return parts;
 };
 
+
+/** Antoni Gaudí's six-armed candelabrum for Plaça Reial (1878/79), low-poly, from public-domain
+ * photos (Mutari, Wikimedia Commons "Fanals - 001.jpg"): a tapered marble plinth with red
+ * medallions, a black cast-iron shaft bearing Barcelona's shield as a painted lozenge (the
+ * civic arms are part of the monument, drawn as plain colour shapes, no lettering), six red
+ * bracket arms at alternating heights, each with a dark glass lantern, and a central mast
+ * where two serpents coil up to Mercury's winged helmet. The shield faces +z. Height about
+ * 4 m overall is estimated: sources say about 3 m of ironwork on a plinth about 1 m tall. */
+const gaudi = (): Part[] => {
+  const DARK = "#2b2b2e", RED = "#8e2f2a", GOLD = "#c9a227", MARBLE = "#b9b4a8",
+    SERPENT = "#3d4c5c", GLASS_DARK = "#4c554e", WHITE = "#f2ede0", YELLOW = "#e3b505";
+  const parts: Part[] = [
+    [new THREE.CylinderGeometry(0.32, 0.48, 1.0, 4).rotateY(Math.PI / 4).translate(0, 0.5, 0), MARBLE],
+    ...[0, 1, 2, 3].flatMap((i): Part[] => {
+      const a = (i / 4) * Math.PI * 2, x = Math.sin(a), z = Math.cos(a);
+      return [
+        [new THREE.SphereGeometry(0.19, 6, 4).scale(1, 1.25, 0.35).rotateY(a).translate(x * 0.36, 0.82, z * 0.36), RED],
+        [new THREE.SphereGeometry(0.08, 5, 3).scale(1, 1.3, 0.35).rotateY(a).translate(x * 0.42, 0.82, z * 0.42), GOLD],
+      ];
+    }),
+    [new THREE.CylinderGeometry(0.4, 0.3, 0.14, 10).translate(0, 1.05, 0), DARK],
+    [new THREE.CylinderGeometry(0.075, 0.14, 1.6, 10, 1, true).translate(0, 1.9, 0), DARK],
+    [new THREE.CylinderGeometry(0.16, 0.16, 0.07, 10, 1, true).translate(0, 1.28, 0), DARK],
+    [new THREE.CylinderGeometry(0.13, 0.13, 0.07, 10, 1, true).translate(0, 2.52, 0), DARK],
+    [new THREE.BoxGeometry(0.17, 0.17, 0.03).rotateZ(Math.PI / 4).translate(0, 1.82, 0.105), WHITE],
+    [new THREE.BoxGeometry(0.17, 0.045, 0.035).rotateZ(Math.PI / 4).translate(0, 1.82, 0.105), RED],
+    [new THREE.BoxGeometry(0.045, 0.17, 0.035).rotateZ(Math.PI / 4).translate(0, 1.82, 0.105), RED],
+    [new THREE.BoxGeometry(0.04, 0.1, 0.035).rotateZ(Math.PI / 4).translate(0.055, 1.76, 0.11), YELLOW],
+    ...[-1, 1].map((t): Part => [new THREE.CylinderGeometry(0.01, 0.055, 0.22, 4, 1, true)
+      .rotateZ(t * 0.8).translate(t * 0.12, 2.44, 0), RED]),
+    [new THREE.TorusGeometry(0.34, 0.045, 4, 10).rotateX(Math.PI / 2).translate(0, 2.68, 0), RED],
+    [bar(0, 2.6, 0, 0, 3.9, 0, 0.032), DARK],
+  ];
+  for (let i = 0; i < 8; i++) {
+    const a = i * 0.85, y = 3.3 + i * 0.055;
+    parts.push([new THREE.BoxGeometry(0.17, 0.05, 0.05).rotateY(-a).translate(Math.cos(a) * 0.09, y, Math.sin(a) * 0.09), i % 2 ? GOLD : SERPENT]);
+  }
+  parts.push(
+    [new THREE.SphereGeometry(0.14, 7, 4, 0, Math.PI * 2, 0, Math.PI / 2).translate(0, 3.88, 0), DARK],
+    ...[-1, 1].map((t): Part => [new THREE.BoxGeometry(0.36, 0.025, 0.15).rotateZ(t * -0.18).translate(t * 0.27, 3.99, 0), DARK]),
+  );
+  for (let i = 0; i < 6; i++) {
+    const a = (i / 6) * Math.PI * 2, x = Math.cos(a) * 0.8, z = Math.sin(a) * 0.8,
+      y = 2.66 + (i % 2) * 0.14;
+    parts.push(
+      [bar(0, y - 0.1, 0, x, y, z, 0.04), RED],
+      [bar(0, y - 0.36, 0, x * 0.72, y - 0.05, z * 0.72, 0.025), RED],
+      [new THREE.CylinderGeometry(0.05, 0.09, 0.12, 7, 1, true).translate(x, y + 0.06, z), DARK],
+      [new THREE.CylinderGeometry(0.145, 0.105, 0.44, 6, 1, true).translate(x, y + 0.34, z), GLASS_DARK, 3],
+      [new THREE.CylinderGeometry(0.05, 0.17, 0.14, 6, 1, true).translate(x, y + 0.62, z), DARK],
+      [bar(x, y + 0.68, z, x, y + 0.8, z, 0.016), GOLD],
+    );
+  }
+  return parts;
+};
+
+/** Pere Falqués' bench-lamp for Passeig de Gràcia (1906), low-poly, from photos of the real
+ * lamps: a curved bench clad in white trencadís whose seat faces away from the central roadway
+ * (-z, toward the lateral road and the buildings), with dark wrought iron rising from its back —
+ * a post braced by a great whip-curved arc whose foot stands toward the street, straps curving
+ * up from the bench ends, and an inverted-L arm over the roadway carrying a tiered lantern with
+ * an opal globe. A second, lower lantern hangs from a spiral scroll arm over the sidewalk. At
+ * the top corner are the city shield, crown and bat, drawn plain. Often misattributed to Gaudí;
+ * it is Falqués, and a different design from his Passeig de Lluís Companys bench-lamps: here the
+ * bench is trencadís and the iron is near-black. Sizes are estimates from photos. The origin is
+ * the lamp spot at the edge of the central roadway, so the bench sits on the sidewalk strip and
+ * only the upper lantern and arm reach over the road. */
+const gracia = (): Part[] => {
+  const IRON_DARK = "#2b2320", TILE = "#f0e9da", TILE_DARK = "#d9cdb4";
+  const parts: Part[] = [
+    // Trencadís bench: plinth, body, seat with a rolled front, backrest with a rolled top,
+    // and rounded cheeks at the ends. The seat faces -z, away from the central roadway.
+    [boxAt(2.6, 0.12, 1.2, 0, 0.06, -0.9), TILE_DARK],
+    [boxAt(2.35, 0.36, 0.95, 0, 0.3, -0.9), TILE],
+    [boxAt(2.5, 0.17, 0.7, 0, 0.52, -1.12), TILE],
+    [new THREE.CylinderGeometry(0.11, 0.11, 2.5, 7, 1, true).rotateZ(Math.PI / 2).translate(0, 0.5, -1.47), TILE],
+    [new THREE.BoxGeometry(2.5, 0.78, 0.2).rotateX(0.16).translate(0, 0.88, -0.66), TILE],
+    [new THREE.CylinderGeometry(0.13, 0.13, 2.5, 7, 1, true).rotateZ(Math.PI / 2).translate(0, 1.26, -0.58), TILE],
+    ...[-1, 1].map((s): Part => [new THREE.SphereGeometry(0.34, 6, 3).scale(0.7, 1, 1.35).translate(s * 1.22, 0.42, -0.92), TILE]),
+    // The iron access doors on the back of the bench, facing the roadway.
+    ...[-1, 1].map((s): Part => [boxAt(0.88, 0.58, 0.04, s * 0.56, 0.52, -0.4), IRON_DARK]),
+  ];
+  // Broken-tile shards on the seat and backrest, in the cream and grey tones of the real
+  // trencadís. Flat pieces, so the bench reads as mosaic without costing triangles.
+  const tones = ["#efe9db", "#d8cfba", "#c9bda6", "#e2dac6"];
+  for (let i = 0; i < 22; i++) {
+    const x = -1.15 + (i % 9) * 0.29 + ((i * 37) % 10) / 90, z = -1.32 + Math.floor(i / 9) * 0.24;
+    parts.push([new THREE.PlaneGeometry(0.2, 0.16).rotateX(-Math.PI / 2).rotateY((i * 53) % 60 / 60).translate(x, 0.595, z), tones[i % 4]]);
+  }
+  for (let i = 0; i < 18; i++) {
+    const x = -1.12 + (i % 9) * 0.28 + ((i * 41) % 10) / 90, y = 0.68 + Math.floor(i / 9) * 0.3;
+    parts.push([new THREE.PlaneGeometry(0.19, 0.2).rotateY(Math.PI).rotateX(-0.16).translate(x, y, -0.78 - (y - 0.84) * 0.16), tones[(i + 2) % 4]]);
+  }
+  // The iron post behind the backrest, twisted at its foot, with leaf ornaments.
+  parts.push([boxAt(0.15, 5.7, 0.11, 0, 2.85, -0.45), IRON_DARK]);
+  for (let i = 0; i < 4; i++) parts.push([boxAt(0.2, 0.32, 0.16, 0, 0.2 + i * 0.31, -0.45).rotateY(i * 0.5), IRON_DARK]);
+  for (const [y, s] of [[2.1, -1], [2.9, 1]] as const)
+    parts.push([new THREE.CylinderGeometry(0.01, 0.09, 0.42, 4, 1, true).rotateZ(s * 0.9).translate(s * 0.24, y, -0.45), IRON_DARK]);
+  // Straps curving up from the bench ends to the top of the post, framing the bench.
+  for (const s of [-1, 1]) {
+    let px = s * 1.3, py = 0.05;
+    for (let i = 1; i <= 5; i++) {
+      const t = i / 5, x = s * 1.3 * (1 - t ** 1.7), y = 0.05 + 5.45 * t ** 0.78;
+      parts.push([bar(px, py, -0.62, x, y, -0.5, 0.046, 4), IRON_DARK]);
+      px = x; py = y;
+    }
+    parts.push([new THREE.SphereGeometry(0.1, 6, 3).scale(1, 1.5, 0.6).translate(s * 1.3, 0.85, -0.62), IRON_DARK]);
+  }
+  // The great whip-curved arc bracing the arm, its foot toward the street, with a second
+  // band inside it and flower rosettes along the panel between arc and post.
+  for (const [off, r] of [[0, 0.045], [-0.22, 0.03]] as const) {
+    let pz = 1.15 + off, py = 0;
+    for (let i = 1; i <= 7; i++) {
+      const t = i / 7, z = 1.15 + off - (1.6 + off) * Math.sin(t * Math.PI * 0.5) ** 1.6, y = 5.55 * t ** 0.82;
+      parts.push([bar(0, py, pz, 0, y, z, r, 4), IRON_DARK]);
+      pz = z; py = y;
+    }
+  }
+  for (const [y, z] of [[4.7, 0.28], [3.9, 0.68], [5.25, -0.02]] as const)
+    parts.push([new THREE.CylinderGeometry(0.1, 0.1, 0.04, 7, 1, true).rotateZ(Math.PI / 2).translate(0, y, z), IRON_DARK]);
+  for (const [y, z, a] of [[4.45, 0.05, 0.6], [3.75, 0.35, 2.4], [2.9, 0.62, 4.2]] as const)
+    parts.push([new THREE.TorusGeometry(0.17, 0.028, 2, 6, 4.4).rotateY(Math.PI / 2).rotateX(a).translate(0, y, z), IRON_DARK]);
+  // The arm over the roadway, with scroll curls along its top and a flower finial at its end.
+  parts.push([bar(0, 5.62, -0.5, 0, 5.62, 1.88, 0.04), IRON_DARK]);
+  for (let i = 0; i < 4; i++)
+    parts.push([new THREE.TorusGeometry(0.09, 0.022, 2, 6, 4.6).rotateY(Math.PI / 2).rotateX(i % 2 ? 2.6 : 0.4).translate(0, 5.74, 0.1 + i * 0.42), IRON_DARK]);
+  parts.push([new THREE.SphereGeometry(0.13, 6, 3).scale(0.8, 1, 1.3).translate(0, 5.62, 1.95), IRON_DARK]);
+  parts.push([new THREE.TorusGeometry(0.16, 0.03, 2, 6, 4.4).rotateY(Math.PI / 2).rotateX(1.1).translate(0, 5.82, 1.5), IRON_DARK]);
+  // Shield, crown and bat at the top corner, drawn plain without the arms themselves.
+  parts.push([new THREE.CylinderGeometry(0.34, 0.34, 0.05, 8).rotateX(Math.PI / 2).translate(0, 5.02, -0.18), "#4a3d36"]);
+  parts.push([new THREE.TorusGeometry(0.34, 0.035, 2, 8).translate(0, 5.02, -0.18), IRON_DARK]);
+  parts.push([new THREE.CylinderGeometry(0.2, 0.24, 0.14, 8, 1, true).translate(0, 5.72, -0.18), IRON_DARK]);
+  for (let i = 0; i < 4; i++) {
+    const a = (i / 3 - 0.5) * 1.7;
+    parts.push([new THREE.CylinderGeometry(0.012, 0.035, 0.3, 4, 1, true).rotateX(Math.sin(a) * 0.55).rotateZ(-Math.cos(a) * 0.35).translate(Math.sin(a) * 0.2, 5.92, -0.18 + Math.cos(a) * 0.05), IRON_DARK]);
+  }
+  parts.push([new THREE.SphereGeometry(0.07, 6, 3).scale(0.8, 1.2, 0.7).translate(0, 6.18, -0.18), IRON_DARK]);
+  for (const s of [-1, 1])
+    parts.push([new THREE.BoxGeometry(0.34, 0.05, 0.16).rotateZ(s * 0.38).translate(s * 0.2, 6.24, -0.18), IRON_DARK]);
+  // The lower lantern's spiral scroll arm over the sidewalk.
+  parts.push([bar(0, 4.2, -0.45, 0, 4.28, -1.7, 0.035), IRON_DARK]);
+  parts.push([new THREE.TorusGeometry(0.4, 0.035, 2, 7, 5.2).rotateY(Math.PI / 2).rotateX(2.2).translate(0, 3.95, -1.72), IRON_DARK]);
+  parts.push([new THREE.TorusGeometry(0.2, 0.028, 2, 6, 4.6).rotateY(Math.PI / 2).rotateX(0.8).translate(0, 4.42, -1.25), IRON_DARK]);
+  // Two tiered lanterns with opal globes: the upper over the roadway, the lower over the bench.
+  const lantern = (y: number, z: number): Part[] => [
+    [bar(0, y + 1.05, z, 0, y + 0.62, z, 0.02), IRON_DARK],
+    [new THREE.CylinderGeometry(0.08, 0.11, 0.2, 7, 1, true).translate(0, y + 0.55, z), IRON_DARK],
+    [new THREE.CylinderGeometry(0.13, 0.15, 0.2, 7, 1, true).translate(0, y + 0.38, z), IRON_DARK],
+    [new THREE.CylinderGeometry(0.1, 0.28, 0.08, 7, 1, true).translate(0, y + 0.24, z), IRON_DARK],
+    [new THREE.SphereGeometry(0.21, 6, 3).translate(0, y, z), GLASS, 3],
+  ];
+  parts.push(...lantern(4.35, 1.5), ...lantern(3.0, -2.02));
+  return parts;
+};
+
+
 /** What each kind of street lamp looks like. It stands on 0, 0 and faces +z, toward its street.
  * `wide` runs along the street, `deep` across it. A kind that isn't here looks generic. */
 export const LAMP_LOOKS: Record<string, { wide: number; deep: number; tall: number; make: () => Part[] }> = {
@@ -157,16 +313,25 @@ export const LAMP_LOOKS: Record<string, { wide: number; deep: number; tall: numb
     const pole = (h: number, r: number) => new THREE.CylinderGeometry(r * 0.7, r, h + 0.5, 7).translate(0, h / 2 - 0.25, 0);
     return [[pole(8.1, 0.09), "#3d4346"], [new THREE.CylinderGeometry(0.17, 0.2, 1.2, 8).translate(0, 0.1, 0), "#33383b"], [boxAt(0.08, 0.08, 1.5, 0, 8.08, 0.7), "#3d4346"], [boxAt(0.28, 0.12, 0.7, 0, 8.06, 1.5), "#4b5256"], [boxAt(0.2, 0.03, 0.55, 0, 7.98, 1.5), GLASS, 3]];
   } },
+  "gaudi-placa-reial": { wide: 1.95, deep: 1.95, tall: 4.05, make: gaudi },
+  "falques-passeig-de-gracia": { wide: 2.95, deep: 4.4, tall: 6.4, make: gracia },
   "falques-lluis-companys": { wide: 3.05, deep: 6.0, tall: 7.2, make: falques },
 };
 /** One lamp of a kind as a single shape, ready to instance. An unknown kind is generic. */
 export const lampGeometry = (kind: string) => join((LAMP_LOOKS[kind] ?? LAMP_LOOKS.generic).make());
 /** What people bump into: a bench-lamp is three low posts along its bench and one at its column. */
 export function lampBody(kind: string, x: number, z: number, turn: number): Post[] {
-  if (kind !== "falques-lluis-companys") return [{ x, z, r: 0.18, tall: 8 }];
+  if (kind === "gaudi-placa-reial") return [{ x, z, r: 0.42, tall: 4.05 }];
   const at = (lx: number, lz: number) => ({ x: x + Math.cos(turn) * lx + Math.sin(turn) * lz, z: z - Math.sin(turn) * lx + Math.cos(turn) * lz });
-  // The pedestal corners and the column: seats on every face are solid, arms overhead are not.
-  return [...[-1.05, 1.05].flatMap((lx) => [-0.8, 0.8].map((lz) => ({ ...at(lx, lz), r: 0.42, tall: 1.05 }))), { x, z, r: 0.3, tall: 7.2 }];
+  if (kind === "falques-lluis-companys")
+    // The pedestal corners and the column: seats on every face are solid, arms overhead are not.
+    return [...[-1.05, 1.05].flatMap((lx) => [-0.8, 0.8].map((lz) => ({ ...at(lx, lz), r: 0.42, tall: 1.05 }))), { x, z, r: 0.3, tall: 7.2 }];
+  if (kind === "falques-passeig-de-gracia")
+    // The bench, the post behind it and the foot of the arc toward the street. The arm and
+    // lanterns overhead are not solid.
+    return [...[-1.05, 1.05].flatMap((lx) => [-1.35, -0.5].map((lz) => ({ ...at(lx, lz), r: 0.42, tall: 1.1 }))),
+      { ...at(0, -0.45), r: 0.25, tall: 6.55 }, { ...at(0, 1.15), r: 0.18, tall: 2.2 }];
+  return [{ x, z, r: 0.18, tall: 8 }];
 }
 
 /** Street lamps, each of the kind its street is known for (see lamp-kinds.mjs), and traffic lights
@@ -174,7 +339,8 @@ export function lampBody(kind: string, x: number, z: number, turn: number): Post
  * `namedRoads` is the same streets as `roads` but in the order street names are listed in, which
  * `roads` is not: it is main streets first. Kinds are looked up by that order, so a lamp is never
  * given the design of a different street that happens to share its place in the other list. */
-export function postsOf(scene: THREE.Scene, roads: Roads, world: World, uniforms: Record<string, THREE.IUniform>, spots: LampSpot[], dim: (which: Set<number>) => void, left: boolean, stand: (list: Post[]) => void, country = false, junctions?: (x: number, z: number) => Junctions, twins = false, namedRoads?: Roads) {
+export type PlacedLamp = { kind: string; x: number; z: number; turn: number };
+export function postsOf(scene: THREE.Scene, roads: Roads, world: World, uniforms: Record<string, THREE.IUniform>, spots: LampSpot[], dim: (which: Set<number>) => void, left: boolean, stand: (list: Post[]) => void, country = false, junctions?: (x: number, z: number) => Junctions, twins = false, namedRoads?: Roads, placed: PlacedLamp[] = []) {
   const box = boxAt, pole = (h: number, r: number) => new THREE.CylinderGeometry(r * 0.7, r, h + 0.5, 7).translate(0, h / 2 - 0.25, 0);
   const lens = (y: number, c: string, n: number): [THREE.BufferGeometry, string, number] => [new THREE.CylinderGeometry(0.11, 0.11, 0.05, 12).rotateX(Math.PI / 2).translate(0, y, 0.19), c, n];
   const signal = join([[pole(4.4, 0.08), "#3a3f42"], [box(0.36, 1.08, 0.28, 0, 3.8, 0.02), "#24282a"], lens(4.14, "#8a2d26", 0), lens(3.8, "#8a6c24", 1), lens(3.46, "#1f7a4c", 2)]);
@@ -253,6 +419,12 @@ export function postsOf(scene: THREE.Scene, roads: Roads, world: World, uniforms
           lit.push(s);
         }
       });
+      // Placed monument lamps stand exactly where the map has them, never moved or filled in.
+      for (const p of placed) if (Math.hypot(p.x - x, p.z - z) <= REACH) {
+        const lamp = lampMesh(p.kind);
+        put(lamp, p.x, p.z, p.turn, false); solid.push(...lampBody(lamp.kind, p.x, p.z, p.turn));
+        lit.push([p.x, world.ground(p.x, p.z) + (LAMP_LOOKS[lamp.kind]?.tall ?? 8) - 0.7, p.z, 0]);
+      }
       for (const s of country ? [] : signalsNear(roads, x, z, REACH, left, junctions && insideOf(junctions(x, z).boxes))) if ((!paths || paths.edge(s.x, s.z) >= 0.3) && !indoors(s.x, s.z)) { put(fixed[0], s.x, s.z, s.turn, s.first); solid.push({ x: s.x, z: s.z, r: 0.1, tall: 4.4 }); }
       for (const p of names?.(x, z, NAMED) ?? []) { put(fixed[1], p.x, p.z, 0, false); solid.push({ x: p.x, z: p.z, r: 0.06, tall: 3.2 }); }
       for (const { m, first } of all()) { m.instanceMatrix.needsUpdate = true; first.needsUpdate = true; }

@@ -8,7 +8,7 @@ import { NAMES } from "../../../packages/opencities/src/engine/explore/bird-name
 /** Birds that few people report but that live there all the same, with the page that says so. */
 const ALSO = {
   // Barn owls are seen regularly and pueo rarely: https://dlnr.hawaii.gov/ecosystems/files/2013/09/pueo-fact-sheet_kaena.pdf, checked 2026-12-30
-  "us/honolulu": ["barn-owl:8", "pueo:1"],
+  "us/honolulu": ["barn-owl:8", "short-eared-owl:1"],
 };
 const { names, places, source, checked } = JSON.parse(readFileSync(process.argv[2], "utf8")), ids = new Map(Object.entries(NAMES).flatMap(([id, all]) => all.map((n) => [n.toLowerCase(), id])));
 const SQUIRRELS = { "sciurus carolinensis": "gray", "sciurus griseus": "gray", "sciurus vulgaris": "red", "tamiasciurus hudsonicus": "red", "tamiasciurus douglasii": "red", "sciurus niger": "brown", "callosciurus erythraeus": "brown", "callosciurus notatus": "brown", "callosciurus finlaysonii": "brown", "callosciurus caniceps": "brown", "sciurus aberti": "gray" };
