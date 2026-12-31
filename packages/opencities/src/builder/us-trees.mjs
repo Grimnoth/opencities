@@ -11,22 +11,23 @@ export const US_TREE_CITIES = Object.freeze("albuquerque atlanta austin cape-cor
 const SOURCE = { name: "McCoy et al., 5 million city trees", license: "CC0-1.0", url: "https://datadryad.org/dataset/doi:10.5061/dryad.2jm63xsrf" };
 const AROUND = 1000; // 500 m cells; use the cell and its eight neighbors.
 const APART = 6; // 3 m, in half meters.
-const csv = /(?:^|,)(?:"((?:[^"]|"")*)"|([^",]*))(?=,|$)/gy;
+const csv = /,(?:"((?:[^"]|"")*)"|([^",]*))(?=,|$)/gy;
 const cell = (x, width) => Math.floor(x / width);
 const key = (x, y) => `${x},${y}`;
 const add = (counts, name, n = 1) => counts.set(name, (counts.get(name) ?? 0) + n);
 const sorted = (counts) => [...counts].sort(([a, n], [b, m]) => m - n || (a < b ? -1 : a > b ? 1 : 0));
+const mixOf = (counts) => ({ entries: sorted(counts), total: [...counts.values()].reduce((s, n) => s + n, 0) });
 
 function fields(line) {
-  const matches = [...line.matchAll(csv)];
-  if (!matches.length || matches.at(-1).index + matches.at(-1)[0].length !== line.length) return [];
+  const matches = [...`,${line}`.matchAll(csv)];
+  if (!matches.length || matches.at(-1).index + matches.at(-1)[0].length !== line.length + 1) return [];
   return matches.map(([, quoted, bare]) => quoted === undefined ? bare : quoted.replaceAll('""', '"'));
 }
 
 function taxon(value) {
   // A capitalized author after a genus isn't a species epithet. Keep hybrid epithets.
-  const m = value.trim().match(/^([A-Za-z][A-Za-z-]*)(?:\s+(?:([x×])\s+)?([a-z][a-z-]*)(?=\s|$))?/u);
-  if (!m || /^(?:unknown|other|tree|na|none|unidentified|null|not)$/i.test(m[1]) || /\bunknown\b|\?/i.test(value)) return null;
+  const m = value.trim().match(/^(?:×\s*|x\s+)?([A-Za-z][A-Za-z-]*)(?:\s+(?:([x×])\s+)?([a-z][a-z-]*)(?=\s|$))?/u);
+  if (!m || /^(?:unknown|other|tree|na|none|unidentified|unassigned|null|not)$/i.test(m[1]) || /\bunknown\b|\?/i.test(value)) return null;
   const genus = m[1][0].toUpperCase() + m[1].slice(1).toLowerCase();
   return m[3] && !/^(?:sp|spp|species|unknown)$/.test(m[3]) ? `${genus} ${m[2] ? "x " : ""}${m[3]}` : genus;
 }
@@ -35,16 +36,16 @@ function taxon(value) {
 export function readUsTrees(file) {
   const lines = gunzipSync(readFileSync(file)).toString("utf8").split(/\r?\n/);
   if (fields(lines[0].replace(/^\uFEFF/, "")).join(",") !== "city,species,latitude,longitude") throw new Error(`${file}: expected city,species,latitude,longitude`);
-  const points = new Map(), species = new Map(), shapes = new Map();
-  let name, total = 0, shared = 0, named = 0, south = Infinity, west = Infinity, north = -Infinity, east = -Infinity;
+  const points = new Map(), species = new Map(), shapes = new Map(), towns = new Map();
+  let total = 0, shared = 0, named = 0, south = Infinity, west = Infinity, north = -Infinity, east = -Infinity;
   for (let i = 1; i < lines.length; i++) {
     if (!lines[i].trim()) continue;
     const row = fields(lines[i]);
-    if (row.length !== 4 || !row[0].trim()) throw new Error(`${file}:${i + 1}: expected four inventory fields`);
+    if (row.length !== 4) throw new Error(`${file}:${i + 1}: expected four inventory fields`);
     const [city, value, latitude, longitude] = row, lat = Number(latitude), lon = Number(longitude);
-    name ??= city.trim();
-    if (city.trim() !== name) throw new Error(`${file}:${i + 1}: expected one city per file`);
     if (!latitude.trim() || !longitude.trim() || !Number.isFinite(lat) || !Number.isFinite(lon) || Math.abs(lat) > 90 || Math.abs(lon) > 180) continue;
+    const town = city.trim();
+    if (town && !/^(?:na|n\/a|none|null|unincorporated)$/i.test(town)) add(towns, town);
     const k = key(lat, lon), plant = taxon(value);
     if (!points.has(k)) points.set(k, { lat, lon, count: 0, plants: new Map() });
     const point = points.get(k);
@@ -59,7 +60,7 @@ export function readUsTrees(file) {
     if (!shapes.has(plant)) shapes.set(plant, speciesShape(plant));
   }
   if (!total) throw new Error(`${file}: no rows with coordinates`);
-  return { name, total, named, shared, duplicateShare: shared / total, points, species, shapes, box: [south, west, north, east] };
+  return { name: sorted(towns)[0]?.[0], total, named, shared, duplicateShare: shared / total, points, species, shapes, box: [south, west, north, east] };
 }
 
 function inventoryAt(city) {
@@ -70,15 +71,20 @@ function inventoryAt(city) {
 /** Apply a survey without changing any positions, heights, or existing evidence from the map. */
 export function matchUsTrees(rows, center, inventory) {
   const rough = inventory.duplicateShare >= 0.5, width = rough ? AROUND : APART, grid = new Map(), mixes = new Map();
-  const p = project(center);
+  const p = project(center), cityCounts = new Map();
   for (const point of inventory.points.values()) {
     const [x, y] = p.exact(point), k = key(cell(x, width), cell(y, width));
     if (rough) {
-      if (!grid.has(k)) grid.set(k, new Map());
+      let local = grid.get(k), trees = 0;
       for (const [name, count] of point.plants) {
         const shape = inventory.shapes.get(name);
-        if (shape !== USUAL) add(grid.get(k), shape, count);
+        if (shape === USUAL) continue;
+        if (!local) grid.set(k, local = { counts: new Map(), trees: 0, spots: 0 });
+        add(local.counts, shape, count);
+        add(cityCounts, shape, count);
+        trees += count;
       }
+      if (trees) { local.trees += trees; local.spots++; }
     } else if (point.plants.size === 1) {
       const shape = inventory.shapes.get(point.plants.keys().next().value);
       if (shape === USUAL) continue;
@@ -86,6 +92,7 @@ export function matchUsTrees(rows, center, inventory) {
       grid.get(k).push([x, y, shape]);
     }
   }
+  const cityMix = mixOf(cityCounts);
   const rowsWithShapes = Int16Array.from(rows);
   let matched = 0, changed = 0;
   for (let i = 0; i < rows.length; i += 3) {
@@ -95,10 +102,15 @@ export function matchUsTrees(rows, center, inventory) {
       const k = key(a, b);
       if (!mixes.has(k)) {
         const counts = new Map();
+        let trees = 0, spots = 0;
         for (let u = a - 1; u <= a + 1; u++) for (let v = b - 1; v <= b + 1; v++) {
-          for (const [candidate, count] of grid.get(key(u, v)) ?? []) add(counts, candidate, count);
+          const local = grid.get(key(u, v));
+          if (!local) continue;
+          trees += local.trees;
+          spots += local.spots;
+          for (const [candidate, count] of local.counts) add(counts, candidate, count);
         }
-        mixes.set(k, { entries: sorted(counts), total: [...counts.values()].reduce((s, n) => s + n, 0) });
+        mixes.set(k, trees >= 30 && spots >= 5 ? mixOf(counts) : cityMix);
       }
       const { entries, total } = mixes.get(k);
       let hash = Math.imul(x, 374761393) ^ Math.imul(y, 668265263);
@@ -122,10 +134,10 @@ export function matchUsTrees(rows, center, inventory) {
     rowsWithShapes[i + 2] = withShape(tallOf(rows[i + 2]), shape);
     changed++;
   }
-  return { rows: rowsWithShapes, matched, changed, method: rough ? "neighborhood mix" : "within 3 m" };
+  return { rows: rowsWithShapes, matched, changed, method: rough ? "neighborhood or citywide mix" : "within 3 m" };
 }
 
-const report = (inventory, result) => `${(100 * inventory.duplicateShare).toFixed(1)}% of coordinate rows share a spot (${inventory.shared}/${inventory.total})${result ? `; ${result.matched}/${result.rows.length / 3} ${result.method === "within 3 m" ? "matched within 3 m" : "covered by a neighborhood mix"}, ${result.changed} without a shape` : ""}`;
+const report = (inventory, result) => `${(100 * inventory.duplicateShare).toFixed(1)}% of coordinate rows share a spot (${inventory.shared}/${inventory.total})${result ? `; ${result.matched}/${result.rows.length / 3} ${result.method === "within 3 m" ? "matched within 3 m" : "covered by a neighborhood or citywide mix"}, ${result.changed} without a shape` : ""}`;
 
 /** Run after direct map/survey shapes and before regional fallbacks. Missing optional cache files leave the map alone. */
 export async function applyUsTreeShapes(place, rows, say = () => {}) {
@@ -149,8 +161,9 @@ export function usTreeRegion(city, inventory) {
   }));
   const [s, w, n, e] = inventory.box;
   const south = s - 0.001, west = w - 0.001, north = n + 0.001, east = e + 0.001;
+  const name = inventory.name ?? city.split("-").map((word) => word[0].toUpperCase() + word.slice(1)).join(" ");
   return { missing, region: Object.keys(mix).length ? {
-    id: `us-${city}`, name: inventory.name, country: "United States", kind: "city",
+    id: `us-${city}`, name, country: "United States", kind: "city",
     about: "Shares estimated from named, geolocated records in the city inventory. Unregistered taxa and shares of 1% or less are left out.",
     area: [[south, west], [south, east], [north, east], [north, west]],
     woods: [{ mix, source: SOURCE.url, checked: "2026-12-31" }],

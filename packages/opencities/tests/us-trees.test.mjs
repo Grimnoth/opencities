@@ -7,7 +7,8 @@ import test from "node:test";
 import { fileURLToPath } from "node:url";
 import { gzipSync } from "node:zlib";
 import { matchUsTrees, readUsTrees, usTreeRegion } from "../src/builder/us-trees.mjs";
-import { CONE, LAYERED, OVAL, PALM, ROUND, withShape } from "../src/engine/tree-shapes.mjs";
+import { CONE, LAYERED, OVAL, PALM, shapeIn, withShape } from "../src/engine/tree-shapes.mjs";
+import { plantOf } from "../src/builder/plants.mjs";
 
 function scratch(t) {
   const folder = mkdtempSync(join(tmpdir(), "opencities-us-trees-"));
@@ -40,18 +41,56 @@ test("precise coordinates fill unknown shapes within 3 m, without rounding locat
   assert.equal(rows[2], 108);
 });
 
-test("repeated coordinates choose a deterministic neighborhood mix rather than a nearest tree", (t) => {
+test("all geolocated rows count, and the most frequent town names the region", (t) => {
   const trees = inventory(t, [
-    "Denver,Picea pungens,0,0", "Denver,Picea pungens,0,0.0000", "Denver,,0,0",
-    "Denver,Tilia cordata,0,0.03", "Denver,Tilia cordata,0,0.03",
-    "Denver,Acer platanoides,0,0.06",
+    "Decatur,Picea pungens,0,0", "Atlanta,Tilia cordata,0,0.01", "Atlanta,Tilia cordata,0,0.02",
+    "Decatur,Tilia cordata,,0.03", "None,Tilia cordata,0,0.04", ",Tilia cordata,0,0.05",
   ]);
-  const rows = Int16Array.of(400, 400, 115, 6500, 250, 116, 10000, 10, 139, 13400, 0, 138);
+  const { region } = usTreeRegion("atlanta", trees);
+  assert.equal(trees.total, 5);
+  assert.equal(region.name, "Atlanta");
+  assert.deepEqual(region.woods[0].mix, { "Tilia cordata": 0.8, "Picea pungens": 0.2 });
+});
+
+test("unassigned trees count toward coordinate precision but not the species mix", (t) => {
+  const trees = inventory(t, ["Minneapolis,Unassigned,0,0", "Minneapolis,UNASSIGNED,0,0", "Minneapolis,Tilia cordata,0,0.01"]);
+  const { region, missing } = usTreeRegion("minneapolis", trees);
+  assert.equal(trees.duplicateShare, 2 / 3);
+  assert.equal(trees.named, 1);
+  assert.deepEqual(missing, []);
+  assert.deepEqual(region.woods[0].mix, { "Tilia cordata": 1 });
+});
+
+test("rough positions use a neighborhood only with 30 named trees at five spots", (t) => {
+  const at = (species, lon, counts) => counts.flatMap((n, i) => Array(n).fill(`Nashville,${species},0,${lon + i * 0.0001}`));
+  const trees = inventory(t, [
+    ...at("Picea pungens", 0, [6, 6, 6, 6, 6]),
+    ...at("Tilia cordata", 0.03, [6, 6, 6, 6, 5]),
+    ...at("Phoenix dactylifera", 0.06, [8, 8, 8, 8]),
+    ...at("Unassigned", 0.061, [50]),
+  ]);
+  const rows = Int16Array.from([200, 6700, 13400, 20000].flatMap((x) => Array.from({ length: 100 }, (_, i) => [x + i, 100, 115]).flat()));
   const result = matchUsTrees(rows, [0, 0], trees);
-  assert.equal(trees.duplicateShare, 5 / 6);
-  assert.equal(result.method, "neighborhood mix");
-  assert.deepEqual(result.rows, Int16Array.of(400, 400, withShape(115, CONE), 6500, 250, withShape(116, OVAL), 10000, 10, 139, 13400, 0, withShape(138, ROUND)));
+  const shapes = (start) => new Set(Array.from({ length: 100 }, (_, i) => shapeIn(result.rows[3 * (start + i) + 2])));
+  assert.equal(trees.duplicateShare, 1);
+  assert.equal(result.method, "neighborhood or citywide mix");
+  assert.deepEqual(shapes(0), new Set([CONE]));
+  for (const start of [100, 200, 300]) assert.deepEqual(shapes(start), new Set([CONE, OVAL, PALM]));
   assert.deepEqual(matchUsTrees(rows, [0, 0], trees).rows, result.rows);
+});
+
+test("common inventory taxa resolve and are included in regional mixes", (t) => {
+  const taxa = [
+    "Chilopsis linearis", "Bursera simaruba", "Bucida buceras", "Catalpa speciosa",
+    "Vitex agnus-castus", "×Chitalpa tashkentensis", "Morus alba", "Syringa reticulata",
+    "Crataegus", "Crataegus phaenopyrum", "Crataegus laevigata", "Parrotia persica", "Amelanchier × grandiflora",
+  ];
+  const trees = inventory(t, taxa.map((name, i) => `Denver,${name},0,${i / 100}`));
+  const { region, missing } = usTreeRegion("denver", trees);
+  assert.deepEqual(missing, []);
+  assert.equal(Object.keys(region.woods[0].mix).length, taxa.length);
+  for (const share of Object.values(region.woods[0].mix)) assert.equal(share, 1 / taxa.length);
+  for (const name of ["Crataegus phaenopyrum", "Crataegus laevigata"]) assert.equal(plantOf(name)?.parent, "crataegus");
 });
 
 test("regional shares combine author variants and leave taxa at exactly 1% out", (t) => {
