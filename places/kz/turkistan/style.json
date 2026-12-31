@@ -1,0 +1,25 @@
+{
+  "about": "Buff brick and pale plaster under gray and rust-colored metal roofs, on dry, sunny ground.",
+  "walls": [
+    "#d8c7a6",
+    "#e6ddcb",
+    "#c9b189",
+    "#d3bf9c",
+    "#bd9873",
+    "#c8c2b4"
+  ],
+  "roofs": [
+    "#a8a49b",
+    "#8e8d89",
+    "#c0bbaf"
+  ],
+  "ground": "#b9a884",
+  "road": "#6b6a68",
+  "green": "#707f4b",
+  "tiles": [
+    "#8b5a48",
+    "#75807f",
+    "#83837f",
+    "#9c6f56"
+  ]
+}

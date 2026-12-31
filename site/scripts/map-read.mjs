@@ -21,8 +21,15 @@ async function lookAt(number, sha, env = process.env) {
   return JSON.parse(stdout);
 }
 
+/** One look at a time. Reviews run side by side in one folder, and git can't fetch two pull requests into it at once: the second one fails on a lock. */
+export function inTurn(look) {
+  let last = Promise.resolve();
+  return (...of) => { const mine = last.then(() => look(...of)); last = mine.catch(() => {}); return mine; };
+}
+const lookInTurn = inTurn(lookAt);
+
 /** What the check says about the new places of a pull request: `faults` for the author, and `notes` for the reviewer. */
-export async function mapRead(number, sha, files, all, look = lookAt) {
+export async function mapRead(number, sha, files, all, look = lookInTurn) {
   if (!mayAddPlace(files, all)) return { faults: [], notes: [] };
   let places;
   try { places = (await look(number, sha)).places.filter((p) => p.new); } catch (e) {

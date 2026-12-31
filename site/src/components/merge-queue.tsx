@@ -96,7 +96,7 @@ function Waiting({ some, trains, may, taken }: { some: One[]; trains: Trains | n
 }
 
 /** A finished train: how many of its pull requests landed, and why the others didn't. */
-function Past({ x, lanes }: { x: Train; lanes: boolean }) {
+function Past({ x, lanes, names }: { x: Train; lanes: boolean; names: Names }) {
   const { t, language } = useText(), left = x.cars.filter((n) => !x.landed.includes(n)), failed = x.parts.filter((p) => p.state === "fail"), told = left.filter((n) => missed(x, n)), pulls = (some: number[]) => some.map((n, k) => <span key={n}>{k > 0 && " "}<Pull n={n} /></span>);
   return (
     <li className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 border-b border-line py-3 text-base last:border-0">
@@ -105,7 +105,7 @@ function Past({ x, lanes }: { x: Train; lanes: boolean }) {
       <div className="col-start-2 grid gap-1 text-sm text-muted">
         {x.landed.length > 0 && <p>{pulls(x.landed)}</p>}
         {failed.map((p) => <p key={p.name}><a className={LINK} href={p.url} target="_blank" rel="noopener noreferrer">{t("dev.why.check", { name: `\u2068${t(`dev.check.${p.name}`)}\u2069` })}</a></p>)}
-        {told.map((n) => <p key={n}><Pull n={n} /> <Says why={missed(x, n)!} /></p>)}
+        {told.map((n) => <div key={n}><p className="text-base text-ink"><Pull n={n} /> <Title of={names(n)} /></p><p><Says why={missed(x, n)!} /></p></div>)}
         {left.length > told.length && <p>{x.landed.length > 0 || told.length > 0 ? <>{t("dev.train.stayed")} </> : null}{pulls(left.filter((n) => !told.includes(n)))}</p>}
         {left.length > told.length && !failed.length && x.notes.length > 0 && <p dir="ltr" lang="en">{x.notes.at(-1)}</p>}
       </div>
@@ -170,7 +170,7 @@ export function MergeQueue({ q, first }: { q: Queue; first: Trains | null }) {
       </div>
       {trains && (
         <div className="grid grid-cols-1 gap-8 border-t border-line pt-6 lg:grid-cols-2 lg:gap-12">
-          <section className="min-w-0"><h2 className={H2}>{t("dev.train.recent")}</h2>{trains.recent.length ? <ul>{trains.recent.map((x) => <Past key={x.id} x={x} lanes={split} />)}</ul> : <p className="text-base text-muted">{t("dev.empty")}</p>}</section>
+          <section className="min-w-0"><h2 className={H2}>{t("dev.train.recent")}</h2>{trains.recent.length ? <ul>{trains.recent.map((x) => <Past key={x.id} x={x} lanes={split} names={names} />)}</ul> : <p className="text-base text-muted">{t("dev.empty")}</p>}</section>
           <section className="min-w-0"><h2 className={H2}>{t("dev.train.hand")}</h2>{trains.hand.length ? <Hand all={trains.hand} names={names} /> : <p className="text-base text-muted">{t("dev.empty")}</p>}</section>
         </div>
       )}

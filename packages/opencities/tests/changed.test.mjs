@@ -87,7 +87,7 @@ test("a pull request checks its own places, and every place once shared code cha
 
 test("a changed place says how large it is, what the change adds and what is allowed", () => {
   const limits = { download: 10, shapes: 250 };
-  assert.equal(sizeLine({ download: 3.44, shapes: 84 }, { download: 3.1, shapes: 96.5 }, limits), "To open it, a visitor downloads 3.4 MB, 0.3 MB more than before (at most 10). Its shapes take 84.0 MB, 12.5 MB less than before (at most 250) of graphics memory.");
+  assert.equal(sizeLine({ download: 3.44, shapes: 84 }, { download: 3.1, shapes: 96.5 }, limits), "To open it, a visitor downloads 3.4 MB, 0.3 MB more than before (goal: at most 10). Its shapes take 84.0 MB, 12.5 MB less than before (at most 250) of graphics memory.");
   assert.match(sizeLine({ download: 3.44, shapes: 84 }, { download: 3.42, shapes: 84 }, limits), /3\.4 MB, as before \(.*84\.0 MB, as before/);
   assert.doesNotMatch(sizeLine({ download: 3.44, shapes: 84 }, null, limits), /before/, "a new place has nothing to compare with");
 });

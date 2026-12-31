@@ -9,14 +9,14 @@ For maintainers and their AI agents. This is the order that worked, so a review 
 | Code that is unsafe, or that you haven't read | A height that is somewhat off, or sources that disagree a little |
 | Names, addresses or phone numbers of private people | A name that is slightly wrong, or missing in some languages |
 | Anything copied or traced from Google, Apple, Bing, Yelp or Tripadvisor, or without an open license | A source that could be better, such as Wikipedia |
-| A failed check, a place over the speed limits, or a tour that doesn't work | A plain shape, an estimated color, or a wrong Wikidata number |
+| A failed check, a shared change over the speed limits, or a tour that doesn't work | A plain shape, an estimated color, a wrong Wikidata number, or a place that opens slowly |
 | Something plainly broken on the map, such as a tower in the air or a false hill | Anything else that a contributor can fix later |
 
 If you happen to notice something from the right side, mention it in the thank-you comment as an idea. Don't go looking for it, and don't fix it first.
 
 Every pull request is merged under the newest rules. Main moves quickly, so if the work is good, bring it up to date yourself and tell the contributor what you changed.
 
-**When it doesn't meet a requirement, ask the contributor to fix it,** such as a logo, a source without an open license, or a place over the speed limits. Say in one comment what to change and why, and let them handle it. Bringing it up to date with `main` stays your job.
+**When it doesn't meet a requirement, ask the contributor to fix it,** such as a logo or a source without an open license. Say in one comment what to change and why, and let them handle it. Bringing it up to date with `main` stays your job.
 
 ## Our six principles
 
@@ -50,15 +50,14 @@ The order matters: when two of them pull against each other, the higher one wins
 
 ### 3. Speed
 
-**Does it stay within every limit, and do the other cities too?** It doesn't have to be as fast as possible. If not, make it lighter first.
+**Does it leave the other cities as fast as they were?** For a city or a building, the [speed numbers](../README.md#keep-every-place-fast) are goals. For a change to something shared, they are limits: it stays within every one, or gets lighter first.
 
-- [ ] The speed in the report is within every [speed limit](../README.md#keep-every-place-fast)
 - [ ] Any speed test is two runs before and two after, on a computer that isn't busy. If one is over a limit, say so in the report instead of measuring again
-- [ ] A city that changes nothing shared needs no speed test of your own, however big it is. Take the contributor's own numbers as they are. A slow city slows nobody else down, and anyone can make it faster later
-  - If the numbers are missing, or one is over a limit, ask the contributor to measure or to make the place lighter
+- [ ] A city or a building that changes nothing shared needs no speed test, however big it is: not from you, and not from the contributor. A slow city slows nobody else down, and anyone can make it faster later
+  - Never ask for numbers, and never hold a merge or send it back because one is missing or over a goal
   - If it also changes something shared, such as the engine or the builder, the next point counts
-  - The check `places` says how large each changed place is, how much of that the change adds, and what is allowed. It fails when a place is over a limit. GitHub's computers have no graphics card, so they can't say how fast a place opens or whether it freezes. That comes from the contributor's table
-- [ ] **The check "Speed test needed?" says whether a speed test of our own is needed, and in which places.** Test only those, on a Mac. Paris and London are among them only when the change can be seen everywhere. The contributor's numbers aren't enough there. When it says "No speed test needed", skip this point
+  - The check `places` says how large each changed place is, how much of that the change adds, and what is allowed. A place that takes more than 250 MB of graphics memory fails, because a phone's browser can reload the page then. A download over 10 MB is only a warning
+- [ ] **The check "Speed test needed?" says whether a speed test of our own is needed, and in which places.** It counts for a change to something shared. Test only those, on a Mac. Paris and London are among them only when the change can be seen everywhere. The contributor's numbers aren't enough there. When it says "No speed test needed", skip this point
   - GitHub counts what each version draws. The counts are the same every time, but they can't see a slower shader, so a change to the drawing code always needs the test. `site/scripts/speed-plan.mjs` has the rules, and where each part of the viewer can be seen
   - The Mac mini runs that test by itself and leaves its times in a comment, usually within the hour. A comment about an older commit no longer counts. For a pull request from a fork, read the change first and then add the label `speed-test`. It counts only for the version that is there at that moment: after a new push, read again, then remove the label and add it again. If no comment comes, run the test by hand. The times are advice: a page can fake its own
   - It says "on foot" or "after dark" when that is where the change shows. Then also run `node site/scripts/frames.mjs` with `WALK=1` or `NIGHT=1`
@@ -150,7 +149,7 @@ Contributors shouldn't wait for an answer that you can give. These rules come fr
 
 - **Merge it with the city** when all three are true: every live city stays the same until it is built again, you read every changed line, and a test covers it. A style or an option that only the new city uses needs no test. Name the shared change in the thank-you. Examples: trees that stay off sports pitches (#134), and where trees stand on wide town maps (#160).
 - **A small change that live cities feel now** is yours to merge too, when the full review passes, you compared at least one other live city before and after, nothing there looks or works worse, and it stays within every speed limit. Say in the thank-you what changed for every city. Examples: how people walk inside a courtyard (#129), and faster floors in sunken squares (#174).
-- **Protect the speed.** A place that gets much more detail may open a little later, within every limit. A shared change must keep the other cities within every limit too. If one speed run fails, follow "Do each thing once" before you decide.
+- **Protect the speed.** A place that gets much more detail may open later. A shared change must keep the other cities within every limit. If one speed run fails, follow "Do each thing once" before you decide.
 - **When two pull requests do the same thing,** compare them, keep the one that is faster and works for more cities, and tell both contributors why.
 - **It is very clear** when the full review passes, other cities stay within every speed limit, nothing on the live site looks or works worse, and it can be undone by reverting one merge. If one of these is missing, or two reviewers disagree, it is a close call.
 - **Always ask William** about a new dependency, a cost or a large download, secrets, and taking away something people use. Example: a new package for reading scans (#131).
@@ -472,7 +471,7 @@ It puts them on top of the newest main in one folder that is kept, `../opencitie
 
 | Skipped | Why |
 | --- | --- |
-| Speed test | `npm run check` already limits a building's triangles and the place's download and graphics memory |
+| Speed test | `npm run check` already limits a building's triangles and the place's graphics memory |
 | Tests, typecheck and neighbors | No code, ground, road or bridge changes. The check on `main` runs them after the merge |
 | The tour, and opening the site in Chrome | The report has pictures of what changed. Open the site only when they leave a doubt |
 | The live check after the merge | A building can't break the page. `npm run thank` sends the contributor the link to the building and to their certificate |

@@ -531,9 +531,9 @@ What we have learned so far about building cities, towns and national parks, and
 
 **The principle:** load and draw what someone can see first, keep each thing in memory only once, and never pay for speed with looks.
 
-Every place must stay within these limits, measured by `npm run speed -- fr/paris` as a phone with a slow processor:
+These numbers are goals for a city or a building, and limits for a change to code that every place uses, such as the engine or the builder. `npm run speed -- fr/paris` measures them as a phone with a slow processor. A place needs no speed test, so run it when one feels slow. One over a goal can go live, and anyone can make it faster later:
 
-| | Limit | Paris before | Paris now |
+| | Goal or limit | Paris before | Paris now |
 | --- | --- | --- | --- |
 | Opens in | 2 s | 3.3 s | 1.3 s |
 | Longest freeze | 0.2 s | 3.2 s | 0.1 s |
@@ -541,7 +541,7 @@ Every place must stay within these limits, measured by `npm run speed -- fr/pari
 | Page memory | 150 MB | 384 MB | 29 MB |
 | Map data before it opens | 2.5 MB | 3.5 MB | 1.6 MB |
 
-The longest freeze stays within its limit on someone's first visit too, which `FIRST=1` in front of the command measures. The numbers for Paris are from a normal visit. Times depend on the computer, so compare with Paris on the same one. The other three don't. `npm run check` also works out the graphics memory without a browser, so a new place that is too heavy can't be merged by accident. For a pull request that changes a place, it also says how much larger or smaller the place got. Page memory and the map data before it opens need a browser, so only `npm run speed` measures them.
+The longest freeze counts on someone's first visit too, which `FIRST=1` in front of the command measures. The numbers for Paris are from a normal visit. Times depend on the computer, so compare with Paris on the same one. The other three don't. `npm run check` also works out the graphics memory without a browser. This one stays a limit for every place, because phones have little to spare and Safari reloads a page that takes too much. For a pull request that changes a place, it also says how much larger or smaller the place got. Page memory and the map data before it opens need a browser, so only `npm run speed` measures them.
 
 Every place loads by squares, and a new one does too without any extra work. On the same test, London went from 3.0 to 1.0 s, New York to 1.0 s and Tokyo to 1.1 s. The smaller cities open in about half a second.
 
@@ -789,7 +789,7 @@ Watch the drive from behind the car as well. The scenery can change hands before
 | Boats lie still, only in mapped marinas, and which ones is made up. Water near steep shores can slope, because it lies on the ground heights | Moorings (`mooring=*`) and boats on canals, ferries on their routes, and level water |
 | Freeways in trenches are drawn at street level | Cut the ground open along them. `pits` does it for a small square, and a long trench needs far more corners than its limit |
 | Ordinary buildings get shop windows up close, but the walls above them stay plain | Load detailed walls and street furniture block by block, as we do for landmarks |
-| A place is limited to a 10 MB download, and to 26,000 buildings and 6 km from the center, or about 44,000 buildings and 15 km when asked for. Trees can't be saved past 16 km, and on maps wider than about 13 km (8 km in the mountains) the ground heights are further apart, to save memory. Except in Philadelphia, the whole map loads in the end | Try loading on demand in more places and simplify distant scenery |
+| A place should stay near a 10 MB download, and is limited to 26,000 buildings and 6 km from the center, or about 44,000 buildings and 15 km when asked for. Trees can't be saved past 16 km, and on maps wider than about 13 km (8 km in the mountains) the ground heights are further apart, to save memory. Except in Philadelphia, the whole map loads in the end | Try loading on demand in more places and simplify distant scenery |
 | Trees have fourteen shapes and keep their leaves all year. Most places don't know their species yet | Run `npm run tree-shapes` for more places, and show seasons |
 | Automatic checks cover format, position, size and whether a source is listed. They can't tell whether a fact is true | A checker that opens each source and compares it with the fact |
 | Places don't update when the map changes | A scheduled job that finds changed buildings and opens a pull request |

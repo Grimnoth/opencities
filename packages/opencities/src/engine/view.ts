@@ -3,6 +3,7 @@ import { sunFlare } from "./flare.ts";
 import { solid } from "./solid.ts";
 import { carVertex } from "./shaders.ts";
 import { vehicleFrame, type VehiclePose } from "./vehicle.ts";
+import { followTrain, trainInView } from "./train-follow.ts";
 import * as THREE from "three";
 import { buildCity, type SceneData } from "./build.ts";
 import { furnishes } from "./rooftops.ts";
@@ -169,6 +170,14 @@ export function landingChecks(resolve: () => void) {
   };
 }
 
+/** Taps can read the walls before the last square arrives. That list is not ready for walking. */
+export function wallCache<R>(rows: readonly R[], read: (row: R) => Solid[]) {
+  let walls: Solid[] | null = null, count = 0;
+  const ready = () => walls !== null && count === rows.length;
+  const keep = (next: Solid[]) => { count = rows.length; return walls = next; };
+  return { ready, keep, read: () => ready() ? walls! : keep(rows.flatMap(read)), clear: () => { walls = null; } };
+}
+
 async function start(el: HTMLElement, { place: id, base = "https://opencities.dev/places", trafficUrl, label, onPick, onStop, onTileError, streamBuildings, requireSquares, camera: initialPose, onEdge, preloaded }: Options, life: AbortController) {
   const started = performance.now();
   const gone = () => life.signal.aborted;
@@ -320,7 +329,7 @@ async function start(el: HTMLElement, { place: id, base = "https://opencities.de
   const furnished = (id: string | 0) => !id || (factsHere && !landmarks.has(id) && furnishes(facts[id]?.use));
   const blocks = blocksOf(place.landmarks, flat), known: Solid[] = [...blocks];
   const found = new Map<string, { upTo: number; list: Solid[] }>();
-  let counted = 0, every: Solid[] | null = null;
+  let counted = 0;
   /** What can be tapped so far. Worked out when someone taps. */
   const solids = () => {
     while (counted < here.length) known.push(...solidIn(here[counted++]));
@@ -337,14 +346,15 @@ async function start(el: HTMLElement, { place: id, base = "https://opencities.de
   let readying = false;
   /** Works out the other buildings a square at a time, so the first tap finds them ready. */
   const readySolids = async () => { if (readying) return; readying = true; while (!gone() && counted < here.length) { known.push(...solidIn(here[counted++])); await breath(); } readying = false; };
-  /** Street taps need unnamed walls too. Only a whole map can keep the same walls forever. */
-  const walls = streaming ? mapWalls : () => (every ??= here.flatMap((rows) => solidIn(rows, true)));
+  /** Street taps need unnamed walls too. */
+  const every = wallCache(here, (rows) => solidIn(rows, true));
+  const walls = streaming ? mapWalls : every.read;
   let wallVersion = 0;
   async function prepareWalls(cancelled: () => boolean) {
     if (streaming) return;
     const pause = () => (globalThis as typeof globalThis & { scheduler?: { yield?: () => Promise<void> } }).scheduler?.yield?.() ?? new Promise<void>((r) => setTimeout(r, 0));
-    const read = await wallsInSteps(here, (rows) => solidIn(rows, true), () => wallVersion, () => cancelled() || every !== null, pause);
-    if (read) every = read;
+    const read = await wallsInSteps(here, (rows) => solidIn(rows, true), () => wallVersion, () => cancelled() || every.ready(), pause);
+    if (read) every.keep(read);
   }
   // The site's own triangles already include its fence.
   const obstacles = () => [...solids(), ...walls().filter((s) => !s.site)];
@@ -510,11 +520,18 @@ async function start(el: HTMLElement, { place: id, base = "https://opencities.de
     if (lit) Object.assign(lit.node.style, { background: "#ffffff", color: "#102638" });
   };
   let chosen: Tag | null = null, wanted: string | null = null, wantedTapped = false;
+  let train: { follow: ReturnType<typeof followTrain>; tag: Tag | null } | null = null;
+  const stopTrain = () => {
+    if (!train) return;
+    if (train.tag) { train.tag.node.remove(); tags.splice(tags.indexOf(train.tag), 1); }
+    train = null;
+  };
   /** The building that the view is on its way to, on the other map of this city. */
   let elsewhere: string | null = null;
   /** `tapped` says that someone clicked it on the map. It stays true when a slow part of the map delays the answer. */
   const select = (b: string | null, fly = false, tapped = false) => {
     if (gone()) return;
+    stopTrain();
     wanted = b;
     wantedTapped = tapped;
     elsewhere = null;
@@ -600,7 +617,7 @@ async function start(el: HTMLElement, { place: id, base = "https://opencities.de
     wake();
   };
   /** What a click on something does: a stop of the tour can start a flight there, and anything else opens its page. */
-  const choose = (id: string | null) => { const stop = id && marks.find((m) => m.id === id || m.also?.includes(id)); if (!stop || !onStop?.(stop)) select(id, !person, true); };
+  const choose = (id: string | null) => { stopTrain(); const stop = id && marks.find((m) => m.id === id || m.also?.includes(id)); if (!stop || !onStop?.(stop)) select(id, !person, true); };
   let marks: Landmark[] = [], seenMarks = new Set<string>(), aimed: string | null = null;
   const pins = new Map<string, Tag>();
   /** Puts a pin over each stop of the tour. A peak or a waterfall already has its name on the map, so its number joins that. */
@@ -650,6 +667,7 @@ async function start(el: HTMLElement, { place: id, base = "https://opencities.de
       const tag = businessTags.get(b);
       if (tag) tag.at.y = high;
       else businessTags.set(b, tagAt(b.name, new THREE.Vector3(x / 2, high, -y / 2), "#ffffff", () => {
+        stopTrain();
         wanted = selectionFailed = null;
         reportError();
         onPick?.({ type: "business", business: b }, { tapped: true });
@@ -658,6 +676,7 @@ async function start(el: HTMLElement, { place: id, base = "https://opencities.de
   };
 
   const limit = () => {
+    stopTrain();
     goal.rise = Math.min(1.45, Math.max(0.07, goal.rise));
     goal.distance = Math.min(place.reach * 1.9, Math.max(NEAREST, goal.distance));
     // The map is a square, so its corners can be visited too.
@@ -767,7 +786,7 @@ async function start(el: HTMLElement, { place: id, base = "https://opencities.de
   const sights: import("./near.ts").Spot[] = [];
   let looking = false, closeEpoch = 0;
   const rewall = (rows: Rows) => {
-    every = null;
+    every.clear();
     wallVersion++;
     collisionSquares = [];
     for (const square of held.values()) if (square.rows === rows) { square.walls = undefined; heldVersion++; }
@@ -879,12 +898,23 @@ async function start(el: HTMLElement, { place: id, base = "https://opencities.de
       if (visible && !resting && !frame && !gone()) frame = requestAnimationFrame(draw);
       return;
     }
+    // Trains and cars move first, so the view and whoever stands on one see the same position.
+    city.update(still ? 0 : dt);
+    if (train) {
+      const at = train.follow();
+      if (!at) stopTrain();
+      else {
+        // Carry the camera with the train so that easing the approach and turns doesn't leave it behind.
+        cam.x += at.dx; cam.z += at.dz;
+        goal.x = at.x; goal.z = at.z; goal.angle = at.angle;
+        framed = { aloft: at.y + 2 - level(at.x, at.z), distance: goal.distance, lone: true };
+        train.tag?.at.set(at.x, at.y + 16, at.z);
+      }
+    }
     for (const k of ["angle", "rise", "distance", "x", "z"] as const) cam[k] += (goal[k] - cam[k]) * follow;
     if (framed && goal.distance > framed.distance * 1.4) framed = null;
-    aloft += ((framed?.aloft ?? up) - aloft) * follow * 0.3;
+    aloft += ((framed?.aloft ?? up) - aloft) * follow * (train ? 1 : 0.3);
     edgeOf();
-    // Trains and cars move first, so whoever stands on one is drawn where it is now.
-    city.update(still ? 0 : dt);
     if (person) {
       headset?.sense(dt, elapsed);
       look.copy(person.step(dt, camera));
@@ -1168,6 +1198,23 @@ async function start(el: HTMLElement, { place: id, base = "https://opencities.de
     goal.z += -Math.sin(goal.angle) * across + Math.cos(goal.angle) * along;
   };
   const turnBy = (dx: number, dy: number) => { goal.angle -= dx * 0.006; goal.rise += dy * 0.005; };
+  const watchTrain = (ray: THREE.Ray) => {
+    if (place.id !== "us/chicago" || person || enteringStreet || vehicle || loadingVehicle || bare || resting) return false;
+    const rails = city.rails();
+    if (!rails) return false;
+    const car = rails.pickTrain(ray);
+    if (!car || car.distance > city.far.value * 1.25 || city.behindDeck(ray, car.distance)
+      || !trainInView(ray, car.distance, obstacles(), city.ground, rails.group)) return false;
+    select(null, false, true);
+    focusHeight = undefined;
+    // Look steeply along the tracks to keep the train visible between towers on the Loop.
+    goal.distance = 110; goal.rise = 1.32;
+    train = { follow: followTrain(car.mover, cam.angle), tag: car.name ? tagAt(car.name, new THREE.Vector3(), "#ffffff") : null };
+    return true;
+  };
+  if (place.id === "us/chicago") window.addEventListener("keydown", (e) => {
+    if (train && e.key === "Escape") { stopTrain(); Object.assign(goal, cam); }
+  }, { signal: life.signal });
   /** A finger that stays down after a tilt doesn't drag the map. */
   const lift = (e: PointerEvent) => { fingers.delete(e.pointerId); began = [...fingers.values()]; if (!fingers.size || doing !== "tilt") doing = null; };
   const on = {
@@ -1213,6 +1260,7 @@ async function start(el: HTMLElement, { place: id, base = "https://opencities.de
       if (name) return choose(name);
       const r = view.getBoundingClientRect(), ray = new THREE.Raycaster();
       ray.setFromCamera(new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, 1 - ((e.clientY - r.top) / r.height) * 2), camera);
+      if (watchTrain(ray.ray)) return;
       const hit = pick(ray.ray, solids())?.id ?? null;
       if (!hit && next) {
         // A tap on the city next door goes there first.
@@ -1249,6 +1297,7 @@ async function start(el: HTMLElement, { place: id, base = "https://opencities.de
   const dispose = () => {
     if (disposed) return;
     disposed = true;
+    stopTrain();
     clearTimeout(deadline);
     shot?.(null); shot = null;
     entering++;
@@ -1340,7 +1389,7 @@ async function start(el: HTMLElement, { place: id, base = "https://opencities.de
       void coming.whole.then(() => { if (gone()) return; city.shade(); nameBusinesses(); pinTour(); wake(); });
     }
     life.signal.throwIfAborted();
-    view.addEventListener("webglcontextrestored", () => { city.restore(renderer, wake); next?.restore(); wake(); });
+    view.addEventListener("webglcontextrestored", () => { stopTrain(); city.restore(renderer, wake); next?.restore(); wake(); });
     // Painting the terrain asks the graphics chip for a picture. Give queued
     // programs time to finish first, sharing the first frame's wait budget.
     const deadline = new Promise<void>((resolve) => setTimeout(resolve, PREPARE));
@@ -1376,7 +1425,7 @@ async function start(el: HTMLElement, { place: id, base = "https://opencities.de
   }
   if (next) setTimeout(() => void next.start(), initialPose ? 0 : 600);
   const railways = () => Promise.all([place.rails ? get<import("./rails.ts").Rails>("rails.json") : null, place.lifts ? get<import("./gondolas.ts").Lifts>("lifts.json").catch(() => null) : null])
-    .then(([rails, lifts]) => (rails || lifts) && city.addRails(rails, lifts, place.center, breath, prepare)).then(wake, () => {});
+    .then(([rails, lifts]) => (rails || lifts) && city.addRails(rails, lifts, place.center, breath, prepare, place.id)).then(wake, () => {});
   // Tracks and trains wait until the first view is up, so they never slow it down.
   if (place.rails || place.lifts) { void railways(); view.addEventListener("webglcontextrestored", () => void railways()); }
   if (place.footpaths) void get<import("./footpaths.ts").FootpathFile>("footpaths.json").then((file) => city.addFootpaths(file, place.center, breath, prepare)).then(wake, () => {});
@@ -1410,6 +1459,8 @@ async function start(el: HTMLElement, { place: id, base = "https://opencities.de
     terrainStatus: city.terrainStatus,
     /** Which trains run right now and where. Give `clock` to set the seconds of the timetable, such as at the start of a film. */
     trains: (clock?: number) => { const rails = city.rails(); if (rails && clock !== undefined) { rails.clock(clock); wake(); } return rails ? { clock: rails.clock(), at: rails.trains } : null; },
+    /** Train timetable rate, from paused (0) to double speed (2). Other traffic and lifts keep their own time. */
+    trainSpeed: city.trainSpeed,
     retryTiles() {
       streetFailed = false;
       buildingStream?.retry();
@@ -1426,6 +1477,7 @@ async function start(el: HTMLElement, { place: id, base = "https://opencities.de
     /** Positions the map camera immediately, so other views can follow the same pose. */
     setCamera(pose: CameraPose) {
       if (person || vehicle?.frame || gone()) return;
+      stopTrain();
       const next = viewOf(place, pose);
       focusHeight = pose.height;
       Object.assign(goal, next);
@@ -1437,6 +1489,7 @@ async function start(el: HTMLElement, { place: id, base = "https://opencities.de
     gaze: () => { const to = ({ angle, rise, distance, x, z }: typeof goal) => ({ angle, rise, distance, at: [place.center[0] - z / 111320, place.center[1] + x / (111320 * Math.cos((place.center[0] * Math.PI) / 180))] as [number, number] }); return { cam: to(cam), goal: to(goal), lift: aloft, elsewhere }; },
     /** Goes on from the view of another map, without a jump. */
     adopt(from: Gaze) {
+      stopTrain();
       for (const [mine, theirs] of [[cam, from.cam], [goal, from.goal]] as const) { const [x, y] = flat(theirs.at); Object.assign(mine, { angle: theirs.angle, rise: theirs.rise, distance: theirs.distance, x: x / 2, z: -y / 2 }); }
       aloft = from.lift;
       aim();
@@ -1583,6 +1636,7 @@ async function start(el: HTMLElement, { place: id, base = "https://opencities.de
     /** Draw an externally simulated vehicle. The caller supplies every position and decides when to move. */
     async attachVehicle(url: string, mountRoad: (scene: THREE.Scene, center: [number, number]) => () => void) {
       if (gone() || vehicle || loadingVehicle || person || enteringStreet) throw new Error("A street view is already in use.");
+      stopTrain();
       loadingVehicle = true;
       let assetURL: string | undefined, car: import("./explore/car.ts").Car | undefined, unmountRoad: (() => void) | undefined;
       try {
@@ -1667,6 +1721,7 @@ async function start(el: HTMLElement, { place: id, base = "https://opencities.de
     /** Puts a person in the city, on the street nearest to a spot, to the place's own starting spot, or to the middle of the view if someone has moved it. Facing is a compass direction in degrees. With a stop of the tour, they start in the air a short flight from it. With `where`, they arrive exactly at the spot, at that height above the sea and looking that way, as someone who was invited there. Without a height they stand on the ground, and without a direction they look north. */
     async explore(folder: string, avatar: string, at?: [lat: number, lon: number], facing = 0, stop?: Landmark, where?: { y?: number; facing?: number }) {
       if (person || enteringStreet || vehicle || loadingVehicle || gone()) return null;
+      stopTrain();
       const request = ++entering, cancelled = () => gone() || entering !== request;
       enteringStreet = true;
       try {
@@ -1753,6 +1808,7 @@ async function start(el: HTMLElement, { place: id, base = "https://opencities.de
       if (resting === on) return;
       resting = on;
       if (on) {
+        stopTrain();
         close?.park();
         next?.park(keep);
         cancelAnimationFrame(frame); frame = 0;

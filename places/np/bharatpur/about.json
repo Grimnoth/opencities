@@ -1,0 +1,2481 @@
+{
+  "source": "OpenStreetMap contributors and Wikidata",
+  "license": "ODbL",
+  "read": "2026-12-31",
+  "buildings": {
+    "w1180205933": {
+      "hours": "sunrise-sunset"
+    },
+    "w1313917295": {
+      "address": "Bharatpur-10 Way to Shree Chitwan Kalika Mandir",
+      "hours": "Mo-Fr 08:00-17:00"
+    },
+    "w1510241441": {
+      "address": "6 Gaidachowk"
+    },
+    "w1545380188": {
+      "address": "JCQP+762 School Line Tole"
+    },
+    "w1550549222": {
+      "address": "87 Chitrasen Marga"
+    },
+    "w245121125": {
+      "address": "255 Kalika marga"
+    },
+    "w245121133": {
+      "address": "491 Bikram marga"
+    },
+    "w245121138": {
+      "address": "511 Bikram marga"
+    },
+    "w245121143": {
+      "address": "543 Bikram marga"
+    },
+    "w245121145": {
+      "address": "46 Satsang marga"
+    },
+    "w245122224": {
+      "address": "40 Satsang marga"
+    },
+    "w245122232": {
+      "address": "675 Bikram marga"
+    },
+    "w245126361": {
+      "address": "120 Himali path"
+    },
+    "w245126364": {
+      "address": "21 Satsangha tol"
+    },
+    "w245126365": {
+      "address": "27 Satsangha tol"
+    },
+    "w245126366": {
+      "address": "100 Himali patha"
+    },
+    "w245126370": {
+      "address": "47 Satngha tol"
+    },
+    "w245126371": {
+      "address": "43 Satsangh tol"
+    },
+    "w245126376": {
+      "address": "101 Himale path"
+    },
+    "w245126378": {
+      "address": "5889 HimAlepath"
+    },
+    "w245126379": {
+      "address": "6078 Himali path"
+    },
+    "w245126400": {
+      "address": "1252 Birendra campus road"
+    },
+    "w245126403": {
+      "address": "6826 Gauri marga"
+    },
+    "w245126407": {
+      "address": "192 shivamandir toll"
+    },
+    "w245126408": {
+      "address": "614 shivamandir toll"
+    },
+    "w245127000": {
+      "address": "590 Shiva mandir marga"
+    },
+    "w245127003": {
+      "address": "638 shiva mandir toll"
+    },
+    "w245137969": {
+      "address": "Ganeshthan Ganeshthan Marga"
+    },
+    "w245740432": {
+      "address": "Aanptari Samata School Street"
+    },
+    "w323745966": {
+      "address": "124 balkumari marga"
+    },
+    "w323758425": {
+      "address": "109 Kamal narayan marga"
+    },
+    "w323758434": {
+      "address": "468 Lions chok"
+    },
+    "w323758437": {
+      "address": "287 Balkumari marga"
+    },
+    "w323758438": {
+      "address": "34 balkumari marga"
+    },
+    "w325153845": {
+      "address": "10088 Sitalpath road"
+    },
+    "w325153851": {
+      "address": "58 Sahidchok"
+    },
+    "w325153852": {
+      "address": "243 Main road"
+    },
+    "w325153870": {
+      "address": "441 Main road"
+    },
+    "w325153876": {
+      "address": "7541 Sisir marga"
+    },
+    "w325153882": {
+      "address": "431 Main road"
+    },
+    "w325153890": {
+      "address": "174 Balkumari marga"
+    },
+    "w325153903": {
+      "address": "179 Balkumri marga"
+    },
+    "w325153904": {
+      "address": "177 Balkumari marga"
+    },
+    "w325865390": {
+      "address": "7 Shanti margh"
+    },
+    "w325865403": {
+      "address": "25 Gorakhnath margh"
+    },
+    "w325865412": {
+      "address": "23 Ganesh margh"
+    },
+    "w325865414": {
+      "address": "26 Aananda marga"
+    },
+    "w325865418": {
+      "address": "13 Aananda marga"
+    },
+    "w325865438": {
+      "address": "26 Shiva margh"
+    },
+    "w326046458": {
+      "address": "9848 Kathar chok"
+    },
+    "w326046475": {
+      "address": "9090 Kathar chok"
+    },
+    "w326046484": {
+      "address": "9182 Kathar chok"
+    },
+    "w326046490": {
+      "address": "9293 Kathar chok"
+    },
+    "w326046513": {
+      "address": "11276 Kathar chok"
+    },
+    "w326046524": {
+      "address": "9181 Kathar chok"
+    },
+    "w326193642": {
+      "address": "37 Teej margh"
+    },
+    "w326193650": {
+      "address": "13028 Rijal chok"
+    },
+    "w326193661": {
+      "address": "11085 Unique clony"
+    },
+    "w326193666": {
+      "address": "1951 Rijal chok"
+    },
+    "w326193686": {
+      "address": "11155 Unique clony chok"
+    },
+    "w326201701": {
+      "address": "156 Belchowk"
+    },
+    "w327262543": {
+      "address": "466 Sainik marg"
+    },
+    "w327262550": {
+      "address": "3902 Sainik marg"
+    },
+    "w327263493": {
+      "address": "442 Dafe chok"
+    },
+    "w327263498": {
+      "address": "476 Sainik marg"
+    },
+    "w327263506": {
+      "address": "5805 Sainik path"
+    },
+    "w327263515": {
+      "address": "62 Indra chok"
+    },
+    "w327263517": {
+      "address": "1988 Dafe chok"
+    },
+    "w327263521": {
+      "address": "869 Dafe chok"
+    },
+    "w327263755": {
+      "address": "151 Aroma"
+    },
+    "w327263757": {
+      "address": "318 Saenek marg"
+    },
+    "w327263760": {
+      "address": "143 Aroma marga"
+    },
+    "w327263761": {
+      "address": "127 Aroma marg"
+    },
+    "w327263764": {
+      "address": "133 Aroma marg"
+    },
+    "w327263765": {
+      "address": "163 Aroma marga"
+    },
+    "w327264394": {
+      "address": "4227 Dhungana chok"
+    },
+    "w327266114": {
+      "address": "9 Chitrasen marg"
+    },
+    "w327266121": {
+      "address": "7405 Baudhik tol"
+    },
+    "w327266123": {
+      "address": "5 Chitra sen marg"
+    },
+    "w327266127": {
+      "address": "17 Manakamana patha"
+    },
+    "w327266133": {
+      "address": "4421 Baudhik tol"
+    },
+    "w327266138": {
+      "address": "21 Manakamana patha"
+    },
+    "w327266144": {
+      "address": "528 Dipendra chok"
+    },
+    "w327266149": {
+      "address": "7 Chitrsen marg"
+    },
+    "w327266860": {
+      "address": "134 Aroma marg"
+    },
+    "w327271682": {
+      "address": "71 Chitrasen marga"
+    },
+    "w327271693": {
+      "address": "44 3number chowk"
+    },
+    "w327271707": {
+      "address": "63 Indredi chowk"
+    },
+    "w327271714": {
+      "address": "3 Manakamana chok"
+    },
+    "w327271719": {
+      "address": "3036 Naryani path"
+    },
+    "w327271729": {
+      "address": "3269 Indra chok"
+    },
+    "w327272141": {
+      "address": "86 Narayani marga"
+    },
+    "w327272147": {
+      "address": "75 Saptagandaki chok"
+    },
+    "w327272152": {
+      "address": "77 Saptagandaki road"
+    },
+    "w327272825": {
+      "address": "99 Chitrasen marga"
+    },
+    "w327272828": {
+      "address": "103 Chitrasen marga"
+    },
+    "w327275736": {
+      "address": "57 Saptagandaki chok"
+    },
+    "w327275740": {
+      "address": "88 Omshanti chok"
+    },
+    "w327275742": {
+      "address": "81 Chitrasen marga"
+    },
+    "w327275746": {
+      "address": "8 Saptagandaki chok"
+    },
+    "w327275752": {
+      "address": "6753 Shikhar chok"
+    },
+    "w327275760": {
+      "address": "11327 Hospital road"
+    },
+    "w327275767": {
+      "address": "105 Chitrasen marga"
+    },
+    "w327275769": {
+      "address": "2456 Om santi tol"
+    },
+    "w327275777": {
+      "address": "195 Chitrasen marga"
+    },
+    "w327275786": {
+      "address": "13 Siddhartha chok"
+    },
+    "w327275787": {
+      "address": "6 Saptagandaki chok"
+    },
+    "w327275792": {
+      "address": "66 Indreni chok"
+    },
+    "w327275796": {
+      "address": "70 Shanti marga"
+    },
+    "w327277352": {
+      "address": "30 Aananda marga"
+    },
+    "w327283170": {
+      "address": "2907 Dependra chok"
+    },
+    "w327283176": {
+      "address": "3668 Baudhik tol"
+    },
+    "w327283206": {
+      "address": "26 Naryani marg"
+    },
+    "w327283210": {
+      "address": "472 Sinargi chok"
+    },
+    "w327283221": {
+      "address": "588 Dipendra chok"
+    },
+    "w327283236": {
+      "address": "5201 Baudhik tol"
+    },
+    "w327283238": {
+      "address": "2564 Indra chok"
+    },
+    "w327283257": {
+      "address": "578 Dipendra chok"
+    },
+    "w327283266": {
+      "address": "3568 Indra chok"
+    },
+    "w327283267": {
+      "address": "3676 Baudhik tol"
+    },
+    "w327284913": {
+      "address": "198/208 Mills area"
+    },
+    "w327284923": {
+      "address": "5 Shahidchok"
+    },
+    "w327288834": {
+      "address": "107 Biddha marga kha"
+    },
+    "w327288836": {
+      "address": "2246 R S S tol"
+    },
+    "w327288839": {
+      "address": "68 Dursanchar road"
+    },
+    "w327288847": {
+      "address": "58 Dursanchar marga"
+    },
+    "w327288849": {
+      "address": "115 Biddha marga kha"
+    },
+    "w327288851": {
+      "address": "72 Dursanchar road"
+    },
+    "w327288860": {
+      "address": "149 Biddha marga kha"
+    },
+    "w327288862": {
+      "address": "64 Hospital road"
+    },
+    "w327288864": {
+      "address": "121 Biddha marga kha"
+    },
+    "w327288871": {
+      "address": "6124 Hospital road"
+    },
+    "w327288873": {
+      "address": "66 Doorsanchar marga"
+    },
+    "w327288885": {
+      "address": "5467 R S S tol"
+    },
+    "w327288888": {
+      "address": "66 Biddha marga kha"
+    },
+    "w327288901": {
+      "address": "56 Dursanchar marga"
+    },
+    "w327288911": {
+      "address": "141 Biddha marga kha"
+    },
+    "w327288915": {
+      "address": "57 R S S road"
+    },
+    "w327288916": {
+      "address": "64 Dursabchar marga"
+    },
+    "w327349901": {
+      "address": "1896 Gyandarshan marga"
+    },
+    "w327349921": {
+      "address": "147 Ramailo chok"
+    },
+    "w327350012": {
+      "address": "158 Shivashila"
+    },
+    "w327387147": {
+      "address": "137 Putalibazar"
+    },
+    "w327474116": {
+      "address": "196 Saenek marg"
+    },
+    "w327474117": {
+      "address": "166 Saenek marg"
+    },
+    "w327551177": {
+      "address": "714 purnima chowk"
+    },
+    "w327552600": {
+      "address": "41 Hospital road"
+    },
+    "w327552602": {
+      "address": "29 Hospital road"
+    },
+    "w327731953": {
+      "hours": "06:00-17:00"
+    },
+    "w327753549": {
+      "hours": "Sa-Su 8:00-20:00"
+    },
+    "w327756417": {
+      "address": "Diyalo path 36 Diyalo path"
+    },
+    "w327757045": {
+      "address": "104 Shahid chok"
+    },
+    "w327763743": {
+      "address": "52 Aanada marga"
+    },
+    "w327917522": {
+      "address": "13 Birendra campus road"
+    },
+    "w327963526": {
+      "address": "5781 Bharatpur hight"
+    },
+    "w327966962": {
+      "address": "44 Biddha marga kha"
+    },
+    "w327966970": {
+      "address": "99 Biddha marga kha"
+    },
+    "w327966973": {
+      "address": "1811 Bharatpur height sadak"
+    },
+    "w327966977": {
+      "address": "74 Biddha marga kha"
+    },
+    "w327979983": {
+      "address": "133 Biddha marga ka"
+    },
+    "w327979989": {
+      "address": "124 Biddha marga ka"
+    },
+    "w327979994": {
+      "address": "165 Biddha marga kha"
+    },
+    "w327979997": {
+      "address": "155 Biddha marga ka"
+    },
+    "w327987832": {
+      "address": "108 Biddha marga"
+    },
+    "w328333371": {
+      "address": "143 Biddha marga kha"
+    },
+    "w328333372": {
+      "address": "155 Biddha marga kha"
+    },
+    "w328336216": {
+      "address": "11 Pokhara bus park"
+    },
+    "w328399593": {
+      "address": "205 Biddha marga ka"
+    },
+    "w328399596": {
+      "address": "152 Biddha marga kha"
+    },
+    "w328411407": {
+      "address": "0 Rameshor tol"
+    },
+    "w328414314": {
+      "address": "Prithvi tole Kshetrapur"
+    },
+    "w328427795": {
+      "address": "570 Main road"
+    },
+    "w328427800": {
+      "address": "2569 Ctp"
+    },
+    "w328427810": {
+      "address": "51 Pp"
+    },
+    "w328427836": {
+      "address": "3255 Chhetrapur"
+    },
+    "w328427840": {
+      "address": "39 Harihar marga"
+    },
+    "w328519395": {
+      "address": "220 Bhagwati marga"
+    },
+    "w328519399": {
+      "address": "192 Bhagwati marga"
+    },
+    "w328519402": {
+      "address": "234 Pulchowk"
+    },
+    "w328520523": {
+      "address": "75 Bhagwati marga"
+    },
+    "w328520525": {
+      "address": "80 Bhagwati magra"
+    },
+    "w328520526": {
+      "address": "97 Pulchowk"
+    },
+    "w328520529": {
+      "address": "59 Bhagwati marga"
+    },
+    "w328521209": {
+      "address": "10 Main road"
+    },
+    "w328521225": {
+      "address": "30 Sukra marga"
+    },
+    "w328521228": {
+      "address": "28 Main road"
+    },
+    "w328521235": {
+      "address": "90 Main road"
+    },
+    "w328522396": {
+      "address": "62 nabin path"
+    },
+    "w328522408": {
+      "address": "76 Nabinpath"
+    },
+    "w328522415": {
+      "address": "54 Belchok"
+    },
+    "w328525810": {
+      "address": "46 Belchok"
+    },
+    "w328525827": {
+      "address": "17 Teej margh"
+    },
+    "w328525830": {
+      "address": "31 Teej margh"
+    },
+    "w328525834": {
+      "address": "30 Belchowk nabin path"
+    },
+    "w328525838": {
+      "address": "161 Belchok"
+    },
+    "w328525984": {
+      "address": "2944 Baudhik tol"
+    },
+    "w328525999": {
+      "address": "242 Birendra campus marga"
+    },
+    "w328526000": {
+      "address": "282 Birendra campus marga"
+    },
+    "w328526011": {
+      "address": "3316 Baudhik tol"
+    },
+    "w328526030": {
+      "address": "254 Birendra campus marga"
+    },
+    "w328526045": {
+      "address": "15 Satsangha tol"
+    },
+    "w328526070": {
+      "address": "452 Baudhik tol"
+    },
+    "w328526077": {
+      "address": "11 Satsngha"
+    },
+    "w328526107": {
+      "address": "6875 Baudhik tol"
+    },
+    "w328526109": {
+      "address": "5 Narayani marga"
+    },
+    "w328526113": {
+      "address": "20 Kalika path"
+    },
+    "w328526120": {
+      "address": "6 Kalika path"
+    },
+    "w328526124": {
+      "address": "4 Kalika path"
+    },
+    "w328526127": {
+      "address": "290 Birendra campus marga"
+    },
+    "w328526155": {
+      "address": "151 Ramailo chowk"
+    },
+    "w328526168": {
+      "address": "30 Kalika path"
+    },
+    "w328528041": {
+      "address": "43 Bhagwati marga"
+    },
+    "w328528050": {
+      "address": "331 Redcross chowk"
+    },
+    "w328528125": {
+      "address": "79 Saenek marg"
+    },
+    "w328528129": {
+      "address": "3916 Indra chok"
+    },
+    "w328528132": {
+      "address": "41 Dungana chowk"
+    },
+    "w328528134": {
+      "address": "37 Dhungana chok"
+    },
+    "w328528136": {
+      "address": "179 Aroma marga"
+    },
+    "w328528140": {
+      "address": "67 Indra chowk"
+    },
+    "w328528142": {
+      "address": "36 Kalika chok"
+    },
+    "w328528144": {
+      "address": "32 Dungana chowk"
+    },
+    "w328528152": {
+      "address": "61 Indra chowk"
+    },
+    "w328528153": {
+      "address": "13577 Dafe chok"
+    },
+    "w328528155": {
+      "address": "264 Saenek marg"
+    },
+    "w328528158": {
+      "address": "327 Gayandarsan marga"
+    },
+    "w328528169": {
+      "address": "44 Dungana chowk"
+    },
+    "w328528173": {
+      "address": "1617 Parkati path"
+    },
+    "w328528184": {
+      "address": "34 Dungana chowk"
+    },
+    "w328528192": {
+      "address": "200 Saenek marg"
+    },
+    "w328528200": {
+      "address": "23 Manakamana patha"
+    },
+    "w328528211": {
+      "address": "1585 Parkati marg"
+    },
+    "w328530184": {
+      "address": "60 Pragatipath"
+    },
+    "w328530189": {
+      "address": "58 Pagati marga"
+    },
+    "w328530190": {
+      "address": "64 Pargati path"
+    },
+    "w328530192": {
+      "address": "60 Pargati marga"
+    },
+    "w328530504": {
+      "address": "550 Main road"
+    },
+    "w328530505": {
+      "address": "560 Main road"
+    },
+    "w328530706": {
+      "address": "85 Chitrasen Marga"
+    },
+    "w328530710": {
+      "address": "108 Narayani marga"
+    },
+    "w328530723": {
+      "address": "120 Narayani marga"
+    },
+    "w328530733": {
+      "address": "199 Aroma marga"
+    },
+    "w328530735": {
+      "address": "189 Aroma marg"
+    },
+    "w328530743": {
+      "address": "78 Narayani marga"
+    },
+    "w328530752": {
+      "address": "91 Chitrasen marga"
+    },
+    "w328530760": {
+      "address": "4133 Chitrasen marga"
+    },
+    "w328530766": {
+      "address": "4457 Chitrasen marga"
+    },
+    "w328530770": {
+      "address": "187/60 Aroma marga"
+    },
+    "w328530772": {
+      "address": "10 Saptagandaki Chowk"
+    },
+    "w328530775": {
+      "address": "73 Narayani marga"
+    },
+    "w328530786": {
+      "address": "96 Narayani marga"
+    },
+    "w328531413": {
+      "address": "51 Hari har marg"
+    },
+    "w328533293": {
+      "address": "57 Naryani marga"
+    },
+    "w328533300": {
+      "address": "5252 Om santi chok"
+    },
+    "w328533301": {
+      "address": "94 Omshanti chok"
+    },
+    "w328533303": {
+      "address": "26 Chhaya marga"
+    },
+    "w328533316": {
+      "address": "1783 Naryani marga"
+    },
+    "w328533317": {
+      "address": "1155 Naryani marga"
+    },
+    "w328533320": {
+      "address": "68 Shanti marga"
+    },
+    "w328533335": {
+      "address": "4219 Om santi chok"
+    },
+    "w328533342": {
+      "address": "1188 Naryani marg"
+    },
+    "w328533353": {
+      "address": "62 Indreni chok"
+    },
+    "w328533723": {
+      "address": "178 Putali bazzar"
+    },
+    "w328533736": {
+      "address": "162 Putali bazzar"
+    },
+    "w328533739": {
+      "address": "116 Putali bazzar"
+    },
+    "w328533740": {
+      "address": "112 Putali bazzar"
+    },
+    "w328533743": {
+      "address": "114 Pragatipath"
+    },
+    "w328533746": {
+      "address": "106 Pragatipath"
+    },
+    "w328533829": {
+      "address": "350 Main road"
+    },
+    "w328533830": {
+      "address": "388 Main road"
+    },
+    "w328533835": {
+      "address": "412 Main road"
+    },
+    "w328533840": {
+      "address": "418 Main road"
+    },
+    "w328533841": {
+      "address": "382 Main road"
+    },
+    "w328534324": {
+      "address": "72 Harhar marga"
+    },
+    "w328534325": {
+      "address": "60 Harihar marga"
+    },
+    "w328534334": {
+      "address": "434 Main road"
+    },
+    "w328534361": {
+      "address": "147 Putalibazar"
+    },
+    "w328534365": {
+      "address": "15 Putalibazar"
+    },
+    "w328534366": {
+      "address": "10 Milan Road"
+    },
+    "w328535149": {
+      "address": "100 Putali bazzar"
+    },
+    "w328535152": {
+      "address": "108 Putali bazzar"
+    },
+    "w328535240": {
+      "address": "127 Putali marga"
+    },
+    "w328535244": {
+      "address": "69 Putslibazar"
+    },
+    "w328535249": {
+      "address": "52 Putali bazzar"
+    },
+    "w328535252": {
+      "address": "155 Putali bazar"
+    },
+    "w328535253": {
+      "address": "80 Putali bazzar"
+    },
+    "w328535256": {
+      "address": "60 Putali bazzar"
+    },
+    "w328535266": {
+      "address": "159 Putali bazzar"
+    },
+    "w328535269": {
+      "address": "81 Putalibazar"
+    },
+    "w328537008": {
+      "address": "12 Dobhan road"
+    },
+    "w328537011": {
+      "address": "36 Shanti marga"
+    },
+    "w328537018": {
+      "address": "50 Shanti marga"
+    },
+    "w328537039": {
+      "address": "19 Dobhan road"
+    },
+    "w328537045": {
+      "address": "38 Shanti marga"
+    },
+    "w328537046": {
+      "address": "1850 Bharatpur hight"
+    },
+    "w328537048": {
+      "address": "48 Shanti marga"
+    },
+    "w328537054": {
+      "address": "33 Narayani marga"
+    },
+    "w328537057": {
+      "address": "6 Dobhan road"
+    },
+    "w328537062": {
+      "address": "31 Narayani marga"
+    },
+    "w328537064": {
+      "address": "45 Narayani marga"
+    },
+    "w328537065": {
+      "address": "60 Shanti marga"
+    },
+    "w328537069": {
+      "address": "20 Dobhan road"
+    },
+    "w328537070": {
+      "address": "10 Dobhan road"
+    },
+    "w328538363": {
+      "address": "34 Harhar marga"
+    },
+    "w328538906": {
+      "address": "171 nabin path"
+    },
+    "w328538914": {
+      "address": "13 bhanu marga"
+    },
+    "w328538916": {
+      "address": "24 bhanu marga"
+    },
+    "w328538919": {
+      "address": "28 bhanu marga"
+    },
+    "w328538942": {
+      "address": "25 bhanu marga"
+    },
+    "w328539287": {
+      "address": "2296 Bhartpur hight"
+    },
+    "w328539294": {
+      "address": "4 Nagar chowk"
+    },
+    "w328539407": {
+      "address": "97 Putali bazzar"
+    },
+    "w328728613": {
+      "address": "119 Belchok"
+    },
+    "w328739095": {
+      "address": "6980 Santi chok"
+    },
+    "w328739099": {
+      "address": "4884 Ctp"
+    },
+    "w328743707": {
+      "address": "prithvi tole Kshetrapur"
+    },
+    "w328743718": {
+      "address": "prithvi tole Kshetrapur"
+    },
+    "w328743726": {
+      "address": "Prithvi tole Kshetrapur"
+    },
+    "w328743735": {
+      "address": "prithvi tole Kshetrapur"
+    },
+    "w328743736": {
+      "address": "prithvi tole Kshetrapur"
+    },
+    "w328743750": {
+      "address": "prithvi tole Kshetrapur"
+    },
+    "w328743756": {
+      "address": "prithvi tole Kshetrapur"
+    },
+    "w328743757": {
+      "address": "Prithvi tole Kshetrapur"
+    },
+    "w328744588": {
+      "address": "10562 Basantamarga"
+    },
+    "w328744589": {
+      "address": "5200 Sisir marga"
+    },
+    "w328744591": {
+      "address": "4715 Ramesor tole"
+    },
+    "w328744592": {
+      "address": "6646 Basantamarga"
+    },
+    "w328744596": {
+      "address": "5160 Basanta marga"
+    },
+    "w328744598": {
+      "address": "6674 Ramesor tole"
+    },
+    "w328746453": {
+      "address": "2 Bakarm"
+    },
+    "w328747005": {
+      "address": "3136 Bikram marga"
+    },
+    "w328749084": {
+      "address": "kschhetrapur Shanti tole"
+    },
+    "w328749087": {
+      "address": "4714 Ramesor tole"
+    },
+    "w328749090": {
+      "address": "kschhetrapur Shanti tole"
+    },
+    "w328749101": {
+      "address": "4712 Sisir marga"
+    },
+    "w328749103": {
+      "address": "10209 Sisir marga"
+    },
+    "w328749110": {
+      "address": "16395 Ramesor tole"
+    },
+    "w328759351": {
+      "address": "3784 Bkm mag"
+    },
+    "w328791524": {
+      "address": "64 balkumari marga"
+    },
+    "w328791530": {
+      "address": "326 Lions chok"
+    },
+    "w328806519": {
+      "address": "11975 Kathar chok"
+    },
+    "w328913861": {
+      "hours": "06:00-20:00"
+    },
+    "w328915093": {
+      "hours": "08:00-20:00"
+    },
+    "w329013729": {
+      "address": "NCE 506 145 Miteri tool"
+    },
+    "w329095026": {
+      "address": "35 Indradev marga"
+    },
+    "w329095032": {
+      "address": "17 Milan road"
+    },
+    "w329095035": {
+      "address": "29 Lions chok"
+    },
+    "w329103699": {
+      "address": "1221 Gauri marga"
+    },
+    "w329103701": {
+      "address": "5199 Birendra campus road"
+    },
+    "w329103703": {
+      "address": "4142 Birendra campus road"
+    },
+    "w329103710": {
+      "address": "2221 Birendra campus road"
+    },
+    "w329103714": {
+      "address": "4440 Himilipath"
+    },
+    "w329103716": {
+      "address": "90 Birendra campus marga"
+    },
+    "w329106236": {
+      "address": "106 Himali patha"
+    },
+    "w329106241": {
+      "address": "35 Satsangha tol"
+    },
+    "w329240375": {
+      "address": "338 Lions chok"
+    },
+    "w329240393": {
+      "address": "444 Lions chok"
+    },
+    "w329240394": {
+      "address": "446 Lions chok"
+    },
+    "w329240729": {
+      "address": "482 Lions chok"
+    },
+    "w329241041": {
+      "address": "554 Shahid chok"
+    },
+    "w329242220": {
+      "address": "165 Balkumari marga"
+    },
+    "w329242222": {
+      "address": "147 Balkumari marga"
+    },
+    "w329242299": {
+      "address": "168 Belchok"
+    },
+    "w329250266": {
+      "address": "20 Ananda margh"
+    },
+    "w329251472": {
+      "address": "13 Belchowk"
+    },
+    "w329251474": {
+      "address": "12 Belchowk"
+    },
+    "w329251478": {
+      "address": "97 Ananda marga"
+    },
+    "w329251932": {
+      "address": "34 Milan road"
+    },
+    "w329251936": {
+      "address": "191 Jun hall road"
+    },
+    "w329251940": {
+      "address": "203 Junhall road"
+    },
+    "w329253045": {
+      "address": "187 Junhall road"
+    },
+    "w329253046": {
+      "address": "153 Junhall road"
+    },
+    "w329253047": {
+      "address": "151 Junhall road"
+    },
+    "w329253052": {
+      "address": "28 Milan road"
+    },
+    "w329253203": {
+      "address": "200 Bhirkuti path"
+    },
+    "w329253206": {
+      "address": "42 Milan road"
+    },
+    "w329278282": {
+      "address": "175 Saenek marg"
+    },
+    "w329278286": {
+      "address": "101 Saenek marg"
+    },
+    "w329278289": {
+      "address": "77c Saenek marg"
+    },
+    "w329278455": {
+      "address": "110 Aroma marg"
+    },
+    "w329278458": {
+      "address": "6452 Aroma marg"
+    },
+    "w329294702": {
+      "address": "34 Diyalo road"
+    },
+    "w329294944": {
+      "address": "48 Diyalo path"
+    },
+    "w329294948": {
+      "address": "40 Diyalo road"
+    },
+    "w329294951": {
+      "address": "44 Diyalo road"
+    },
+    "w329295113": {
+      "address": "60 Diyalo road"
+    },
+    "w329295117": {
+      "address": "62 Diyalo road"
+    },
+    "w329295934": {
+      "address": "297 Narayani"
+    },
+    "w329295963": {
+      "address": "80 Diyalo road"
+    },
+    "w329300308": {
+      "address": "415 Main road"
+    },
+    "w329300313": {
+      "address": "297 Narayani"
+    },
+    "w329305022": {
+      "address": "1210 Sitalpath tol"
+    },
+    "w329305027": {
+      "address": "4067 Sital path tol"
+    },
+    "w329305030": {
+      "address": "1510 Sitalpath tol"
+    },
+    "w329305031": {
+      "address": "3706 Sitalpath tol"
+    },
+    "w329305032": {
+      "address": "5431 Sital path tol"
+    },
+    "w329305034": {
+      "address": "695 Santipath tol"
+    },
+    "w329305035": {
+      "address": "1304 Sitalpath tol"
+    },
+    "w329305037": {
+      "address": "10 Sitalpath tol"
+    },
+    "w329308048": {
+      "address": "2 Jana path tole"
+    },
+    "w329308079": {
+      "address": "58 Himali patha"
+    },
+    "w329308124": {
+      "address": "12 Janpathatol"
+    },
+    "w329310235": {
+      "address": "1580 Bharatpur hight"
+    },
+    "w329397901": {
+      "address": "83 Bhirkuti path"
+    },
+    "w329397902": {
+      "address": "75 Bhirkuti path"
+    },
+    "w329442496": {
+      "address": "103/106 Beltadhi"
+    },
+    "w329442551": {
+      "address": "35/81 Santi tool"
+    },
+    "w329443026": {
+      "address": "111 Komal narayan marga"
+    },
+    "w329445714": {
+      "address": "146 Ananda margh"
+    },
+    "w329446297": {
+      "address": "13 Ganesh margh"
+    },
+    "w329446302": {
+      "address": "84 Aananda marga"
+    },
+    "w329446303": {
+      "address": "15 Teej margh"
+    },
+    "w329446461": {
+      "address": "1 Ctp"
+    },
+    "w329460731": {
+      "address": "698 Canal marga"
+    },
+    "w329460733": {
+      "address": "318 Bikram marga"
+    },
+    "w329460734": {
+      "address": "702 canal marga"
+    },
+    "w329460741": {
+      "address": "738 Purnima chowk"
+    },
+    "w329460749": {
+      "address": "612 purnima chowk"
+    },
+    "w329460753": {
+      "address": "1551 Sitalpath road"
+    },
+    "w329460756": {
+      "address": "610 purnima chowk"
+    },
+    "w329460757": {
+      "address": "460 Shiva mandir marga"
+    },
+    "w329460759": {
+      "address": "492 Shiba mandir marga"
+    },
+    "w329460760": {
+      "address": "1080 Sitalpath tol"
+    },
+    "w329460763": {
+      "address": "270 bikram marga"
+    },
+    "w329460764": {
+      "address": "740 purnima chowk"
+    },
+    "w329460765": {
+      "address": "328 bikram marga"
+    },
+    "w329460766": {
+      "address": "558 Shiva mandir marga"
+    },
+    "w329462869": {
+      "address": "2809 Om santo tol"
+    },
+    "w329462871": {
+      "address": "310 Om santi chok"
+    },
+    "w329462872": {
+      "address": "96 Omshanti chok"
+    },
+    "w329463660": {
+      "address": "4493 Siddhartha chok"
+    },
+    "w329463661": {
+      "address": "7455 Hospital road"
+    },
+    "w329463662": {
+      "address": "110 Om santi tol"
+    },
+    "w329464422": {
+      "address": "30 Satsang road"
+    },
+    "w329464423": {
+      "address": "305 Shiva mandir marga"
+    },
+    "w329493170": {
+      "address": "132 Bhirkuti path"
+    },
+    "w329493173": {
+      "address": "162 Bhirkuti path"
+    },
+    "w329493180": {
+      "address": "83 Junhall road"
+    },
+    "w329493181": {
+      "address": "100 Bhirkuti path"
+    },
+    "w329493182": {
+      "address": "131 Jun hall road"
+    },
+    "w329493186": {
+      "address": "97 Jun hall road"
+    },
+    "w329493187": {
+      "address": "108 Bhrikuti path"
+    },
+    "w329498429": {
+      "address": "238 Main road"
+    },
+    "w329498435": {
+      "address": "262 Main road"
+    },
+    "w329498443": {
+      "address": "33 Putali bazzar"
+    },
+    "w329498459": {
+      "address": "232 Main road"
+    },
+    "w329499765": {
+      "address": "70 Milan road"
+    },
+    "w329499769": {
+      "address": "102 Putali bazzar"
+    },
+    "w329499770": {
+      "address": "199 Milan road"
+    },
+    "w329499772": {
+      "address": "64 Milan road"
+    },
+    "w329499775": {
+      "address": "68 Milan road"
+    },
+    "w329499776": {
+      "address": "36 Putali bazzar"
+    },
+    "w329499777": {
+      "address": "146 Putali bazzar"
+    },
+    "w329499780": {
+      "address": "167 Bhirkuti path"
+    },
+    "w329499781": {
+      "address": "57 Putali bazzar"
+    },
+    "w329499789": {
+      "address": "138 Putali bazzar"
+    },
+    "w329504644": {
+      "address": "23 Jun hal road"
+    },
+    "w329504646": {
+      "address": "150 Bhirkuti path"
+    },
+    "w329505226": {
+      "address": "199 Jun hall road"
+    },
+    "w329607046": {
+      "address": "33 Bhagwati marga"
+    },
+    "w329607663": {
+      "address": "4713 Sisir marga"
+    },
+    "w329607664": {
+      "address": "4397 Basanta margs"
+    },
+    "w329608783": {
+      "address": "1 Budha marga"
+    },
+    "w329627589": {
+      "address": "64 Nabinpath"
+    },
+    "w329630285": {
+      "address": "355 Harihar marga"
+    },
+    "w329630287": {
+      "address": "331 Narayadi marga"
+    },
+    "w329631578": {
+      "hours": "05:00-20:00"
+    },
+    "w329631912": {
+      "address": "525 Main road"
+    },
+    "w329631914": {
+      "address": "509 Main road"
+    },
+    "w329631918": {
+      "address": "130 Main road"
+    },
+    "w329631925": {
+      "address": "533 Main road"
+    },
+    "w329631929": {
+      "address": "75 Msin road"
+    },
+    "w329631934": {
+      "address": "591 Main road"
+    },
+    "w329631936": {
+      "address": "561 Msin road"
+    },
+    "w329631953": {
+      "address": "547 Main road"
+    },
+    "w329631964": {
+      "address": "541 Main road"
+    },
+    "w329635973": {
+      "address": "111 Belchok"
+    },
+    "w329635977": {
+      "address": "113 Belchok"
+    },
+    "w329635983": {
+      "address": "115 Belchowk"
+    },
+    "w329640549": {
+      "address": "101 Belchowk"
+    },
+    "w329640555": {
+      "address": "103 Belchok"
+    },
+    "w329640563": {
+      "address": "1 Shiva margh"
+    },
+    "w329642459": {
+      "address": "34 Main road"
+    },
+    "w329642463": {
+      "address": "307 Main road"
+    },
+    "w329646748": {
+      "address": "77 Sangam road"
+    },
+    "w329659958": {
+      "address": "2765 Om santi tol"
+    },
+    "w329659959": {
+      "address": "4934 Om santi tol"
+    },
+    "w329660861": {
+      "address": "31 Bhavatitoal"
+    },
+    "w329661422": {
+      "address": "162 Jun hal"
+    },
+    "w329661434": {
+      "address": "50 Pulchowk"
+    },
+    "w329661446": {
+      "address": "60 Saheed chowk"
+    },
+    "w329664271": {
+      "address": "98 Narayani marga"
+    },
+    "w329664272": {
+      "address": "80 Sapthagandaki chowk"
+    },
+    "w329664273": {
+      "address": "100 Narayani marga"
+    },
+    "w329664274": {
+      "address": "104 Narayani marga"
+    },
+    "w329664275": {
+      "address": "78 Sapthagandaki chowk"
+    },
+    "w329692077": {
+      "address": "121 Putali bazar"
+    },
+    "w329694266": {
+      "address": "167 Belchowk"
+    },
+    "w329696830": {
+      "address": "304 Phokhara buspark"
+    },
+    "w329696832": {
+      "address": "97 Diyalo road"
+    },
+    "w329696836": {
+      "address": "314 Phokhara buspark"
+    },
+    "w329696840": {
+      "address": "93 Diyalo road"
+    },
+    "w329696843": {
+      "address": "300 Phokhara buspark"
+    },
+    "w329696844": {
+      "address": "296 Pokhara buspark"
+    },
+    "w329696847": {
+      "address": "298 Pokhara buspark"
+    },
+    "w329696852": {
+      "address": "284 Pokhara buspark"
+    },
+    "w329696855": {
+      "address": "294 Phokhara buspark"
+    },
+    "w329696856": {
+      "address": "101 Diyalo road"
+    },
+    "w329696917": {
+      "address": "270 Phokhara buspark"
+    },
+    "w329696918": {
+      "address": "260 Phokhara buspark"
+    },
+    "w329696919": {
+      "address": "282 Phokhara buspark"
+    },
+    "w329696923": {
+      "address": "39 Diyalo road"
+    },
+    "w329696924": {
+      "address": "266 Pokhara buspark"
+    },
+    "w329696925": {
+      "address": "218 Ganesh chok"
+    },
+    "w329696926": {
+      "address": "274 Pokhara buspark"
+    },
+    "w329696930": {
+      "address": "214 Ganesh chok"
+    },
+    "w329696931": {
+      "address": "61 Diyalo road"
+    },
+    "w329696935": {
+      "address": "280 Phokhara buspark"
+    },
+    "w329696936": {
+      "address": "276 Pokhara buspark"
+    },
+    "w329696938": {
+      "address": "57 Diyalo road"
+    },
+    "w329696940": {
+      "address": "232 Ganesh chok"
+    },
+    "w329696944": {
+      "address": "238 Ganesh chok"
+    },
+    "w329696946": {
+      "address": "65 Diyalo road"
+    },
+    "w329696947": {
+      "address": "248 Ganesh chok"
+    },
+    "w329696948": {
+      "address": "240 Ganesh chok"
+    },
+    "w329696952": {
+      "address": "270 Pokhara buspark"
+    },
+    "w329696954": {
+      "address": "254 Phokhara buspark"
+    },
+    "w329696957": {
+      "address": "268 Phokhara buspark"
+    },
+    "w329696958": {
+      "address": "216 Ganesh chok"
+    },
+    "w329696959": {
+      "address": "244 Ganesh chok"
+    },
+    "w329696961": {
+      "address": "230 Ganesh chok"
+    },
+    "w329696965": {
+      "address": "63 Diyalo road"
+    },
+    "w329696966": {
+      "address": "59 Diyalo road"
+    },
+    "w329696968": {
+      "address": "47 Diyalo road"
+    },
+    "w329696971": {
+      "address": "220 Ganesh chok"
+    },
+    "w329696974": {
+      "address": "226 Ganesh chok"
+    },
+    "w329734660": {
+      "address": "80 Syauli bazar"
+    },
+    "w329734666": {
+      "address": "78 Syauli bajar"
+    },
+    "w329734674": {
+      "address": "59 Biddut chowk"
+    },
+    "w329738683": {
+      "address": "77 Syaulibazar main road"
+    },
+    "w329738690": {
+      "address": "Ja31/61 Hakimchowk"
+    },
+    "w329740977": {
+      "address": "323 Hakimchowk"
+    },
+    "w329796676": {
+      "address": "190 Namuna tool"
+    },
+    "w329796693": {
+      "address": "Ja51/6970 Namuna tool"
+    },
+    "w329797334": {
+      "address": "90 Bhirkuti path"
+    },
+    "w329797387": {
+      "address": "76 Gangotri marga"
+    },
+    "w329797395": {
+      "address": "82 Gangotri marga"
+    },
+    "w329797401": {
+      "address": "62 Gangotri marga"
+    },
+    "w329797408": {
+      "address": "92 Gangotri marga"
+    },
+    "w329797409": {
+      "address": "112 Gangotri marga"
+    },
+    "w329797732": {
+      "address": "30 Pulchowk"
+    },
+    "w329797733": {
+      "address": "32 Pulchowk"
+    },
+    "w329798192": {
+      "address": "12 Milan road"
+    },
+    "w329814405": {
+      "address": "19 presh marga"
+    },
+    "w329816291": {
+      "address": "91 laiyans chowk"
+    },
+    "w329816310": {
+      "address": "22 presh marga"
+    },
+    "w329816314": {
+      "address": "24 Presh marga"
+    },
+    "w329822491": {
+      "address": "706 Canal marga"
+    },
+    "w329822509": {
+      "address": "266 Bikram marga"
+    },
+    "w329822510": {
+      "address": "528 Shiva mandir chowk"
+    },
+    "w329838984": {
+      "address": "73 Sangam road"
+    },
+    "w329840396": {
+      "address": "78 Kamal nagar"
+    },
+    "w329840403": {
+      "address": "64 Kamal nager"
+    },
+    "w329840670": {
+      "address": "15 Kamal Nagar Marg"
+    },
+    "w329843414": {
+      "address": "95 Chitrasen marga"
+    },
+    "w329848569": {
+      "address": "143 sangam marga"
+    },
+    "w329848972": {
+      "address": "35 Bel chowk"
+    },
+    "w329991038": {
+      "address": "94 Newroad"
+    },
+    "w329991674": {
+      "address": "9653 Siddhartha chok"
+    },
+    "w329991751": {
+      "address": "121 Santi marg"
+    },
+    "w329991864": {
+      "address": "14 Saptagand chok"
+    },
+    "w329991865": {
+      "address": "18 Saptagandaki chok"
+    },
+    "w329991866": {
+      "address": "16 Saptagandaki chok"
+    },
+    "w329991867": {
+      "address": "2125 Om santi tol"
+    },
+    "w329991868": {
+      "address": "3182 Saptagandaki chok"
+    },
+    "w329992060": {
+      "address": "104 Om santi tol"
+    },
+    "w329992074": {
+      "address": "2775 Om santi tol"
+    },
+    "w329992076": {
+      "address": "2260 Om santi tol"
+    },
+    "w329992077": {
+      "address": "2804 Om sati tol"
+    },
+    "w329992081": {
+      "address": "36 Chhaya marga"
+    },
+    "w329993050": {
+      "address": "306 Pokhara buspark"
+    },
+    "w329993052": {
+      "address": "20 Phokhara buspark"
+    },
+    "w329993055": {
+      "address": "292 Phokhara Buspark"
+    },
+    "w330035013": {
+      "address": "7405 Baudhik tol"
+    },
+    "w330035014": {
+      "address": "4348 Baudhik tol"
+    },
+    "w330035015": {
+      "address": "4146 Baudhik tol"
+    },
+    "w330035016": {
+      "address": "670 Dipendra chok"
+    },
+    "w330035017": {
+      "address": "2274 Baudhik tol"
+    },
+    "w330035568": {
+      "address": "16 Masjit road"
+    },
+    "w330035580": {
+      "address": "29 Shanti marga"
+    },
+    "w330038203": {
+      "address": "167 Aroma marg"
+    },
+    "w330038204": {
+      "address": "187/39 Aroma marg"
+    },
+    "w330038207": {
+      "address": "187 Aroma marga"
+    },
+    "w330038208": {
+      "address": "187/57 Aroma marg"
+    },
+    "w330078965": {
+      "address": "49 Budha tol"
+    },
+    "w330078977": {
+      "address": "Bc664/228 Budha tool"
+    },
+    "w330078987": {
+      "address": "218 Tinkhole"
+    },
+    "w330176717": {
+      "address": "340 Birendra campus marga"
+    },
+    "w330176718": {
+      "address": "16 Kalika path"
+    },
+    "w330176725": {
+      "address": "14 Kalika path"
+    },
+    "w330176726": {
+      "address": "346 Birendra campus marga"
+    },
+    "w330176729": {
+      "address": "298 Birendra campus marga"
+    },
+    "w330183154": {
+      "address": "20 bhanu marga"
+    },
+    "w330183182": {
+      "address": "22 Bhanu marga"
+    },
+    "w330183189": {
+      "address": "307 new road"
+    },
+    "w330183204": {
+      "address": "11 Bhanu marga"
+    },
+    "w330183205": {
+      "address": "278 new road"
+    },
+    "w330183208": {
+      "address": "127 nabin path"
+    },
+    "w330183480": {
+      "address": "113 nabin path"
+    },
+    "w330183487": {
+      "address": "111 nabin path"
+    },
+    "w330204918": {
+      "address": "230 Ctp"
+    },
+    "w330313221": {
+      "address": "7 Hospital road"
+    },
+    "w330314028": {
+      "address": "12 Dursanchar road"
+    },
+    "w330314042": {
+      "address": "4360 Tulasa path"
+    },
+    "w330314052": {
+      "address": "32 Dursanchar road"
+    },
+    "w330314053": {
+      "address": "3940 Hospital road"
+    },
+    "w330314054": {
+      "address": "1161 Tulasa path"
+    },
+    "w330314058": {
+      "address": "2062 Hospital road"
+    },
+    "w330314059": {
+      "address": "2028 Dursanchar road"
+    },
+    "w330314062": {
+      "address": "16 Dursanchar road"
+    },
+    "w330314071": {
+      "address": "14 Dursanchar road"
+    },
+    "w330314074": {
+      "address": "46 Hospital road"
+    },
+    "w330314077": {
+      "address": "4505 Dursanchar road"
+    },
+    "w330314079": {
+      "address": "5657 Tulasa path"
+    },
+    "w330314089": {
+      "address": "44 Dursanchar road"
+    },
+    "w330314094": {
+      "address": "45 Hospital road"
+    },
+    "w330314096": {
+      "address": "20 Dursanchar road"
+    },
+    "w330314097": {
+      "address": "2000 Tulsa path"
+    },
+    "w330314099": {
+      "address": "4o Dursanchar road"
+    },
+    "w330314107": {
+      "address": "39 Hospital road"
+    },
+    "w330314115": {
+      "address": "1999 Hospital road"
+    },
+    "w330314122": {
+      "address": "43 Hospital road"
+    },
+    "w330314125": {
+      "address": "2007 Dursanchar road"
+    },
+    "w330314126": {
+      "address": "49 Hospital road"
+    },
+    "w330314127": {
+      "address": "2527 Hospital road"
+    },
+    "w330314896": {
+      "address": "57 Hospital road"
+    },
+    "w330314902": {
+      "address": "7460 Ra S S tol"
+    },
+    "w330314905": {
+      "address": "85 Hospital road"
+    },
+    "w330314908": {
+      "address": "2922 Athiti marg"
+    },
+    "w330314915": {
+      "address": "1050 R S S tol"
+    },
+    "w330314916": {
+      "address": "48 Dursanchar marga"
+    },
+    "w330314917": {
+      "address": "79 Hospital road"
+    },
+    "w330314924": {
+      "address": "5343 R S S road"
+    },
+    "w330314925": {
+      "address": "2309 Hospital road"
+    },
+    "w330314927": {
+      "address": "82 Dur sanchar road"
+    },
+    "w330314931": {
+      "address": "5341 Hospital road"
+    },
+    "w330314937": {
+      "address": "45 R S S tol"
+    },
+    "w330314941": {
+      "address": "310 Hospital road"
+    },
+    "w330314942": {
+      "address": "74 Durssnchar road"
+    },
+    "w330314944": {
+      "address": "75 Hospital road"
+    },
+    "w330314946": {
+      "address": "1706 Hospital road"
+    },
+    "w330314950": {
+      "address": "119 Ra S S tol"
+    },
+    "w330314951": {
+      "address": "65 Hospital road"
+    },
+    "w330314957": {
+      "address": "2801 R S S tol"
+    },
+    "w330314959": {
+      "address": "2468 R S S tol"
+    },
+    "w330341767": {
+      "address": "220 Hakimchowk"
+    },
+    "w330341793": {
+      "address": "12 Hakim chowk"
+    },
+    "w330341836": {
+      "address": "52 Hakim chowk"
+    },
+    "w330341839": {
+      "address": "56 Hakimchowk"
+    },
+    "w330460114": {
+      "address": "32 Kalika chok"
+    },
+    "w330460117": {
+      "address": "34 Kalika chok"
+    },
+    "w330460118": {
+      "address": "35 Dhungana chok"
+    },
+    "w330460120": {
+      "address": "33 Dhungana chok"
+    },
+    "w330460824": {
+      "address": "7594 Dungana chok"
+    },
+    "w330460825": {
+      "address": "5658 Nabin marg"
+    },
+    "w330460924": {
+      "address": "8392 Rijal marg"
+    },
+    "w330461405": {
+      "address": "102 Om santi tol"
+    },
+    "w330462460": {
+      "address": "10631 Orchid campus road"
+    },
+    "w330462461": {
+      "address": "537 Orchid campus road"
+    },
+    "w330462473": {
+      "address": "05555 Orchid area"
+    },
+    "w330462476": {
+      "address": "4078 Paebes chok"
+    },
+    "w330462485": {
+      "address": "O29 Shiva chowk"
+    },
+    "w330462486": {
+      "address": "108 Archid chok"
+    },
+    "w330462497": {
+      "address": "14785 Orchid campus road"
+    },
+    "w330462499": {
+      "address": "10031 Gautam chok"
+    },
+    "w330462512": {
+      "address": "314 Shrijana chowk"
+    },
+    "w330462519": {
+      "address": "12127 Gautam chok"
+    },
+    "w330462535": {
+      "address": "2748 Parbesh chok"
+    },
+    "w330462539": {
+      "address": "7315 Gautam chok"
+    },
+    "w330462542": {
+      "address": "8597 Gautam chok"
+    },
+    "w330462555": {
+      "address": "10867 Orchid campus road"
+    },
+    "w330462556": {
+      "address": "11892 Parbes chok"
+    },
+    "w330462567": {
+      "address": "2401 Parbes chok"
+    },
+    "w330462571": {
+      "address": "10478 Parbesh chok"
+    },
+    "w330462581": {
+      "address": "9901 Parbes chok"
+    },
+    "w330462610": {
+      "address": "355 shivamandir toll"
+    },
+    "w330462611": {
+      "address": "331 shiva mandir toll"
+    },
+    "w330462618": {
+      "address": "315 shiva mandir toll"
+    },
+    "w330462621": {
+      "address": "337 shiva mandir toll"
+    },
+    "w330462849": {
+      "address": "ja63/2788 Namuna tool"
+    },
+    "w330462850": {
+      "address": "Ja87/117 Namuna tool"
+    },
+    "w330462853": {
+      "address": "Ja3/56 Namuna tool"
+    },
+    "w330470176": {
+      "address": "9338 Kathar chok"
+    },
+    "w330470222": {
+      "address": "9444 Kathar chok"
+    },
+    "w330494306": {
+      "address": "38 Pasupati margh"
+    },
+    "w330494311": {
+      "address": "19 Pasupati margh"
+    },
+    "w330494318": {
+      "address": "16 Pasupati margh"
+    },
+    "w330494325": {
+      "address": "23 Pasupati margh"
+    },
+    "w330497388": {
+      "address": "2413 Dafe chok"
+    },
+    "w330497389": {
+      "address": "211 Dafe chok"
+    },
+    "w330604454": {
+      "address": "284 Saenek marg"
+    },
+    "w330604455": {
+      "address": "71 Saenek marg"
+    },
+    "w330605745": {
+      "address": "8 Dursancher road"
+    },
+    "w330605746": {
+      "address": "18 Dursanchar road"
+    },
+    "w330605747": {
+      "address": "34 Dursanchar road"
+    },
+    "w330605902": {
+      "address": "36 Aroma marg"
+    },
+    "w330606326": {
+      "address": "56 Shanti marga"
+    },
+    "w330641362": {
+      "address": "129 Belchok"
+    },
+    "w330742638": {
+      "address": "80 Dur sanchar road"
+    },
+    "w330742639": {
+      "address": "1709 Hospital road"
+    },
+    "w330742640": {
+      "address": "7469 R S S road"
+    },
+    "w330742703": {
+      "address": "5 Dobhan road"
+    },
+    "w330742707": {
+      "address": "23 Dobhan road"
+    },
+    "w330745341": {
+      "address": "27 Sangam chok"
+    },
+    "w330745347": {
+      "address": "35 Sangam road"
+    },
+    "w330745997": {
+      "address": "89 Lila chok"
+    },
+    "w330746006": {
+      "address": "81 Lila chok"
+    },
+    "w330746007": {
+      "address": "91 Lila chok"
+    },
+    "w330746010": {
+      "address": "85 Lila chok"
+    },
+    "w330750736": {
+      "address": "shanti margh om"
+    },
+    "w330750784": {
+      "address": "94 nabin path"
+    },
+    "w330750785": {
+      "address": "60 Nabinpath"
+    },
+    "w330750790": {
+      "address": "100 nabin path"
+    },
+    "w330750798": {
+      "address": "58 nabin path"
+    },
+    "w330750807": {
+      "address": "68 nabin path"
+    },
+    "w330750813": {
+      "hours": "05:00-20:00"
+    },
+    "w330750821": {
+      "address": "66 nabin path"
+    },
+    "w330750823": {
+      "address": "90 Naughare"
+    },
+    "w330750825": {
+      "address": "3 Nabinpath"
+    },
+    "w330763433": {
+      "address": "370 Bharaghare"
+    },
+    "w330764725": {
+      "address": "154 Nabinpath"
+    },
+    "w330764748": {
+      "address": "152 Nabin path"
+    },
+    "w330776641": {
+      "address": "110 Newroad"
+    },
+    "w330880182": {
+      "address": "Shiva Mandir Ganeshthan marga"
+    },
+    "w330880212": {
+      "address": "Ganeshthan Ganeshthan marga"
+    },
+    "w330890311": {
+      "address": "36 Aanada marga"
+    },
+    "w330890319": {
+      "address": "4 Lions chok"
+    },
+    "w330890326": {
+      "address": "22 Aananda marga"
+    },
+    "w330890818": {
+      "address": "50 Aananda marga"
+    },
+    "w330890827": {
+      "address": "133 Shahid path"
+    },
+    "w330908581": {
+      "address": "125 Bhareghara"
+    },
+    "w331012755": {
+      "address": "79 Syaulibazar main road"
+    },
+    "w331014122": {
+      "address": "33 Milan road"
+    },
+    "w331028572": {
+      "address": "991 Sital path tol"
+    },
+    "w331028575": {
+      "address": "756 Sitalpath tol"
+    },
+    "w331028576": {
+      "address": "4968 Sitalpath tol"
+    },
+    "w331028585": {
+      "address": "989 Sitalpath tol"
+    },
+    "w331028590": {
+      "address": "990 Santipath tol"
+    },
+    "w331028593": {
+      "address": "1119 Sital path tol"
+    },
+    "w331028595": {
+      "address": "943 Santipath tol"
+    },
+    "w331028596": {
+      "address": "4708 Sital path tol"
+    },
+    "w331028603": {
+      "address": "1268 Sital path"
+    },
+    "w331028605": {
+      "address": "988 Sitalpath tol"
+    },
+    "w331028627": {
+      "address": "3501 Sitalpath tol"
+    },
+    "w331035766": {
+      "address": "1 Arport chok"
+    },
+    "w331035768": {
+      "address": "5 Arport chok"
+    },
+    "w331037284": {
+      "address": "337 Bhareghare"
+    },
+    "w331037321": {
+      "address": "347 newroad bharaghare"
+    },
+    "w331037340": {
+      "address": "335 Bhareghare"
+    },
+    "w331037352": {
+      "address": "351 Bhareghare"
+    },
+    "w331037361": {
+      "address": "333 new road bharaghere"
+    },
+    "w331037362": {
+      "address": "375 Bhareghare newroad"
+    },
+    "w331037565": {
+      "address": "46 bharaghare"
+    },
+    "w331051212": {
+      "address": "296 Main road"
+    },
+    "w331051216": {
+      "address": "302 Main road"
+    },
+    "w331053833": {
+      "address": "61 Hospital road"
+    },
+    "w331056430": {
+      "address": "13890 Orchid campus road"
+    },
+    "w331056431": {
+      "address": "10414 Malika tol"
+    },
+    "w331056434": {
+      "address": "10690 Gautam chok"
+    },
+    "w331056435": {
+      "address": "8568 Orchid Campus road"
+    },
+    "w331056436": {
+      "address": "12601 Unique clony"
+    },
+    "w331168140": {
+      "address": "16 Bhanu marga"
+    },
+    "w331168141": {
+      "address": "23 Bhanu marga"
+    },
+    "w331180076": {
+      "address": "100 Dipendra chok"
+    },
+    "w331180099": {
+      "address": "73 Dursansar marga"
+    },
+    "w331180103": {
+      "address": "69 Dur sanchar marga"
+    },
+    "w331180131": {
+      "address": "67 Dur sansar marga"
+    },
+    "w331180211": {
+      "address": "543 Bal mandir chok"
+    },
+    "w331183161": {
+      "address": "21 Arport chok"
+    },
+    "w331183167": {
+      "address": "33 Dur sachar marga"
+    },
+    "w331183170": {
+      "address": "9 Arport chok"
+    },
+    "w331183172": {
+      "address": "27 Dur sansar marga"
+    },
+    "w331183173": {
+      "address": "29 Arport chok"
+    },
+    "w331183176": {
+      "address": "7 Dur sanchar marga"
+    },
+    "w331183183": {
+      "address": "35 Dur sansar marga"
+    },
+    "w331183186": {
+      "address": "31 Dur sansar marga"
+    },
+    "w331183188": {
+      "address": "15 Arport chok"
+    },
+    "w331213831": {
+      "address": "71 Hospital road"
+    },
+    "w331213832": {
+      "address": "69 Hospital road"
+    },
+    "w331214968": {
+      "address": "8 Hakimchowk"
+    },
+    "w331216188": {
+      "address": "11453 Kathar chok"
+    },
+    "w331216190": {
+      "address": "12151 Kathar chok"
+    },
+    "w331216193": {
+      "address": "15217 Kathar chok"
+    },
+    "w331216196": {
+      "address": "9252 Kathar chok"
+    },
+    "w331333932": {
+      "address": "111 Munal Chowk Road"
+    },
+    "w331471211": {
+      "address": "3 Nilgiri Marga"
+    },
+    "w331614863": {
+      "address": "67 Hospital road"
+    },
+    "w331616234": {
+      "address": "145 Biddha marga kha"
+    },
+    "w331618058": {
+      "address": "26 Aananda marga"
+    },
+    "w331618065": {
+      "address": "111 Lions chok"
+    },
+    "w331618068": {
+      "address": "28 Aanada marga"
+    },
+    "w331769223": {
+      "address": "167 Junhall road"
+    },
+    "w331772366": {
+      "address": "166 Kamal narayan marga"
+    },
+    "w331772388": {
+      "address": "29 Milan road"
+    },
+    "w331772391": {
+      "address": "112 Lions chok"
+    },
+    "w331772406": {
+      "address": "210 Komal narayan marga"
+    },
+    "w331772407": {
+      "address": "153 Hongkong bazar"
+    },
+    "w331772410": {
+      "address": "77 Komal narayan marga"
+    },
+    "w331772412": {
+      "address": "438 Lions chok"
+    },
+    "w331772414": {
+      "address": "246 Kommal narayan marga"
+    },
+    "w331772415": {
+      "address": "161 Komal naryan marga"
+    },
+    "w331803556": {
+      "address": "10 presh marga"
+    },
+    "w331803565": {
+      "address": "17 presh marga"
+    },
+    "w331804500": {
+      "address": "3598 Sitalpath tol"
+    },
+    "w331804503": {
+      "address": "6851 Bharatpur hight"
+    },
+    "w331814006": {
+      "address": "30 Janpatha tol"
+    },
+    "w331955060": {
+      "address": "43 Dur sanchar marga"
+    },
+    "w331955069": {
+      "address": "17 Dur sansar marga"
+    },
+    "w331975691": {
+      "address": "10 Milan road"
+    },
+    "w350687081": {
+      "hours": "10:00-16:00"
+    },
+    "w352689687": {
+      "address": "10 Om Santi Chowk"
+    },
+    "w358572971": {
+      "address": "5 Dairy Road"
+    },
+    "w485785039": {
+      "address": "2 Mahendra Highway"
+    },
+    "w506216992": {
+      "address": "82 Sapthagandaki"
+    },
+    "w881948210": {
+      "address": "11 11 Dipjyoti Marga",
+      "hours": "Mo-Su 08:00-22:00"
+    }
+  }
+}

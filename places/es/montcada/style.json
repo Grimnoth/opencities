@@ -1,0 +1,31 @@
+{
+  "about": "Cream, ochre and brick façades with red clay and grey roofs. These are regional estimates using the València palette.",
+  "walls": [
+    "#e0d0b2",
+    "#d3b98f",
+    "#e8decb",
+    "#c99a78",
+    "#b9795c",
+    "#dcc6a4",
+    "#d4ccbd",
+    "#ece5d8"
+  ],
+  "roofs": [
+    "#b0755d",
+    "#a86f5a",
+    "#b99480",
+    "#a9a39a",
+    "#bd8a70"
+  ],
+  "ground": "#aaa396",
+  "road": "#65656a",
+  "green": "#64794a",
+  "tiles": [
+    "#b0684b",
+    "#a5614a",
+    "#ba7a5a",
+    "#99604a"
+  ],
+  "wild": "#76805a",
+  "glass": 0.25
+}
