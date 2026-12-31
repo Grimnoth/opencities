@@ -737,7 +737,7 @@ export async function buildCity(data: SceneData, look: Look, extras: Extras & { 
     return { o, level, box };
   };
   const rain = fall(5000, true), flakes = fall(6000, false);
-  let weather: "rain" | "snow" | null = null, gray = 0, flowering = bloom.value, festal = Number(inSeason(extras.merry, extras.day ?? undefined)), hung = festal;
+  let weather: "rain" | "snow" | null = null, gray = 0, flowering = bloom.value, festal = Number(inSeason(extras.merry, extras.day ?? undefined)), hung = festal, chosen = extras.day ?? null;
 
   let rules: Rules | null = null, lanes: Car[][] = [], gates: Gate[][] | null = null;
   /** Where each car is, for people who bump into it. */
@@ -1163,9 +1163,12 @@ export async function buildCity(data: SceneData, look: Look, extras: Extras & { 
     },
     /** The time of the year, as "03-22", which blossoms and Christmas lights follow. Null is today, and `NONE` is no season. */
     setDay(day: string | null) {
+      chosen = day;
       flowering = Number(inSeason(extras.blossoms, day ?? undefined));
       festal = Number(inSeason(extras.merry, day ?? undefined));
     },
+    /** The time of the year that was chosen last, as in `setDay`. */
+    day: () => chosen,
     /** Moves the light and weather a step toward what was chosen. */
     settle(step: number) {
       const toward = (u: { value: number }, goal: number) => (u.value += (goal - u.value) * step);
