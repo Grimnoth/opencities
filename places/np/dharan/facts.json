@@ -1,0 +1,21 @@
+{
+"w342038083":{"name":"Sabhagriha Bhawan","use":"townhall"},
+"w466529866":{"name":"Hotel Majestic","use":"hotel","website":"https://www.hotelmajestic.com.np/"},
+"w466529958":{"name":"Mansanta Gallery Resort","use":"hotel"},
+"w466750794":{"name":"Kalika Basic School (कालिका आधारभूत विद्यालय)","use":"school"},
+"w517359713":{"name":"Singh Devi Basic School (सिह देवी आधारभूत विद्यालय)","use":"school"},
+"w517597038":{"name":"NIC Asia Bank, BPKIHS","use":"bank"},
+"w517605351":{"name":"Department of Computer and Electronics,ERC","use":"college"},
+"w517673516":{"name":"R Square Boutique Collection","use":"house"},
+"w517690810":{"name":"Sangurigadhi Gaunpalika","use":"house","website":"https://www.sangurigadhimun.gov.np/"},
+"w1118900098":{"name":"§"},
+"w1125191407":{"name":"Static Engravers, Dharan","height":4,"use":"commercial"},
+"w1127747281":{"name":"Shikcha Jyot Basic School (शिक्षाज्योती आाधारभूत विद्यालय)","use":"school"},
+"w1127844822":{"name":"4 No. Ward Office, Dharan Sub-Metropolitan City (Under Construction)","use":"government"},
+"w1127847947":{"name":"4 No. Ward Office, Dharan Sub-Metropolitan City","use":"government"},
+"w1130609544":{"name":"Panchakanya Basic School (पञ्चकन्या आाधारभूत विद्यालय)","use":"school"},
+"w1132406797":{"name":"Gauri's Shop","height":4,"use":"retail"},
+"w1193539541":{"name":"Basic School Hardiya (आधारभूत विद्यालय हर्दिया)","use":"school"},
+"w1243625110":{"name":"Temporary Police Post, Patrangbari (अस्थायी प्रहरी चौकी पत्रङबारी)","use":"police"},
+"w1243625111":{"name":"Panchkanya Temple (पाँचकन्या मन्दिर)","use":"place_of_worship"}
+}

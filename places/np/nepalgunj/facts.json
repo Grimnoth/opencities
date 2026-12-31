@@ -1,0 +1,581 @@
+{
+  "w307411320": {
+    "name": "Nepalgunj Eye Hospital",
+    "use": "hospital"
+  },
+  "w349601611": {
+    "name": "Siddhartha Hotel Conference Hall",
+    "use": "hotel"
+  },
+  "w350016552": {
+    "name": "Mid Western Regional Police Hospital",
+    "use": "hospital"
+  },
+  "w387368220": {
+    "name": "Machhapuchhre Bank",
+    "use": "house"
+  },
+  "w387368238": {
+    "name": "Surya Life Insurance Company Ltd.",
+    "use": "house",
+    "website": "www.suryalife.com"
+  },
+  "w387370664": {
+    "name": "Guras Life Insurance.Co.Ltd",
+    "use": "house",
+    "website": "www.guraslife.com"
+  },
+  "w396280207": {
+    "name": "Jaya Shree Ram Aice Cream Udhyog"
+  },
+  "w396280294": {
+    "name": "Sun Beam Higher Secondary Boarding School"
+  },
+  "w396280335": {
+    "name": "Dhambojhi Higher Secondary School"
+  },
+  "w396280562": {
+    "name": "Dhamboji Masjid '24'",
+    "use": "mosque"
+  },
+  "w396280834": {
+    "height": 4
+  },
+  "w396280900": {
+    "name": "Shanti Vidhya Niketan Higher School",
+    "use": "school"
+  },
+  "w396281988": {
+    "name": "Shiva Shankar Parbatidevi Mandir Tatha Bahu Udeshya Dharmasala",
+    "use": "social_facility"
+  },
+  "w396289277": {
+    "name": "Lunbini Guest House",
+    "use": "guest_house"
+  },
+  "w396289284": {
+    "name": "Universal Computer Institute",
+    "use": "educational_institution"
+  },
+  "w396289399": {
+    "name": "QFX Cinemas, Bageshwori",
+    "height": 7.4
+  },
+  "w396289614": {
+    "name": "Assets Manufacturing Factory",
+    "use": "industrial"
+  },
+  "w396289712": {
+    "name": "Hotel Royal banke",
+    "use": "hotel"
+  },
+  "w396290138": {
+    "name": "Olive Nepal Pvt. Ltd.",
+    "website": "https://www.oliveworld.co.in/"
+  },
+  "w396337135": {
+    "name": "Mahadev Statue",
+    "use": "place_of_worship"
+  },
+  "w396337273": {
+    "name": "Bageswari Temple",
+    "use": "place_of_worship"
+  },
+  "w396337510": {
+    "name": "Nepalgunj Upamaha Nagarpalika Ward no. 2",
+    "use": "government"
+  },
+  "w396391861": {
+    "name": "Hotel Maruti Nandan",
+    "use": "hotel",
+    "website": "www.hotelmarutinandan.com"
+  },
+  "w396391967": {
+    "name": "Kalpataru Hotel"
+  },
+  "w396392031": {
+    "name": "Butwal Store",
+    "website": "https://butwalstore.com.np/"
+  },
+  "w396392587": {
+    "name": "Mothersa",
+    "use": "school"
+  },
+  "w396392903": {
+    "name": "Madina Masjid",
+    "use": "mosque"
+  },
+  "w396393676": {
+    "name": "Shree Bishwa Nath Mandir",
+    "use": "place_of_worship"
+  },
+  "w396393839": {
+    "name": "Mayur Hotel",
+    "use": "hotel"
+  },
+  "w396398179": {
+    "name": "Madrsha Alpha Academy",
+    "use": "school"
+  },
+  "w396398313": {
+    "name": "Dipesh Kirana Pasal"
+  },
+  "w396398592": {
+    "name": "Sneha Dalmot Factory"
+  },
+  "w396398650": {
+    "name": "Aman Cycle Center"
+  },
+  "w396398822": {
+    "use": "house"
+  },
+  "w396417836": {
+    "name": "Verma Rice Mill"
+  },
+  "w396481223": {
+    "name": "Ek Minara Masjid",
+    "use": "mosque"
+  },
+  "w396560391": {
+    "name": "Choti masjid",
+    "use": "mosque"
+  },
+  "w396560637": {
+    "name": "Fulbari Masjid",
+    "use": "mosque"
+  },
+  "w397493515": {
+    "name": "The Cake And Bakery Shop"
+  },
+  "w397493569": {
+    "name": "Danisha Kath Furniture Udhyog"
+  },
+  "w397493616": {
+    "name": "Kontrakt Express International Courier",
+    "use": "post_office"
+  },
+  "w397493619": {
+    "name": "Western Medicine Distributors"
+  },
+  "w397493624": {
+    "name": "Women And Children Office",
+    "use": "ngo"
+  },
+  "w397493645": {
+    "name": "Kontrakt Express International Courier",
+    "use": "post_office"
+  },
+  "w397493647": {
+    "name": "Deepanand Mobile Center"
+  },
+  "w397519117": {
+    "name": "Hanuman Mandir",
+    "use": "place_of_worship"
+  },
+  "w397519145": {
+    "name": "Food World"
+  },
+  "w397519170": {
+    "name": "New Iqra Educational Foundation",
+    "use": "foundation"
+  },
+  "w397519178": {
+    "name": "Human Right Conservation Center",
+    "use": "government"
+  },
+  "w397576438": {
+    "name": "Jitendra Traders and Suppliers"
+  },
+  "w397600218": {
+    "name": "United Nation Development Programme",
+    "use": "ngo"
+  },
+  "w397600244": {
+    "name": "Shamana Punasthapana Kendra",
+    "use": "ngo"
+  },
+  "w397600699": {
+    "name": "Administration Office"
+  },
+  "w397601211": {
+    "name": "Jai Balaji Nasta Pasal",
+    "use": "fast_food"
+  },
+  "w397601283": {
+    "name": "Shah pashupanchhi Aausadhi Pasal"
+  },
+  "w397601344": {
+    "name": "Campus Staff Room"
+  },
+  "w397601423": {
+    "name": "Nava Kiran Rehabilitation Center"
+  },
+  "w397601720": {
+    "name": "Development Academy English Medium School",
+    "use": "school"
+  },
+  "w397601814": {
+    "name": "Bhirkutinagar Tol Bikas Samiti"
+  },
+  "w397639352": {
+    "name": "Sub Metropolitian city Ward no.11",
+    "use": "government"
+  },
+  "w397639476": {
+    "name": "Rara Computer Insitute",
+    "use": "educational_institution"
+  },
+  "w397639490": {
+    "name": "Ajay Guest House",
+    "use": "guest_house"
+  },
+  "w397639501": {
+    "name": "New Rai Traders and Suppliers"
+  },
+  "w397639567": {
+    "name": "Nepalgunj united Hospital",
+    "use": "hospital"
+  },
+  "w397639582": {
+    "name": "Shree Shyam Furniture"
+  },
+  "w401845000": {
+    "name": "Pari Buty Parlour"
+  },
+  "w401845284": {
+    "name": "Three Star Meat Product Pvt. Ltd",
+    "use": "industrial"
+  },
+  "w407174305": {
+    "name": "Yoga Park Natural Healing Center",
+    "use": "ngo"
+  },
+  "w407174451": {
+    "name": "Nepalgunj Technical School",
+    "use": "school"
+  },
+  "w407174678": {
+    "name": "Mid Western Regional Sports Development Community",
+    "use": "sports_hall"
+  },
+  "w485087162": {
+    "name": "Kitchen Hut Gymnasium"
+  },
+  "w485087296": {
+    "name": "kitchen"
+  },
+  "w485087312": {
+    "name": "samikshya auto parts"
+  },
+  "w485087315": {
+    "name": "Euro Babyzone",
+    "use": "kindergarten",
+    "website": "www.eurobabyzone.com"
+  },
+  "w485247314": {
+    "height": 4
+  },
+  "w485247320": {
+    "height": 4
+  },
+  "w485248485": {
+    "name": "अल दुबई अटो वर्कशप"
+  },
+  "w485248486": {
+    "name": "सल्मानी जिप कार रिपयेरिङ"
+  },
+  "w485248488": {
+    "name": "गीता कस्मेटिक एण्ड कपडा पसल"
+  },
+  "w485256914": {
+    "name": "Hanuman Mandir",
+    "use": "place_of_worship"
+  },
+  "w485256916": {
+    "name": "ACC Cement Factory"
+  },
+  "w552547627": {
+    "name": "Shree Sai Suppliers",
+    "use": "company"
+  },
+  "w552547820": {
+    "name": "Swastiya Chowki",
+    "use": "health_post"
+  },
+  "w552549691": {
+    "name": "health post",
+    "use": "health_post"
+  },
+  "w553717353": {
+    "name": "Panchkanya Pipe Dealers"
+  },
+  "w553912154": {
+    "name": "Ambika Rice And Oil Masala Mill"
+  },
+  "w553971289": {
+    "name": "HM College"
+  },
+  "w553973356": {
+    "name": "Jagadamba Steel",
+    "height": 7
+  },
+  "w554218377": {
+    "name": "Kantipur Publications",
+    "use": "commercial"
+  },
+  "w555095940": {
+    "name": "Nepal Electricity Authority, Nepalgunj",
+    "use": "government"
+  },
+  "w555615096": {
+    "name": "Traffic Police Office,Traffic Chowk",
+    "use": "events_centre"
+  },
+  "w555649412": {
+    "name": "Samana Rehabilitation Center"
+  },
+  "w556037497": {
+    "name": "Gvn higher Secondary school",
+    "height": 7.4,
+    "use": "school"
+  },
+  "w557011094": {
+    "name": "Darul Ulum Gulsane Madaria Jiyaul Habib(Madarsa)",
+    "use": "school"
+  },
+  "w557045338": {
+    "name": "Health Post, Janaki",
+    "use": "hospital"
+  },
+  "w557214410": {
+    "name": "Sanju Clinic",
+    "use": "clinic"
+  },
+  "w558188702": {
+    "name": "Vision TV Nepalgunj",
+    "use": "telecommunication"
+  },
+  "w558480114": {
+    "name": "Chitwan Goods Carriers"
+  },
+  "w558533248": {
+    "name": "bhat bhateni",
+    "use": "commercial"
+  },
+  "w558544387": {
+    "name": "Ward Office, Ward No. 1",
+    "use": "government"
+  },
+  "w558709316": {
+    "name": "United Education Acedamy",
+    "use": "school"
+  },
+  "w558721379": {
+    "name": "Nepal sarkar tatha suchana bhibhak",
+    "use": "ngo"
+  },
+  "w559662927": {
+    "name": "Punam Medicine Distributors"
+  },
+  "w559669538": {
+    "name": "Yash Electrical Suppliers"
+  },
+  "w559673798": {
+    "name": "S.K. Khastha Furniture Udhyog"
+  },
+  "w559744724": {
+    "name": "D.C. Trade and Suppliers"
+  },
+  "w560251288": {
+    "name": "Rastriya Banijya Bank Ltd.",
+    "use": "bank"
+  },
+  "w560507750": {
+    "name": "Vaishnavi Hospital Pvt. Ltd.",
+    "use": "hospital"
+  },
+  "w560777681": {
+    "name": "Himal Remit"
+  },
+  "w560951607": {
+    "name": "varasi Grill Udhyog"
+  },
+  "w560953867": {
+    "name": "sworgadwari trade and suppliers"
+  },
+  "w561193501": {
+    "name": "Prime Bank Ltd",
+    "website": "www.primebank.com.np"
+  },
+  "w561195446": {
+    "name": "Hotel Mid-West",
+    "use": "hotel"
+  },
+  "w561310835": {
+    "name": "Shemrock Kids Kingdom",
+    "use": "kindergarten"
+  },
+  "w561545139": {
+    "name": "Sabana Kirana Pasal"
+  },
+  "w561545140": {
+    "name": "Haji Subedar Hardware And Order Suppliers"
+  },
+  "w561559447": {
+    "name": "Paraspur Ayurvedic Aaushdalay",
+    "use": "clinic"
+  },
+  "w562647704": {
+    "name": "Bheri Food Product"
+  },
+  "w562679156": {
+    "use": "kindergarten"
+  },
+  "w562727952": {
+    "name": "Rural Reconstruction Nepal(RRN)",
+    "use": "ngo"
+  },
+  "w562783534": {
+    "name": "Modern Creative Children Garden",
+    "use": "kindergarten"
+  },
+  "w563306334": {
+    "name": "Bajrayogini Furniture Factory"
+  },
+  "w563656183": {
+    "name": "Rural Reconstruction Nepal(RRN)",
+    "use": "ngo"
+  },
+  "w564355326": {
+    "name": "Idgah Mandir"
+  },
+  "w565093722": {
+    "name": "Rice Mill"
+  },
+  "w565325555": {
+    "name": "Sana Tatha Majaula krishak Esthar Briddi Aayojana"
+  },
+  "w565454192": {
+    "name": "Shiva Mandir",
+    "use": "place_of_worship"
+  },
+  "w566011689": {
+    "name": "Shree Tagyee Sat Maharaj Baba Kuti"
+  },
+  "w566299314": {
+    "height": 4
+  },
+  "w566751603": {
+    "name": "Nepal Jadibuti Byabasai Sang",
+    "use": "ngo"
+  },
+  "w576666261": {
+    "name": "Saint Umer Public School",
+    "use": "school"
+  },
+  "w584346116": {
+    "name": "Cold Store"
+  },
+  "w586178937": {
+    "name": "Immigration Checkpost Rupaidiha-Bahraich India"
+  },
+  "w586618380": {
+    "name": "Chaudhary medical",
+    "use": "pharmacy"
+  },
+  "w586618388": {
+    "name": "Shiva mandir",
+    "height": 10.8,
+    "use": "place_of_worship"
+  },
+  "w627515057": {
+    "name": "Wardno 6 office",
+    "use": "office"
+  },
+  "w647995581": {
+    "use": "house"
+  },
+  "w647995651": {
+    "use": "house"
+  },
+  "w648015013": {
+    "use": "house"
+  },
+  "w648024737": {
+    "name": "Kabya Resturent",
+    "use": "restaurant"
+  },
+  "w648030342": {
+    "name": "Resturent AB"
+  },
+  "w648030548": {
+    "name": "AAma Nasta Shop"
+  },
+  "w648037363": {
+    "name": "Children park",
+    "use": "restaurant"
+  },
+  "w722467640": {
+    "height": 11,
+    "use": "house"
+  },
+  "w1034159768": {
+    "name": "magar meat shop"
+  },
+  "w1052659561": {
+    "height": 18
+  },
+  "w1052659562": {
+    "height": 21
+  },
+  "w1080817244": {
+    "name": "Nepalganj Road",
+    "use": "train_station"
+  },
+  "w1080817255": {
+    "name": "Nepalganj Road",
+    "use": "train_station"
+  },
+  "w1118342223": {
+    "name": "Raza Nai Musjid",
+    "use": "mosque"
+  },
+  "w1193520927": {
+    "name": "Local School Shoe Factory",
+    "use": "industrial"
+  },
+  "w1193528004": {
+    "name": "स्टिल उड इन्टरप्राइजेज प्र. लि.",
+    "height": 10,
+    "use": "industrial"
+  },
+  "w1193532413": {
+    "name": "Sewa Garment Udhyog",
+    "height": 4,
+    "use": "industrial"
+  },
+  "w1193533212": {
+    "height": 6,
+    "use": "house"
+  },
+  "w1193822713": {
+    "name": "Akul Automotive",
+    "use": "car_wash"
+  },
+  "w1242859456": {
+    "name": "सनराइज इ.बाे.स्कुल",
+    "use": "school"
+  },
+  "w1244624161": {
+    "name": "Extra Post Office",
+    "use": "office"
+  },
+  "w1417161654": {
+    "name": "Durga Mandir",
+    "use": "place_of_worship"
+  },
+  "r5952127": {
+    "name": "Gausiya Masjid",
+    "use": "mosque"
+  }
+}

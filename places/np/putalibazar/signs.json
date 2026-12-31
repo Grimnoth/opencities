@@ -1,0 +1,31 @@
+{"source":"OpenStreetMap contributors","license":"ODbL","read":"2026-12-31","style":"generic",
+"names":[
+["Pragatinagar Road"],
+["Siddhartha Highway"],
+["Badhkhola-Pawai-Dulegaunda Road"],
+["Badhkhola - Raniswanra - Nuwakot Naya Bato"],
+["Badhkhola-Raniswanra-Nuwakot Naya Bato"],
+["Abhiyan Path"],
+["Sumrekhola - Bhanjang Road"],
+["Thara Road"],
+["Kanchibazar - Lumdi Road"],
+["Kholaghar - Jhakrikhola Road"]
+],
+"nodes":[
+296195553,
+1351275075,
+2952135582,
+3421187274,
+14362286122,
+14362286157,
+14362286775
+],
+"corners":[
+[28.098388,83.874420,0,124.7,1,56.4],
+[28.109185,83.881256,2,124.5,1,12.1],
+[28.110119,83.891734,3,13,4,159.5],
+[28.098001,83.868653,5,59.1,1,79.9],
+[28.079778,83.842849,6,159.6,7,128.7],
+[28.076637,83.847122,8,148.3,6,164.9],
+[28.077659,83.850960,8,70.1,9,158.3]
+]}

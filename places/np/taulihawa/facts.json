@@ -1,0 +1,46 @@
+{
+  "w770357965": {
+    "name": "Agricultural Development Bank"
+  },
+  "w789810840": {
+    "name": "Buddha Padma School",
+    "height": 7.4
+  },
+  "w936684960": {
+    "name": "Buddha Jyoti Secondary School",
+    "use": "school"
+  },
+  "w939610954": {
+    "height": 4,
+    "use": "residential"
+  },
+  "w945739452": {
+    "height": 7.4,
+    "use": "residential"
+  },
+  "w949587556": {
+    "name": "Siddhartha Vidya Mandir",
+    "height": 14.2,
+    "use": "school"
+  },
+  "w949587557": {
+    "name": "Shiddhartha Vidya Manidr",
+    "height": 7.4,
+    "use": "school"
+  },
+  "w956567794": {
+    "height": 4,
+    "use": "residential"
+  },
+  "w956567795": {
+    "name": "Palm Hotel",
+    "use": "hotel"
+  },
+  "w1080496694": {
+    "use": "house"
+  },
+  "r19990298": {
+    "name": "Tilaurakot",
+    "wikidata": "Q30610827"
+  }
+}

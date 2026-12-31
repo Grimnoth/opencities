@@ -116,7 +116,7 @@ export function measuredPaths(center, ways) {
   for (const [id, { name }] of Object.entries(lines ?? {})) if (name && !ways.some((w) => w.type === "way" && w.id === +id)) ways.push({ type: "way", id: +id, tags: { highway: "footway", bridge: "yes", name } });
   if (lines) for (const way of ways) if (lines[way.id] && way.type === "way") {
     way.geometry = lines[way.id].map(([lat, lon]) => ({ lat, lon }));
-    way.tags = { ...way.tags, across: lines[way.id].width ?? 3 };
+    way.tags = { ...way.tags, across: lines[way.id].width ?? 3, ...(lines[way.id].model && { surfaceKind: "model" }) };
     delete way.nodes;
   }
 }
@@ -223,6 +223,8 @@ export const wholeGround = (center) => Boolean(cityAt(center)?.whole);
 export const needsCalm = (center) => Boolean(cityAt(center)?.calm);
 /** Whether a city's low ground is one even level, which is then drawn as sharply as a flat map. */
 export const isLevel = (center) => Boolean(cityAt(center)?.level);
+/** Whether a city stands in a lagoon, on islands with canals of their own. */
+export const inLagoon = (center) => Boolean(cityAt(center)?.lagoon);
 /** Whether streets for walking and cycling, and the bridges that carry them, are drawn. */
 export const drawsPaths = (center) => Boolean(cityAt(center)?.paths);
 /** Whether a coastal plain should stay flat so streets stay sharp instead of blurring across a wide terrain grid. */

@@ -1,0 +1,107 @@
+{
+  "id": "np/rajbiraj",
+  "name": "Rajbiraj",
+  "region": "Madhesh Province",
+  "country": "Nepal",
+  "names": {
+    "zh": {
+      "name": "拉杰比拉杰",
+      "region": "摩提舍省"
+    },
+    "ja": {
+      "name": "ラジビラージ",
+      "region": "マデシ州"
+    },
+    "hi": {
+      "name": "राजविराज नगरपालिका",
+      "region": "मधेश प्रदेश"
+    },
+    "ru": {
+      "name": "Раджбирадж",
+      "region": "Мадхеш"
+    },
+    "ne": {
+      "name": "राजविराज नगरपालिका",
+      "region": "मधेश प्रदेश"
+    }
+  },
+  "kind": "city",
+  "center": [
+    26.5396,
+    86.74855
+  ],
+  "reach": 3500,
+  "elevation": 86.2,
+  "population": 37738,
+  "populationSource": "https://www.openstreetmap.org/relation/10321399",
+  "qualifies": "Rajbiraj has about 37,738 people.",
+  "osm": "relation/10321399",
+  "wikidata": "Q2463109",
+  "style": "city",
+  "maintainers": [
+    "meravi"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 8672,
+    "drawn": 8672,
+    "recorded": 0,
+    "floors": 1,
+    "guessed": 8671,
+    "sections": 5,
+    "bridges": 2,
+    "trees": 6713,
+    "mappedTrees": 23
+  },
+  "relief": 21,
+  "built": "2026-12-31",
+  "added": "2026-12-31",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "view": {
+    "at": [
+      26.5396,
+      86.74855
+    ],
+    "facing": 35,
+    "distance": 600,
+    "rise": 0.35
+  },
+  "landmarks": [
+    {
+      "id": "w526713941",
+      "name": "Bishnupur Rural Municipality"
+    },
+    {
+      "id": "w526743963",
+      "name": "Rajbiraj Municipality"
+    },
+    {
+      "id": "w275630107",
+      "name": "CDO Office"
+    },
+    {
+      "id": "w275630108",
+      "name": "DAO Office"
+    },
+    {
+      "id": "w275630116",
+      "name": "District Forest Office"
+    }
+  ],
+  "private": [
+    "w275691160"
+  ]
+}

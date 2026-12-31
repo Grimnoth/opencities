@@ -31,6 +31,7 @@ import { TALL as TALL_GRASS } from "../garden-kinds.mjs";
 import { type Mosaic, type StairFile, stairsOf } from "./stairs.ts";
 import { type FenceFile, fenceline, readFences, yardOf } from "./fences.ts";
 import { type BoxFile, postboxesOf } from "./postboxes.ts";
+import { LAMPED, kindOf as lampKindOf } from "../lamp-kinds.mjs";
 import { junctionsNear } from "./boxes.ts";
 import { postsOf } from "./posts.ts";
 import { FLYING, heldFor, ON_FOOT, rushOf, gearOf } from "./rush.ts";
@@ -342,7 +343,10 @@ export async function explorer({ under, mappedSidewalks, cobbles, fineGround, fu
   const cars = city.readyClose();
   addTraveler(stage, avatar.group, avatar.jets, bubble.sprite, label.sprite);
   const marks = marksOf(id, left), raised = city.country ? undefined : deckPaint(stage, decks, city.skin, marks, { single: oneWayDecks && new Set(oneWayDecks), paths: deckPaths, ownLines });
-  const streets = streetsOf(stage, roads, green, city.ground, city.skin, city.country, pits, arms, city.closeUp.small, junctions, marks, new Set(oneWay ? oneWay.map((i) => roads[i]) : roads.filter(([w]) => w >= FOUR_LANES)), walks, Boolean(city.look.concrete), city.look.street), surface = { ...city.skin.uniforms, ...city.light }, posts = postsOf(stage, net, walls, surface, city.spots, city.dim, left, things.stand, city.country, junctions, city.look.street?.twinLamps);
+  const streets = streetsOf(stage, roads, green, city.ground, city.skin, city.country, pits, arms, city.closeUp.small, junctions, marks, new Set(oneWay ? oneWay.map((i) => roads[i]) : roads.filter(([w]) => w >= FOUR_LANES)), walks, Boolean(city.look.concrete), city.look.street), surface = { ...city.skin.uniforms, ...city.light }, posts = postsOf(stage, net, walls, surface, city.spots, city.dim, left, things.stand, city.country, junctions, city.look.street?.twinLamps, LAMPED[id] ? roadsOf(roads) : undefined);
+  // A place known for its lamps gets them once the street names arrive; until then, and if they
+  // never do, its lamps are generic. Only such a place asks for the names for this.
+  if (LAMPED[id]) void roadFacts().then((facts) => { if (facts && !closed()) posts.lampKinds((i) => lampKindOf(id, facts.road(i)?.name)); }).catch(() => {});
   const glints = glintsOf(stage, city.light, city.skin.uniforms.uSnow, city.scale, city.closeUp.small), signsLit = () => streets.signs(city.nightLights(), () => shops?.lights() ?? [], spot);
   /** The person's own car, as its headlights see it. */
   const own: Headlights = { x: 0, y: 0, z: 0, sin: 0, cos: 1, pitch: 0, long: 2.25 };

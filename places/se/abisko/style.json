@@ -1,0 +1,30 @@
+{
+  "about": "Falu red and brown timber and pale panels under dark metal roofs, among low mountain birches below bare fells.",
+  "walls": [
+    "#8a4438",
+    "#7a3d33",
+    "#8c6a50",
+    "#a98a66",
+    "#cfc6b4",
+    "#6f5a4a",
+    "#b9b2a4"
+  ],
+  "roofs": [
+    "#4f5356",
+    "#5c5f62",
+    "#6a4a42"
+  ],
+  "ground": "#8f8d76",
+  "road": "#77756f",
+  "green": "#66794a",
+  "tiles": [
+    "#4a4f52",
+    "#585c5e",
+    "#6e4a42"
+  ],
+  "wild": "#63754a",
+  "rock": "#857f76",
+  "glass": 0.15,
+  "clear": 40000,
+  "country": true
+}

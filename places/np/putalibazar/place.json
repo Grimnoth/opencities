@@ -1,0 +1,95 @@
+{
+  "id": "np/putalibazar",
+  "name": "Putalibazar",
+  "region": "Gandaki Province",
+  "country": "Nepal",
+  "names": {
+    "hi": {
+      "name": "पुतलीबजार",
+      "region": "गण्डकी प्रदेश"
+    },
+    "ne": {
+      "name": "पुतलीबजार",
+      "region": "गण्डकी प्रदेश"
+    }
+  },
+  "kind": "city",
+  "center": [
+    28.098,
+    83.87473
+  ],
+  "reach": 3200,
+  "population": 30704,
+  "populationSource": "https://www.openstreetmap.org/node/3957677257",
+  "qualifies": "Putalibazar has about 30,704 people.",
+  "osm": "node/3957677257",
+  "wikidata": "Q1748919",
+  "style": "nepal",
+  "maintainers": [
+    "meravi"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 3124,
+    "drawn": 3124,
+    "recorded": 0,
+    "floors": 8,
+    "guessed": 3116,
+    "sections": 2,
+    "bridges": 0,
+    "trees": 44538,
+    "mappedTrees": 0
+  },
+  "relief": 671,
+  "built": "2026-12-31",
+  "added": "2026-12-31",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "private": [
+    "w421810480",
+    "w481056264"
+  ],
+  "view": {
+    "at": [
+      28.098,
+      83.87473
+    ],
+    "facing": 35,
+    "distance": 600,
+    "rise": 0.35
+  },
+  "landmarks": [
+    {
+      "id": "w138059620",
+      "name": "City Hall Syangja"
+    },
+    {
+      "id": "w277981045",
+      "name": "District Health Office Syangja"
+    },
+    {
+      "id": "w277988017",
+      "name": "District Development Committee Syangja"
+    },
+    {
+      "id": "w277988575",
+      "name": "Putalibazar Municipality Syangja"
+    },
+    {
+      "id": "w277983981",
+      "name": "District Health Office Syangja Store"
+    }
+  ]
+}
