@@ -1,0 +1,24 @@
+{
+ "id": "w186424546",
+ "name": "420 Queen Street",
+ "by": "jernejk",
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/186424546"
+ ],
+ "notes": "The outline and height follow the map. The colour and the kind of windows are estimated from street photos.",
+ "sections": [
+  {
+   "outline": [
+    [-27.4649127, 153.0305035],
+    [-27.465254, 153.0300681],
+    [-27.4653079, 153.0300631],
+    [-27.4655325, 153.0302757],
+    [-27.4651552, 153.0307364]
+   ],
+   "top": 27,
+   "wall": "#8d9294",
+   "roofColor": "#a5a6a2",
+   "windows": "bands"
+  }
+ ]
+}

@@ -3,7 +3,7 @@
 // It also finds the gardens, orchards and wild slopes that nobody has drawn on the map, which would otherwise look like bare ground.
 // ESA WorldCover, a map of the whole world made from the same satellites, tells farmland from trees.
 import sharp from "sharp";
-import { area, insideOf, METERS } from "./geo.mjs";
+import { area, insideOf, METERS, simplify } from "./geo.mjs";
 import { getBytes } from "./net.mjs";
 
 const SIZE = 1024;
@@ -24,7 +24,7 @@ export function greenFrom(photo, size, channels, half) {
 }
 
 /** Whether a tree stands at a spot. `share` is how close trees are next to those in a park. */
-export const treesFrom = (green) => (q, share = 1) => chance(q) < Math.min(1, Math.max(0, (green(...q) - BARE) / (LEAFY - BARE))) * share;
+export const treesFrom = (green, [bare, leafy] = [BARE, LEAFY]) => (q, share = 1) => chance(q) < Math.min(1, Math.max(0, (green(...q) - bare) / (leafy - bare))) * share;
 
 /** Farmland cut into typical plots with a low bank between them, as `[shade, ...corners]`. The shade is how green the satellite saw the plot: 0 is bare soil, 1 young or thin, 2 lush. Where one plot ends and the next begins is a guess. The last argument is a plot's length and width, in half meters. */
 export function plotsFrom(green, farmed, half, [LONG, WIDE] = [90, 44]) {
@@ -40,8 +40,8 @@ export function plotsFrom(green, farmed, half, [LONG, WIDE] = [90, 44]) {
   return plots;
 }
 
-/** Outlines of the green ground, in half meters from the center. They are cut into squares of `TILE` cells of 20 m, usually 100 m, so none needs a hole for the houses in it. */
-export function fieldsFrom(green, half, TILE = 5) {
+/** Outlines of the green ground, in half meters from the center. They are cut into squares of `TILE` cells of 20 m, usually 100 m, so none needs a hole for the houses in it. With `stray`, an outline may run that many meters beside the true one, which saves many corners. */
+export function fieldsFrom(green, half, TILE = 5, stray = 0) {
   const CELL = 40, n = Math.floor((half * 2) / CELL), known = new Map(), rings = [];
   // The mean of nine spots, so one garden tree doesn't make a field.
   const at = (i, j) => {
@@ -72,7 +72,9 @@ export function fieldsFrom(green, half, TILE = 5) {
       for (let k = first; edges.has(k); ) { const next = edges.get(k), p = next.pop(); if (!next.length) edges.delete(k); ring.push(p); k = key(p); if (k === first) break; }
       const straight = ring.filter((p, k) => { const a = ring[(k + ring.length - 1) % ring.length], b = ring[(k + 1) % ring.length]; return (p[0] - a[0]) * (b[1] - p[1]) !== (p[1] - a[1]) * (b[0] - p[0]); });
       // A ring that runs the other way is a gap for houses, which stand on top anyway.
-      if (straight.length > 2 && area(straight) > 300) rings.push(straight);
+      if (straight.length < 3 || area(straight) <= 300) continue;
+      const plain = stray ? simplify(straight, stray * 2) : straight;
+      rings.push(plain.length > 2 && area(plain) > 0 ? plain : straight);
     }
   }
   return rings;
@@ -104,8 +106,8 @@ export const offPlazas = (outlines, guess) => {
 /** The trees outside parks, by the same guess: none on farmland, or on water with `dry`, and few where WorldCover sees no trees. `kind` says what it sees at a spot. */
 export const wildFrom = (tree, kind, dry) => (q) => { const seen = kind(...q); return seen !== FARMED && !(dry && seen === WATER) && tree(q, seen === TREES ? 1 : 0.3); };
 
-/** Reads one clear day of Sentinel-2 and the land cover, as kept by Microsoft's Planetary Computer. `day` and `cover` are their names there. `day` can be a list too, for a city where two of the satellite's own squares meet: name the same day in both. `cover` can be a list, for a city where two squares of WorldCover meet. `mapped` is an outline of [lat, lon] corners where the map already draws every lawn and path, so the satellite adds no green ground there. `lawns` are outlines of [lat, lon] corners of lawns that nobody has drawn yet. `open` are outlines of [lat, lon] corners where the map already has every tree, such as a plaza, so none is guessed there. `dry` keeps wild trees off what WorldCover calls water, for a coast where the shadow of a cloud on the sea looks green. */
-export async function greeneryFor([lat0, lon0], half, { day, cover, groves, mapped, lawns = [], open = [], dry, plot, tile }) {
+/** Reads one clear day of Sentinel-2 and the land cover, as kept by Microsoft's Planetary Computer. `day` and `cover` are their names there. `day` can be a list too, for a city where two of the satellite's own squares meet: name the same day in both. `cover` can be a list, for a city where two squares of WorldCover meet. `mapped` is an outline of [lat, lon] corners where the map already draws every lawn and path, so the satellite adds no green ground there. `lawns` are outlines of [lat, lon] corners of lawns that nobody has drawn yet. `open` are outlines of [lat, lon] corners where the map already has every tree, such as a plaza, so none is guessed there. `dry` keeps wild trees off what WorldCover calls water, for a coast where the shadow of a cloud on the sea looks green. `everywhere` plants gardens and streets too, for a leafy city in a dry season, when only the trees are green. `range` is the greenness where trees begin and where they stand as close as they can, for a day when the leaves are duller than usual. `stray` is how many meters the edge of the green ground may move to save corners, for a wide leafy map that takes too long to open. `cleared` are outlines of [lat, lon] corners where no wood of the map grows either, such as the view from a lookout. */
+export async function greeneryFor([lat0, lon0], half, { day, cover, groves, mapped, lawns = [], open = [], cleared = [], dry, plot, tile, stray, everywhere, range }) {
   const kx = METERS * Math.cos((lat0 * Math.PI) / 180), spot = ([lat, lon]) => [(lon - lon0) * kx * 2, (lat - lat0) * METERS * 2], box = [lon0 - half / kx, lat0 - half / METERS, lon0 + half / kx, lat0 + half / METERS];
   const read = async (ask, channels) => {
     const { data, info } = await sharp(await getBytes(`https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/${box.map((v) => v.toFixed(6)).join(",")}/${SIZE}x${SIZE}.png?${new URLSearchParams(ask)}`, { timeout: 60_000 })).raw().toBuffer({ resolveWithObject: true });
@@ -118,14 +120,16 @@ export async function greeneryFor([lat0, lon0], half, { day, cover, groves, mapp
     ...[cover].flat().map((item) => read([["collection", "esa-worldcover"], ["item", item], ["assets", "map"], ["rescale", "0,255"], ["resampling", "nearest"]], 1)),
   ]);
   const [photo, layers] = dayFrom(pictures.slice(0, days.length), SIZE * SIZE), squares = pictures.slice(days.length);
-  const green = greenFrom(photo, SIZE, layers, half), tree = offPlazas(open.map((r) => r.map(spot)), treesFrom(green)), land = coverFrom(squares);
+  const green = greenFrom(photo, SIZE, layers, half), tree = offPlazas([...open, ...cleared].map((r) => r.map(spot)), treesFrom(green, range)), land = coverFrom(squares);
   const kind = (x, y) => { const c = Math.floor(((x / 2 + half) / (2 * half)) * SIZE), r = Math.floor(((half - y / 2) / (2 * half)) * SIZE); return c < 0 || r < 0 || c >= SIZE || r >= SIZE ? 0 : land(r * SIZE + c); };
   const farmed = (x, y) => kind(x, y) === FARMED, holds = mapped && insideOf(mapped.map(spot));
   return Object.assign(tree, {
+    ...(everywhere && { everywhere }),
+    ...(cleared.length && { grows: offPlazas(cleared.map((r) => r.map(spot)), () => true) }),
     ...(groves && { thins: thinsAround(groves.map(([lat, lon, r]) => [(lon - lon0) * kx * 2, (lat - lat0) * METERS * 2, r * 2])) }),
     // Outside parks, a green spot may also be a crop or a lawn.
     wild: wildFrom(tree, kind, dry),
-    fields: [...lawns.map((r) => r.map((q) => spot(q).map(Math.round))), ...fieldsFrom((x, y) => (holds?.([x, y]) ? -1 : farmed(x, y) ? 0.8 : green(x, y)), half, tile)],
+    fields: [...lawns.map((r) => r.map((q) => spot(q).map(Math.round))), ...fieldsFrom((x, y) => (holds?.([x, y]) ? -1 : farmed(x, y) ? 0.8 : green(x, y)), half, tile, stray)],
     plots: plotsFrom(green, farmed, half, plot),
   });
 }

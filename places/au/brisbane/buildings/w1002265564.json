@@ -1,0 +1,17 @@
+{
+  "id": "w1002265564",
+  "name": "Boggo Road Gaol parade ground shelter",
+  "by": "jernejk",
+  "notes": "The shelter is on the mapped roof. The column spacing, height and colour are estimated from the register photos.",
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/1002265564",
+    "https://qhr.detsi.qld.gov.au/asset/?slug=qld-601033-boggo-road-ga-b32c82"
+  ],
+  "sections": [
+    {"outline":[[-27.4952281,153.028609],[-27.4952285,153.0286118],[-27.4952261,153.0286123],[-27.4952256,153.0286095]],"top":3.29,"wall":"#586267","windows":"none","roofColor":"#586267"},
+    {"outline":[[-27.4951856,153.028618],[-27.4951861,153.0286208],[-27.4951836,153.0286213],[-27.4951831,153.0286185]],"top":3.29,"wall":"#586267","windows":"none","roofColor":"#586267"},
+    {"outline":[[-27.4952348,153.0286494],[-27.4952352,153.0286522],[-27.4952328,153.0286527],[-27.4952323,153.0286499]],"top":3.29,"wall":"#586267","windows":"none","roofColor":"#586267"},
+    {"outline":[[-27.4951923,153.0286584],[-27.4951928,153.0286612],[-27.4951903,153.0286617],[-27.4951898,153.0286589]],"top":3.29,"wall":"#586267","windows":"none","roofColor":"#586267"},
+    {"outline":[[-27.495232,153.0286036],[-27.4952408,153.0286562],[-27.4951868,153.0286676],[-27.4951781,153.0286149]],"base":3.15,"top":4.63,"wall":"#c39b74","windows":"none","roofColor":"#c39b74","roof":"pointed","roofHeight":1.36}
+  ]
+}

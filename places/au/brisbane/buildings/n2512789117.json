@@ -1,0 +1,20 @@
+{
+ "id": "n2512789117",
+ "name": "The Wheel of Brisbane",
+ "by": "jernejk",
+ "facts": {
+  "height": {
+   "value": 60,
+   "source": "https://thewheelofbrisbane.com.au/visitors-information/",
+   "checked": "2026-12-31"
+  }
+ },
+ "shapeSources": [
+  "https://www.openstreetmap.org/node/2512789117",
+  "https://thewheelofbrisbane.com.au/visitors-information/",
+  "https://www.openstreetmap.org/way/1457041360",
+  "https://commons.wikimedia.org/wiki/File:Wheel_of_Brisbane,_June_2019,_01.jpg",
+  "https://commons.wikimedia.org/wiki/File:The_Wheel_of_Brisbane_at_night,_2026.jpg"
+ ],
+ "notes": "The operator gives a height of 60 m and 42 gondolas. This is a plain wheel with its direction estimated from the boarding shelter and its supports, cabins and lighting estimated from photos."
+}

@@ -1,0 +1,12 @@
+{
+ "id": "w140806846",
+ "name": "123 Albert Street",
+ "by": "jernejk",
+ "facts": {
+  "height": {
+   "value": 127,
+   "source": "https://www.skyscrapercenter.com/building/123-albert-street/13306",
+   "checked": "2026-12-31"
+  }
+ }
+}

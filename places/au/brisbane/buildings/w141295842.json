@@ -1,0 +1,142 @@
+{
+ "id": "w141295842",
+ "name": "State Law Building",
+ "by": "jernejk",
+ "facts": {
+  "height": {
+   "value": 128,
+   "source": "https://www.skyscrapercenter.com/building/state-law-building/4622",
+   "checked": "2026-12-31"
+  }
+ },
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/141295842",
+  "https://commons.wikimedia.org/wiki/File:275_George_Street,_300_George_Street,_The_One,_W_Brisbane,_2024.jpg",
+  "https://commons.wikimedia.org/wiki/File:Brisbane_CBD_seen_from_Kurilpa_Bridge,_2025.jpg"
+ ],
+ "notes": "The published building height excludes the two small masts, mapped up to 133 m. The crown and colours are estimated from photos.",
+ "sections": [
+  {
+   "outline": [
+    [-27.4692605, 153.0220748],
+    [-27.4690629, 153.0223279],
+    [-27.4687754, 153.0220444],
+    [-27.4689731, 153.0217913]
+   ],
+   "top": 104,
+   "wall": "#667383",
+   "roofColor": "#667383",
+   "windows": "bands"
+  },
+  {
+   "outline": [
+    [-27.4692658, 153.0220744],
+    [-27.4690632, 153.0223339],
+    [-27.4687701, 153.0220448],
+    [-27.4689727, 153.0217853]
+   ],
+   "base": 29.7,
+   "top": 31,
+   "wall": "#858b8f",
+   "roofColor": "#858b8f",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [-27.4692658, 153.0220744],
+    [-27.4690632, 153.0223339],
+    [-27.4687701, 153.0220448],
+    [-27.4689727, 153.0217853]
+   ],
+   "base": 70.7,
+   "top": 72,
+   "wall": "#858b8f",
+   "roofColor": "#858b8f",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [-27.4692658, 153.0220744],
+    [-27.4690632, 153.0223339],
+    [-27.4687701, 153.0220448],
+    [-27.4689727, 153.0217853]
+   ],
+   "base": 102.8,
+   "top": 104.1,
+   "wall": "#858b8f",
+   "roofColor": "#858b8f",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [-27.469212, 153.0220718],
+    [-27.4690539, 153.0222743],
+    [-27.4688239, 153.0220475],
+    [-27.468982, 153.021845]
+   ],
+   "base": 104,
+   "top": 117,
+   "wall": "#71808a",
+   "roofColor": "#71808a",
+   "windows": "glass"
+  },
+  {
+   "outline": [
+    [-27.4692163, 153.0220494],
+    [-27.4691662, 153.0221143],
+    [-27.4689493, 153.0219018],
+    [-27.4689994, 153.0218368]
+   ],
+   "base": 104,
+   "top": 128,
+   "wall": "#69757e",
+   "roofColor": "#57626b",
+   "windows": "bands",
+   "roof": "slope",
+   "roofHeight": 11,
+   "slopeToward": 49
+  },
+  {
+   "outline": [
+    [-27.4690867, 153.0222175],
+    [-27.4690366, 153.0222824],
+    [-27.4688196, 153.0220699],
+    [-27.4688697, 153.0220049]
+   ],
+   "base": 104,
+   "top": 128,
+   "wall": "#69757e",
+   "roofColor": "#57626b",
+   "windows": "bands",
+   "roof": "slope",
+   "roofHeight": 11,
+   "slopeToward": 229
+  },
+  {
+   "outline": [
+    [-27.4690539, 153.0219989],
+    [-27.4690629, 153.0220141],
+    [-27.4690539, 153.0220292],
+    [-27.4690404, 153.0220141]
+   ],
+   "base": 117,
+   "top": 133,
+   "wall": "#bac5c8",
+   "roofColor": "#bac5c8",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [-27.4689865, 153.02209],
+    [-27.469, 153.0221001],
+    [-27.4689865, 153.0221153],
+    [-27.4689775, 153.0221052]
+   ],
+   "base": 117,
+   "top": 133,
+   "wall": "#bac5c8",
+   "roofColor": "#bac5c8",
+   "windows": "none"
+  }
+ ]
+}

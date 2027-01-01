@@ -1,0 +1,42 @@
+{
+  "id": "merivale-bridge",
+  "name": "Merivale Bridge",
+  "by": "jernejk",
+  "type": "arch",
+  "color": "#b4c7ce",
+  "deck": 14.4,
+  "width": 12,
+  "towerColor": "#cdc5b8",
+  "towerWidth": 12,
+  "legThickness": 1.4,
+  "arch": {
+    "top": 35,
+    "foot": 12.7,
+    "thick": 1.9,
+    "endThick": 1.9,
+    "apart": 12,
+    "panels": 14
+  },
+  "ends": [
+    [-27.4687934, 153.012821],
+    [-27.4698803, 153.0133778]
+  ],
+  "towers": [
+    {
+      "at": [-27.4687934, 153.012821],
+      "top": 14.65
+    },
+    {
+      "at": [-27.4698803, 153.0133778],
+      "top": 14.65
+    }
+  ],
+  "shapeSources": [
+    "https://www.openstreetmap.org/relation/13737718",
+    "https://www.openstreetmap.org/way/23631939",
+    "https://www.openstreetmap.org/way/23631940",
+    "https://www.engineersaustralia.org.au/sites/default/files/resource-files/2017-01/ehq_heritage_walk_booklet_2015.compressed_0.pdf#page=23",
+    "https://commons.wikimedia.org/wiki/File:BNE-MerivaleBridge.jpg"
+  ],
+  "notes": "The 133 m arch span follows the two rail tracks. Its rise, inward lean and cable pattern are estimated from the photo."
+}

@@ -1,0 +1,112 @@
+{
+ "id": "w33434768",
+ "name": "Naval Stores",
+ "by": "jernejk",
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/33434768",
+  "https://www.data.qld.gov.au/dataset/the-queensland-heritage-register",
+  "https://www.openstreetmap.org/way/50544652",
+  "https://commons.wikimedia.org/wiki/File:Naval_Stores_(former)_(2015).jpg",
+  "https://commons.wikimedia.org/wiki/File:St_Mary%27s_Anglican_Church_and_Naval_Stores_Building_Kangaroo_Point_from_Brisbane_City_Botanic_Gardens_Alice_St_Brisbane_P1080656.jpg"
+ ],
+ "notes": "The plan follows OpenStreetMap. The height and colors of the walls and twin roofs are estimated from photos.",
+ "sections": [
+  {
+   "outline": [
+    [-27.4746922, 153.0345577],
+    [-27.4744387, 153.0345782],
+    [-27.4744337, 153.0345],
+    [-27.4746873, 153.0344796]
+   ],
+   "top": 9.2,
+   "wall": "#e7ddc6",
+   "roofColor": "#d9ddd9",
+   "windows": "separate",
+   "roof": "gable",
+   "roofHeight": 2.09
+  },
+  {
+   "outline": [
+    [-27.4746873, 153.03448],
+    [-27.4744337, 153.0345004],
+    [-27.4744288, 153.0344223],
+    [-27.4746823, 153.0344018]
+   ],
+   "top": 9.2,
+   "wall": "#e7ddc6",
+   "roofColor": "#d9ddd9",
+   "windows": "separate",
+   "roof": "gable",
+   "roofHeight": 2.09
+  },
+  {
+   "outline": [
+    [-27.4746848, 153.0344044],
+    [-27.4744267, 153.0344252],
+    [-27.4744263, 153.0344196],
+    [-27.4746844, 153.0343988]
+   ],
+   "base": 6.9,
+   "top": 7.24,
+   "wall": "#e4dfce",
+   "roofColor": "#d9ddd9",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [-27.4745226, 153.0344179],
+    [-27.4744733, 153.0344219],
+    [-27.4744726, 153.0344098],
+    [-27.4745218, 153.0344058]
+   ],
+   "base": 6.72,
+   "top": 8,
+   "wall": "#e4dfce",
+   "roofColor": "#d9ddd9",
+   "windows": "none",
+   "roof": "gable",
+   "roofHeight": 1.07,
+   "ridge": "short"
+  },
+  {
+   "outline": [
+    [-27.4746722, 153.0344049],
+    [-27.4746202, 153.0344091],
+    [-27.4746197, 153.0344005],
+    [-27.4746716, 153.0343963]
+   ],
+   "top": 4.1,
+   "wall": "#c4af85",
+   "roofColor": "#d9ddd9",
+   "windows": "separate",
+   "roof": "gable",
+   "roofHeight": 0.96
+  },
+  {
+   "outline": [
+    [-27.4746336, 153.0344496],
+    [-27.4746276, 153.0344501],
+    [-27.4746271, 153.034443],
+    [-27.4746331, 153.0344425]
+   ],
+   "base": 8.8,
+   "top": 9.9,
+   "wall": "#d9ddd9",
+   "roofColor": "#d9ddd9",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [-27.4744768, 153.0344622],
+    [-27.4744708, 153.0344627],
+    [-27.4744703, 153.0344556],
+    [-27.4744763, 153.0344552]
+   ],
+   "base": 8.8,
+   "top": 9.9,
+   "wall": "#d9ddd9",
+   "roofColor": "#d9ddd9",
+   "windows": "none"
+  }
+ ]
+}

@@ -180,6 +180,8 @@ export const lighterBlocks = (center) => cityAt(center)?.lighter;
 
 /** How many mapped trees are drawn, where that is more than usual. */
 export const mostTreesIn = (center) => cityAt(center)?.mostTrees;
+/** The same for the trees that a photo or a satellite adds. */
+export const mostCanopyIn = (center) => cityAt(center)?.mostCanopy;
 
 /** Whether a city's list of trees holds every tree there is, so none are made up for its parks and woods. */
 export const everyTreeIn = (center) => Boolean(cityAt(center)?.trees?.every);
@@ -335,7 +337,7 @@ export async function addRecords(buildings, center, box, country, say, drawn = [
     // Where the map draws a whole block as one building, a city may know the houses in it.
     const split = await city.split?.(buildings, center, box, say);
     const extra = { sections: city.sections?.(pieces, buildings, drawn) ?? [], houses: city.houses?.(pieces, buildings.filter((b) => !isUndrawn(b.tags)).map(lineOf).filter((l) => l.length > 3), { center, ground }) ?? [] };
-    return added || split?.houses || extra.houses.length ? { added, source: city.source, ...(split?.source && { also: [split.source] }), ...extra, differ: differ.sort((a, b) => b[0] - a[0]).map(([, d]) => d) } : null;
+    return added || split?.houses || extra.houses.length ? { added, source: city.source, ...((split?.source || city.also) && { also: [...(split?.source ? [split.source] : []), ...(city.also ?? [])] }), ...extra, differ: differ.sort((a, b) => b[0] - a[0]).map(([, d]) => d) } : null;
   }
   if (!city.read) return null;
   // Numbers ending in 000000 stand for "not known" and are shared by many buildings.

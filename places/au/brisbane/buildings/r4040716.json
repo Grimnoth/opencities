@@ -1,0 +1,15 @@
+{
+  "id": "r4040716",
+  "name": "Michie Building",
+  "by": "jernejk",
+  "notes": "The walls and covered walks follow OpenStreetMap. The heights, stone colours and spacing of the columns are estimated from register photographs.",
+  "shapeSources": [
+    "https://www.openstreetmap.org/relation/4040716",
+    "https://qhr.detsi.qld.gov.au/asset/?slug=qld-601025-university-of-542614"
+  ],
+  "sections": [
+    {"outline":[[-27.497583,153.0117478],[-27.4975667,153.0118096],[-27.4971616,153.0116744],[-27.4971778,153.0116125]],"top":11.05,"wall":"#d7bc98","windows":"separate","roofColor":"#d7bc98"},
+    {"outline":[[-27.4975846,153.0117468],[-27.4975676,153.0118114],[-27.49716,153.0116753],[-27.497177,153.0116108]],"base":11.05,"top":12.39,"wall":"#ceac85","windows":"none","roofColor":"#8b969b"},
+    {"outline":[[-27.497351,153.0117137],[-27.4973272,153.0118041],[-27.4972305,153.0117718],[-27.4972543,153.0116814]],"top":29.99,"wall":"#ceac85","windows":"none","roofColor":"#ceac85"}
+  ]
+}

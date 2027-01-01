@@ -1,0 +1,44 @@
+{
+ "id": "w140793981",
+ "name": "River Quarter",
+ "by": "jernejk",
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/140793981"
+ ],
+ "notes": "The footprint and height follow OpenStreetMap. The roof, colours and spacing of the windows are estimates from photos.",
+ "sections": [
+  {
+   "outline": [
+    [-27.4715018, 153.0294657],
+    [-27.4715198, 153.029486],
+    [-27.471367, 153.0296733],
+    [-27.4713491, 153.029653],
+    [-27.4713356, 153.0296682],
+    [-27.4712682, 153.0295973],
+    [-27.4712862, 153.029567],
+    [-27.4712593, 153.0295366],
+    [-27.471367, 153.029405],
+    [-27.4713895, 153.0294303],
+    [-27.4714344, 153.0293695],
+    [-27.4715108, 153.0294505]
+   ],
+   "top": 70.6,
+   "wall": "#e4ceb5",
+   "roofColor": "#d7c9b3",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [-27.4714759, 153.0295006],
+    [-27.4713722, 153.0296351],
+    [-27.4713085, 153.0295726],
+    [-27.4714122, 153.0294381]
+   ],
+   "base": 70.6,
+   "top": 73,
+   "wall": "#dfd3bd",
+   "roofColor": "#dfd3bd",
+   "windows": "none"
+  }
+ ]
+}

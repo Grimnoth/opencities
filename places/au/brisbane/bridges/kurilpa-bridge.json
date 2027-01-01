@@ -1,0 +1,47 @@
+{
+  "id": "kurilpa-bridge",
+  "name": "Kurilpa Bridge",
+  "by": "jernejk",
+  "type": "stayed",
+  "deck": 20,
+  "width": 7.3,
+  "color": "#cdd5d5",
+  "towerColor": "#eceae4",
+  "crossbars": [
+    24
+  ],
+  "towerWidth": 8,
+  "legThickness": 0.39,
+  "stays": 4,
+  "cableThickness": 0.12,
+  "towers": [
+    {
+      "at": [-27.4695614, 153.0175795],
+      "top": 48
+    },
+    {
+      "at": [-27.4694357, 153.0179845],
+      "top": 38
+    },
+    {
+      "at": [-27.4693144, 153.0183895],
+      "top": 40
+    },
+    {
+      "at": [-27.4691842, 153.0188046],
+      "top": 48
+    }
+  ],
+  "ends": [
+    [-27.4697366, 153.0170125],
+    [-27.4690494, 153.0192501]
+  ],
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/507447690",
+    "https://www.openstreetmap.org/way/47346485",
+    "https://www.arup.com/globalassets/downloads/arup-journal/the-arup-journal-2011-issue-1.pdf#page=69",
+    "https://commons.wikimedia.org/wiki/File:KurilpaBridge1.JPG",
+    "https://commons.wikimedia.org/wiki/File:Brisbane%27s_Kurilpa_Bridge,_the_day_before_it_opened._(4044806684).jpg"
+  ],
+  "notes": "The spans and clear width come from the engineers. The heights, angles of the masts and arrangement of the cables are estimated from photos. It is kept to plain bars, because the design may still be protected."
+}

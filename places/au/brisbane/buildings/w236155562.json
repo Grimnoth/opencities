@@ -1,0 +1,31 @@
+{
+ "id": "w236155562",
+ "name": "Skyline podium",
+ "by": "jernejk",
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/236155562",
+  "https://www.openstreetmap.org/way/236155564",
+  "https://commons.wikimedia.org/wiki/File:Soleil_Brisbane,_Queensland,_2020,_01.jpg"
+ ],
+ "notes": "Only the mapped podium is drawn here. The tower has its own outline at the same address and the colours are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [-27.4629409, 153.0327309],
+    [-27.4627567, 153.0331612],
+    [-27.4626534, 153.033389],
+    [-27.4624558, 153.0329486],
+    [-27.4625681, 153.0328726],
+    [-27.4625322, 153.0328018],
+    [-27.4625816, 153.0327613],
+    [-27.462613, 153.0328068],
+    [-27.4626265, 153.0327309],
+    [-27.4628106, 153.0325233]
+   ],
+   "top": 10.5,
+   "wall": "#b8aea1",
+   "roofColor": "#838c77",
+   "windows": "bands"
+  }
+ ]
+}
