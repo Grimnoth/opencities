@@ -1,0 +1,10 @@
+{
+  "about": "Whitewashed, cream and faded yellow plaster and bare blocks, with rusty and gray metal roofs on green hills above the sea.",
+  "walls": ["#e8dfc8", "#dccfae", "#efeadf", "#cdbfa4", "#e0c98f", "#bab1a0", "#cfa98c"],
+  "roofs": ["#a1715a", "#8f908d", "#aba599", "#845f50"],
+  "ground": "#a89c74",
+  "road": "#68676a",
+  "green": "#68864a",
+  "tiles": ["#9c5c44", "#8b4d3e", "#637f8d", "#7a807b"],
+  "glass": 0.3
+}
