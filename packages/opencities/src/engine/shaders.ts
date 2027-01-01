@@ -1961,6 +1961,9 @@ export const streetFragment = /* glsl */ `
   ${photo}
   ${sunlight}
   uniform float uWalk; uniform float uStorm; uniform vec2 uSett; uniform vec3 uSettDark; uniform vec3 uSettLight;
+  #ifdef LOCAL_PAVING
+  uniform sampler2D uAggregate;
+  #endif
   // How this place paints its streets, from road-marks.ts. The first of two is at traffic lights, or on two-lane streets.
   uniform vec3 uBars[2]; uniform vec3 uEdges[2]; uniform vec4 uCentre[2]; uniform vec2 uLane; uniform float uLeft; uniform vec3 uGold;
   varying vec3 vMark;
@@ -2085,7 +2088,18 @@ export const streetFragment = /* glsl */ `
     } else {
       float gutter = half_-off;
       float track = abs(abs(off-half_*0.5)-0.86);
+      #ifdef LOCAL_PAVING
+      // World-space, mipmapped aggregate and broad wear; keep native markings and drainage.
+      float chips = texture2D(uAggregate,vPos.xz/5.12).r-.5;
+      float mottling = texture2D(uAggregate,mat2(.8,.6,-.6,.8)*vPos.xz/86.0).r-.5;
+      float clear = smoothstep(.4,3.5,free);
+      float rubber = (1.0-smoothstep(.13,.47,track))*clear;
+      float dust = (1.0-smoothstep(.04,.64,gutter))*clear;
+      c = mix(vec3(.265,.271,.278),vec3(.47,.435,.38),dust*.62);
+      c *= 1.0 + .43*chips + .15*mottling + .12*(soft(vPos.xz*.11)-.5) - .115*rubber;
+      #else
       c = vec3(0.192,0.215,0.25)*(1.0+0.34*grain+0.19*smoothstep(0.06,0.57,track)*close);
+      #endif
       float drain = within(gutter,0.04,0.44)*within(mod(along,16.0),0.1,0.91)*close;
       float slot = within(fract(along*11.0),0.1,0.69);
       c *= 1.0-drain*(.16+.45*slot)*step(6.0,free);
