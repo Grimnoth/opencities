@@ -270,7 +270,7 @@ async function create(query) {
   say(`Built ${folder}: ${counts.drawn} buildings (${counts.recorded} with a recorded height, ${counts.floors} from their floors, ${counts.guessed} estimated)${counts.blocks ? `, ${counts.joined} small houses joined into ${counts.blocks} blocks` : ""}, ${counts.trees} trees, ${Math.round(relief)} m from low to high ground.`);
   // The streets are still here from reading the map, so nothing is asked twice.
   await (await import("../src/builder/layers.mjs")).layersOfNew(folder, say, { extract: values.extract, ways: map.ground });
-  if (!old?.landmarks) say(`Next, list its top five landmarks for the tour, as "landmarks" in ${folder}/place.json. AGENTS.md says how, under "List its five landmarks".`);
+  if (!old?.landmarks) say(`Next, list its top five landmarks for the tour, or fewer if it has fewer, as "landmarks" in ${folder}/place.json. AGENTS.md says how, under "List its landmarks".`);
   if (hung.length) say(`Drew the towers and cables of ${hung.map((b) => b.name || b.id).join(", ")}. Heights that the map doesn't have are estimated, so check them, and correct one by writing it in ${folder}/bridges.`);
   if (unhung.length) say(`These bridges hang from cables, but the map doesn't say where their towers stand, so they are still plain roads: ${unhung.map(([bridge, name]) => name || bridge).join(", ")}. Describe the well-known ones in ${folder}/bridges, then run: npm run bridges -- ${folder}`);
   say("See it with: npm run dev");

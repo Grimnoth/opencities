@@ -263,7 +263,7 @@ export function Home({ places: all, id, page, building, touring, onGo }: { place
     if (aimNow.current === got.stop) setAim(null);
     if (!got.fresh && !got.stamped) return;
     const box = document.body.getBoundingClientRect(), [x, y] = [box.width / 2, box.height * 0.4], stop = at.landmarks!.find((s) => s.id === got.stop)!;
-    const count = seenOf(got.progress, at.id, at.landmarks).length, half = got.fresh && count === 3;
+    const count = seenOf(got.progress, at.id, at.landmarks).length, half = got.fresh && count === 3 && at.landmarks!.length === 5;
     setBurst((was) => ({ n: (was?.n ?? 0) + 1, x, y, more: half }));
     setCheer({ text: got.fresh ? t("tour.checked", { name: landmarkIn(stop, language) }) : t("tour.flew"), half, next: on || nextOf(got.progress, at.id, at.landmarks!, stop.id) });
     if (!begun) track("tour started", { place: at.id });
@@ -575,7 +575,7 @@ export function Home({ places: all, id, page, building, touring, onGo }: { place
       </div>
       <Spot show={pointing} target={roam} onSkip={() => setGuide(null)} onAway={() => setGuide("wait")} />
       {burst && <Confetti burst={burst} />}
-      {party && <Celebrate place={places.find((p) => p.id === party.id) ?? place} party={party.fresh} onClose={() => setParty(null)} onExplore={() => { setParty(null); show("explore"); }} />}
+      {party && <Celebrate place={places.find((p) => p.id === party.id) ?? place} stops={tour.id === party.id ? tour.stops?.length : undefined} party={party.fresh} onClose={() => setParty(null)} onExplore={() => { setParty(null); show("explore"); }} />}
       {exploring && <Explore places={places} current={place} here={here} onFind={visit} onPick={go} onNear={near} onAdd={add} onClose={close} />}
     </div>
   );

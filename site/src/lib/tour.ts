@@ -10,6 +10,9 @@ export const stopOf = <S extends Stop>(stops: S[] | undefined, id: string) => st
 /** Whether a place's stamp is earned, also while someone takes its tour again. */
 export const earned = (p: Progress, place: string, stops: Stop[]) => Boolean(p[place]?.done) || (stops.length > 0 && seenOf(p, place, stops).length === stops.length);
 export const seenOf = (p: Progress, place: string, stops: Stop[] = []) => stops.filter((s) => p[place]?.seen[s.id]).map((s) => s.id);
+/** Most tours have five stops, and their words say so. A small place has fewer, and these words fit any number. */
+const ANY = { "tour.intro": "tour.any.intro", "tour.done": "tour.any.done", "tour.told": "tour.any.told", "tour.dare": "tour.any.dare", "tour.five": "tour", "tour.see.long": "tour" } as const;
+export const saying = (key: keyof typeof ANY, stops = 5) => (stops === 5 ? key : ANY[key]);
 /** What a landmark is called in a language, or as it is on the map. */
 export const landmarkIn = (l: Landmark, language: string) => l.names?.[language] ?? l.name;
 /** The first stop still to see, going on from the one just visited. */

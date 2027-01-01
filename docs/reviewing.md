@@ -241,7 +241,7 @@ They are, in this order: openness, working and breaking nothing, speed, staying 
 - [ ] Each height sounds plausible and has a source. Open one only when a number looks plainly wrong, such as a church as tall as a skyscraper
 - [ ] No facts are filled in ahead of time, as "What a building's page says" in [AGENTS.md](../AGENTS.md) explains. `npm run check` finds them
 - [ ] **Simplicity:** the change doesn't overwhelm the screen
-- [ ] **Delight:** the opening view shows the best-known landmark, the skyline looks right, and the five landmarks look good, with the most famous first, spread over the map. Suggest what would add more, but don't hold the merge for it
+- [ ] **Delight:** the opening view shows the best-known landmark, the skyline looks right, and the landmarks of its tour look good, with the most famous first, spread over the map. Suggest what would add more, but don't hold the merge for it
 
 ### 3. Speed
 

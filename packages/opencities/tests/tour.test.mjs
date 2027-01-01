@@ -6,9 +6,9 @@ import { checkBuried, checkLandmarks } from "../src/check.mjs";
 const five = ["w1", "w2", "r3", "w4", "n5"].map((id) => ({ id, name: `The ${id}` })), known = new Set(["w1", "w2", "r3", "w4", "n5", "w6"]);
 const check = (l) => checkLandmarks(l, known);
 
-test("A place lists exactly five landmarks", () => {
-  assert.deepEqual(check(five), []);
-  for (const bad of [undefined, [], five.slice(1), [...five, { id: "w6", name: "Six" }]]) assert.match(check(bad)[0], /List its five landmarks/);
+test("A place lists one to five landmarks", () => {
+  for (const n of [1, 2, 3, 4, 5]) assert.deepEqual(check(five.slice(0, n)), []);
+  for (const bad of [undefined, [], [...five, { id: "w6", name: "Six" }]]) assert.match(check(bad)[0], /List its landmarks/);
 });
 test("A one-sided landmark can face the camera toward its facade", () => {
   const stops = (facing) => five.with(0, { ...five[0], facing });

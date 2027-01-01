@@ -616,14 +616,14 @@ export async function tour(site, place, stops, out, { launch = chromium, startup
   }
   try {
     await page.goto(`${site}/${place.split("/").at(-1)}`);
-    await page.getByRole("button", { name: /^Tour the top 5 landmarks/ }).click({ timeout: 60_000 });
+    await page.getByRole("button", { name: /^(Tour the top 5 landmarks|Top landmark tour)/ }).click({ timeout: 60_000 });
     // A flight can pass another landmark on its way and check off both, so wait for the count to go up, not for the next number.
     const count = ([before, all]) => { const n = Number(document.body.innerText.match(new RegExp(`(\\d+) of ${all} visited`))?.[1]); return n > before && n; };
     while (seen < stops) {
       seen = await (await page.waitForFunction(count, [seen, stops], { timeout: 45_000 })).jsonValue();
       if (seen < stops) await page.getByRole("button", { name: /^Next: / }).first().click({ timeout: 10_000 });
     }
-    await page.getByRole("dialog").getByText("You visited all five!").waitFor({ timeout: 20_000 });
+    await page.getByRole("dialog").getByText(stops === 5 ? "You visited all five!" : "Tour complete!").waitFor({ timeout: 20_000 });
     await wait(1500);
     return { ok: true, seen };
   } catch (e) { return { ok: false, seen, problem: e.message.split("\n")[0] }; } finally { await shot(); await shut(browser); }

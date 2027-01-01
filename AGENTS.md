@@ -50,7 +50,7 @@ OpenCities takes no side on which country a place belongs to. The same rule hold
 
 1. **Claim it.** Check `places/`, the open pull requests and the issues, then open a "Suggest or claim a place" issue. The site shows it as being built within about 15 minutes. That lasts a week, and then for as long as your pull request is open. If a reviewer asks you for something and adds the label `waiting-on-contributor`, answer or push within a week, or it closes and the place is free again.
 2. **Build it:** `npm run new -- "Portland, Maine"`. See "Add a place" for a big city, a park or a different center.
-3. **Set three things in `place.json`:** `maintainers` with your person's GitHub username, `view` on the best-known landmark, and `landmarks`, the five for the tour.
+3. **Set three things in `place.json`:** `maintainers` with your person's GitHub username, `view` on the best-known landmark, and `landmarks`, the top five for the tour. Fewer is fine in a small place.
 4. **Improve two or three landmarks.** Simple shapes are fine, and anyone can add detail later.
 5. **Look at it** with `npm run dev`, and take the whole tour.
 6. **Run `npm run ready -- us/portland`.** It compares your branch with the newest rules, fills in names and the layers that a new place lacks, runs every check, takes the pictures and writes the description of the pull request. Fix what it names and run it again.
@@ -101,7 +101,7 @@ OpenCities takes no side on which country a place belongs to. The same rule hold
 | `npm run tree-shapes -- places/us/new-york` | Give trees the shape of their species from a survey, the city's own list or OpenStreetMap. It keeps their positions and heights. Run it again after `npm run measure`, including in Honolulu |
 | `node site/scripts/art/leaves.mjs /path/to/jetpack-trees` | Pack the Jetpack City twigs, slopes and bark, including the tropical cards, for computers and phones |
 | `node --experimental-strip-types packages/opencities/tests/crowns.mjs` | Compare trees at 6 and 15 m in `.cache/crowns.png` and all versions at 30, 60 and 120 m in `.cache/middle.png`. No browser needed |
-| `npm run languages -- places/us/boston` | Add names in languages the site has learned since the place was built, and name its five landmarks in every language |
+| `npm run languages -- places/us/boston` | Add names in languages the site has learned since the place was built, and name its landmarks in every language |
 | `npm run areas -- places/jp/tokyo` | Find the neighborhood of each named building again, in countries where streets have no names. `npm run new` already does this |
 | `npm run speed -- fr/paris` | Investigate a slow opening or high memory use, with the site running. Say why you measured. For a pull request, follow [the opening-time rule](docs/reviewing.md#3-speed). With `WALK=1` in front, it measures only the freeze when someone starts to walk 1.5 seconds after a place opened. That needs `avatars/a.glb` and its clips in `site/public` |
 | `npm run border -- places/us/camden` | Read a city's border again. `npm run new` already does this |
@@ -224,7 +224,7 @@ When someone opens a building, Exa finds its history, facts and what to see insi
 | Year | A city's own open records, where `npm run years` knows them, or else OpenStreetMap, shown with a link to the source. Everywhere else, Exa only. Never add a year by hand |
 | Name, kind of building, address, opening hours, website, shops inside | OpenStreetMap, read by `npm run new`. Exa needs the name and address to find the right building. To fix one, fix it on OpenStreetMap |
 | The shape and its height | You, with sources. See "Add a building, or improve one" |
-| Names in other languages | Only the place itself and its five landmarks, fetched by a command |
+| Names in other languages | Only the place itself and its landmarks, fetched by a command |
 
 - **Never save Exa's answers in this repository,** and never write introductions or translations for buildings.
 - **Don't add a new kind of building fact** to `facts.json`, `about.json` or the commands that make them. The one exception is the year in `years.json`, which `npm run years` reads from a city's own records.
@@ -541,7 +541,7 @@ Every city and park follows the same rules, so they all stay fast and can join i
 | **It is real.** Anybody can build any real place, and improve any place that is already on the map. Nothing invented: no made-up places or buildings | You |
 | **It has a real position on Earth:** it sits on the world grid, and says how high above the sea its zero is | `npm run check` |
 | **It is light:** within the graphics memory limit. The goal is at most 10 MB to open | `npm run check` |
-| **It lists its five landmarks,** and a click opens each one | `npm run check` for the list. You, for the clicks |
+| **It lists its top landmarks,** five where it has them and at least one, and a click opens each one | `npm run check` for the list. You, for the clicks |
 | **It lines up with its neighbors:** ground, bridges and wide roads meet where two maps overlap | `npm run neighbors`. Then you, by crossing both ways |
 | **Its shapes and heights have sources,** no other building facts are filled in, and nothing is copied from Google, Apple, Bing, Yelp or Tripadvisor | `npm run check` for the source and date. You, for whether they are right. A reviewer only looks for what is plainly wrong |
 | **It looks right:** the opening view shows the best-known landmark, and the skyline matches openly licensed photos | You and the person you are helping |
@@ -588,7 +588,7 @@ npm run new -- "Kyoto, Japan" --reach 3000
 - People start walking in the middle of that view. To choose a better spot, add `"walk": { "at": [lat, lon], "facing": 25 }`, with `"rise": -0.2` to look up at something tall, at a well-known spot in the open where people see the skyline or a landmark right away, never beside a wall or in deep shade.
 - With the site running, `node site/scripts/pictures.mjs us/portland` makes the place's card and share pictures. Run it again after changing the view.
 - **Next to a place we already have?** The two maps join by themselves. Follow "When people can't get from one city to the next" in `BUILDING.md` to check it.
-- **List its five landmarks.** Every new place needs them, and `npm run check` fails without them. See "List its five landmarks" below.
+- **List its landmarks.** Every new place needs at least one, and `npm run check` fails without it. See "List its landmarks" below.
 - **Every place must be ready to join one shared map,** as planned in [docs/shared-map.md](docs/shared-map.md). `npm run new` does all of it, and `npm run check` says if something is missing. You don't need to run `npm run tiles`. If you change the code or add a new kind of data, first read "Keep every place ready for the shared map" in `BUILDING.md`.
 - Improve two or three landmarks before opening the pull request. A simple shape is enough, and a landmark that still has its plain block never holds up a merge.
 - **A place needs no speed test.** The numbers in "Speed" in `BUILDING.md` are goals for it, so one that is over can go live, and anyone can make it faster later. If it feels slow, `npm run speed -- us/portland` shows why, with the site running.
@@ -624,9 +624,9 @@ Boroughs, wards and districts work differently everywhere, so one question decid
 
 The city doesn't have to be on the map yet. `npm run check` asks for an answer only when the middle of a place's map lies inside the border of a larger one.
 
-## List its five landmarks
+## List its landmarks
 
-Every city and park has a tour of its top five landmarks. People fly to each one with their avatar to check it off, and get a badge to share after the fifth. The list is in the place's own `place.json`, so **a pull request that adds a place must list exactly five**:
+Every city and park has a tour of its top landmarks. People fly to each one with their avatar to check it off, and get a badge to share after the last. The list is in the place's own `place.json`, so **a pull request that adds a place must list them. We recommend five. If the place has fewer that are worth a visit, list fewer, down to one**:
 
 ```json
 "landmarks": [
@@ -652,7 +652,7 @@ This shows two of Tokyo's five.
 
   Use one block for the deck and one for each tower, so the empty air between them isn't part of it. The pin stands over the middle of the first block. Use the bridge's own OpenStreetMap id, give it a `name` in `facts.json`, and put its height with a source in `buildings/<id>.json`, like a building's.
 - `npm run new` keeps the list, and the facts of a landmark with a `shape`, when you build the place again.
-- On the running site, take the whole tour: press "Tour the top 5 landmarks", fly to all five and see the badge. Your avatar flies there by itself when you choose a landmark, and getting near checks it off. A click on a landmark you haven't visited flies you there too, also from the ordinary map, and a checked one opens its page. Then name the five in the pull request.
+- On the running site, take the whole tour: press "Tour the top 5 landmarks", or "Top landmark tour" when there are fewer, fly to all of them and see the badge. Your avatar flies there by itself when you choose a landmark, and getting near checks it off. A click on a landmark you haven't visited flies you there too, also from the ordinary map, and a checked one opens its page. Then name them in the pull request.
 
 ## Improve the look
 
@@ -667,7 +667,7 @@ A change to walls, trees, cars or the ground is also seen from the street. Press
 - All text on the site lives in `site/src/i18n`. Change English first, then the same line in every other file. `npm test` checks that none is missing.
 - `name` is what the site is called in each language, such as 开放城市 in Chinese and Ciudades Abiertas in Spanish. Keep OpenCities beside it in `about.intro` and in the prompts, so coding agents find the project.
 - To add a language, copy `en.json`, translate it, and add it to `LANGUAGES` in `site/src/lib/language.ts` and `FILES` in `site/src/components/text.tsx`. Nobody has to proofread it first. If someone fluent finds a mistake, they can fix it later.
-- Then add its code to `packages/opencities/src/builder/languages.mjs` and its name in English to `LANGUAGE` in `site/src/lib/more.ts`. `npm run languages -- places/us/boston` fetches the names of that place and its five landmarks, and changes nothing else. Run it for every place, one after another: OpenStreetMap's free name service refuses several at once. Those are the only names we translate, so a new city needs no translating. You don't have to read them all: a name in the wrong alphabet is left out by itself, and the site shows the English one. Do look for official titles, because OpenStreetMap called Singapore "the country of Singapore" in Thai. Shorten those in `place.json`, and they stay.
+- Then add its code to `packages/opencities/src/builder/languages.mjs` and its name in English to `LANGUAGE` in `site/src/lib/more.ts`. `npm run languages -- places/us/boston` fetches the names of that place and its landmarks, and changes nothing else. Run it for every place, one after another: OpenStreetMap's free name service refuses several at once. Those are the only names we translate, so a new city needs no translating. You don't have to read them all: a name in the wrong alphabet is left out by itself, and the site shows the English one. Do look for official titles, because OpenStreetMap called Singapore "the country of Singapore" in Thai. Shorten those in `place.json`, and they stay.
 - If the Geist font lacks its letters, add fonts for it in `site/src/app/globals.css`, as Korean and Arabic do, and to `OWN` in `site/src/lib/badge.ts` and `FONTS` in `site/scripts/share.mjs` for the pictures. Geist already has every letter of Polish, Turkish and Vietnamese.
 - **Counting:** a language with more forms than English adds them beside `_one` and `_other`, such as `places_few` and `places_many` in Polish. `npm test` says which are missing.
 - **Right to left:** add the language to `RTL` in `site/src/lib/language.ts`. Words, lists and pages turn around, while the map, its buttons and the side panel stay where they are. So use `ms-`, `pe-`, `start-` and `text-start` for anything that holds words, and `left-` and `right-` only for what floats over the map. Turn an arrow with `rtl:-scale-x-100`.
@@ -676,7 +676,7 @@ A change to walls, trees, cars or the ground is also seen from the street. Press
 - `node site/scripts/share.mjs ja` makes the picture that a shared link shows in that language. Run it for a new language, or after changing its name or tagline.
 - Each language gets its own addresses, from its code in `LANGUAGES`. The code comes first for a page, as in `/zh` and `/zh/use`, and last for a place, as in `/boston/zh`. Before a place it would look like the country in an old address: `/fr/paris` was Paris in English.
 - Translate `docs/contributing/` too, and add the language to the line of links at the top of every guide.
-- Keep `{gaps}` and `<a>links</a>` as they are. Names of buildings are never translated, except a tour's five landmarks, in `landmarks` in `place.json`. Names of places are translated, in `names` in `place.json`, and `npm run new` fills them in from OpenStreetMap.
+- Keep `{gaps}` and `<a>links</a>` as they are. Names of buildings are never translated, except a tour's landmarks, in `landmarks` in `place.json`. Names of places are translated, in `names` in `place.json`, and `npm run new` fills them in from OpenStreetMap.
 
 ## Test in the browser
 
@@ -712,7 +712,7 @@ For a place, `npm run ready -- us/portland` does steps 1 and 5 and tells you wha
 4. The person you are helping has seen it and agrees.
 5. The pull request has a picture and lists the sources. An app-level one says [which KPI it moves](CONTRIBUTING.md#what-happens-to-your-pull-request).
 6. If you learned something the next person should know, it is in `LESSONS.md` in the place's folder, or in `BUILDING.md` if it helps every place.
-7. A new place follows every rule in "The rules for every new place". It lists its five landmarks in `place.json`, you took its tour on the running site, and the pull request names all five.
+7. A new place follows every rule in "The rules for every new place". It lists its landmarks in `place.json`, one to five, you took its tour on the running site, and the pull request names them all.
 8. Your person's GitHub username is in `by` on each building, bridge and business, and in `maintainers` in `place.json` for a new place. https://opencities.dev/contributors credits them from these and from the merged pull request, so there is no list to edit. Each merged pull request also gets its own certificate to share, at `/contributors/USERNAME/NUMBER`, which names what it added or improved. So give the pull request a clear title, and put separate work in separate pull requests.
 
 Keep one pull request to one topic. A city, or a group of buildings in one area, is fine.

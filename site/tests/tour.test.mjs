@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { badgeOf, earned, keeper, landmarkIn, nextOf, parse, readBadge, seenOf, stopOf, TOUR, visit } from "../src/lib/tour.ts";
+import { badgeOf, earned, keeper, landmarkIn, nextOf, parse, readBadge, seenOf, stopOf, TOUR, visit, saying } from "../src/lib/tour.ts";
 
 const STOPS = ["a", "b", "c", "d", "e"].map((id) => ({ id, name: id.toUpperCase(), ...(id === "b" && { also: ["b2"], names: { ja: "ビー" } }) }));
 const go = (p, id, flew = false) => visit(p, "x/y", STOPS, id, flew);
@@ -73,4 +73,19 @@ test("Starting a tour again keeps an earned stamp, and clearing forgets everythi
   assert.deepEqual([k.visit("x/y", STOPS, "a", false).fresh, earned(keeper(() => store).read(), "x/y", STOPS)], [true, true]);
   k.clear();
   assert.deepEqual([JSON.parse(store.text), earned(k.read(), "x/y", STOPS)], [{}, false]);
+});
+
+test("a tour with one stop is done after it, with nowhere to go next", () => {
+  const one = STOPS.slice(0, 1), got = visit({}, "x/y", one, "a", true);
+  assert.ok(got.finished);
+  assert.equal(nextOf(got.progress, "x/y", one, "a"), undefined);
+  assert.ok(earned(got.progress, "x/y", one));
+});
+
+test("five stops keep their words, and fewer have words without a number", () => {
+  assert.equal(saying("tour.done"), "tour.done");
+  for (const key of ["tour.intro", "tour.done", "tour.told", "tour.dare", "tour.five", "tour.see.long"]) {
+    assert.equal(saying(key, 5), key);
+    for (const n of [1, 2, 3, 4]) assert.notEqual(saying(key, n), key);
+  }
 });

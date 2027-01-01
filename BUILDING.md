@@ -13,7 +13,7 @@ What we have learned so far about building cities, towns and national parks, and
 5. **Set the opening view** on the landmark people know best.
 6. **Fix the skyline first.** The tallest and best-known buildings matter more than a hundred ordinary ones.
 7. **Get each shape right in this order:** height, setbacks, roof, wall color, windows.
-8. **List its five landmarks** for the tour, as "List its five landmarks" in `AGENTS.md` describes. `npm run check` fails without them. Make sure a click opens each one: a bridge needs a `shape`, and in a landmark made of several buildings, the click may land on another one, so list those in `also`.
+8. **List its top landmarks** for the tour, five or fewer, as "List its landmarks" in `AGENTS.md` describes. `npm run check` fails without them. Make sure a click opens each one: a bridge needs a `shape`, and in a landmark made of several buildings, the click may land on another one, so list those in `also`.
 9. **Compare it with openly licensed photos**, from far away, up close and from four sides. Then look at it on a phone.
 10. **Check its neighbors.** If its map overlaps another, run `npm run neighbors`, then cross the border both ways, as in "When people can't get from one city to the next".
 11. **Go through the rules once more,** in "The rules for every new place" in `AGENTS.md`.
