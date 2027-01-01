@@ -1,0 +1,16 @@
+{
+  "id": "consum-juan-carlos-i",
+  "name": "Consum",
+  "category": "supermarket",
+  "at": [
+    38.6494,
+    0.07306
+  ],
+  "building": "w544368768",
+  "address": "Avenida Juan Carlos I",
+  "website": "https://www.consum.es/",
+  "hours": "Mon to Sat 9:00 to 21:30",
+  "source": "https://www.openstreetmap.org/way/544368768",
+  "checked": "2026-12-29",
+  "by": "journeysbyjoke"
+}
