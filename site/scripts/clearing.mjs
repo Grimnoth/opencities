@@ -7,7 +7,7 @@ export const UNSURE = "Claude isn't sure, so a person decides";
 /** The status that clears one exact commit for a merge train. `npm run finish -- 31 --train` sets it. */
 export const MARK = "train";
 export const MAINTAINER = /^(OWNER|MEMBER|COLLABORATOR)$/, same = (a, b) => a?.toLowerCase() === b?.toLowerCase();
-/** What the words of "Who can merge" let a person clear: "Everything" is all of it, and "Cities and parks" only places with their own code. Other words give nothing, so a new kind of row clears nothing until this learns it. */
+/** What the words of "Who can merge" let a person clear: "Everything" is all of it, and "Cities and parks" only places, with their own code and the shared code that builds maps. Other words give nothing, so a new kind of row clears nothing until this learns it. */
 /** @type {[RegExp, string][]} */
 const SCOPES = [[/^Everything\b/, "all"], [/^Cities and parks\b/, "places"]];
 /** The people in "Who can merge" in docs/reviewing.md, in small letters, and what they may clear. A page that can't be read names nobody. */
@@ -46,10 +46,19 @@ export function onlyPlaces(files, places = []) {
   };
   return files.every((f) => PLACE.test(f) || builder(f) || data(f) || art(f) || own(f));
 }
-/** Whether this person may clear a pull request of that author that changes these `files`. Only those who may merge everything may clear their own, or anything that isn't only places. */
+/** The shared code that turns open map data into places: the builder without the files of single places, the plants, the command, their tests, and the page of lessons. The viewer, the site, the checks and every rule stay out of it. */
+const MAPS = [/^packages\/opencities\/src\/builder\/(?!cities\/)[\w-]+(?:\/[\w-]+)*\.(?:mjs|json)$/, /^packages\/opencities\/src\/plants\/[\w-]+\.json$/, /^packages\/opencities\/bin\/opencities\.mjs$/, /^packages\/opencities\/tests\/[\w-]+\.test\.mjs$/, /^BUILDING\.md$/];
+/** Whether these `files` are a place's, with or without shared code that builds maps. Such code alone doesn't count, because no place then shows what it is for.
+ *  @param {string[] | null | undefined} files @param {string[]} [places] */
+export function forPlaces(files, places = []) {
+  if (onlyPlaces(files, places)) return true;
+  const own = Array.isArray(files) ? files.filter((f) => !MAPS.some((m) => m.test(f))) : [];
+  return own.some((f) => PLACE.test(f)) && onlyPlaces(own, places);
+}
+/** Whether this person may clear a pull request of that author that changes these `files`. Only those who may merge everything may clear their own, or anything that isn't for a place. */
 export const mayClear = (people, login, author, files, places = []) => {
   const scope = people.get(login?.toLowerCase());
-  return scope === "all" || (scope === "places" && !same(login, author) && onlyPlaces(files, places));
+  return scope === "all" || (scope === "places" && !same(login, author) && forPlaces(files, places));
 };
 /** Where a mark points and what it says. Both name the pull request, so a mark for one never counts for another with the same commit. */
 export const pullUrl = (number) => `https://github.com/${REPO}/pull/${number}`;

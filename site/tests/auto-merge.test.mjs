@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
 import { UNSURE, resultOf } from "../scripts/claude-review.mjs";
-import { NOT_ITS_OWN, onlyPlaces } from "../scripts/clearing.mjs";
+import { NOT_ITS_OWN, forPlaces, onlyPlaces } from "../scripts/clearing.mjs";
 import { clear, look, wordsOf } from "../scripts/decided.mjs";
 import { MARKER } from "../src/lib/decisions.ts";
 import { OWNER, backWhy, clearWords, joinMain, openHeads, mayClear, onlyMissing, mergers, mergersOf, ownReview, ownRuns, placesAt, pullUrl, readOne, twinsFor, twinsNow, twinsOf, minutesLeft, readPull, reasonFor, broken, landed, smallOnes, still, stopped, toThank } from "../scripts/auto-merge.mjs";
@@ -159,7 +159,7 @@ test("they also clear a place's own build script and drawing scripts, when the p
   assert.equal(ok([krakow, art("krakow.mjs")], "cy"), false, "somebody in another row");
   assert.equal(ok([krakow, art("krakow.mjs")], "ann", "cat", []), false, "without the places on main nobody knows whose it is");
   // Another place's, shared code, and everything else.
-  for (const extra of [builder("us-bath"), art("bath.mjs"), builder("us-krakow"), art("krakowska.mjs"), art("car.mjs"), art("deep/krakow.mjs"), art("krakow.sh"), data("us-bath"), data("us-krakow"), data("pl-krakowska"), data("deep/pl-krakow"), "packages/opencities/src/builder/cities/data/pl-krakow.mjs", "packages/opencities/src/builder/cities/pl-krakow.json", "packages/opencities/src/builder/poland.mjs", "packages/opencities/src/engine/x.ts", "packages/opencities/tests/krakow-trees.test.mjs", "packages/opencities/tests/bath.test.mjs", "packages/opencities/tests/trees.test.mjs", "packages/opencities/tests/fixtures/krakow.test.mjs", "packages/opencities/tests/krakow.mjs", "site/tests/krakow.test.mjs", "BUILDING.md", "package.json", ".github/workflows/check.yml", "site/scripts/art/../krakow.mjs", "site/scripts/krakow.mjs"]) assert.equal(ok([krakow, builder("pl-krakow"), extra]), false, extra);
+  for (const extra of [builder("us-bath"), art("bath.mjs"), builder("us-krakow"), art("krakowska.mjs"), art("car.mjs"), art("deep/krakow.mjs"), art("krakow.sh"), data("us-bath"), data("us-krakow"), data("pl-krakowska"), data("deep/pl-krakow"), "packages/opencities/src/builder/cities/data/pl-krakow.mjs", "packages/opencities/src/builder/cities/pl-krakow.json", "packages/opencities/src/engine/x.ts", "packages/opencities/tests/fixtures/krakow.test.mjs", "packages/opencities/tests/krakow.mjs", "site/tests/krakow.test.mjs", "package.json", ".github/workflows/check.yml", "site/scripts/art/../krakow.mjs", "site/scripts/krakow.mjs"]) assert.equal(ok([krakow, builder("pl-krakow"), extra]), false, extra);
   // Names that begin alike: the longest that fits decides.
   const jose = "places/us/san-jose/scene.json", cabo = "places/mx/san-jose-del-cabo/scene.json";
   assert.ok(ok([jose, art("san-jose-cathedral.mjs")])); assert.ok(ok([cabo, art("san-jose-del-cabo-church.mjs")]));
@@ -178,8 +178,16 @@ test("they also clear a place's own build script and drawing scripts, when the p
   assert.equal(ok(["places/gb/bath/place.json", art("bath-abbey.mjs")]), false);
   assert.ok(ok([krakow, "site/x.mjs"], "bo", "bo"), "those with everything still clear everything");
 });
-test("they also clear a place's own test, by its whole name", () => {
-  const main = ["pl/krakow", "es/granada", "ni/granada", "us/chicago", "hk/hong-kong"], ok = (files, places = main) => mayClear(people, "ann", "cat", files, places), own = (name) => `packages/opencities/tests/${name}.test.mjs`, map = (id) => `places/${id}/place.json`;
+test("they also clear the shared code that builds maps, when it comes with a place", () => {
+  const main = ["pl/krakow", "us/bath"], krakow = "places/pl/krakow/scene.json", ok = (files, login = "ann", author = "cat") => mayClear(people, login, author, files, main), own = "packages/opencities/src/builder/cities/pl-krakow.mjs";
+  const shared = ["packages/opencities/src/builder/records.mjs", "packages/opencities/src/builder/streets/lanes.mjs", "packages/opencities/src/plants/acer.json", "packages/opencities/bin/opencities.mjs", "packages/opencities/tests/trees.test.mjs", "BUILDING.md"];
+  for (const f of shared) { assert.ok(ok([krakow, own, f]), f); assert.equal(ok([f]), false, `${f} alone`); assert.equal(ok([krakow, f], "ann", "Ann"), false, "their own"); assert.equal(ok([krakow, f], "cy"), false, "somebody in another row"); assert.equal(onlyPlaces([krakow, f], main), false, `${f} still goes in the slow lane`); }
+  assert.ok(ok([krakow, own, ...shared])); assert.equal(ok(shared), false, "all of it without a place");
+  for (const f of ["packages/opencities/src/builder/cities/us-bath.mjs", "packages/opencities/src/builder/../engine/x.mjs", "packages/opencities/src/builder/x.ts", "packages/opencities/src/check.mjs", "packages/opencities/src/engine/hills.ts", "packages/opencities/npm/README.md", "packages/opencities/package.json", "site/scripts/clearing.mjs", "site/scripts/art/car.mjs", "docs/reviewing.md", "AGENTS.md", "package-lock.json", ".agents/skills/land/SKILL.md", ".github/workflows/check.yml"]) assert.equal(ok([krakow, ...shared, f]), false, f);
+  assert.ok([null, undefined, []].every((files) => forPlaces(files, main) === false));
+});
+test("a place's own test counts as its own, by its whole name", () => {
+  const main = ["pl/krakow", "es/granada", "ni/granada", "us/chicago", "hk/hong-kong"], ok = (files, places = main) => onlyPlaces(files, places), own = (name) => `packages/opencities/tests/${name}.test.mjs`, map = (id) => `places/${id}/place.json`;
   for (const name of ["krakow", "pl-krakow"]) assert.ok(ok([map("pl/krakow"), own(name)]), name);
   assert.equal(ok([own("krakow")]), false, "a test alone");
   assert.equal(ok([map("pl/krakow"), own("krakow")], []), false, "without the places on main nobody knows whose it is");
