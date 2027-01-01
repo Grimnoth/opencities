@@ -32,6 +32,7 @@ export const LAYERS = [
   { id: "power", file: "power.json", run: async (folder, say, o) => (await import("./power.mjs")).addPower(folder, say, o) },
   { id: "footpaths", file: "footpaths.json", fits: city, run: async (folder, say) => (await import("./footpaths.mjs")).addFootpaths(folder, say) },
   { id: "piers", file: "piers.json", run: async (folder, say, o) => (await import("./piers.mjs")).addPiers(folder, say, o) },
+  { id: "ports", file: "ports.json", run: async (folder, say, o) => (await import("./ports.mjs")).addPorts(folder, say, o) },
   { id: "road-facts", file: "road-facts.json", fits: city, run: async (folder, say, o) => (await import("./road-facts.mjs")).addRoadFacts(folder, say, o) },
   { id: "lifts", file: "lifts.json", run: async (folder, say, o) => (await import("./lifts.mjs")).addLifts(folder, say, o) },
   { id: "trains", file: "rails.json", run: async (folder, say, o) => (await import("./trains.mjs")).addTrains(folder, say, o) },

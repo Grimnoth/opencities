@@ -1,0 +1,225 @@
+{
+  "id": "np/tokha",
+  "name": "Tokha",
+  "region": "Bagmati Province",
+  "country": "Nepal",
+  "kind": "city",
+  "center": [
+    27.7628,
+    85.3247
+  ],
+  "reach": 4000,
+  "population": 133755,
+  "populationSource": "https://citypopulation.de/en/nepal/mun/admin/kathmandu/2711__tokha/",
+  "qualifies": "Tokha has about 133,755 people.",
+  "osm": "node/3496148179",
+  "within": {
+    "city": "Kathmandu",
+    "wikidata": "Q3037",
+    "source": "https://en.wikipedia.org/wiki/Tokha",
+    "checked": "2027-01-01"
+  },
+  "style": "nepal",
+  "maintainers": [
+    "meravi"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 70960,
+    "drawn": 26000,
+    "recorded": 22,
+    "floors": 2166,
+    "guessed": 23812,
+    "sections": 774,
+    "bridges": 26,
+    "trees": 44207,
+    "mappedTrees": 35,
+    "joined": 44960,
+    "blocks": 28366
+  },
+  "relief": 693,
+  "built": "2027-01-01",
+  "added": "2027-01-01",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "World Bank Climate Change Knowledge Portal, ERA5 0.25 degree (contains modified Copernicus Climate Change Service information)",
+      "license": "CC BY 4.0",
+      "url": "https://datacatalog.worldbank.org/search/dataset/0065626/climate-change-knowledge-portal-observed-climate-data-era5-0-25-degree",
+      "used": "Average rain and warmth, for how wild grass looks"
+    }
+  ],
+  "private": [
+    "w184390564",
+    "w184390579",
+    "w184390580",
+    "w191701721",
+    "w197140243",
+    "w197140297",
+    "w197315810",
+    "w197335203",
+    "w202624590",
+    "w202624994",
+    "w202625209",
+    "w202949129",
+    "w203565053",
+    "w204538585",
+    "w204538587",
+    "w204538589",
+    "w204644365",
+    "w206077084",
+    "w206085848",
+    "w206085898",
+    "w206345620",
+    "w206885208",
+    "w206907964",
+    "w207182378",
+    "w207465374",
+    "w207707542",
+    "w208412867",
+    "w208663789",
+    "w208843928",
+    "w208865383",
+    "w209322161",
+    "w209452405",
+    "w209611018",
+    "w220425326",
+    "w226968448",
+    "w236805252",
+    "w237207209",
+    "w238061191",
+    "w244353124",
+    "w245587698",
+    "w247087842",
+    "w288209211",
+    "w296130129",
+    "w302528837",
+    "w302528848",
+    "w328309597",
+    "w329411721",
+    "w339367121",
+    "w340916003",
+    "w340974197",
+    "w341534994",
+    "w341683671",
+    "w341683678",
+    "w342155969",
+    "w342420120",
+    "w343600868",
+    "w388821450",
+    "w407668887",
+    "w427341952",
+    "w432329252",
+    "w440018059",
+    "w488028920",
+    "w500571731",
+    "w502088814",
+    "w507832080",
+    "w517223756",
+    "w517796542",
+    "w528349351",
+    "w562642484",
+    "w568991754",
+    "w597410111",
+    "w649026263",
+    "w649026266",
+    "w649026276",
+    "w649401534",
+    "w649402296",
+    "w656658917",
+    "w822184211",
+    "w847415171",
+    "w894191731",
+    "w894191734",
+    "w907074995",
+    "w908978066",
+    "w911294450",
+    "w911452283",
+    "w921668322",
+    "w921991826",
+    "w938152709",
+    "w1042120597",
+    "w1074420536",
+    "w1091886246",
+    "w1109987340",
+    "w1135839533",
+    "w1156265069",
+    "w1182435724",
+    "w1190968978",
+    "w1213994557",
+    "w1214443039",
+    "w1214761393",
+    "w1235130459",
+    "w1237844515",
+    "w1243226604",
+    "w1267094020",
+    "w1340685148",
+    "w1377696157",
+    "w1415352044",
+    "w1419941059",
+    "w1424839295",
+    "w1502450579",
+    "w1535738441",
+    "w1536082895",
+    "w1565032303"
+  ],
+  "view": {
+    "at": [
+      27.7628,
+      85.3247
+    ],
+    "facing": 35,
+    "distance": 600,
+    "rise": 0.35
+  },
+  "landmarks": [
+    {
+      "id": "w410999716",
+      "name": "Chandeshwori Temple"
+    },
+    {
+      "id": "n5963272212",
+      "name": "Sapantirtha Vinayak Temple",
+      "shape": [
+        {
+          "ends": [
+            [
+              27.77608,
+              85.33033
+            ],
+            [
+              27.77608,
+              85.33051
+            ]
+          ],
+          "width": 17,
+          "low": 53,
+          "high": 65
+        }
+      ]
+    },
+    {
+      "id": "w410999455",
+      "name": "Tokha Ganesh"
+    },
+    {
+      "id": "w341644360",
+      "name": "Indrayani"
+    },
+    {
+      "id": "w224701086",
+      "name": "Jhor Mahankal Health Post"
+    }
+  ]
+}

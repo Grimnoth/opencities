@@ -1,0 +1,14 @@
+{"source":"OpenStreetMap contributors","license":"ODbL","read":"2027-01-01","style":"generic",
+"names":[
+["Pathari-Siki-Dainiya Road"],
+["महेन्द्र राज्मार्ग्","Mahendra Highway"],
+["Nirmal Marga"]
+],
+"nodes":[
+3384009435,
+5077560335
+],
+"corners":[
+[26.660950,87.558254,0,178.1,1,93.1],
+[26.660764,87.562135,2,6.1,1,92.4]
+]}

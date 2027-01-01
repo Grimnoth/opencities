@@ -1,0 +1,163 @@
+{
+  "id": "np/chandragiri",
+  "name": "Chandragiri",
+  "region": "Bagmati Province",
+  "country": "Nepal",
+  "kind": "city",
+  "center": [
+    27.6947,
+    85.2389
+  ],
+  "reach": 4000,
+  "population": 136860,
+  "populationSource": "https://www.citypopulation.de/en/nepal/mun/admin/kathmandu/2702__chandragiri/",
+  "qualifies": "Chandragiri has about 136,860 people.",
+  "osm": "node/6646454828",
+  "within": {
+    "city": "Kathmandu",
+    "wikidata": "Q3037",
+    "source": "https://www.openstreetmap.org/node/6646454828",
+    "checked": "2027-01-01"
+  },
+  "style": "nepal",
+  "maintainers": [
+    "meravi"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 49986,
+    "drawn": 26000,
+    "recorded": 0,
+    "floors": 759,
+    "guessed": 25241,
+    "sections": 364,
+    "bridges": 33,
+    "trees": 44335,
+    "mappedTrees": 14,
+    "joined": 23986,
+    "blocks": 16850
+  },
+  "relief": 1114,
+  "built": "2027-01-01",
+  "added": "2027-01-01",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "World Bank Climate Change Knowledge Portal, ERA5 0.25 degree (contains modified Copernicus Climate Change Service information)",
+      "license": "CC BY 4.0",
+      "url": "https://datacatalog.worldbank.org/search/dataset/0065626/climate-change-knowledge-portal-observed-climate-data-era5-0-25-degree",
+      "used": "Average rain and warmth, for how wild grass looks"
+    }
+  ],
+  "private": [
+    "w176113053",
+    "w206480719",
+    "w206480720",
+    "w206480721",
+    "w206579346",
+    "w206858025",
+    "w216104582",
+    "w220752508",
+    "w245144769",
+    "w285166434",
+    "w319082281",
+    "w340560762",
+    "w341074479",
+    "w341130031",
+    "w341552144",
+    "w341563290",
+    "w341899266",
+    "w342329307",
+    "w342625679",
+    "w344327611",
+    "w368427016",
+    "w368428081",
+    "w649380224",
+    "w649820664",
+    "w694461175",
+    "w764517211",
+    "w764518011",
+    "w925548182",
+    "w1092115760",
+    "w1192589717",
+    "w1283521187",
+    "w1346893759",
+    "w1348465662"
+  ],
+  "view": {
+    "at": [
+      27.6947,
+      85.2389
+    ],
+    "facing": 35,
+    "distance": 600,
+    "rise": 0.35
+  },
+  "landmarks": [
+    {
+      "id": "w638657932",
+      "name": "Chandragiri Cable Car Bottom Station"
+    },
+    {
+      "id": "w178593090",
+      "name": "Matatirtha Temple",
+      "shape": [
+        {
+          "ends": [
+            [
+              27.67958,
+              85.23092
+            ],
+            [
+              27.67958,
+              85.2312
+            ]
+          ],
+          "width": 28,
+          "low": 480,
+          "high": 493
+        }
+      ]
+    },
+    {
+      "id": "w926072167",
+      "name": "Kalu Pandey Memorial",
+      "shape": [
+        {
+          "ends": [
+            [
+              27.71774,
+              85.22259
+            ],
+            [
+              27.71774,
+              85.22273
+            ]
+          ],
+          "width": 14,
+          "low": 862,
+          "high": 876
+        }
+      ]
+    },
+    {
+      "id": "w440585054",
+      "name": "Balkumari Temple"
+    },
+    {
+      "id": "w206483906",
+      "name": "Ganesh Temple"
+    }
+  ]
+}

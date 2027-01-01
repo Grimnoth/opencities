@@ -32,6 +32,7 @@ import { airfield, type Airfield } from "./airfield.ts";
 import type { BoatFile, buildBoats } from "./boats.ts";
 import type { buildFootpaths, FootpathFile } from "./footpaths.ts";
 import type { buildPiers, PierFile } from "./piers.ts";
+import type { buildPorts, YardFile } from "./ports.ts";
 import type { buildRails, Rails } from "./rails.ts";
 import type { PoolFile, Pools } from "./pools.ts";
 import { FREEWAY, type Walks } from "./freeways.ts";
@@ -338,7 +339,7 @@ export async function buildCity(data: SceneData, look: Look, extras: Extras & { 
   let paveWalks: (is: ((road: number[]) => boolean) | null) => void = () => {};
   /** Tells which streets are only for walking, once the footpaths are there. */
   const walkways = new Promise<((road: number[]) => boolean) | null>((done) => { paveWalks = done; });
-  let closed = false, rails: Awaited<ReturnType<typeof buildRails>> | null = null, piers: Awaited<ReturnType<typeof buildPiers>> | null = null, boats: ReturnType<typeof buildBoats> | null = null, footpaths: Awaited<ReturnType<typeof buildFootpaths>> | null = null, pools: Pools | null = null, solar: ReturnType<typeof buildSolar> | null = null;
+  let closed = false, rails: Awaited<ReturnType<typeof buildRails>> | null = null, piers: Awaited<ReturnType<typeof buildPiers>> | null = null, boats: ReturnType<typeof buildBoats> | null = null, ports: ReturnType<typeof buildPorts> | null = null, footpaths: Awaited<ReturnType<typeof buildFootpaths>> | null = null, pools: Pools | null = null, solar: ReturnType<typeof buildSolar> | null = null;
   const ground = groundOf(data.hills), decks = data.decks ?? [];
   const detail = buildDetail({ ...extras, town: look.photo, open: look.open, conifers: look.conifers, scrub: look.scrub || look.stone === "tuff", cushions: look.scrub }, scene, () => Array.from(standing).filter((s) => !held.has(s)).map((s) => s.solid.geometry), sun, ground, Boolean(data.hills), shadowOf);
   const extra = { defines: detail.defines, uniforms: detail.uniforms }, dark = darkens(light.uniforms);
@@ -840,6 +841,7 @@ export async function buildCity(data: SceneData, look: Look, extras: Extras & { 
       piers?.follow(distance);
       if (footpaths?.follow(target.x, target.z, distance)) nudge();
       boats?.follow(distance, eye);
+      ports?.follow(distance);
     },
     terrainStatus: () => hills?.status() ?? null,
     /** Keep the rate across a delayed load or graphics context restore. */
@@ -928,8 +930,18 @@ export async function buildCity(data: SceneData, look: Look, extras: Extras & { 
       boats = made;
       scene.add(made.group);
     },
+    /** Adds the cranes, containers and ships of a container port, after the first view too. */
+    async addPorts(file: YardFile, ready: (what: THREE.Object3D) => Promise<void>) {
+      const { buildPorts } = await import("./ports.ts"), made = buildPorts(file, ground, this.skin);
+      if (!closed) await ready(made.group);
+      if (closed || ports) return made.dispose();
+      ports = made;
+      scene.add(made.group);
+    },
     /** How high the deck of a pier or a boat is at a spot, or -Infinity. Null while there are none. */
     afloat: () => (piers || boats ? (x: number, z: number) => Math.max(piers?.top(x, z) ?? -Infinity, boats?.top(x, z) ?? -Infinity) : null),
+    /** The containers, cranes and ships of a port, to land on and bump into, or null. */
+    cargo: () => ports?.footing ?? null,
     /** The same for piers alone. */
     docks: () => piers?.top ?? null,
     /** The trains that run right now, or null where there are none. */
@@ -1253,6 +1265,7 @@ export async function buildCity(data: SceneData, look: Look, extras: Extras & { 
       solar?.dispose();
       piers?.dispose();
       boats?.dispose();
+      ports?.dispose();
       for (const unload of mounted) unload();
       for (const own of standing) takeDown(own);
       hidden.clear();

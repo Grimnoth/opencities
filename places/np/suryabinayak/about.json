@@ -1,0 +1,64 @@
+{
+  "source": "OpenStreetMap contributors and Wikidata",
+  "license": "ODbL",
+  "read": "2027-01-01",
+  "buildings": {
+    "w206853420": {
+      "hours": "10:00-17:00"
+    },
+    "w206901711": {
+      "address": "9 sunny"
+    },
+    "w211076664": {
+      "hours": "07:00-19:00"
+    },
+    "w219080969": {
+      "address": "14 Arniko Raj Marga"
+    },
+    "w341899526": {
+      "address": "5/11 Gwarko-Lamatar"
+    },
+    "w341899620": {
+      "hours": "Su-Fr 07:00-19:00; Sa 07:00-12:00"
+    },
+    "w341905651": {
+      "address": "12.C Naya Basti"
+    },
+    "w341938470": {
+      "hours": "once a week"
+    },
+    "w343746491": {
+      "hours": "sunrise-sunset"
+    },
+    "w344239447": {
+      "hours": "Su-Fr 09:00-16:00"
+    },
+    "w344239451": {
+      "hours": "Su-Fr 09:00-16:00"
+    },
+    "w344239454": {
+      "hours": "Su-Fr 09:00-16:00"
+    },
+    "w344239662": {
+      "hours": "24/7"
+    },
+    "w495632723": {
+      "hours": "Su-Sa 05:00-20:00"
+    },
+    "w953536326": {
+      "entry": "free"
+    },
+    "w953536330": {
+      "hours": "Su-Sa 05:00-20:00"
+    },
+    "w953634385": {
+      "hours": "Su-Fr 09:00-16:00"
+    },
+    "w953634386": {
+      "hours": "Su-Fr 09:00-16:00"
+    },
+    "w954153629": {
+      "hours": "Su-Sa 05:00-22:00"
+    }
+  }
+}
