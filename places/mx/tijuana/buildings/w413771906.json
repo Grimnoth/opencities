@@ -1,0 +1,57 @@
+{
+  "id": "w413771906",
+  "name": "Torres de Aguacaliente",
+  "by": "chekos",
+  "facts": {
+    "height": {
+      "value": 89.9,
+      "source": "https://www.skyscrapercenter.com/building/torres-de-aguacaliente/49075",
+      "checked": "2026-12-30"
+    }
+  },
+  "shapeSources": [
+    "https://github.com/chekos/baja-california-3d/blob/6f4181b0a9718dc08b2d3de2b0494592d437437f/review/opencities-revision/osm/tijuana.json"
+  ],
+  "notes": "One extrusion per mapped tower above the 20 m OSM podium. The published architectural height of 89.9 m takes precedence over the 110 m OSM tag. Window styling is symbolic.",
+  "sections": [
+    {
+      "outline": [
+        [
+          32.5126151,
+          -117.006935
+        ],
+        [
+          32.5124524,
+          -117.006793
+        ],
+        [
+          32.5124429,
+          -117.0067484
+        ],
+        [
+          32.5125692,
+          -117.0065404
+        ],
+        [
+          32.5125975,
+          -117.0065362
+        ],
+        [
+          32.5127769,
+          -117.0066763
+        ],
+        [
+          32.5127801,
+          -117.0067187
+        ],
+        [
+          32.5126507,
+          -117.006931
+        ]
+      ],
+      "top": 89.9,
+      "base": 20,
+      "windows": "bands"
+    }
+  ]
+}
