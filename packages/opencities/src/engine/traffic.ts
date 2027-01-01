@@ -10,11 +10,13 @@ export const laneCenter = (width: number) => width / (width >= FOUR_LANES ? 8 : 
 export type Stop = { at: number; way: 1 | -1; first: boolean };
 export type Rules = { stops: Stop[][]; /** Seconds into the round of the lights. */ round: { value: number }; /** Who is in the street right now. */ who?: Body[] };
 export type Car = {
+  /** Signed rightward shift of the marked lanes at each street point, in meters. */ shifts?: number[];
   points: Vector2[]; /** Set on a bridge, whose road leaves the ground. */ heights?: number[]; lengths: number[]; total: number; at: number;
   /** The usual speed. Below zero goes back along the line. */ speed: number;
   /** The speed right now, never below zero. */ now: number; route: number;
   /** Which side of a one-way street it keeps to. Everywhere else the way it goes decides that. */ lane?: 1 | -1;
   /** Meters from the middle of the road to the center of its lane. */ offset: number;
+  /** Use the body width on a street with marked lanes, even on the map. */ marked?: boolean;
   /** Free meters in front of it, up to someone in its lane. */ clear?: number;
   kind: number; seed: number; rolled: number; brake: number;
 };
@@ -57,6 +59,66 @@ function join(roads: Road[], least: number, oneWay: boolean): Road[] {
   roads.forEach(([width, ...line], i) => { if (used.has(i)) return; used.add(i); const whole = grow(back(grow(line, width)), width, true); out.push([width, ...(oneWay ? back(whole) : whole)]); });
   return out;
 }
+
+/** Signed meters right of the street line, looking along traffic. */
+type MotorLanes = { roads: number[]; centers: number[]; shifts?: number[] };
+export type OneWay = { roads: number[]; decks: number[]; lanes?: MotorLanes[] };
+export const busy = (r: Road) => r[0] >= 9 && Math.hypot(r[1], r[2]) < 5000;
+
+/** Match the entire joined street so a changed junction cannot extend a lane into another street. */
+export function motorLanes(roads: Road[], one: OneWay, lines?: Road[]) {
+  const byRoute = new Map<number, MotorLanes>(), errors: string[] = [];
+  if (!Array.isArray(one.lanes)) return { byRoute, errors: ["oneWay.lanes needs a list of streets"] };
+  const single = new Set(one.roads);
+  lines ??= joined(roads.filter((r, i) => busy(r) && single.has(i)), true);
+  for (const [i, spec] of one.lanes.entries()) {
+    const { roads: ids, centers, shifts } = spec ?? {}, name = `oneWay.lanes[${i}]`;
+    if (!Array.isArray(ids) || !ids.length || !ids.every((j) => Number.isInteger(j) && single.has(j) && roads[j] && busy(roads[j]))) {
+      errors.push(`${name} needs the indices of its one-way roads`);
+      continue;
+    }
+    const line = [...roads[ids[0]]];
+    for (const j of ids.slice(1)) {
+      const [w, x, y, ...rest] = roads[j];
+      if (w !== line[0] || x !== line.at(-2) || y !== line.at(-1)) { line.length = 0; break; }
+      line.push(...rest);
+    }
+    const matches = (r: Road) => r.length === line.length && r.every((v, k) => v === line[k]);
+    const route = lines.findIndex(matches);
+    if (route < 0 || byRoute.has(route) || lines.some((r, j) => j > route && matches(r))) {
+      errors.push(`${name} must cover one complete joined street in order, only once`);
+      continue;
+    }
+    // Leave room for the widest vehicle allowed on the street.
+    const width = 2 * Math.max(...KINDS.map((k) => k.body === "bus" && line[0] < 13 ? 0 : k.wide));
+    if (!Array.isArray(centers) || ![1, 2].includes(centers.length)
+      || !centers.every((v) => Number.isFinite(v) && Math.abs(v) + width / 2 <= line[0] / 2)
+      || (centers.length === 2 && !(centers[0] < 0 && centers[1] > 0 && centers[1] - centers[0] >= width))) {
+      errors.push(`${name} needs one center or two on opposite sides, fitting without overlap`);
+      continue;
+    }
+    if (shifts !== undefined && (!Array.isArray(shifts) || shifts.length !== (line.length - 1) / 2
+      || !shifts.every((d) => Number.isFinite(d) && centers.every((v) => Math.abs(v + d) + width / 2 <= line[0] / 2)))) {
+      errors.push(`${name} needs one shift at every point, keeping both edges inside the street`);
+      continue;
+    }
+    byRoute.set(route, spec);
+  }
+  return { byRoute, errors };
+}
+
+/** Keep a single lane in one queue, regardless of which side the car drew. */
+export function carLane({ centers, shifts }: MotorLanes, way: number, left: boolean) {
+  const center = centers[centers.length === 2 && way > 0 ? 1 : 0];
+  const lane: 1 | -1 = (center < 0) !== left ? -1 : 1;
+  return { lane, offset: Math.abs(center), marked: true, ...(shifts && { shifts }) };
+}
+
+/** The street line, its length and its stops stay fixed as the lanes move across it. */
+export const laneShift = (c: Car, i: number, t: number) => c.shifts ? c.shifts[i] + (c.shifts[i + 1] - c.shifts[i]) * t : 0;
+
+/** On marked lanes use the vehicle's own width even when its 9 m map box is shown. */
+export const mapCarScale = (c: Pick<Car, "marked" | "offset" | "kind">) => c.marked ? KINDS[c.kind].wide / 1.9 : Math.min(1, c.offset / 2);
 
 /** Pieces of `roads` and `decks` by their place in the list. */
 export type Drive = ["roads" | "decks", number][];
@@ -112,7 +174,8 @@ export function copyTraffic(cars: Car[], previous: Car[]) {
   if (cars.length !== previous.length) return false;
   for (const [i, car] of cars.entries()) {
     const old = previous[i];
-    if (old.kind !== car.kind || old.route !== car.route || old.speed !== car.speed || old.lane !== car.lane || old.total !== car.total || old.points.length !== car.points.length) return false;
+    if (old.kind !== car.kind || old.route !== car.route || old.speed !== car.speed || old.lane !== car.lane || old.marked !== car.marked || (car.marked && old.offset !== car.offset) || old.total !== car.total || old.points.length !== car.points.length) return false;
+    if (old.shifts?.length !== car.shifts?.length || car.shifts?.some((d, j) => old.shifts?.[j] !== d)) return false;
     if (car.points.some((p, j) => p.x !== old.points[j].x || p.y !== old.points[j].y || car.heights?.[j] !== old.heights?.[j])) return false;
   }
   cars.forEach((car, i) => {
