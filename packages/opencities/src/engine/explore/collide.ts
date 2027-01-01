@@ -2,6 +2,7 @@ import { nearPit, type Pit, pushIn, sunk } from "../pit.ts";
 import { FENCE_HEIGHT } from "../fence.mjs";
 import { tunnelAt, WALL_HALF, type Tunnel } from "../tunnel.ts";
 import type { Footing } from "../footing.ts";
+import type { PortFooting } from "../ports.ts";
 import type { Deck, DeckPaths, Ground } from "../hills.ts";
 import { inGate, type Solid } from "../pick.ts";
 import type { Yard } from "../yard.ts";
@@ -51,7 +52,7 @@ export function ontoDock(p: { x: number; z: number }, dock: Ground, ground: Grou
 }
 
 /** What a person can stand on and bump into: the ground, buildings, raised roads and railways. Sorted into squares, so only the nearest are ever looked at. The railways come after the city, so `railway` answers null until they are there. */
-export function worldOf(solids: Solid[], earth: Ground, decks: Deck[], roof: Roof = (s) => s.high, tunnels: Tunnel[] = [], pits: Pit[] = [], paths?: DeckPaths, railway: () => Footing | null = () => null, pier: () => ((x: number, z: number) => number) | null = () => null) {
+export function worldOf(solids: Solid[], earth: Ground, decks: Deck[], roof: Roof = (s) => s.high, tunnels: Tunnel[] = [], pits: Pit[] = [], paths?: DeckPaths, railway: () => Footing | null = () => null, pier: () => ((x: number, z: number) => number) | null = () => null, cargo: () => PortFooting | null = () => null) {
   let sunken = nearPit(pits), walking = earth;
   const yards = new Map<string, Yard[]>(), walls = new Map<string, Solid[]>(), roads = new Map<string, Piece[]>();
   const put = <T>(into: Map<string, T[]>, thing: T, x0: number, z0: number, x1: number, z1: number) => {
@@ -132,7 +133,7 @@ export function worldOf(solids: Solid[], earth: Ground, decks: Deck[], roof: Roo
         const high = roof(s, x, z);
         if (high > up && high <= y + (s.site ? 0 : y > ground(x, z) + 2 ? CLIMB : STEP)) up = high;
       }
-      return Math.max(up, bridge(x, y, z));
+      return Math.max(up, bridge(x, y, z), cargo()?.deck(x, y, z, y > ground(x, z) + 2 ? CLIMB : STEP) ?? -Infinity);
     },
     /** The top of the wall at the edge of a roof. A flat roof lies a meter below it. */
     brim(x: number, y: number, z: number) {
@@ -162,6 +163,7 @@ export function worldOf(solids: Solid[], earth: Ground, decks: Deck[], roof: Roo
     /** Moves a round body out of any wall it is in, so it slides along instead of stopping. */
     push(p: { x: number; y: number; z: number }, radius: number, tall: number) {
       let touched = railway()?.push(p) ?? false;
+      if (cargo()?.push(p, radius, p.y > ground(p.x, p.z) + 2 ? CLIMB : STEP)) touched = true;
       for (let round = 0; round < 3; round++) {
         let moved = false, lastX = 0, lastZ = 0;
         for (const s of at(walls, p.x, p.z)) {

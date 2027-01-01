@@ -1,4 +1,5 @@
 import { rooms, spill } from "./spill.ts";
+import { concrete } from "./concrete.ts";
 import { mirror } from "./mirror.ts";
 import { PHOTO_ATLAS_GRID, PHOTO_PAD, PHOTO_SIZE } from "./scenery-format.mjs";
 import { dome, horizon } from "./sky.ts";
@@ -181,7 +182,7 @@ export const BEHIND = 0.001;
 export const APART = 0.0004;
 export const buildingVertex = /* glsl */ `
   attribute vec2 aWall; // window bays along the wall, meters up (up is -1 on roofs)
-  attribute vec4 aTurn; attribute vec2 aLow; // which way it faces, with what is known (0 to 3) and the facade in one number, then seed and height in meters
+  attribute vec4 aTurn; attribute vec2 aLow; // normal, knowledge and use packed with facade, then seed and height
   #ifdef PAINT
   attribute vec4 aPaint; flat varying vec3 vPaint; // its real color, or below 0 when nobody recorded one, which the fourth number of aPaint says
   #ifdef SURFACES
@@ -236,8 +237,7 @@ export const buildingFragment = /* glsl */ `
   varying vec2 vWall; flat varying vec4 vBuild; varying vec3 vNormal2; varying vec3 vPos; varying float vDist;
   uniform float uBrick; uniform vec4 uFront; // inset, sill, frame contrast, brick threshold
   #ifdef SURFACES
-  uniform sampler2D uSurfaces;
-  uniform bool uSurfacesReady;
+  ${concrete}
   // Project onto the face in meters, not window bays. The second axis runs up the roof slope.
   vec2 surface(vec3 n, bool roof, float tall, vec3 paint, vec3 dx, vec3 dy, vec3 eye, float sun) {
     bool tiles = roof && abs(n.y) < 0.99;
@@ -437,6 +437,7 @@ export const buildingFragment = /* glsl */ `
     }
     if (!roof) paint *= grain;
     #endif
+    float wallHeight = vWall.y;
     if (roof) {
       float pictured = 0.0;
       #ifdef PHOTO
@@ -517,10 +518,22 @@ export const buildingFragment = /* glsl */ `
         float cover = 0.86 * (1.0 - 0.7 * max(worn, 0.8 * ruts)) * smoothstep(0.3, 0.95, n.y);
         paint = mix(paint, mix(paint * 0.62, vec3(0.90, 0.92, 0.95), cover), frostAt(vPos.y));
       } else paint = mix(paint, vec3(1.14, 1.13, 1.12), frostAt(vPos.y) * 0.92);
-    } else if (inner) paint *= 0.9;
-    else if (facade > 3.5) {
+    } else if (facade > 3.5 || inner) {
       float w = fwidth(vWall.y / 0.6);
-      if (facade < 4.5) paint *= 1.0 - 0.3 * band(vWall.y / 0.6, 0.0, 0.45, w);
+      // Only a generated deck has use 5 (suspended) or 6 (grounded).
+      if (use > 4.5) {
+        #ifdef SURFACES
+        if (uSurfacesReady && vDist < CAST_END) {
+          vec3 span = abs(dx) + abs(dy);
+          vec2 p = onFace(vPos, vNormal2);
+          paint = castFace(paint, p, p, max(span.x, max(span.y, span.z)), castWeight(vDist),
+                           use > 5.5 ? vWall.y - 20.0 : 10.0, vWall.x, vNormal2.y < -0.5);
+        }
+        #endif
+        wallHeight = tall;
+      }
+      if (inner) paint *= 0.9;
+      else if (facade < 4.5) paint *= 1.0 - 0.3 * band(vWall.y / 0.6, 0.0, 0.45, w);
       else if (tall < 0.0) {
         // A lime-washed cube, see parts.ts. Few and small openings, a door in some of the lowest rooms, and often a base of dark lava stone where the ground falls away.
         float ground = mod(-tall, 1000.0) * 0.1, high = floor(-tall / 1000.0) * 0.1, up = vWall.y - ground, floors = max(1.0, floor(high / 3.0 + 0.5)), storey = high / floors;
@@ -771,7 +784,7 @@ export const buildingFragment = /* glsl */ `
     vec3 lamps = lampColor(seed) * mix(vec3(lamp), roomGlow, roomy) * pane * uNight;
     // Walls darken near the street, where less sky reaches them.
     #ifdef HILLS
-    float over = roof || (facade > 3.5 && facade < 4.5) ? tall : vWall.y;
+    float over = roof || (facade > 3.5 && facade < 4.5) ? tall : wallHeight;
     #else
     float over = vPos.y;
     #endif

@@ -4,6 +4,17 @@ Checked 2026-12-27. Map geometry and recorded heights are from
 [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)
 via the [BBBike Seoul extract](https://download.bbbike.org/osm/bbbike/Seoul/).
 
+Amisan Garden, checked 2026-12-29: the central flower terraces behind
+Gyotaejeon lie between the [one-metre retaining wall](https://www.openstreetmap.org/way/446766413)
+and [rear wall](https://www.openstreetmap.org/way/446766417), south of the
+[chimneys](https://www.openstreetmap.org/way/791760610). The
+[Encyclopedia of Korean Culture](https://encykorea.aks.ac.kr/Article/E0034287)
+describes two main tiers and trailing plants. The drawing uses the four visible
+stone faces in [G41rn8's photograph](https://commons.wikimedia.org/wiki/File:Ondol_Chimneys_in_the_Amisan_Garden_of_Gyeongbokgung_IMG_2062.jpg)
+([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)) as a visual
+reference. Upper rises, spacing, colors and foliage are estimates. No photo
+is included. The trees, lawn beyond the wall and eastern hedge are untouched.
+
 Five modern works are drawn as plain shapes only, with
 [the same tools](../../../site/scripts/art/seoul-plain.mjs). They follow the mapped
 outlines and heights where there are any, in plain colors, and leave out all

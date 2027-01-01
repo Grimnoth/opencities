@@ -299,6 +299,12 @@
       "license": "MIT",
       "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/seoul-mmca.mjs",
       "used": "Shape of National Museum of Modern and Contemporary Art, Seoul"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/446766413",
+      "used": "Shape of Amisan Garden Terraces"
     }
   ]
 }

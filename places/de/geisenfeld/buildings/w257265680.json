@@ -1,0 +1,92 @@
+{
+ "id": "w257265680",
+ "name": "Building on Münchener Straße",
+ "by": "Soachkatzl",
+ "shapeSources": [
+  "https://download1.bayernwolke.de/a/lod2/citygml/692_5394.gml"
+ ],
+ "notes": "Walls, eaves and roofs follow the state's 3D model (LoD2). No open photo shows it from the street, so windows are estimated. The roof color is from the public aerial photo, the wall color is estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     48.6721969,
+     11.6223187
+    ],
+    [
+     48.6722119,
+     11.6224417
+    ],
+    [
+     48.672234,
+     11.6224356
+    ],
+    [
+     48.672218,
+     11.6223124
+    ]
+   ],
+   "top": 2.39,
+   "roofColor": "#857b72",
+   "roof": "slope",
+   "roofHeight": 0.4,
+   "slopeToward": 169,
+   "wall": "#e2dccf",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     48.672218,
+     11.6223124
+    ],
+    [
+     48.6722361,
+     11.6224516
+    ],
+    [
+     48.6722561,
+     11.6224463
+    ],
+    [
+     48.672238,
+     11.6223073
+    ]
+   ],
+   "top": 4.4,
+   "roofColor": "#857b72",
+   "roof": "slope",
+   "roofHeight": 2.26,
+   "slopeToward": 169,
+   "wall": "#e2dccf",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     48.672238,
+     11.6223073
+    ],
+    [
+     48.6722561,
+     11.6224463
+    ],
+    [
+     48.6722713,
+     11.6224422
+    ],
+    [
+     48.6722546,
+     11.622303
+    ]
+   ],
+   "top": 4.4,
+   "roofColor": "#857b72",
+   "roof": "slope",
+   "roofHeight": 1.87,
+   "slopeToward": 349,
+   "wall": "#e2dccf",
+   "windows": "separate"
+  }
+ ]
+}

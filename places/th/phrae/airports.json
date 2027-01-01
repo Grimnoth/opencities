@@ -1,0 +1,10 @@
+{"sources":["https://www.openstreetmap.org/copyright","https://davidmegginson.github.io/ourairports-data/runways.csv"],"read":"2026-12-31",
+"runways":[
+{"airport":"VTCP","record":239186,"ends":[[18.1253997,100.1639854],[18.1388706,100.165355]],"width":29.87,"labels":["01","19"],"offsets":[0,0],"ways":["w86013656"],"pavedBeyond":[70.55,75.66]}
+],
+"taxiways":[
+{"id":"w86013651","points":[[18.1318233,100.1632335],[18.1317119,100.1646277]]}
+],
+"aprons":[
+{"id":"w86013652","points":[[18.1310342,100.1631516],[18.1310945,100.1625889],[18.1326941,100.1627571],[18.1326373,100.1633087],[18.1318233,100.1632335]]}
+]}

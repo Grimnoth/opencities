@@ -176,12 +176,23 @@ test("only the newest run and attempt decide, never array order or a stale answe
   }
 });
 
-test("today's unrecorded negative answer cannot skip any opening profile", () => {
+test("an older unrecorded negative answer cannot skip any opening profile", () => {
   const e = evidence();
   e.runs[0].annotations.pop();
   for (const measure of ["comparison", "limits", "both"]) {
     assert.deepEqual(timing(r, { ...opening, measure }, e), { state: "needs a reason", why: "the check didn't record what it compared" });
   }
+});
+
+test("Frames records one comparison before artifacts; a second record cannot override it", () => {
+  const workflow = readFileSync(new URL("../../.github/workflows/frames.yml", import.meta.url), "utf8");
+  const answer = workflow.split("\n  answer:")[1].split("\n  pack:")[0];
+  assert.equal(answer.match(/::notice title=Speed comparison::/g)?.length, 1);
+  assert.match(answer, /git merge-base "\$BASE_SHA" "\$HEAD_SHA"[^]*::notice title=Speed comparison::[^]*\n      - uses:[^]*download-artifact/);
+  assert.match(answer, /::stop-commands::\$token[^]*frames-bundle\.mjs decide counts[^]*::\$token::[^]*::notice title=Speed test::/);
+  const e = evidence();
+  e.runs[0].annotations.unshift({ ...comparison, message: `1874 main ${mergeBase} ${b}` });
+  assert.equal(timing(r, opening, e).why, "No matching speed comparison");
 });
 
 test("both answers need exactly one record of this PR, target, merge base and head", () => {

@@ -4,6 +4,7 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { paving } from "../../packages/opencities/src/builder/pavement.mjs";
 import { clipBox, clipPath } from "../../packages/opencities/src/builder/shapes.mjs";
 import { ownerOf } from "../../packages/opencities/src/engine/beside.ts";
 import { tileOf } from "../../packages/opencities/src/engine/grid.ts";
@@ -20,7 +21,7 @@ const FLAT = ["land", "green", "water", "islands", "piers", "sand"];
 /** What the simple tiles still show: buildings this tall or this wide, in meters, and roads this wide. */
 const KEEP = { 13: { tall: 14, wide: 1500, road: 9, green: 3000 }, 11: { tall: 60, wide: 1e9, road: 1e9, green: 60_000 } };
 /** These belong to a place and can't be cut yet, so a place with one is refused instead of losing it quietly. */
-const LATER = ["tapers", "beams", "falls", "beyond", "airfield"];
+const LATER = ["tapers", "beams", "falls", "beyond"];
 const json = (f) => JSON.parse(readFileSync(f, "utf8"));
 const short = (...all) => { const h = createHash("sha256"); for (const a of all) h.update(a); return h.digest("hex").slice(0, 12); };
 const turn = (d) => ((d + 180) % 360 + 360) % 360 - 180;
@@ -81,9 +82,20 @@ async function open(head, folder, place) {
   }
   for (const s of base.stadiums) add("s", 0, [s], two(s.slice(1)), s[0]);
   const flat = Object.fromEntries(FLAT.map((k) => [k, (base[k] ?? []).map((r) => two(r)).map((ring) => ({ ring, box: spanOf(ring), size: areaOf(ring) / 4 }))]));
+  // Unpack centimeters into the same half meters as the other ground layers.
+  const airfield = (base.airfield ?? []).map(([rgb, ...patches]) => {
+    let x = 0, y = 0;
+    const shapes = [];
+    for (let i = 0; i < patches.length;) {
+      const count = patches[i++], ring = [];
+      for (let k = 0; k < count; k++) ring.push([(x += patches[i++]) / 50, (y += patches[i++]) / 50]);
+      shapes.push({ ring, box: spanOf(ring) });
+    }
+    return { rgb, shapes };
+  });
   const trees = existsSync(join(folder, "trees.bin")) ? readFileSync(join(folder, "trees.bin")) : Buffer.alloc(0);
   return {
-    ...head, zero, things, known, flat, trees: new Int16Array(trees.buffer.slice(trees.byteOffset, trees.byteOffset + trees.length)),
+    ...head, zero, things, known, flat, airfield, trees: new Int16Array(trees.buffer.slice(trees.byteOffset, trees.byteOffset + trees.length)),
     height: (lon, lat) => { const [x, y] = head.meters([lon, lat, lon, lat]); return level(x, -y) + zero; },
     roads: base.roads.map(([wide, ...r]) => ({ wide, line: two(r), box: spanOf(two(r)) })),
     decks: (base.decks ?? []).map(([wide, ...r], i) => ({ wide, line: two(r, 3).map(([x, y, up]) => [x, y, up + zero * 2]), box: spanOf(two(r, 3)), color: base.deckColors?.[i] ?? "", bank: base.banks?.includes(i) ?? false })),
@@ -150,8 +162,15 @@ export function fullTile(box, places, things) {
     if (t.place.known[t.id]) own.k[t.id] = t.place.known[t.id];
   }
   const decks = [], around = [], posts = [], trees = [];
+  // The tile has its own terrain triangles. Cut again in tile steps, without the photo's padding.
+  const { layers, paint } = paving({ half: 0, cell: UNITS / CELLS });
   for (const { place, box: own } of shares(box, places)) {
     const near = place.meters(own).map((v) => v * 2), to = stepsIn(box, place), more = [near[0] - 80, near[1] - 80, near[2] + 80, near[3] + 80];
+    for (const { rgb, shapes } of place.airfield) for (const f of shapes) {
+      if (!cross(f.box, near)) continue;
+      const ring = clipBox(f.ring, near);
+      if (ring) paint(ring.map(to).map(([x, y]) => [x, -y]), rgb);
+    }
     for (const d of place.decks) {
       if (!cross([d.box[0] - 1, d.box[1] - 1, d.box[2] + 1, d.box[3] + 1], more)) continue;
       const row = (c) => [d.wide, d.color, Number(d.bank), ...c.flatMap(to)];
@@ -163,7 +182,7 @@ export function fullTile(box, places, things) {
     for (const [x, y, ...r] of place.posts) if (holds(x, y)) posts.push([...to([x, y]), ...r]);
     for (let i = 0; i < place.trees.length; i += 3) if (holds(place.trees[i], place.trees[i + 1])) trees.push(...to([place.trees[i], place.trees[i + 1]]), place.trees[i + 2]);
   }
-  return { h: steps(heights(box, places)), ...painted(box, places), towns: [...towns.values()], decks, ...(around.length && { around }), posts, trees: Buffer.from(Int16Array.from(trees).buffer).toString("base64"), look: shares(box, places)[0].place.style };
+  return { h: steps(heights(box, places)), ...painted(box, places), ...(layers.length && { airfield: layers }), towns: [...towns.values()], decks, ...(around.length && { around }), posts, trees: Buffer.from(Int16Array.from(trees).buffer).toString("base64"), look: shares(box, places)[0].place.style };
 }
 const steps = (list) => list.map((v, i) => v - (i ? list[i - 1] : 0));
 
@@ -191,6 +210,7 @@ export async function makeTiles(ids, from, to, say = () => {}) {
   const heads = ids.map((id) => {
     const folder = join(from, id), place = json(join(folder, "place.json"));
     if (!place.squares) throw new Error(`${id} isn't prepared yet. Run npm run prepare-data -w site first`);
+    if (place.power) throw new Error(`${id} has overhead lines, which the shared map can't show yet`);
     const stamp = short(JSON.stringify(place), ...["near.webp", "mid.webp", "far.webp", "trees.bin"].map((f) => join(folder, f)).filter(existsSync).map((f) => readFileSync(f)));
     return { ...headOf(id, place), folder, place, stamp };
   });

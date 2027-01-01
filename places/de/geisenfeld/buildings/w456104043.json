@@ -1,0 +1,135 @@
+{
+ "id": "w456104043",
+ "name": "Mühlstraße 24 a",
+ "by": "Soachkatzl",
+ "shapeSources": [
+  "https://download1.bayernwolke.de/a/lod2/citygml/692_5396.gml"
+ ],
+ "notes": "Walls, eaves and roofs follow the state's 3D model (LoD2). No open photo shows it from the street, so windows are estimated. The roof color is from the public aerial photo, the wall color is estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     48.6890669,
+     11.6148448
+    ],
+    [
+     48.6890803,
+     11.6148471
+    ],
+    [
+     48.6890787,
+     11.6148698
+    ],
+    [
+     48.6890502,
+     11.6148784
+    ],
+    [
+     48.6890524,
+     11.6148487
+    ],
+    [
+     48.6890235,
+     11.6148437
+    ],
+    [
+     48.6890306,
+     11.6147446
+    ],
+    [
+     48.6890449,
+     11.6147462
+    ],
+    [
+     48.6890718,
+     11.6147794
+    ]
+   ],
+   "top": 8.99,
+   "roofColor": "#787053",
+   "roof": "slope",
+   "roofHeight": 4.99,
+   "slopeToward": 186,
+   "wall": "#e3ddcc",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     48.6890669,
+     11.6148448
+    ],
+    [
+     48.6890718,
+     11.6147794
+    ],
+    [
+     48.6890838,
+     11.6147944
+    ],
+    [
+     48.6890803,
+     11.6148471
+    ]
+   ],
+   "top": 7.79,
+   "roofColor": "#787053",
+   "roof": "slope",
+   "roofHeight": 1.24,
+   "slopeToward": 6,
+   "wall": "#e3ddcc",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     48.6890509,
+     11.6148062
+    ],
+    [
+     48.6890509,
+     11.6148171
+    ],
+    [
+     48.6890563,
+     11.6148171
+    ],
+    [
+     48.6890563,
+     11.6148062
+    ]
+   ],
+   "base": 5.62,
+   "top": 9.89,
+   "wall": "#9a5f45",
+   "roofColor": "#9a5f45",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     48.6890502,
+     11.6148052
+    ],
+    [
+     48.6890502,
+     11.6148181
+    ],
+    [
+     48.6890569,
+     11.6148181
+    ],
+    [
+     48.6890569,
+     11.6148052
+    ]
+   ],
+   "base": 9.89,
+   "top": 9.99,
+   "wall": "#4a4440",
+   "roofColor": "#4a4440",
+   "windows": "none"
+  }
+ ]
+}

@@ -1,0 +1,213 @@
+{
+  "id": "np/suryabinayak",
+  "name": "Suryabinayak",
+  "region": "Bagmati Province",
+  "country": "Nepal",
+  "names": {
+    "hi": {
+      "name": "सूर्यविनायक",
+      "region": "बागमती प्रदेश"
+    },
+    "ne": {
+      "name": "सूर्यविनायक",
+      "region": "बागमती प्रदेश"
+    }
+  },
+  "kind": "city",
+  "center": [
+    27.645,
+    85.4
+  ],
+  "reach": 3200,
+  "population": null,
+  "populationSource": null,
+  "qualifies": "Suryabinayak is a city, a town or a village.",
+  "osm": "node/2251961918",
+  "wikidata": null,
+  "within": {
+    "city": "Bhaktapur",
+    "wikidata": "Q843138",
+    "source": "https://www.openstreetmap.org/node/2251961918",
+    "checked": "2027-01-01"
+  },
+  "style": "nepal",
+  "maintainers": [
+    "meravi"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 28277,
+    "drawn": 26000,
+    "recorded": 12,
+    "floors": 476,
+    "guessed": 25512,
+    "sections": 289,
+    "bridges": 6,
+    "trees": 42422,
+    "mappedTrees": 57
+  },
+  "relief": 645,
+  "built": "2027-01-01",
+  "added": "2027-01-01",
+  "view": {
+    "at": [
+      27.6445,
+      85.4085
+    ],
+    "facing": 330,
+    "distance": 700,
+    "rise": 0.35
+  },
+  "landmarks": [
+    {
+      "id": "w620754159",
+      "name": "Anantalingeshwor Mahadev Temple"
+    },
+    {
+      "id": "w227958650",
+      "name": "Pilot Baba Ashram",
+      "shape": [
+        {
+          "ends": [
+            [
+              27.64046,
+              85.42253
+            ],
+            [
+              27.64058,
+              85.42253
+            ]
+          ],
+          "width": 14,
+          "low": 351,
+          "high": 361
+        }
+      ]
+    },
+    {
+      "id": "w620758402",
+      "name": "Charkhandi Temple",
+      "shape": [
+        {
+          "ends": [
+            [
+              27.64707,
+              85.39345
+            ],
+            [
+              27.64719,
+              85.39345
+            ]
+          ],
+          "width": 14,
+          "low": 58,
+          "high": 68
+        }
+      ]
+    },
+    {
+      "id": "n9611991103",
+      "name": "Sirutar Temple",
+      "shape": [
+        {
+          "ends": [
+            [
+              27.6493,
+              85.38493
+            ],
+            [
+              27.64942,
+              85.38493
+            ]
+          ],
+          "width": 14,
+          "low": 48,
+          "high": 58
+        }
+      ]
+    },
+    {
+      "id": "w341926668",
+      "name": "Suryabinayak Municipality Hospital"
+    }
+  ],
+  "private": [
+    "n11934452009",
+    "w1036214148",
+    "w1036214369",
+    "w1036215047",
+    "w1036215247",
+    "w1036215344",
+    "w1036215389",
+    "w1036215406",
+    "w1036217463",
+    "w1036217465",
+    "w1036217466",
+    "w1113729108",
+    "w1120950487",
+    "w1167936824",
+    "w1171213943",
+    "w1208789429",
+    "w1226920354",
+    "w1279552992",
+    "w1286943301",
+    "w1374035792",
+    "w1380908450",
+    "w1380908451",
+    "w1380908452",
+    "w1504936463",
+    "w1554688791",
+    "w214788055",
+    "w214788590",
+    "w216737932",
+    "w240117057",
+    "w277499154",
+    "w277499156",
+    "w277984032",
+    "w277988540",
+    "w302985285",
+    "w310341987",
+    "w322255343",
+    "w341040409",
+    "w341458807",
+    "w341481922",
+    "w341577913",
+    "w341652312",
+    "w341801996",
+    "w341843984",
+    "w341891992",
+    "w342585148",
+    "w342724478",
+    "w343050735",
+    "w343737368",
+    "w430275671",
+    "w430276672",
+    "w517596507",
+    "w669472471",
+    "w669472472",
+    "w705789871",
+    "w838588089",
+    "w899435999",
+    "w899436275"
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "World Bank Climate Change Knowledge Portal, ERA5 0.25 degree (contains modified Copernicus Climate Change Service information)",
+      "license": "CC BY 4.0",
+      "url": "https://datacatalog.worldbank.org/search/dataset/0065626/climate-change-knowledge-portal-observed-climate-data-era5-0-25-degree",
+      "used": "Average rain and warmth, for how wild grass looks"
+    }
+  ]
+}
