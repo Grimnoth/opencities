@@ -4,6 +4,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { shapeIn, tallOf, SHAPES, withShape } from "../engine/tree-shapes.mjs";
 import { addFamousTrees } from "./famous.mjs";
+import { plantWoods } from "./woods.mjs";
 import { project } from "./geo.mjs";
 import { overpass, RECENT } from "./net.mjs";
 import { shapeFrom } from "./plants.mjs";
@@ -66,5 +67,7 @@ export async function addTreeShapes(folder, say = () => {}) {
   const total = rows.length / 3;
   say(`Shapes of trees: ${total - (counts.usual ?? 0)} of ${total} named. ${Object.entries(counts).sort((x, y) => y[1] - x[1]).map(([k, n]) => `${n} ${k}`).join(", ")}.`);
   await addFamousTrees(folder, say, own?.list ?? []);
+  // What no list names gets the usual trees of its woods or its region, last, so every list and survey comes first.
+  await plantWoods(folder, say, { needed: false });
   return counts;
 }

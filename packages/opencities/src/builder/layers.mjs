@@ -8,6 +8,7 @@ import { postOf } from "../engine/postbox-kinds.mjs";
 import { yearsIn } from "./records.mjs";
 import { signPlace, signStyle } from "./signs.mjs";
 import { systemsIn } from "./stations.mjs";
+import { woodsOf } from "./woods.mjs";
 
 /**
  * @typedef {{ extract?: string, ways?: object[], quick?: boolean }} Options `extract` is a downloaded map. `ways` are the streets that `npm run new` has just read. `quick` asks a busy service only once.
@@ -42,10 +43,10 @@ export const LAYERS = [
   { id: "years", file: "years.json", fits: (place) => yearsIn(place.center), run: async (folder, say) => (await import("./years.mjs")).addYears(folder, say) },
   { id: "about", file: "about.json", run: async (folder, say, o) => (await import("./about.mjs")).addAbout(folder, say, o) },
   { id: "sights", file: "sights.json", fits: (place) => place.kind === "park", run: async (folder, say) => (await import("./sights.mjs")).addSights(folder, say) },
-  // Trees last. What a survey, the city or the map says comes first, then the trees that a page says a place is known for, and then the plants of its woods.
+  // Trees last. What a survey, the city or the map says comes first, then the trees that a page says a place is known for, and then the plants of its woods or its region.
   { id: "tree-shapes", unnoted: "made", trees: true, inNew: true, run: async (folder, say) => (await import("./tree-shapes.mjs")).addTreeShapes(folder, say) },
   { id: "famous-trees", unnoted: "made", trees: true, fits: (place) => place.famousTrees?.length, run: async (folder, say) => (await import("./famous.mjs")).addFamousTrees(folder, say) },
-  { id: "woods", unnoted: "made", trees: true, fits: (place) => place.woods, run: async (folder, say) => (await import("./woods.mjs")).plantWoods(folder, say) },
+  { id: "woods", version: 2, unnoted: "made", trees: true, fits: (place) => woodsOf(place), run: async (folder, say) => (await import("./woods.mjs")).plantWoods(folder, say, { needed: false }) },
 ];
 
 export const NOTED = "layers.json";
