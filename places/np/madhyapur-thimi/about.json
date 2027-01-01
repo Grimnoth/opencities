@@ -1,0 +1,84 @@
+{
+  "source": "OpenStreetMap contributors and Wikidata",
+  "license": "ODbL",
+  "read": "2027-01-01",
+  "buildings": {
+    "w1187721756": {
+      "hours": "Mo-Th 10:00-17:00; Fr 10:00-15:00"
+    },
+    "w1366200521": {
+      "address": "32 Koteshwor"
+    },
+    "w1562450590": {
+      "address": "32 koteshwor 32",
+      "hours": "9:00 - 5:00"
+    },
+    "w206901711": {
+      "address": "9 sunny"
+    },
+    "w206970115": {
+      "address": "2 Ananda marg"
+    },
+    "w219080969": {
+      "address": "14 Arniko Raj Marga"
+    },
+    "w222839956": {
+      "address": "8 Kandaghari"
+    },
+    "w233361373": {
+      "hours": "08:00-16:00"
+    },
+    "w233475933": {
+      "hours": "9:00 - 16:00"
+    },
+    "w233938205": {
+      "hours": "Su-Fr 10:00-16:00"
+    },
+    "w306783062": {
+      "hours": "Su-Fr 09:00-18:00"
+    },
+    "w341466938": {
+      "address": "436 Gauri Putra Marg"
+    },
+    "w341532571": {
+      "hours": "24/7"
+    },
+    "w341905651": {
+      "address": "12.C Naya Basti"
+    },
+    "w342123318": {
+      "hours": "07:00-19:00"
+    },
+    "w343179072": {
+      "address": "Madhyapur Thimi RadheRadhe Road",
+      "hours": "sunrise-sunset"
+    },
+    "w344541543": {
+      "address": "15 Siddharta Marga"
+    },
+    "w344541561": {
+      "hours": "8:00 - 17:00"
+    },
+    "w344542385": {
+      "hours": "Su-Fr 10:00-04:00"
+    },
+    "w353623810": {
+      "hours": "Mo-Su 06:00-20:00"
+    },
+    "w494349782": {
+      "hours": "9:00 - 16:00"
+    },
+    "w494349889": {
+      "hours": "9:00- 17:00"
+    },
+    "w509540433": {
+      "hours": "Su-Th 10:00-16:00,Fr 10:00-13:00"
+    },
+    "w509784363": {
+      "hours": "06:00-09:00"
+    },
+    "w509791247": {
+      "hours": "09:00-17:00"
+    }
+  }
+}

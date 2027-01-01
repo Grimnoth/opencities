@@ -1,0 +1,286 @@
+{
+  "id": "np/madhyapur-thimi",
+  "name": "Madhyapur Thimi",
+  "region": "Bagmati Province",
+  "country": "Nepal",
+  "names": {
+    "hi": {
+      "name": "मध्यपुर थिमि",
+      "region": "बागमती प्रदेश"
+    },
+    "ne": {
+      "name": "मध्यपुर थिमि",
+      "region": "बागमती प्रदेश"
+    }
+  },
+  "kind": "city",
+  "center": [
+    27.682,
+    85.3838
+  ],
+  "reach": 2500,
+  "population": null,
+  "populationSource": null,
+  "qualifies": "Madhyapur Thimi is a city, a town or a village.",
+  "osm": "node/6508542863",
+  "wikidata": null,
+  "within": {
+    "city": "Bhaktapur",
+    "wikidata": "Q843138",
+    "source": "https://www.openstreetmap.org/node/6508542863",
+    "checked": "2027-01-01"
+  },
+  "style": "nepal",
+  "maintainers": [
+    "meravi"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 27457,
+    "drawn": 26000,
+    "recorded": 27,
+    "floors": 666,
+    "guessed": 25307,
+    "sections": 362,
+    "bridges": 16,
+    "trees": 7142,
+    "mappedTrees": 36
+  },
+  "relief": 70,
+  "built": "2027-01-01",
+  "added": "2027-01-01",
+  "view": {
+    "at": [
+      27.6765,
+      85.3848
+    ],
+    "facing": 350,
+    "distance": 600,
+    "rise": 0.35
+  },
+  "landmarks": [
+    {
+      "id": "n1945526719",
+      "name": "Balkumari Temple",
+      "shape": [
+        {
+          "ends": [
+            [
+              27.67586,
+              85.38532
+            ],
+            [
+              27.67598,
+              85.38532
+            ]
+          ],
+          "width": 14,
+          "low": 47,
+          "high": 57
+        }
+      ]
+    },
+    {
+      "id": "n1945526732",
+      "name": "Siddhikali Temple",
+      "shape": [
+        {
+          "ends": [
+            [
+              27.6807,
+              85.3831
+            ],
+            [
+              27.68082,
+              85.3831
+            ]
+          ],
+          "width": 14,
+          "low": 26,
+          "high": 36
+        }
+      ]
+    },
+    {
+      "id": "n4295590488",
+      "name": "Nagadesh Siddhi Ganesh Temple",
+      "shape": [
+        {
+          "ends": [
+            [
+              27.68415,
+              85.38438
+            ],
+            [
+              27.68427,
+              85.38438
+            ]
+          ],
+          "width": 14,
+          "low": 47,
+          "high": 57
+        }
+      ]
+    },
+    {
+      "id": "n4313036674",
+      "name": "Krishna Temple",
+      "shape": [
+        {
+          "ends": [
+            [
+              27.68936,
+              85.38183
+            ],
+            [
+              27.68948,
+              85.38183
+            ]
+          ],
+          "width": 14,
+          "low": 50,
+          "high": 60
+        }
+      ]
+    },
+    {
+      "id": "n3489694998",
+      "name": "Shankhadhar Sakhwa Statue",
+      "shape": [
+        {
+          "ends": [
+            [
+              27.67343,
+              85.38528
+            ],
+            [
+              27.67355,
+              85.38528
+            ]
+          ],
+          "width": 14,
+          "low": 23,
+          "high": 33
+        }
+      ]
+    }
+  ],
+  "private": [
+    "n4250189291",
+    "n9969216585",
+    "r4847079",
+    "w1036214148",
+    "w1036214369",
+    "w1036215047",
+    "w1036215247",
+    "w1036215344",
+    "w1036215389",
+    "w1036215406",
+    "w1036217463",
+    "w1036217465",
+    "w1036217466",
+    "w1102815612",
+    "w1113729108",
+    "w1120950487",
+    "w1120950871",
+    "w1128426977",
+    "w1135895905",
+    "w1167936824",
+    "w1175017138",
+    "w1208789429",
+    "w1215804236",
+    "w1226920354",
+    "w1246998301",
+    "w1279553967",
+    "w1374035792",
+    "w1380908450",
+    "w1380908451",
+    "w1380908452",
+    "w1504936463",
+    "w1537644445",
+    "w177782720",
+    "w198405604",
+    "w205599222",
+    "w205599266",
+    "w205724693",
+    "w206069767",
+    "w206075263",
+    "w206095950",
+    "w206513378",
+    "w206882915",
+    "w211225374",
+    "w214788590",
+    "w216737932",
+    "w224823206",
+    "w234099774",
+    "w237657944",
+    "w238547333",
+    "w238547406",
+    "w238547472",
+    "w244212305",
+    "w277984032",
+    "w277988540",
+    "w293272935",
+    "w302528844",
+    "w302985285",
+    "w304674449",
+    "w310341987",
+    "w322255343",
+    "w341040409",
+    "w341458807",
+    "w341481922",
+    "w341577913",
+    "w341652312",
+    "w341684868",
+    "w341801996",
+    "w341843984",
+    "w341891992",
+    "w341942365",
+    "w341997297",
+    "w342585148",
+    "w343050735",
+    "w343737368",
+    "w343894109",
+    "w344542412",
+    "w421803699",
+    "w430275671",
+    "w430276672",
+    "w457639894",
+    "w517596507",
+    "w550794313",
+    "w618705588",
+    "w647589915",
+    "w647589916",
+    "w669472471",
+    "w669472472",
+    "w699324343",
+    "w705789871",
+    "w812429766",
+    "w819424523",
+    "w820176124",
+    "w826164502",
+    "w838588089",
+    "w899436275",
+    "w914682241"
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "World Bank Climate Change Knowledge Portal, ERA5 0.25 degree (contains modified Copernicus Climate Change Service information)",
+      "license": "CC BY 4.0",
+      "url": "https://datacatalog.worldbank.org/search/dataset/0065626/climate-change-knowledge-portal-observed-climate-data-era5-0-25-degree",
+      "used": "Average rain and warmth, for how wild grass looks"
+    }
+  ]
+}
