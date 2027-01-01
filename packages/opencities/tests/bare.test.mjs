@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { bareGround, levelWater, tallSpots, wideWater } from "../src/builder/bare.mjs";
 import { needsBare } from "../src/builder/records.mjs";
-import { fewLawns, leaveOut } from "../src/builder/scene.mjs";
+import { fewLawns, keepInside, leaveOut } from "../src/builder/scene.mjs";
 import { roofColor, rowOf, underside } from "../src/builder/sections.mjs";
 
 const across = 61, half = 960, cell = 32, center = [1.3, 103.8], kx = 111320 * Math.cos((1.3 * Math.PI) / 180);
@@ -102,4 +102,11 @@ test("small lawns far from the center go only when a city has too many", () => {
   const near = lawn(500, 12), small = lawn(5000, 12), large = lawn(5000, 40);
   assert.equal(fewLawns([near, small, large]).length, 3);
   assert.deepEqual(fewLawns([near, small, large], 12000), [near, large]);
+});
+
+test("only the buildings and sections inside a city's border stay, and none in a hole in it", () => {
+  const square = (lat, lon, w) => [[lat, lon], [lat, lon + w], [lat + w, lon + w], [lat + w, lon]], line = (...q) => square(...q).map(([lat, lon]) => ({ lat, lon })), way = (id, ...q) => ({ type: "way", id, geometry: line(...q) });
+  const map = { buildings: [way(1, 60.41, 22.21, 0.001), way(2, 60.45, 22.25, 0.001), way(3, 60.6, 22.21, 0.001), { type: "relation", id: 4, members: [{ role: "outer", geometry: line(60.42, 22.22, 0.001) }] }], parts: [way(5, 60.41, 22.21, 0.0005), way(6, 60.6, 22.21, 0.0005)] };
+  keepInside(map, [square(60.4, 22.2, 0.1), square(60.44, 22.24, 0.02)]);
+  assert.deepEqual([...map.buildings, ...map.parts].map((b) => b.id), [1, 4, 5]);
 });

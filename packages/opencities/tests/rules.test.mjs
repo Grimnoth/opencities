@@ -3,6 +3,8 @@ import { test } from "node:test";
 import sharp from "sharp";
 import { aboutPlace, bestOf, copyOf, FURTHEST, kindOf, reachOf, slug, townIn } from "../src/builder/places.mjs";
 import { clearHaze, stepFor } from "../src/builder/ground.mjs";
+import { softOutside } from "../src/builder/ground.mjs";
+import { distantCoast } from "../src/builder/shapes.mjs";
 import { buildScene, halfOf, includeCompleted } from "../src/builder/scene.mjs";
 import { clip, coastReach, join, landFrom } from "../src/builder/shapes.mjs";
 import { area, project, tidy } from "../src/builder/geo.mjs";
@@ -219,6 +221,24 @@ test("confirmed completions replace stale construction tags only for the listed 
   assert.deepEqual(listedBuilding.tags, { building: "hospital" });
   assert.equal(elsewhere.tags.building, "construction");
   assert.deepEqual(finished.tags, { building: "apartments", height: "32" });
+});
+
+test("a coast beyond the edge is drawn roughly, and every point inside stays", () => {
+  const wavy = Array.from({ length: 41 }, (_, i) => [i * 10 - 200, i % 2 ? 3 : 0]), ring = [...wavy, [200, -300], [-200, -300]];
+  const [out] = distantCoast([ring], 100, 12), inside = (r) => r.filter((q) => Math.max(...q.map(Math.abs)) <= 100);
+  assert.deepEqual(inside(out), inside(ring));
+  assert.ok(out.length < ring.length - 12);
+  // A rock far outside is left out, and an island of some size stays.
+  assert.equal(distantCoast([[[300, 300], [304, 300], [302, 304]], [[300, 300], [400, 300], [400, 400], [300, 400]]], 100, 12).length, 1);
+});
+
+test("a photo stays sharp inside the city's border and is blurred outside it", async () => {
+  const { default: sharp } = await import("sharp"), noise = await sharp({ create: { width: 200, height: 200, channels: 3, background: "#808080", noise: { type: "gaussian", mean: 128, sigma: 50 } } }).png().toBuffer();
+  const out = await softOutside(noise, [[[0, 0], [100, 0], [100, 200], [0, 200]]], { blur: 6, edge: 5 });
+  const rough = async (png, left) => (await sharp(await sharp(png).extract({ left, top: 20, width: 60, height: 160 }).toBuffer()).stats()).channels[0].stdev;
+  assert.equal((await sharp(out).metadata()).channels, 3);
+  assert.ok(Math.abs((await rough(out, 10)) - (await rough(noise, 10))) < 1);
+  assert.ok((await rough(out, 130)) < 10);
 });
 
 test("a coast that the map file cuts past the map's edge still closes", () => {
