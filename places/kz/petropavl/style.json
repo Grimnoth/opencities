@@ -1,0 +1,10 @@
+{
+  "about": "Pale gray panels, cream plaster and old red brick, with gray, green and brown metal roofs among birches above the Ishim.",
+  "walls": ["#dbd7cb", "#c8c6bd", "#b06a52", "#d0b690", "#e8e4da", "#b2aa9b", "#9a9fa1"],
+  "roofs": ["#8e8e8b", "#7b8789", "#a9a7a0"],
+  "ground": "#9da07c",
+  "road": "#606265",
+  "green": "#5d7a48",
+  "tiles": ["#7f4e3f", "#50725f", "#68737a", "#8a5b49"],
+  "glass": 0.3
+}
