@@ -22,6 +22,11 @@ const named = nameInFacts(folder);
 if (named.length) console.log(`✓ added the missing name of ${named.join(", ")}`);
 const author = (await run("gh", ["api", "user", "--jq", ".login"], at)), names = await run("npm", ["run", "-s", "languages", "--", `places/${id}`], at);
 console.log(names.ok ? "✓ names in every language" : `! Names couldn't be read. Try again later: npm run languages -- places/${id}`);
+// Main may have gained a layer since a new place was built. An older place keeps what it has, so a change to one of its buildings stays small.
+if (!(await run("git", ["cat-file", "-e", `${main}:places/${id}/place.json`], at)).ok) {
+  const filled = await run("npm", ["run", "-s", "layers", "--", `places/${id}`], at), added = filled.said.match(/ gets (.+)\.$/m)?.[1];
+  console.log(filled.ok ? `✓ every layer that main has${added ? `. It lacked ${added}, so commit what changed` : ""}` : `! Some layers couldn't be made. Try again later: npm run layers -- places/${id}`);
+}
 
 // The pictures of the last run show the place as it was then.
 clear(out);
