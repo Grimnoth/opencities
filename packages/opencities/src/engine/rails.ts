@@ -503,7 +503,7 @@ export async function buildRails(data: Rails, ground: Ground, skin: Skin, rest: 
   for (let index = 0; index < data.platforms.length; index++) {
     if ((index + 1) % 60 === 0) await rest();
     const { ring, faces } = footing.platform(index), { bed } = squareAt(ring[0]), k = THREE.ShapeUtils.area(ring.map((p) => new THREE.Vector2(p.x, p.z))) < 0 ? -1 : 1, down = (p: Point, by: number): Point => ({ ...p, y: p.y - by });
-    if (footing.below(index)) for (const [a, b, c] of faces) dug.platform(ring[a], ring[b], ring[c]);
+    if (footing.below(index)) for (const [a, b, c] of faces) dug.platform(ring[a], ring[b], ring[c], footing.covered);
     for (const t of faces) for (const i of t) bed.add(ring[i], [0, 1, 0], 0, 0, EDGE);
     let hollow = false;
     ring.forEach((a, i) => {

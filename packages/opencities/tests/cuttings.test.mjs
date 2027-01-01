@@ -4,6 +4,7 @@ import { sunkPlatforms, treesBeside } from "../src/builder/cuttings.mjs";
 import { dug, packed, unpacked } from "../src/builder/trains.mjs";
 import { cuttings } from "../src/engine/cuttings.ts";
 import { footingOf } from "../src/engine/footing.ts";
+import { worldOf } from "../src/engine/explore/collide.ts";
 import { Corners } from "../src/engine/rails.ts";
 
 const place = { center: [41, -87], reach: 1000 }, scene = { roads: [], decks: [] }, METERS = 111_320, flat = () => 0;
@@ -63,13 +64,43 @@ test("a wide sunken platform opens the ground and supports walking to its outer 
   const f = footingOf(data, flat), dig = cuttings(flat, () => new Corners());
   const { ring, faces } = f.platform(0);
   assert.ok(f.below(0));
-  for (const [a, b, c] of faces) dig.platform(ring[a], ring[b], ring[c]);
+  for (const [a, b, c] of faces) dig.platform(ring[a], ring[b], ring[c], f.covered);
   assert.equal(dig.lids.length, 18);
   for (const x of [0, 20, 40]) {
     assert.equal(f.cut(x, -8).y, -5.2);
     assert.equal(f.ground(x, -8), -5.2);
     assert.equal(f.cut(x, -8.1), null);
   }
+});
+
+test("a wide underground platform supports walkers without opening the street", () => {
+  const data = rails([9, 0, 0, -80, 400, 0, 0]);
+  data.platforms = [packed([[0, 2], [0, 25], [40, 25], [40, 2]].map(([x, y]) => ({ x, y, up: -7.2 })))];
+  const f = footingOf(data, flat), dig = cuttings(flat, () => new Corners());
+  const { ring, faces } = f.platform(0);
+  for (const [a, b, c] of faces) dig.platform(ring[a], ring[b], ring[c], f.covered);
+  assert.equal(dig.lids.length, 0);
+  const world = worldOf([], flat, [], undefined, [], [], undefined, () => f);
+  for (const z of [-2, -5, -8, -25]) {
+    assert.equal(f.cut(20, z).roofed, true);
+    assert.equal(world.floor(20, 0, z), 0);
+    assert.ok(Math.abs(world.floor(20, -7.2, z) + 7.2) < 1e-6);
+  }
+});
+
+test("a street across the middle of a platform stays closed only over the tunnel", () => {
+  const data = rails([1, 0, 0, -80, 160, 0, 0], [9, 160, 0, -80, 80, 0, 0], [1, 240, 0, -80, 160, 0, 0]);
+  data.platforms = [packed([[0, 2], [0, 8], [40, 8], [40, 2]].map(([x, y]) => ({ x, y, up: -7.2 })))];
+  const f = footingOf(data, flat), dig = cuttings(flat, () => new Corners());
+  const { ring, faces } = f.platform(0);
+  for (const [a, b, c] of faces) dig.platform(ring[a], ring[b], ring[c], f.covered);
+  const xs = dig.lids.filter((_, i) => i % 3 === 0);
+  assert.ok(xs.includes(0) && xs.includes(40));
+  for (let i = 0; i < xs.length; i += 3) {
+    const triangle = xs.slice(i, i + 3);
+    assert.ok(Math.max(...triangle) <= 16 || Math.min(...triangle) >= 24);
+  }
+  for (const x of [8, 20, 32]) assert.equal(f.cut(x, -8).roofed, x === 20);
 });
 
 test("a bridge that ends at a tunnel comes down to its mouth without a step", () => {

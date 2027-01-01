@@ -69,9 +69,9 @@ export function footingOf({ tracks, platforms, viaducts = [] }: Pick<Rails, "tra
     return made;
   };
   /** What kind of track is nearest to a spot at about this height, or null without one within 12 m. */
-  const beside = (x: number, y: number, z: number) => {
-    let far = 12, kind: number | null = null;
-    for (const k of near(x, z).rails) { const at = from(k, x, z); if (at.far < far && Math.abs(at.y - y) < 4) { far = at.far; kind = all[k + 6]; } }
+  const beside = (x: number, y: number, z: number, candidates = near(x, z).rails, far = 12) => {
+    let kind: number | null = null;
+    for (const k of candidates) { const at = from(k, x, z); if (at.far < far && Math.abs(at.y - y) < 4) { far = at.far; kind = all[k + 6]; } }
     return kind;
   };
   /** How high the bank of a track is. It ends where its line does, so none reaches out under a bridge. */
@@ -108,18 +108,48 @@ export function footingOf({ tracks, platforms, viaducts = [] }: Pick<Rails, "tra
     }
     return low === Infinity ? -Infinity : low;
   };
+  // Beyond the bed, carry the roof of the nearest track at platform height out to the platform edge.
+  const boarding = new Map<Platform, number[]>();
+  const underRoof = (x: number, y: number, z: number) => {
+    const kind = beside(x, y, z);
+    if (kind !== null) return kind >= ROOFED;
+    // At the back of an unusually wide platform, look along its boarding edges instead.
+    for (const s of near(x, z).stands) {
+      if (!platformsBelow.has(s) || Math.abs((topOf(s, x, z) ?? Infinity) - y) > 0.1) continue;
+      let rails = boarding.get(s);
+      if (!rails) {
+        const pieces = new Set<number>();
+        s.ring.forEach((a, i) => {
+          const b = s.ring[(i + 1) % s.ring.length], steps = Math.ceil(Math.hypot(b.x - a.x, b.z - a.z) / 12);
+          for (let j = 0; j < steps; j++) {
+            const t = j / steps, px = a.x + t * (b.x - a.x), pz = a.z + t * (b.z - a.z);
+            for (const k of near(px, pz).rails) if (from(k, px, pz).far < 12) pieces.add(k);
+          }
+        });
+        rails = [...pieces];
+        boarding.set(s, rails);
+      }
+      if ((beside(x, y, z, rails, Infinity) ?? 0) >= ROOFED) return true;
+    }
+    return false;
+  };
+  const covered = (x: number, y: number, z: number) => {
+    return underRoof(x, y, z) || trackCut(x, z)?.roofed === true;
+  };
   const cut = (x: number, z: number) => {
     const track = trackCut(x, z);
     if (!land || track?.roofed) return track;
     const y = platformAt(x, z);
-    if (y === -Infinity || track && track.y <= y) return track;
-    const deep = land(x, z) - y;
-    return deep > 0 ? { y, deep, roofed: false, roof: y } : track;
+    if (y === -Infinity) return track;
+    const up = land(x, z), deep = up - y;
+    if (deep <= 0) return track;
+    if (underRoof(x, y, z)) return { y, deep, roofed: true, roof: up };
+    return track && track.y <= y ? track : { y, deep, roofed: false, roof: y };
   };
   /** Whether a spot lies between the ends of the ties of a track on the ground in the open. */
   const on = (x: number, z: number) => near(x, z).rails.some((k) => { if (all[k + 6] > 1) return false; const { far, past } = from(k, x, z); return far < 1.5 && !past; });
   return {
-    beside, bank, cut, cuts, on, platformAt,
+    beside, bank, cut, cuts, on, platformAt, covered,
     platform: (index: number) => stands[index],
     below: (index: number) => platformsBelow.has(stands[index]),
     /** The top of the banks and of the platforms that stand on the ground, or -Infinity. */

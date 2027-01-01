@@ -54,14 +54,30 @@ export function cuttings(ground: Ground, solid: (p: Point) => Corners) {
   };
   /** Opens the ground over four corners. */
   const open4 = (four: Point[]) => { const [a, b, c] = four, up = (b.z - a.z) * (c.x - a.x) - (b.x - a.x) * (c.z - a.z) > 0; for (const k of up ? [0, 1, 2, 0, 2, 3] : [0, 2, 1, 0, 3, 2]) lids.push(four[k].x, ground(four[k].x, four[k].z) + 0.18, four[k].z); };
-  // Split long platform faces where a crest would hide the stencil.
-  const platform = (a: Point, b: Point, c: Point) => {
+  // A platform can run through a tunnel mouth or under a short street between two open ends.
+  const platform = (a: Point, b: Point, c: Point, covered: (x: number, y: number, z: number) => boolean,
+    roofs = [a, b, c].map((p) => covered(p.x, p.y, p.z))) => {
     const edges = [[a, b, c], [b, c, a], [c, a, b]];
     const length = ([p, q]: Point[]) => Math.hypot(p.x - q.x, p.z - q.z);
     const longest = edges.reduce((p, q) => length(p) > length(q) ? p : q);
-    if (length(longest) > 2 && edges.some(([p, q]) => ground((p.x + q.x) / 2, (p.z + q.z) / 2) > (ground(p.x, p.z) + ground(q.x, q.z)) / 2 + 0.12)) {
+    const roof = roofs[0];
+    const crossesRoof = (edge: Point[]) => {
+      const [p, q] = edge, steps = Math.ceil(length(edge) / 2);
+      for (let i = 1; i < steps; i++) {
+        const t = i / steps;
+        if (covered(p.x + (q.x - p.x) * t, p.y + (q.y - p.y) * t, p.z + (q.z - p.z) * t) !== roof) return true;
+      }
+      return false;
+    };
+    const mixed = roofs.some((v) => v !== roof) ||
+      covered((a.x + b.x + c.x) / 3, (a.y + b.y + c.y) / 3, (a.z + b.z + c.z) / 3) !== roof || edges.some(crossesRoof);
+    // At the boundary leave the last sliver closed rather than cut into the street.
+    if (mixed ? length(longest) <= 0.3 : roof) return;
+    if (mixed || length(longest) > 2 && edges.some(([p, q]) => ground((p.x + q.x) / 2, (p.z + q.z) / 2) > (ground(p.x, p.z) + ground(q.x, q.z)) / 2 + 0.12)) {
       const [p, q, r] = longest, mid = { x: (p.x + q.x) / 2, y: (p.y + q.y) / 2, z: (p.z + q.z) / 2 };
-      platform(p, mid, r); platform(mid, q, r);
+      const i = edges.indexOf(longest), middle = covered(mid.x, mid.y, mid.z), opposite = roofs[(i + 2) % 3];
+      platform(p, mid, r, covered, [roofs[i], middle, opposite]);
+      platform(mid, q, r, covered, [middle, roofs[(i + 1) % 3], opposite]);
       return;
     }
     if ([a, b, c].every((p) => p.y >= ground(p.x, p.z))) return;
