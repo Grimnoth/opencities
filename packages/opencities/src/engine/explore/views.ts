@@ -24,3 +24,14 @@ export const backOf = (yaw: number, pitch: number): [x: number, y: number, z: nu
 
 /** How high someone's eyes are over their feet, or over the ground under what they ride, in meters. */
 export const EYES = { standing: 1.68, sitting: 1.35, cycling: 1.55, /* On the duck's back, above its body. */ duck: 2.2 };
+/** Which way someone looks where they arrive. In a narrow lane a house can stand right behind them, and the camera would start against its wall, so they turn as little as they need to for the camera to fit. `room` says how far it can move back, in meters, up to `want`. */
+export function roomy(yaw: number, room: (yaw: number) => number, want: number) {
+  let best = yaw, most = room(yaw);
+  if (most >= want / 2) return yaw;
+  for (let i = 1; i <= 12; i++) {
+    const to = yaw + (i % 2 ? 1 : -1) * Math.ceil(i / 2) * (Math.PI / 6), free = room(to);
+    if (free >= want) return to;
+    if (free > most + 0.1) { best = to; most = free; }
+  }
+  return best;
+}
