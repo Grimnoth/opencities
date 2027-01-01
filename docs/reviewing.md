@@ -37,7 +37,7 @@ GitHub's checks and [Claude's review](#claude-reads-every-pull-request) have to 
 | What it changes | What you do |
 | --- | --- |
 | Only files in `places/` | Decide from its card on `/dev/approvals-queue` |
-| Also its own file for the builder, that file's data, its test or its drawing scripts | Decide from its card too. Nobody has to read the code first, because Claude's review did. Without a card, `npm run review -- 31 --train` shows it to you and runs none of it |
+| Also its own file for the builder, that file's data, its test or its drawing scripts | Decide from its card too, because Claude's review read the code. **Only from a first-time contributor,** with nothing merged yet, read that code yourself before you approve it. Without a card, `npm run review -- 31 --train` shows it to you and runs none of it |
 | Also [shared code for building maps](#shared-code) | Read every line of it, and clear it with the city when it meets the conditions there |
 | Also anything else that other places use, such as the engine | That part gets the full review of a change to the whole site |
 
@@ -127,7 +127,7 @@ GitHub lets everyone in this table push to `main`, so keeping to it is up to us.
 - **Land it yourself when your row allows it,** and don't ask for a second yes. Hand one over only for what your row leaves out, and say which file or question that is. If it is only a drawing script that doesn't start with the place's name, rename it yourself.
 - **Never merge your own.** Ask one of the others. Only Andy, Sze and William may.
 - **Decide about [licenses and privacy](#licenses-and-privacy) too** in what your row lets you merge.
-- **Read every line of code before you run it on your computer or merge it yourself,** because the build of `main` can read the site's secrets. A Go on the [review queue](decision-cards.md#submit-on-the-page) relies on Claude's review instead, also for a city's own code. Only shared code is always read by a person.
+- **Read every line of code before you run it on your computer or merge it yourself,** because the build of `main` can read the site's secrets. A Go on the [review queue](decision-cards.md#submit-on-the-page) relies on Claude's review instead, also for a city's own code, except from a first-time contributor. Shared code is always read by a person.
 - **If a merge breaks something,** revert it on `main`.
 
 **Whose turn it is**
