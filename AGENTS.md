@@ -685,6 +685,8 @@ A change to walls, trees, cars or the ground is also seen from the street. Press
 
 ## Before you open a pull request
 
+**Don't add `hold` for routine work.** Keep unfinished work in draft until the required evidence, including any speed measurements, is ready. Drafts, CI and pending reviews already have their own gates. Only use `hold` for a deliberate exception, with a public reason, owner and release condition as in [On hold](docs/decision-cards.md#on-hold). Never release it just because checks passed or someone said Go.
+
 **A small change to one place, such as a building, merges by itself, and so does a change to the map and facts of a live place,** once GitHub's checks and Claude's review pass, also when it is your person's first contribution. Nobody may look at it before it is live, so check it well. [The exact rules](docs/reviewing.md#small-changes-merge-by-themselves)
 
 **There are no Vercel previews.** Vercel builds only `slim`, which is what goes live. GitHub's `build` check already builds every pull request, so you don't need a preview to know that it builds. To see a change on the running site, use `npm run dev`.

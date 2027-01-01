@@ -299,6 +299,7 @@ export async function buildCity(data: SceneData, look: Look, extras: Extras & { 
   sky.renderOrder = -10;
   scene.add(sky);
 
+  const surfaces = buildingSurfaces();
   const sun = { ...light.uniforms, uFar, uSnow: snow, uStorm: storm, uRain: falling, uBloom: bloom, ...(extras.christmas && { uFestive: merry, uTime: time, uMiddle: { value: new THREE.Vector3(0, 0, 0) } }) };
   // The stencil lets each patch of ground darken only once, however many shadows cross it.
   const makeShadow = (vertexShader: string, geometry: THREE.BufferGeometry, uGrown = { value: 1 }) => {
@@ -385,7 +386,7 @@ export async function buildCity(data: SceneData, look: Look, extras: Extras & { 
     // From low down, a rim of the flat land shows between the hills and the water. On a beach it is sand too.
     // The sea never looks at it, but with the same settings the graphics chip needs only one program for both.
     if (shore && hills.beaches) for (const m of [shore, sea]) { m.defines.SHORE = 1; Object.assign(m.uniforms, hills.beaches); }
-    if (data.hills?.tunnels) scene.add(liningOf(data.hills.tunnels.filter((t) => !t.bare), { ...light.uniforms, uFar, uSnow: snow }));
+    if (data.hills?.tunnels) scene.add(liningOf(data.hills.tunnels.filter((t) => !t.bare), { ...light.uniforms, ...surfaces.uniforms, uFar, uSnow: snow }));
   }
   if (!data.hills || data.hills.level) {
     flat(flatGeometry(data.green.map(pairs)), look.green, 2);
@@ -410,14 +411,13 @@ export async function buildCity(data: SceneData, look: Look, extras: Extras & { 
   // A place may supply its own palette without changing the architectural style.
   const district = ["new-york", "washington", "paris", "london"].indexOf(extras.style ?? "");
   const hoursHere = { value: 0 }, lit = { ...light.uniforms, uHours: hoursHere, uFaced: { value: new THREE.Vector3() }, uFar, uSnow: snow, uStorm: storm, uRain: falling, uTone: tones, uHelp: helping, uFront: frontOf(look), uBrick: { value: look.brickTo ?? 40 }, uDistrict: { value: district }, uWalls: colors(look.walls), uRoofs: colors(roofTones(look.roofs)) };
-  const surfaces = buildingSurfaces();
   type Defines = { PAINT?: number; MODEL?: number; SURFACES?: number; /** Reaches into a tunnel. */ INSIDE?: number };
-  // Decks and landmarks share the building programs but not the surface texture.
+  // Landmarks keep their own finishes.
   const plain = { uSurfaces: { value: null }, uSurfacesReady: { value: false } };
   // Buildings that stand and buildings that fade in share one program. three.js would make a second one for NormalBlending, and here NoBlending looks the same.
   const paintOf = ({ PAINT, MODEL, SURFACES, INSIDE }: Defines, show = { value: 1 }) => {
     const material = new THREE.ShaderMaterial({
-      defines: { PAINT: 1, ...(MODEL ? { MODEL: 1 } : { SURFACES: 1 }), ...(!MODEL && !detail.small && { ROOMS: 1 }), ...((MODEL || INSIDE) && dark), ...extra.defines },
+      defines: { PAINT: 1, ...(MODEL ? { MODEL: 1 } : { SURFACES: 1, ...(detail.small ? { LIGHT_CAST: 1 } : { ROOMS: 1 }) }), ...((MODEL || INSIDE) && dark), ...extra.defines },
       vertexShader: buildingVertex, fragmentShader: buildingFragment,
       uniforms: { ...lit, ...extra.uniforms, ...(SURFACES ? surfaces.uniforms : plain), uPainted: { value: Boolean(PAINT) }, uShow: show },
       side: THREE.DoubleSide, transparent: show.value < 1, blending: show.value < 1 ? THREE.NormalBlending : THREE.NoBlending,
@@ -549,7 +549,7 @@ export async function buildCity(data: SceneData, look: Look, extras: Extras & { 
       const shape = deckShapes(spot.d ?? [], spot.o ?? []);
       shape.name = "deck";
       return shape;
-    }, { PAINT: 1 });
+    }, { PAINT: 1, SURFACES: 1 });
     for (const [index, model] of m) if (model.open && !model.site) walked.add(index);
     for (const [index, model] of m) step(() => modelGeometry([model], known, [index], true), { PAINT: 1, MODEL: 1 }, index);
     return steps;
@@ -913,8 +913,7 @@ export async function buildCity(data: SceneData, look: Look, extras: Extras & { 
     walkways,
     /** Adds the footpaths of a place that has them, after the first view. */
     async addFootpaths(file: FootpathFile, center: [number, number], rest: () => Promise<void>, ready: (what: THREE.Object3D) => Promise<void>) {
-      const { buildFootpaths } = await import("./footpaths.ts"), made = await buildFootpaths(file, center, ground, this.skin, detail.small, data.hills?.pits ?? [], rest);
-      if (!closed) await ready(made.group);
+      const { buildFootpaths } = await import("./footpaths.ts"), made = await buildFootpaths(file, center, ground, this.skin, detail.small, data.hills?.pits ?? [], rest, async (what) => { if (!closed) await ready(what); });
       if (closed || footpaths) return made.dispose();
       footpaths = made;
       paveWalks(made.follows);
@@ -981,7 +980,7 @@ export async function buildCity(data: SceneData, look: Look, extras: Extras & { 
     /** The sun as it stands now, for its flare in the lens. */
     sun: () => ({ disc: light.uniforms.uDisc.value as THREE.Vector3, tint: light.uniforms.uGlare.value as THREE.Vector3, much: (1 - light.uniforms.uNight.value) * (1 - storm.value) }),
     /** What a new surface needs to share the city's light, shadows and weather. */
-    skin: { defines: extra.defines, uniforms: { uTime: time, ...extra.uniforms, ...sun }, localPaving: extras.style === "islamabad" },
+    skin: { defines: extra.defines, uniforms: { uTime: time, ...extra.uniforms, ...sun, ...surfaces.uniforms }, small: detail.small, localPaving: extras.style === "islamabad" },
     terrain: data.hills?.level ? undefined : hills?.material,
     /** The businesses whose names hang on an upper floor. */
     upstairs: () => upstairs,

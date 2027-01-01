@@ -23,3 +23,9 @@
 - **Paint the roads into a photo of a wide map.** Oelde's widest photo has 3.5 m to a pixel, so lanes vanished between the fields, and trees and their shadows hid the streets in town. `roads: true` in `PHOTOS` lets `paintRoads` draw the map's own roads over the photo at three quarters of their strength. Footways and farm tracks aren't in `scene.json`, so for North Rhine-Westphalia they come from the state's land register, as areas with their real width. Check one crossing up close: the photo, the map and the register agreed within a pixel.
 - **Some photos can only be fetched from home.** North Rhine-Westphalia's servers (`*.nrw.de`) refuse many data centers, so run `npm run new` there on a computer at home. The state flies in March, when the trees are bare. Fields and streets look right, but woods are brown from above, and the infrared photo can't show where trees stand.
 - **A country town needs sharper photos far from its middle.** Oelde's castle stands 4 km from the market square. `fine: true` in `PHOTOS` doubles the photos of a place, and `--mid` puts one of them on the castle.
+
+## Old houses after photos
+
+- **Steps and garden walls count toward the ground under a house.** Two houses stood 1.3 m too high until we moved them by the difference. "On a slope, check the foot of the front" in `BUILDING.md` says how.
+- **An eye 1.5 to 2 m above the street says that a photo's camera is right.** We found it from a few corners of the house that the state's 3D mesh knows. A picture of the map from there then fits beside the photo, and every wrong height or window shows.
+- **Check in a new aerial photo that a house still stands.** Three of those on open photos from 2021 were gone in 2024.

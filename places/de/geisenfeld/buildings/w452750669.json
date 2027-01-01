@@ -1,0 +1,115 @@
+{
+ "id": "w452750669",
+ "name": "Kirchenweg 2b",
+ "by": "Soachkatzl",
+ "shapeSources": [
+  "https://download1.bayernwolke.de/a/lod2/citygml/690_5394.gml"
+ ],
+ "notes": "Walls, eaves and roofs follow the state's 3D model (LoD2). No open photo shows it from the street, so windows are estimated. The roof color is from the public aerial photo, the wall color is estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     48.6831166,
+     11.5980477
+    ],
+    [
+     48.6829597,
+     11.5980302
+    ],
+    [
+     48.6829563,
+     11.5980979
+    ],
+    [
+     48.6831133,
+     11.5981154
+    ]
+   ],
+   "top": 10.94,
+   "roofColor": "#6e513c",
+   "roof": "slope",
+   "roofHeight": 4.4,
+   "slopeToward": 274,
+   "wall": "#e6e3da",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     48.682953,
+     11.5981657
+    ],
+    [
+     48.68311,
+     11.598183
+    ],
+    [
+     48.6831133,
+     11.5981154
+    ],
+    [
+     48.6829563,
+     11.5980979
+    ]
+   ],
+   "top": 10.94,
+   "roofColor": "#6e513c",
+   "roof": "slope",
+   "roofHeight": 4.41,
+   "slopeToward": 94,
+   "wall": "#e6e3da",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     48.6830321,
+     11.5981012
+    ],
+    [
+     48.6830321,
+     11.5981121
+    ],
+    [
+     48.6830375,
+     11.5981121
+    ],
+    [
+     48.6830375,
+     11.5981012
+    ]
+   ],
+   "base": 10.14,
+   "top": 11.84,
+   "wall": "#9a5f45",
+   "roofColor": "#9a5f45",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     48.6830314,
+     11.5981002
+    ],
+    [
+     48.6830314,
+     11.5981131
+    ],
+    [
+     48.6830382,
+     11.5981131
+    ],
+    [
+     48.6830382,
+     11.5981002
+    ]
+   ],
+   "base": 11.84,
+   "top": 11.94,
+   "wall": "#4a4440",
+   "roofColor": "#4a4440",
+   "windows": "none"
+  }
+ ]
+}

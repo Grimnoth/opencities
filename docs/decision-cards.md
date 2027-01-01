@@ -153,11 +153,29 @@ The button says Approve. In a card, in the copied JSON and in the commands the s
 - **A lost connection isn't a failure.** The server writes one decision after another and goes on when nobody listens, as when a phone shows another app. The page counts them while it waits, and stops waiting after a minute of silence. Then it asks GitHub what is there, for up to two minutes, with a dry run that writes nothing. "Not sent" stands only over what GitHub doesn't have, and "Not confirmed" over a Go that nobody can say anything about.
 - **Take back** shows once a Go waits for the train, or when no answer came for it, and works until a train lands it. It also wins over a Submit that began before it, as when the connection broke and GitHub is still being written to. The Go is then no longer chosen on the page, and its note stays. After it has landed, only undoing the merge does.
 - **A choice in a card's own words** is for an agent. Copy it as JSON.
-- It never merges, pushes, or changes a label or `hold`.
+- Submit never merges, pushes or changes a label. In particular a Go, also a copied one, never releases a hold.
 
 **"Don't ask me again"** is a box beside the Go. What it saves counts while the repository variable `RULES` is `on`. It is there for people who can merge everything. Ticking it lets every pull request of that kind land by itself from then on, or, where Claude isn't sure, gives Claude one sentence to remember. The question before Submit says which open ones that lets in right away. Each choice is saved after its Go went through, and "Undo" beside it takes it back. [When to ask a person](https://opencities.dev/dev/approvals-queue/rules) lists all of them, with who chose what and when, and which open pull requests each kind would let in now. While `RULES` is off, it only shows them, to people who are signed in, and changes nothing. Anybody who can write to the repository on GitHub can make more of them ask. [reviewing.md](reviewing.md#when-to-ask-a-person) has the rules. Who may give a Go stays the same.
 
-**Signing in** uses the GitHub App [OpenCities Decisions](https://github.com/apps/opencities-decisions), which William owns and which is installed on this repository only. It may write commit statuses and pull requests here, and nothing else. `site/src/lib/sign-in.ts` keeps the sign-in in one encrypted cookie for up to 7 days, and the site stores nothing. Signing out always ends it in this browser, and asks GitHub to end it on every device. When GitHub doesn't confirm that, the page says so, with a link to [GitHub's settings](https://github.com/settings/apps/authorizations), where the person can end it. It needs `GITHUB_APP_CLIENT_ID` and `GITHUB_APP_SECRET`. Without them the button isn't there and the rest of the page works, so forks and local copies need nothing. `site/src/lib/decide.ts` has the rules, and shares those about marks with the merge trains through `site/scripts/clearing.mjs`.
+**Signing in** uses the GitHub App [OpenCities Decisions](https://github.com/apps/opencities-decisions), which William owns and which is installed on this repository only. It may write commit statuses and pull requests here, including removing a pull request's `hold` label, and nothing else. `site/src/lib/sign-in.ts` keeps the sign-in in one encrypted cookie for up to 7 days, and the site stores nothing. Signing out always ends it in this browser, and asks GitHub to end it on every device. When GitHub doesn't confirm that, the page says so, with a link to [GitHub's settings](https://github.com/settings/apps/authorizations), where the person can end it. It needs `GITHUB_APP_CLIENT_ID` and `GITHUB_APP_SECRET`. Without them the button isn't there and the rest of the page works, so forks and local copies need nothing. `site/src/lib/decide.ts` has the rules, and shares those about marks with the merge trains through `site/scripts/clearing.mjs`.
+
+## On hold
+
+Keep work in draft until its evidence is ready, including speed measurements where required. Don't add `hold` for drafts, CI or pending review. For an exceptional stop, the person who applies the label posts a public comment immediately afterwards, starting with these three lines:
+
+```text
+Hold: The data provider has withdrawn permission.
+Owner: @reviewer
+Release when: The replacement data has a verified open license.
+```
+
+The count includes every held pull request in the list, regardless of filters. Age starts at the latest application of the label. Over 24 hours is a reminder, never an expiry. The page reads the last 25 label events and 30 comments. Missing history shows `?` and prevents release. Without a matching note from the person who applied it, the page says “No reason recorded”. Check GitHub before acting.
+
+- **Take back** an existing train approval first, so removing the label cannot revive it. This leaves the hold in place.
+- **Release hold** removes only `hold` in the signed-in reviewer's name. Ordinary automatic merging can resume. Confirm only after checking the condition with its owner.
+- **Release hold and approve** checks the Go before removing anything, then checks again and submits a new Go for the same commit. It needs one unambiguous Go and the usual permissions and review. If approval fails, the release still stands.
+
+Both actions check the reviewer, assignment, commit, label event and note again after confirmation. GitHub doesn't offer a conditional label removal. If the answer is lost, check the label history and latest train status before doing anything else.
 
 ## What the copied JSON says
 

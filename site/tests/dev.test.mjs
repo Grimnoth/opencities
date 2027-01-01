@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
+import { barred } from "../src/lib/decisions.ts";
 import { daysTo, flowsOf, groundOf, pulseOf, readPulls } from "../src/lib/metrics.ts";
 import { filesFor, isGone, isOld, kindOf, landingOf, pullOf, questionFor, readLive, readQueue, shapeQueue, tabOf } from "../src/lib/queue.ts";
 import { kindsOf } from "../scripts/kinds.mjs";
@@ -22,6 +23,14 @@ const node = (more = {}) => ({
 });
 const said = (state, login = "will", authorAssociation = "OWNER") => ({ state, authorAssociation, author: { login }, commit: { oid: "a".repeat(40) } });
 const stateOf = (more) => { const p = pullOf(node(more), live); return [p.state, p.why]; };
+
+test("Release hold and approve respects another maintainer's GitHub change request", () => {
+  const held = pullOf(node({ labels: { nodes: [{ name: "hold" }] }, reviews: { nodes: [said("CHANGES_REQUESTED")] } }), live);
+  assert.equal(held.state, "hold");
+  const released = { ...held, state: "reviewer" };
+  assert.deepEqual(barred(released, "andyszy", ["andyszy"]), { why: "changes", who: "will" });
+  assert.equal(barred(released, "will", ["will"]), null);
+});
 
 const kinds = (paths, total = paths.length) => kindOf(paths.map((p) => typeof p === "string" ? { path: p, changeType: "MODIFIED" } : p), total, live);
 const added = (path) => ({ path, changeType: "ADDED" });

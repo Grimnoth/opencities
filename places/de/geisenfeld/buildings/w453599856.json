@@ -1,0 +1,177 @@
+{
+ "id": "w453599856",
+ "name": "Gisostraße 36",
+ "by": "Soachkatzl",
+ "shapeSources": [
+  "https://download1.bayernwolke.de/a/lod2/citygml/692_5394.gml"
+ ],
+ "notes": "Walls, eaves and roofs follow the state's 3D model (LoD2). No open photo shows it from the street, so windows are estimated. The roof color is from the public aerial photo, the wall color is estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     48.6869564,
+     11.6222038
+    ],
+    [
+     48.6869564,
+     11.6223271
+    ],
+    [
+     48.6870007,
+     11.6223273
+    ],
+    [
+     48.6869996,
+     11.6221448
+    ],
+    [
+     48.6869554,
+     11.6221445
+    ]
+   ],
+   "top": 7.85,
+   "roofColor": "#766850",
+   "roof": "slope",
+   "roofHeight": 3.39,
+   "slopeToward": 179,
+   "wall": "#efe9d6",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     48.6870007,
+     11.6223273
+    ],
+    [
+     48.6870419,
+     11.6223275
+    ],
+    [
+     48.6870423,
+     11.622145
+    ],
+    [
+     48.6869996,
+     11.6221448
+    ]
+   ],
+   "top": 7.85,
+   "roofColor": "#766850",
+   "roof": "slope",
+   "roofHeight": 3.27,
+   "slopeToward": 359,
+   "wall": "#efe9d6",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     48.6868985,
+     11.6221395
+    ],
+    [
+     48.6869556,
+     11.6221616
+    ],
+    [
+     48.6869558,
+     11.622142
+    ],
+    [
+     48.6869591,
+     11.6221212
+    ],
+    [
+     48.686905,
+     11.6221001
+    ]
+   ],
+   "top": 5.19,
+   "roofColor": "#766850",
+   "roof": "slope",
+   "roofHeight": 1.99,
+   "slopeToward": 284,
+   "wall": "#efe9d6",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     48.6868919,
+     11.6221788
+    ],
+    [
+     48.6869564,
+     11.6222038
+    ],
+    [
+     48.6869556,
+     11.6221616
+    ],
+    [
+     48.6868985,
+     11.6221395
+    ]
+   ],
+   "top": 5.19,
+   "roofColor": "#766850",
+   "roof": "slope",
+   "roofHeight": 1.99,
+   "slopeToward": 104,
+   "wall": "#efe9d6",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     48.6869794,
+     11.6222106
+    ],
+    [
+     48.6869794,
+     11.6222214
+    ],
+    [
+     48.6869848,
+     11.6222214
+    ],
+    [
+     48.6869848,
+     11.6222106
+    ]
+   ],
+   "base": 5.68,
+   "top": 8.75,
+   "wall": "#9a5f45",
+   "roofColor": "#9a5f45",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     48.6869788,
+     11.6222095
+    ],
+    [
+     48.6869788,
+     11.6222225
+    ],
+    [
+     48.6869855,
+     11.6222225
+    ],
+    [
+     48.6869855,
+     11.6222095
+    ]
+   ],
+   "base": 8.75,
+   "top": 8.85,
+   "wall": "#4a4440",
+   "roofColor": "#4a4440",
+   "windows": "none"
+  }
+ ]
+}
