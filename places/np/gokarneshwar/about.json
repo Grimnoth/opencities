@@ -1,0 +1,134 @@
+{
+  "source": "OpenStreetMap contributors and Wikidata",
+  "license": "ODbL",
+  "read": "2027-01-01",
+  "buildings": {
+    "w1044106112": {
+      "address": "4/69 Miteri Marg"
+    },
+    "w1093177315": {
+      "hours": "Mo-Su 07:00-22:00"
+    },
+    "w1107645203": {
+      "address": "6/84 Shankarchowk Marg"
+    },
+    "w1117543940": {
+      "address": "06 Dibya Marg"
+    },
+    "w1117545999": {
+      "hours": "24/7"
+    },
+    "w112664308": {
+      "address": "gaurighat Guru Marga"
+    },
+    "w1200988639": {
+      "hours": "sunrise-sunset"
+    },
+    "w1235135987": {
+      "hours": "sunrise-sunset"
+    },
+    "w1525452658": {
+      "address": "06 महानकल मार्ग"
+    },
+    "w180527172": {
+      "hours": "10:00-19:00"
+    },
+    "w190883503": {
+      "hours": "06:00-18:00"
+    },
+    "w190893695": {
+      "hours": "00:00-24:00"
+    },
+    "w198998020": {
+      "address": "6 Boudhanath"
+    },
+    "w201564675": {
+      "hours": "07:00-21:00"
+    },
+    "w206056165": {
+      "address": "18 Mantaar"
+    },
+    "w206060307": {
+      "address": "06 Dibya Marg"
+    },
+    "w206230041": {
+      "address": "6/31 Nayabasti Marg"
+    },
+    "w208511829": {
+      "address": "252,matrichhaya jalpadevi marg"
+    },
+    "w209960196": {
+      "address": "45 Mahankal Road"
+    },
+    "w211222413": {
+      "hours": "morning and evening"
+    },
+    "w211905357": {
+      "hours": "10:00 - 6:00"
+    },
+    "w211905458": {
+      "hours": "09:00 - 5:00"
+    },
+    "w237656510": {
+      "hours": "Mo-Th 10:00-16:00; Fr 10:00-13:00"
+    },
+    "w244357472": {
+      "address": "1 Golfutar Main Road"
+    },
+    "w291182051": {
+      "address": "1 Ram Krishna Marga",
+      "hours": "Mo-Su 04:00-22:00"
+    },
+    "w341439322": {
+      "address": "06 down to the north"
+    },
+    "w341792876": {
+      "address": "1 Seto Gompa Marg"
+    },
+    "w368382780": {
+      "address": "GPO Box 3064 Baudha"
+    },
+    "w429703772": {
+      "hours": "Mo-Su 09:00-21:00"
+    },
+    "w485789987": {
+      "address": "Narayantar Jorpati Main Road"
+    },
+    "w501767408": {
+      "hours": "06:00-18:00"
+    },
+    "w561244943": {
+      "address": "05 Way To pashupati"
+    },
+    "w640256071": {
+      "entry": "ticket"
+    },
+    "w647620179": {
+      "hours": "24/7"
+    },
+    "w668429504": {
+      "hours": "Mo-Fr 09:00-17:00"
+    },
+    "w819427693": {
+      "address": "5 Gokarneshwor Municipality"
+    },
+    "w819431215": {
+      "address": "6 Gokarneshwor"
+    },
+    "w819450587": {
+      "hours": "sunrise-sunset"
+    },
+    "w819450588": {
+      "address": "5 Gokarneshwor"
+    },
+    "w819450589": {
+      "address": "5 Gokarneshwor"
+    },
+    "w819450590": {
+      "address": "5 Gokarneshwor"
+    },
+    "w948015288": {
+      "hours": "Mo-Su 08:00-21:00"
+    }
+  }
+}
