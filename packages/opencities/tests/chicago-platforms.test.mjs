@@ -3,9 +3,34 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { platformSigns, POST } from "../src/engine/chicago-stations.ts";
 import { footingOf } from "../src/engine/footing.ts";
+import { chicagoPlatforms } from "../src/engine/chicago-platforms.ts";
+import { buildRails } from "../src/engine/rails.ts";
 
 const chicago = (file) => JSON.parse(readFileSync(new URL(`../../../places/us/chicago/${file}.json`, import.meta.url)));
 const rails = chicago("rails"), { center } = chicago("place");
+
+test("Chicago draws the sign sheet in order across turns and stops if the city closes", async (t) => {
+  const labels = [], turns = [];
+  const ctx = {
+    save() {}, restore() {}, translate() {}, beginPath() {}, rect() {}, clip() {}, fillRect() {},
+    measureText: () => ({ width: 100 }), fillText: (name) => labels.push(name),
+  };
+  globalThis.document = { createElement: () => ({ getContext: () => ctx }) };
+  t.after(() => { delete globalThis.document; });
+  const expected = new Map(platformSigns(rails, center).map((s) => [[s.name, ...s.lines].join("|"), s.name]));
+  const made = await chicagoPlatforms(rails, center, async () => { turns.push(labels.length); });
+  t.after(() => made.dispose());
+  assert.deepEqual(labels, [...expected.values()]);
+  assert.ok(new Set(turns.filter((n) => n > 0 && n < labels.length)).size >= 2);
+
+  labels.length = 0;
+  let closed = false;
+  const rest = async () => { if (labels.length) closed = true; };
+  const result = await buildRails({ ...rails, tracks: [] }, () => 0, { defines: {}, uniforms: {} }, rest, "us", undefined,
+    { id: "us/chicago", center, roads: [], closed: () => closed });
+  assert.ok(labels.length > 0 && labels.length < expected.size);
+  assert.equal(result, null);
+});
 
 test("Green Line platforms have one sign each, with only the services on their side of the Loop", () => {
   const signs = platformSigns(rails, center), at = (name) => signs.filter((s) => s.name === name);

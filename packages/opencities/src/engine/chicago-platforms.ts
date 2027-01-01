@@ -8,7 +8,7 @@ const WIDTH = 2.4, HEIGHT = 0.3, CLEAR = 2.1;
 const W = 384, H = 48, GAP = 4, COLUMNS = 4;
 
 /** Both faces and all platforms with the same service share one cell. */
-function atlas(signs: PlatformSign[]) {
+async function atlas(signs: PlatformSign[], rest: () => Promise<void>, closed: () => boolean) {
   const cells = new Map<string, number>();
   const labels: PlatformSign[] = [];
   const slots = signs.map((sign) => {
@@ -24,25 +24,33 @@ function atlas(signs: PlatformSign[]) {
   // Reserve a strip of the same sheet for the metal posts and edges.
   ctx.fillStyle = "#687477";
   ctx.fillRect(0, 0, sheet.width, sheet.height);
-  const faces = labels.map(({ name, lines }, i) => {
+  const faces: { u: number; v: number }[] = [];
+  let since = performance.now();
+  for (const [i, { name, lines }] of labels.entries()) {
+    // Cold font measurements can be slow. Draw at most one row per turn.
+    if (i && (i % COLUMNS === 0 || performance.now() - since > 12)) {
+      await rest();
+      if (closed()) return;
+      since = performance.now();
+    }
     const x = (i % COLUMNS) * (W + 2 * GAP) + GAP, y = Math.floor(i / COLUMNS) * (H + 2 * GAP) + GAP;
     ctx.save();
     ctx.translate(x, y);
     ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.clip();
     drawChicagoPlatform(ctx, name, lines, W, H);
     ctx.restore();
-    return { u: x / sheet.width, v: 1 - (y + H) / sheet.height };
-  });
+    faces.push({ u: x / sheet.width, v: 1 - (y + H) / sheet.height });
+  }
   const texture = new THREE.CanvasTexture(sheet);
   texture.anisotropy = 4;
   return { texture, slots: slots.map((i) => faces[i]), width: W / sheet.width, height: H / sheet.height, metal: 8 / sheet.height };
 }
 
 /** All the boards and their mounts in one draw call, only on Chicago's visible CTA platforms. */
-export function chicagoPlatforms(data: Rails, center: [number, number]) {
+export async function chicagoPlatforms(data: Rails, center: [number, number], rest: () => Promise<void>, closed = () => false) {
   const group = new THREE.Group();
   const signs = typeof document === "undefined" ? [] : platformSigns(data, center);
-  const sheet = signs.length ? atlas(signs) : undefined;
+  const sheet = signs.length ? await atlas(signs, rest, closed) : undefined;
   if (!sheet) return { group, dispose() { group.removeFromParent(); } };
 
   const unit = new THREE.BoxGeometry(), { position, normal, uv } = unit.attributes;

@@ -98,10 +98,13 @@ function canalCover(tracks: number[][], center: [number, number]) {
 }
 
 /** Only the Chicago map loads the local survey and CTA rolling stock. */
-export async function chicagoRailway(data: Rails, ground: Ground, center: [number, number], roads: SceneData["roads"], rest: () => Promise<void>) {
+export async function chicagoRailway(data: Rails, ground: Ground, center: [number, number], roads: SceneData["roads"], rest: () => Promise<void>, closed = () => false) {
+  if (closed()) return;
   const buffers = chicagoBuffers(data, center);
   await rest();
-  const platforms = chicagoPlatforms(data, center);
+  if (closed()) { buffers.dispose(); return; }
+  const platforms = await chicagoPlatforms(data, center, rest, closed);
+  if (closed()) { buffers.dispose(); platforms.dispose(); return; }
   await rest();
   const signals = chicagoSignals(data, center);
   await rest();
