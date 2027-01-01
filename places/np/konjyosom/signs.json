@@ -1,0 +1,21 @@
+{"source":"OpenStreetMap contributors","license":"ODbL","read":"2027-01-01","style":"generic",
+"names":[
+["Kanti Lokhpath"],
+["Lele Road"],
+["Ekantakuna-Tikabhairab Road"],
+["Kalitar Road"],
+["Kaphaldanda Nallu Road"],
+["Sikharpa Kaphaldanda road"]
+],
+"nodes":[
+360267957,
+360267985,
+3480244499,
+11333223404
+],
+"corners":[
+[27.574913,85.315346,0,106.3,1,137.9],
+[27.574138,85.311450,2,151.6,0,48.8],
+[27.562685,85.305464,3,72.6,0,106.8],
+[27.561298,85.320491,4,173.8,5,51.6]
+]}

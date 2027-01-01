@@ -8,6 +8,7 @@ import { postOf } from "../engine/postbox-kinds.mjs";
 import { yearsIn } from "./records.mjs";
 import { signPlace, signStyle } from "./signs.mjs";
 import { systemsIn } from "./stations.mjs";
+import { woodsOf } from "./woods.mjs";
 
 /**
  * @typedef {{ extract?: string, ways?: object[], quick?: boolean }} Options `extract` is a downloaded map. `ways` are the streets that `npm run new` has just read. `quick` asks a busy service only once.
@@ -29,20 +30,23 @@ export const LAYERS = [
   { id: "solar", file: "solar.json", run: async (folder, say, o) => (await import("./solar.mjs")).addSolar(folder, say, o) },
   { id: "stairs", file: "stairs.json", run: async (folder, say) => (await import("./stairs.mjs")).addStairs(folder, say) },
   { id: "fences", file: "fences.json", run: async (folder, say, o) => (await import("./fences.mjs")).addFences(folder, say, o) },
+  { id: "power", file: "power.json", run: async (folder, say, o) => (await import("./power.mjs")).addPower(folder, say, o) },
   { id: "footpaths", file: "footpaths.json", fits: city, run: async (folder, say) => (await import("./footpaths.mjs")).addFootpaths(folder, say) },
   { id: "piers", file: "piers.json", run: async (folder, say, o) => (await import("./piers.mjs")).addPiers(folder, say, o) },
+  { id: "ports", file: "ports.json", run: async (folder, say, o) => (await import("./ports.mjs")).addPorts(folder, say, o) },
   { id: "road-facts", file: "road-facts.json", fits: city, run: async (folder, say, o) => (await import("./road-facts.mjs")).addRoadFacts(folder, say, o) },
   { id: "lifts", file: "lifts.json", run: async (folder, say, o) => (await import("./lifts.mjs")).addLifts(folder, say, o) },
   { id: "trains", file: "rails.json", run: async (folder, say, o) => (await import("./trains.mjs")).addTrains(folder, say, o) },
+  { id: "airports", file: "airports.json", fits: city, run: async (folder, say, o) => (await import("./airports.mjs")).airports(folder, say, o) },
   { id: "furniture", file: "furniture.json", fits: city, run: async (folder, say, { quick }) => (await import("./furniture.mjs")).addFurniture(folder, say, quick) },
   { id: "signs", file: "signs.json", fits: (place, folder) => signStyle(signPlace(folder, place)) || systemsIn(place.id).length, run: async (folder, say, { quick }) => (await import("./signs.mjs")).addSigns(folder, say, quick) },
   { id: "years", file: "years.json", fits: (place) => yearsIn(place.center), run: async (folder, say) => (await import("./years.mjs")).addYears(folder, say) },
   { id: "about", file: "about.json", run: async (folder, say, o) => (await import("./about.mjs")).addAbout(folder, say, o) },
   { id: "sights", file: "sights.json", fits: (place) => place.kind === "park", run: async (folder, say) => (await import("./sights.mjs")).addSights(folder, say) },
-  // Trees last. What a survey, the city or the map says comes first, then the trees that a page says a place is known for, and then the plants of its woods.
+  // Trees last. What a survey, the city or the map says comes first, then the trees that a page says a place is known for, and then the plants of its woods or its region.
   { id: "tree-shapes", unnoted: "made", trees: true, inNew: true, run: async (folder, say) => (await import("./tree-shapes.mjs")).addTreeShapes(folder, say) },
   { id: "famous-trees", unnoted: "made", trees: true, fits: (place) => place.famousTrees?.length, run: async (folder, say) => (await import("./famous.mjs")).addFamousTrees(folder, say) },
-  { id: "woods", unnoted: "made", trees: true, fits: (place) => place.woods, run: async (folder, say) => (await import("./woods.mjs")).plantWoods(folder, say) },
+  { id: "woods", version: 2, unnoted: "made", trees: true, fits: (place) => woodsOf(place), run: async (folder, say) => (await import("./woods.mjs")).plantWoods(folder, say, { needed: false }) },
 ];
 
 export const NOTED = "layers.json";

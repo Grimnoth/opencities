@@ -1,0 +1,216 @@
+{
+  "id": "us/haverford",
+  "name": "Haverford",
+  "region": "Pennsylvania",
+  "country": "United States",
+  "names": {
+    "zh": {
+      "name": "Haverford Township",
+      "region": "宾夕法尼亚"
+    },
+    "es": {
+      "name": "Haverford Township",
+      "region": "Pensilvania"
+    },
+    "fr": {
+      "name": "Haverford Township",
+      "region": "Pennsylvanie"
+    },
+    "ja": {
+      "name": "Haverford Township",
+      "region": "ペンシルベニア州"
+    },
+    "de": {
+      "name": "Haverford Township",
+      "region": "Pennsylvania"
+    },
+    "pt": {
+      "name": "Haverford Township",
+      "region": "Pensilvânia"
+    },
+    "it": {
+      "name": "Haverford Township",
+      "region": "Pennsylvania"
+    },
+    "ko": {
+      "name": "Haverford Township",
+      "region": "펜실베이니아"
+    },
+    "hi": {
+      "name": "Haverford Township",
+      "region": "पेनसिल्वेनिया"
+    },
+    "pl": {
+      "name": "Haverford Township",
+      "region": "Pensylwania"
+    },
+    "ru": {
+      "name": "Haverford Township",
+      "region": "Пенсильвания"
+    },
+    "he": {
+      "name": "Haverford Township",
+      "region": "פנסילבניה"
+    },
+    "fi": {
+      "name": "Haverford Township",
+      "region": "Pennsylvania"
+    },
+    "ar": {
+      "name": "Haverford Township",
+      "region": "بنسيلفانيا"
+    },
+    "id": {
+      "name": "Haverford Township",
+      "region": "Pennsylvania"
+    },
+    "tr": {
+      "name": "Haverford Township",
+      "region": "Pensilvanya"
+    },
+    "vi": {
+      "name": "Haverford Township",
+      "region": "Pennsylvania"
+    },
+    "ne": {
+      "name": "Haverford Township",
+      "region": "Pennsylvania"
+    },
+    "th": {
+      "name": "Haverford Township",
+      "region": "Pennsylvania"
+    }
+  },
+  "kind": "city",
+  "center": [
+    40.0092,
+    -75.3057
+  ],
+  "reach": 5000,
+  "population": 50431,
+  "populationSource": "https://www.wikidata.org/wiki/Q924299",
+  "qualifies": "Haverford has about 50,431 people.",
+  "osm": "relation/3067317",
+  "wikidata": "Q924299",
+  "within": null,
+  "alone": {
+    "source": "https://en.wikipedia.org/wiki/Haverford_Township,_Pennsylvania",
+    "checked": "2027-01-01"
+  },
+  "style": "city",
+  "maintainers": [
+    "william-wei-zhu"
+  ],
+  "photos": [
+    1000,
+    2300,
+    5250
+  ],
+  "photoSpots": {
+    "near": [
+      40.0085,
+      -75.306
+    ],
+    "mid": [
+      40.0092,
+      -75.303
+    ]
+  },
+  "counts": {
+    "mapped": 20931,
+    "drawn": 20931,
+    "recorded": 8610,
+    "floors": 199,
+    "guessed": 12122,
+    "sections": 1199,
+    "bridges": 97,
+    "trees": 49024,
+    "mappedTrees": 709,
+    "canopy": 109893,
+    "measured": 20543,
+    "notMeasured": 384
+  },
+  "relief": 102,
+  "built": "2027-01-01",
+  "added": "2027-01-01",
+  "view": {
+    "at": [
+      40.0098,
+      -75.3068
+    ],
+    "facing": 350,
+    "distance": 420,
+    "rise": 0.36
+  },
+  "walk": {
+    "at": [
+      40.009256,
+      -75.307046
+    ],
+    "facing": 344,
+    "rise": -0.08
+  },
+  "landmarks": [
+    {"id":"w112257514","name":"Founders Hall","names":{}},
+    {"id":"w837494917","name":"St. Thomas of Villanova Church","wikidata":"Q7592007","names":{"hi":"सेंट थॉमस ऑफ विलानोवा चर्च","pl":"Kościół św. Tomasza z Villanuevy"}},
+    {"id":"w993640939","name":"Merion Cricket Club","wikidata":"Q6819484","names":{"zh":"梅里恩板球俱樂部","es":"Merion Cricket Club","fr":"Merion Cricket Club","de":"Merion Cricket Club","it":"Merion Cricket Club"}},
+    {"id":"r9324303","name":"Old Library","wikidata":"Q6712468","names":{}},
+    {"id":"w1151506422","name":"The Grange Estate","names":{}}
+  ],
+  "private": [
+    "w255738686",
+    "w900469671",
+    "w1155039531",
+    "w452931918",
+    "w548553927",
+    "w1581386643",
+    "w944824207",
+    "w786972614"
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "USDA NAIP through USGS",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+      "used": "Aerial photos, and where trees stand in parks"
+    },
+    {
+      "name": "World Bank Climate Change Knowledge Portal, ERA5 0.25 degree (contains modified Copernicus Climate Change Service information)",
+      "license": "CC BY 4.0",
+      "url": "https://datacatalog.worldbank.org/search/dataset/0065626/climate-change-knowledge-portal-observed-climate-data-era5-0-25-degree",
+      "used": "Average rain and warmth, for how wild grass looks"
+    },
+    {
+      "name": "US Geological Survey 3DEP",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "used": "Building heights, ground heights and trees from the 2017 laser scans"
+    },
+    {
+      "name": "william-wei-zhu",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/haverford-founders-hall.mjs",
+      "used": "Shape of Founders Hall"
+    },
+    {
+      "name": "william-wei-zhu",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/haverford-villanova-church.mjs",
+      "used": "Shape of St. Thomas of Villanova Church"
+    }
+  ],
+  "measured": "2027-01-01",
+  "heights": "Measured by the 2017 laser scans where possible, otherwise from OpenStreetMap or estimated"
+}

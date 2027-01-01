@@ -24,7 +24,7 @@ const cell = (x: number) => Math.floor(x / 48);
 const distance = (a: Point, b: Point) => Math.hypot(a.x - b.x, a.z - b.z);
 const ramp = (w: number) => w === 7 || w >= 16;
 
-function grid<T extends Point>() {
+export function grid<T extends Point>() {
   const cells = new Map<number, T[]>();
   return {
     add(p: T) {

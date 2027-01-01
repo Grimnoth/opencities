@@ -1,0 +1,23 @@
+{
+  "source": "OpenStreetMap contributors and Wikidata",
+  "license": "ODbL",
+  "read": "2027-01-01",
+  "buildings": {
+    "w1352302612": {
+      "address": "123 pune",
+      "hours": "Mo-Fr 08:00-17:00"
+    },
+    "w211890907": {
+      "address": "100 sali nadi road"
+    },
+    "w216029899": {
+      "address": "5 Changu Narayan Road"
+    },
+    "w340774658": {
+      "address": "1 Changu Narayan Road"
+    },
+    "w692369761": {
+      "hours": "Mo-Su 06:30-18:30; PH closed"
+    }
+  }
+}

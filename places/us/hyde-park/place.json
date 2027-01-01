@@ -1,0 +1,1982 @@
+{
+  "id": "us/hyde-park",
+  "name": "Hyde Park",
+  "region": "Illinois",
+  "country": "United States",
+  "names": {
+    "zh": {
+      "name": "Hyde Park",
+      "region": "伊利诺伊州"
+    },
+    "es": {
+      "name": "Hyde Park",
+      "region": "Illinois"
+    },
+    "fr": {
+      "name": "Hyde Park",
+      "region": "Illinois"
+    },
+    "ja": {
+      "name": "Hyde Park",
+      "region": "イリノイ州"
+    },
+    "de": {
+      "name": "Hyde Park",
+      "region": "Illinois"
+    },
+    "pt": {
+      "name": "Hyde Park",
+      "region": "Illinois"
+    },
+    "it": {
+      "name": "Hyde Park",
+      "region": "Illinois"
+    },
+    "ko": {
+      "name": "Hyde Park",
+      "region": "일리노이"
+    },
+    "hi": {
+      "name": "Hyde Park",
+      "region": "इलिनॉय"
+    },
+    "pl": {
+      "name": "Hyde Park",
+      "region": "Illinois"
+    },
+    "ru": {
+      "name": "Hyde Park",
+      "region": "Иллинойс"
+    },
+    "he": {
+      "name": "Hyde Park",
+      "region": "אילינוי"
+    },
+    "fi": {
+      "name": "Hyde Park",
+      "region": "Illinois"
+    },
+    "ar": {
+      "name": "Hyde Park",
+      "region": "إلينوي"
+    },
+    "id": {
+      "name": "Hyde Park",
+      "region": "Illinois"
+    },
+    "tr": {
+      "name": "Hyde Park",
+      "region": "Illinois"
+    },
+    "vi": {
+      "name": "Hyde Park",
+      "region": "Illinois"
+    },
+    "ne": {
+      "name": "Hyde Park",
+      "region": "Illinois"
+    },
+    "th": {
+      "name": "Hyde Park",
+      "region": "รัฐอิลลินอยส์"
+    }
+  },
+  "kind": "city",
+  "center": [
+    41.7886,
+    -87.5987
+  ],
+  "reach": 5000,
+  "population": 29456,
+  "populationSource": "https://www.openstreetmap.org/relation/9884770",
+  "qualifies": "Hyde Park has about 29,456 people.",
+  "osm": "relation/9884770",
+  "wikidata": "Q3143666",
+  "within": {
+    "city": "Chicago",
+    "wikidata": "Q1297",
+    "source": "https://en.wikipedia.org/wiki/Hyde_Park,_Chicago",
+    "checked": "2027-01-01"
+  },
+  "style": "hyde-park",
+  "maintainers": [
+    "william-wei-zhu"
+  ],
+  "photos": [
+    1000,
+    2300,
+    5250
+  ],
+  "most": 44200,
+  "counts": {
+    "mapped": 84558,
+    "drawn": 44200,
+    "recorded": 3,
+    "floors": 32108,
+    "guessed": 12089,
+    "sections": 1337,
+    "bridges": 574,
+    "trees": 89519,
+    "mappedTrees": 2506,
+    "joined": 40358,
+    "blocks": 25937,
+    "canopy": 39602,
+    "measured": 63427,
+    "notMeasured": 6710
+  },
+  "relief": 9,
+  "built": "2027-01-01",
+  "added": "2027-01-01",
+  "view": {
+    "at": [
+      41.7895,
+      -87.5985
+    ],
+    "facing": 60,
+    "distance": 1300,
+    "rise": 0.32
+  },
+  "landmarks": [
+    {"id":"w150457349","name":"Rockefeller Memorial Chapel","names":{"zh":"洛克菲勒礼拜堂","hi":"रॉकफ़ेलर चैपल"}},
+    {"id":"w125667497","name":"Frederick C. Robie House","names":{"zh":"羅比之家","es":"Casa Robie","fr":"Robie House","ja":"ロビーハウス","de":"Frederick C. Robie House","pt":"Robie House","it":"Robie House","ru":"Дом Роби","he":"בית רובי","fi":"Robie House","ar":"روبي هاوس","tr":"Robie Evi","th":"คฤหาสน์โรบี"}},
+    {"id":"w24826230","name":"Griffin Museum of Science and Industry","names":{"zh":"科学与工业博物馆","es":"Museo de Ciencia e Industria","fr":"Musée des Sciences et de l'Industrie de Chicago","ja":"シカゴ科学産業博物館","de":"Museum of Science and Industry","pt":"Museum of Science and Industry","it":"Museo della scienza e dell'industria","ko":"과학산업박물관","ru":"Музей науки и промышленности","he":"מוזיאון המדע והתעשייה","fi":"Museum of Science and Industry","ar":"متحف العلوم والصناعة"}},
+    {"id":"w33769411","name":"DuSable Black History Museum and Education Center","names":{"zh":"美國杜薩布爾非裔人歷史博物館","es":"DuSable Museum of African American History","fr":"DuSable Museum of African American History","pt":"DuSable Museum of African American History"}},
+    {"id":"w125512562","name":"Promontory Apartments","names":{}}
+  ],
+  "unfinished": [
+    {
+      "id": "w210085598",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210085598",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210085608",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210085608",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210085684",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210085684",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210085838",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210085838",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210086310",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210086310",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210086731",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210086731",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210088074",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210088074",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210088106",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210088106",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210090183",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210090183",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210118418",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210118418",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210118720",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210118720",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210118754",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210118754",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210119195",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210119195",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210119215",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210119215",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210120157",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210120157",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210120462",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210120462",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210120950",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210120950",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210120962",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210120962",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210121970",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210121970",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210122367",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210122367",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210123517",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210123517",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210123521",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210123521",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210125863",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210125863",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210129714",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210129714",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210130230",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210130230",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210130671",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210130671",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210130837",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210130837",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210131129",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210131129",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210131426",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210131426",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210131796",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210131796",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210132451",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210132451",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210133102",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210133102",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210161795",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210161795",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210161826",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210161826",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210164934",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210164934",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210170430",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210170430",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210171922",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210171922",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210172162",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210172162",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210501631",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210501631",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210501695",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210501695",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210501731",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210501731",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210501820",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210501820",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210503537",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210503537",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210503703",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210503703",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210514540",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210514540",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210514765",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210514765",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210514833",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210514833",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210515051",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210515051",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210515065",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210515065",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210515504",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210515504",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210515947",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210515947",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210516800",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210516800",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210517311",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210517311",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210517570",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210517570",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210517800",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210517800",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210518387",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210518387",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210520344",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210520344",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210521179",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210521179",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210522179",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210522179",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210522250",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210522250",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210522478",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210522478",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210524100",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210524100",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210524991",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210524991",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210525205",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210525205",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210525280",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210525280",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210525433",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210525433",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210525446",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210525446",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210525462",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210525462",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210525529",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210525529",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210526746",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210526746",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210527411",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210527411",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210529219",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210529219",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210854388",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210854388",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210854454",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210854454",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210854726",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210854726",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210858815",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210858815",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210863331",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210863331",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210863719",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210863719",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210864330",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210864330",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210864417",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210864417",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210864746",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210864746",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210873824",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210873824",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210876160",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210876160",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210877056",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210877056",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210877482",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210877482",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210877750",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210877750",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210877901",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210877901",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210877933",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210877933",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210877996",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210877996",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210878092",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210878092",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210878141",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210878141",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210878171",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210878171",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210878180",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210878180",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210878274",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210878274",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210878304",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210878304",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210878365",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210878365",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210878396",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210878396",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210878459",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210878459",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210878520",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210878520",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210878546",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210878546",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210878576",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210878576",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210878648",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210878648",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210878676",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210878676",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210878878",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210878878",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210878910",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210878910",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210879034",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210879034",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210879155",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210879155",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210879189",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210879189",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210879394",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210879394",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210879433",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210879433",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210879548",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210879548",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210879998",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210879998",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210880144",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210880144",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210904128",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210904128",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210906314",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210906314",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210906317",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210906317",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210906329",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210906329",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210906337",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210906337",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210906342",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210906342",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210906357",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210906357",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210906382",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210906382",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210906391",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210906391",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210906413",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210906413",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210906430",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210906430",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210906461",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210906461",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210906466",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210906466",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210906472",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210906472",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210906495",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210906495",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210906500",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210906500",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210906509",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210906509",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210906523",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210906523",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210906531",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210906531",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210906545",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210906545",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210906549",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210906549",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210906560",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210906560",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210906563",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210906563",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210906574",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210906574",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210906581",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210906581",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210906594",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210906594",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210906600",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210906600",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210906605",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210906605",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210906612",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210906612",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210906615",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210906615",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210906617",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210906617",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210906634",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210906634",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210906688",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210906688",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210906696",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210906696",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210906712",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210906712",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210906714",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210906714",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210906761",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210906761",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210906773",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210906773",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210906816",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210906816",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210906824",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210906824",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210906826",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210906826",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210906829",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210906829",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210906830",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210906830",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210906840",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210906840",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210906854",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210906854",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210906865",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210906865",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210906873",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210906873",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210906878",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210906878",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210906881",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210906881",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210906901",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210906901",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210906931",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210906931",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210906968",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210906968",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210906970",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210906970",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210906971",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210906971",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210906994",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210906994",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210906996",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210906996",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210907004",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210907004",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210907017",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210907017",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210907022",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210907022",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210907023",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210907023",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210907047",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210907047",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210907093",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210907093",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210907100",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210907100",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210907104",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210907104",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210907108",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210907108",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210907142",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210907142",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210907241",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210907241",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210907251",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210907251",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210907264",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210907264",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210907266",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210907266",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210907291",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210907291",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210907301",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210907301",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210907307",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210907307",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210907312",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210907312",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210907323",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210907323",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210907343",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210907343",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210907399",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210907399",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210907411",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210907411",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210907445",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210907445",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210907472",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210907472",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210907479",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210907479",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210907510",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210907510",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210907520",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210907520",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210907550",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210907550",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210911482",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210911482",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210911492",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210911492",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210911510",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210911510",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210911536",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210911536",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210911563",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210911563",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210911580",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210911580",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210911636",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210911636",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210911648",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210911648",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210911673",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210911673",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210911676",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210911676",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210911733",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210911733",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210911740",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210911740",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210911741",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210911741",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210911759",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210911759",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210911763",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210911763",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210911787",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210911787",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210911804",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210911804",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210911817",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210911817",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210911839",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210911839",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210911840",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210911840",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210911842",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210911842",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210911865",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210911865",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210911881",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210911881",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210911904",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210911904",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210911912",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210911912",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210911972",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210911972",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210913152",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210913152",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210914469",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210914469",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210915922",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210915922",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210915944",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210915944",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210915967",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210915967",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210915996",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210915996",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210916007",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210916007",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210916041",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210916041",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210916043",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210916043",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210916152",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210916152",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210916232",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210916232",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210916236",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210916236",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210916281",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210916281",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w210916544",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/210916544",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w211123480",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/211123480",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w211123658",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/211123658",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w211127062",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/211127062",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w211127115",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/211127115",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w211174729",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/211174729",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w211178000",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/211178000",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w211178339",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/211178339",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w211178349",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/211178349",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w211178644",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/211178644",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w211178767",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/211178767",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w211179060",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/211179060",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w211179068",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/211179068",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w211179163",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/211179163",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w211179231",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/211179231",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w211179236",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/211179236",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w211213316",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/211213316",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w211213497",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/211213497",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w211213545",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/211213545",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w211213574",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/211213574",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w211213624",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/211213624",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w211213644",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/211213644",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w211213669",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/211213669",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w211213717",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/211213717",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w211213739",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/211213739",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w211213741",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/211213741",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w211213803",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/211213803",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w211224005",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/211224005",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w211224444",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/211224444",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w211225672",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/211225672",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w211225761",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/211225761",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w211225775",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/211225775",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w211225776",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/211225776",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w211225800",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/211225800",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w211225814",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/211225814",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w211225829",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/211225829",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w211225941",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/211225941",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w211225994",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/211225994",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w211226064",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/211226064",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w211227281",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/211227281",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w211227438",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/211227438",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w211227452",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/211227452",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w211227474",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/211227474",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w211227476",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/211227476",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w211227478",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/211227478",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w211227484",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/211227484",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w211227523",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/211227523",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w211227543",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/211227543",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w211299624",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/211299624",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w211311519",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/211311519",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w211318046",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/211318046",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w211320112",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/211320112",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w211320222",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/211320222",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w211320611",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/211320611",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w211320760",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/211320760",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w211320887",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/211320887",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w211321108",
+      "why": "Torn down. The laser scan of 2017 shows open ground here, and the map's outline is older.",
+      "source": "https://www.openstreetmap.org/way/211321108",
+      "checked": "2027-01-01"
+    }
+  ],
+  "private": [
+    "w210910248",
+    "w211224347",
+    "w210910290",
+    "w210910431",
+    "w210910380",
+    "w210910244",
+    "w210910344",
+    "w211224350",
+    "w211224273",
+    "w211223964",
+    "w211378206",
+    "w211224323",
+    "w211224309",
+    "w210910104",
+    "w211224403",
+    "w211224342",
+    "w210910365",
+    "w210910478",
+    "w210910546",
+    "w211224295",
+    "w210909916",
+    "w211224412",
+    "w210910328",
+    "w211225646",
+    "w210910756",
+    "w152132160",
+    "w210910563",
+    "w210910598",
+    "w210913761",
+    "w770784636",
+    "w144464716"
+  ],
+  "ownHouses": [
+    {
+      "at": [
+        41.801,
+        -87.596
+      ],
+      "reach": 1800
+    }
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "USDA NAIP through USGS",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+      "used": "Aerial photos, and where trees stand in parks"
+    },
+    {
+      "name": "World Bank Climate Change Knowledge Portal, ERA5 0.25 degree (contains modified Copernicus Climate Change Service information)",
+      "license": "CC BY 4.0",
+      "url": "https://datacatalog.worldbank.org/search/dataset/0065626/climate-change-knowledge-portal-observed-climate-data-era5-0-25-degree",
+      "used": "Average rain and warmth, for how wild grass looks"
+    },
+    {
+      "name": "US Geological Survey 3DEP",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "used": "Building heights, ground heights and trees from the 2019 laser scan"
+    }
+  ],
+  "measured": "2027-01-01",
+  "heights": "Measured by the 2019 laser scan where possible, otherwise from OpenStreetMap or estimated"
+}

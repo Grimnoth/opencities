@@ -1,0 +1,18 @@
+{
+  "id": "r17797143",
+  "name": "Bibi-Khanym Mosque",
+  "by": "Nuruddinjr",
+  "facts": {
+    "height": {
+      "value": 40,
+      "source": "https://en.wikipedia.org/wiki/Bibi-Khanym_Mosque",
+      "checked": "2026-12-30"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/relation/17797143",
+    "https://commons.wikimedia.org/wiki/File:Bibixonim_masjid_majmuasi_01.jpg",
+    "https://commons.wikimedia.org/wiki/File:Bibixonim_masjid_majmuasi_08.jpg"
+  ],
+  "notes": "The 3D model is in models/bibi-khanym-mosque.json. The height is that of the dome without its finial. The same page gives the entrance 35 m."
+}

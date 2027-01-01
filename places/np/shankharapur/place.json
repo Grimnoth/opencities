@@ -1,0 +1,99 @@
+{
+  "id": "np/shankharapur",
+  "name": "Shankharapur",
+  "region": "Bagmati Province",
+  "country": "Nepal",
+  "kind": "city",
+  "center": [
+    27.7289,
+    85.465
+  ],
+  "reach": 4000,
+  "population": 29318,
+  "populationSource": "https://www.citypopulation.de/en/nepal/mun/admin/kathmandu/2709__shankharapur/",
+  "qualifies": "Shankharapur has about 29,318 people.",
+  "osm": "relation/12394684",
+  "within": {
+    "city": "Kathmandu",
+    "wikidata": "Q3037",
+    "source": "https://en.wikipedia.org/wiki/Shankharapur",
+    "checked": "2027-01-01"
+  },
+  "style": "nepal",
+  "maintainers": [
+    "meravi"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 14156,
+    "drawn": 14156,
+    "recorded": 15,
+    "floors": 262,
+    "guessed": 13879,
+    "sections": 197,
+    "bridges": 2,
+    "trees": 43828,
+    "mappedTrees": 8
+  },
+  "relief": 613,
+  "built": "2027-01-01",
+  "added": "2027-01-01",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "private": [
+    "w211891579",
+    "w211891640",
+    "w214788055",
+    "w239859568",
+    "w340774659",
+    "w342722860",
+    "w343050399",
+    "w353833511",
+    "w361834801",
+    "w699324343"
+  ],
+  "view": {
+    "at": [
+      27.7289,
+      85.465
+    ],
+    "facing": 35,
+    "distance": 600,
+    "rise": 0.35
+  },
+  "landmarks": [
+    {
+      "id": "w186264410",
+      "name": "Changu Narayan Temple",
+      "wikidata": "Q1062150"
+    },
+    {
+      "id": "w608599228",
+      "name": "Compost Production and processing centre, Shankharapur Mu..."
+    },
+    {
+      "id": "w1212448070",
+      "name": "Ilaka Administration Office Sankhu"
+    },
+    {
+      "id": "w1188799177",
+      "name": "People's Life Care Hospital"
+    },
+    {
+      "id": "w351910051",
+      "name": "Ward office"
+    }
+  ]
+}

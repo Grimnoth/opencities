@@ -1,0 +1,21 @@
+{
+  "id": "w64181197",
+  "name": "Église Saint-Godard",
+  "by": "omartineau",
+  "facts": {
+    "height": {
+      "value": 26.9,
+      "source": "https://data.geopf.fr/telechargement/download/LiDARHD-NUALID/NUALHD_1-0__LAZ_LAMB93_ID_2024-12-20/LHD_FXX_0561_6929_PTS_LAMB93_IGN69.copc.laz",
+      "checked": "2026-12-29"
+    }
+  },
+  "notes": "IGN LiDAR HD relative to local ground at 23.66 m above sea level. Three parallel ridges meet the north-west tower and the polygonal east end. The western portal, tracery and parapet are simplified.",
+  "shapeSources": [
+    "https://api.openstreetmap.org/api/0.6/way/64181197/full.json",
+    "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+    "https://www.data.gouv.fr/datasets/mnt-lidar-hd",
+    "https://commons.wikimedia.org/wiki/File:Eglise_Saint-Godard.JPG",
+    "https://commons.wikimedia.org/wiki/File:Clocher_de_l%27%C3%A9glise_Saint-Godard_de_Rouen.jpg",
+    "https://commons.wikimedia.org/wiki/File:%C3%89glise_Saint-Godard_de_Rouen_vue_arri%C3%A8re.JPG"
+  ]
+}

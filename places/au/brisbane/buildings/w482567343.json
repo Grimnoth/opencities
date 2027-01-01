@@ -1,0 +1,183 @@
+{
+ "id": "w482567343",
+ "name": "Eagle Farm Racecourse — Members’ Stand",
+ "by": "jernejk",
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/482567343",
+  "https://www.data.qld.gov.au/dataset/the-queensland-heritage-register",
+  "https://commons.wikimedia.org/wiki/File:View_of_Members%27_Stand,_Eagle_Farm_Racecource.jpeg",
+  "https://commons.wikimedia.org/wiki/File:Members%27_Stand,_Eagle_Farm_Racecource.jpeg"
+ ],
+ "notes": "The footprint follows OpenStreetMap and the roof and brickwork follow the heritage register. Heights, seating and colors are estimated from photos.",
+ "sections": [
+  {
+   "outline": [
+    [-27.4292507, 153.0641986],
+    [-27.4294036, 153.0644824],
+    [-27.4293698, 153.0645055],
+    [-27.4292169, 153.0642218]
+   ],
+   "top": 15.1,
+   "wall": "#a2644c",
+   "roofColor": "#b6b3a9",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [-27.4292169, 153.0642218],
+    [-27.4293698, 153.0645055],
+    [-27.4292511, 153.0645867],
+    [-27.4290982, 153.0643029]
+   ],
+   "top": 5.5,
+   "wall": "#d3be9c",
+   "roofColor": "#bba799",
+   "windows": "bands"
+  },
+  {
+   "outline": [
+    [-27.4290982, 153.0643029],
+    [-27.4292511, 153.0645867],
+    [-27.4292392, 153.0645948],
+    [-27.4290863, 153.064311]
+   ],
+   "base": 5.05,
+   "top": 5.62,
+   "wall": "#edddbd",
+   "roofColor": "#edddbd",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [-27.4292189, 153.0642274],
+    [-27.4292897, 153.064359],
+    [-27.4291719, 153.0644396],
+    [-27.429101, 153.0643081]
+   ],
+   "base": 5.5,
+   "top": 12.05,
+   "wall": "#4c4844",
+   "roofColor": "#98988b",
+   "windows": "none",
+   "roof": "slope",
+   "roofHeight": 6.3,
+   "slopeToward": 31
+  },
+  {
+   "outline": [
+    [-27.4292953, 153.0643693],
+    [-27.4293662, 153.0645008],
+    [-27.4292483, 153.0645815],
+    [-27.4291775, 153.06445]
+   ],
+   "base": 5.5,
+   "top": 12.05,
+   "wall": "#4c4844",
+   "roofColor": "#87877a",
+   "windows": "none",
+   "roof": "slope",
+   "roofHeight": 6.3,
+   "slopeToward": 31
+  },
+  {
+   "outline": [
+    [-27.429098, 153.0643059],
+    [-27.4290998, 153.0643092],
+    [-27.4290969, 153.0643112],
+    [-27.4290951, 153.0643079]
+   ],
+   "top": 5.5,
+   "wall": "#edddbd",
+   "roofColor": "#edddbd",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [-27.4291353, 153.064375],
+    [-27.429137, 153.0643782],
+    [-27.4291341, 153.0643802],
+    [-27.4291324, 153.0643769]
+   ],
+   "top": 5.5,
+   "wall": "#edddbd",
+   "roofColor": "#edddbd",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [-27.4291725, 153.064444],
+    [-27.4291743, 153.0644473],
+    [-27.4291713, 153.0644493],
+    [-27.4291696, 153.064446]
+   ],
+   "top": 5.5,
+   "wall": "#edddbd",
+   "roofColor": "#edddbd",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [-27.4292097, 153.0645131],
+    [-27.4292115, 153.0645164],
+    [-27.4292086, 153.0645184],
+    [-27.4292068, 153.0645151]
+   ],
+   "top": 5.5,
+   "wall": "#edddbd",
+   "roofColor": "#edddbd",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [-27.4292469, 153.0645822],
+    [-27.4292487, 153.0645855],
+    [-27.4292458, 153.0645875],
+    [-27.429244, 153.0645842]
+   ],
+   "top": 5.5,
+   "wall": "#edddbd",
+   "roofColor": "#edddbd",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [-27.42925, 153.0641973],
+    [-27.4294043, 153.0644837],
+    [-27.4292276, 153.0646045],
+    [-27.4290733, 153.0643181]
+   ],
+   "base": 15,
+   "top": 17.3,
+   "wall": "#edddbd",
+   "roofColor": "#b6b3a9",
+   "windows": "none",
+   "roof": "gable",
+   "roofHeight": 1.6
+  },
+  {
+   "outline": [
+    [-27.4293198, 153.0642626],
+    [-27.4293944, 153.0644011],
+    [-27.4293691, 153.0644184],
+    [-27.4292945, 153.06428]
+   ],
+   "top": 15.25,
+   "wall": "#d3be9c",
+   "roofColor": "#b6b3a9",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [-27.4292169, 153.0642218],
+    [-27.4293698, 153.0645055],
+    [-27.4293621, 153.0645108],
+    [-27.4292092, 153.064227]
+   ],
+   "base": 11.1,
+   "top": 15.1,
+   "wall": "#4c4844",
+   "roofColor": "#494744",
+   "windows": "glass"
+  }
+ ]
+}

@@ -1,0 +1,96 @@
+{
+  "id": "np/konjyosom",
+  "name": "Konjyosom",
+  "region": "Bagmati Province",
+  "country": "Nepal",
+  "kind": "city",
+  "center": [
+    27.5417,
+    85.325
+  ],
+  "reach": 4000,
+  "population": 8989,
+  "populationSource": "https://citypopulation.de/en/nepal/mun/admin/lalitpur/2503__konjyosom/",
+  "qualifies": "Konjyosom has about 8,989 people.",
+  "osm": "relation/10535032",
+  "within": {
+    "city": "Lalitpur",
+    "wikidata": "Q6647",
+    "source": "https://www.openstreetmap.org/relation/10535032",
+    "checked": "2027-01-01"
+  },
+  "style": "nepal",
+  "maintainers": [
+    "meravi"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 8193,
+    "drawn": 8193,
+    "recorded": 0,
+    "floors": 7,
+    "guessed": 8186,
+    "sections": 8,
+    "bridges": 0,
+    "trees": 43761,
+    "mappedTrees": 1
+  },
+  "relief": 856,
+  "built": "2027-01-01",
+  "added": "2027-01-01",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "World Bank Climate Change Knowledge Portal, ERA5 0.25 degree (contains modified Copernicus Climate Change Service information)",
+      "license": "CC BY 4.0",
+      "url": "https://datacatalog.worldbank.org/search/dataset/0065626/climate-change-knowledge-portal-observed-climate-data-era5-0-25-degree",
+      "used": "Average rain and warmth, for how wild grass looks"
+    }
+  ],
+  "private": [
+    "w341418847",
+    "w1168493086"
+  ],
+  "view": {
+    "at": [
+      27.5417,
+      85.325
+    ],
+    "facing": 35,
+    "distance": 600,
+    "rise": 0.35
+  },
+  "landmarks": [
+    {
+      "id": "w499596448",
+      "name": "jayakumari balkumari temple"
+    },
+    {
+      "id": "w343100064",
+      "name": "maneshowori temple"
+    },
+    {
+      "id": "w499591505",
+      "name": "Saraswati Kunda"
+    },
+    {
+      "id": "w499591856",
+      "name": "Tileshwar Mahadev"
+    },
+    {
+      "id": "w341418852",
+      "name": "kotdada vally view restaurant"
+    }
+  ]
+}

@@ -206,6 +206,18 @@
       "license": "CC BY 4.0",
       "url": "https://geodaten.bayern.de/opengeodata/OpenDataDetail.html?pn=dop40",
       "used": "Aerial photos"
+    },
+    {
+      "name": "Ilmbrücke in Geisenfeld, a model drawn for OpenCities",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/888284097",
+      "used": "Shape of Ilmbrücke"
+    },
+    {
+      "name": "Crotaro, street photos on Mapillary",
+      "license": "CC BY-SA 4.0",
+      "url": "https://www.mapillary.com/app/?pKey=1141935051205841",
+      "used": "Sizes and colors of parts of the Ilmbrücke. No photo is included"
     }
   ]
 }

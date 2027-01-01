@@ -1,0 +1,281 @@
+{
+  "id": "us/alexandria-virginia",
+  "name": "Alexandria",
+  "region": "Virginia",
+  "country": "United States",
+  "names": {
+    "zh": {
+      "name": "Alexandria",
+      "region": "弗吉尼亚州"
+    },
+    "es": {
+      "name": "Alexandria",
+      "region": "Virginia"
+    },
+    "fr": {
+      "name": "Alexandria",
+      "region": "Virginie"
+    },
+    "ja": {
+      "name": "Alexandria",
+      "region": "バージニア州"
+    },
+    "de": {
+      "name": "Alexandria",
+      "region": "Virginia"
+    },
+    "pt": {
+      "name": "Alexandria",
+      "region": "Virgínia"
+    },
+    "it": {
+      "name": "Alexandria",
+      "region": "Virginia"
+    },
+    "ko": {
+      "name": "Alexandria",
+      "region": "버지니아"
+    },
+    "hi": {
+      "name": "Alexandria",
+      "region": "Virginia"
+    },
+    "pl": {
+      "name": "Alexandria",
+      "region": "Wirginia"
+    },
+    "ru": {
+      "name": "Александрия",
+      "region": "Виргиния"
+    },
+    "he": {
+      "name": "Alexandria",
+      "region": "וירג'יניה"
+    },
+    "fi": {
+      "name": "Alexandria",
+      "region": "Virginia"
+    },
+    "ar": {
+      "name": "Alexandria",
+      "region": "فيرجينيا"
+    },
+    "id": {
+      "name": "Alexandria",
+      "region": "Virginia"
+    },
+    "tr": {
+      "name": "Alexandria",
+      "region": "Virginia"
+    },
+    "vi": {
+      "name": "Alexandria",
+      "region": "Virginia"
+    },
+    "ne": {
+      "name": "Alexandria",
+      "region": "Virginia"
+    },
+    "th": {
+      "name": "Alexandria",
+      "region": "รัฐเวอร์จิเนีย"
+    }
+  },
+  "kind": "city",
+  "center": [
+    38.812,
+    -77.083
+  ],
+  "reach": 5500,
+  "population": 160035,
+  "populationSource": "https://www.openstreetmap.org/relation/206637",
+  "qualifies": "Alexandria has about 160,035 people.",
+  "osm": "relation/206637",
+  "wikidata": "Q88",
+  "within": null,
+  "alone": {
+    "source": "https://en.wikipedia.org/wiki/Alexandria,_Virginia",
+    "checked": "2027-01-01"
+  },
+  "style": "washington",
+  "maintainers": [
+    "william-wei-zhu"
+  ],
+  "photos": [
+    1100,
+    2530,
+    5775
+  ],
+  "photoSpots": {
+    "near": [
+      38.8065,
+      -77.056
+    ],
+    "mid": [
+      38.807,
+      -77.062
+    ]
+  },
+  "counts": {
+    "mapped": 59395,
+    "drawn": 26000,
+    "recorded": 62,
+    "floors": 6758,
+    "guessed": 19180,
+    "sections": 1652,
+    "bridges": 616,
+    "trees": 43737,
+    "mappedTrees": 3108,
+    "joined": 33395,
+    "blocks": 24281,
+    "canopy": 213966,
+    "measured": 48636,
+    "notMeasured": 1634
+  },
+  "relief": 81,
+  "built": "2027-01-01",
+  "added": "2027-01-01",
+  "view": {
+    "at": [
+      38.8071,
+      -77.0625
+    ],
+    "facing": 277,
+    "distance": 620,
+    "rise": 0.3
+  },
+  "walk": {
+    "at": [
+      38.80715,
+      -77.0641
+    ],
+    "facing": 282,
+    "rise": -0.14
+  },
+  "landmarks": [
+    {
+      "id": "w160819595",
+      "name": "George Washington Masonic National Memorial",
+      "wikidata": "Q611813",
+      "names": {
+        "zh": "乔治·华盛顿共济会国家纪念堂",
+        "es": "George Washington memorial",
+        "fr": "George Washington Masonic National Memorial",
+        "ja": "ジョージ・ワシントン・メイソン・ナショナル・メモリアル",
+        "de": "George Washington Masonic National Memorial",
+        "it": "George Washington Masonic National Memorial",
+        "pl": "George Washington Masonic National Memorial",
+        "ru": "Масонский национальный мемориал Джорджа Вашингтона",
+        "ar": "النصب التذكاري الماسوني القومي لجورج واشنطن",
+        "vi": "Đài tưởng niệm Quốc gia Tam Điểm George Washington"
+      }
+    },
+    {
+      "id": "w160778834",
+      "name": "Christ Church",
+      "wikidata": "Q5108734",
+      "names": {
+        "es": "Christ Church",
+        "ja": "クライストチャーチ",
+        "de": "Christ Church",
+        "it": "Christ Church",
+        "hi": "क्राइस्ट चर्च"
+      }
+    },
+    {
+      "id": "r8877934",
+      "name": "Alexandria City Hall",
+      "wikidata": "Q4720955",
+      "names": {}
+    },
+    {
+      "id": "w205321339",
+      "name": "Carlyle House",
+      "wikidata": "Q5043138",
+      "names": {
+        "fr": "Carlyle House"
+      }
+    },
+    {
+      "id": "w204586371",
+      "name": "Torpedo Factory Art Center",
+      "wikidata": "Q7826738",
+      "names": {}
+    }
+  ],
+  "unfinished": [
+    {
+      "id": "w204948021",
+      "why": "The laser scan of 2022 shows open ground here, and the map was last changed before the scan.",
+      "source": "https://www.openstreetmap.org/way/204948021",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w236802584",
+      "why": "The laser scan of 2022 shows open ground here, and the map was last changed before the scan.",
+      "source": "https://www.openstreetmap.org/way/236802584",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w853553059",
+      "why": "The laser scan of 2022 shows open ground here, and the map was last changed before the scan.",
+      "source": "https://www.openstreetmap.org/way/853553059",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w560403740",
+      "why": "The laser scan of 2022 shows open ground here, and the map was last changed before the scan.",
+      "source": "https://www.openstreetmap.org/way/560403740",
+      "checked": "2027-01-01"
+    }
+  ],
+  "private": [
+    "w741994283"
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "USDA NAIP through USGS",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+      "used": "Aerial photos, and where trees stand in parks"
+    },
+    {
+      "name": "World Bank Climate Change Knowledge Portal, ERA5 0.25 degree (contains modified Copernicus Climate Change Service information)",
+      "license": "CC BY 4.0",
+      "url": "https://datacatalog.worldbank.org/search/dataset/0065626/climate-change-knowledge-portal-observed-climate-data-era5-0-25-degree",
+      "used": "Average rain and warmth, for how wild grass looks"
+    },
+    {
+      "name": "US Geological Survey 3DEP",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "used": "Building heights, ground heights and trees from the 2022 and 2018 and 2015 laser scans"
+    },
+    {
+      "name": "william-wei-zhu",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/alexandria-masonic-memorial.mjs",
+      "used": "Shape of George Washington Masonic National Memorial"
+    },
+    {
+      "name": "william-wei-zhu",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/alexandria-christ-church.mjs",
+      "used": "Shape of Christ Church"
+    }
+  ],
+  "measured": "2027-01-01",
+  "heights": "Measured by the 2022 and 2018 and 2015 laser scans where possible, otherwise from OpenStreetMap or estimated"
+}

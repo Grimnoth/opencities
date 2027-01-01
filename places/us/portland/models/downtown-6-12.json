@@ -1,0 +1,22 @@
+{
+  "id": "downtown-6-12",
+  "name": "Northwest 6th Avenue",
+  "building": "w5517943",
+  "by": "modeselektr",
+  "at": [
+    45.52431189363996,
+    -122.67676919130533
+  ],
+  "source": "https://www.openstreetmap.org/way/5517943",
+  "license": "ODbL-1.0",
+  "near": true,
+  "partly": true,
+  "open": true,
+  "hollow": true,
+  "land": true,
+  "terrainFit": true,
+  "replaces": [],
+  "notes": "City of Portland curb, corner, sidewalk, island and pavement markings with OpenStreetMap track axes and pedestrian crossings. Includes the downtown ground streets, MAX and Streetcar corridors. Individual stripe spacing, symbols, panel joints, finishes and clearances are estimates. See LESSONS.md.",
+  "corners": [256,0,-706,-1,0,48,-2,0,0,1,0,-50,16,0,16,-1,0,34,-1,0,0,0,0,-35,-9,2,-267,2,0,0,13,0,0,2,0,0,-29,-2,302,2,0,-55,26,0,26,0,0,29,-21,2,-302,27,0,0],
+  "faces": [["#29292b","plain",0,1,2,2,3,0,4,5,6,6,7,4,3,8,9,9,0,3,7,10,11,11,4,7],["#96918a","plain",3,2,12,12,13,3,7,6,1,1,0,7,14,15,5,5,4,14,13,16,8,8,3,13,0,9,10,10,7,0,4,11,17,17,14,4]]
+}

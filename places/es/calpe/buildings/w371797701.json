@@ -1,0 +1,60 @@
+{
+  "id": "w371797701",
+  "name": "Carrer Puchalt 20",
+  "by": "journeysbyjoke",
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/371797701",
+    "https://commons.wikimedia.org/wiki/File:Calp49.jpg",
+    "https://commons.wikimedia.org/wiki/File:Calpe._Calle_Puchalt_-_panoramio.jpg"
+  ],
+  "notes": "The outline and the number of floors are OpenStreetMap's, so the height is estimated. The color of the wall is read by eye from the photos.",
+  "sections": [
+    {
+      "outline": [
+        [
+          38.644259,
+          0.045073
+        ],
+        [
+          38.644286,
+          0.045049
+        ],
+        [
+          38.644312,
+          0.045014
+        ],
+        [
+          38.64429,
+          0.044984
+        ],
+        [
+          38.644282,
+          0.044993
+        ],
+        [
+          38.644264,
+          0.044961
+        ],
+        [
+          38.644246,
+          0.044975
+        ],
+        [
+          38.644252,
+          0.045001
+        ],
+        [
+          38.644261,
+          0.045019
+        ],
+        [
+          38.644244,
+          0.045047
+        ]
+      ],
+      "top": 11.0,
+      "wall": "#e6ae42",
+      "windows": "separate"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "downtown-8-5",
+  "name": "Southwest Naito Parkway",
+  "building": "w1349770055",
+  "by": "modeselektr",
+  "at": [
+    45.51223859144808,
+    -122.67184595652664
+  ],
+  "source": "https://www.openstreetmap.org/way/1349770055",
+  "license": "ODbL-1.0",
+  "near": true,
+  "partly": true,
+  "open": true,
+  "hollow": true,
+  "land": true,
+  "terrainFit": true,
+  "replaces": [],
+  "notes": "City of Portland curb, corner, sidewalk, island and pavement markings with OpenStreetMap track axes and pedestrian crossings. Includes the downtown ground streets, MAX and Streetcar corridors. Individual stripe spacing, symbols, panel joints, finishes and clearances are estimates. See LESSONS.md.",
+  "corners": [899,2,908,-111,0,52,-28,0,0,147,0,-44,49,0,-30,0,0,11,4,0,-12,0,0,11],
+  "faces": [["#b6afa2","plain",0,1,2,1,0,3,4,3,0,3,4,5,4,6,7,7,5,4]]
+}

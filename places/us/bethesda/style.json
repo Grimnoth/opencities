@@ -1,0 +1,11 @@
+{
+  "about": "Red and brown brick, white and cream siding and some pale stone, under slate and dark shingles, among tall trees.",
+  "walls": ["#96594a", "#dfdbd1", "#874e42", "#b88f78", "#cdc8bd", "#a6a9a9"],
+  "roofs": ["#8d8c88", "#a8a6a0", "#c6c4bd"],
+  "ground": "#989b80",
+  "road": "#66666a",
+  "green": "#587b45",
+  "tiles": ["#53575b", "#64625f", "#6f665e", "#484c50"],
+  "wild": "#657b50",
+  "glass": 0.25
+}

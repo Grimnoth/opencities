@@ -1,0 +1,199 @@
+{
+  "id": "us/rockville",
+  "name": "Rockville",
+  "region": "Maryland",
+  "country": "United States",
+  "names": {
+    "zh": {
+      "name": "Rockville",
+      "region": "马里兰州"
+    },
+    "es": {
+      "name": "Rockville",
+      "region": "Maryland"
+    },
+    "fr": {
+      "name": "Rockville",
+      "region": "Maryland"
+    },
+    "ja": {
+      "name": "Rockville",
+      "region": "メリーランド州"
+    },
+    "de": {
+      "name": "Rockville",
+      "region": "Maryland"
+    },
+    "pt": {
+      "name": "Rockville",
+      "region": "Maryland"
+    },
+    "it": {
+      "name": "Rockville",
+      "region": "Maryland"
+    },
+    "ko": {
+      "name": "Rockville",
+      "region": "메릴랜드"
+    },
+    "hi": {
+      "name": "Rockville",
+      "region": "मैरीलैंड"
+    },
+    "pl": {
+      "name": "Rockville",
+      "region": "Maryland"
+    },
+    "ru": {
+      "name": "Rockville",
+      "region": "Мэриленд"
+    },
+    "he": {
+      "name": "Rockville",
+      "region": "מרילנד"
+    },
+    "fi": {
+      "name": "Rockville",
+      "region": "Maryland"
+    },
+    "ar": {
+      "name": "Rockville",
+      "region": "ماريلاند"
+    },
+    "id": {
+      "name": "Rockville",
+      "region": "Maryland"
+    },
+    "tr": {
+      "name": "Rockville",
+      "region": "Maryland"
+    },
+    "vi": {
+      "name": "Rockville",
+      "region": "Maryland"
+    },
+    "ne": {
+      "name": "Rockville",
+      "region": "मेरिल्याण्ड"
+    },
+    "th": {
+      "name": "Rockville",
+      "region": "รัฐแมริแลนด์"
+    }
+  },
+  "kind": "city",
+  "center": [
+    39.066,
+    -77.135
+  ],
+  "reach": 5900,
+  "population": 67139,
+  "populationSource": "https://www.openstreetmap.org/relation/133700",
+  "qualifies": "Rockville has about 67,139 people.",
+  "osm": "relation/133700",
+  "wikidata": "Q327022",
+  "within": null,
+  "alone": {
+    "source": "https://en.wikipedia.org/wiki/Rockville,_Maryland",
+    "checked": "2027-01-01"
+  },
+  "style": "rockville",
+  "maintainers": [
+    "william-wei-zhu"
+  ],
+  "photos": [
+    1180,
+    2714,
+    6195
+  ],
+  "most": 44200,
+  "counts": {
+    "mapped": 61542,
+    "drawn": 44200,
+    "recorded": 32,
+    "floors": 1922,
+    "guessed": 42246,
+    "sections": 2923,
+    "bridges": 344,
+    "trees": 88852,
+    "mappedTrees": 1973,
+    "joined": 17342,
+    "blocks": 12780,
+    "canopy": 263495,
+    "measured": 55696,
+    "notMeasured": 740
+  },
+  "relief": 79,
+  "built": "2027-01-01",
+  "added": "2027-01-01",
+  "view": {
+    "at": [
+      39.0838,
+      -77.1505
+    ],
+    "facing": 330,
+    "distance": 1300,
+    "rise": 0.3
+  },
+  "landmarks": [
+    {"id":"w46978309","name":"The Music Center at Strathmore","names":{}},
+    {"id":"w46963879","name":"Rockville Railroad Station","names":{"es":"Rockville Railroad Station","fr":"Rockville","de":"Rockville Railroad Station","hi":"रॉकविल रेलरोड स्टेशन"}},
+    {"id":"w434610348","name":"Beall-Dawson House","names":{"es":"Casa Beall-Dawson","fr":"Beall-Dawson House"}},
+    {"id":"w297304292","name":"Glenview Mansion","names":{}},
+    {"id":"w260030418","name":"One White Flint"}
+  ],
+  "private": [
+    "w233666801",
+    "w233666258"
+  ],
+  "ownHouses": [
+    {
+      "at": [
+        39.085,
+        -77.16
+      ],
+      "reach": 1500
+    },
+    {
+      "at": [
+        39.037,
+        -77.095
+      ],
+      "reach": 1500
+    }
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "USDA NAIP through USGS",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+      "used": "Aerial photos, and where trees stand in parks"
+    },
+    {
+      "name": "World Bank Climate Change Knowledge Portal, ERA5 0.25 degree (contains modified Copernicus Climate Change Service information)",
+      "license": "CC BY 4.0",
+      "url": "https://datacatalog.worldbank.org/search/dataset/0065626/climate-change-knowledge-portal-observed-climate-data-era5-0-25-degree",
+      "used": "Average rain and warmth, for how wild grass looks"
+    },
+    {
+      "name": "Maryland-National Capital Park and Planning Commission, by NOAA",
+      "license": "No restrictions",
+      "url": "https://www.fisheries.noaa.gov/inport/item/64278",
+      "used": "Building heights, ground heights and trees from the 2018 laser scan"
+    }
+  ],
+  "measured": "2027-01-01",
+  "heights": "Measured by the 2018 laser scan where possible, otherwise from OpenStreetMap or estimated"
+}

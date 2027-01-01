@@ -1,0 +1,43 @@
+{
+  "id": "breakfast-creek-bridge",
+  "name": "Breakfast Creek / Yowoggera Bridge",
+  "by": "jernejk",
+  "type": "arch",
+  "color": "#e2dbb4",
+  "deck": 9.1,
+  "width": 7.6,
+  "towerColor": "#cdc5b8",
+  "towerWidth": 7.6,
+  "legThickness": 0.73,
+  "arch": {
+    "top": 23.2,
+    "foot": 8.6,
+    "thick": 0.72,
+    "endThick": 0.72,
+    "apart": 7.6,
+    "panels": 14
+  },
+  "ends": [
+    [-27.4417857, 153.0458169],
+    [-27.4415521, 153.0465762]
+  ],
+  "towers": [
+    {
+      "at": [-27.4417857, 153.0458169],
+      "top": 9.35
+    },
+    {
+      "at": [-27.4415521, 153.0465762],
+      "top": 9.35
+    }
+  ],
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/1151653730",
+    "https://austroads.gov.au/publications/bridges/abc2025-062-25",
+    "https://www.brisbane.qld.gov.au/transport-and-parking/transport-projects/bridges-for-brisbane/breakfast-creek-yowoggera-bridge",
+    "https://commons.wikimedia.org/wiki/File:Breakfast_Creek_Green_Bridge,_2025,_01.jpg",
+    "https://commons.wikimedia.org/wiki/File:Breakfast_Creek_Green_Bridge,_2025,_04.jpg",
+    "https://commons.wikimedia.org/wiki/File:Breakfast_Creek_Green_Bridge.jpg"
+  ],
+  "notes": "This 80 m arch crosses Breakfast Creek. Its rise, lean and cable layout are estimated from photos."
+}

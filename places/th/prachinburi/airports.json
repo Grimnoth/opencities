@@ -1,0 +1,6 @@
+{"sources":["https://davidmegginson.github.io/ourairports-data/runways.csv"],"read":"2026-12-31",
+"runways":[
+{"airport":"VTBI","record":239176,"ends":[[14.082200050354004,101.37899780273438],[14.0733003616333,101.38099670410156]],"width":34.14,"labels":["17","35"],"offsets":[0,0]}
+],
+"taxiways":[],
+"aprons":[]}

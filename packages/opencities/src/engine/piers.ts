@@ -91,15 +91,20 @@ const pierFragment = /* glsl */ `
   }
 `;
 
+/** A square post, 1 m high and 1 m to each side of its middle. */
+function postShape() {
+  const c = new Corners(), at = ([x, z]: number[], y: number): Point => ({ x, y, z }), round = [[-1, -1], [1, -1], [1, 1], [-1, 1]], none: [number, number, number, number] = [0, 0, 0, 0];
+  round.forEach((p, k) => { const q = round[(k + 1) % 4]; c.quad(at(q, 0), at(p, 0), at(p, 1), at(q, 1), [(p[0] + q[0]) / 2, 0, (p[1] + q[1]) / 2], none, none, PILE); });
+  const [a, b, d, e] = round.map((p) => at(p, 1));
+  c.quad(e, d, b, a, [0, 1, 0], none, none, PILE);
+  return c.done();
+}
+
 /** Draws the piers of a place. `rest` lets the page answer between the steps. */
 export async function buildPiers(file: PierFile, center: [number, number], ground: Ground, skin: Skin, rest: () => Promise<void>) {
-  const piers = layPiers(file, center, ground), group = new THREE.Group(), squares = new Map<string, { deck: Corners; piles: Corners }>(), disposable: { dispose(): void }[] = [];
-  const squareAt = (p: Point) => { const key = `${Math.floor(p.x / SQUARE)},${Math.floor(p.z / SQUARE)}`; let s = squares.get(key); if (!s) squares.set(key, (s = { deck: new Corners(), piles: new Corners() })); return s; };
-  const pile = (c: Corners, x: number, z: number, low: number, high: number, r = 0.13) => {
-    const at = (i: number, j: number, y: number): Point => ({ x: x + i * r, y, z: z + j * r }), round = [[-1, -1], [1, -1], [1, 1], [-1, 1]];
-    round.forEach(([i, j], k) => { const [m, n] = round[(k + 1) % 4]; c.quad(at(i, j, low), at(m, n, low), at(m, n, high), at(i, j, high), [(i + m) / 2, 0, (j + n) / 2], [0, 0, 0, 0], [0, 0, 0, 0], PILE); });
-    c.quad(at(-1, -1, high), at(1, -1, high), at(1, 1, high), at(-1, 1, high), [0, 1, 0], [0, 0, 0, 0], [0, 0, 0, 0], PILE);
-  };
+  const piers = layPiers(file, center, ground), group = new THREE.Group(), squares = new Map<string, { deck: Corners; piles: number[] }>(), disposable: { dispose(): void }[] = [];
+  const squareAt = (p: Point) => { const key = `${Math.floor(p.x / SQUARE)},${Math.floor(p.z / SQUARE)}`; let s = squares.get(key); if (!s) squares.set(key, (s = { deck: new Corners(), piles: [] })); return s; };
+  const pile = (list: number[], x: number, z: number, low: number, high: number, r = 0.13) => void list.push(x, z, low, high, r);
   let count = 0;
   for (const { area, floating, half, points, water } of piers) {
     if (++count % 80 === 0) await rest();
@@ -142,12 +147,19 @@ export async function buildPiers(file: PierFile, center: [number, number], groun
   }
   const paint = new THREE.ShaderMaterial({ defines: skin.defines, vertexShader: railVertex, fragmentShader: pierFragment, uniforms: skin.uniforms, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2 }), fine: THREE.Mesh[] = [], waiting: THREE.Mesh[] = [];
   disposable.push(paint);
+  // Every post is a copy of one, 1 m high, so a harbor with thousands of them takes little memory.
+  const post = postShape(), posts = new THREE.ShaderMaterial({ defines: { ...skin.defines, MANY: 1 }, vertexShader: railVertex, fragmentShader: pierFragment, uniforms: skin.uniforms }), seat = new THREE.Matrix4();
+  disposable.push(post, posts);
   for (const [key, { deck, piles }] of squares) {
-    for (const c of [deck, piles]) {
-      if (c.empty) continue;
-      const g = letGo(c.done()), mesh = new THREE.Mesh(g, paint);
+    if (!deck.empty) {
+      const g = letGo(deck.done()), mesh = new THREE.Mesh(g, paint);
       mesh.renderOrder = 7; disposable.push(g); group.add(mesh); waiting.push(mesh);
-      if (c === piles) fine.push(mesh);
+    }
+    if (piles.length) {
+      const many = new THREE.InstancedMesh(post, posts, piles.length / 5);
+      for (let i = 0; i < many.count; i++) { const [x, z, low, high, r] = piles.slice(i * 5, i * 5 + 5); many.setMatrixAt(i, seat.makeScale(r, high - low, r).setPosition(x, low, z)); }
+      many.computeBoundingSphere();
+      many.renderOrder = 7; disposable.push(many); group.add(many); fine.push(many);
     }
     // The shapes have the numbers now, so the lists can go.
     squares.delete(key);
@@ -161,7 +173,7 @@ export async function buildPiers(file: PierFile, center: [number, number], groun
     follow(distance: number) {
       // One group a frame is drawn wherever it is, so the graphics chip has them all soon and the page can let go of its copies.
       const now = waiting.pop();
-      for (const m of fine) m.visible = distance < 1200 || m === now;
+      for (const m of fine) m.visible = distance < 1200;
       if (now) { now.frustumCulled = false; now.onAfterRender = () => { now.frustumCulled = true; now.onAfterRender = () => {}; }; }
     },
     dispose() { group.removeFromParent(); for (const d of disposable) d.dispose(); },

@@ -1,0 +1,131 @@
+{
+ "id": "w255591323",
+ "name": "Nordendstraße 12",
+ "by": "Soachkatzl",
+ "shapeSources": [
+  "https://download1.bayernwolke.de/a/lod2/citygml/692_5396.gml"
+ ],
+ "notes": "Walls, eaves and roofs follow the state's 3D model (LoD2). No open photo shows it from the street, so windows are estimated. The roof color is from the public aerial photo, the wall color is estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     48.6901298,
+     11.6124684
+    ],
+    [
+     48.6901784,
+     11.6124769
+    ],
+    [
+     48.690187,
+     11.6123683
+    ],
+    [
+     48.6901904,
+     11.6123689
+    ],
+    [
+     48.6901966,
+     11.6122879
+    ],
+    [
+     48.6901446,
+     11.6122791
+    ]
+   ],
+   "top": 11.02,
+   "roofColor": "#6a5b51",
+   "roof": "slope",
+   "roofHeight": 3.55,
+   "slopeToward": 7,
+   "wall": "#e3ddcc",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     48.6901394,
+     11.6122876
+    ],
+    [
+     48.6900915,
+     11.6122794
+    ],
+    [
+     48.6900777,
+     11.6124593
+    ],
+    [
+     48.6901298,
+     11.6124684
+    ],
+    [
+     48.6901446,
+     11.6122791
+    ],
+    [
+     48.6901401,
+     11.6122783
+    ]
+   ],
+   "top": 11.02,
+   "roofColor": "#6a5b51",
+   "roof": "slope",
+   "roofHeight": 3.56,
+   "slopeToward": 187,
+   "wall": "#e3ddcc",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     48.690134,
+     11.6123695
+    ],
+    [
+     48.690134,
+     11.6123803
+    ],
+    [
+     48.6901394,
+     11.6123803
+    ],
+    [
+     48.6901394,
+     11.6123695
+    ]
+   ],
+   "base": 10.24,
+   "top": 11.94,
+   "wall": "#9a5f45",
+   "roofColor": "#9a5f45",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     48.6901334,
+     11.6123684
+    ],
+    [
+     48.6901334,
+     11.6123814
+    ],
+    [
+     48.6901401,
+     11.6123814
+    ],
+    [
+     48.6901401,
+     11.6123684
+    ]
+   ],
+   "base": 11.94,
+   "top": 12.04,
+   "wall": "#4a4440",
+   "roofColor": "#4a4440",
+   "windows": "none"
+  }
+ ]
+}

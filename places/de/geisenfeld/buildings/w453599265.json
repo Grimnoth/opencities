@@ -1,0 +1,159 @@
+{
+ "id": "w453599265",
+ "name": "Altilmstraße 9",
+ "by": "Soachkatzl",
+ "shapeSources": [
+  "https://download1.bayernwolke.de/a/lod2/citygml/692_5394.gml",
+  "https://www.mapillary.com/app/?pKey=156611563332042"
+ ],
+ "notes": "Walls, eaves and roofs follow the state's 3D model (LoD2). The wall color is from an openly licensed street photo, and the roof color from the public aerial photo, toned down. Windows are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     48.6860171,
+     11.6170924
+    ],
+    [
+     48.6860356,
+     11.6171492
+    ],
+    [
+     48.6860574,
+     11.617133
+    ],
+    [
+     48.68608,
+     11.6172024
+    ],
+    [
+     48.6860686,
+     11.6172108
+    ],
+    [
+     48.686087,
+     11.6172669
+    ],
+    [
+     48.6861215,
+     11.6172415
+    ],
+    [
+     48.686062,
+     11.617059
+    ]
+   ],
+   "top": 6.08,
+   "roofColor": "#8d745d",
+   "roof": "slope",
+   "roofHeight": 2.65,
+   "slopeToward": 154,
+   "wall": "#f0eee8",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     48.686062,
+     11.617059
+    ],
+    [
+     48.6861215,
+     11.6172415
+    ],
+    [
+     48.6861646,
+     11.6172099
+    ],
+    [
+     48.6861049,
+     11.6170271
+    ]
+   ],
+   "top": 6.08,
+   "roofColor": "#8d745d",
+   "roof": "slope",
+   "roofHeight": 2.53,
+   "slopeToward": 334,
+   "wall": "#f0eee8",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     48.68608,
+     11.6172024
+    ],
+    [
+     48.6860574,
+     11.617133
+    ],
+    [
+     48.6860199,
+     11.6171608
+    ],
+    [
+     48.6860424,
+     11.6172299
+    ]
+   ],
+   "top": 3.52,
+   "roofColor": "#8d745d",
+   "roof": "slope",
+   "roofHeight": 0.9,
+   "slopeToward": 154,
+   "wall": "#f0eee8",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     48.6860853,
+     11.6171448
+    ],
+    [
+     48.6860853,
+     11.6171557
+    ],
+    [
+     48.6860907,
+     11.6171557
+    ],
+    [
+     48.6860907,
+     11.6171448
+    ]
+   ],
+   "base": 5.1,
+   "top": 6.98,
+   "wall": "#9a5f45",
+   "roofColor": "#9a5f45",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     48.6860846,
+     11.6171438
+    ],
+    [
+     48.6860846,
+     11.6171567
+    ],
+    [
+     48.6860914,
+     11.6171567
+    ],
+    [
+     48.6860914,
+     11.6171438
+    ]
+   ],
+   "base": 6.98,
+   "top": 7.08,
+   "wall": "#4a4440",
+   "roofColor": "#4a4440",
+   "windows": "none"
+  }
+ ]
+}

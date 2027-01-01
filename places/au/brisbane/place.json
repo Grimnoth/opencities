@@ -1,0 +1,386 @@
+{
+  "id": "au/brisbane",
+  "name": "Brisbane",
+  "region": "Queensland",
+  "country": "Australia",
+  "names": {
+    "zh": {
+      "name": "布里斯班",
+      "region": "昆士兰州"
+    },
+    "es": {
+      "name": "Brisbane",
+      "region": "Queensland"
+    },
+    "fr": {
+      "name": "Brisbane",
+      "region": "Queensland"
+    },
+    "ja": {
+      "name": "ブリスベン",
+      "region": "クイーンズランド州"
+    },
+    "de": {
+      "name": "Brisbane",
+      "region": "Queensland"
+    },
+    "pt": {
+      "name": "Brisbane",
+      "region": "Queensland"
+    },
+    "it": {
+      "name": "Brisbane",
+      "region": "Queensland"
+    },
+    "ko": {
+      "name": "브리즈번",
+      "region": "Queensland"
+    },
+    "hi": {
+      "name": "ब्रिस्बेन",
+      "region": "क्वींसलैंड"
+    },
+    "pl": {
+      "name": "Brisbane",
+      "region": "Queensland"
+    },
+    "ru": {
+      "name": "Брисбен",
+      "region": "Квинсленд"
+    },
+    "he": {
+      "name": "בריסביין",
+      "region": "Queensland"
+    },
+    "fi": {
+      "name": "Brisbane",
+      "region": "Queensland"
+    },
+    "ar": {
+      "name": "بريزبان",
+      "region": "كوينزلاند"
+    },
+    "id": {
+      "name": "Brisbane",
+      "region": "Queensland"
+    },
+    "tr": {
+      "name": "Brisbane",
+      "region": "Queensland"
+    },
+    "vi": {
+      "name": "Brisbane",
+      "region": "Queensland"
+    },
+    "ne": {
+      "name": "ब्रिसबेन",
+      "region": "Queensland"
+    },
+    "th": {
+      "name": "บริสเบน",
+      "region": "Queensland"
+    }
+  },
+  "kind": "city",
+  "center": [
+    -27.469,
+    153.029
+  ],
+  "reach": 7500,
+  "completed": [
+    {
+      "id": "w243870312",
+      "why": "The Skyscraper Center lists 180 Ann Street as completed in 2015.",
+      "source": "https://www.skyscrapercenter.com/building/180-brisbane-by-daisho/15999",
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "w140834462",
+      "why": "The Skyscraper Center lists 360 Queen Street as completed.",
+      "source": "https://www.skyscrapercenter.com/building/360-queen-street/32842",
+      "checked": "2026-12-31"
+    }
+  ],
+  "population": 2287896,
+  "populationSource": "https://www.openstreetmap.org/relation/14027280",
+  "qualifies": "Brisbane has about 2,287,896 people.",
+  "osm": "relation/14027280",
+  "wikidata": "Q34932",
+  "style": "brisbane",
+  "maintainers": [
+    "jernejk"
+  ],
+  "photos": [
+    1500,
+    3450,
+    7875
+  ],
+  "most": 42000,
+  "counts": {
+    "mapped": 87974,
+    "drawn": 42000,
+    "recorded": 598,
+    "floors": 12355,
+    "guessed": 29047,
+    "sections": 5914,
+    "bridges": 1207,
+    "trees": 137561,
+    "mappedTrees": 7642,
+    "joined": 121733,
+    "blocks": 63622,
+    "canopy": 1276281
+  },
+  "relief": 155,
+  "built": "2026-12-31",
+  "added": "2026-12-31",
+  "view": {
+    "at": [
+      -27.4637,
+      153.0356
+    ],
+    "facing": 230,
+    "distance": 560,
+    "rise": 0.17,
+    "lookUp": 46
+  },
+  "walk": {
+    "at": [
+      -27.4706,
+      153.03413
+    ],
+    "facing": 322
+  },
+  "landmarks": [
+    {"id":"w507264554","name":"Story Bridge","wikidata":"Q914048","facing":232,"shape":[{"ends":[[-27.4657032,153.0357986],[-27.4617075,153.0356898]],"width":27,"low":30,"high":50},{"ends":[[-27.465298,153.035788],[-27.464645,153.03577]],"width":23,"low":50,"high":79},{"ends":[[-27.462762,153.03572],[-27.462111,153.035702]],"width":23,"low":50,"high":79}],"names":{"zh":"故事桥","es":"Puente Story","fr":"Story Bridge","ja":"ストーリー・ブリッジ","de":"Story Bridge","ko":"스토리브리지","he":"גשר סטורי"}},
+    {"id":"w10836280","name":"Brisbane City Hall","wikidata":"Q4968552","facing":261,"names":{"zh":"布里斯班市政廳","fr":"Brisbane City Hall","ja":"ブリスベン・シティーホール","it":"Municipio di Brisbane","pl":"Ratusz Brisbane","he":"בניין עיריית בריזביין"}},
+    {"id":"n2512789117","name":"The Wheel of Brisbane","wikidata":"Q1181159","facing":31,"names":{"fr":"Wheel of Brisbane","pl":"Wheel of Brisbane","id":"Wheel of Brisbane"}},
+    {"id":"r6669609","name":"The Gabba","wikidata":"Q2462392","facing":306,"names":{"zh":"加巴球場","es":"Brisbane Cricket Ground","fr":"Brisbane Cricket Ground","ja":"ブリスベン・クリケット・グラウンド","de":"Brisbane Cricket Ground","pt":"The Gabba","it":"Brisbane Cricket Ground","ko":"더 가바","hi":"ब्रिसबेन क्रिकेट मैदान","pl":"Brisbane Cricket Ground","ru":"Брисбен Крикет Граунд","id":"The Gabba","tr":"Brisbane Cricket Ground","th":"เดอะแกบบา"}},
+    {"id":"w1363783443","name":"Mount Coot-tha Lookout","wikidata":"Q19875790","facing":263,"names":{"zh":"库萨山观景点","ja":"マウント・クーサ展望台","ko":"마운트 쿠사 전망대"}}
+  ],
+  "unfinished": [
+    {
+      "id": "w141194856",
+      "why": "The map still shows the former building. Journal expects Garden Place at 240 Margaret Street to open in the second semester of 2027.",
+      "source": "https://www.journalstudentliving.com.au/brisbane/garden-place/",
+      "checked": "2027-01-01"
+    }
+  ],
+  "private": [
+    "w1329491175",
+    "w1347038663",
+    "w1431097413",
+    "w567340303",
+    "w553842857",
+    "w155562624",
+    "w665175937",
+    "w572800105",
+    "w1360426164",
+    "w543898354",
+    "w1349649975",
+    "w1368006757",
+    "w1360426151",
+    "w1458858842",
+    "w1368839771",
+    "n8285493415",
+    "w531141947",
+    "w514160312",
+    "w200240101",
+    "w1364745633",
+    "w1238962876",
+    "w46906872",
+    "w48794208"
+  ],
+  "ownHouses": [
+    {
+      "at": [
+        -27.469,
+        153.029
+      ],
+      "reach": 3000
+    }
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights along the water"
+    },
+    {
+      "name": "Geoscience Australia, 5 m Digital Elevation Model from LiDAR",
+      "license": "CC BY 4.0",
+      "url": "https://services.ga.gov.au/gis/rest/services/DEM_LiDAR_5m_2025/MapServer",
+      "used": "Ground heights on land"
+    },
+    {
+      "name": "Overture Maps Foundation, from Microsoft Global ML Building Footprints and Google Open Buildings",
+      "license": "ODbL-1.0 (Microsoft); CC BY 4.0, also offered under ODbL-1.0 (Google)",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Houses that OpenStreetMap doesn't have"
+    },
+    {
+      "name": "Brisbane City Council, Traditional building character overlay, changed by OpenCities",
+      "license": "CC BY 4.0",
+      "url": "https://data.brisbane.qld.gov.au/explore/dataset/cp14-traditional-building-character-overlay/",
+      "used": "How common old timber houses are in each part of the city"
+    },
+    {
+      "name": "Brisbane City Council, Ferry terminals, changed by OpenCities",
+      "license": "CC BY 4.0",
+      "url": "https://data.brisbane.qld.gov.au/explore/dataset/ferry-terminals/",
+      "used": "Two ferry landings"
+    },
+    {
+      "name": "ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+      "license": "CC BY 4.0",
+      "url": "https://doi.org/10.5281/zenodo.7254221",
+      "used": "Which land has trees outside the parks on the map. How green each spot is comes from Copernicus Sentinel data 2026."
+    },
+    {
+      "name": "jernejk",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/brisbane-southbank-wheel.mjs",
+      "used": "Shape of The Wheel of Brisbane"
+    },
+    {
+      "name": "jernejk",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/brisbane-heritage.mjs",
+      "used": "Shape of Brisbane City Hall"
+    },
+    {
+      "name": "jernejk",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/brisbane-towers.mjs",
+      "used": "Shape of 205 North Quay"
+    },
+    {
+      "name": "jernejk",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/brisbane-southbank-park.mjs",
+      "used": "Shape of Grand Arbour"
+    },
+    {
+      "name": "jernejk",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/brisbane-southbank-cliffs.mjs",
+      "used": "Shape of Kangaroo Point Cliffs"
+    },
+    {
+      "name": "jernejk",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/brisbane-southbank-ferries.mjs",
+      "used": "Shape of North Quay ferry terminal"
+    },
+    {
+      "name": "jernejk",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/brisbane-bridges-taylor.mjs",
+      "used": "Shape of Walter Taylor Bridge"
+    },
+    {
+      "name": "jernejk",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/brisbane-southbank-frame.mjs",
+      "used": "Shape of Newstead Gasometer"
+    },
+    {
+      "name": "jernejk",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/brisbane-southbank-pitches.mjs",
+      "used": "Shape of Gabba cricket field"
+    },
+    {
+      "name": "jernejk",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/brisbane-suburbs.mjs",
+      "used": "Shape of St Brigid's"
+    },
+    {
+      "name": "jernejk",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/brisbane-mall.mjs",
+      "used": "Paving and shade along Queen and Albert streets, King George Square, Reddacliff Place and Anzac Square"
+    },
+    {
+      "name": "jernejk",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/brisbane-awnings.mjs",
+      "used": "Shape of Shop awnings in West End"
+    },
+    {
+      "name": "jernejk",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/brisbane-southbank-parkland.mjs",
+      "used": "Shape of Roma Street Parkland"
+    },
+    {
+      "name": "jernejk",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/brisbane-canopies.mjs",
+      "used": "Open shelters over rail and busway platforms and covered walks in the city and Fortitude Valley"
+    },
+    {
+      "name": "jernejk",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/brisbane-heritage-grounds.mjs",
+      "used": "Shape of Fig Tree Reserve"
+    },
+    {
+      "name": "jernejk",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/brisbane-squares.mjs",
+      "used": "The gardens and paths in Anzac Square"
+    },
+    {
+      "name": "jernejk",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/brisbane-adelaide-cliff.mjs",
+      "used": "Shape of Adelaide Street cliff"
+    },
+    {
+      "name": "jernejk",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/brisbane-riverside.mjs",
+      "used": "Shape of Creek Street footpath"
+    },
+    {
+      "name": "jernejk",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/brisbane-adelaide-awnings.mjs",
+      "used": "Shape of Adelaide and Queen Street awnings"
+    },
+    {
+      "name": "Contains modified Copernicus Sentinel data 2026",
+      "license": "Copernicus Sentinel data terms (free, full and open)",
+      "url": "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice",
+      "used": "Aerial photos"
+    },
+    {
+      "name": "jernejk",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/brisbane-wharves-grounds.mjs",
+      "used": "Shape of Cliffs at Howard Smith Wharves"
+    },
+    {
+      "name": "jernejk",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/brisbane-gardens.mjs",
+      "used": "Shape of Gardens Point sports court"
+    }
+  ],
+  "blossoms": {"tree": "jacaranda", "from": "10-15", "to": "11-10", "source": "https://visit.brisbane.qld.au/inspiration/where-to-find-the-jacarandas-in-brisbane", "checked": "2027-01-01"},
+  "famousTrees": [
+    {"species": "Jacaranda mimosifolia", "walks": [{"line": [[-27.470736,153.051506],[-27.47052,153.051022],[-27.470097,153.050614],[-27.469639,153.05043],[-27.469359,153.050234],[-27.469176,153.049998],[-27.468997,153.049879],[-27.468884,153.049917],[-27.468674,153.050223],[-27.468504,153.050719],[-27.468463,153.051228],[-27.468539,153.051639],[-27.468969,153.052612],[-27.469102,153.052831],[-27.46935,153.05309],[-27.469504,153.053176],[-27.469744,153.053198],[-27.469992,153.053122],[-27.470255,153.052857],[-27.470657,153.052322],[-27.470771,153.052057],[-27.470799,153.051906],[-27.470736,153.051506]], "wide": 9}], "rows": true, "apart": 15, "tall": 10, "source": "https://newfarmpark.com.au/?p=96", "checked": "2027-01-01"},
+    {"species": "Delonix regia", "walks": [{"line": [[-27.46869,153.04829],[-27.46932,153.04909],[-27.47022,153.05026],[-27.471,153.05129],[-27.4713,153.0517]], "wide": 8}], "rows": "middle", "apart": 14, "tall": 10, "source": "https://newfarmpark.com.au/?p=96", "checked": "2027-01-01"},
+    {"species": "Jacaranda mimosifolia", "parks": [[-27.4635,153.0391]], "share": 0.6, "source": "https://visit.brisbane.qld.au/inspiration/where-to-find-the-jacarandas-in-brisbane", "checked": "2027-01-01"},
+    {"species": "Jacaranda mimosifolia", "parks": [[-27.48913,152.99818]], "share": 0.2, "source": "https://visit.brisbane.qld.au/inspiration/where-to-find-the-jacarandas-in-brisbane", "checked": "2027-01-01"},
+    {"species": "Jacaranda mimosifolia", "parks": [[-27.4769,153.0296]], "share": 0.3, "source": "https://visit.brisbane.qld.au/inspiration/where-to-find-the-jacarandas-in-brisbane", "checked": "2027-01-01"}
+  ]
+}

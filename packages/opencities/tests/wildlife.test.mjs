@@ -24,8 +24,8 @@ const trees = Array.from({ length: 40 }, (_, i) => ({ x: -40 + (i % 8) * 6, z: -
 const things = { clear: (x, z, half = 0) => trees.every((t) => Math.hypot(t.x - x, t.z - z) > 1.2 + half), treesNear: (x, z) => trees.filter((t) => Math.hypot(t.x - x, t.z - z) < 32), standing: Array.from({ length: 10 }, (_, i) => ({ x: -4.5, z: i * 20 - 100, r: 0.1, tall: 8 })) };
 const land = { green: [square(0, 0, 200)], water: [square(-50, 0, 20)], land: [], islands: [], inland: true };
 const uniforms = (night = 0) => Object.fromEntries(["uSun", "uBeam", "uShade", "uHorizon", "uStorm", "uFar", "uNight"].map((k) => [k, { value: k === "uNight" ? night : 1 }]));
-function here(animals, night = 0, scene = new THREE.Scene(), { small = false, on = world, at = land, calendar } = {}) {
-  const camera = new THREE.PerspectiveCamera(60, 1.6, 0.1, 1000), life = wildlifeOf(scene, on, { edge: (x) => Math.abs(x) - 4 }, things, uniforms(night), at, small, animals, undefined, undefined, calendar);
+function here(animals, night = 0, scene = new THREE.Scene(), { small = false, on = world, at = land, calendar, wires } = {}) {
+  const camera = new THREE.PerspectiveCamera(60, 1.6, 0.1, 1000), life = wildlifeOf(scene, on, { edge: (x) => Math.abs(x) - 4 }, things, uniforms(night), at, small, animals, undefined, undefined, calendar, wires);
   camera.position.set(0, 2, 0); camera.updateMatrixWorld();
   const me = { x: -10, y: 0, z: 0 };
   return { life, me, camera, run(seconds, each, others) { for (let i = 0; i < seconds * 30; i++) { life.follow(1 / 30, me, 0, camera, others); each?.(life.flocks.filter((l) => l.on)); } return life.flocks.filter((l) => l.on); } };
@@ -246,4 +246,30 @@ test("it stays light: under a millisecond a frame", () => {
   const { run, life } = here({ birds: [["pigeon", 5], ["starling", 4], ["great-tit", 4], ["swift", 4]] }); run(10);
   const t = performance.now(); run(20); const each = (performance.now() - t) / 600; life.dispose();
   assert.ok(each < 1, `${each.toFixed(2)} ms`);
+});
+
+test("wire seats stay near the chosen span point, face across the line, and avoid roofs", () => {
+  const wires = (x) => [{ length: 200, along: x + 100, at: (d) => ({ x: d - 100, y: 6, z: 0 }), yaw: 0, present: () => true }];
+  const { find } = seatsOf(world, { edge: (x) => Math.abs(x) - 4 }, things, land, undefined, wires);
+  const row = find("wire", 0, 0, 4, 0.3, () => false);
+  assert.ok(row?.length === 4);
+  assert.ok(row.every((p) => p.y === 6 && p.z === 0 && Math.abs(Math.sin(p.yaw)) < 0.25));
+  assert.ok(row.slice(1).every((p, i) => p.x - row[i].x >= 0.54));
+  const near = find("wire", 70, 0, 1, 0.3, () => false);
+  assert.ok(near && Math.abs(near[0].x - 70) < 3);
+  assert.equal(find("wire", 15, 0, 1, 0.3, () => false), null, "a wire through a roof is not a perch");
+  assert.equal(find("wire", 0, 0, 1, 0.3, () => true), null, "taken wire seats are skipped");
+});
+
+test("pigeons sit together on a line and leave when it disappears", () => {
+  let visible = true;
+  const wires = (_x, z) => visible ? [{ length: 200, along: 100 + z, yaw: Math.PI / 2, present: () => visible, at: (d) => ({ x: 0, y: 8, z: d - 100 }) }] : [];
+  const { run, life } = here({ birds: [["pigeon", 1]] }, 0, new THREE.Scene(), { wires });
+  const perched = (l) => l.birds.filter((b) => b.seat === "wire" && b.how === "stand");
+  let row;
+  for (let i = 0; i < 120 && !row; i++) row = run(1).map(perched).find((birds) => birds.length >= 2);
+  assert.ok(row?.every((b) => b.x === 0 && b.y === 8));
+  visible = false;
+  assert.equal(run(1).flatMap(perched).length, 0);
+  life.dispose();
 });

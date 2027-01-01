@@ -1,0 +1,1535 @@
+{
+  "source": "OpenStreetMap contributors",
+  "license": "ODbL",
+  "read": "2027-01-01",
+  "timeZone": "Asia/Kathmandu",
+  "raised": {},
+  "buried": [
+    "w1282522675",
+    "w1298972698"
+  ],
+  "shops": [
+    {
+      "id": "n10091581917",
+      "name": "Laxmi Stationary",
+      "kind": "stationery",
+      "at": [
+        27.62463,
+        83.51232
+      ],
+      "address": "Shivapur Chok",
+      "hours": "Su-Sa 07:00-19:30",
+      "checked": "2022-10-11"
+    },
+    {
+      "id": "n10172039713",
+      "name": "Chahari Club",
+      "kind": "restaurant",
+      "at": [
+        27.62913,
+        83.48092
+      ]
+    },
+    {
+      "id": "n10172039714",
+      "name": "Balchhi",
+      "kind": "restaurant",
+      "at": [
+        27.62402,
+        83.4774
+      ]
+    },
+    {
+      "id": "n10172100105",
+      "name": "Nasta Pasal",
+      "kind": "cafe",
+      "at": [
+        27.62336,
+        83.52424
+      ]
+    },
+    {
+      "id": "n10177769989",
+      "name": "Bloomy Cake Shop",
+      "kind": "pastry",
+      "at": [
+        27.62455,
+        83.51238
+      ]
+    },
+    {
+      "id": "n10177770350",
+      "name": "Panipuri Stand",
+      "kind": "fast_food",
+      "at": [
+        27.62493,
+        83.51202
+      ]
+    },
+    {
+      "id": "n11338024369",
+      "name": "Paribesh MoMo Restaurant",
+      "kind": "restaurant",
+      "at": [
+        27.62459,
+        83.51366
+      ],
+      "address": "Sundarnagar Road",
+      "hours": "Mo-Su 07:00-21:00"
+    },
+    {
+      "id": "n12163245815",
+      "name": "Divya Tara Tractors",
+      "kind": "agrarian",
+      "at": [
+        27.67271,
+        83.46514
+      ],
+      "checked": "2024-09-08"
+    },
+    {
+      "id": "n12548936902",
+      "name": "भुसाल रेष्टुरेन्ट",
+      "kind": "restaurant",
+      "at": [
+        27.5952,
+        83.41527
+      ]
+    },
+    {
+      "id": "n12548936903",
+      "name": "क्लासिक यूनिसेक्स फ्याम्ली सलुन",
+      "kind": "hairdresser",
+      "at": [
+        27.59489,
+        83.41528
+      ]
+    },
+    {
+      "id": "n12548941901",
+      "name": "अनुष्का स्टेशनरी",
+      "kind": "stationery",
+      "at": [
+        27.59461,
+        83.41482
+      ]
+    },
+    {
+      "id": "n12548941902",
+      "name": "प्रभु बैंक - अमुवा शाखा",
+      "kind": "bank",
+      "at": [
+        27.59496,
+        83.41478
+      ]
+    },
+    {
+      "id": "n12548942001",
+      "name": "न्यू मोडेल हेयर बारबर सप",
+      "kind": "hairdresser",
+      "at": [
+        27.5945,
+        83.41482
+      ]
+    },
+    {
+      "id": "n12548942101",
+      "name": "सेलरोटी घर - शुद्ध शाकाहारी",
+      "kind": "restaurant",
+      "at": [
+        27.59438,
+        83.41483
+      ]
+    },
+    {
+      "id": "n12548942202",
+      "name": "Lumbini paint store",
+      "kind": "paint",
+      "at": [
+        27.59471,
+        83.41525
+      ]
+    },
+    {
+      "id": "n12548942302",
+      "name": "सम्राट आइरन स्टोर",
+      "kind": "hardware",
+      "at": [
+        27.59501,
+        83.41528
+      ]
+    },
+    {
+      "id": "n12548942501",
+      "name": "सिद्धार्थ UPVC झ्याल ढोका उद्योग",
+      "kind": "hardware",
+      "at": [
+        27.59497,
+        83.41528
+      ]
+    },
+    {
+      "id": "n13647896012",
+      "name": "Yume Brews",
+      "kind": "cafe",
+      "at": [
+        27.66486,
+        83.4648
+      ],
+      "cuisine": "coffee_shop"
+    },
+    {
+      "id": "n13721033602",
+      "name": "Henzee Mart",
+      "kind": "convenience",
+      "at": [
+        27.57898,
+        83.47128
+      ]
+    },
+    {
+      "id": "n13779736194",
+      "name": "NIC ASIA Ltd",
+      "kind": "bank",
+      "at": [
+        27.62828,
+        83.49866
+      ]
+    },
+    {
+      "id": "n13779736195",
+      "name": "bhusal tel mil",
+      "kind": "spices",
+      "at": [
+        27.62812,
+        83.50061
+      ]
+    },
+    {
+      "id": "n13779736196",
+      "name": "krishna hardware",
+      "kind": "hardware",
+      "at": [
+        27.62821,
+        83.50139
+      ]
+    },
+    {
+      "id": "n13779755328",
+      "name": "Muna hardware",
+      "kind": "hardware",
+      "at": [
+        27.62822,
+        83.50243
+      ]
+    },
+    {
+      "id": "n13779755329",
+      "name": "The Omni Party Palace",
+      "kind": "restaurant",
+      "at": [
+        27.62875,
+        83.50284
+      ]
+    },
+    {
+      "id": "n13779857629",
+      "name": "partiva masala tatha khadya udyog",
+      "kind": "spices",
+      "at": [
+        27.62833,
+        83.50364
+      ]
+    },
+    {
+      "id": "n13780797990",
+      "name": "NTB Agro Kitchan",
+      "kind": "restaurant",
+      "at": [
+        27.62473,
+        83.49812
+      ]
+    },
+    {
+      "id": "n13789309803",
+      "name": "Nepal Hair Dresser and Jents parlour",
+      "kind": "hairdresser",
+      "at": [
+        27.62825,
+        83.49805
+      ]
+    },
+    {
+      "id": "n13789309809",
+      "name": "Utsav Fancy Store",
+      "kind": "clothes",
+      "at": [
+        27.62829,
+        83.49915
+      ]
+    },
+    {
+      "id": "n13789309813",
+      "name": "New Ganesh genaral store",
+      "kind": "convenience",
+      "at": [
+        27.62833,
+        83.49933
+      ]
+    },
+    {
+      "id": "n13789333930",
+      "name": "jyotish bigyan sewa kendra",
+      "kind": "psychic",
+      "at": [
+        27.62776,
+        83.50094
+      ]
+    },
+    {
+      "id": "n13789347413",
+      "name": "लक्ष्मी फेन्शी",
+      "kind": "clothes",
+      "at": [
+        27.6279,
+        83.498
+      ]
+    },
+    {
+      "id": "n13818496001",
+      "name": "Bashyal Kirana and General Store",
+      "kind": "convenience",
+      "at": [
+        27.57879,
+        83.47278
+      ]
+    },
+    {
+      "id": "n13838115311",
+      "name": "Gauri Marble & Tiles Suppliers",
+      "kind": "tiles",
+      "at": [
+        27.62843,
+        83.50197
+      ]
+    },
+    {
+      "id": "n13838118941",
+      "name": "Kiran Impex",
+      "kind": "yes",
+      "at": [
+        27.62808,
+        83.49972
+      ]
+    },
+    {
+      "id": "n14027149903",
+      "name": "चम्पारन हाण्डी",
+      "kind": "restaurant",
+      "at": [
+        27.57892,
+        83.47053
+      ]
+    },
+    {
+      "id": "n14178693102",
+      "name": "किराना पसल",
+      "kind": "convenience",
+      "at": [
+        27.64833,
+        83.46378
+      ]
+    },
+    {
+      "id": "n14340108003",
+      "name": "Aaha Restaurant and Cafe",
+      "kind": "restaurant",
+      "at": [
+        27.65079,
+        83.45789
+      ]
+    },
+    {
+      "id": "n14350183101",
+      "name": "Bablu Hair Cutting Saloon",
+      "kind": "hairdresser",
+      "at": [
+        27.57906,
+        83.47158
+      ]
+    },
+    {
+      "id": "n4340747892",
+      "name": "RSDC Laghubitta Bittiya Sanstha",
+      "kind": "bank",
+      "at": [
+        27.67373,
+        83.46503
+      ],
+      "address": "Kalikanagar Butwal",
+      "website": "https://www.rsdcmf.com/",
+      "hours": "Su-Th 10:00-17:00, Fr 10:00-15:00"
+    },
+    {
+      "id": "n5473684501",
+      "name": "S & H Garment",
+      "kind": "clothes",
+      "at": [
+        27.65849,
+        83.46778
+      ]
+    },
+    {
+      "id": "n5784658154",
+      "name": "Tinau Development Bank",
+      "kind": "bank",
+      "at": [
+        27.66729,
+        83.4646
+      ]
+    },
+    {
+      "id": "n5784658703",
+      "name": "NIC Asia Bank Limited",
+      "kind": "bank",
+      "at": [
+        27.66011,
+        83.46611
+      ]
+    },
+    {
+      "id": "n5795982649",
+      "name": "Garima Development Bank",
+      "kind": "bank",
+      "at": [
+        27.6658,
+        83.4653
+      ]
+    },
+    {
+      "id": "n6007267185",
+      "name": "Bhetghat Family Restaurant",
+      "kind": "restaurant",
+      "at": [
+        27.65333,
+        83.46727
+      ],
+      "address": "Shankarnagar Road",
+      "hours": "Mo-Su 09:00-18:00"
+    },
+    {
+      "id": "n8672602286",
+      "name": "Lumbini Delight Bakery",
+      "kind": "bakery",
+      "at": [
+        27.65381,
+        83.46748
+      ]
+    },
+    {
+      "id": "n8730250193",
+      "name": "Karuna Café La Trova",
+      "kind": "bar",
+      "at": [
+        27.62257,
+        83.4746
+      ],
+      "address": "Siddhartha Highway",
+      "hours": "24/7"
+    },
+    {
+      "id": "n9685438522",
+      "name": "parajuli shop",
+      "kind": "mobile_phone",
+      "at": [
+        27.60091,
+        83.47333
+      ]
+    },
+    {
+      "id": "n9685438526",
+      "name": "roshan mobile contre",
+      "kind": "mobile_phone",
+      "at": [
+        27.60102,
+        83.47313
+      ],
+      "hours": "9am TO 8 Pm"
+    },
+    {
+      "id": "n9685438544",
+      "name": "Bibek medical",
+      "kind": "pharmacy",
+      "at": [
+        27.60087,
+        83.4736
+      ]
+    },
+    {
+      "id": "n9685446483",
+      "name": "Chinese Fast Food",
+      "kind": "food_court",
+      "at": [
+        27.601,
+        83.4732
+      ]
+    },
+    {
+      "id": "n9686153613",
+      "name": "prime bank",
+      "kind": "bank",
+      "at": [
+        27.60093,
+        83.47245
+      ]
+    },
+    {
+      "id": "n9687215765",
+      "name": "Apple Fast Food",
+      "kind": "fast_food",
+      "at": [
+        27.60135,
+        83.47302
+      ],
+      "hours": "8:00- 8:00"
+    },
+    {
+      "id": "n9687215771",
+      "name": "NIC Asia",
+      "kind": "bank",
+      "at": [
+        27.60174,
+        83.4731
+      ],
+      "hours": "10-4"
+    },
+    {
+      "id": "n9687215772",
+      "name": "Pranjal Photo Studio",
+      "kind": "photo",
+      "at": [
+        27.60125,
+        83.47301
+      ],
+      "hours": "9:00AM-8:00PM"
+    },
+    {
+      "id": "n9687215774",
+      "name": "Shine Resunga Bank",
+      "kind": "bank",
+      "at": [
+        27.6012,
+        83.473
+      ],
+      "hours": "10:00-4:00"
+    },
+    {
+      "id": "n9687215782",
+      "name": "Laligurash photo studio",
+      "kind": "photo",
+      "at": [
+        27.59983,
+        83.4729
+      ],
+      "hours": "8am TO 9 Pm"
+    },
+    {
+      "id": "n9687215783",
+      "name": "Neupane garage",
+      "kind": "car_repair",
+      "at": [
+        27.59991,
+        83.4729
+      ],
+      "hours": "8am TO 9 Pm"
+    },
+    {
+      "id": "n9687215791",
+      "name": "Nasta Pasal",
+      "kind": "fast_food",
+      "at": [
+        27.6005,
+        83.47296
+      ],
+      "hours": "7:00-8:00"
+    },
+    {
+      "id": "n9687215798",
+      "name": "Bhandari shoes pasal",
+      "kind": "shoes",
+      "at": [
+        27.60075,
+        83.47314
+      ]
+    },
+    {
+      "id": "n9687215801",
+      "name": "Duna Tapari Momo",
+      "kind": "food_court",
+      "at": [
+        27.60074,
+        83.47319
+      ]
+    },
+    {
+      "id": "n9687215803",
+      "name": "Fulki Chart centre",
+      "kind": "food_court",
+      "at": [
+        27.60073,
+        83.47323
+      ]
+    },
+    {
+      "id": "n9687228354",
+      "name": "kushal hardware",
+      "kind": "wholesale",
+      "at": [
+        27.60215,
+        83.47316
+      ]
+    },
+    {
+      "id": "n9687228356",
+      "name": "sanima bank",
+      "kind": "bank",
+      "at": [
+        27.60201,
+        83.47331
+      ],
+      "hours": "10am-4pm"
+    },
+    {
+      "id": "n9688357652",
+      "name": "NMB Bank",
+      "kind": "bank",
+      "at": [
+        27.60129,
+        83.47246
+      ]
+    },
+    {
+      "id": "n9688360449",
+      "name": "old durbar",
+      "kind": "fast_food",
+      "at": [
+        27.601,
+        83.47223
+      ]
+    },
+    {
+      "id": "n9688966372",
+      "name": "Pun Hardware",
+      "kind": "wholesale",
+      "at": [
+        27.60116,
+        83.47247
+      ]
+    },
+    {
+      "id": "n9688966379",
+      "name": "Brijina Fast Food",
+      "kind": "fast_food",
+      "at": [
+        27.60135,
+        83.47082
+      ]
+    },
+    {
+      "id": "n9688966400",
+      "name": "Nabil Bank",
+      "kind": "bank",
+      "at": [
+        27.59915,
+        83.47217
+      ],
+      "hours": "10:00-4:00"
+    },
+    {
+      "id": "n9689624976",
+      "name": "Siddha Baba Distilary",
+      "kind": "alcohol",
+      "at": [
+        27.60524,
+        83.47133
+      ]
+    },
+    {
+      "id": "n9691960628",
+      "name": "SBI Bank",
+      "kind": "bank",
+      "at": [
+        27.63028,
+        83.47322
+      ],
+      "hours": "10:00-4:00"
+    },
+    {
+      "id": "n9691960632",
+      "name": "Prabhu Bank",
+      "kind": "bank",
+      "at": [
+        27.62993,
+        83.47333
+      ],
+      "hours": "10:00-4:00"
+    },
+    {
+      "id": "n9692011070",
+      "name": "Nepal Bank Ltd",
+      "kind": "bank",
+      "at": [
+        27.6287,
+        83.47296
+      ],
+      "hours": "10:00-4:00"
+    },
+    {
+      "id": "n9697931305",
+      "name": "Bodhi villa",
+      "kind": "food_court",
+      "at": [
+        27.5935,
+        83.46875
+      ]
+    },
+    {
+      "id": "n9702810369",
+      "name": "Bhairav Hardware and Suppliers Private Limited",
+      "kind": "hardware",
+      "at": [
+        27.62185,
+        83.47401
+      ]
+    },
+    {
+      "id": "n9702810370",
+      "name": "Usha Marble House",
+      "kind": "trade",
+      "at": [
+        27.63329,
+        83.47278
+      ]
+    },
+    {
+      "id": "n9703105275",
+      "name": "macchapuchhre bank",
+      "kind": "bank",
+      "at": [
+        27.62898,
+        83.47457
+      ],
+      "hours": "10:00-4:00"
+    },
+    {
+      "id": "n9796996406",
+      "name": "Kamana , Horizonchowk Branch",
+      "kind": "bank",
+      "at": [
+        27.6794,
+        83.46179
+      ]
+    },
+    {
+      "id": "n9796996407",
+      "name": "Kumari , DRIVER TOLE",
+      "kind": "bank",
+      "at": [
+        27.67707,
+        83.42457
+      ]
+    },
+    {
+      "id": "n9796996408",
+      "name": "NIC , Butwal Sub- Metropolitan Extension Counter",
+      "kind": "bank",
+      "at": [
+        27.67653,
+        83.42327
+      ]
+    },
+    {
+      "id": "n9796996409",
+      "name": "Citizen , Kalikanagar",
+      "kind": "bank",
+      "at": [
+        27.67593,
+        83.46453
+      ]
+    },
+    {
+      "id": "n9796996410",
+      "name": "Jana , Head Office",
+      "kind": "bank",
+      "at": [
+        27.67547,
+        83.46511
+      ]
+    },
+    {
+      "id": "n9796996413",
+      "name": "RSDCMF , Head office",
+      "kind": "bank",
+      "at": [
+        27.67377,
+        83.465
+      ]
+    },
+    {
+      "id": "n9796996414",
+      "name": "Global , Butwal Industrial Area",
+      "kind": "bank",
+      "at": [
+        27.67349,
+        83.43769
+      ]
+    },
+    {
+      "id": "n9796996415",
+      "name": "Jalapa , Head Office",
+      "kind": "bank",
+      "at": [
+        27.67136,
+        83.46454
+      ]
+    },
+    {
+      "id": "n9796996416",
+      "name": "Global , Devinagar Branch",
+      "kind": "bank",
+      "at": [
+        27.67057,
+        83.42381
+      ]
+    },
+    {
+      "id": "n9796996417",
+      "name": "Summit , Motipur",
+      "kind": "bank",
+      "at": [
+        27.66012,
+        83.42424
+      ]
+    },
+    {
+      "id": "n9796996419",
+      "name": "Global , Motipur Branch",
+      "kind": "bank",
+      "at": [
+        27.6582,
+        83.43493
+      ]
+    },
+    {
+      "id": "n9797025434",
+      "name": "Sunrise",
+      "kind": "bank",
+      "at": [
+        27.66731,
+        83.46467
+      ]
+    },
+    {
+      "id": "n9797025435",
+      "name": "UnnatiMF",
+      "kind": "bank",
+      "at": [
+        27.66717,
+        83.46696
+      ]
+    },
+    {
+      "id": "n9797025439",
+      "name": "Manakamana",
+      "kind": "bank",
+      "at": [
+        27.66138,
+        83.46595
+      ]
+    },
+    {
+      "id": "n9797025440",
+      "name": "NFL",
+      "kind": "bank",
+      "at": [
+        27.65717,
+        83.46496
+      ]
+    },
+    {
+      "id": "n9797025441",
+      "name": "Shine",
+      "kind": "bank",
+      "at": [
+        27.65315,
+        83.46701
+      ]
+    },
+    {
+      "id": "n9797025442",
+      "name": "Citizen",
+      "kind": "bank",
+      "at": [
+        27.6506,
+        83.46716
+      ]
+    },
+    {
+      "id": "n9797025443",
+      "name": "NMB",
+      "kind": "bank",
+      "at": [
+        27.64931,
+        83.46786
+      ]
+    },
+    {
+      "id": "n9797025444",
+      "name": "Mukti",
+      "kind": "bank",
+      "at": [
+        27.64902,
+        83.46729
+      ]
+    },
+    {
+      "id": "n9797025445",
+      "name": "ICFC",
+      "kind": "bank",
+      "at": [
+        27.64863,
+        83.46809
+      ]
+    },
+    {
+      "id": "n9797025446",
+      "name": "Shine",
+      "kind": "bank",
+      "at": [
+        27.64821,
+        83.4675
+      ]
+    },
+    {
+      "id": "n9797025448",
+      "name": "AChautari",
+      "kind": "bank",
+      "at": [
+        27.64016,
+        83.47025
+      ]
+    },
+    {
+      "id": "n9797025449",
+      "name": "Global",
+      "kind": "bank",
+      "at": [
+        27.63917,
+        83.47069
+      ]
+    },
+    {
+      "id": "n9797025450",
+      "name": "Jyoti",
+      "kind": "bank",
+      "at": [
+        27.63439,
+        83.47076
+      ]
+    },
+    {
+      "id": "n9797025451",
+      "name": "NBL",
+      "kind": "bank",
+      "at": [
+        27.63043,
+        83.47316
+      ]
+    },
+    {
+      "id": "n9797025452",
+      "name": "Citizen",
+      "kind": "bank",
+      "at": [
+        27.63001,
+        83.47327
+      ]
+    },
+    {
+      "id": "n9797025453",
+      "name": "Laxmi",
+      "kind": "bank",
+      "at": [
+        27.62976,
+        83.4727
+      ]
+    },
+    {
+      "id": "n9797025454",
+      "name": "Swabhiman",
+      "kind": "bank",
+      "at": [
+        27.62973,
+        83.47325
+      ]
+    },
+    {
+      "id": "n9797025455",
+      "name": "Garima",
+      "kind": "bank",
+      "at": [
+        27.62963,
+        83.47331
+      ]
+    },
+    {
+      "id": "n9797025456",
+      "name": "Kamana",
+      "kind": "bank",
+      "at": [
+        27.6295,
+        83.47334
+      ]
+    },
+    {
+      "id": "n9797025457",
+      "name": "NICMF",
+      "kind": "bank",
+      "at": [
+        27.62947,
+        83.44907
+      ]
+    },
+    {
+      "id": "n9797025458",
+      "name": "NMB",
+      "kind": "bank",
+      "at": [
+        27.62944,
+        83.47335
+      ]
+    },
+    {
+      "id": "n9797025459",
+      "name": "NABIL",
+      "kind": "bank",
+      "at": [
+        27.62944,
+        83.4763
+      ]
+    },
+    {
+      "id": "n9797025460",
+      "name": "Swabhiman",
+      "kind": "bank",
+      "at": [
+        27.62942,
+        83.47276
+      ]
+    },
+    {
+      "id": "n9797025461",
+      "name": "Reliance",
+      "kind": "bank",
+      "at": [
+        27.62907,
+        83.47261
+      ]
+    },
+    {
+      "id": "n9797025462",
+      "name": "Shangrila",
+      "kind": "bank",
+      "at": [
+        27.62899,
+        83.47625
+      ]
+    },
+    {
+      "id": "n9797025463",
+      "name": "Pokhara",
+      "kind": "bank",
+      "at": [
+        27.62892,
+        83.47339
+      ]
+    },
+    {
+      "id": "n9797025464",
+      "name": "Shine",
+      "kind": "bank",
+      "at": [
+        27.6287,
+        83.47351
+      ]
+    },
+    {
+      "id": "n9797025465",
+      "name": "Mega",
+      "kind": "bank",
+      "at": [
+        27.62857,
+        83.47355
+      ]
+    },
+    {
+      "id": "n9797025466",
+      "name": "NIC",
+      "kind": "bank",
+      "at": [
+        27.62828,
+        83.47031
+      ]
+    },
+    {
+      "id": "n9797025468",
+      "name": "NMB",
+      "kind": "bank",
+      "at": [
+        27.6281,
+        83.49723
+      ]
+    },
+    {
+      "id": "n9797025470",
+      "name": "SWomi",
+      "kind": "bank",
+      "at": [
+        27.62625,
+        83.51003
+      ]
+    },
+    {
+      "id": "n9797025471",
+      "name": "NIC",
+      "kind": "bank",
+      "at": [
+        27.62498,
+        83.47074
+      ]
+    },
+    {
+      "id": "n9797025472",
+      "name": "Manakamana",
+      "kind": "bank",
+      "at": [
+        27.62415,
+        83.51237
+      ]
+    },
+    {
+      "id": "n9797025473",
+      "name": "Kalika",
+      "kind": "bank",
+      "at": [
+        27.6227,
+        83.46776
+      ]
+    },
+    {
+      "id": "n9797025475",
+      "name": "Manju",
+      "kind": "bank",
+      "at": [
+        27.6215,
+        83.47801
+      ]
+    },
+    {
+      "id": "n9797025476",
+      "name": "NIC",
+      "kind": "bank",
+      "at": [
+        27.62077,
+        83.47209
+      ]
+    },
+    {
+      "id": "n9797025477",
+      "name": "NIC",
+      "kind": "bank",
+      "at": [
+        27.6195,
+        83.47472
+      ]
+    },
+    {
+      "id": "n9797025478",
+      "name": "SBL",
+      "kind": "bank",
+      "at": [
+        27.61913,
+        83.49783
+      ]
+    },
+    {
+      "id": "n9797025479",
+      "name": "NICMF",
+      "kind": "bank",
+      "at": [
+        27.61913,
+        83.48547
+      ]
+    },
+    {
+      "id": "n9797025480",
+      "name": "LaxmiMF",
+      "kind": "bank",
+      "at": [
+        27.6191,
+        83.47468
+      ]
+    },
+    {
+      "id": "n9797025481",
+      "name": "NationalMF",
+      "kind": "bank",
+      "at": [
+        27.61876,
+        83.46621
+      ]
+    },
+    {
+      "id": "n9797025482",
+      "name": "BOK",
+      "kind": "bank",
+      "at": [
+        27.61823,
+        83.47684
+      ]
+    },
+    {
+      "id": "n9797025483",
+      "name": "Sworojgar",
+      "kind": "bank",
+      "at": [
+        27.61807,
+        83.47455
+      ]
+    },
+    {
+      "id": "n9797025484",
+      "name": "Sabaiko",
+      "kind": "bank",
+      "at": [
+        27.61753,
+        83.47085
+      ]
+    },
+    {
+      "id": "n9797025485",
+      "name": "NICMF",
+      "kind": "bank",
+      "at": [
+        27.61753,
+        83.46982
+      ]
+    },
+    {
+      "id": "n9797025486",
+      "name": "Sarathi",
+      "kind": "bank",
+      "at": [
+        27.6167,
+        83.48272
+      ]
+    },
+    {
+      "id": "n9797025487",
+      "name": "MahuliMF",
+      "kind": "bank",
+      "at": [
+        27.6167,
+        83.47997
+      ]
+    },
+    {
+      "id": "n9797025488",
+      "name": "ADBNL",
+      "kind": "bank",
+      "at": [
+        27.61371,
+        83.47194
+      ]
+    },
+    {
+      "id": "n9797025489",
+      "name": "Swalamban",
+      "kind": "bank",
+      "at": [
+        27.61304,
+        83.47654
+      ]
+    },
+    {
+      "id": "n9797025490",
+      "name": "LaxmiMF",
+      "kind": "bank",
+      "at": [
+        27.61244,
+        83.48135
+      ]
+    },
+    {
+      "id": "n9797025491",
+      "name": "NIC",
+      "kind": "bank",
+      "at": [
+        27.61244,
+        83.47723
+      ]
+    },
+    {
+      "id": "n9797025492",
+      "name": "NCC",
+      "kind": "bank",
+      "at": [
+        27.61247,
+        83.47335
+      ]
+    },
+    {
+      "id": "n9797025493",
+      "name": "Shine",
+      "kind": "bank",
+      "at": [
+        27.61234,
+        83.47398
+      ]
+    },
+    {
+      "id": "n9797025494",
+      "name": "SBL",
+      "kind": "bank",
+      "at": [
+        27.61183,
+        83.47723
+      ]
+    },
+    {
+      "id": "n9797025495",
+      "name": "NIC Asia",
+      "kind": "bank",
+      "at": [
+        27.60818,
+        83.47379
+      ]
+    },
+    {
+      "id": "n9797025496",
+      "name": "SBL",
+      "kind": "bank",
+      "at": [
+        27.60688,
+        83.47119
+      ]
+    },
+    {
+      "id": "n9797025497",
+      "name": "Global",
+      "kind": "bank",
+      "at": [
+        27.60456,
+        83.47236
+      ]
+    },
+    {
+      "id": "n9797025498",
+      "name": "Kalika",
+      "kind": "bank",
+      "at": [
+        27.60262,
+        83.47394
+      ]
+    },
+    {
+      "id": "n9797025499",
+      "name": "Chhimek",
+      "kind": "bank",
+      "at": [
+        27.60237,
+        83.47307
+      ]
+    },
+    {
+      "id": "n9797025500",
+      "name": "Sadhana",
+      "kind": "bank",
+      "at": [
+        27.60209,
+        83.48203
+      ]
+    },
+    {
+      "id": "n9797025501",
+      "name": "Asha",
+      "kind": "bank",
+      "at": [
+        27.6019,
+        83.5007
+      ]
+    },
+    {
+      "id": "n9797025502",
+      "name": "Citizen",
+      "kind": "bank",
+      "at": [
+        27.60177,
+        83.50246
+      ]
+    },
+    {
+      "id": "n9797025503",
+      "name": "Ganapati",
+      "kind": "bank",
+      "at": [
+        27.60117,
+        83.46987
+      ]
+    },
+    {
+      "id": "n9797025504",
+      "name": "SWomi",
+      "kind": "bank",
+      "at": [
+        27.60115,
+        83.4753
+      ]
+    },
+    {
+      "id": "n9797025505",
+      "name": "Adhikhola",
+      "kind": "bank",
+      "at": [
+        27.59964,
+        83.47289
+      ]
+    },
+    {
+      "id": "n9797025506",
+      "name": "Shine",
+      "kind": "bank",
+      "at": [
+        27.59542,
+        83.44073
+      ]
+    },
+    {
+      "id": "n9797025507",
+      "name": "Sarathi",
+      "kind": "bank",
+      "at": [
+        27.59479,
+        83.50401
+      ]
+    },
+    {
+      "id": "n9797025508",
+      "name": "AChautari",
+      "kind": "bank",
+      "at": [
+        27.58778,
+        83.52642
+      ]
+    },
+    {
+      "id": "n9797025509",
+      "name": "GIMEMF",
+      "kind": "bank",
+      "at": [
+        27.58741,
+        83.47463
+      ]
+    },
+    {
+      "id": "n9797025512",
+      "name": "Shine",
+      "kind": "bank",
+      "at": [
+        27.57255,
+        83.46959
+      ]
+    },
+    {
+      "id": "n9797038321",
+      "name": "MBL",
+      "kind": "bank",
+      "at": [
+        27.6319,
+        83.47173
+      ]
+    },
+    {
+      "id": "n9797038322",
+      "name": "Sunrise",
+      "kind": "bank",
+      "at": [
+        27.62256,
+        83.4542
+      ]
+    },
+    {
+      "id": "n9797038323",
+      "name": "Mega",
+      "kind": "bank",
+      "at": [
+        27.61266,
+        83.47531
+      ]
+    },
+    {
+      "id": "w1457722585",
+      "name": "One town cottage and restaurant",
+      "kind": "restaurant",
+      "at": [
+        27.67239,
+        83.44506
+      ]
+    },
+    {
+      "id": "w329728002",
+      "name": "Shree janabhawana school canteen",
+      "kind": "cafe",
+      "at": [
+        27.63203,
+        83.50945
+      ]
+    },
+    {
+      "id": "w329729452",
+      "name": "Ghimire pasal and goods store",
+      "kind": "convenience",
+      "at": [
+        27.63174,
+        83.50932
+      ]
+    },
+    {
+      "id": "w329729454",
+      "name": "khanal resturant",
+      "kind": "restaurant",
+      "at": [
+        27.6313,
+        83.50916
+      ]
+    },
+    {
+      "id": "w435149199",
+      "name": "N-MART",
+      "kind": "supermarket",
+      "at": [
+        27.65386,
+        83.46735
+      ]
+    },
+    {
+      "id": "w807413018",
+      "name": "Resunga Party Palace",
+      "kind": "restaurant",
+      "at": [
+        27.62761,
+        83.49674
+      ]
+    }
+  ]
+}

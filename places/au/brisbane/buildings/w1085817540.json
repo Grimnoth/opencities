@@ -1,0 +1,112 @@
+{
+ "id": "w1085817540",
+ "name": "Green House",
+ "by": "jernejk",
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/1085817540",
+  "https://commons.wikimedia.org/wiki/File:Green_House_at_Howard_Smith_Wharves,_Brisbane_in_2019.jpg"
+ ],
+ "notes": "The plan follows OpenStreetMap. The height, porch and colors are estimated from photos.",
+ "sections": [
+  {
+   "outline": [
+    [-27.4632923, 153.0385928],
+    [-27.4634419, 153.0387761],
+    [-27.4633863, 153.0388337],
+    [-27.4632368, 153.0386504]
+   ],
+   "top": 5.6,
+   "wall": "#a7bdae",
+   "roofColor": "#5b5f63",
+   "windows": "none",
+   "roof": "gable",
+   "roofHeight": 2.2
+  },
+  {
+   "outline": [
+    [-27.4632945, 153.0385946],
+    [-27.4634405, 153.0387735],
+    [-27.4634387, 153.0387753],
+    [-27.4632928, 153.0385964]
+   ],
+   "base": 0.4,
+   "top": 2.7,
+   "wall": "#56655e",
+   "roofColor": "#a7bdae",
+   "windows": "glass"
+  },
+  {
+   "outline": [
+    [-27.4633043, 153.0385776],
+    [-27.4634563, 153.0387639],
+    [-27.4634424, 153.0387783],
+    [-27.4632904, 153.038592]
+   ],
+   "base": 2.85,
+   "top": 3.05,
+   "wall": "#8a6a50",
+   "roofColor": "#8a6a50",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [-27.4633068, 153.0385821],
+    [-27.4633079, 153.0385834],
+    [-27.4633065, 153.0385848],
+    [-27.4633054, 153.0385835]
+   ],
+   "top": 2.9,
+   "wall": "#a7bdae",
+   "roofColor": "#a7bdae",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [-27.4633432, 153.0386268],
+    [-27.4633443, 153.0386281],
+    [-27.463343, 153.0386295],
+    [-27.4633419, 153.0386282]
+   ],
+   "top": 2.9,
+   "wall": "#a7bdae",
+   "roofColor": "#a7bdae",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [-27.4633797, 153.0386715],
+    [-27.4633808, 153.0386729],
+    [-27.4633795, 153.0386742],
+    [-27.4633784, 153.0386729]
+   ],
+   "top": 2.9,
+   "wall": "#a7bdae",
+   "roofColor": "#a7bdae",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [-27.4634162, 153.0387162],
+    [-27.4634173, 153.0387176],
+    [-27.463416, 153.0387189],
+    [-27.4634149, 153.0387176]
+   ],
+   "top": 2.9,
+   "wall": "#a7bdae",
+   "roofColor": "#a7bdae",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [-27.4634527, 153.0387609],
+    [-27.4634538, 153.0387623],
+    [-27.4634525, 153.0387637],
+    [-27.4634514, 153.0387623]
+   ],
+   "top": 2.9,
+   "wall": "#a7bdae",
+   "roofColor": "#a7bdae",
+   "windows": "none"
+  }
+ ]
+}

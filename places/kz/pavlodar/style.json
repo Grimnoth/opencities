@@ -1,0 +1,10 @@
+{
+  "about": "Pale gray panels, cream plaster and tan brick, with gray metal roofs on a flat steppe beside the Irtysh.",
+  "walls": ["#dedacf", "#cbc8c0", "#d2bb95", "#b88762", "#ebe7dd", "#b9ae9c", "#9aa3a6"],
+  "roofs": ["#9a9994", "#838a8c", "#b2afa7"],
+  "ground": "#aaa184",
+  "road": "#636568",
+  "green": "#66794a",
+  "tiles": ["#85503f", "#5f7270", "#6c757a", "#925f4b"],
+  "glass": 0.3
+}

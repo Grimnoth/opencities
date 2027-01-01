@@ -1,7 +1,7 @@
 "use client";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import dynamic from "next/dynamic";
-import { type CityView, type Landmark, mountCity, type Options, type Picked, type Region, type ShopCard, type Shown, type Time } from "opencities/engine";
+import { type CityView, type Drop, type Landmark, mountCity, type Options, type Picked, type Region, type ShopCard, type Shown, type Time } from "opencities/engine";
 import { type OnNear, remember } from "./near";
 import { Weekly } from "./weekly";
 import { track, versionOf } from "@/lib/analytics";
@@ -90,7 +90,7 @@ export function Home({ places: all, id, page, building, touring, onGo }: { place
   said.current = t("map.label", { place: place.name });
   /** They pressed the headset button on the map, so roaming starts right in VR. */
   const [intoVr, setIntoVr] = useState(false);
-  const stroll = (to: "walk" | null) => { setIntoVr(false); if (!to) { setFound(null); setAgain(false); setStop(null); setArrive(null); setAim(null); setCheer(null); setBoarding(false); } if (to) track("roam started", { place: id });
+  const stroll = (to: "walk" | null) => { setIntoVr(false); if (!to) { void city.current?.landing().catch(() => {}); setFound(null); setAgain(false); setStop(null); setArrive(null); setDrop(null); setAim(null); setCheer(null); setBoarding(false); } if (to) track("roam started", { place: id });
     setWalk(to);
   };
   // The first hints: the roam button, then jumping, then a building, then the city is theirs.
@@ -149,7 +149,7 @@ export function Home({ places: all, id, page, building, touring, onGo }: { place
     setAgain(true); setWalk("pick"); setRoamed((n) => n + 1);
   };
   // An invitation from someone who roams here: its ending leaves the address, and the visitor starts right where it leads.
-  const [arrive, setArrive] = useState<Invited | null>(null), sent = useRef<Invited | null>(null);
+  const [arrive, setArrive] = useState<Invited | null>(null), /** Where someone dropped the figure from the roam button. */ [drop, setDrop] = useState<Drop | null>(null), sent = useRef<Invited | null>(null);
   useEffect(() => {
     // Kept, because React runs this twice while developing, and the address holds it only the first time.
     const to = (sent.current ??= invitedTo(location.search));
@@ -527,7 +527,7 @@ export function Home({ places: all, id, page, building, touring, onGo }: { place
           <div ref={box} onPointerDown={(e) => { if (e.pointerType === "touch") setHint(!e.isPrimary ? "done" : hint === "new" ? "shown" : hint); }} className={away ? "hidden" : "absolute inset-0 isolate"} />
           {arrived && !photo && <p role="status" className="pointer-events-none absolute inset-x-3 top-[22%] z-20 mx-auto w-fit glass rounded-lg px-6 py-3 text-center text-3xl font-semibold tracking-tight max-lg:top-[30%] max-lg:px-4 max-lg:py-2 max-lg:text-lg">{arrived}</p>}
           {found && !walk && state === "ready" && <Shop key={found.id} shop={found} over onClose={() => { setFound(null); city.current?.select(null); }} />}
-          {walk && <Walk key={roamed} snowy={heavens.falls === "snow"} life={life} onArriving={life.onArriving} onPhoto={setPhoto} places={places} found={found} area={area?.id ?? (walk === "walk" ? load.id : id)} box={box} layer={layer} listen={listen} dress={dress} onCross={cross} city={city} ready={state === "ready"} step={walk} reading={chosen} guided={guide} onJump={() => { if (guideNow.current === "jump") setGuide("click"); }} stop={stop} arrive={arrive} again={again} intoVr={intoVr} mingles={mingles} ridden={ridden} voyage={voyage} paused={away} full={full} onFull={() => fill(false)} onSwap={redress} headset={headset} vrSlot={vrSlot} barSlot={barSlot} onAir={(up) => { flying.current = up; }} onWorn={setWorn} onClose={() => city.current?.select(null)} onStep={(to) => { if (to) stroll(to); else toMap(); }} />}
+          {walk && <Walk key={roamed} snowy={heavens.falls === "snow"} life={life} onArriving={life.onArriving} onPhoto={setPhoto} places={places} found={found} area={area?.id ?? (walk === "walk" ? load.id : id)} box={box} layer={layer} listen={listen} dress={dress} onCross={cross} city={city} ready={state === "ready"} step={walk} reading={chosen} guided={guide} onJump={() => { if (guideNow.current === "jump") setGuide("click"); }} stop={stop} arrive={arrive} drop={drop} again={again} intoVr={intoVr} mingles={mingles} ridden={ridden} voyage={voyage} paused={away} full={full} onFull={() => fill(false)} onSwap={redress} headset={headset} vrSlot={vrSlot} barSlot={barSlot} onAir={(up) => { flying.current = up; }} onWorn={setWorn} onClose={() => city.current?.select(null)} onStep={(to) => { if (to) stroll(to); else toMap(); }} />}
           {photo && !walk && <PhotoTools take={async () => (await city.current?.snapshot()) ?? null} place={place.name} file={`opencities-${id.split("/").pop()}`} onClose={() => setPhoto(false)} />}
           {note && (!walk || note.dull) && !photo && <p role="status" className={`pointer-events-none absolute inset-x-3 ${walk ? "top-[45%] z-30" : "bottom-10 z-10"} mx-auto w-fit glass rounded-lg px-3.5 py-2 text-center text-[15px] leading-snug`}>{note.dull ? t("weather.none") : note.clock ? t(note.live ? "time.here" : "time.open", { time: note.clock }) : note.place ? t("near.found", { place: note.place }) : t("near.failed")}</p>}
           {hint === "shown" && !note && !cheer && !tileError && !photo && <p role="note" className="pointer-events-none absolute inset-x-3 bottom-10 mx-auto w-fit glass rounded-lg px-3.5 py-2 text-center text-[15px] leading-snug">{t("map.tilt2")}<br />{t("map.twist")}</p>}
@@ -545,7 +545,7 @@ export function Home({ places: all, id, page, building, touring, onGo }: { place
           <div hidden={worn} className="group/top pointer-events-none absolute top-3 right-4 left-4 flex items-start gap-2 max-[379px]:gap-1.5 sm:right-5 sm:left-5 lg:right-18.5 rtl:flex-row-reverse [&[hidden]]:hidden">
           <div className="min-w-0 flex-1">
           <div className="flex gap-2 max-[379px]:gap-1.5 lg:max-2xl:flex-wrap lg:max-2xl:has-data-open:flex-nowrap *:pointer-events-auto rtl:flex-row-reverse">
-          {(walk === "walk" || !world) && <div ref={roam} className={`z-20 shrink-0 ${world ? "hidden" : ""}`}>{walk === "walk" ? <MapButton onClick={toMap} /> : <WalkButton id={place.id} place={place.name} onClick={() => setWalk("pick")} />}</div>}
+          {(walk === "walk" || !world) && <div ref={roam} className={`z-20 shrink-0 ${world ? "hidden" : ""}`}>{walk === "walk" ? <MapButton onClick={toMap} /> : <WalkButton id={place.id} place={place.name} city={city} ready={state === "ready"} onClick={() => setWalk("pick")} onDrop={(to) => { setDrop(to); setWalk("pick"); }} onDrag={() => { if (guideNow.current === "roam") setGuide("wait"); }} />}</div>}
           {!exploring && <Search className={world ? "visible" : ""} places={places} place={place} here={here} onPlace={go} onFind={visit} onAdd={add} onNear={near} onBrowse={browse} />}
           {(state === "ready" || (state === "loading" && walk !== "walk")) && !world && !worn && <TourButton key={state === "ready" ? tour.id : id} city={city} roaming={walk === "walk"} place={state === "ready" ? tour.id : id} stops={state === "ready" ? tour.stops : undefined} onEarly={state === "ready" ? undefined : () => { asked.current = id; }} aim={aim} onAim={lead} onAgain={() => { progress.again(tour.id, tour.stops ?? []); city.current?.restart(); settled.current = false; setAim(null); setCheer(null); }} onBadge={() => setParty({ id: tour.id, fresh: false })} />}
           <span ref={setBarSlot} className="contents group-has-data-open/top:hidden" />

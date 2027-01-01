@@ -2,6 +2,13 @@
  "id": "w229894949",
  "name": "Autohaus Finkenzeller",
  "by": "Soachkatzl",
+ "facts": {
+  "height": {
+   "value": 3.85,
+   "source": "https://download1.bayernwolke.de/a/lod2/citygml/692_5394.gml",
+   "checked": "2026-12-31"
+  }
+ },
  "shapeSources": [
   "https://download1.bayernwolke.de/a/lod2/citygml/692_5394.gml",
   "https://www.mapillary.com/app/?pKey=295268238713071",

@@ -1,0 +1,43 @@
+{
+  "id": "eleanor-schonell-bridge",
+  "name": "Eleanor Schonell Bridge",
+  "by": "jernejk",
+  "type": "stayed",
+  "deck": 21,
+  "width": 11,
+  "color": "#747677",
+  "towerColor": "#dbccbc",
+  "towerWidth": 11,
+  "legThickness": 1.4,
+  "crossbars": [
+    18
+  ],
+  "stays": 8,
+  "attach": [
+    31.5,
+    62.5
+  ],
+  "cableThickness": 0.13,
+  "towers": [
+    {
+      "at": [-27.4978627, 153.0228392],
+      "top": 73
+    },
+    {
+      "at": [-27.4977549, 153.0208194],
+      "top": 73
+    }
+  ],
+  "ends": [
+    [-27.4979211, 153.0239175],
+    [-27.4976966, 153.0197462]
+  ],
+  "shapeSources": [
+    "https://www.openstreetmap.org/relation/15398560",
+    "https://www.openstreetmap.org/way/141323368",
+    "https://www.openstreetmap.org/way/144053787",
+    "https://www.openstreetmap.org/way/147402208",
+    "https://commons.wikimedia.org/wiki/File:Eleanor_Schonell_Bridge_from_CityCat_Baneraba_Cemetery_Reach_Brisbane_River_P1260571.jpg"
+  ],
+  "notes": "The busway and paths follow the mapped crossing. Tower spacing, mast height, deck profile and cables are estimated from an open photo."
+}

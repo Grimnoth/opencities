@@ -1,0 +1,30 @@
+{
+  "w520214148": {
+    "name": "Ram Janaki Mandir",
+    "use": "place_of_worship"
+  },
+  "w522237187": {
+    "name": "Mount Everest English Boarding School",
+    "use": "school"
+  },
+  "w524711690": {
+    "name": "Belbari Municipality",
+    "use": "house",
+    "website": "https://www.belbarimun.gov.np/"
+  },
+  "w1277757777": {
+    "name": "Aadarsha Secondary English Boarding School"
+  },
+  "w316776317": {
+    "name": "Laxmimarga Sports Stadium",
+    "use": "stadium"
+  },
+  "w521757697": {
+    "name": "Laxmimarga-Dangihat Hospital",
+    "use": "hospital"
+  },
+  "n9802044228": {
+    "name": "Durga Mandir",
+    "use": "place_of_worship"
+  }
+}

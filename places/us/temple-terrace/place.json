@@ -87,7 +87,6 @@
     -82.398
   ],
   "reach": 3500,
-  "elevation": 11.8,
   "population": 22415,
   "populationSource": "https://www.openstreetmap.org/relation/117707",
   "qualifies": "Temple Terrace has about 22,415 people.",
@@ -96,7 +95,7 @@
   "within": null,
   "alone": {
     "source": "https://www.openstreetmap.org/relation/117707",
-    "checked": "2026-12-31"
+    "checked": "2027-01-01"
   },
   "style": "florida",
   "maintainers": [
@@ -113,35 +112,34 @@
     "recorded": 18119,
     "floors": 24,
     "guessed": 687,
-    "sections": 137,
+    "sections": 268,
     "bridges": 15,
-    "trees": 57794,
+    "trees": 44959,
     "mappedTrees": 588,
-    "canopy": 57206
+    "canopy": 57206,
+    "measured": 14978,
+    "notMeasured": 3847
   },
   "relief": 18,
-  "built": "2026-12-31",
+  "built": "2027-01-01",
   "added": "2026-12-31",
-  "sources": [
-    {
-      "name": "OpenStreetMap contributors",
-      "license": "ODbL-1.0",
-      "url": "https://www.openstreetmap.org/copyright",
-      "used": "Buildings, streets, water, parks"
-    },
-    {
-      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
-      "license": "Various open licenses",
-      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
-      "used": "Ground heights"
-    },
-    {
-      "name": "USDA NAIP through USGS",
-      "license": "Public domain",
-      "url": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
-      "used": "Aerial photos, and where trees stand in parks"
-    }
-  ],
+  "view": {
+    "at": [
+      28.035,
+      -82.4205
+    ],
+    "facing": 290,
+    "distance": 480,
+    "rise": 0.25
+  },
+  "walk": {
+    "at": [
+      28.0334,
+      -82.3905
+    ],
+    "facing": 290,
+    "rise": 0.05
+  },
   "landmarks": [
     {
       "id": "w524038840",
@@ -170,24 +168,35 @@
       "name": "Temple Terrace Public Library"
     }
   ],
-  "view": {
-    "at": [
-      28.035,
-      -82.4205
-    ],
-    "facing": 290,
-    "distance": 480,
-    "rise": 0.25
-  },
-  "walk": {
-    "at": [
-      28.0334,
-      -82.3905
-    ],
-    "facing": 290,
-    "rise": 0.05
-  },
   "private": [
     "w524290689"
-  ]
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "USDA NAIP through USGS",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+      "used": "Aerial photos, and where trees stand in parks"
+    },
+    {
+      "name": "US Geological Survey 3DEP",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "used": "Building heights, ground heights and trees from the 2011 laser scan"
+    }
+  ],
+  "measured": "2027-01-01",
+  "heights": "Measured by the 2011 laser scan where possible, otherwise from OpenStreetMap or estimated"
 }

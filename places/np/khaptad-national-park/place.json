@@ -1,0 +1,101 @@
+{
+  "id": "np/khaptad-national-park",
+  "name": "Khaptad National Park",
+  "region": "Sudurpashchim Province",
+  "country": "Nepal",
+  "names": {
+    "de": {
+      "name": "Khaptad-Nationalpark",
+      "region": "Provinz Sudurpashchim"
+    },
+    "hi": {
+      "name": "खप्तड राष्ट्रिय निकुञ्‍ज",
+      "region": "सुदूरपश्चिम प्रदेश"
+    },
+    "ne": {
+      "name": "खप्तड राष्ट्रिय निकुन्ज",
+      "region": "सुदूरपश्चिम प्रदेश"
+    }
+  },
+  "kind": "park",
+  "center": [
+    29.3833,
+    81.1167
+  ],
+  "reach": 6000,
+  "population": null,
+  "populationSource": null,
+  "qualifies": "Khaptad National Park is a protected national or major park.",
+  "osm": "way/294497219",
+  "wikidata": "Q2625399",
+  "style": "park",
+  "maintainers": [
+    "meravi"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 868,
+    "drawn": 868,
+    "recorded": 0,
+    "floors": 0,
+    "guessed": 868,
+    "sections": 4,
+    "bridges": 0,
+    "trees": 43638,
+    "mappedTrees": 103
+  },
+  "relief": 1430,
+  "built": "2027-01-01",
+  "added": "2027-01-01",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "World Bank Climate Change Knowledge Portal, ERA5 0.25 degree (contains modified Copernicus Climate Change Service information)",
+      "license": "CC BY 4.0",
+      "url": "https://datacatalog.worldbank.org/search/dataset/0065626/climate-change-knowledge-portal-observed-climate-data-era5-0-25-degree",
+      "used": "Average rain and warmth, for how wild grass looks"
+    }
+  ],
+  "view": {
+    "at": [
+      29.3833,
+      81.1167
+    ],
+    "facing": 35,
+    "distance": 900,
+    "rise": 0.35
+  },
+  "landmarks": [
+    {
+      "id": "w480999247",
+      "name": "Khaptad Hotel"
+    },
+    {
+      "id": "w654729474",
+      "name": "Bichhapani hotel"
+    },
+    {
+      "id": "w480999245",
+      "name": "Khaptad Baba Ashram"
+    },
+    {
+      "id": "w480999250",
+      "name": "Khaptad Restaurant 1"
+    },
+    {
+      "id": "w480999251",
+      "name": "Khaptad Restaurant 2"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "id": "w371786088",
+  "name": "Carrer Puchalt 15",
+  "by": "journeysbyjoke",
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/371786088",
+    "https://commons.wikimedia.org/wiki/File:Calp49.jpg",
+    "https://commons.wikimedia.org/wiki/File:Calpe._Calle_Puchalt_-_panoramio.jpg"
+  ],
+  "notes": "The outline and the number of floors are OpenStreetMap's, so the height is estimated. The color of the wall is read by eye from the photos.",
+  "sections": [
+    {
+      "outline": [
+        [
+          38.644332,
+          0.045035
+        ],
+        [
+          38.644303,
+          0.045069
+        ],
+        [
+          38.644357,
+          0.04514
+        ],
+        [
+          38.644388,
+          0.045101
+        ]
+      ],
+      "top": 14.0,
+      "wall": "#ebdab6",
+      "windows": "separate"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "about": "Red brick of the old merchants' town, pale panels and cream plaster, with gray and green metal roofs on a flat steppe beside the Tobol.",
+  "walls": ["#b5694f", "#dcd7ca", "#c9c5bb", "#cfb58f", "#e9e4d9", "#b3a998", "#a05a45"],
+  "roofs": ["#8f8f8b", "#7c8788", "#aba8a0"],
+  "ground": "#a7a17f",
+  "road": "#626467",
+  "green": "#63794a",
+  "tiles": ["#85503f", "#4f7561", "#6b757a", "#8f5d4a"],
+  "glass": 0.3
+}

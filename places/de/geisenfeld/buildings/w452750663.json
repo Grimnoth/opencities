@@ -1,0 +1,147 @@
+{
+ "id": "w452750663",
+ "name": "Kirchenweg 4",
+ "by": "Soachkatzl",
+ "shapeSources": [
+  "https://download1.bayernwolke.de/a/lod2/citygml/690_5394.gml"
+ ],
+ "notes": "Walls, eaves and roofs follow the state's 3D model (LoD2). No open photo shows it from the street, so windows are estimated. The roof color is from the public aerial photo, the wall color is estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     48.6823784,
+     11.5978217
+    ],
+    [
+     48.6823979,
+     11.5978682
+    ],
+    [
+     48.6823774,
+     11.597888
+    ],
+    [
+     48.6824232,
+     11.5979969
+    ],
+    [
+     48.6824589,
+     11.5979626
+    ],
+    [
+     48.6823938,
+     11.5978068
+    ]
+   ],
+   "top": 8.95,
+   "roofColor": "#6a5b51",
+   "roof": "slope",
+   "roofHeight": 4.22,
+   "slopeToward": 148,
+   "wall": "#e3ddcc",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     48.6823938,
+     11.5978068
+    ],
+    [
+     48.6824589,
+     11.5979626
+    ],
+    [
+     48.6824915,
+     11.5979312
+    ],
+    [
+     48.6824264,
+     11.5977753
+    ]
+   ],
+   "top": 8.95,
+   "roofColor": "#6a5b51",
+   "roof": "slope",
+   "roofHeight": 3.89,
+   "slopeToward": 328,
+   "wall": "#e3ddcc",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     48.6823579,
+     11.5978414
+    ],
+    [
+     48.6823774,
+     11.597888
+    ],
+    [
+     48.6823979,
+     11.5978682
+    ],
+    [
+     48.6823784,
+     11.5978217
+    ]
+   ],
+   "top": 4.1,
+   "roofColor": "#6a5b51",
+   "wall": "#e3ddcc",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     48.682422,
+     11.5978807
+    ],
+    [
+     48.682422,
+     11.5978916
+    ],
+    [
+     48.6824274,
+     11.5978916
+    ],
+    [
+     48.6824274,
+     11.5978807
+    ]
+   ],
+   "base": 7.96,
+   "top": 9.85,
+   "wall": "#9a5f45",
+   "roofColor": "#9a5f45",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     48.6824214,
+     11.5978797
+    ],
+    [
+     48.6824214,
+     11.5978927
+    ],
+    [
+     48.6824281,
+     11.5978927
+    ],
+    [
+     48.6824281,
+     11.5978797
+    ]
+   ],
+   "base": 9.85,
+   "top": 9.95,
+   "wall": "#4a4440",
+   "roofColor": "#4a4440",
+   "windows": "none"
+  }
+ ]
+}

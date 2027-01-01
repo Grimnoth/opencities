@@ -96,7 +96,9 @@ export async function piecesOf(root, center, half, depth) {
   const tiles = new Set();
   for (let pages = ["0-0-0-0"]; pages.length; ) {
     const more = [];
-    await Promise.all(pages.map(async (p) => { for (const [key, count] of Object.entries(await getJson(`${root}ept-hierarchy/${p}.json`))) if (near(key)) { if (count === -1) more.push(key); else if (count > 0) tiles.add(key); } }));
+    // One scan can have 19,000 pages. Asking for all of them at once makes the connections time out.
+    const left = [...pages], read = async () => { for (let p; (p = left.pop()); ) for (const [key, count] of Object.entries(await getJson(`${root}ept-hierarchy/${p}.json`))) if (near(key)) { if (count === -1) more.push(key); else if (count > 0) tiles.add(key); } };
+    await Promise.all(Array.from({ length: 48 }, read));
     pages = more.filter((p) => !tiles.has(p));
   }
   return tiles;

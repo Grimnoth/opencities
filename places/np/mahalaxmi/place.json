@@ -1,0 +1,284 @@
+{
+  "id": "np/mahalaxmi",
+  "name": "Mahalaxmi",
+  "region": "Bagmati Province",
+  "country": "Nepal",
+  "kind": "city",
+  "center": [
+    27.6489,
+    85.3536
+  ],
+  "reach": 4000,
+  "population": 123116,
+  "populationSource": "https://www.citypopulation.de/en/nepal/mun/admin/lalitpur/2505__mahalaxmi/",
+  "qualifies": "Mahalaxmi has about 123,116 people.",
+  "osm": "node/2266081486",
+  "within": {
+    "city": "Lalitpur",
+    "wikidata": "Q6647",
+    "source": "https://en.wikipedia.org/wiki/Lubhu,_Lalitpur",
+    "checked": "2027-01-01"
+  },
+  "style": "nepal",
+  "maintainers": [
+    "meravi"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 70876,
+    "drawn": 26000,
+    "recorded": 54,
+    "floors": 1130,
+    "guessed": 24816,
+    "sections": 958,
+    "bridges": 101,
+    "trees": 43723,
+    "mappedTrees": 101,
+    "joined": 44876,
+    "blocks": 29228
+  },
+  "relief": 338,
+  "built": "2027-01-01",
+  "added": "2027-01-01",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "World Bank Climate Change Knowledge Portal, ERA5 0.25 degree (contains modified Copernicus Climate Change Service information)",
+      "license": "CC BY 4.0",
+      "url": "https://datacatalog.worldbank.org/search/dataset/0065626/climate-change-knowledge-portal-observed-climate-data-era5-0-25-degree",
+      "used": "Average rain and warmth, for how wild grass looks"
+    }
+  ],
+  "private": [
+    "n9611039275",
+    "w177782720",
+    "w177911481",
+    "w178925482",
+    "w179085958",
+    "w179088933",
+    "w181526027",
+    "w181675679",
+    "w181675688",
+    "w192030146",
+    "w192046485",
+    "w203446798",
+    "w205072491",
+    "w205586321",
+    "w205599266",
+    "w206069767",
+    "w206075263",
+    "w206076923",
+    "w206080494",
+    "w207667477",
+    "w208681860",
+    "w209176685",
+    "w211750758",
+    "w215102509",
+    "w217517831",
+    "w217517962",
+    "w217517964",
+    "w222756532",
+    "w225708081",
+    "w226355406",
+    "w226671878",
+    "w234099774",
+    "w239853846",
+    "w244366455",
+    "w244370661",
+    "w252420891",
+    "w255353228",
+    "w277499154",
+    "w277499156",
+    "w277984032",
+    "w277988540",
+    "w278051736",
+    "w298728445",
+    "w301227620",
+    "w302528844",
+    "w302696476",
+    "w302984988",
+    "w304674449",
+    "w326499217",
+    "w329703439",
+    "w331778819",
+    "w334140246",
+    "w334962668",
+    "w335582697",
+    "w339707032",
+    "w339707039",
+    "w340376842",
+    "w340376993",
+    "w340993719",
+    "w341040409",
+    "w341055780",
+    "w341121345",
+    "w341154882",
+    "w341558657",
+    "w341684868",
+    "w341801996",
+    "w341836963",
+    "w341853445",
+    "w341891992",
+    "w341962691",
+    "w341997297",
+    "w342093449",
+    "w342106711",
+    "w342107816",
+    "w342157368",
+    "w342585148",
+    "w342724478",
+    "w343648013",
+    "w344542412",
+    "w371844454",
+    "w372924801",
+    "w385207326",
+    "w421803699",
+    "w430275671",
+    "w430276672",
+    "w435232584",
+    "w435232617",
+    "w457639894",
+    "w472599249",
+    "w497529021",
+    "w499041760",
+    "w499580507",
+    "w500907151",
+    "w502262228",
+    "w517504969",
+    "w517596507",
+    "w571300093",
+    "w673703510",
+    "w697105923",
+    "w705789871",
+    "w717289657",
+    "w812429766",
+    "w820176124",
+    "w821335846",
+    "w826164502",
+    "w891228109",
+    "w913720058",
+    "w916947788",
+    "w917638898",
+    "w921145977",
+    "w921894666",
+    "w950035199",
+    "w1011011441",
+    "w1063687333",
+    "w1068758985",
+    "w1092098926",
+    "w1092110154",
+    "w1092902025",
+    "w1102815612",
+    "w1128426977",
+    "w1147309105",
+    "w1160140043",
+    "w1164074578",
+    "w1167936824",
+    "w1174492944",
+    "w1209457595",
+    "w1209466038",
+    "w1215804236",
+    "w1227153376",
+    "w1246998301",
+    "w1279552991",
+    "w1279553967",
+    "w1374035792",
+    "w1483997905",
+    "w1504936463",
+    "r6532487",
+    "r11763064"
+  ],
+  "view": {
+    "at": [
+      27.6489,
+      85.3536
+    ],
+    "facing": 35,
+    "distance": 600,
+    "rise": 0.35
+  },
+  "landmarks": [
+    {
+      "id": "w343153298",
+      "name": "Mahalaxmi Temple"
+    },
+    {
+      "id": "n3127570787",
+      "name": "Dhaneshwar Temple",
+      "shape": [
+        {
+          "ends": [
+            [
+              27.64817,
+              85.35793
+            ],
+            [
+              27.64817,
+              85.35811
+            ]
+          ],
+          "width": 17,
+          "low": 49,
+          "high": 60
+        }
+      ]
+    },
+    {
+      "id": "n3127656715",
+      "name": "Shri Siddhimangal Buddha Bihar",
+      "shape": [
+        {
+          "ends": [
+            [
+              27.6441,
+              85.36052
+            ],
+            [
+              27.6441,
+              85.3607
+            ]
+          ],
+          "width": 17,
+          "low": 51,
+          "high": 63
+        }
+      ]
+    },
+    {
+      "id": "n9532197683",
+      "name": "Gaureteswor Mandir",
+      "shape": [
+        {
+          "ends": [
+            [
+              27.64236,
+              85.37351
+            ],
+            [
+              27.64236,
+              85.37369
+            ]
+          ],
+          "width": 17,
+          "low": 60,
+          "high": 72
+        }
+      ]
+    },
+    {
+      "id": "w224736112",
+      "name": "Mahalaxmi Campus"
+    }
+  ]
+}

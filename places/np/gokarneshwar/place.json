@@ -1,0 +1,241 @@
+{
+  "id": "np/gokarneshwar",
+  "name": "Gokarneshwar",
+  "region": "Bagmati Province",
+  "country": "Nepal",
+  "kind": "city",
+  "center": [
+    27.7417,
+    85.3886
+  ],
+  "reach": 4000,
+  "population": 149366,
+  "populationSource": "https://citypopulation.de/en/nepal/mun/admin/kathmandu/2704__gokarneshwar/",
+  "qualifies": "Gokarneshwar has about 149,366 people.",
+  "osm": "node/6646454829",
+  "within": {
+    "city": "Kathmandu",
+    "wikidata": "Q3037",
+    "source": "https://en.wikipedia.org/wiki/Gokarneshwor",
+    "checked": "2027-01-01"
+  },
+  "style": "nepal",
+  "maintainers": [
+    "meravi"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 54703,
+    "drawn": 26000,
+    "recorded": 25,
+    "floors": 914,
+    "guessed": 25061,
+    "sections": 605,
+    "bridges": 24,
+    "trees": 45241,
+    "mappedTrees": 48,
+    "joined": 28703,
+    "blocks": 19420
+  },
+  "relief": 592,
+  "built": "2027-01-01",
+  "added": "2027-01-01",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "World Bank Climate Change Knowledge Portal, ERA5 0.25 degree (contains modified Copernicus Climate Change Service information)",
+      "license": "CC BY 4.0",
+      "url": "https://datacatalog.worldbank.org/search/dataset/0065626/climate-change-knowledge-portal-observed-climate-data-era5-0-25-degree",
+      "used": "Average rain and warmth, for how wild grass looks"
+    }
+  ],
+  "private": [
+    "w198405604",
+    "w206085848",
+    "w206085898",
+    "w206095950",
+    "w206882915",
+    "w206885208",
+    "w207186017",
+    "w209611018",
+    "w209639019",
+    "w211225374",
+    "w218590027",
+    "w237650511",
+    "w237652508",
+    "w237657944",
+    "w238547333",
+    "w238547406",
+    "w238547472",
+    "w240107821",
+    "w240119322",
+    "w244212305",
+    "w244353124",
+    "w245587698",
+    "w247087842",
+    "w253151679",
+    "w296130129",
+    "w328309597",
+    "w340654987",
+    "w340654988",
+    "w340654990",
+    "w340658257",
+    "w340658258",
+    "w340658260",
+    "w340658261",
+    "w340658264",
+    "w340658265",
+    "w340658266",
+    "w340658267",
+    "w340658597",
+    "w340658598",
+    "w340658601",
+    "w340659374",
+    "w340659375",
+    "w340659376",
+    "w340659377",
+    "w340659379",
+    "w340659876",
+    "w340659877",
+    "w340659879",
+    "w340659880",
+    "w340659884",
+    "w340659885",
+    "w340916003",
+    "w340974197",
+    "w340995979",
+    "w340995980",
+    "w340996572",
+    "w341275569",
+    "w342147888",
+    "w342147889",
+    "w342147891",
+    "w342147892",
+    "w342147894",
+    "w342147895",
+    "w342147896",
+    "w342147897",
+    "w342147898",
+    "w342147900",
+    "w342148659",
+    "w343600868",
+    "w344983936",
+    "w346239042",
+    "w388821450",
+    "w407668887",
+    "w429577830",
+    "w429578985",
+    "w429582579",
+    "w429586561",
+    "w429587663",
+    "w429587665",
+    "w429703774",
+    "w488028920",
+    "w517154434",
+    "w528349351",
+    "w568991754",
+    "w598306413",
+    "w618705588",
+    "w677031318",
+    "w699324343",
+    "w819424523",
+    "w822184211",
+    "w847415171",
+    "w911294450",
+    "w911452283",
+    "w915910446",
+    "w921668322",
+    "w1042120597",
+    "w1074420536",
+    "w1091886246",
+    "w1093505637",
+    "w1109987340",
+    "w1120950871",
+    "w1182435724",
+    "w1214443039",
+    "w1235130459",
+    "w1340685148",
+    "w1377696157",
+    "w1419941059",
+    "w1424839295",
+    "w1565032303",
+    "r4847079",
+    "r14941153"
+  ],
+  "view": {
+    "at": [
+      27.7417,
+      85.3886
+    ],
+    "facing": 35,
+    "distance": 600,
+    "rise": 0.35
+  },
+  "landmarks": [
+    {
+      "id": "w342842416",
+      "name": "Gokarneshwor Mahadev Temple"
+    },
+    {
+      "id": "n3629905982",
+      "name": "Rinchenling Gompa",
+      "shape": [
+        {
+          "ends": [
+            [
+              27.74762,
+              85.40848
+            ],
+            [
+              27.74762,
+              85.40876
+            ]
+          ],
+          "width": 28,
+          "low": 66,
+          "high": 79
+        }
+      ]
+    },
+    {
+      "id": "n11285942467",
+      "name": "Sundarimai Temple",
+      "shape": [
+        {
+          "ends": [
+            [
+              27.77096,
+              85.42711
+            ],
+            [
+              27.77096,
+              85.42729
+            ]
+          ],
+          "width": 17,
+          "low": 302,
+          "high": 314
+        }
+      ]
+    },
+    {
+      "id": "w341841827",
+      "name": "Sundarijal Power House"
+    },
+    {
+      "id": "w429719668",
+      "name": "Jageshwori Bhagawati Mandir"
+    }
+  ]
+}

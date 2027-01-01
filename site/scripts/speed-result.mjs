@@ -40,15 +40,15 @@ export function clean(raw) {
 /** A freeze of 0 ms is a good one, but a share of nothing can't be worked out. */
 const worse = ({ a, b }, least) => Boolean(a) && slower(a.map((n) => n || 1), b.map((n) => n || 1), least);
 
-/** The comment. The first bold words also stand on the decision card. */
-export function comment({ head, base, night, places }) {
+/** The comment. The first bold words also stand on the decision card, which leaves out a comment about any commit but the newest. */
+export function comment({ head, base, night, places }, newest = head) {
   const rows = [], slow = [];
   for (const { place, parts } of places) for (const [part, times] of Object.entries(parts)) {
     const [name, least] = PARTS[part], bad = worse(times, least), ms = (list) => middle(list).toFixed(least > 1 ? 0 : 1);
     if (bad) slow.push(`${place} (${name.toLowerCase()})`);
     rows.push(`| ${place} | ${name} | ${times.a ? ms(times.a) : "new"} | ${ms(times.b)} | ${bad ? "slower" : ""} |`);
   }
-  return [MARK, `**${slow.length ? `Slower in ${slow.slice(0, 3).join(", ")}${slow.length > 3 ? ` and ${slow.length - 3} more` : ""}` : "No slowdown found"}.** Timed on a Mac mini${night ? ", after dark" : ""}, taking turns between both versions.`, "",
+  return [MARK, `**${slow.length ? `Slower in ${slow.slice(0, 3).join(", ")}${slow.length > 3 ? ` and ${slow.length - 3} more` : ""}` : "No slowdown found"}${newest === head ? "" : ", in an earlier version"}.** Timed on a Mac mini${night ? ", after dark" : ""}, taking turns between both versions.`, "",
     "| Place | Milliseconds | Main | This | |", "| --- | --- | --- | --- | --- |", ...rows, "",
     `Main \`${base}\`, head \`${head}\`. "Slower" means at least a tenth, in four of five pairs. A page can fake its own times, so this is advice and never an approval.`].join("\n");
 }
@@ -61,14 +61,16 @@ async function post(result) {
     return r.json();
   };
   const pull = await api(`pulls/${result.pr}`);
-  if (pull.state !== "open" || pull.head.sha !== result.head) return console.log("The pull request has moved on, so this result doesn't count");
+  if (pull.state !== "open") return console.log("The pull request is closed, so nobody needs this result");
   let old;
   for (let page = 1; !old; page++) {
     const list = await api(`issues/${result.pr}/comments?per_page=100&page=${page}`);
     old = list.find((c) => c.user?.login === "github-actions[bot]" && c.body.startsWith(MARK));
     if (list.length < 100) break;
   }
-  const body = comment(result);
+  // A test takes up to an hour, and many pull requests get a push in that time. Their times still help, but never in place of the newest version's.
+  if (pull.head.sha !== result.head && old?.body.includes(`head \`${pull.head.sha}\``)) return console.log("The newest version already has its times");
+  const body = comment(result, pull.head.sha);
   await (old ? api(`issues/comments/${old.id}`, "PATCH", { body }) : api(`issues/${result.pr}/comments`, "POST", { body }));
   console.log(body);
 }

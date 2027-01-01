@@ -11,6 +11,16 @@ import { isGone, REQUIRED, TABS, tabOf, type Claude, type LiveAnswer, type Queue
 
 /** The first line of a card's comment. The words after it tell a person reading the pull request what it is. */
 export const MARKER = "<!-- opencities:decision-card v1 -->";
+const HOLD = "Hold: ";
+type HoldRecord = { event: string; key: string; reason: string; owner: string; condition: string };
+/** Only the labeler's public note for this application, never an arbitrary discussion of a hold. */
+export function recordOf(hold: QueuePull["hold"], comments: (Comment | null)[]): HoldRecord | undefined {
+  if (!hold?.by) return;
+  const c = comments.findLast((x) => x?.author?.login === hold.by && (!x.editor || x.editor.login === hold.by) && x.createdAt && x.createdAt >= hold.at && x.body.startsWith(HOLD));
+  if (!c) return;
+  const field = (name: string) => clean(c.body.split(/\r?\n/).find((s) => s.startsWith(name))?.slice(name.length), 300);
+  return { event: hold.id, key: `${c.url}@${c.updatedAt}`, reason: field(HOLD), owner: field("Owner: "), condition: field("Release when: ") };
+}
 export const FIND = "OpenCities decision card";
 /** The choices of a pull request without a card. Their values are what the copied JSON says, in English, for an agent. */
 export const PLAIN = ["Go", "Not yet", "No"] as const;
@@ -20,7 +30,7 @@ export const MOST = { kind: 24, summary: 600, line: 300, lines: 8, risk: 400, fi
 export type Picture = { url: string; caption: string };
 export type Card = { sha: string; kind: string; summary: string; evidence: string[]; risk: string; first: string; /** What changes, or the one question, in a line. */ glance: string; /** What the answer to the first question hangs on, in a line. */ fact: string; questions: string[]; recommendation: string | null; why: string; draft: string; options: string[]; pictures: Picture[] };
 type Who = { login: string; __typename?: string };
-export type Comment = { body: string; url: string; updatedAt: string; authorAssociation: string; author: Who | null; editor?: Who | null };
+export type Comment = { createdAt?: string; body: string; url: string; updatedAt: string; authorAssociation: string; author: Who | null; editor?: Who | null };
 /** The newest commit with the last answer of Claude's review. */
 type Head = { commit: { oid: string; status: { context: { state: string; targetUrl: string | null; creator: Who | null } | null } | null } };
 /** A pull request as the board asks GitHub for it. */
@@ -39,7 +49,7 @@ export type Over = { who: string; at: string; sha: string | null } | null;
 /** Why a person is asked: a maintainer wrote a card or handed it over, a maintainer wrote last, somebody approved it and nobody has said Go, Claude isn't sure, nothing has moved for an hour, or what it changes. */
 export type Ask = { k: "card" | "approved" | "started" | "ready" | "answered"; who: string } | { k: "unsure" | "slow" | "kind" } | { k: "changed"; file: string };
 /** An open pull request as /dev/approvals-queue shows it, with its card. */
-export type Item = QueuePull & { tab: Tab; section: Section; over: Over; ask: Ask | null; group: Group; card: Shown | null; pictures: Picture[]; /** Reviewers who said that they are keeping it. */ keepers?: string[] };
+export type Item = QueuePull & { record?: HoldRecord; tab: Tab; section: Section; over: Over; ask: Ask | null; group: Group; card: Shown | null; pictures: Picture[]; /** Reviewers who said that they are keeping it. */ keepers?: string[] };
 export type Board = { at: string; revision: string; items: Item[]; trusted: string[]; cut: boolean };
 
 const SHA = /^[0-9a-f]{40}$/, MAINTAINER = /^(OWNER|MEMBER|COLLABORATOR)$/;
@@ -203,6 +213,11 @@ function sectionOf(p: QueuePull, own: Shown | null, card: Shown | null, over: Ov
 }
 /** What the files of a pull request say about it. New commits can bring other files, so none of it counts for them until the whole list has been read again. */
 const filesOf = (p: QueuePull, head: string): Pick<QueuePull, "small" | "kinds"> => (p.head === head ? { small: p.small, kinds: p.kinds } : { small: false, kinds: undefined });
+export function canRelease(i: Item, me: string | null, full: string[]): boolean {
+  if (!me) return false;
+  const login = me.toLowerCase(), places = i.reach === "places";
+  return (full.includes(login) || (places && !!i.author && i.author.toLowerCase() !== login)) && !heldBy(i.owners ?? [], me, places, i.keepers ?? []).length;
+}
 /**
  * What stands in the way of a Go already, as far as the page knows, in the order of `whyNot` in decide.ts, which asks GitHub again at every Submit.
  * `me` is who is signed in and may submit, if anybody, and `full` are the people who may merge everything.
@@ -250,7 +265,7 @@ export function boardOf(raw: RawPull[], queue: QueuePull[], trusted: string[], a
     // The two are read at different moments. Claude's card shows only beside its own commit and the answer of the very review that wrote it, never beside another's.
     const last = r && asked <= at ? r : null, head = last?.headRefOid ?? q.head, comments = r?.comments?.nodes ?? [], own = newestCard(comments, trusted, q.number), written = r && (r.claude !== undefined ? r.claude : claudeCardOf(r)), claude = !own && q.head === head && written?.review === q.review && written?.says === q.claude ? written : null, card = own ?? (claude && { ...claude, evidence: [...claude.evidence, ...wordsOf(comments, trusted)] }) ?? null;
     const p = { ...q, ...filesOf(q, head), head, draft: last?.isDraft ?? q.draft }, over = overOf(comments, trusted, q.author);
-    items.push({ ...p, ...placed(p, card, over), over, card, keepers: keepersOf(comments), pictures: [card?.pictures ?? [], r?.pictures ?? picturesIn(r?.body ?? null)].map((l) => l.filter((x) => ours(x.url, q.author))).find((l) => l.length) ?? [] });
+    items.push({ ...p, record: recordOf(q.hold, comments), ...placed(p, card, over), over, card, keepers: keepersOf(comments), pictures: [card?.pictures ?? [], r?.pictures ?? picturesIn(r?.body ?? null)].map((l) => l.filter((x) => ours(x.url, q.author))).find((l) => l.length) ?? [] });
   }
   const at0 = new Map(queue.map((q, n) => [q.number, n])), rank = (i: Item) => TABS.indexOf(i.tab) * 10 + (i.tab === "person" ? SECTIONS.indexOf(i.section) + ORDER.indexOf(i.group) / 10 : 0);
   items.sort((a, b) => rank(a) - rank(b) || at0.get(a.number)! - at0.get(b.number)!);
@@ -355,15 +370,16 @@ export const PAGE = 100, PAGES = 3;
  * One question for up to 100 open pull requests for main, with what the board needs, the last answer of Claude's review and their last 30 comments.
  * GitHub's search of comments was tried first and found a new card only after many minutes, so every open pull request is read: about 1 point of GitHub's limit and 250 KB for 64 of them.
  */
-export const listFor = (after: string | null) => `{ repository(owner: "${owner}", name: "${name}") { pullRequests(states: OPEN, baseRefName: "main", first: ${PAGE}${after ? `, after: ${JSON.stringify(after)}` : ""}, orderBy: { field: CREATED_AT, direction: ASC }) { pageInfo { hasNextPage endCursor } nodes { number title isDraft state baseRefName headRefOid body commits(last: 1) { nodes { commit { oid status { context(name: "claude-review") { state targetUrl creator { __typename login } } } } } } comments(last: 30) { nodes { body url updatedAt authorAssociation author { __typename login } editor { __typename login } } } } } } }`;
+export const listFor = (after: string | null) => `{ repository(owner: "${owner}", name: "${name}") { pullRequests(states: OPEN, baseRefName: "main", first: ${PAGE}${after ? `, after: ${JSON.stringify(after)}` : ""}, orderBy: { field: CREATED_AT, direction: ASC }) { pageInfo { hasNextPage endCursor } nodes { number title isDraft state baseRefName headRefOid body commits(last: 1) { nodes { commit { oid status { context(name: "claude-review") { state targetUrl creator { __typename login } } } } } } comments(last: 30) { nodes { body url createdAt updatedAt authorAssociation author { __typename login } editor { __typename login } } } } } } }`;
 /**
  * What the board keeps of a pull request: no words of its description, only its pictures and Claude's card, and only the comments that could be a maintainer's card,
  * with the start of the last 3 by people with write access, which Claude's card can show and which say whether one is handed over. Small enough to cache 300 of them.
  */
 export function slim(r: RawPull): RawPull {
   const claude = claudeCardOf(r), all = (r.comments?.nodes ?? []).filter((c): c is Comment => !!c?.body), cards = all.filter((c) => c.body.startsWith(MARKER));
-  const words = all.filter((c) => MAINTAINER.test(c.authorAssociation) && !c.body.startsWith(MARKER)).slice(-3).map((c) => ({ ...c, body: c.body.slice(0, 600) }));
-  return { number: r.number, title: r.title, isDraft: r.isDraft, state: r.state, baseRefName: r.baseRefName, headRefOid: r.headRefOid, body: null, pictures: picturesIn(r.body), claude, comments: { nodes: [...cards, ...words] } };
+  const words = all.filter((c) => MAINTAINER.test(c.authorAssociation) && !c.body.startsWith(MARKER)).slice(-3).filter((c) => !c.body.startsWith(HOLD)).map((c) => ({ ...c, body: c.body.slice(0, 600) }));
+  const holds = all.filter((c) => c.body.startsWith(HOLD)).map((c) => ({ ...c, body: c.body.slice(0, 1000) }));
+  return { number: r.number, title: r.title, isDraft: r.isDraft, state: r.state, baseRefName: r.baseRefName, headRefOid: r.headRefOid, body: null, pictures: picturesIn(r.body), claude, comments: { nodes: [...cards, ...holds, ...words] } };
 }
 export type Pulls = { at: string; raw: RawPull[]; cut: boolean };
 /** Reads the open pull requests: one GraphQL question for each 100, at most 3, besides the queue's. */

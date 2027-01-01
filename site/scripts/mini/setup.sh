@@ -51,7 +51,7 @@ pkill -KILL -U "$T" 2>/dev/null || true
 pkill -KILL -f "exec /usr/bin/sudo -n -u $T $BOX/start stop" 2>/dev/null || true
 rm -rf "$BOX"
 mkdir -p "$BOX/fetch/mini" "$BOX/node_modules"
-install -m 0644 "$FROM/mini/fetch.mjs" "$BOX/fetch/mini/"
+install -m 0644 "$FROM/mini/fetch.mjs" "$FROM/mini/line.mjs" "$BOX/fetch/mini/"
 install -m 0644 "$FROM/speed-result.mjs" "$FROM/frame-stats.mjs" "$BOX/fetch/"
 install -m 0644 "$FROM/mini/check.mjs" "$BOX/"
 cp -R "$MAIN/node_modules/playwright-core" "$BOX/node_modules/"

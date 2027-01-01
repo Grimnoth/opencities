@@ -4,7 +4,7 @@ import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "no
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
-import { Box3 } from "three";
+import { Box3, Vector3 } from "three";
 import { addPiers, piersFrom, ringsOf } from "../src/builder/piers.mjs";
 import { buildScene } from "../src/builder/scene.mjs";
 import { checkPiers } from "../src/check.mjs";
@@ -94,6 +94,14 @@ test("every pier is drawn, with its deck facing up", async () => {
     assert.ok([...Array(normal.count).keys()].some((i) => normal.getY(i) > 0.9));
   }
   made.follow(5000); assert.ok(shown() < all && shown() > 0);
+  made.dispose();
+});
+test("posts are copies of one shape that faces outward and reaches from under the water to the deck", async () => {
+  const made = await buildPiers(file([pier(1, [[0, 0], [60, 0]]), pier(2, [[-100, 0], [-160, 0]])]), place.center, flat, { defines: {}, uniforms: {} }, async () => {}), many = made.group.children.filter((m) => m.isInstancedMesh);
+  assert.equal(many.length, 2); assert.equal(many[0].geometry, many[1].geometry); assert.ok(many[0].count > 20);
+  const box = new Box3().setFromObject(many[0]); about(box.min.y, -2, 0.1); about(box.max.y, 1.2, 0.3);
+  const { attributes: { position: p, normal: n }, index } = many[0].geometry, at = (i) => new Vector3().fromBufferAttribute(p, i);
+  for (let i = 0; i < index.count; i += 3) { const [a, b, c] = [0, 1, 2].map((k) => at(index.getX(i + k))), out = b.sub(a).cross(c.sub(a)); assert.ok(out.dot(new Vector3().fromBufferAttribute(n, index.getX(i))) > 0); }
   made.dispose();
 });
 

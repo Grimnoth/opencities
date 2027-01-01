@@ -1,0 +1,10 @@
+{
+  "about": "Whitewashed houses with blue trim, brown timber and pale panels, with gray metal and slate roofs among orchards and poplars.",
+  "walls": ["#ebe7dc", "#d9d3c4", "#b4906d", "#c9d3d6", "#d3bb95", "#a8a296", "#92715a"],
+  "roofs": ["#9b9c9a", "#868b8c", "#b0afa9"],
+  "ground": "#98966f",
+  "road": "#636568",
+  "green": "#5a7a42",
+  "tiles": ["#7f5546", "#6a7f88", "#737b78", "#90624f"],
+  "glass": 0.3
+}

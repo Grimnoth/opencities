@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { concrete } from "../concrete.ts";
 import { kindHere, KINDS, LOOKS } from "../fence-kinds.mjs";
 import { unpack } from "../garden-kinds.mjs";
 import type { World } from "./collide.ts";
@@ -207,8 +208,9 @@ export function siteFences(world: Pick<World, "near">, x: number, z: number, rea
 const vertex = /* glsl */ `
   attribute vec3 aAt; attribute vec4 aOut; attribute vec4 aPaint;
   uniform vec4 uMade[${NAMES.length}]; uniform vec4 uCap[${NAMES.length}]; uniform vec3 uJoint[${NAMES.length}];
-  varying vec3 vAt; varying vec3 vOut; varying vec3 vTint; varying vec3 vJoint; varying vec4 vCap; varying vec2 vMade; varying float vDist;
+  varying vec3 vAt; varying vec3 vOut; varying vec3 vTint; varying vec3 vJoint; varying vec4 vCap; varying vec2 vMade; varying float vDist, vAlong;
   void main() {
+    vAlong = dot(position.xz, normalize(vec2(aOut.z, -aOut.x) + 1e-6));
     vTint = aPaint.rgb / 255.0; vAt = aAt; vOut = aOut.xyz; vMade = vec2(0.0, 1.0); vCap = vec4(0.0); vJoint = vTint;
     if (aPaint.w < 254.5) { int k = int(aPaint.w + 0.5); vMade = uMade[k].xy; vCap = uCap[k]; vJoint = uJoint[k]; }
     vec4 mv = viewMatrix * vec4(position, 1.0); vDist = -mv.z; gl_Position = projectionMatrix * mv;
@@ -219,6 +221,8 @@ const varyings = /* glsl */ `
   float smoothed(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(dice(i), dice(i + vec2(1.0, 0.0)), f.x), mix(dice(i + vec2(0.0, 1.0)), dice(i + 1.0), f.x), f.y); }`;
 const solidFragment = /* glsl */ `
   ${lit} ${varyings}
+  ${concrete}
+  varying float vAlong;
   void main() {
     vec3 n = normalize(vOut), c = vTint;
     if (!gl_FrontFacing && vMade.x > ${CUT}.0 - 0.5) n = -n;
@@ -249,11 +253,21 @@ const solidFragment = /* glsl */ `
       float joint = 1.0 - smoothstep(line, line + max(0.004, blur), min(d.x, d.y));
       c *= mix(1.0, 0.82 + 0.36 * dice(floor(q)), show); c = mix(c, vJoint, joint * show + 0.12 * (1.0 - show));
     } else if (look > 3.5 && look < 4.5) {
-      vec2 one = vec2(2.4, 1.2), f = fract(p / one), d = min(f, 1.0 - f) * one, tie = abs(fract(p / vec2(1.2, 0.6)) - 0.5) * vec2(1.2, 0.6);
-      float seam = 1.0 - smoothstep(0.006, 0.012 + blur, min(d.x, d.y));
-      c *= 1.0 - 0.22 * seam * (1.0 - smoothstep(0.05, 0.12, blur));
+      vec2 tie = abs(fract(p / vec2(1.2, 0.6)) - 0.5) * vec2(1.2, 0.6);
+      float original = uSurfacesReady && flat_ < 0.5 ? 1.0 - castWeight(vDist) : 1.0;
+      if (original < 1.0) {
+        // Keep joints and ties together, but don't repeat the same streaks on every wall.
+        vec2 face = vec2(vAlong, p.y);
+        c = castFace(c, face, p, blur, 1.0 - original, p.y, high - p.y, false);
+      }
+      if (original > 0.0) {
+        vec2 one = vec2(2.4, 1.2), f = fract(p / one), d = min(f, 1.0 - f) * one;
+        float seam = 1.0 - smoothstep(0.006, 0.012 + blur, min(d.x, d.y));
+        float slab = (1.0 - 0.22 * seam * (1.0 - smoothstep(0.05, 0.12, blur))) * (0.9 + 0.2 * smoothed(p * vec2(1.3, 0.8)));
+        c += vTint * (slab - 1.0) * original;
+      }
       c *= 1.0 - 0.35 * (1.0 - smoothstep(0.016, 0.022 + blur, length(tie))) * (1.0 - smoothstep(0.02, 0.05, blur));
-      c *= 0.9 + 0.2 * smoothed(p * vec2(1.3, 0.8));
+      open *= 1.0 - 0.22 * original * (1.0 - flat_) * (1.0 - smoothstep(0.0, 0.5, p.y));
     } else if (look > 4.5 && look < 5.5) {
       // Folded sheets. Their waves catch the light.
       float show = 1.0 - smoothstep(0.25, 0.6, w.x / size), wave = sin(p.x / size * 6.2832);
@@ -281,7 +295,7 @@ const solidFragment = /* glsl */ `
       c = mix(c, vCap.rgb * (0.94 + 0.12 * smoothed(p * 9.0)), cap);
       open *= 1.0 - 0.14 * (1.0 - flat_) * step(high - 0.12, p.y) * step(p.y, high - 0.09) * vCap.a;
       // Damp at the foot.
-      open *= 0.78 + 0.22 * max(flat_, smoothstep(0.0, 0.5, p.y));
+      if (look != 4.0) open *= 0.78 + 0.22 * max(flat_, smoothstep(0.0, 0.5, p.y));
     }
     gl_FragColor = vec4(far(lit(c, n, open), vDist), 1.0);
   }`;
@@ -307,7 +321,7 @@ const sheerFragment = /* glsl */ `
 export function fenceline(scene: THREE.Scene, roads: Roads, world: World, uniforms: Record<string, THREE.IUniform>, fences: Pick<Yard, "near">, small: boolean, solid: (list: Post[]) => void, walks = true) {
   const limits = small ? PHONE : DESKTOP, four = (c: string | undefined, on: number) => (c ? new THREE.Vector4(...rgb(c), on) : new THREE.Vector4(0, 0, 0, 0));
   const about = { uMade: { value: NAMES.map((k) => new THREE.Vector4(lookOf(k), KINDS[k].size ?? 0.5, 0, 0)) }, uCap: { value: NAMES.map((k) => four(KINDS[k].cap, 1)) }, uJoint: { value: NAMES.map((k) => new THREE.Vector3(...rgb(KINDS[k].joint ?? KINDS[k].colors[0]))) } };
-  const walls = new THREE.ShaderMaterial({ vertexShader: vertex, fragmentShader: solidFragment, side: THREE.DoubleSide, uniforms: { ...uniforms, ...about } });
+  const walls = new THREE.ShaderMaterial({ defines: small ? { LIGHT_CAST: 1 } : {}, vertexShader: vertex, fragmentShader: solidFragment, side: THREE.DoubleSide, uniforms: { ...uniforms, ...about } });
   const thin = new THREE.ShaderMaterial({ vertexShader: vertex, fragmentShader: sheerFragment, side: THREE.DoubleSide, transparent: true, depthWrite: false, uniforms: { ...uniforms, ...about } });
   const shade = shadeOf(uniforms);
   const make = () => {

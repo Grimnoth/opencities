@@ -1,0 +1,270 @@
+{
+ "id": "w453599271",
+ "name": "Regensburger Straße 20",
+ "by": "Soachkatzl",
+ "shapeSources": [
+  "https://download1.bayernwolke.de/a/lod2/citygml/692_5394.gml"
+ ],
+ "notes": "Walls, eaves and roofs follow the state's 3D model (LoD2). No open photo shows it from the street, so windows are estimated. The roof color is from the public aerial photo, the wall color is estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     48.6857619,
+     11.6162336
+    ],
+    [
+     48.6857865,
+     11.6162288
+    ],
+    [
+     48.6857775,
+     11.616213
+    ]
+   ],
+   "top": 4.18,
+   "roofColor": "#796957",
+   "roof": "slope",
+   "roofHeight": 0.46,
+   "slopeToward": 230,
+   "wall": "#e6e3da",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     48.6857677,
+     11.6160951
+    ],
+    [
+     48.6858304,
+     11.6162055
+    ],
+    [
+     48.6858424,
+     11.616127
+    ],
+    [
+     48.6858388,
+     11.6161207
+    ],
+    [
+     48.6858371,
+     11.6161229
+    ],
+    [
+     48.6857993,
+     11.6160565
+    ]
+   ],
+   "top": 9.68,
+   "roofColor": "#796957",
+   "roof": "slope",
+   "roofHeight": 4.23,
+   "slopeToward": 319,
+   "wall": "#e6e3da",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     48.6857344,
+     11.6161357
+    ],
+    [
+     48.6857774,
+     11.6162118
+    ],
+    [
+     48.6858304,
+     11.6162055
+    ],
+    [
+     48.6857677,
+     11.6160951
+    ]
+   ],
+   "top": 9.68,
+   "roofColor": "#796957",
+   "roof": "slope",
+   "roofHeight": 4.23,
+   "slopeToward": 139,
+   "wall": "#e6e3da",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     48.6858304,
+     11.6162055
+    ],
+    [
+     48.6857774,
+     11.6162118
+    ],
+    [
+     48.6857775,
+     11.616213
+    ],
+    [
+     48.6858003,
+     11.6162533
+    ],
+    [
+     48.6858659,
+     11.6161684
+    ],
+    [
+     48.6858426,
+     11.6161274
+    ]
+   ],
+   "top": 10.28,
+   "roofColor": "#796957",
+   "roof": "slope",
+   "roofHeight": 4.83,
+   "slopeToward": 229,
+   "wall": "#e6e3da",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     48.6858003,
+     11.6162533
+    ],
+    [
+     48.6858218,
+     11.6162911
+    ],
+    [
+     48.6858225,
+     11.6162903
+    ],
+    [
+     48.6858269,
+     11.6162982
+    ],
+    [
+     48.6858919,
+     11.6162142
+    ],
+    [
+     48.6858659,
+     11.6161684
+    ]
+   ],
+   "top": 10.28,
+   "roofColor": "#796957",
+   "roof": "slope",
+   "roofHeight": 5.61,
+   "slopeToward": 49,
+   "wall": "#e6e3da",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     48.6857619,
+     11.6162336
+    ],
+    [
+     48.6857608,
+     11.6162351
+    ],
+    [
+     48.6858053,
+     11.6163125
+    ],
+    [
+     48.6858121,
+     11.6162739
+    ],
+    [
+     48.6857865,
+     11.6162288
+    ]
+   ],
+   "top": 4.18,
+   "roofColor": "#796957",
+   "roof": "slope",
+   "roofHeight": 0.48,
+   "slopeToward": 139,
+   "wall": "#e6e3da",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     48.6858053,
+     11.6163125
+    ],
+    [
+     48.6858218,
+     11.6162911
+    ],
+    [
+     48.6858121,
+     11.6162739
+    ]
+   ],
+   "top": 4.18,
+   "roofColor": "#796957",
+   "roof": "slope",
+   "roofHeight": 0.48,
+   "slopeToward": 49,
+   "wall": "#e6e3da",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     48.6858082,
+     11.6161811
+    ],
+    [
+     48.6858082,
+     11.616192
+    ],
+    [
+     48.6858135,
+     11.616192
+    ],
+    [
+     48.6858135,
+     11.6161811
+    ]
+   ],
+   "base": 8.23,
+   "top": 11.18,
+   "wall": "#9a5f45",
+   "roofColor": "#9a5f45",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     48.6858075,
+     11.6161801
+    ],
+    [
+     48.6858075,
+     11.616193
+    ],
+    [
+     48.6858142,
+     11.616193
+    ],
+    [
+     48.6858142,
+     11.6161801
+    ]
+   ],
+   "base": 11.18,
+   "top": 11.28,
+   "wall": "#4a4440",
+   "roofColor": "#4a4440",
+   "windows": "none"
+  }
+ ]
+}

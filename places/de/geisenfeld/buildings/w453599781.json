@@ -1,0 +1,116 @@
+{
+ "id": "w453599781",
+ "name": "Regensburger Straße 31 1/2",
+ "by": "Soachkatzl",
+ "shapeSources": [
+  "https://download1.bayernwolke.de/a/lod2/citygml/692_5394.gml",
+  "https://www.mapillary.com/app/?pKey=502897564180552"
+ ],
+ "notes": "Walls, eaves and roofs follow the state's 3D model (LoD2). The wall color is from an openly licensed street photo, and the roof color from the public aerial photo, toned down. Windows are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     48.6868563,
+     11.6181897
+    ],
+    [
+     48.6869363,
+     11.6183234
+    ],
+    [
+     48.6869688,
+     11.6182772
+    ],
+    [
+     48.6868893,
+     11.6181442
+    ]
+   ],
+   "top": 9.13,
+   "roofColor": "#887962",
+   "roof": "slope",
+   "roofHeight": 2.73,
+   "slopeToward": 138,
+   "wall": "#f0efea",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     48.6868893,
+     11.6181442
+    ],
+    [
+     48.6869688,
+     11.6182772
+    ],
+    [
+     48.6869987,
+     11.6182348
+    ],
+    [
+     48.68692,
+     11.618102
+    ]
+   ],
+   "top": 9.13,
+   "roofColor": "#887962",
+   "roof": "slope",
+   "roofHeight": 2.54,
+   "slopeToward": 318,
+   "wall": "#f0efea",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     48.686925,
+     11.6182072
+    ],
+    [
+     48.686925,
+     11.618218
+    ],
+    [
+     48.6869304,
+     11.618218
+    ],
+    [
+     48.6869304,
+     11.6182072
+    ]
+   ],
+   "base": 8.21,
+   "top": 10.03,
+   "wall": "#9a5f45",
+   "roofColor": "#9a5f45",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     48.6869243,
+     11.6182061
+    ],
+    [
+     48.6869243,
+     11.6182191
+    ],
+    [
+     48.686931,
+     11.6182191
+    ],
+    [
+     48.686931,
+     11.6182061
+    ]
+   ],
+   "base": 10.03,
+   "top": 10.13,
+   "wall": "#4a4440",
+   "roofColor": "#4a4440",
+   "windows": "none"
+  }
+ ]
+}

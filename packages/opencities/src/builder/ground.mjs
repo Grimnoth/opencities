@@ -13,6 +13,7 @@ import { SAO_PAULO_PHOTO } from "./cbers.mjs";
 import { DALLAS, DALLAS_DAY, DALLAS_PHOTO, dallasPhoto } from "./dallas.mjs";
 import { CANYON, CANYON_CURVE, CANYON_DAY, CANYON_PHOTO, canyonPhoto } from "./canyon.mjs";
 import { capePhoto } from "./capetown.mjs";
+import { shadeUnderTrees } from "./icgc.mjs";
 import { BELFAST, BELFAST_PHOTO, belfastPhoto } from "./belfast.mjs";
 import { COLOGNE_PHOTO } from "./cologne.mjs";
 import { DUBLIN, DUBLIN_PHOTO, dublinPhoto } from "./dublin.mjs";
@@ -28,6 +29,7 @@ import { paintLawns } from "./lawns.mjs";
 import { getBytes } from "./net.mjs";
 import { MILFORD, milfordPhoto, PHOTO } from "./newzealand.mjs";
 import { PUNALUR, PUNALUR_PHOTO, punalurPhoto } from "./punalur.mjs";
+import { VIRGINIA, virginiaPhoto } from "./virginia.mjs";
 import { MUNNAR, MUNNAR_PHOTO, munnarPhoto } from "./munnar.mjs";
 import { sentinelCredit, sentinelPhoto } from "./sentinel.mjs";
 import { NRW_PHOTO, nrwPaths } from "./nrw.mjs";
@@ -220,6 +222,8 @@ export const PHOTOS = {
   munnar: { country: "in", area: MUNNAR, snowy: true, fine: true, read: munnarPhoto, source: MUNNAR_PHOTO },
   // Only around Santorini, whose cliffs need a photo to be drawn as rock. June 15, 2026 had no cloud over the island, and the sun stood 70 degrees high, so the walls of the caldera have little shade.
   santorini: { country: "gr", area: [36.3, 25.28, 36.56, 25.56], snowy: true, fine: true, read: oneDay("S2C_35SLA_20260615_0_L2A", { deep: 2.6, saturation: 0.4, most: 0.74 }), source: sentinelCredit(2026) },
+  // Only around Arlington, Tysons and Alexandria, where a low autumn sun left long blue shade.
+  virginia: { country: "us", area: VIRGINIA, leaves: true, read: (box, size) => virginiaPhoto(box, size, PHOTOS.us.at), get source() { return PHOTOS.us.source; } },
   // Only around Dallas, where the photo above was taken in a drought.
   dallas: { country: "us", area: DALLAS, leaves: true, read: (box, size) => dallasPhoto(box, size, { space: satellite(DALLAS_DAY, { range: "1000,6000", gamma: 1, bands: ["B08", "B04", "B03"] }), air: PHOTOS.us.at }), source: DALLAS_PHOTO },
   // `year` picks an older photo, because the newest may show a building site or a passing event.
@@ -239,6 +243,18 @@ export const PHOTOS = {
     box: [36.9, -9.55, 42.16, -6.18], leaves: true, cast: [1.03, 1, 0.95],
     at: ([w, s, e, n], size, { infrared } = {}) => `https://geo.dgterritorio.gov.pt/wms/ortos2025?${new URLSearchParams({ SERVICE: "WMS", VERSION: "1.3.0", REQUEST: "GetMap", LAYERS: `Ortos2025-${infrared ? "IRG" : "RGB"}`, STYLES: "", CRS: "EPSG:4326", BBOX: [s, w, n, e].join(","), WIDTH: size, HEIGHT: size, FORMAT: "image/png", TRANSPARENT: "TRUE" })}`,
     source: { name: "Direção-Geral do Território, Ortofotos 25 cm, Portugal Continental, 2025", license: "CC BY 4.0", url: "https://dados.gov.pt/pt/datasets/ortofotos-25-cm-portugal-continental-2025/" },
+  },
+  // Only around Barcelona. Its roofs and trees fill the whole middle photo, which takes three times as many bytes as elsewhere, so that one is saved smaller. `under` changes a photo with something else that is known about its ground. The photos end a little way out to sea, and come back see-through there.
+  barcelona: {
+    country: "es", area: [41.32, 2.08, 41.4275, 2.25], box: [41.32, 2.08, 41.46, 2.25], cast: [0.87, 0.89, 0.88], midSize: [2560, 1536], roads: true, under: shadeUnderTrees,
+    at: ([w, s, e, n], size, { infrared } = {}) => `https://geoserveis.icgc.cat/servei/catalunya/orto-territorial/wms?${new URLSearchParams({ SERVICE: "WMS", VERSION: "1.1.1", REQUEST: "GetMap", LAYERS: `ortofoto_25cm_${infrared ? "infraroig" : "color"}_2025`, STYLES: "", SRS: "EPSG:4326", BBOX: [w, s, e, n].join(","), WIDTH: size, HEIGHT: size, FORMAT: "image/png", TRANSPARENT: "TRUE" })}`,
+    source: { name: "Institut Cartogràfic i Geològic de Catalunya (ICGC), Orthophoto of Catalonia 25 cm, 2025", license: "CC BY 4.0", url: "https://www.icgc.cat/en/Geoinformation-and-Maps/Online-services-Geoservices/WMS-Orthoimages/WMS-Territorial-Orthophoto" },
+  },
+  // Only around Calpe, from Spain's national photos. They end a few kilometers out to sea, and come back see-through there.
+  calpe: {
+    country: "es", area: [38.6, 0.01, 38.68, 0.11], box: [38.6, 0.01, 38.68, 0.11], cast: [1.03, 1, 0.95],
+    at: ([w, s, e, n], size) => `https://www.ign.es/wms-inspire/pnoa-ma?${new URLSearchParams({ SERVICE: "WMS", VERSION: "1.3.0", REQUEST: "GetMap", LAYERS: "OI.OrthoimageCoverage", STYLES: "", CRS: "EPSG:4326", BBOX: [s, w, n, e].join(","), WIDTH: size, HEIGHT: size, FORMAT: "image/png", TRANSPARENT: "TRUE" })}`,
+    source: { name: "Instituto Geográfico Nacional, PNOA, CC BY 4.0 scne.es", license: "CC BY 4.0", url: "https://pnoa.ign.es/" },
   },
   // Only around Terrassa, from the summer of 2025.
   terrassa: {
@@ -307,6 +323,12 @@ export const PHOTOS = {
   ie: { area: DUBLIN, read: dublinPhoto(satellite(["S2B_MSIL2A_20230604T114349_R123_T29UPV_20240926T153613"], { range: "1000,5000", gamma: 1.6 })), source: DUBLIN_PHOTO },
   // Melbourne's center from a plane, and the suburbs around it from a satellite. October 8, 2026 had no clouds, and the grass was green.
   melbourne: { country: "au", area: MELBOURNE, fine: true, read: melbournePhoto(satellite(["S2C_MSIL2A_20261008T001111_R073_T55HCU_20261008T034103"], { range: "1000,5000", gamma: 1.6 })), source: MELBOURNE_PHOTO },
+  // Brisbane from a satellite, because Queensland's own aerial photos may not be used commercially. April 8, 2026 had no clouds, and the hills were green after the summer rain. The city lies on two of the satellite's tiles.
+  brisbane: {
+    country: "au", area: [-27.62, 152.86, -27.32, 153.2],
+    at: satellite(["S2C_MSIL2A_20260408T000241_R030_T56JMQ_20260408T022510", "S2C_MSIL2A_20260408T000241_R030_T56JNQ_20260408T022510"], { range: "1000,5000", gamma: 1.6 }),
+    source: { name: "Contains modified Copernicus Sentinel data 2026", license: "Copernicus Sentinel data terms (free, full and open)", url: "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice" },
+  },
   // The whole country, in summer.
   nl: DUTCH_PHOTO,
   // Only Turku's own.
@@ -508,7 +530,10 @@ export async function paintRoads(photo, roads, { half, middle: [mx, my] = [0, 0]
 }
 
 /** Gets one square photo. */
-const photoOf = (country, box, size, options, net) => (PHOTOS[country].read ? PHOTOS[country].read(box, size) : photoFrom(PHOTOS[country].at(box, size, options), net));
+const photoOf = async (country, box, size, options, net) => {
+  const from = PHOTOS[country], photo = await (from.read ? from.read(box, size) : photoFrom(from.at(box, size, options), net));
+  return from.under ? from.under(photo, box, size) : photo;
+};
 /** Whether the photos are one city's own, which end at its border and have gaps to fill. */
 export const endsAtBorder = (from) => Boolean(from?.box && !from.read);
 
@@ -589,7 +614,7 @@ export async function photosFor([lat0, lon0], reach, folder, { country = "us", y
   const toned = async (png, across, even, off) => { const { data, info } = await raw(png); return sharp(even(data, info.width, across, off), { raw: { width: info.width, height: info.height, channels: 3 } }); };
   const saved = await Promise.all(shots.map(async ({ name, wide, lit: png }, k) => {
     const lit = tone ? await toned(png, widths[k] / widths[2], tone, [middles[k][0] / (2 * widths[2]), -middles[k][1] / (2 * widths[2])]) : sharp(png);
-    const [full, small] = (name === "far" && PHOTOS[country].farSize) || (name === "near" && closer) || [3584, wide ? 2048 : 1024];
+    const [full, small] = (name === "far" && PHOTOS[country].farSize) || (name === "mid" && PHOTOS[country].midSize) || (name === "near" && closer) || [3584, wide ? 2048 : 1024];
     return [name, await lit.clone().resize({ width: full, withoutEnlargement: true }).webp({ quality: wide ? 60 : 68 }).toBuffer(), await lit.clone().resize({ width: small, withoutEnlargement: true }).webp({ quality: 66 }).toBuffer()];
   }));
   if (beyond && !endsAtBorder(PHOTOS[country])) {

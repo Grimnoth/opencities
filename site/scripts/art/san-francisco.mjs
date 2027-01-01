@@ -7,8 +7,10 @@ const places = new URL("../../../places/us/san-francisco/", import.meta.url), js
 /** The height of the map's ground above the sea at [lat, lon]. */
 export const groundAt = ([lat, lon]) => groundFrom(json("scene.json").hills)(project(json("place.json").center).exact({ lat, lon }));
 
+export const drawingCredit = "3D drawings from the USGS 3D Elevation Program, OpenStreetMap and photos on Wikimedia Commons";
+
 /** Options for `landmark`. `zero` is the height above the sea that the scan gives for the ground at `at`, when the map's ground is not used. */
-export const sanFrancisco = ({ script, name, zero, ...rest }) => ({ name, zero: process.argv[2] === "--save" ? 0 : zero ?? groundAt(rest.at), terrainFit: true, by: "andyszy", source: `https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/${script}`, license: "MIT", credit: "3D drawings from the USGS 3D Elevation Program, OpenStreetMap and photos on Wikimedia Commons", ...rest });
+export const sanFrancisco = ({ script, name, zero, ...rest }) => ({ name, zero: process.argv[2] === "--save" ? 0 : zero ?? groundAt(rest.at), terrainFit: true, by: "andyszy", source: `https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/${script}`, license: "MIT", credit: drawingCredit, ...rest });
 
 /** Takes away what the map drew where a landmark now stands, in boxes `[u0, u1, v0, v1]` on its plan: plain blocks without a map id, and treetops that were really its roof. */
 export function clear({ at, turn, boxes }) {

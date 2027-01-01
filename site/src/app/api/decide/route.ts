@@ -1,7 +1,7 @@
 import { after } from "next/server";
-import { batchOf, submit, undo, undoOf, type Answer, type Tools } from "@/lib/decide";
+import { batchOf, release, releaseOf, submit, undo, undoOf, type Answer, type Tools } from "@/lib/decide";
 import { github, graph } from "@/lib/github";
-import { appOf, fresh, keep, ownPage, sessionOf } from "@/lib/sign-in";
+import { appOf, canPush, fresh, keep, ownPage, sessionOf } from "@/lib/sign-in";
 
 // Submit on /dev/approvals-queue: writes somebody's decisions on GitHub in their own name. See lib/decide.ts.
 // Only our own pages may ask, and only for somebody who is signed in and in "Who can merge". Each answer is one line of JSON, sent as soon as it is known.
@@ -20,7 +20,8 @@ export async function POST(request: Request) {
   if (!session?.token) return no(401);
   if (Number(request.headers.get("content-length") ?? MOST + 1) > MOST) return no(413);
   const body: unknown = await request.json().catch(() => null), batch = batchOf(body), back = undoOf(body);
-  if (!batch && !back) return no(400);
+  const lift = releaseOf(body);
+  if ([batch, back, lift].filter(Boolean).length !== 1) return no(400);
 
   // Reading takes only the site's own token, so a first look renews nothing.
   let own = session.token;
@@ -39,10 +40,14 @@ export async function POST(request: Request) {
     files: (number, page) => github(`pulls/${number}/files?per_page=100&page=${page}`, { cache: "no-store" }),
     marks: (sha, page) => github(`commits/${sha}/statuses?per_page=100&page=${page}`, { cache: "no-store" }),
     write: async (method, path, what) => {
-      const r = await fetch(`${REPO}/${path}`, { method, cache: "no-store", headers: { Accept: "application/vnd.github+json", "Content-Type": "application/json", Authorization: `Bearer ${own}` }, body: JSON.stringify(what), signal: AbortSignal.timeout(10_000) }), said = await r.json().catch(() => null) as { html_url?: string } | null;
+      const r = await fetch(`${REPO}/${path}`, { method, cache: "no-store", headers: { Accept: "application/vnd.github+json", "Content-Type": "application/json", Authorization: `Bearer ${own}` }, body: method === "DELETE" ? undefined : JSON.stringify(what), signal: AbortSignal.timeout(10_000) }), said = await r.json().catch(() => null) as { html_url?: string } | null;
       return { ok: r.ok, status: r.status, url: said?.html_url };
     },
   };
+  if (lift) {
+    headers.set("Content-Type", "application/json");
+    return Response.json(await release(lift, tools, async () => await canPush(own, fetch) === true), { headers });
+  }
   // Somebody who closes the page has still submitted, so the work goes on without a reader.
   let work = Promise.resolve();
   const stream = new ReadableStream<Uint8Array>({

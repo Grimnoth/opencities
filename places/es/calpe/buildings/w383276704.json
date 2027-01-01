@@ -1,0 +1,223 @@
+{
+  "id": "w383276704",
+  "name": "Piazza di Spagna",
+  "by": "journeysbyjoke",
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/383276704",
+    "https://www.ign.es/wms-inspire/pnoa-ma"
+  ],
+  "notes": "A simple shape. The outlines and the roof colors follow Spain's official aerial photo (PNOA). The heights are estimates for one floor, and so are the color of the walls and the windows. The name is that of the Italian restaurant in this building, which OpenStreetMap has here as node 3865088984.",
+  "sections": [
+    {
+      "outline": [
+        [
+          38.6527376,
+          0.0684901
+        ],
+        [
+          38.6528109,
+          0.0686942
+        ],
+        [
+          38.6527293,
+          0.0687403
+        ],
+        [
+          38.6526612,
+          0.0685294
+        ]
+      ],
+      "top": 4,
+      "wall": "#efe9dc",
+      "roofColor": "#a8483c",
+      "windows": "separate"
+    },
+    {
+      "outline": [
+        [
+          38.6527585,
+          0.0684441
+        ],
+        [
+          38.652763,
+          0.0684815
+        ],
+        [
+          38.6527376,
+          0.0684901
+        ],
+        [
+          38.6527293,
+          0.0684546
+        ]
+      ],
+      "top": 2.8,
+      "wall": "#efe9dc",
+      "roofColor": "#a8483c",
+      "windows": "none"
+    },
+    {
+      "outline": [
+        [
+          38.6528206,
+          0.0685936
+        ],
+        [
+          38.6528439,
+          0.0686732
+        ],
+        [
+          38.6528124,
+          0.0686923
+        ],
+        [
+          38.6527817,
+          0.0686042
+        ]
+      ],
+      "top": 3.1,
+      "wall": "#efe9dc",
+      "roofColor": "#a9a69d",
+      "windows": "none"
+    },
+    {
+      "outline": [
+        [
+          38.6528633,
+          0.0686252
+        ],
+        [
+          38.6528933,
+          0.068723
+        ],
+        [
+          38.6528783,
+          0.0687585
+        ],
+        [
+          38.6528543,
+          0.0687786
+        ],
+        [
+          38.6528102,
+          0.0688045
+        ],
+        [
+          38.6527443,
+          0.0688361
+        ],
+        [
+          38.6527158,
+          0.0687661
+        ],
+        [
+          38.6528341,
+          0.0687
+        ],
+        [
+          38.6528431,
+          0.0686348
+        ]
+      ],
+      "top": 3,
+      "wall": "#55656b",
+      "roofColor": "#f3f3ef",
+      "windows": "glass"
+    },
+    {
+      "outline": [
+        [
+          38.6528671,
+          0.0686147
+        ],
+        [
+          38.6529,
+          0.068724
+        ],
+        [
+          38.6528835,
+          0.0687642
+        ],
+        [
+          38.6528581,
+          0.0687853
+        ],
+        [
+          38.6528124,
+          0.0688121
+        ],
+        [
+          38.652742,
+          0.0688466
+        ],
+        [
+          38.6527084,
+          0.0687642
+        ],
+        [
+          38.6528296,
+          0.0686942
+        ],
+        [
+          38.6528379,
+          0.068631
+        ]
+      ],
+      "top": 3.35,
+      "wall": "#f3f3ef",
+      "roofColor": "#f3f3ef",
+      "windows": "none",
+      "base": 3
+    },
+    {
+      "outline": [
+        [
+          38.6527585,
+          0.0685591
+        ],
+        [
+          38.6527585,
+          0.0685764
+        ],
+        [
+          38.6527495,
+          0.0685764
+        ],
+        [
+          38.6527495,
+          0.0685591
+        ]
+      ],
+      "top": 4.8,
+      "wall": "#efe9dc",
+      "roofColor": "#8e8a82",
+      "windows": "none",
+      "base": 4
+    },
+    {
+      "outline": [
+        [
+          38.6527862,
+          0.0686914
+        ],
+        [
+          38.6527862,
+          0.0687086
+        ],
+        [
+          38.6527772,
+          0.0687086
+        ],
+        [
+          38.6527772,
+          0.0686914
+        ]
+      ],
+      "top": 4.8,
+      "wall": "#efe9dc",
+      "roofColor": "#8e8a82",
+      "windows": "none",
+      "base": 4
+    }
+  ]
+}

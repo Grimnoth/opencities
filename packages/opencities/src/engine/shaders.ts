@@ -1,4 +1,5 @@
 import { rooms, spill } from "./spill.ts";
+import { concrete } from "./concrete.ts";
 import { mirror } from "./mirror.ts";
 import { PHOTO_ATLAS_GRID, PHOTO_PAD, PHOTO_SIZE } from "./scenery-format.mjs";
 import { dome, horizon } from "./sky.ts";
@@ -29,7 +30,7 @@ export type HomeShares = { /** Iron over the windows. */ bars: number; /** A gat
 export type Homes = HomeShares & { coping: string[]; iron: string[]; doors: string[]; town?: HomeShares & { at: [lat: number, lon: number]; reach: number } };
 /** Streets up close: the paint of the curbs of main streets, grass on the strip between two roadways, lamps with two arms on that strip, and the colors of shop awnings. */
 export type StreetLook = { curb?: string; median?: string; twinLamps?: boolean; awnings?: string[] };
-export type Look = { homes?: Homes; street?: StreetLook; /** Bushes under 3 m are low brown and olive cushions, as on dry Aegean hills. */ scrub?: boolean; front?: { bay: number; inset: number; sill: number; frame: number; brick: number; balconies?: boolean }; walls: string[]; roofs: string[]; ground: string; road: string; green: string; /** The country beyond an inland map's edge. */ wild?: string; /** Colors of pitched tile roofs, where small buildings usually have them. */ tiles?: string[]; /** How many of those small buildings have one, from 0 to 1. Without it, 0.85. The rest are flat. */ pitched?: number; /** Water tanks on flat roofs, and how many roofs have one, from 0 to 1. */ tanks?: { colors: string[]; share: number }; /** With `tiles`, gives low houses single slopes, gables and peaks at their own pitch, in these colors. */ clay?: string[]; /** Pines and firs instead of trees with round crowns. */ conifers?: boolean; /** Country roads: no sidewalks, crossings, street lamps or traffic lights. */ country?: boolean; /** Roads of bare concrete slabs instead of asphalt, with grass right up to them: no sidewalks, crosswalks, lane lines or traffic lights. */ concrete?: boolean; /** From this height in meters, wall colors fade toward stone and concrete, because towers are rarely brick. Without it, 40. */ brickTo?: number; /** How common glass fronts are, where 1 is typical and 0.5 is half as many. */ glass?: number; /** How much of the aerial photo shows on streets and roofs, where 1 is all of it. In narrow streets a photo mostly shows leaning buildings. Parks always show it. */ photo?: number; /** On a hilly map, streets and parks within this many meters of the center are painted in a second, sharper picture. It takes 22 MB of graphics memory. */ close?: number; /** Above this many meters over the map's zero, the ground shows all of the photo. For a mountain beside a town whose photo is from a satellite, too coarse for its streets. */ open?: number; /** The color of bare cliffs in high mountains, where snow in the photo stays white on them. Without it, cliffs are pale granite. */ rock?: string; /** What the bare rock is, so it is drawn with the right marks. Without it, cliffs look like old weathered granite. The color still comes from `rock`. */ stone?: Stone; /** How far the air is clear in a park, or in a city in the mountains, in meters, where 11,000 is typical. Thin mountain air is clearer. */ clear?: number; /** The far edge of the country around a park fades into the sky, for a map seen from high up in clear air. */ fades?: boolean };
+export type Look = { homes?: Homes; street?: StreetLook; /** Bushes under 3 m are low brown and olive cushions, as on dry Aegean hills. */ scrub?: boolean; front?: { bay: number; inset: number; sill: number; frame: number; brick: number; balconies?: boolean }; walls: string[]; roofs: string[]; ground: string; road: string; green: string; /** The country beyond an inland map's edge. */ wild?: string; /** The color of rivers, lakes and the sea, for brown or green water. Without it, they are blue, with the waves of the sea. */ water?: string; /** Colors of pitched tile roofs, where small buildings usually have them. */ tiles?: string[]; /** How many of those small buildings have one, from 0 to 1. Without it, 0.85. The rest are flat. */ pitched?: number; /** Water tanks on flat roofs, and how many roofs have one, from 0 to 1. */ tanks?: { colors: string[]; share: number }; /** With `tiles`, gives low houses single slopes, gables and peaks at their own pitch, in these colors. */ clay?: string[]; /** Pines and firs instead of trees with round crowns. */ conifers?: boolean; /** Country roads: no sidewalks, crossings, street lamps or traffic lights. */ country?: boolean; /** Roads of bare concrete slabs instead of asphalt, with grass right up to them: no sidewalks, crosswalks, lane lines or traffic lights. */ concrete?: boolean; /** From this height in meters, wall colors fade toward stone and concrete, because towers are rarely brick. Without it, 40. */ brickTo?: number; /** How common glass fronts are, where 1 is typical and 0.5 is half as many. */ glass?: number; /** How much of the aerial photo shows on streets and roofs, where 1 is all of it. In narrow streets a photo mostly shows leaning buildings. Parks always show it. */ photo?: number; /** On a hilly map, streets and parks within this many meters of the center are painted in a second, sharper picture. It takes 22 MB of graphics memory. */ close?: number; /** Above this many meters over the map's zero, the ground shows all of the photo. For a mountain beside a town whose photo is from a satellite, too coarse for its streets. */ open?: number; /** The color of bare cliffs in high mountains, where snow in the photo stays white on them. Without it, cliffs are pale granite. */ rock?: string; /** What the bare rock is, so it is drawn with the right marks. Without it, cliffs look like old weathered granite. The color still comes from `rock`. */ stone?: Stone; /** How far the air is clear in a park, or in a city in the mountains, in meters, where 11,000 is typical. Thin mountain air is clearer. */ clear?: number; /** The far edge of the country around a park fades into the sky, for a map seen from high up in clear air. */ fades?: boolean };
 
 /** The time of day. See light.ts. */
 const day = /* glsl */ `
@@ -181,7 +182,7 @@ export const BEHIND = 0.001;
 export const APART = 0.0004;
 export const buildingVertex = /* glsl */ `
   attribute vec2 aWall; // window bays along the wall, meters up (up is -1 on roofs)
-  attribute vec4 aTurn; attribute vec2 aLow; // which way it faces, with what is known (0 to 3) and the facade in one number, then seed and height in meters
+  attribute vec4 aTurn; attribute vec2 aLow; // normal, knowledge and use packed with facade, then seed and height
   #ifdef PAINT
   attribute vec4 aPaint; flat varying vec3 vPaint; // its real color, or below 0 when nobody recorded one, which the fourth number of aPaint says
   #ifdef SURFACES
@@ -236,8 +237,7 @@ export const buildingFragment = /* glsl */ `
   varying vec2 vWall; flat varying vec4 vBuild; varying vec3 vNormal2; varying vec3 vPos; varying float vDist;
   uniform float uBrick; uniform vec4 uFront; // inset, sill, frame contrast, brick threshold
   #ifdef SURFACES
-  uniform sampler2D uSurfaces;
-  uniform bool uSurfacesReady;
+  ${concrete}
   // Project onto the face in meters, not window bays. The second axis runs up the roof slope.
   vec2 surface(vec3 n, bool roof, float tall, vec3 paint, vec3 dx, vec3 dy, vec3 eye, float sun) {
     bool tiles = roof && abs(n.y) < 0.99;
@@ -286,10 +286,111 @@ export const buildingFragment = /* glsl */ `
     return ((floor(p.y)-floor(p.x))*vec2(split,end-split)+vec2(lo.y-lo.x,hi.y-hi.x))/w;
   }
   float band(float x, float a, float b, float w) { w = max(w, 0.001); return (upTo(x + w * 0.5, a, b) - upTo(x - w * 0.5, a, b)) / w; }
+  #ifdef ROOMS
+  /** Where the view enters a box, or far away when it misses. top is 1 when it enters from above. */
+  float enterBox(vec3 o, vec3 d, vec3 lo, vec3 hi, out float top) {
+    vec3 t0 = (lo - o) / d, t1 = (hi - o) / d, tn = min(t0, t1), tf = max(t0, t1);
+    float a = max(max(tn.x, tn.y), tn.z), b = min(min(tf.x, tf.y), tf.z);
+    top = step(max(tn.x, tn.z), tn.y);
+    return a <= b && a > 0.0 ? a : 1e9;
+  }
+  /**
+   * A made-up room behind a window, found by following the view into a box: its far wall, its sides, floor and ceiling, and one piece of furniture. Nobody knows what is in a real room, so all of it is made up, and a home shows little more than curtains, a sofa and a lamp.
+   * p is where the view meets the glass and d its direction, in meters across, up and into the room. size is the room's width, height and depth, and opening the window's sides as shares of its width.
+   * use is 1 an office, 2 a home and 3 a hotel room, and 4 more is the lobby on the ground floor of each. r picks among rooms.
+   * Gives the room's color, and in light how bright it is by day, and how bright with its lamps on.
+   */
+  vec3 roomAt(vec2 p, vec3 d, vec3 size, vec2 opening, float use, float r, out vec2 light) {
+    bool lobby = use > 4.5;
+    float kind = lobby ? use - 4.0 : use;
+    bool office = kind < 1.5, home = kind > 1.5 && kind < 2.5, hotel = kind > 2.5;
+    // Curtains, drawn to the sides or right across, in homes and hotel rooms.
+    if (!lobby && !office) {
+      float u = p.x / size.x, wide = opening.y - opening.x, drawn = home ? mix(0.1, 0.3, fract(r * 9.7)) : 0.16;
+      bool across = home && fract(r * 13.1) > 0.6;
+      if (across || u < opening.x + drawn * wide || u > opening.y - drawn * wide) {
+        vec3 cloth = home ? mix(vec3(0.86, 0.81, 0.71), vec3(0.62, 0.58, 0.64), fract(r * 4.7)) : vec3(0.84, 0.80, 0.72);
+        // Cloth catches less daylight than the glass in front of it suggests, and glows softly when the lamp behind it is on.
+        light = vec2(0.36, across ? 0.7 : 0.35);
+        return cloth * (0.95 + 0.05 * sin(p.x * 23.0));
+      }
+    }
+    vec3 o = vec3(p, 0.0);
+    d = vec3(abs(d.x) < 1e-4 ? 1e-4 : d.x, abs(d.y) < 1e-4 ? 1e-4 : d.y, max(d.z, 0.05));
+    float tx = (d.x > 0.0 ? size.x - o.x : o.x) / abs(d.x), ty = (d.y > 0.0 ? size.y - o.y : o.y) / abs(d.y), tz = size.z / d.z;
+    float t = min(min(tx, ty), tz);
+    vec3 q = o + d * t;
+    bool back = tz <= t, side = !back && tx <= t, below = !back && !side && d.y < 0.0, over = !back && !side && !below;
+    vec3 wall = lobby ? (hotel ? vec3(0.78, 0.68, 0.55) : vec3(0.74, 0.71, 0.65)) : office ? mix(vec3(0.80, 0.80, 0.78), vec3(0.63, 0.68, 0.71), step(0.72, r)) : home ? mix(vec3(0.86, 0.80, 0.69), vec3(0.76, 0.80, 0.77), fract(r * 7.0)) : vec3(0.80, 0.74, 0.64);
+    vec3 ground = lobby ? vec3(0.60, 0.58, 0.54) : office ? vec3(0.30, 0.32, 0.35) : home ? vec3(0.47, 0.33, 0.21) : vec3(0.42, 0.27, 0.22);
+    vec3 c = back ? wall * 0.94 : side ? wall : below ? ground : vec3(0.88, 0.87, 0.85);
+    float glow = 0.75;
+    // Ceiling panels in offices and lobbies, and stone tiles on a lobby's floor.
+    if (over && (office || lobby)) {
+      vec2 g = fract(q.xz / vec2(2.4, 1.8));
+      float panel = step(0.3, g.x) * step(g.x, 0.7) * step(0.35, g.y) * step(g.y, 0.65);
+      c = mix(c, vec3(0.96), panel);
+      glow += (hotel ? 1.5 : 3.0) * panel;
+    }
+    if (below && lobby) c *= 0.93 + 0.07 * mod(floor(q.x / 1.2) + floor(q.z / 1.2), 2.0);
+    // A warm lamp in homes and hotel rooms, and its light on what is around it.
+    if (home || hotel) {
+      vec3 lamp = home ? vec3(mix(0.5, size.x - 0.5, fract(r * 3.1)), 1.4, size.z - 0.05) : vec3(size.x * 0.12, 1.0, size.z - 0.05);
+      vec3 off = q - lamp;
+      glow += 1.8 * exp(-dot(off, off) * 1.4);
+    }
+    // What hangs on the far wall: a door in some offices, a picture in homes, a headboard in hotel rooms, letterboxes in the lobby of a block of flats.
+    if (back && !lobby) {
+      if (office && r > 0.5 && q.x > 0.3 && q.x < 1.2 && q.y < 2.1) c = vec3(0.46, 0.37, 0.28);
+      if (home && abs(q.x - size.x * 0.5) < 0.5 && abs(q.y - 1.5) < 0.32) c = mix(c, mix(vec3(0.55, 0.62, 0.70), vec3(0.78, 0.62, 0.45), fract(r * 2.3)), 0.6);
+      if (hotel && abs(q.x - size.x * 0.5) < size.x * 0.32 && q.y < 1.3) c = vec3(0.36, 0.26, 0.19);
+    }
+    if (back && lobby && home && q.y > 0.8 && q.y < 1.8 && abs(q.x - size.x * 0.5) < size.x * 0.3) c = vec3(0.55, 0.55, 0.52) * (0.85 + 0.15 * step(0.08, fract(q.x / 0.35)) * step(0.1, fract(q.y / 0.25)));
+    float shade = mix(0.55, 0.22, q.z / size.z);
+    float edge = back ? min(min(q.x, size.x - q.x), min(q.y, size.y - q.y)) : side ? min(min(q.y, size.y - q.y), size.z - q.z) : min(min(q.x, size.x - q.x), size.z - q.z);
+    shade *= 0.75 + 0.25 * smoothstep(0.0, 0.5, edge);
+    // One piece of furniture: desks with a screen, a sofa, a bed, or a reception desk.
+    float hit = t, top = 0.0, up = 0.0, h;
+    vec3 thing = c;
+    float thingGlow = glow;
+    if (office && !lobby && r > 0.2) {
+      h = enterBox(o, d, vec3(0.3, 0.0, 1.2), vec3(size.x - 0.3, 0.74, 2.0), top);
+      if (h < hit) { hit = h; up = top; thing = mix(vec3(0.33), vec3(0.62, 0.58, 0.52), top); thingGlow = 0.75; }
+      h = enterBox(o, d, vec3(size.x * 0.5 - 0.28, 0.76, 1.5), vec3(size.x * 0.5 + 0.28, 1.12, 1.56), top);
+      if (h < hit) { hit = h; up = 1.0; thing = vec3(0.08, 0.10, 0.13); thingGlow = 6.0; }
+    } else if (home && !lobby && size.x > 2.2) {
+      vec3 fabric = mix(vec3(0.42, 0.45, 0.50), vec3(0.56, 0.42, 0.33), fract(r * 5.3));
+      h = enterBox(o, d, vec3(0.5, 0.0, size.z - 0.95), vec3(size.x - 0.5, 0.45, size.z - 0.1), top);
+      if (h < hit) { hit = h; up = top; thing = fabric; thingGlow = glow; }
+      h = enterBox(o, d, vec3(0.5, 0.0, size.z - 0.35), vec3(size.x - 0.5, 0.88, size.z - 0.1), top);
+      if (h < hit) { hit = h; up = top; thing = fabric * 0.9; thingGlow = glow; }
+    } else if (hotel && !lobby) {
+      h = enterBox(o, d, vec3(size.x * 0.18, 0.0, size.z - 2.1), vec3(size.x * 0.82, 0.55, size.z - 0.05), top);
+      if (h < hit) { hit = h; up = top; thing = mix(vec3(0.58, 0.50, 0.44), vec3(0.88, 0.87, 0.84), top); thingGlow = glow; }
+    } else if (lobby && !home) {
+      // The same reception desk as a hotel's shop front in explore/rooms.ts: stone, a wooden top, and a line of light under it.
+      h = enterBox(o, d, vec3(size.x * 0.25, 0.0, size.z - 3.0), vec3(size.x * 0.75, 1.12, size.z - 2.3), top);
+      if (h < hit) {
+        float y = o.y + d.y * h;
+        hit = h; up = top; thingGlow = 0.9;
+        thing = top > 0.5 || y > 1.05 ? vec3(0.46, 0.33, 0.22) : y > 0.99 ? vec3(1.0, 0.72, 0.4) : (fract(r * 3.7) < 0.5 ? vec3(0.52, 0.47, 0.40) : vec3(0.12, 0.105, 0.10)) * (0.6 + 0.4 * y);
+        if (top < 0.5 && y > 0.99 && y <= 1.05) thingGlow = 4.0;
+      }
+    }
+    if (hit < t) {
+      q = o + d * hit;
+      light = vec2(mix(0.55, 0.22, q.z / size.z) * (up > 0.5 ? 1.0 : 0.72), thingGlow);
+      return thing;
+    }
+    light = vec2(shade, glow);
+    return c;
+  }
+  #endif
   // Soft uneven patches, one to a unit.
   float mottle(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(hash(vec3(i, 1.0)), hash(vec3(i + vec2(1.0, 0.0), 1.0)), f.x), mix(hash(vec3(i + vec2(0.0, 1.0), 1.0)), hash(vec3(i + 1.0, 1.0)), f.x), f.y); }
   void main() {
-    float seed = vBuild.x, kind = vBuild.y, facade = vBuild.z, tall = vBuild.w;
+    // How much is known and what the building is used for share a number, four apart. See buildingGeometry.
+    float seed = vBuild.x, use = floor(vBuild.y / 4.0 + 0.01), kind = vBuild.y - 4.0 * use, facade = vBuild.z, tall = vBuild.w;
     vec3 n = normalize(vNormal2), eye = normalize(cameraPosition - vPos);
     bool roof = vWall.y < 0.0;
     // The back of a parapet, seen across the roof.
@@ -320,6 +421,9 @@ export const buildingFragment = /* glsl */ `
 
     vec3 glass = vec3(0.0);
     float pane = 0.0, lamp = 0.0, gloss = 0.0;
+    // The light of the rooms behind the windows, and how much it takes the place of the plain lit window.
+    vec3 roomGlow = vec3(0.0);
+    float roomy = 0.0;
     vec3 seen = vec3(0.0);
     #ifdef SURFACES
     // Kind 3 includes contributed sections in the same mesh as ordinary buildings.
@@ -333,6 +437,7 @@ export const buildingFragment = /* glsl */ `
     }
     if (!roof) paint *= grain;
     #endif
+    float wallHeight = vWall.y;
     if (roof) {
       float pictured = 0.0;
       #ifdef PHOTO
@@ -413,10 +518,22 @@ export const buildingFragment = /* glsl */ `
         float cover = 0.86 * (1.0 - 0.7 * max(worn, 0.8 * ruts)) * smoothstep(0.3, 0.95, n.y);
         paint = mix(paint, mix(paint * 0.62, vec3(0.90, 0.92, 0.95), cover), frostAt(vPos.y));
       } else paint = mix(paint, vec3(1.14, 1.13, 1.12), frostAt(vPos.y) * 0.92);
-    } else if (inner) paint *= 0.9;
-    else if (facade > 3.5) {
+    } else if (facade > 3.5 || inner) {
       float w = fwidth(vWall.y / 0.6);
-      if (facade < 4.5) paint *= 1.0 - 0.3 * band(vWall.y / 0.6, 0.0, 0.45, w);
+      // Only a generated deck has use 5 (suspended) or 6 (grounded).
+      if (use > 4.5) {
+        #ifdef SURFACES
+        if (uSurfacesReady && vDist < CAST_END) {
+          vec3 span = abs(dx) + abs(dy);
+          vec2 p = onFace(vPos, vNormal2);
+          paint = castFace(paint, p, p, max(span.x, max(span.y, span.z)), castWeight(vDist),
+                           use > 5.5 ? vWall.y - 20.0 : 10.0, vWall.x, vNormal2.y < -0.5);
+        }
+        #endif
+        wallHeight = tall;
+      }
+      if (inner) paint *= 0.9;
+      else if (facade < 4.5) paint *= 1.0 - 0.3 * band(vWall.y / 0.6, 0.0, 0.45, w);
       else if (tall < 0.0) {
         // A lime-washed cube, see parts.ts. Few and small openings, a door in some of the lowest rooms, and often a base of dark lava stone where the ground falls away.
         float ground = mod(-tall, 1000.0) * 0.1, high = floor(-tall / 1000.0) * 0.1, up = vWall.y - ground, floors = max(1.0, floor(high / 3.0 + 0.5)), storey = high / floors;
@@ -445,6 +562,19 @@ export const buildingFragment = /* glsl */ `
       vec2 at = vec2(vWall.x, (vWall.y - base) / span * floors);
       vec2 px = fwidth(at);
       float near = 1.0 - smoothstep(0.35, 0.9, max(px.x, px.y));
+      #ifdef ROOMS
+      // Rooms behind the windows, only up close, where a window is many pixels wide. Landmarks and contributed buildings keep their own look.
+      float roomFar = (1.0 - smoothstep(110.0, 170.0, vDist)) * (1.0 - smoothstep(0.05, 0.12, max(px.x, px.y))) * step(kind, 2.5);
+      // Where the map doesn't say, towers and glass fronts are mostly offices, and smaller buildings with separate windows mostly homes.
+      float useHere = use;
+      if (useHere < 0.5) { float roll = hash(vec3(seed, 6.1, 3.7)); useHere = facade > 0.5 || tall > 40.0 ? (roll < 0.86 ? 1.0 : roll < 0.95 ? 3.0 : 2.0) : (roll < 0.72 ? 2.0 : roll < 0.9 ? 1.0 : 3.0); }
+      if (useHere > 3.5) roomFar = 0.0;
+      // How wide a bay is in meters, and the view in the room's own directions: across in the way the bays count, up, and in.
+      vec3 side = normalize(vec3(-n.z, 0.0, n.x));
+      vec2 ga = vec2(dFdx(dot(vPos, side)), dFdy(dot(vPos, side))), gw = vec2(dFdx(vWall.x), dFdy(vWall.x));
+      float bayM = clamp(length(ga) / max(length(gw), 1e-5), 1.0, 9.0);
+      vec3 view = vec3(dot(-eye, side) * (dot(ga, gw) < 0.0 ? -1.0 : 1.0), -eye.y, dot(eye, n));
+      #endif
       vec4 hole = facade < 0.5 ? vec4(0.27, 0.73, 0.28, 0.80) : facade < 1.5 ? vec4(0.035, 0.965, 0.0, 1.0) : facade < 2.5 ? vec4(0.02, 0.98, 0.36, 0.86) : vec4(0.2, 0.8, 0.0, 1.0);
       float body = smoothstep(-0.02, 0.02, at.y) * (1.0 - smoothstep(floors - 0.02, floors + 0.02, at.y));
       // The style's own wall colors come first, so the depth around each window takes them too.
@@ -495,6 +625,19 @@ export const buildingFragment = /* glsl */ `
       if (facade > 2.5) glass = mix(glass, paint * 0.62, band(at.y, 0.0, 0.32, px.y));
       // Blinds drawn in some windows, and a lamp on in a few.
       vec2 within = fract(at);
+      #ifdef ROOMS
+      if (roomFar > 0.0 && pane > 0.001) {
+        // An office spans a few bays, so its floor looks open.
+        float group = useHere < 1.5 ? (front ? 4.0 : 2.0) : 1.0, r = hash(vec3(floor(at.x / group), cell.y, seed + 9.0)), floorM = span / floors;
+        vec2 lit2;
+        vec3 room = roomAt(vec2(fract(at.x / group) * group * bayM, within.y * floorM), view, vec3(group * bayM, floorM, useHere < 1.5 ? 7.0 + 3.0 * fract(r * 5.0) : useHere < 2.5 ? 4.5 : 5.5), group > 1.5 ? vec2(0.0, 1.0) : hole.xy, useHere, r, lit2);
+        glass = mix(glass, room * lit2.x, roomFar);
+        gloss *= 1.0 - 0.25 * roomFar;
+        roomy = roomFar;
+        // The same rooms are lit as without them, so the light on the street still lies under a lit window.
+        if (uNight > 0.0) roomGlow = room * lit2.y * litRoom(cell, seed, busyOf(seed));
+      }
+      #endif
       if (hash(vec3(cell.yx, seed + 6.0)) > 0.72) glass = mix(glass, vec3(0.70, 0.68, 0.63), near * (facade > 0.5 && facade < 1.5 ? 0.2 : 0.45) * smoothstep(0.5, 0.54, within.y));
       if (hash(vec3(cell.yx, seed + 3.0)) > 0.982) glass = mix(glass, vec3(0.93, 0.80, 0.60), near * 0.6);
       // After dark, some buildings are busier than others, and some floors are empty. Further away, windows join into larger patches, so a tower always sparkles instead of blurring.
@@ -607,6 +750,17 @@ export const buildingFragment = /* glsl */ `
         glass = mix(vec3(0.17, 0.20, 0.23), vec3(0.80, 0.66, 0.46), 0.42 * hash(vec3(floor(vWall.x * 0.5), seed, 2.0)) * near);
         // Where the hours of real shops are known, this made-up light steps back, so the open ones stand out.
         lamp = litShop(vWall.x, seed) * (1.0 - 0.6 * uHours);
+        #ifdef ROOMS
+        roomy = 0.0;
+        if (roomFar > 0.0) {
+          float r = hash(vec3(floor(vWall.x * 0.5), seed, 4.4));
+          vec2 lit2;
+          vec3 room = roomAt(vec2(fract(vWall.x * 0.5) * 2.0 * bayM, vWall.y), view, vec3(2.0 * bayM, base, 9.0), vec2(0.06, 0.94), 4.0 + useHere, r, lit2);
+          glass = mix(glass, room * lit2.x, roomFar);
+          roomy = roomFar;
+          roomGlow = room * lit2.y * lamp;
+        }
+        #endif
       }
       // A cap along the top, with its shadow just below.
       float w = fwidth(vWall.y), cap = smoothstep(tall - top - w, tall - top + w, vWall.y);
@@ -627,10 +781,10 @@ export const buildingFragment = /* glsl */ `
     #endif
     // Ceiling lights are brighter than the floor beneath them.
     lamp *= 0.72 + 0.4 * smoothstep(0.0, 1.0, fract(max(vWall.y, 0.0) / 3.5));
-    vec3 lamps = lampColor(seed) * lamp * pane * uNight;
+    vec3 lamps = lampColor(seed) * mix(vec3(lamp), roomGlow, roomy) * pane * uNight;
     // Walls darken near the street, where less sky reaches them.
     #ifdef HILLS
-    float over = roof || (facade > 3.5 && facade < 4.5) ? tall : vWall.y;
+    float over = roof || (facade > 3.5 && facade < 4.5) ? tall : wallHeight;
     #else
     float over = vPos.y;
     #endif
@@ -667,7 +821,7 @@ export const flatVertex = /* glsl */ `
 `;
 
 // Water, seen from anywhere: ripples up close, the sky on them, and the sun's glints. The sea and the rivers painted on the ground share this, so they match.
-// Comes after `fog`, which has the light, the air and the drawn sky, and needs uSky, uStorm and uTime. FEW_WAVES is for phones.
+// Comes after `fog`, which has the light, the air and the drawn sky, and needs uSky, uStorm and uTime. FEW_WAVES is for phones, and RIVER for water that only ripples.
 export const water = /* glsl */ `
   /** How far away the last of the waves are gone, in meters. */
   const float STILL = 2600.0;
@@ -695,6 +849,10 @@ export const water = /* glsl */ `
       #ifndef FEW_WAVES
       tip += lean(p, vec2(-0.62, 0.78), 12.3, 0.018, px);
       #endif
+      // A river has hardly any long waves in rows.
+      #ifdef RIVER
+      tip *= 0.3;
+      #endif
       if (px < 0.24 * 3.3) {
         #ifndef FEW_WAVES
         p += 1.2 * vec2(eddy(at.xz / 3.7 + 9.0), eddy(at.xz / 3.7 + 70.0));
@@ -703,14 +861,19 @@ export const water = /* glsl */ `
         tip += lean(p, vec2(0.45, 0.89), 3.3, 0.046, px) + lean(p, vec2(0.66, -0.75), 0.9, 0.050, px);
       }
       tip *= mix(0.35, 1.5, smoothstep(0.25, 0.75, wind));
-      // Under rain clouds no glints hide where the waves cross, and they read as a crosshatch. So they calm down there, and small uneven ripples without any direction take their place.
-      if (uStorm > 0.01) {
+      // Under rain clouds no glints hide where the waves cross, and they read as a crosshatch. So they calm down there, and small uneven ripples without any direction take their place. A river has some of those on any day.
+      #ifdef RIVER
+      float calm = max(uStorm, 0.5);
+      #else
+      float calm = uStorm;
+      #endif
+      if (calm > 0.01) {
         vec2 q = mat2(0.8, 0.6, -0.6, 0.8) * at.xz;
         vec2 dimple = 0.10 * (vec2(eddy(q / 2.9 + uTime * 0.21), eddy(q / 2.9 + 60.0 - uTime * 0.17)) - 0.5) * (1.0 - smoothstep(0.12, 0.4, px / 2.9));
         #ifndef FEW_WAVES
         dimple += 0.10 * (vec2(eddy(at.xz / 1.1 + 20.0 - uTime * 0.5), eddy(at.xz / 1.1 + 80.0 + uTime * 0.6)) - 0.5) * (1.0 - smoothstep(0.12, 0.4, px / 1.1));
         #endif
-        tip = mix(tip, 0.22 * tip + dimple, uStorm);
+        tip = mix(tip, 0.22 * tip + dimple, calm);
       }
     }
     vec3 n = normalize(vec3(-tip.x, 1.0, -tip.y)), r = reflect(-eye, n);

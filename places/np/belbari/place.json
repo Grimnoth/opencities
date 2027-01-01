@@ -1,0 +1,138 @@
+{
+  "id": "np/belbari",
+  "name": "Belbari",
+  "region": "Koshi Province",
+  "country": "Nepal",
+  "names": {
+    "hi": {
+      "name": "बेलबारी नगरपालिका",
+      "region": "कोशी प्रदेश"
+    },
+    "ne": {
+      "name": "बेलबारी नगरपालिका",
+      "region": "कोशी प्रदेश"
+    }
+  },
+  "kind": "city",
+  "center": [
+    26.64,
+    87.452
+  ],
+  "reach": 4000,
+  "population": null,
+  "populationSource": null,
+  "qualifies": "Belbari is a city, a town or a village.",
+  "osm": "relation/10433480",
+  "wikidata": null,
+  "style": "nepal",
+  "maintainers": [
+    "meravi"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 16632,
+    "drawn": 16632,
+    "recorded": 0,
+    "floors": 0,
+    "guessed": 16632,
+    "sections": 1,
+    "bridges": 6,
+    "trees": 45746,
+    "mappedTrees": 10
+  },
+  "relief": 68,
+  "built": "2027-01-01",
+  "added": "2027-01-01",
+  "view": {
+    "at": [
+      26.6535,
+      87.4512
+    ],
+    "facing": 35,
+    "distance": 700,
+    "rise": 0.35
+  },
+  "landmarks": [
+    {
+      "id": "w316776317",
+      "name": "Laxmimarga Sports Stadium",
+      "shape": [
+        {
+          "ends": [
+            [
+              26.65608,
+              87.45196
+            ],
+            [
+              26.6562,
+              87.45196
+            ]
+          ],
+          "width": 14,
+          "low": 46,
+          "high": 56
+        }
+      ]
+    },
+    {
+      "id": "w520214148",
+      "name": "Ram Janaki Mandir"
+    },
+    {
+      "id": "w521757697",
+      "name": "Laxmimarga-Dangihat Hospital"
+    },
+    {
+      "id": "n9802044228",
+      "name": "Durga Mandir",
+      "shape": [
+        {
+          "ends": [
+            [
+              26.65631,
+              87.46639
+            ],
+            [
+              26.65643,
+              87.46639
+            ]
+          ],
+          "width": 14,
+          "low": 47,
+          "high": 57
+        }
+      ]
+    },
+    {
+      "id": "w522237187",
+      "name": "Mount Everest English Boarding School"
+    }
+  ],
+  "private": [
+    "w524679934",
+    "w524680005",
+    "w524680040",
+    "w524680114",
+    "w524680366"
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "World Bank Climate Change Knowledge Portal, ERA5 0.25 degree (contains modified Copernicus Climate Change Service information)",
+      "license": "CC BY 4.0",
+      "url": "https://datacatalog.worldbank.org/search/dataset/0065626/climate-change-knowledge-portal-observed-climate-data-era5-0-25-degree",
+      "used": "Average rain and warmth, for how wild grass looks"
+    }
+  ]
+}

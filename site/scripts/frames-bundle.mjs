@@ -5,7 +5,7 @@
 import { appendFileSync, existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { decide, EVERYWHERE, seenIn, words } from "./speed-plan.mjs";
+import { decide, EVERYWHERE, place, seenIn, words } from "./speed-plan.mjs";
 
 /** What goes into the viewer or the prepared files of every place, besides the drawing code. */
 const VIEWER = [
@@ -27,7 +27,7 @@ const MOST = 8, SIZE = 2;
 /** The places to count, in groups of one job each: where the change can be seen, and the changed places, or some from all over the list when there are many. */
 export function plan(changed, root) {
   // Names come from the pull request and reach a shell, so only plain ones pass.
-  const known = (id) => id && existsSync(join(root, "places", id, "place.json"));
+  const known = (id) => place(id) && existsSync(join(root, "places", id, "place.json"));
   const always = [...new Set([...seenIn(changed).places, ...(changed.some((file) => VIEWER.some((path) => path.test(file))) ? EVERYWHERE : [])])].filter(known);
   const every = [...new Set(changed.map((file) => /^places\/([a-z0-9-]+\/[a-z0-9-]+)\//.exec(file)?.[1]).filter(known))].filter((id) => !always.includes(id));
   const room = Math.min(MOST - always.length, every.length), all = [...always, ...Array.from({ length: room }, (_, i) => every[Math.floor((i * every.length) / room)])], count = [];
@@ -54,15 +54,20 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     console.log(`count=${JSON.stringify(plan(changed(), root).count)}`);
   } else if (command === "decide" && args[0]) {
     // A job that failed left no file, and then its places are named as missing.
-    const counted = !existsSync(args[0]) ? [] : readdirSync(args[0], { recursive: true }).filter((f) => f.endsWith(".json")).flatMap((f) => JSON.parse(readFileSync(join(args[0], f), "utf8")).results);
-    const files = changed(), asked = JSON.parse(env.COUNT || "[]").flatMap((group) => group.split(" ")), answer = decide(files, counted, asked), text = words(answer, counted);
+    const asked = JSON.parse(env.COUNT).flatMap((group) => group.split(" "));
+    if (!asked.every(place) || new Set(asked).size !== asked.length) throw Error("Invalid or repeated place in the plan");
+    const rows = !existsSync(args[0]) ? [] : readdirSync(args[0], { recursive: true }).filter((f) => f.endsWith(".json")).flatMap((f) => JSON.parse(readFileSync(join(args[0], f), "utf8")).results);
+    const counted = rows.filter((row) => {
+      if (!place(row?.place) || !["a", "b"].includes(row.side)) throw Error("Invalid place or side in the counts");
+      return asked.includes(row.place);
+    });
+    if (new Set(counted.map((r) => `${r.place}:${r.side}`)).size !== counted.length) throw Error("Repeated count for one place and side");
+    const answer = decide(changed(), counted, asked), text = words(answer, counted);
     console.log(text);
     if (env.GITHUB_STEP_SUMMARY) appendFileSync(env.GITHUB_STEP_SUMMARY, text);
     // For the job that packs both versions for the Mac mini. A place that couldn't be counted couldn't be packed either.
     const time = answer.places.filter((id) => counted.some((r) => r.place === id && r.side === "b"));
     if (env.GITHUB_OUTPUT && time.length) appendFileSync(env.GITHUB_OUTPUT, `time=${JSON.stringify({ places: time, walk: answer.walk, night: answer.night })}\n`);
-    const [title] = text.split("\n");
-    console.log(`::notice title=Speed test::${title.replace(/^#+ /, "")}`);
   } else if (command === "scope") {
     scope(root);
   } else throw new Error("Use plan, decide or scope");

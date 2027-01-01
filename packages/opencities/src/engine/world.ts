@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { airfield, type Airfield } from "./airfield.ts";
 import { siteModel } from "../builder/site-model.mjs";
 import { modelGeometry } from "./models.ts";
 import { buildingGeometry, flatGeometry, roadGeometry, type SceneData } from "./build.ts";
@@ -23,7 +24,7 @@ import { ACROSS, boxOf, CELLS, FULL, keyOf, PAD, SIMPLE, UNITS } from "./world-f
 
 /** The name of a tile's file, the name of its photo, and about how much memory it takes. */
 type Entry = [name: string, photo: string, bytes: number];
-type Flat = { land: number[][]; green: number[][]; water: number[][]; islands: number[][]; piers: number[][]; /** Left out where there is no beach. */ sand?: number[][]; roads: number[][]; stadiums: number[][] };
+type Flat = { land: number[][]; green: number[][]; water: number[][]; islands: number[][]; piers: number[][]; /** Left out where there is no beach. */ sand?: number[][]; roads: number[][]; stadiums: number[][]; airfield?: Airfield };
 type Town = { style: string; b: [number, string | 0, number, ...number[]][]; p: Part[]; t: Part[]; s: number[][]; sites?: [string, ...number[]][]; k: Record<string, number> };
 type Tile = Flat & { h: number[]; look: string; towns?: Town[]; decks?: [number, string, number, ...number[]][]; around?: [number, string, number, ...number[]][]; posts?: number[][]; trees?: string; blocks?: Record<string, Record<string, Town["b"]>>; kids?: Record<string, Entry> };
 export type Node = { key: string; zoom: number; x: number; y: number; entry: Entry; /** In the scene's meters. */ box: THREE.Box3 };
@@ -51,6 +52,15 @@ export function groundIn(up: Float32Array, x0: number, z0: number, wide: number,
     const i = Math.floor(c), j = Math.floor(r), u = c - i, v = r - j, at = j * SIDE + i, [a, b, d, e] = [up[at], up[at + 1], up[at + SIDE], up[at + SIDE + 1]];
     return u + v <= 1 ? a + (b - a) * u + (d - a) * v : e + (d - e) * (1 - u) + (b - e) * (1 - v);
   };
+}
+
+/** Airport paint sits above the photo. Its coordinates are tile steps from the southwest corner. */
+export function tileAirfield(layers: Airfield, [x0, z0, wide, deep]: number[], ground: Ground, uniforms: Record<string, THREE.IUniform>) {
+  const sx = wide / UNITS, sz = deep / UNITS, south = z0 + deep;
+  const mesh = airfield(layers, (x, z) => ground(x0 + x * sx, south + z * sz), uniforms);
+  mesh.scale.set(sx, 1, sz);
+  mesh.position.set(x0, 0, south);
+  return mesh;
 }
 
 /** Part of a tile's ground, with a short wall down from its edges that hides the gap where a finer tile meets a coarser one. */
@@ -161,6 +171,11 @@ export function mountWorld(el: HTMLElement, { base = "/world", camera: start, on
 
     if (full) {
       floor([0, 0, CELLS, CELLS], group);
+      if (tile.airfield) {
+        const mesh = tileAirfield(tile.airfield, span, ground, shared);
+        materials.push(mesh.material);
+        group.add(mesh);
+      }
       for (const t of tile.towns ?? []) {
         const known = (id: string | 0) => t.k[id] ?? 0, l = tileLook(t.style);
         for (let i = 0; i < t.b.length || (!i && t.s.length); i += 250) { const some = t.b.slice(i, i + 250); job(() => stand(buildingGeometry({ buildings: some.map((r) => row(r, 3).slice(1) as SceneData["buildings"][number]), stadiums: (i ? [] : t.s.map((r) => row(r, 1))) as SceneData["stadiums"] }, ground, known, l, some.map((r) => r[0]), true), t.style, false, group)); }

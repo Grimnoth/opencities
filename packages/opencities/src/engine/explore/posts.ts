@@ -372,6 +372,7 @@ export function postsOf(scene: THREE.Scene, roads: Roads, world: World, uniforms
   let paths: Roads | undefined, names: ((x: number, z: number, far: number) => { x: number; z: number }[]) | undefined;
   let kindOfRoad: (road: number) => string = () => "generic";
   let cx = Infinity, cz = Infinity;
+  let nearPole: ((x: number, z: number) => boolean) | undefined;
   const lit: LampSpot[] = [];
   const put = ({ m, first }: Mesh, x: number, z: number, turn: number, one: boolean) => {
     if (m.count >= MOST) return;
@@ -399,6 +400,7 @@ export function postsOf(scene: THREE.Scene, roads: Roads, world: World, uniforms
     /** Which kind of lamp stands on each road, by its place in `namedRoads`. Until this is called,
      * and wherever it says nothing, lamps are generic. */
     lampKinds(kind: (road: number) => string) { kindOfRoad = kind; cx = Infinity; },
+    avoidPoles(near: (x: number, z: number) => boolean) { if (nearPole !== near) { nearPole = near; cx = Infinity; } },
     follow(x: number, z: number, dt: number) {
       round.value = (round.value + dt) % ROUND;
       if (Math.hypot(x - cx, z - cz) < AGAIN) return;
@@ -411,7 +413,7 @@ export function postsOf(scene: THREE.Scene, roads: Roads, world: World, uniforms
         const p = streetOf(own, s);
         // From the lamp toward the middle of its street.
         const t = p ? (s[0] - p.ax) * p.dx + (s[2] - p.az) * p.dz : 0, ix = p ? p.ax + p.dx * t - s[0] : 0, iz = p ? p.az + p.dz * t - s[2] : 0, d = Math.hypot(ix, iz) || 1, kind = p ? kindOfRoad(p.road) : "generic", middle = twinMesh && p && kind === "generic" ? strip(p, s[0], s[2], -ix / d, -iz / d) : null, back = middle ? Math.min(middle.gap / 2, 4) : 1.5, px = s[0] - (ix / d) * back, pz = s[2] - (iz / d) * back;
-        if (!p || middle?.theirs || (paths && paths.edge(px, pz) < 0.3) || own.edge(px, pz, p.road) < 0.3 || indoors(px, pz)) out.add(i);
+        if (!p || middle?.theirs || (kind === "generic" && nearPole?.(px, pz)) || (paths && paths.edge(px, pz) < 0.3) || own.edge(px, pz, p.road) < 0.3 || indoors(px, pz)) out.add(i);
         else {
           const turn = Math.atan2(ix, iz);
           if (middle && twinMesh) { put(twinMesh, px, pz, turn, false); solid.push({ x: px, z: pz, r: 0.18, tall: 8 }); }

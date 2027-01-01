@@ -123,10 +123,23 @@ const PLAINER = [[1], [0.8, 0.75, 20], [0.6, 1, 30], [0.6, 1, 30, 2], [0.4, 1.5,
 /** The share of each limit that a map may use, so that it can still grow a little. */
 const FULL = 0.97;
 
+/** The most squares that a map may have whose squares load as the camera moves, so that all of them arrive within about 22 round trips. */
+export const SQUARES = 66;
+
 /** How much of its limits a place with this scene takes, for memory or for what opening it downloads, whichever is more. */
 export async function loadOf(folder, scene) {
   const { MOST, sizeOfPlace } = await import("../weight.mjs"), { DOWNLOAD, downloadOfPlace } = await import("../check.mjs");
-  return Math.max(downloadOfPlace(folder, scene) / DOWNLOAD, (await sizeOfPlace(folder, scene)) * 1e6 / MOST);
+  return Math.max(downloadOfPlace(folder, scene) / DOWNLOAD, (await sizeOfPlace(folder, scene)) * 1e6 / MOST, (await squaresOf(folder, scene)) / SQUARES);
+}
+
+/** Into how many squares the site cuts a place that loads as the camera moves, or 0 for one that loads whole. */
+export async function squaresOf(folder, scene) {
+  const open = (f) => JSON.parse(readFileSync(join(folder, f), "utf8")), mapped = open("place.json"), { STREAMED } = await import("../streamed.mjs");
+  if (!STREAMED.has(mapped.id)) return 0;
+  const { cut } = await import("../engine/squares.ts"), { applyEdits } = await import("../engine/data.ts"), { lookOf } = await import("../engine/styles.ts"), { withLook } = await import("../look.mjs"), { tilesOf } = await import("../engine/house-roofs.ts"), { addSites } = await import("./sites.mjs"), { groundOf } = await import("../engine/hills.ts");
+  const kept = join(folder, "buildings"), edits = (existsSync(kept) ? readdirSync(kept).filter((f) => f.endsWith(".json")) : []).map((f) => open(join("buildings", f))), drawn = { ...scene, models: [...(scene.models ?? [])] };
+  addSites(folder, mapped, drawn, groundOf);
+  return cut(applyEdits(drawn, { buildings: Object.fromEntries(edits.map((b) => [b.id, b])), businesses: [] }, mapped.center), mapped.center, tilesOf(lookOf(withLook(folder, mapped))), undefined, true).spots.length;
 }
 
 /** The trees of a place, six bytes each, without those inside one of these rings. */

@@ -74,7 +74,7 @@ async function tokens(app: App, more: Record<string, string>, now: number, ask: 
 const end = (app: App, token: string, ask: Ask) => ask(`${API}/applications/${app.id}/grant`, { method: "DELETE", headers: { Accept: "application/vnd.github+json", Authorization: `Basic ${Buffer.from(`${app.id}:${app.secret}`).toString("base64")}` }, body: JSON.stringify({ access_token: token }), signal: AbortSignal.timeout(10_000) });
 
 /** Whether GitHub says that this person can write to the repository, or null when it doesn't say. */
-async function canPush(token: string, ask: Ask): Promise<boolean | null> {
+export async function canPush(token: string, ask: Ask): Promise<boolean | null> {
   try {
     const r = await ask(`${API}/repos/william-wei-zhu/opencities`, { cache: "no-store", headers: { Accept: "application/vnd.github+json", Authorization: `Bearer ${token}` }, signal: AbortSignal.timeout(10_000) });
     return r.ok ? (await r.json() as { permissions?: { push?: boolean } }).permissions?.push === true : null;

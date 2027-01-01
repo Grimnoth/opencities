@@ -1,0 +1,10 @@
+{
+  "about": "Cream, sand and pale yellow plaster, tan brick and light panels, with gray and brown metal roofs on dry, pale ground beside the Syr Darya.",
+  "walls": ["#e6dcc4", "#d8c49e", "#ead9a4", "#c8a67a", "#ebe6da", "#bdb5a6", "#b38a69"],
+  "roofs": ["#a39f96", "#8b8f90", "#bab4a6"],
+  "ground": "#bdb092",
+  "road": "#68696a",
+  "green": "#748056",
+  "tiles": ["#8e5d47", "#64798a", "#777b7a", "#a2735a"],
+  "glass": 0.3
+}

@@ -30,6 +30,8 @@ type HouseStyle = {
   within?: number;
   /** How deep the covered walkway at the front is, in meters. */
   walk?: number;
+  /** An outline that is at most this many times longer than wide gets a roof whose four sides meet in one point, instead of a gable. */
+  tent?: number;
   /** Whether it shows on every free side, or only toward the street. */
   around?: true;
   /** The front goes on along walls that stand back from it, such as the door beside a garage. */
@@ -40,6 +42,10 @@ type HouseStyle = {
   row?: number;
   /** The front goes on past a corner that the map has in the middle of a straight wall. Only for a style whose houses stand wall to wall, because each part gets a door of its own. */
   past?: true;
+  /** A door and stairs only for a house with an outline of its own. The small houses that a wide map joins into one block get the walls, the roof and the timber around them, because nobody could find their doors. */
+  alone?: true;
+  /** Largest single house in square meters when a rule also covers larger blocks of joined houses. */
+  single?: number;
 };
 
 /** What the map calls a small church. */
@@ -68,6 +74,9 @@ export const HOUSES: { [name: string]: HouseStyle } = {
   machiya: { walls: ["#d9cfb9", "#c9b48f", "#e4dfd2", "#b89a72", "#cdbfa4", "#a68a66"], roofs: ["#55595d", "#5f6367", "#4c5054"], roof: "along", pitch: 0.45, most: 2.6, within: 4.9 },
   "spanish-revival": { walls: ["#f3ead8", "#efe0c4", "#f6f1e6", "#ead2b0", "#f0d9c4", "#e8dcc6", "#f4e6cf"], roofs: ["#a8573d", "#b5654a", "#98503a", "#b0735a"], roof: "along", pitch: 0.36, most: 1.9, within: 3 },
   cycladic: { walls: [...Array(40).fill("#fdfcf8"), ...Array(5).fill("#f1ece0"), ...Array(3).fill("#e4dccb"), "#cbbfa9", "#b7a98f", "#f4e9d2", "#efdfc0", "#ead5b4", "#e3bfa8", "#dfb868", "#a5483a", "#c48f76", "#d3dbe2"], roofs: ["#f6f4ee", "#fbfaf6", "#efece4", "#d9d4c9"], roof: "cubes", vaults: 0.42, also: ["hotel", "hostel", "guest_house", "restaurant", "bar", "cafe", "bank", "pharmacy", "apartment", "apartments", "residential", "car_rental", "left_luggage", "reception_desk", ...CHAPELS], pitch: 0, most: 0, around: true, shade: { share: 0.3, colors: ["#efe7d6", "#e6dac0", "#f4f0e6", "#cdb891", "#bfa57c"] } },
+  queenslander: { walls: ["#f3f1ea", "#ece7da", "#f6f4ef", "#e3e6e4", "#dbe3dc", "#e9dfc6", "#d3dce0", "#eef0ee", "#cdd6c9", "#e5d2c1"], roofs: ["#b9bfc2", "#c5c9ca", "#a9b0b3", "#8f3f33", "#9c4a3b", "#64756b", "#777e82", "#b4babc"], roof: "street", pitch: 0.55, most: 2.7, within: 3.1, around: true, tent: 1.5, alone: true,
+    single: 420,
+  },
   whitewashed: { walls: ["#f6f4ee", "#f3efe5", "#faf8f3", "#f1e9da", "#f7f2e8"], roofs: ["#a9765a", "#b58466", "#9a6a52", "#bb8f70"], roof: "along", pitch: 0.35, most: 1.8, within: 3 },
 };
 
@@ -147,7 +156,7 @@ export function styleHouses(data: SceneData, center: [number, number], { rules }
       return Math.hypot(w.x0 + dx * t - x, w.y0 + dy * t - y) - w.half < BESIDE;
     });
   });
-  const styleFor = (id: string | 0, number: number, ring: THREE.Vector2[], height: number) => {
+  const styleFor = (id: string | 0, number: number, ring: THREE.Vector2[], height: number, joined = false) => {
     const fact = id ? known.facts?.[id] : undefined;
     if (id && known.keep?.has(id)) return;
     // What has a page of its own is a landmark, except a house that a rule names and a hotel in old houses.
@@ -156,6 +165,7 @@ export function styleHouses(data: SceneData, center: [number, number], { rules }
     const rule = plans.find((r, i) => (!r.named || r.named.has(id)) && (!fact?.wikidata || r.named || r.skip || (same(r.style) && !chapel)) && (!r.height || (height >= r.height[0] && height <= r.height[1])) && (!r.size || (size >= r.size[0] && size <= r.size[1])) && (!r.ring || inside(mid.x, mid.y, r.ring)) && (!r.years || (year >= r.years[0] && year <= r.years[1])) && (!r.front || r.front === front) && (!r.streets || stands(ring, r.streets)) && (r.share === undefined || rollOf(number, 211 + i) < r.share));
     if (!rule?.style || rule.skip || !HOUSES[rule.style]) return;
     const style = HOUSES[rule.style];
+    if (style.single && !joined && size > style.single) return;
     if (fact?.use && !ORDINARY.has(fact.use) && !same(rule.style)) return;
     return { name: rule.style, chapel, style: { ...style, walls: rule.walls ?? style.walls, roofs: rule.roofs ?? style.roofs }, facing: id ? rule.facing?.[id] : undefined };
   };
@@ -207,9 +217,11 @@ export function styleHouses(data: SceneData, center: [number, number], { rules }
   };
 
   const plain = (id: string | 0, height: number, outline: number[], number: number, own: Shape, group = 100_000 + number, painted = "", tiled = "") => {
-    const { group: itself } = own, { name, style, chapel, facing } = styleFor(id, number, own.ring, height) ?? {}, ring = style?.roof === "cubes" ? fewer(own.ring) : own.ring, seen = style && !(style.plaster && painted && bright(painted) < PLASTER) && (look(ring, height, own.group, style.roof === "cubes", style.row, facing, style.past) ?? (style.roof === "cubes" ? { front: -1, free: 0, gap: 0, beside: 0, shop: 0 as 0 | 1, len: 0, more: [] } : undefined));
+    const { group: itself } = own, block = itself < 0 && number >= (data.joinedFrom ?? Infinity);
+    const { name, style, chapel, facing } = styleFor(id, number, own.ring, height, block) ?? {}, ring = style?.roof === "cubes" ? fewer(own.ring) : own.ring, seen = style && !(style.plaster && painted && bright(painted) < PLASTER) && (look(ring, height, own.group, style.roof === "cubes", style.row, facing, style.past) ?? (style.roof === "cubes" ? { front: -1, free: 0, gap: 0, beside: 0, shop: 0 as 0 | 1, len: 0, more: [] } : undefined));
     if (!name || !style || !seen) return;
-    const pick = (list: string[], salt: number) => list[Math.floor(rollOf(number, salt) * list.length)], wall = painted || (style.roof === "cubes" && (chapel || Math.abs(THREE.ShapeUtils.area(ring)) > 400) ? style.walls[0] : pick(style.walls, 31)), tile = tiled || pick(style.roofs, 37), mark = [seen.front, seen.free, seen.gap, seen.shop] as const;
+    const joined = style.alone && block;
+    const pick = (list: string[], salt: number) => list[Math.floor(rollOf(number, salt) * list.length)], wall = painted || (style.roof === "cubes" && (chapel || Math.abs(THREE.ShapeUtils.area(ring)) > 400) ? style.walls[0] : pick(style.walls, 31)), tile = tiled || pick(style.roofs, 37), mark = joined ? [-1, seen.free, 0, 0] as const : [seen.front, seen.free, seen.gap, seen.shop] as const;
     if (style.roof === "cubes") {
       // Without a street in front, the first free wall is the front. The builder starts a house on a slope with the wall that faces down.
       const front = seen.front >= 0 ? seen.front : Math.max(0, ring.findIndex((a, i) => Math.floor(seen.free / 2 ** i) % 2 === 1 && a.distanceTo(ring[(i + 1) % ring.length]) > 2.2));
@@ -249,7 +261,7 @@ export function styleHouses(data: SceneData, center: [number, number], { rules }
     // The viewer runs the ridge along the longer side, unless `turn` is 1.
     const frontLong = beside === longer, turn = (style.roof === "street") === frontLong ? 1 : 0;
     const run = ((style.roof === "street") === beside ? length : width) / 2;
-    const wanted = fits ? Math.max(2, Math.round(2 * Math.min(style.most, style.pitch * run))) : 0, rise = style.within ? Math.max(0, Math.min(wanted, Math.round(2 * (height - style.within)))) : wanted, kind = rise ? ROOF.gable : 0;
+    const wanted = fits ? Math.max(2, Math.round(2 * Math.min(style.most, style.pitch * run))) : 0, rise = style.within ? Math.max(0, Math.min(wanted, Math.round(2 * (height - style.within)))) : wanted, kind = !rise ? 0 : style.tent && Math.max(length, width) <= style.tent * Math.min(length, width) ? ROOF.point : ROOF.gable;
     const top = Math.round(height * 2) + (style.within ? 0 : rise), set = style.walk && height > 5.5 && seen.len < 14 ? setBack(ring, ring.map((_, i) => i === seen.front), style.walk) : null;
     if (set && area / seen.len > 6) {
       // The upper floors reach over the walkway, and the ground floor stands back from the street.
@@ -257,7 +269,7 @@ export function styleHouses(data: SceneData, center: [number, number], { rules }
       marks.set(group, [name, [[group, 0, ...mark, Math.round(style.walk! * 10)]]]);
     } else {
       whole.push([top, 0, kind, rise, turn, 4, wall, tile, group, id, ...outline] as Part);
-      marks.set(group, [name, [[group, 0, ...mark, 0], ...seen.more.map((m): Mark => [group, 0, m.front, m.free, m.gap, m.shop, 0])]]);
+      marks.set(group, [name, [[group, 0, ...mark, 0], ...(joined ? [] : seen.more).map((m): Mark => [group, 0, m.front, m.free, m.gap, m.shop, 0])]]);
     }
     return true;
   };
