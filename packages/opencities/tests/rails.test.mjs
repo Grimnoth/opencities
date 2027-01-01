@@ -149,18 +149,27 @@ test("trains move with the clock, and nothing shows deep in a tunnel", async () 
   rails.clock(0); rails.update(5); near(rails.clock(), 5);
   rails.dispose();
 });
-test("a coach stays until its tail enters but its nose never runs beyond the lit tunnel lead", async () => {
+test("a coach stays while either end is in the lit lead, with depths measured from both mouths", async () => {
   const data = small();
-  data.trains.short.cars = ["end"];
-  const rails = await build(data), time = timeline(data.routes[0], 20.6, 20);
-  for (const front of [510, 540, 680, 710]) {
+  data.cars.end.long = 26;
+  data.trains.short.cars = ["-end"];
+  const rails = await build(data), time = timeline(data.routes[0], 26.6, 20);
+  for (const front of [540, 559, 667, 680, 740]) {
     let lo = 0, hi = time.total;
     for (let i = 0; i < 20; i++) {
       const mid = (lo + hi) / 2;
       if (time.at(mid) < front) lo = mid; else hi = mid;
     }
     rails.clock(hi);
-    assert.equal(rails.trains.length, front === 510 || front === 710 ? 1 : 0, `front at ${front}`);
+    const visible = front !== 559 && front !== 667;
+    assert.equal(rails.trains.length, visible ? 1 : 0, `front at ${front}`);
+    if (!visible) continue;
+    const depth = rails.group.children.find((m) => m.material?.uniforms?.uCar).geometry.attributes.aTunnel;
+    // Local +z is the tail of this reversed car.
+    for (const z of [-13, 13]) {
+      const at = front - 13 - z;
+      near(Math.max(0, Math.min(depth.getX(0) + z, depth.getY(0) - z)), Math.max(0, Math.min(at - 500, 700 - at)));
+    }
   }
   rails.dispose();
 });

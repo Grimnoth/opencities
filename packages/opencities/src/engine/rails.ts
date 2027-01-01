@@ -361,7 +361,8 @@ export async function buildRails(data: Rails, ground: Ground, skin: Skin, rest: 
   for (const t of data.tracks) { const line = lineOf(t, 1); for (const p of [line[0], line[line.length - 1]]) { const m = met.get(spotOf(p)) ?? { open: false, roofed: 0 }; if (t[0] >= ROOFED) m.roofed++; else m.open = true; met.set(spotOf(p), m); } }
   /** Whether each end of a track under a roof is a way in. */
   const mouthsOf = (line: Point[]): [boolean, boolean] => { const [a, b] = [line[0], line[line.length - 1]].map((p) => met.get(spotOf(p))!); return [a.open || a.roofed < 2, b.open]; };
-  const dug = cuttings(ground, (p) => squareAt(p).walls);
+  const dug = cuttings(ground, (p) => squareAt(p).walls, land.flat);
+  const cover = chicago?.cover;
   /** The ends of every track, where it lies on the ties of another, and how long it is. Found first, because where two tracks cross each has to know where the other has ties. */
   type Span = [from: number, to: number];
   // Keep the switch samples packed until their track is drawn, not thousands
@@ -471,7 +472,9 @@ export async function buildRails(data: Rails, ground: Ground, skin: Skin, rest: 
     const foot = (i: number, way: number): Point => { if (laid!.edges[i][way < 0 ? 0 : 1].shared) return edge(i, way); let drop = Math.max(0.3, line[i].y - ground(line[i].x, line[i].z)); for (let k = 0; k < 2; k++) { const p = beside(i, way * (HALF + drop * 1.5), 0); drop = Math.max(0.3, Math.min(14, line[i].y - ground(p.x, p.z) + 0.3)); } return beside(i, way * (HALF + drop * 1.5), drop); };
     const feet = bridge || carried ? [] : line.map((_, i) => [foot(i, -1), foot(i, 1)]);
     const under = laid ? line.map((p, i) => sunken(ground, p, sides[i])) : [], mouths = roofed ? mouthsOf(line) : undefined, dark = mouths ? darkness(line, mouths) : [];
-    if (roofed || under.some((d) => d > 0)) dug.add({ line, edges: laid!.edges, sides, mouths, dark, gravel: BED });
+    if (roofed && cover?.leads.includes(track)) {
+      if (track === cover.leads[0]) dug.add({ ...cover.piece, gravel: BED });
+    } else if (roofed || under.some((d) => d > 0)) dug.add({ line, edges: laid!.edges, sides, mouths, dark, gravel: BED });
     for (let i = 0; i + 1 < line.length; i++) {
       const long = Math.hypot(line[i + 1].x - line[i].x, line[i + 1].z - line[i].z), { bed, over } = squareAt(line[i]), v: [number, number, number, number] = [gone, gone, gone + long, gone + long], shade = (kind: number): number | [number, number, number, number] => (mouths ? [dim(kind, dark[i]), dim(kind, dark[i]), dim(kind, dark[i + 1]), dim(kind, dark[i + 1])] : kind);
       // Where the next track lies a little higher or lower, the bed slopes over to it past the ends of the ties.
@@ -691,6 +694,10 @@ export async function buildRails(data: Rails, ground: Ground, skin: Skin, rest: 
   }
   await rest();
   const meshes: Record<string, THREE.InstancedMesh> = {}, LOOKS = { coach: 0, loco: 1, wagon: 2 };
+  const tunnels: Record<string, THREE.InstancedBufferAttribute> = {};
+  for (const { way, cars } of running) if (way.hidden.length) for (const { kind } of cars) {
+    tunnels[kind] ??= new THREE.InstancedBufferAttribute(new Float32Array(many[kind] * 2), 2).setUsage(THREE.DynamicDrawUsage);
+  }
   // Liveries can share the hull and its smoothed normals, but never another train's door openings.
   const bodies = new Map<string, THREE.BufferGeometry>();
   since = performance.now();
@@ -703,6 +710,10 @@ export async function buildRails(data: Rails, ground: Ground, skin: Skin, rest: 
     const cta = car !== original;
     if (cta) chicago?.doors.add(kind, shape, n, car.long);
     const paint = new THREE.ShaderMaterial({ defines: cta ? { ...skin.defines, TRAIN_DOORS: 1, CTA: 1 } : skin.defines, vertexShader: trainVertex, fragmentShader: trainFragment, uniforms: { ...skin.uniforms, ...(cta && { uRoute: { value: new THREE.Color(original.paint[1]) } }), uPaints: { value: [...car.paint, car.low ?? car.paint[2], car.front ?? car.paint[0], car.doors ?? car.paint[1]].map((c) => new THREE.Color(c)) }, uCar: { value: new THREE.Vector4(car.long / 2, car.nose ?? 0, LOOKS[car.look ?? "coach"], (car.low ? 1 : 0) + (car.front ? 2 : 0)) } }, side: THREE.DoubleSide });
+    if (tunnels[kind]) {
+      shape.setAttribute("aTunnel", tunnels[kind]);
+      paint.defines = { ...paint.defines, TUNNEL_LIGHT: LIGHT.toFixed(1) };
+    }
     const mesh = new THREE.InstancedMesh(shape, paint, n);
     mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage); mesh.frustumCulled = false; mesh.renderOrder = 11;
     meshes[kind] = mesh; group.add(mesh); disposable.push(shape, paint, mesh);
@@ -737,10 +748,14 @@ export async function buildRails(data: Rails, ground: Ground, skin: Skin, rest: 
       if (!away) { const last = r.cars[r.cars.length - 1]; busy[r.index].push([(front - last.behind - last.long / 2 - 4) * r.way.scale, (front + 90) * r.way.scale]); }
       r.cars.forEach((car, i) => {
         const mesh = meshes[car.kind], n = (next[car.kind] = (next[car.kind] ?? -1) + 1), s = front - car.behind, reach = car.long * 0.34;
-        // Beyond the lit lead the route can diverge from the drawn bore. Hide
-        // the car when its nose reaches darkness, never before its tail is in.
-        const inside = Math.max(car.long / 2, LIGHT - car.long / 2);
-        if (away || s - car.long / 2 < -0.7 || s + car.long / 2 > r.way.long + 0.7 || r.way.hidden.some(([a, b]) => s > a + inside && s < b - inside)) { mesh.setMatrixAt(n, none); car.mover.y = -1e4; return; }
+        const half = car.long / 2, span = r.way.hidden.find(([a, b]) => s + half > a && s - half < b);
+        if (away || s - half < -0.7 || s + half > r.way.long + 0.7 || (span && s - half >= span[0] + LIGHT && s + half <= span[1] - LIGHT)) { mesh.setMatrixAt(n, none); car.mover.y = -1e4; return; }
+        // Distances into the bore increasing along local +z and -z. The shader
+        // clips the divergent part of the route without losing the lit tail.
+        if (tunnels[car.kind]) {
+          const enter = span ? s - span[0] : 0, leave = span ? span[1] - s : 0;
+          tunnels[car.kind].setXY(n, car.back ? leave : enter, car.back ? enter : leave);
+        }
         spot(r.way, s + reach, fore); spot(r.way, s - reach, aft);
         z.subVectors(fore, aft).normalize();
         if (car.back) z.negate();
@@ -757,6 +772,7 @@ export async function buildRails(data: Rails, ground: Ground, skin: Skin, rest: 
     lights?.update(clock);
     chicago?.signals.update(busy);
     for (const mesh of Object.values(meshes)) mesh.instanceMatrix.needsUpdate = true;
+    for (const depth of Object.values(tunnels)) depth.needsUpdate = true;
   };
   lifts?.move(liftClock);
   place();

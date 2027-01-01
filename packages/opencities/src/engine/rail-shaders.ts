@@ -182,12 +182,18 @@ export const wireFragment = /* glsl */ `
 /** One car of a train. uCar: half its length, the length of its nose, and 0 for a coach, 1 for a locomotive, 2 for an open wagon. */
 export const trainVertex = /* glsl */ `
   varying vec3 vAt; varying vec3 vOwn; varying vec3 vN; varying vec3 vPos; varying float vDist;
+  #ifdef TUNNEL_LIGHT
+  attribute vec2 aTunnel; varying vec2 vTunnel;
+  #endif
   #ifdef TRAIN_DOORS
   attribute vec2 aDoors; varying vec2 vDoors;
   #endif
   void main() {
     vec4 at = instanceMatrix * vec4(position, 1.0);
     vAt = position; vOwn = normal; vN = mat3(instanceMatrix) * normal; vPos = at.xyz;
+    #ifdef TUNNEL_LIGHT
+    vTunnel = aTunnel + vec2(position.z, -position.z);
+    #endif
     #ifdef TRAIN_DOORS
     vDoors = aDoors;
     #endif
@@ -200,6 +206,9 @@ export const trainFragment = /* glsl */ `
   ${fog}
   ${sunlight}
   uniform vec3 uPaints[7]; uniform vec4 uCar; uniform float uStorm; uniform vec3 uSky;
+  #ifdef TUNNEL_LIGHT
+  varying vec2 vTunnel;
+  #endif
   #ifdef CTA
   uniform vec3 uRoute;
   #endif
@@ -278,6 +287,11 @@ export const trainFragment = /* glsl */ `
     #endif
     #ifdef TRAIN_DOORS
     lit = mix(lit, cabin, opening);
+    #endif
+    #ifdef TUNNEL_LIGHT
+    float depth = min(vTunnel.x, vTunnel.y);
+    if (depth >= TUNNEL_LIGHT) discard;
+    lit *= 1.0 - smoothstep(0.0, TUNNEL_LIGHT, depth);
     #endif
     gl_FragColor = vec4(haze(lit, vDist, vPos), 1.0);
   }

@@ -194,6 +194,15 @@ test("a shallow tunnel has continuous earth over the locomotive, including the s
   assert.ok(earth.some((q) => q.some((p) => p.x > 10 && p.y < 0)));
   loco.dispose();
 });
+test("a flat bank meets the shadow plane without a second shaded skirt or a buried end patch", () => {
+  const faces = [], dig = cuttings(flat, () => ({ quad: (...args) => faces.push(args), add() {} }), true);
+  const line = [-2, -4.9, -5.1, -5.6].map((y, i) => ({ x: i * 4, y, z: 0 }));
+  const edge = { wide: 2.3, up: 0, shared: false };
+  dig.add({ line, edges: line.map(() => [edge, edge]), sides: line.map(() => [0, 1]), mouths: [true, false], dark: [0, 0.5, 1, 1], gravel: 20 });
+  const bank = faces.filter((q) => q[7] === 19).map((q) => q.slice(0, 4));
+  assert.ok(bank.some((q) => q.some((p) => Math.abs(p.z) > 3 && Math.abs(p.y) < 0.05)));
+  assert.ok(bank.every((q) => q.every((p) => p.y >= 0) && q.some((p) => p.y > 0.05)));
+});
 test("the openings in the ground face up, so from a cutting people see the sky", () => {
   const p = (x) => ({ x, y: -5, z: 0 }), dig = cuttings(() => 0, () => ({ quad() {} })), edge = { wide: 2.3, up: 0, shared: false };
   dig.add({ line: [p(0), p(20), p(40)], edges: [0, 1, 2].map(() => [edge, edge]), sides: [0, 1, 2].map(() => [0, 1]), dark: [] });

@@ -5,8 +5,10 @@ import { chicagoAtGrade, chicagoCrossings, crossingStreets } from "./chicago-cro
 import { chicagoPlatforms } from "./chicago-platforms.ts";
 import { chicagoSignals } from "./chicago-signals.ts";
 import { crossingLights } from "./crossing-lights.ts";
+import { darkness, type Edge } from "./cuttings.ts";
+import { flatten } from "./data.ts";
 import { pavedTracks } from "./embedded-rails.ts";
-import { lineOf, type Coach, type Rails } from "./rails.ts";
+import { lineOf, ROOFED, type Coach, type Point, type Rails } from "./rails.ts";
 import { trainDoors } from "./train-doors.ts";
 import { pickTrain } from "./train-follow.ts";
 
@@ -43,6 +45,36 @@ export function chicagoCoach(kind: string, coach: Coach): Coach {
   };
 }
 
+// At Canal the switches go under one east-west retaining wall (OSM w685519763)
+// at an angle. A separate bank normal to each lead runs through the next bore.
+function canalCover(tracks: number[][], center: [number, number]) {
+  const [east, north] = flatten(center)([41.887098, -87.63964]);
+  const leads = tracks.filter(([kind, x, y]) => kind >= ROOFED && Math.abs(x / 10 - east / 2) < 7 && Math.abs(y / 10 - north / 2) < 0.5);
+  if (leads.length < 2) return;
+  const paths = leads.map((t) => lineOf(t, 1));
+  if (paths.some((path) => path.some((p, i) => i && p.z <= path[i - 1].z))) return;
+  const start = Math.min(...paths.map(([p]) => p.z)), end = Math.max(...paths.map((l) => l.at(-1)!.z));
+  const line: Point[] = [], edges: [Edge, Edge][] = [], floor: number[] = [];
+  const steps = Math.ceil((end - start) / 4);
+  for (let i = 0; i <= steps; i++) {
+    const z = start + (end - start) * i / steps;
+    const row = paths.filter((path) => path.at(-1)!.z >= z || path.at(-1)!.z >= end - 6).map((path) => {
+      const j = path.findIndex((p) => p.z >= z);
+      if (j <= 0) return j === 0 ? path[0] : path.at(-1)!;
+      const a = path[j - 1], b = path[j], t = (z - a.z) / (b.z - a.z);
+      return { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t };
+    });
+    const xs = row.map((p) => p.x), ys = row.map((p) => p.y);
+    const left = Math.min(...xs), right = Math.max(...xs);
+    line.push({ x: (left + right) / 2, y: Math.max(...ys), z });
+    floor.push(Math.min(...ys) - 0.25);
+    const edge = { wide: (right - left) / 2 + 3, shared: false, up: 0 };
+    edges.push([edge, edge]);
+  }
+  const mouths: [boolean, boolean] = [true, false];
+  return { leads, piece: { line, edges, floor, sides: line.map(() => [-1, 0]), mouths, dark: darkness(line, mouths) } };
+}
+
 /** Only the Chicago map loads the local survey and CTA rolling stock. */
 export async function chicagoRailway(data: Rails, ground: Ground, center: [number, number], roads: SceneData["roads"], rest: () => Promise<void>) {
   const buffers = chicagoBuffers(data, center);
@@ -56,7 +88,7 @@ export async function chicagoRailway(data: Rails, ground: Ground, center: [numbe
   return {
     coach: chicagoCoach,
     doors: trainDoors(data.platforms.map((flat) => lineOf(flat))),
-    buffers, platforms, signals, paved,
+    buffers, platforms, signals, paved, cover: canalCover(paved.tracks, center),
     streets: crossingStreets(roads, chicagoCrossings(center)),
     crossingLights, pickTrain,
   };

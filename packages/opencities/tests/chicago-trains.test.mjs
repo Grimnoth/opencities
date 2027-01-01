@@ -2,9 +2,35 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { chicagoCoach } from "../src/engine/chicago-trains.ts";
+import { buildRails } from "../src/engine/rails.ts";
+import { fencesOf } from "../src/engine/explore/fences.ts";
 
 const rails = JSON.parse(readFileSync(new URL("../../../places/us/chicago/rails.json", import.meta.url), "utf8"));
 const green = rails.cars["metro #009b3a cab"];
+
+test("Canal Street's four converging leads have one clear opening under the retaining wall", async () => {
+  const center = [41.88639671, -87.61990991];
+  const tracks = rails.tracks.filter(([kind, x, north]) => kind >= 8 && Math.abs(x + 16350) < 60 && Math.abs(north - 780) < 3);
+  assert.equal(tracks.length, 4);
+  const data = { tracks, platforms: [], cars: {}, trains: {}, routes: [], trips: [], period: 120 };
+  const made = await buildRails(data, () => 0, { defines: {}, uniforms: {} }, async () => {}, "us", { flat: true, color: "#ffffff" }, { id: "us/chicago", center, roads: [] });
+  try {
+    const walls = made.group.children.find((m) => m.geometry?.attributes.aRise);
+    const { position, normal, aAbout } = walls.geometry.attributes;
+    const front = [];
+    for (let i = 0; i < position.count; i++) {
+      const x = position.getX(i), y = position.getY(i), z = position.getZ(i);
+      if (z < -77.9 && y > 4 && normal.getZ(i) < -0.9 && aAbout.getY(i) === 1800) front.push(x);
+      if (z < -72 && x > -1639 + (z + 78) * 0.65 && x < -1631 + (z + 78) * 0.55) {
+        assert.ok(y > 2.4 || y < -1, `obstruction at ${x}, ${y}, ${z}`);
+      }
+    }
+    assert.equal(new Set(front).size, 2, "only the two outside jambs");
+    const file = JSON.parse(readFileSync(new URL("../../../places/us/chicago/fences.json", import.meta.url), "utf8"));
+    const [wall] = fencesOf({ fences: file.fences.filter(([id]) => id === "w685519763") }, ([lat, lon]) => [(lon - center[1]) * 111320 * Math.cos(center[0] * Math.PI / 180), (center[0] - lat) * 111320], "us/chicago");
+    assert.ok(wall.lines.every((l) => l.every(([x, z], i) => !i || Math.abs(z + 78) > 1 || Math.min(x, l[i - 1][0]) > -1631 || Math.max(x, l[i - 1][0]) < -1639)));
+  } finally { made.dispose(); }
+});
 
 test("Green Line cab and middle cars use unstriped stainless steel without changing their shape", () => {
   for (const kind of ["metro #009b3a cab", "metro #009b3a mid"]) {
