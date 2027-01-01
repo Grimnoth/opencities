@@ -181,7 +181,7 @@ const fragment = /* glsl */ `
 `;
 
 /** Draws the footpaths near the view, from the air and on foot. `follow` builds a little at a time, and says whether there is more to do. */
-export async function buildFootpaths(file: FootpathFile, center: [number, number], ground: Ground, skin: Skin, small: boolean, pits: Pit[], rest: () => Promise<void>) {
+export async function buildFootpaths(file: FootpathFile, center: [number, number], ground: Ground, skin: Skin, small: boolean, pits: Pit[], rest: () => Promise<void>, ready: (what: THREE.Object3D) => Promise<void>) {
   const sorting = cellsOf(file, center);
   let sorted = sorting.next();
   while (!sorted.done) { await rest(); sorted = sorting.next(); }
@@ -205,6 +205,8 @@ export async function buildFootpaths(file: FootpathFile, center: [number, number
     mesh.position.set(cell.x, 0, cell.z); mesh.renderOrder = 4.9;
     group.add(mesh); up.set(cell, mesh);
   };
+  // The group stays empty until the view is known, so the graphics chip gets ready with one spot of the same paint. Otherwise the page freezes at the first path.
+  await ready(new THREE.Mesh(new THREE.BufferGeometry().setAttribute("position", new THREE.BufferAttribute(new Float32Array(9), 3)), paint));
   return {
     group,
     follows: walkingIn(cells),

@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { concrete as concreteFinish } from "./concrete.ts";
 import { aside } from "./aside.ts";
 import { type Pit, pitWalls, sunk } from "./pit.ts";
 import { CLEARANCE, openings, WALL_HALF, type Tunnel } from "./tunnel.ts";
@@ -240,7 +241,22 @@ export const deckGeometry = (decks: Deck[], road: string, colors?: string[], rai
 export function decksOf(decks: Deck[], road: string, colors?: string[], { ground = () => 0, banks, posts = [], paths, floors = [] }: Raised = {}) {
   let all: ReturnType<typeof cornersOf>;
   const top = new THREE.Color(road).toArray(), solid = new Set(banks), concrete = new THREE.Color("#a3a29d").toArray();
-  const face = (p: THREE.Vector3[], n: THREE.Vector3, color: number[], isTop = false) => { for (const i of [0, 1, 2, 0, 2, 3]) { all.start(); all.add(p[i].x, p[i].y, p[i].z); all.add(n.x, n.y, n.z); all.add(0, isTop ? -1 : 20); all.add(5, 0, 5, 20); all.add(color[0], color[1], color[2]); all.end(); } };
+  // Building uses occupy 0 through 4. Pack deck uses above them, with knowledge 0.
+  const plain = [5, 0, 5, 20], hanging = [5, 4 * 5, 5, 20], grounded = [5, 4 * 6, 5, 20];
+  // Plain faces have no windows. Reuse their bay and height for the distances
+  // below the lip and above grade. Keep wall heights positive even underground.
+  const face = (p: THREE.Vector3[], n: THREE.Vector3, color: number[], isTop = false, cast = false, buried?: number) => {
+    const about = !cast ? plain : buried === undefined ? hanging : grounded, vertical = cast && !n.y;
+    const corner = (i: number) => {
+      const a = p[i], rise = vertical ? a.y - p[3 - i].y : 0;
+      const foot = buried === undefined ? 0 : Math.max(0, rise) - buried;
+      return all.put(a.x, a.y, a.z, n.x, n.y, n.z, rise < 0 ? -rise : 0, isTop ? -1 : 20 + foot, about, color);
+    };
+    const first = corner(0);
+    corner(1);
+    const third = corner(2);
+    all.again(first); all.again(third); corner(3);
+  };
   const CELL = 30, squares = new Map<string, { index: number; a: THREE.Vector3; b: THREE.Vector3; half: number }[]>();
   /** Whether another raised road carries on past this edge. */
   const joined = (index: number, x: number, y: number, z: number) => (squares.get(`${Math.floor(x / CELL)},${Math.floor(z / CELL)}`) ?? []).some((s) => {
@@ -305,9 +321,10 @@ export function decksOf(decks: Deck[], road: string, colors?: string[], { ground
           band(-0.4, half, cycle);
         } else band(-half, half, kind === "orange" ? "#d96431" : kind === "walk" ? stone : cycle);
       } else face([al, ar, br, bl], up, cable ? side : top, true);
-      if (!solid.has(index)) face([down(al), down(ar), down(br), down(bl)], new THREE.Vector3(0, -1, 0), side);
-      face([al, bl, down(bl), down(al)], s.clone().negate().normalize(), side);
-      face([ar, br, down(br), down(ar)], s.clone().normalize(), side);
+      const cast = !cable && side === concrete, buried = cast && solid.has(index) ? (ground === FLAT ? 0 : 1.5) : undefined;
+      if (!solid.has(index)) face([down(al), down(ar), down(br), down(bl)], new THREE.Vector3(0, -1, 0), side, false, cast);
+      face([al, bl, down(bl), down(al)], s.clone().negate().normalize(), side, false, cast, buried);
+      face([ar, br, down(br), down(ar)], s.clone().normalize(), side, false, cast, buried);
       if (!banks || cable) continue;
       const n = Math.max(1, Math.ceil(a.distanceTo(b) / (kind ? 3.5 : 12)));
       for (const way of [-1, 1]) for (let k = 0; k < n; k++) {
@@ -322,9 +339,9 @@ export function decksOf(decks: Deck[], road: string, colors?: string[], { ground
           face([at(u, 0, 0), at(end, 0, 0), at(end, 0, 1.1), at(u, 0, 1.1)], out, steel);
           continue;
         }
-        face([at(u, -0.3, 0), at(v, -0.3, 0), at(v, -0.3, 0.85), at(u, -0.3, 0.85)], out.clone().negate(), side);
+        face([at(u, -0.3, 0), at(v, -0.3, 0), at(v, -0.3, 0.85), at(u, -0.3, 0.85)], out.clone().negate(), side, false, cast);
         face([at(u, -0.3, 0.85), at(v, -0.3, 0.85), at(v, 0, 0.85), at(u, 0, 0.85)], new THREE.Vector3(0, 1, 0), side);
-        face([at(u, 0, 0), at(v, 0, 0), at(v, 0, 0.85), at(u, 0, 0.85)], out, side);
+        face([at(u, 0, 0), at(v, 0, 0), at(v, 0, 0.85), at(u, 0, 0.85)], out, side, false, cast);
       }
     }
   }
@@ -332,7 +349,7 @@ export function decksOf(decks: Deck[], road: string, colors?: string[], { ground
     // A beam across the road, on one post or two.
     const c = Math.cos(turn), s = Math.sin(turn), box = (side: number, along: number, over: number, low: number, high: number) => {
       const p = [[-along, -over], [along, -over], [along, over], [-along, over]].map(([u, v]) => new THREE.Vector3(x / 2 + c * u - s * (v + side), 0, -y / 2 - s * u - c * (v + side)));
-      p.forEach((a, i) => { const b = p[(i + 1) % 4], out = new THREE.Vector3(b.z - a.z, 0, a.x - b.x).normalize().negate(); face([a.clone().setY(low), b.clone().setY(low), b.clone().setY(high), a.clone().setY(high)], out, concrete); });
+      p.forEach((a, i) => { const b = p[(i + 1) % 4], out = new THREE.Vector3(b.z - a.z, 0, a.x - b.x).normalize().negate(); face([a.clone().setY(low), b.clone().setY(low), b.clone().setY(high), a.clone().setY(high)], out, concrete, false, true, low === foot ? 1.5 : undefined); });
     };
     const high = up / 2 - 1.3, foot = ground(x / 2, -y / 2) - 1.5;
     box(0, 0.7, width / 2 - 0.4, high - 1.1, high);
@@ -392,21 +409,28 @@ function portals(material: THREE.ShaderMaterial, tunnels: Tunnel[]) {
 }
 
 const liningVertex = /* glsl */ `
-  varying vec3 vPos, vN; varying float vDist;
+  varying vec3 vPos, vN; varying float vDist, vUp;
   void main() {
     vec4 p = vec4(position, 1.0);
     #ifdef USE_INSTANCING
     p = instanceMatrix * p;
     #endif
     vec4 world = modelMatrix * p, mv = viewMatrix * world;
+    vUp = position.y + ${CLEARANCE / 2};
     vPos = world.xyz; vN = normalize(mat3(modelMatrix) * normal); vDist = -mv.z; gl_Position = projectionMatrix * mv;
   }`, liningFragment = /* glsl */ `
   #define OWN_LIGHT
   ${fog}
-  uniform vec3 uColor; uniform float uGlow;
-  varying vec3 vPos, vN; varying float vDist;
+  ${concreteFinish}
+  uniform vec3 uColor; uniform float uGlow; uniform bool uCast;
+  varying vec3 vPos, vN; varying float vDist, vUp;
   void main() {
     vec3 n = normalize(vN), c = uColor;
+    vec3 w = fwidth(vPos);
+    if (uCast && uSurfacesReady && vDist < CAST_END) {
+      vec2 p = onFace(vPos, n);
+      c = castFace(c, p, vec2(p.x, abs(n.y) > 0.5 ? p.y : vUp), max(w.x, max(w.y, w.z)), castWeight(vDist), vUp, 0.0, true);
+    }
     if (uGlow < 0.5) { vec4 inside = tunnelAt(vPos, n); c *= (0.62 * uShade + 0.3 * uBeam * max(dot(n, uSun), 0.0)) * inside.a + inside.rgb; }
     gl_FragColor = vec4(haze(c, vDist, vPos), 1.0);
   }`;
@@ -414,20 +438,20 @@ const liningVertex = /* glsl */ `
 /** The walls, ceiling and lamps of tunnels that no model of their own draws. */
 export function liningOf(tunnels: Tunnel[], light: Record<string, THREE.IUniform>) {
   const lining = new THREE.Group();
-  const paint = (color: string, glow = 0) => new THREE.ShaderMaterial({ defines: { TUNNELED: 1 }, vertexShader: liningVertex, fragmentShader: liningFragment, uniforms: { ...light, uColor: { value: new THREE.Color(color) }, uGlow: { value: glow } } });
+  const paint = (color: string, glow = 0, cast = false) => new THREE.ShaderMaterial({ defines: { TUNNELED: 1 }, vertexShader: liningVertex, fragmentShader: liningFragment, uniforms: { ...light, uColor: { value: new THREE.Color(color) }, uGlow: { value: glow }, uCast: { value: cast } } });
   for (const own of tunnels) for (const { from: [x, z, y], to: [x1, z1, y1], width } of openings([own])) {
     const tunnel = new THREE.Group(), length = Math.hypot(x1 - x, z1 - z, y1 - y), lamps = lampsOf(own);
     tunnel.position.set((x + x1) / 2, (y + y1) / 2, (z + z1) / 2);
     tunnel.lookAt(x1, y1, z1);
-    const panel = (across: number, up: number, w: number, h: number, color: string, long = length, along = 0) => {
-      const wall = new THREE.Mesh(new THREE.BoxGeometry(w, h, long), paint(color));
-      wall.position.set(across, up, along);
+    const panel = (across: number, up: number, w: number, h: number, color: string, cast = true) => {
+      const wall = new THREE.Mesh(new THREE.BoxGeometry(w, h, length), paint(color, 0, cast));
+      wall.position.set(across, up, 0);
       tunnel.add(wall);
     };
     panel(0, CLEARANCE, width, 0.4, "#8a8983");
     for (const side of [-1, 1]) {
       panel(side * width / 2, CLEARANCE / 2, WALL_HALF * 2, CLEARANCE + 1, "#a5a297");
-      panel(side * (width / 2 - 0.3), 1, 0.2, 0.2, "#f5bd53");
+      panel(side * (width / 2 - 0.3), 1, 0.2, 0.2, "#f5bd53", false);
     }
     // One lamp over each lane every few meters, each with the light that tunnel-light.ts gives it.
     const many = Math.max(1, Math.floor(length / lamps.every)), put = new THREE.Matrix4();

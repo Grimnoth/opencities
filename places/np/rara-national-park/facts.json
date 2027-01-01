@@ -1,0 +1,48 @@
+{
+  "w392236831": {
+    "name": "Kalika temple (Khas)",
+    "use": "place_of_worship"
+  },
+  "w392236854": {
+    "name": "Rara Campus",
+    "use": "college"
+  },
+  "w582800527": {
+    "name": "Village Heritage",
+    "use": "hotel"
+  },
+  "w582857057": {
+    "name": "Ward Office Pina",
+    "use": "government"
+  },
+  "w595204590": {
+    "name": "Murma",
+    "use": "alpine_hut"
+  },
+  "w750421044": {
+    "name": "Birthing centre, Pina"
+  },
+  "w750429239": {
+    "name": "Rara Shangri-La Resort",
+    "height": 10.8,
+    "use": "hotel"
+  },
+  "w755106274": {
+    "name": "Ward Office Ruma",
+    "use": "government"
+  },
+  "w1108442341": {
+    "name": "Rara Shangri-La Hospitality",
+    "use": "terrace"
+  },
+  "w329747447": {
+    "name": "Rara Lake"
+  },
+  "n8597712317": {
+    "name": "Murma Top",
+    "use": "viewpoint"
+  },
+  "w582800519": {
+    "name": "Rara National Park Office"
+  }
+}

@@ -1,0 +1,139 @@
+{
+ "id": "w255591325",
+ "name": "Nordendstraße 4",
+ "by": "Soachkatzl",
+ "shapeSources": [
+  "https://download1.bayernwolke.de/a/lod2/citygml/692_5396.gml"
+ ],
+ "notes": "Walls, eaves and roofs follow the state's 3D model (LoD2). No open photo shows it from the street, so windows are estimated. The roof color is from the public aerial photo, the wall color is estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     48.6893453,
+     11.6123661
+    ],
+    [
+     48.689388,
+     11.6123723
+    ],
+    [
+     48.6894007,
+     11.6121731
+    ],
+    [
+     48.6893581,
+     11.6121666
+    ]
+   ],
+   "top": 8.88,
+   "roofColor": "#6a5b51",
+   "roof": "slope",
+   "roofHeight": 2.41,
+   "slopeToward": 6,
+   "wall": "#e6e3da",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     48.6893375,
+     11.612181
+    ],
+    [
+     48.689311,
+     11.6121769
+    ],
+    [
+     48.6893054,
+     11.6122696
+    ],
+    [
+     48.6892991,
+     11.6122687
+    ],
+    [
+     48.6892987,
+     11.612276
+    ],
+    [
+     48.6892655,
+     11.6122714
+    ],
+    [
+     48.6892602,
+     11.6123537
+    ],
+    [
+     48.6893453,
+     11.6123661
+    ],
+    [
+     48.6893581,
+     11.6121666
+    ],
+    [
+     48.6893387,
+     11.612164
+    ]
+   ],
+   "top": 8.88,
+   "roofColor": "#6a5b51",
+   "roof": "slope",
+   "roofHeight": 4.8,
+   "slopeToward": 186,
+   "wall": "#e6e3da",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     48.6893372,
+     11.6122706
+    ],
+    [
+     48.6893372,
+     11.6122815
+    ],
+    [
+     48.6893425,
+     11.6122815
+    ],
+    [
+     48.6893425,
+     11.6122706
+    ]
+   ],
+   "base": 7.45,
+   "top": 9.78,
+   "wall": "#9a5f45",
+   "roofColor": "#9a5f45",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     48.6893365,
+     11.6122695
+    ],
+    [
+     48.6893365,
+     11.6122825
+    ],
+    [
+     48.6893432,
+     11.6122825
+    ],
+    [
+     48.6893432,
+     11.6122695
+    ]
+   ],
+   "base": 9.78,
+   "top": 9.88,
+   "wall": "#4a4440",
+   "roofColor": "#4a4440",
+   "windows": "none"
+  }
+ ]
+}

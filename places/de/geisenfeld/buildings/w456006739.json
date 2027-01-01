@@ -1,0 +1,65 @@
+{
+ "id": "w456006739",
+ "name": "Building in Geisenfeld",
+ "by": "Soachkatzl",
+ "shapeSources": [
+  "https://download1.bayernwolke.de/a/lod2/citygml/692_5396.gml"
+ ],
+ "notes": "Walls, eaves and roofs follow the state's 3D model (LoD2). No open photo shows it from the street, so windows are estimated. The roof color is from the public aerial photo, the wall color is estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     48.6902454,
+     11.6151054
+    ],
+    [
+     48.6902792,
+     11.6151125
+    ],
+    [
+     48.6902907,
+     11.6149974
+    ],
+    [
+     48.6902565,
+     11.61499
+    ]
+   ],
+   "top": 8.14,
+   "roofColor": "#6a5b51",
+   "roof": "slope",
+   "roofHeight": 2.07,
+   "slopeToward": 8,
+   "wall": "#cfc8ba",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     48.6902113,
+     11.6150983
+    ],
+    [
+     48.6902454,
+     11.6151054
+    ],
+    [
+     48.6902565,
+     11.61499
+    ],
+    [
+     48.6902225,
+     11.6149825
+    ]
+   ],
+   "top": 8.14,
+   "roofColor": "#6a5b51",
+   "roof": "slope",
+   "roofHeight": 2.06,
+   "slopeToward": 188,
+   "wall": "#cfc8ba",
+   "windows": "separate"
+  }
+ ]
+}

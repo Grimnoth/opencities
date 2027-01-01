@@ -4,7 +4,7 @@ import { clean, comment } from "../scripts/speed-result.mjs";
 import { readFileSync } from "node:fs";
 import { fresh, save } from "../scripts/round-result.mjs";
 import { PLACES } from "../scripts/round.mjs";
-import { another, labeledSince, next, nextRound, roundOf } from "../scripts/mini/fetch.mjs";
+import { another, labeledSince, next, nextJob, nextRound, roundOf } from "../scripts/mini/fetch.mjs";
 import { sizeOf, timesOf } from "../scripts/mini/run.mjs";
 
 const sha = "a".repeat(40), base = "b".repeat(40), five = (n) => [n, n + 0.1, n, n + 0.2, n];
@@ -107,9 +107,27 @@ test("a report becomes one number for each visit", () => {
 });
 
 const lines = (date = "2026-12-31") => PLACES.flatMap((place) => ["open", "freeze", "frame"].map((metric) => ({ place, metric, value: 5, machine: "mac-mini", date, commit: sha, runs: 9, each: Array(9).fill(5) })));
+const run = { path: ".github/workflows/daily-round.yml", event: "schedule" };
+const pack = (id, more, from) => ({ id, name: "daily-round", expired: false, size_in_bytes: 1e8, created_at: "2026-12-31T10:30:00Z", workflow_run: { id: 1, head_branch: "main", head_sha: sha, repository_id: 1, head_repository_id: 1, ...from }, ...more });
+test("the daily round goes first, then the usual pull request order resumes", () => {
+  const pulls = [pull(1, "a"), pull(2, "b", undefined, ["goes-first"])];
+  let looked = false;
+  const api = (path) => {
+    if (path.includes("name=daily-round")) return { artifacts: [pack(3)] };
+    if (path.endsWith("/actions/runs/1")) return run;
+    looked = true;
+    if (path.includes("name=speed-test")) return { artifacts: [art(1, "a"), art(2, "b")] };
+    if (path.includes("/pulls?")) return pulls;
+    return current(pulls.find((p) => path.endsWith(`/pulls/${p.number}`)));
+  };
+  assert.deepEqual(nextJob([], api, noon), { id: 3, round: true, head: sha });
+  assert.equal(looked, false);
+  assert.equal(nextJob([3], api, noon).pr, 2);
+  assert.equal(nextJob([], api, noon + 12 * 3600000).pr, 2);
+  assert.equal(nextJob([3, 2], api, noon).pr, 1);
+});
 test("only a pack that the daily run on main made is timed, once and on its own day", () => {
-  const now = Date.parse("2026-12-31T12:00:00Z"), run = { path: ".github/workflows/daily-round.yml", event: "schedule" };
-  const pack = (id, more, from) => ({ id, name: "daily-round", expired: false, size_in_bytes: 1e8, created_at: "2026-12-31T10:30:00Z", workflow_run: { id: 1, head_branch: "main", head_sha: sha, repository_id: 1, head_repository_id: 1, ...from }, ...more });
+  const now = noon;
   assert.deepEqual(nextRound([pack(1), pack(2)], [], () => run, now), { id: 2, round: true, head: sha });
   assert.equal(nextRound([pack(1), pack(2)], [2], () => run, now), null, "not yesterday's once today's is done");
   assert.equal(nextRound([pack(1, { created_at: "2026-12-30T10:30:00Z" })], [], () => run, now), null);

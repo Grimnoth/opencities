@@ -1,0 +1,115 @@
+{
+ "id": "w453599758",
+ "name": "Hochstattweg 8",
+ "by": "Soachkatzl",
+ "shapeSources": [
+  "https://download1.bayernwolke.de/a/lod2/citygml/692_5394.gml"
+ ],
+ "notes": "Walls, eaves and roofs follow the state's 3D model (LoD2). No open photo shows it from the street, so windows are estimated. The roof color is from the public aerial photo, the wall color is estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     48.6866553,
+     11.6172976
+    ],
+    [
+     48.6866692,
+     11.6173497
+    ],
+    [
+     48.6868004,
+     11.617271
+    ],
+    [
+     48.6867864,
+     11.6172183
+    ]
+   ],
+   "top": 11.39,
+   "roofColor": "#6f5f4c",
+   "roof": "slope",
+   "roofHeight": 5.1,
+   "slopeToward": 248,
+   "wall": "#ece6d8",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     48.6866692,
+     11.6173497
+    ],
+    [
+     48.6866831,
+     11.6174022
+    ],
+    [
+     48.6868144,
+     11.6173236
+    ],
+    [
+     48.6868004,
+     11.617271
+    ]
+   ],
+   "top": 11.39,
+   "roofColor": "#6f5f4c",
+   "roof": "slope",
+   "roofHeight": 5.08,
+   "slopeToward": 68,
+   "wall": "#ece6d8",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     48.6867322,
+     11.6173049
+    ],
+    [
+     48.6867322,
+     11.6173158
+    ],
+    [
+     48.6867376,
+     11.6173158
+    ],
+    [
+     48.6867376,
+     11.6173049
+    ]
+   ],
+   "base": 10.59,
+   "top": 12.29,
+   "wall": "#9a5f45",
+   "roofColor": "#9a5f45",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     48.6867315,
+     11.6173039
+    ],
+    [
+     48.6867315,
+     11.6173168
+    ],
+    [
+     48.6867382,
+     11.6173168
+    ],
+    [
+     48.6867382,
+     11.6173039
+    ]
+   ],
+   "base": 12.29,
+   "top": 12.39,
+   "wall": "#4a4440",
+   "roofColor": "#4a4440",
+   "windows": "none"
+  }
+ ]
+}

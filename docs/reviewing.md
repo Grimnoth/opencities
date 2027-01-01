@@ -330,7 +330,7 @@ William decided this on December 27, 2026: single buildings, and small features 
 
 **Changes to a live place's map and facts go in by themselves too,** also large ones (William, December 31, 2026), once GitHub's checks and Claude's review pass. He chose that under [When to ask a person](#when-to-ask-a-person), which has the exact rules, and the page there shows whether it is still so.
 
-**Everything else waits for a person:** new places, detailed 3D models and all code, also a place's own builder file and drawing scripts, unless [somebody chose otherwise for its kind](#when-to-ask-a-person). To hold one back, comment on it or add the label `hold`.
+**Everything else waits for a person:** new places, detailed 3D models and all code, also a place's own builder file and drawing scripts, unless [somebody chose otherwise for its kind](#when-to-ask-a-person). A maintainer's comment also holds a pull request back. Keep unfinished work in draft until its evidence is ready. Don't add `hold` for drafts, CI, review or speed. Reserve it for an exceptional stop with a [public reason, owner and release condition](decision-cards.md#on-hold). Take back any earlier train approval before releasing it.
 
 **Afterwards:**
 

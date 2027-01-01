@@ -1,0 +1,131 @@
+{
+ "id": "w452750664",
+ "name": "Kirchenweg 2a",
+ "by": "Soachkatzl",
+ "shapeSources": [
+  "https://download1.bayernwolke.de/a/lod2/citygml/690_5394.gml"
+ ],
+ "notes": "Walls, eaves and roofs follow the state's 3D model (LoD2). No open photo shows it from the street, so windows are estimated. The roof color is from the public aerial photo, the wall color is estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     48.6826124,
+     11.5978072
+    ],
+    [
+     48.6825991,
+     11.5978072
+    ],
+    [
+     48.6825991,
+     11.5978661
+    ],
+    [
+     48.6826126,
+     11.597866
+    ],
+    [
+     48.6826125,
+     11.5979281
+    ],
+    [
+     48.6826587,
+     11.5979283
+    ],
+    [
+     48.682659,
+     11.5977486
+    ],
+    [
+     48.6826127,
+     11.5977484
+    ]
+   ],
+   "top": 9.33,
+   "roofColor": "#896e4d",
+   "roof": "slope",
+   "roofHeight": 5.6,
+   "slopeToward": 180,
+   "wall": "#ece6d8",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     48.6826587,
+     11.5979283
+    ],
+    [
+     48.6827022,
+     11.5979284
+    ],
+    [
+     48.6827023,
+     11.5977488
+    ],
+    [
+     48.682659,
+     11.5977486
+    ]
+   ],
+   "top": 9.33,
+   "roofColor": "#896e4d",
+   "roof": "slope",
+   "roofHeight": 4.07,
+   "slopeToward": 0,
+   "wall": "#ece6d8",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     48.6826523,
+     11.5978329
+    ],
+    [
+     48.6826523,
+     11.5978438
+    ],
+    [
+     48.6826577,
+     11.5978438
+    ],
+    [
+     48.6826577,
+     11.5978329
+    ]
+   ],
+   "base": 8.17,
+   "top": 10.23,
+   "wall": "#9a5f45",
+   "roofColor": "#9a5f45",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     48.6826516,
+     11.5978319
+    ],
+    [
+     48.6826516,
+     11.5978448
+    ],
+    [
+     48.6826583,
+     11.5978448
+    ],
+    [
+     48.6826583,
+     11.5978319
+    ]
+   ],
+   "base": 10.23,
+   "top": 10.33,
+   "wall": "#4a4440",
+   "roofColor": "#4a4440",
+   "windows": "none"
+  }
+ ]
+}

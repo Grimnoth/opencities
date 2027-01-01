@@ -1,0 +1,20 @@
+{"source":"OpenStreetMap contributors","license":"ODbL","read":"2027-01-01","timeZone":"Asia/Kathmandu","raised":{},"buried":[],"shops":[
+{"id":"n9800996444","name":"Rastriya Banijya Bank","kind":"bank","at":[26.65909,87.55971]},
+{"id":"n9800996447","name":"Prime Commercial Bank","kind":"bank","at":[26.65918,87.56076]},
+{"id":"n9800996449","name":"Prabhu Bank","kind":"bank","at":[26.66018,87.5597]},
+{"id":"n9800996452","name":"NMB","kind":"bank","at":[26.6595,87.55949]},
+{"id":"n9800996477","name":"Muktinath Bank","kind":"bank","at":[26.66079,87.56036]},
+{"id":"n9800996486","name":"Mero MicroFInance","kind":"bank","at":[26.66,87.56266]},
+{"id":"n9800996495","name":"Kamana Bikas Bank","kind":"bank","at":[26.66065,87.55899]},
+{"id":"n9800996504","name":"Jeevan Bikas Laghubitta","kind":"bank","at":[26.65933,87.56163]},
+{"id":"n9800996512","name":"GMBFL","kind":"bank","at":[26.63343,87.55434]},
+{"id":"n9800996917","name":"Garima Bikas Bank","kind":"bank","at":[26.66051,87.56133]},
+{"id":"n9800996928","name":"Citizen Bank","kind":"bank","at":[26.66088,87.55987]},
+{"id":"n9801540809","name":"Thapa hotel and lodge","kind":"restaurant","at":[26.66114,87.56]},
+{"id":"n9801540810","name":"Talipa Khaja Ghar","kind":"restaurant","at":[26.68759,87.57976]},
+{"id":"n9801540814","name":"Morang fast food","kind":"restaurant","at":[26.65808,87.55874]},
+{"id":"n9801540815","name":"Mangalabare Sekuwa Corner","kind":"restaurant","at":[26.66012,87.59034]},
+{"id":"n9801548119","name":"Gorkha Kitchen Pathari Branch","kind":"restaurant","at":[26.66059,87.56122]},
+{"id":"n9801548120","name":"Elshan Fresh House","kind":"restaurant","at":[26.66242,87.59087]},
+{"id":"n9801548122","name":"Chitto Mitho Momos - the taste of hills","kind":"restaurant","at":[26.65702,87.55944]}
+]}

@@ -1,0 +1,123 @@
+{
+ "id": "w229894945",
+ "name": "Regensburger Straße 31",
+ "by": "Soachkatzl",
+ "shapeSources": [
+  "https://download1.bayernwolke.de/a/lod2/citygml/692_5394.gml"
+ ],
+ "notes": "Walls, eaves and roofs follow the state's 3D model (LoD2). No open photo shows it from the street, so windows are estimated. The roof color is from the public aerial photo, the wall color is estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     48.6867224,
+     11.6177398
+    ],
+    [
+     48.6867299,
+     11.6177639
+    ],
+    [
+     48.68677,
+     11.6177952
+    ],
+    [
+     48.6867996,
+     11.6177745
+    ],
+    [
+     48.6868144,
+     11.6176756
+    ]
+   ],
+   "top": 8.8,
+   "roofColor": "#6a5b51",
+   "roof": "slope",
+   "roofHeight": 2.26,
+   "slopeToward": 245,
+   "wall": "#e6e3da",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     48.68677,
+     11.6177952
+    ],
+    [
+     48.68676,
+     11.6178617
+    ],
+    [
+     48.6867671,
+     11.617885
+    ],
+    [
+     48.6867731,
+     11.6178817
+    ],
+    [
+     48.6868593,
+     11.6178209
+    ],
+    [
+     48.6867996,
+     11.6177745
+    ]
+   ],
+   "top": 8.8,
+   "roofColor": "#6a5b51",
+   "roof": "slope",
+   "roofHeight": 2.26,
+   "slopeToward": 65,
+   "wall": "#e6e3da",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     48.6867996,
+     11.6177745
+    ],
+    [
+     48.6868593,
+     11.6178209
+    ],
+    [
+     48.6868144,
+     11.6176756
+    ]
+   ],
+   "top": 8.8,
+   "roofColor": "#6a5b51",
+   "roof": "slope",
+   "roofHeight": 2.26,
+   "slopeToward": 335,
+   "wall": "#e6e3da",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     48.68676,
+     11.6178617
+    ],
+    [
+     48.68677,
+     11.6177952
+    ],
+    [
+     48.6867299,
+     11.6177639
+    ]
+   ],
+   "top": 8.8,
+   "roofColor": "#6a5b51",
+   "roof": "slope",
+   "roofHeight": 1.52,
+   "slopeToward": 155,
+   "wall": "#e6e3da",
+   "windows": "separate"
+  }
+ ]
+}
