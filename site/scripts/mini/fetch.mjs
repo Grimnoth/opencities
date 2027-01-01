@@ -39,7 +39,11 @@ export function next(artifacts, pulls, done, read, latest, now = Date.now()) {
   }
   queue.sort((a, b) => a.rank - b.rank || b.first - a.first || a.created - b.created || a.id - b.id);
   for (const { id, pull } of queue) {
-    const live = latest(pull);
+    let live;
+    try { live = latest(pull); } catch {
+      console.warn(`Could not check pull request ${pull.number}; trying again next turn`);
+      continue;
+    }
     if (live.mergeable !== true || live.state !== "open" || live.base.ref !== "main" || live.head.sha !== pull.head.sha) continue;
     // Somebody who can write here made the branch, or a maintainer read this version and added the label.
     if (live.head.repo?.full_name !== REPO && !(live.head.repo && live.labels.some((l) => l.name === "speed-test") && read(live))) continue;

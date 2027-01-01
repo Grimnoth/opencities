@@ -63,7 +63,7 @@ The order matters: when two of them pull against each other, the higher one wins
   - GitHub counts what each version draws. The counts are the same every time, but they can't see a slower shader, so a change to the drawing code always needs the test. `site/scripts/speed-plan.mjs` has the rules, and where each part of the viewer can be seen
   - The Mac mini runs that test by itself and leaves its times in a comment, usually within the hour. A comment about an older commit no longer counts. For a pull request from a fork, read the change first and then add the label `speed-test`. It counts only for the version that is there at that moment: after a new push, read again, then remove the label and add it again. If no comment comes, run the test by hand. The times are advice: a page can fake its own
 
-    The mini waits at least ten minutes after GitHub packs a test and skips conflicts with `main`. It takes ready pull requests before drafts and those on `hold` last. In each group, `goes-first` comes first, then the oldest waiting test.
+    The mini waits at least ten minutes after GitHub packs a test. If a pull request conflicts with `main` or GitHub can't say yet, the mini skips it and checks again next turn. It takes ready pull requests before drafts and those on `hold` last. In each group, `goes-first` comes first, then the oldest waiting test.
   - It says "on foot" or "after dark" when that is where the change shows. Then also run `node site/scripts/frames.mjs` with `WALK=1` or `NIGHT=1`
   - If a place couldn't be counted, or the check failed, decide by hand: a change to the drawing code or to what every place is made of needs the test
 - [ ] A speed test covers a first visit too:

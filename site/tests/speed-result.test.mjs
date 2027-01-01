@@ -36,6 +36,25 @@ test("ready before drafts before holds, goes-first within each group, then longe
     done.push(id);
   }
 });
+test("the oldest bundle goes by creation time, not id", () => {
+  const packs = [art(1, "a"), art(2, "b", { created_at: "2026-12-31T10:00:00Z" })];
+  assert.equal(next(packs, [pull(1, "a"), pull(2, "b")], [], assert.fail, current, noon).id, 2);
+});
+test("a failed lookup leaves the next candidate or the daily round free to run", () => {
+  const packs = [art(1, "a"), art(2, "b")], pulls = [pull(1, "a"), pull(2, "b")];
+  const latest = (p) => {
+    if (p.number === 1) throw new Error("timeout");
+    return current(p);
+  };
+  assert.equal(next(packs, pulls, [], assert.fail, latest, noon).id, 2);
+  assert.equal(next(packs, pulls, [2], assert.fail, latest, noon), null);
+  assert.equal(next(packs, pulls, [2], assert.fail, current, noon).id, 1);
+});
+test("a pull request closed or retargeted since listing is skipped", () => {
+  for (const change of [{ state: "closed" }, { base: { ref: "other" } }]) {
+    assert.equal(next([art(1, "a")], [pull(1, "a")], [], assert.fail, (p) => ({ ...current(p), ...change }), noon), null);
+  }
+});
 test("only ask about candidates in order, skipping conflicts, unknown answers and changed heads", () => {
   const pulls = ["a", "b", "c", "d", "e"].map((head, i) => pull(i + 1, head)), asked = [];
   const latest = (p) => {
@@ -50,10 +69,10 @@ test("only ask about candidates in order, skipping conflicts, unknown answers an
 });
 test("wait ten minutes for the latest pack, even when the same commit was packed before", () => {
   const packs = [art(1, "x"), art(2, "x", { created_at: new Date(noon).toISOString() })], pulls = [pull(1, "x")];
-  assert.equal(next(packs, pulls, [], assert.fail, assert.fail, noon + 599999), null);
+  assert.equal(next(packs, pulls, [], assert.fail, current, noon + 599999), null);
   assert.equal(next([packs[0], { ...packs[1], size_in_bytes: 2e9 }], pulls, [], assert.fail, current, noon), null);
   assert.equal(next(packs, pulls, [], assert.fail, current, noon + 600000).id, 2);
-  assert.equal(next(packs, pulls, [2], assert.fail, assert.fail, noon + 600000), null);
+  assert.equal(next(packs, pulls, [2], assert.fail, current, noon + 600000), null);
 });
 test("only the current bundle of an open pull request, and a fork's only with the label", () => {
   assert.equal(next([art(2, "y")], [pull(6, "y")], [2]), null, "once only");
