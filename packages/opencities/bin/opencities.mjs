@@ -101,12 +101,13 @@ const HELP = `OpenCities: build our cities in 3D, together.
       --replaces w1,w2  --partly          Other blocks it stands in for, or that it covers only one wing
       --houses                            Keep the name and page of every house it stands in for, as in a row
       --open                             People walk through it, such as a canopy over a street
+      --carries                          A station whose own columns hold up the tracks, so the map's posts under them go
       --hollow                            Other buildings stand inside its outline, so only the shape itself is clicked
       --gate "4, 4.5, lat, lon, lat, lon"   A way through it on foot: width and height in meters, then its two ends. Repeat it for more
       --credit "Project name"  --notes "What was estimated"
   opencities check [places/us/portland]   Check one place, or all of them
 `;
-const { values, positionals: [command, target, file, ...others] } = parseArgs({ allowPositionals: true, options: { at: { type: "string" }, reach: { type: "string" }, extract: { type: "string" }, approved: { type: "string" }, near: { type: "string" }, mid: { type: "string" }, most: { type: "string" }, "photo-year": { type: "string" }, name: { type: "string" }, within: { type: "string" }, only: { type: "string" }, list: { type: "boolean" }, ...Object.fromEntries(["building", "by", "source", "license", "turn", "scale", "replaces", "credit", "notes"].map((k) => [k, { type: "string" }])), partly: { type: "boolean" }, hollow: { type: "boolean" }, open: { type: "boolean" }, under: { type: "boolean" }, houses: { type: "boolean" }, areas: { type: "boolean" }, stations: { type: "boolean" }, gate: { type: "string", multiple: true }, help: { type: "boolean", short: "h" } } });
+const { values, positionals: [command, target, file, ...others] } = parseArgs({ allowPositionals: true, options: { at: { type: "string" }, reach: { type: "string" }, extract: { type: "string" }, approved: { type: "string" }, near: { type: "string" }, mid: { type: "string" }, most: { type: "string" }, "photo-year": { type: "string" }, name: { type: "string" }, within: { type: "string" }, only: { type: "string" }, list: { type: "boolean" }, ...Object.fromEntries(["building", "by", "source", "license", "turn", "scale", "replaces", "credit", "notes"].map((k) => [k, { type: "string" }])), partly: { type: "boolean" }, hollow: { type: "boolean" }, open: { type: "boolean" }, carries: { type: "boolean" }, under: { type: "boolean" }, houses: { type: "boolean" }, areas: { type: "boolean" }, stations: { type: "boolean" }, gate: { type: "string", multiple: true }, help: { type: "boolean", short: "h" } } });
 const say = (...m) => console.log(...m);
 
 async function create(query) {

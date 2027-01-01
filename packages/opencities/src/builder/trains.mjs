@@ -8,6 +8,7 @@ import { systemOf } from "../engine/rail-kinds.mjs";
 import { timeline } from "../engine/timetable.ts";
 import { readExtract } from "./extract.mjs";
 import { inside, insideOf, METERS, project } from "./geo.mjs";
+import { carrierOf } from "./models.mjs";
 import { overpass, RECENT } from "./net.mjs";
 import { ON_ROAD, seatRails, UNDER } from "./seat.mjs";
 import { viaductsIn } from "./records.mjs";
@@ -363,7 +364,9 @@ function groundwork(elements, { center, reach, id = "" }, scene, { measured, mod
   const water = ringsOf(scene.water), islands = ringsOf(scene.islands), land = ringsOf(scene.land), within = (rings, x, y) => rings.some(({ box, in: on }) => x >= box[0] && y >= box[1] && x <= box[2] && y <= box[3] && on([x, y]));
   const wet = (x, y) => !within(islands, x, y) && (within(water, x, y) || (land.length > 0 && !within(land, x, y)));
   const spans = new Squares(); for (const m of models) { const line = (m.road?.along ?? []).map(([lat, lon]) => flat({ lat, lon })); for (let i = 0; i + 1 < line.length; i++) spans.add(...line[i], ...line[i + 1], [...line[i], ...line[i + 1]]); }
-  const modeled = (x, y) => [...spans.near(x, y, x, y, 12)].some((s) => toLine(x, y, ...s)[0] < 12);
+  // A station's model can hold up the tracks with its own columns.
+  const carriers = models.filter((m) => m.carries).map((m) => carrierOf(m, center));
+  const modeled = (x, y) => [...spans.near(x, y, x, y, 12)].some((s) => toLine(x, y, ...s)[0] < 12) || carriers.some((on) => on([x * 2, y * 2]));
   uncover(net, ground, (box) => ringsOf([...scene.buildings ?? []].map((b) => b.slice(2)).concat(scene.green ?? [], scene.water ?? []).filter((r) => { for (let i = 0; i + 1 < r.length; i += 2) if (r[i] / 2 > box[0] && r[i] / 2 < box[2] && r[i + 1] / 2 > box[1] && r[i + 1] / 2 < box[3]) return true; return false; })));
   const tracksNear = raise(net, { ground, roads, bridges, wet, measured, modeled });
   return { net, roads, tracksNear, flat, half };

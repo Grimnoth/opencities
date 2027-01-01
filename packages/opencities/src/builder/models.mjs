@@ -17,6 +17,14 @@ export function coverOf(m, center, paved = false, low = 40) {
   return Object.assign((q) => tops.some((t) => inside(q, t)), { box: boxOf(tops.flat()) });
 }
 
+/** Whether a point, given in half meters from the map's center, lies over the ground plan of a model that holds up the railway above it. The plan is the band around all of its corners, so the halls between its columns count too. */
+export function carrierOf(m, center) {
+  const [east, north] = spotOf(m, center), points = cornersOf(m).map(([x, , y]) => [(x + east) / 5, (y + north) / 5]).sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  const half = (list) => list.reduce((r, p) => { while (r.length > 1 && (r.at(-1)[0] - r.at(-2)[0]) * (p[1] - r.at(-2)[1]) <= (r.at(-1)[1] - r.at(-2)[1]) * (p[0] - r.at(-2)[0])) r.pop(); r.push(p); return r; }, []).slice(0, -1);
+  const ring = [...half(points), ...half(points.toReversed())];
+  return (q) => inside(q, ring);
+}
+
 /** A model of a bridge says how high its road is and where it ends, so the map's own road runs level across it. One that brings its measured line along needs this only when it is `raised`: the map doesn't say that the road is a bridge, as on a wharf. */
 export const roadsOver = (models) => models.filter((m) => m.road && (!m.road.along || m.road.raised)).map(({ road }) => ({ whole: true, deck: road.height, width: road.width, towers: road.ends.map((at) => ({ at })), along: road.raised && road.along }));
 
