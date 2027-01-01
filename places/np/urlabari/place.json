@@ -1,0 +1,91 @@
+{
+  "id": "np/urlabari",
+  "name": "Urlabari",
+  "region": "Koshi Province",
+  "country": "Nepal",
+  "kind": "city",
+  "center": [
+    26.6667,
+    87.6167
+  ],
+  "reach": 4000,
+  "population": 70908,
+  "populationSource": "https://www.citypopulation.de/en/nepal/mun/admin/morang/0517__urlabari/",
+  "qualifies": "Urlabari has about 70,908 people.",
+  "osm": "node/3481538971",
+  "style": "nepal",
+  "maintainers": [
+    "meravi"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 19647,
+    "drawn": 19647,
+    "recorded": 0,
+    "floors": 4,
+    "guessed": 19643,
+    "sections": 6,
+    "bridges": 9,
+    "trees": 45216,
+    "mappedTrees": 15
+  },
+  "relief": 58,
+  "built": "2027-01-01",
+  "added": "2027-01-01",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "World Bank Climate Change Knowledge Portal, ERA5 0.25 degree (contains modified Copernicus Climate Change Service information)",
+      "license": "CC BY 4.0",
+      "url": "https://datacatalog.worldbank.org/search/dataset/0065626/climate-change-knowledge-portal-observed-climate-data-era5-0-25-degree",
+      "used": "Average rain and warmth, for how wild grass looks"
+    }
+  ],
+  "private": [
+    "w235585949",
+    "w388020687",
+    "w616557220"
+  ],
+  "view": {
+    "at": [
+      26.6667,
+      87.6167
+    ],
+    "facing": 35,
+    "distance": 600,
+    "rise": 0.35
+  },
+  "landmarks": [
+    {
+      "id": "w555376001",
+      "name": "Urlabari Municipality"
+    },
+    {
+      "id": "w521107480",
+      "name": "Urlabari Post Office"
+    },
+    {
+      "id": "w264561219",
+      "name": "Shree Pashupati Higher Secondary Boarding School"
+    },
+    {
+      "id": "w521601597",
+      "name": "Madan Bhandari Memorial Academy Nepal-Administrative Office"
+    },
+    {
+      "id": "w520081605",
+      "name": "Deepshika Montessori school"
+    }
+  ]
+}
