@@ -1,0 +1,126 @@
+{
+  "id": "w396770468",
+  "name": "Building on Rua António Pedro",
+  "by": "ee02217",
+  "shapeSources": [
+    "https://dados.gov.pt/pt/datasets/ortofotos-25-cm-portugal-continental-2025/",
+    "https://github.com/ee02217/opencities/blob/pr-pictures/lisbon-clay-roofs-ee02217-cc-by-4.0.jpg",
+    "https://www.openstreetmap.org/way/396770468"
+  ],
+  "notes": "A pitched clay tile roof, as in the official aerial photo of 2025. Its color is from that photo, and the white gables from a photo of the roofs. The outline is OpenStreetMap's and the middle of the roof has the height in the national laser scan. The pitch is estimated. The corner is rounded as in that photo.",
+  "sections": [
+    {
+      "outline": [
+        [
+          38.7281179,
+          -9.1357421
+        ],
+        [
+          38.728118,
+          -9.1357361
+        ],
+        [
+          38.7281189,
+          -9.1357302
+        ],
+        [
+          38.7281206,
+          -9.1357246
+        ],
+        [
+          38.728123,
+          -9.1357194
+        ],
+        [
+          38.7281261,
+          -9.1357149
+        ],
+        [
+          38.7281298,
+          -9.1357111
+        ],
+        [
+          38.7281339,
+          -9.1357082
+        ],
+        [
+          38.7281384,
+          -9.1357062
+        ],
+        [
+          38.728143,
+          -9.1357053
+        ],
+        [
+          38.7282553,
+          -9.1356961
+        ],
+        [
+          38.7282643,
+          -9.1358457
+        ],
+        [
+          38.7282194,
+          -9.1358515
+        ],
+        [
+          38.7282284,
+          -9.1360184
+        ],
+        [
+          38.7282733,
+          -9.1360184
+        ],
+        [
+          38.7282778,
+          -9.136122
+        ],
+        [
+          38.7281653,
+          -9.1361313
+        ],
+        [
+          38.7281606,
+          -9.1361312
+        ],
+        [
+          38.728156,
+          -9.13613
+        ],
+        [
+          38.7281517,
+          -9.1361278
+        ],
+        [
+          38.7281477,
+          -9.1361247
+        ],
+        [
+          38.7281441,
+          -9.1361207
+        ],
+        [
+          38.7281412,
+          -9.136116
+        ],
+        [
+          38.7281389,
+          -9.1361108
+        ],
+        [
+          38.7281374,
+          -9.1361051
+        ],
+        [
+          38.7281367,
+          -9.1360992
+        ]
+      ],
+      "top": 19.5,
+      "roof": "gable",
+      "roofHeight": 3.0,
+      "roofColor": "#be918a",
+      "ridge": "short"
+    }
+  ]
+}

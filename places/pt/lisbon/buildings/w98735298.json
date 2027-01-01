@@ -1,0 +1,58 @@
+{
+  "id": "w98735298",
+  "name": "Building on Rua António Pedro",
+  "by": "ee02217",
+  "shapeSources": [
+    "https://dados.gov.pt/pt/datasets/ortofotos-25-cm-portugal-continental-2025/",
+    "https://github.com/ee02217/opencities/blob/pr-pictures/lisbon-clay-roofs-ee02217-cc-by-4.0.jpg",
+    "https://www.openstreetmap.org/way/98735298"
+  ],
+  "notes": "A pitched clay tile roof, as in the official aerial photo of 2025. Its color is from that photo, and the white gables from a photo of the roofs. The outline is OpenStreetMap's and the middle of the roof has the height in the national laser scan. The pitch is estimated.",
+  "sections": [
+    {
+      "outline": [
+        [
+          38.7324774,
+          -9.1352874
+        ],
+        [
+          38.7325402,
+          -9.1352816
+        ],
+        [
+          38.7325537,
+          -9.1354601
+        ],
+        [
+          38.7325537,
+          -9.1354946
+        ],
+        [
+          38.7324908,
+          -9.1355003
+        ],
+        [
+          38.7324863,
+          -9.1354083
+        ],
+        [
+          38.7324908,
+          -9.1354025
+        ],
+        [
+          38.7324908,
+          -9.135368
+        ],
+        [
+          38.7324819,
+          -9.1353737
+        ]
+      ],
+      "top": 19.0,
+      "roof": "gable",
+      "roofHeight": 3.0,
+      "roofColor": "#a97772",
+      "ridge": "short"
+    }
+  ]
+}

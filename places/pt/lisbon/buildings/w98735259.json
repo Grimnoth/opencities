@@ -1,0 +1,70 @@
+{
+  "id": "w98735259",
+  "name": "Building in Arroios",
+  "by": "ee02217",
+  "shapeSources": [
+    "https://dados.gov.pt/pt/datasets/ortofotos-25-cm-portugal-continental-2025/",
+    "https://github.com/ee02217/opencities/blob/pr-pictures/lisbon-clay-roofs-ee02217-cc-by-4.0.jpg",
+    "https://www.openstreetmap.org/way/98735259"
+  ],
+  "notes": "A pitched clay tile roof, as in the official aerial photo of 2025. Its color is from that photo, and the white gables from a photo of the roofs. The outline is OpenStreetMap's and the middle of the roof has the height in the national laser scan. The pitch is estimated.",
+  "sections": [
+    {
+      "outline": [
+        [
+          38.7324908,
+          -9.1357248
+        ],
+        [
+          38.7326121,
+          -9.1356385
+        ],
+        [
+          38.7326525,
+          -9.1357306
+        ],
+        [
+          38.7326391,
+          -9.1357363
+        ],
+        [
+          38.732657,
+          -9.1357766
+        ],
+        [
+          38.7326705,
+          -9.1357709
+        ],
+        [
+          38.7327064,
+          -9.1358342
+        ],
+        [
+          38.7325852,
+          -9.1359205
+        ],
+        [
+          38.7325447,
+          -9.1358572
+        ],
+        [
+          38.7325582,
+          -9.1358457
+        ],
+        [
+          38.7325402,
+          -9.1358054
+        ],
+        [
+          38.7325313,
+          -9.1358169
+        ]
+      ],
+      "top": 17.5,
+      "roof": "gable",
+      "roofHeight": 3.0,
+      "roofColor": "#b18579",
+      "ridge": "short"
+    }
+  ]
+}
