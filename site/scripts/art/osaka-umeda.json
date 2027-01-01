@@ -1,5 +1,5 @@
 {
- "about": "Outlines and heights of nine buildings, cut from OpenCities' map of Osaka (places/jp/osaka/scene.json, commit 80b2de52, looked at on 2026-12-28). Meters east and north of `at`. `turn` is how far the building is turned, clockwise in degrees.",
+ "about": "Outlines and heights of eight buildings, cut from OpenCities' map of Osaka (places/jp/osaka/scene.json, commit 80b2de52, looked at on 2026-12-28). Meters east and north of `at`. `turn` is how far the building is turned, clockwise in degrees.",
  "credit": "© OpenStreetMap contributors, ODbL 1.0. Heights: Project PLATEAU, Ministry of Land, Infrastructure, Transport and Tourism of Japan, compatible with CC BY 4.0, simplified by OpenCities.",
  "license": "ODbL-1.0",
  "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
