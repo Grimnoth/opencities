@@ -3,35 +3,118 @@
   "name": "Belbari",
   "region": "Koshi Province",
   "country": "Nepal",
+  "names": {
+    "hi": {
+      "name": "बेलबारी नगरपालिका",
+      "region": "कोशी प्रदेश"
+    },
+    "ne": {
+      "name": "बेलबारी नगरपालिका",
+      "region": "कोशी प्रदेश"
+    }
+  },
   "kind": "city",
   "center": [
-    26.6667,
-    87.4167
+    26.64,
+    87.452
   ],
   "reach": 4000,
-  "population": 81771,
-  "populationSource": "https://www.citypopulation.de/en/nepal/mun/admin/morang/0501__belbari/",
-  "qualifies": "Belbari has about 81,771 people.",
+  "population": null,
+  "populationSource": null,
+  "qualifies": "Belbari is a city, a town or a village.",
   "osm": "relation/10433480",
+  "wikidata": null,
   "style": "nepal",
   "maintainers": [
     "meravi"
   ],
   "photos": null,
   "counts": {
-    "mapped": 19379,
-    "drawn": 19379,
+    "mapped": 16632,
+    "drawn": 16632,
     "recorded": 0,
-    "floors": 4,
-    "guessed": 19375,
-    "sections": 0,
-    "bridges": 8,
-    "trees": 47385,
-    "mappedTrees": 21
+    "floors": 0,
+    "guessed": 16632,
+    "sections": 1,
+    "bridges": 6,
+    "trees": 45746,
+    "mappedTrees": 10
   },
-  "relief": 77,
+  "relief": 68,
   "built": "2027-01-01",
   "added": "2027-01-01",
+  "view": {
+    "at": [
+      26.6535,
+      87.4512
+    ],
+    "facing": 35,
+    "distance": 700,
+    "rise": 0.35
+  },
+  "landmarks": [
+    {
+      "id": "w316776317",
+      "name": "Laxmimarga Sports Stadium",
+      "shape": [
+        {
+          "ends": [
+            [
+              26.65608,
+              87.45196
+            ],
+            [
+              26.6562,
+              87.45196
+            ]
+          ],
+          "width": 14,
+          "low": 46,
+          "high": 56
+        }
+      ]
+    },
+    {
+      "id": "w520214148",
+      "name": "Ram Janaki Mandir"
+    },
+    {
+      "id": "w521757697",
+      "name": "Laxmimarga-Dangihat Hospital"
+    },
+    {
+      "id": "n9802044228",
+      "name": "Durga Mandir",
+      "shape": [
+        {
+          "ends": [
+            [
+              26.65631,
+              87.46639
+            ],
+            [
+              26.65643,
+              87.46639
+            ]
+          ],
+          "width": 14,
+          "low": 47,
+          "high": 57
+        }
+      ]
+    },
+    {
+      "id": "w522237187",
+      "name": "Mount Everest English Boarding School"
+    }
+  ],
+  "private": [
+    "w524679934",
+    "w524680005",
+    "w524680040",
+    "w524680114",
+    "w524680366"
+  ],
   "sources": [
     {
       "name": "OpenStreetMap contributors",
@@ -50,44 +133,6 @@
       "license": "CC BY 4.0",
       "url": "https://datacatalog.worldbank.org/search/dataset/0065626/climate-change-knowledge-portal-observed-climate-data-era5-0-25-degree",
       "used": "Average rain and warmth, for how wild grass looks"
-    }
-  ],
-  "private": [
-    "w524679934",
-    "w524680005",
-    "w524680040",
-    "w524680114",
-    "w524680366"
-  ],
-  "view": {
-    "at": [
-      26.6667,
-      87.4167
-    ],
-    "facing": 35,
-    "distance": 600,
-    "rise": 0.35
-  },
-  "landmarks": [
-    {
-      "id": "w524711690",
-      "name": "Belbari Municipality"
-    },
-    {
-      "id": "w522237187",
-      "name": "Mount Everest English Boarding School"
-    },
-    {
-      "id": "w1277757777",
-      "name": "Aadarsha Secondary English Boarding School"
-    },
-    {
-      "id": "w956452824",
-      "name": "Niriv"
-    },
-    {
-      "id": "w525195484",
-      "name": "Genesa Education Services(GES)"
     }
   ]
 }
