@@ -3,6 +3,7 @@ import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:f
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
+import { fileURLToPath } from "node:url";
 import { checkPlace } from "../src/check.mjs";
 import { CONTRIBUTED } from "../src/engine/data.ts";
 import { partGeometry, ROOF } from "../src/engine/parts.ts";
@@ -15,8 +16,10 @@ const least = (list, k) => Math.min(...list.map((c) => c[k])), most = (list, k) 
 
 test("a generated roof below its section base warns once without failing the place", (t) => {
   const at = mkdtempSync(join(tmpdir(), "roof-fit-")), folder = join(at, "us/hanover"), file = join(folder, "scene.json");
-  t.after(() => rmSync(at, { recursive: true, force: true }));
-  cpSync(new URL("../../../places/us/hanover", import.meta.url), folder, { recursive: true });
+  const from = process.cwd();
+  t.after(() => { process.chdir(from); rmSync(at, { recursive: true, force: true }); });
+  process.chdir(fileURLToPath(new URL("../../..", import.meta.url)));
+  cpSync("places/us/hanover", folder, { recursive: true });
   const scene = JSON.parse(readFileSync(file, "utf8")), before = checkPlace(folder);
   const section = (top, base, roof, rise) => [top, base, roof, rise, ...house(roof).slice(4)];
   scene.parts = [section(20, 12, ROOF.gable, 8), section(20, 0, 0, 200), section(20, 14, ROOF.gable, 8), section(18.2, 0, ROOF.slope, 23)];
