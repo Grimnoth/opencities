@@ -648,6 +648,14 @@ test("reading many marks never uses up the time for the last look", async () => 
   assert.equal((await send(slow, numbers.map((n) => said(n))))[1].ok, "train"); assert.equal(after, 1);
 });
 
+test("William's Go on his own pull request needs no review by Claude, and nobody else's Go on it, nor his on another, does without", async () => {
+  const unread = { claude: ["PENDING", "William's own, so Claude doesn't read it and a person decides"] }, go = async (author, me, more = {}) => (await send(hub([{ number: 1, author, ...unread, ...more }], { me }), [said(1)]))[1];
+  assert.equal((await go("william-wei-zhu", "william-wei-zhu")).ok, "train");
+  assert.equal((await go("william-wei-zhu", "andyszy")).why, "waiting");
+  assert.equal((await go("andyszy", "andyszy")).why, "waiting");
+  assert.equal((await go("ana", "william-wei-zhu")).why, "waiting");
+  assert.equal((await go("william-wei-zhu", "william-wei-zhu", { checks: checks("FAILURE") })).why, "checks");
+});
 test("a pull request that changed since is never closed, and Claude's new answer never makes a note go out twice", async () => {
   const h = hub([{ number: 1 }], { refuse: (_, path) => { if (path.endsWith("/comments")) h.state.get(1).head = "b".repeat(40); return 0; } });
   assert.equal((await send(h, [said(1, "No", { note: "We have one." })]))[1].why, "moved"); assert.equal(h.state.get(1).state, "OPEN");
