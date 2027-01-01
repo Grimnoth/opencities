@@ -23,15 +23,20 @@ start a second timer.
 
 ## What to do next
 
-These five pull requests are **open**, not on `main`:
+The picker from [#1951](https://github.com/william-wei-zhu/opencities/pull/1951)
+is on `main`. It waits ten minutes, then prefers mergeable, ready pull
+requests over drafts and holds. The installed copy on Andy's mini is being
+updated from `main` today, January 1. A separate pull request will put the
+daily round first.
+
+These four pull requests are **open**, not on `main`:
 
 | Pull request | What it changes |
 | --- | --- |
 | [#1940](https://github.com/william-wei-zhu/opencities/pull/1940) | Post results for an earlier commit without replacing current results. |
-| [#1951](https://github.com/william-wei-zhu/opencities/pull/1951) | Wait ten minutes, then prefer mergeable, ready pull requests over drafts and holds. |
 | [#1952](https://github.com/william-wei-zhu/opencities/pull/1952) | Explain when to follow “Speed test needed?”. Words only, not a change to `ready` or `review`. |
 | [#1957](https://github.com/william-wei-zhu/opencities/pull/1957) | Step 1: define requests and check the “Speed comparison” notice in `site/scripts/mini/timing.mjs` before deciding whether to time an opening. No dispatch or execution. |
-| [#1958](https://github.com/william-wei-zhu/opencities/pull/1958) | Step 2, independent of step 1: install in standby. Keep #1951's picker and pagination when bringing the two together. |
+| [#1958](https://github.com/william-wei-zhu/opencities/pull/1958) | Step 2, independent of step 1: install in standby. Keep the picker and pagination from `main`. |
 
 1. **Step 1a must land before any worker uses either check answer to
    dispatch or skip an opening.** Have the `answer` job in
@@ -41,7 +46,7 @@ These five pull requests are **open**, not on `main`:
    rejected. The change edits the check and cannot vouch for itself.
    A maintainer merges it by hand.
 2. **Try standby** on a clean second Mac after #1958, as below.
-3. **Share claims and show who is working.** Bring in #1940 and #1951.
+3. **Share claims and show who is working.** Bring in #1940.
    Test two workers racing, sleeping and losing replies. Drain the old
    timer and reconcile delivered bundle IDs before enabling shared polling.
    Drain claims before rolling back.
@@ -60,8 +65,8 @@ can copy from `/dev/workers`, starting with repository writers. His goal:
 “as easy to run as possible - like one script or even an electron app”.
 One command checks the Mac, asks once for the administrator password,
 installs, verifies and prints status. Nothing to edit. Ship one versioned
-bundle with pinned Node, eventually without a checkout, and `status --json`
-for a page or app. These are goals; #1958 registers only on the Mac.
+bundle with pinned Node, eventually without a checkout. #1958 implements
+`status --json` for a page or app but registers only on the Mac.
 
 **Install after #1958 merges.** On a plugged-in Apple silicon Mac, use a
 clean checkout of reviewed, current `main`, Node 22 or later and your own
