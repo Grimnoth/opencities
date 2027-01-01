@@ -1,7 +1,7 @@
 import * as THREE from "three";
 import type { SceneData } from "./build.ts";
 import { letGo } from "./corners.ts";
-import { APART, BASIN, cuttings, darkness, dim, type Edge, openGround, sunken } from "./cuttings.ts";
+import { APART, BASIN, cuttings, darkness, dim, type Edge, LIGHT, openGround, sunken } from "./cuttings.ts";
 import type { Deck, Ground } from "./hills.ts";
 import { overheadOf } from "./overhead.ts";
 import { type Look, type System, trackLook } from "./rail-kinds.mjs";
@@ -131,9 +131,8 @@ export const STREET = 7, PROUD = 0.07;
 const STRIDE = 6;
 /** From here on, the number is how the track looks, in the shader's list. */
 const TRACK = 20;
-/** Tracks under a street or in a tunnel. How far trains stay in sight in there, from the way in. */
+/** Tracks under a street or in a tunnel. */
 export const ROOFED = 8;
-const INSIDE = 36;
 /** Added to that number: only the rails, or only the ties. */
 const RAILS = 100, TIES = 200;
 const SLOPE = 1, STEEL = 2, STONE = 3, EDGE = 4, LINE = 5, ROOF = 6, PAINTED = 7, COVER = 16, CONTACT = 17, WALL = 15;
@@ -738,7 +737,10 @@ export async function buildRails(data: Rails, ground: Ground, skin: Skin, rest: 
       if (!away) { const last = r.cars[r.cars.length - 1]; busy[r.index].push([(front - last.behind - last.long / 2 - 4) * r.way.scale, (front + 90) * r.way.scale]); }
       r.cars.forEach((car, i) => {
         const mesh = meshes[car.kind], n = (next[car.kind] = (next[car.kind] ?? -1) + 1), s = front - car.behind, reach = car.long * 0.34;
-        if (away || s - car.long / 2 < -0.7 || s + car.long / 2 > r.way.long + 0.7 || r.way.hidden.some(([a, b]) => s - car.long / 2 > a + INSIDE && s + car.long / 2 < b - INSIDE)) { mesh.setMatrixAt(n, none); car.mover.y = -1e4; return; }
+        // Beyond the lit lead the route can diverge from the drawn bore. Hide
+        // the car when its nose reaches darkness, never before its tail is in.
+        const inside = Math.max(car.long / 2, LIGHT - car.long / 2);
+        if (away || s - car.long / 2 < -0.7 || s + car.long / 2 > r.way.long + 0.7 || r.way.hidden.some(([a, b]) => s > a + inside && s < b - inside)) { mesh.setMatrixAt(n, none); car.mover.y = -1e4; return; }
         spot(r.way, s + reach, fore); spot(r.way, s - reach, aft);
         z.subVectors(fore, aft).normalize();
         if (car.back) z.negate();

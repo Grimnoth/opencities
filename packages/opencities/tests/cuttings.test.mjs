@@ -5,7 +5,7 @@ import { dug, packed, unpacked } from "../src/builder/trains.mjs";
 import { cuttings, openGround } from "../src/engine/cuttings.ts";
 import { footingOf } from "../src/engine/footing.ts";
 import { worldOf } from "../src/engine/explore/collide.ts";
-import { Corners } from "../src/engine/rails.ts";
+import { carShape, Corners } from "../src/engine/rails.ts";
 
 const place = { center: [41, -87], reach: 1000 }, scene = { roads: [], decks: [] }, METERS = 111_320, flat = () => 0;
 const spot = (x, y) => ({ lat: 41 + y / METERS, lon: -87 + x / (METERS * Math.cos((41 * Math.PI) / 180)) });
@@ -178,6 +178,21 @@ test("both stencil passes share an opening and release its CPU copy after upload
   assert.equal(position.getX(position.count - 2), 100);
   position.onUploadCallback();
   assert.equal(position.array, null);
+});
+test("a shallow tunnel has continuous earth over the locomotive, including the seam and blind end", () => {
+  const faces = [], dig = cuttings(flat, () => ({ quad: (...args) => faces.push(args), add() {} }));
+  const line = [0, 5, 10].map((x) => ({ x, y: -1.3 - x * 0.05, z: 0 }));
+  const edge = { wide: 2.3, up: 0, shared: false };
+  dig.add({ line, edges: line.map(() => [edge, { ...edge, shared: true }]), sides: line.map(() => [0, 1]), mouths: [true, false], dark: [0, 0.5, 1], gravel: 20 });
+  const loco = carShape({ long: 20, look: "loco" });
+  loco.computeBoundingBox();
+  const earth = faces.filter((q) => q[7] === 19).map((q) => q.slice(0, 4));
+  for (const p of line) {
+    assert.ok(earth.some((q) => q.some((v) => v.x === p.x && v.z === 0 && v.y > p.y + 0.12 + loco.boundingBox.max.y)));
+    for (const way of [-1, 1]) assert.ok(earth.some((q) => q.some((v) => v.x === p.x && v.z * way > edge.wide && v.y < 0)));
+  }
+  assert.ok(earth.some((q) => q.some((p) => p.x > 10 && p.y < 0)));
+  loco.dispose();
 });
 test("the openings in the ground face up, so from a cutting people see the sky", () => {
   const p = (x) => ({ x, y: -5, z: 0 }), dig = cuttings(() => 0, () => ({ quad() {} })), edge = { wide: 2.3, up: 0, shared: false };

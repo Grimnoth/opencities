@@ -14,7 +14,8 @@ export const BASIN = 12;
 export const SLAB = 0.6;
 /** How far a tunnel's wall goes on past its end, in meters, where the track beside it is drawn a little farther. */
 const PAST = 8;
-const HEADROOM = 4.8, LEAST = 4, THICK = 0.3, PARAPET = 0.9, WALL = 18, EARTH = 19;
+// The cover must clear the locomotive's 4.82 m bow and the 0.12 m lift over the rails.
+const HEADROOM = 4.8, LEAST = 4.5, THICK = 0.3, PARAPET = 0.9, WALL = 18, EARTH = 19;
 /** How far the light of day reaches into a tunnel, in meters. */
 export const LIGHT = 32;
 /** What a corner belongs to, and in its fraction how dark it is there, from 0 to 1. */
@@ -23,7 +24,7 @@ export const dim = (kind: number, dark: number) => kind + 0.45 * Math.max(0, Mat
 export const sunken = (ground: Ground, p: Point, [u, v]: number[]) => Math.max(0, Math.max(ground(p.x, p.z), ground(p.x + u * 1.9, p.z + v * 1.9), ground(p.x - u * 1.9, p.z - v * 1.9)) - p.y + 0.2);
 
 /** How high the underside of a roof is over rails at `y`, with the ground at `land`. Under a street it is as low as it has to be. */
-export const roofAt = (y: number, land: number) => { const free = land - 0.35; return Math.max(y + LEAST, Math.min(y + HEADROOM, free)); };
+export const roofAt = (y: number, land: number) => Math.max(y + LEAST, Math.min(y + HEADROOM, land - SLAB - 0.1));
 
 export type Edge = { wide: number; up: number; shared: boolean };
 type Four = [number, number, number, number];
@@ -165,8 +166,13 @@ export function cuttings(ground: Ground, solid: (p: Point) => Corners) {
       /** The lowest ground over a point and halfway to the next ones, so a roof between two points stays under it as well. */
       const lowest = (i: number) => { let low = Infinity; for (const j of [i - 1, i + 1]) if (line[j]) for (const t of [0, 0.25, 0.5, 0.75]) for (const way of [-1, 0, 1]) { const [p, q] = [i, j].map((k) => beside(k, way && way * wide(k, way), 0)); low = Math.min(low, ground(p.x + (q.x - p.x) * t, p.z + (q.z - p.z) * t)); } return low; };
       const roof = line.map((p, i) => roofAt(p.y, roofed ? lowest(i) : land(i, 0)));
-      /** Earth covers a roof that stands out of the ground a little, and slopes down beside it. A high one is a building of its own. */
-      const earth = line.every((_, i) => [-1, 1].every((way) => roof[i] + SLAB - land(i, way * (wide(i, way) + THICK)) < 3));
+      // A covered track at street level is a building, not a buried tunnel.
+      const earth = roofed && line.every((p, i) => p.y < land(i, 0) - 0.3);
+      const shoulder = (i: number, way: number) => {
+        const edge = way * (wide(i, way) + THICK), top = roof[i] + SLAB;
+        const off = edge + way * (Math.max(0, top - land(i, edge)) * 1.8 + 0.3);
+        return beside(i, off, Math.min(top, land(i, off)) - 0.1);
+      };
       /** A lid over half the bed from one point to the next, in as many pieces as the ground needs. */
       const lid = (i: number, way: number, from = 0, to = 1) => {
         // Over a tunnel only as far as its roof stands out of the ground, or someone could look past the end of the roof.
@@ -198,13 +204,17 @@ export function cuttings(ground: Ground, solid: (p: Point) => Corners) {
             const wide4 = [i, j, j, i].map((k) => way * wide(k, way)) as Four, over4 = [line[i].y, line[j].y, line[j].y, line[i].y];
             if (lone) c.quad(beside(i, wide4[0], low[0]), beside(j, wide4[1], low[1]), beside(j, wide4[1], roof[j]), beside(i, wide4[0], roof[i]), back, wide4, v, kinds, [low[0], low[1], roof[j], roof[i]].map((y, k) => y - over4[k]));
             c.quad(beside(i, 0, roof[i]), beside(j, 0, roof[j]), beside(j, way * wide(j, way), roof[j]), beside(i, way * wide(i, way), roof[i]), [0, -1, 0], [0, 0, wide4[1], wide4[0]], v, kinds, [roof[i], roof[j], roof[j], roof[i]].map((y, k) => y - over4[k]));
-            const top = [roof[i] + SLAB, roof[j] + SLAB]; if ([i, j].every((k, m) => top[m] < Math.min(edge[m], land(k, 0)) + 0.35)) continue;
-            const high = [i, j].map((k, m) => Math.max(0, top[m] - Math.min(edge[m], top[m]))), kind = earth ? EARTH : WALL, over = lone ? THICK : 0;
+            const top = [roof[i] + SLAB, roof[j] + SLAB];
+            if ([i, j].every((k, m) => top[m] < Math.min(edge[m], land(k, 0)))) continue;
+            const kind = earth ? EARTH : WALL, over = lone || earth ? THICK : 0;
             c.quad(beside(i, 0, top[0]), beside(j, 0, top[1]), beside(j, way * (wide(j, way) + over), top[1]), beside(i, way * (wide(i, way) + over), top[0]), [0, 1, 0], none, none, kind);
-            if (!lone) continue;
-            if (!earth) { face(THICK, [edge[0] - 0.4, edge[1] - 0.4], top, out, WALL); continue; }
-            const foot = [i, j].map((k, m) => { const off = way * (wide(k, way) + THICK + high[m] * 1.8 + 0.3); return beside(k, off, Math.min(top[m], land(k, off)) - 0.1); });
-            c.quad(foot[0], foot[1], beside(j, way * (wide(j, way) + THICK), top[1]), beside(i, way * (wide(i, way) + THICK), top[0]), [0, 1, 0], none, none, EARTH);
+            if (!earth) {
+              if (lone) face(THICK, [edge[0] - 0.4, edge[1] - 0.4], top, out, WALL);
+              continue;
+            }
+            // Shared beds need no inner wall, but adjacent roofs can differ in
+            // height or end at different places. Let their earth banks overlap.
+            c.quad(shoulder(i, way), shoulder(j, way), beside(j, way * (wide(j, way) + THICK), top[1]), beside(i, way * (wide(i, way) + THICK), top[0]), [0, 1, 0], none, none, EARTH);
           } else if (lone) {
             // The wall stands a little over the street, and is lower where the cutting begins. Beside a higher track it only reaches up to that one, and beside one as low as this there is none.
             const high = [i, j].map((k, m) => Math.max(bed[k], edge[m] + PARAPET * Math.min(1, under[k] / 1.2)));
@@ -220,6 +230,17 @@ export function cuttings(ground: Ground, solid: (p: Point) => Corners) {
         const c = solid(line[k]), a = last ? 1 : -1, out: [number, number, number] = [sides[k][1] * a, 0, -sides[k][0] * a], across = (y: number, way: number, more: number, off = 0): Point => { const p = beside(k, way * (wide(k, way) + more), y); return { x: p.x - out[0] * off, y, z: p.z - out[2] * off }; };
         const four: [number, number, number, number] = [0, 0, 0, 0];
         if (!mouths[last ? 1 : 0]) {
+          const top = roof[k] + SLAB;
+          if (earth && top > land(k, 0)) {
+            // Run the bank down past the end of a short modeled lead.
+            const reach = (top - land(k, 0)) * 1.8 + 0.3;
+            const crest = across(top, 0, 0), toe = across(0, 0, 0, -reach);
+            toe.y = ground(toe.x, toe.z) - 0.1;
+            for (const way of [-1, 1]) {
+              const side = across(top, way, THICK), foot = shoulder(k, way);
+              c.quad(side, foot, toe, crest, [0, 1, 0], four, four, EARTH);
+            }
+          }
           if (dark[k] < 1) continue;
           c.quad(across(bed[k] - 0.1, -1, 0), across(bed[k] - 0.1, 1, 0), across(roof[k], 1, 0), across(roof[k], -1, 0), out.map((v) => -v) as [number, number, number], four, four, dim(WALL, 1));
           // The track beside it may go on for a few meters more. Its tunnel has a wall there too, so nobody looks out between the two ends.
@@ -231,6 +252,11 @@ export function cuttings(ground: Ground, solid: (p: Point) => Corners) {
         c.quad(across(roof[k], -1, l, 0.5), across(roof[k], 1, r, 0.5), across(top, 1, r, 0.5), across(top, -1, l, 0.5), out.map((v) => -v) as [number, number, number], four, [roof[k], roof[k], top, top], WALL);
         c.quad(across(top, -1, l), across(top, 1, r), across(top, 1, r, 0.5), across(top, -1, l, 0.5), [0, 1, 0], four, four, WALL);
         // The ends of the tunnel's own walls, so no gap shows where they meet those of the cutting.
+        if (earth && roof[k] + SLAB > land(k, 0)) for (const way of [-1, 1]) {
+          if (shared(k, way)) continue;
+          const crest = across(roof[k] + SLAB, way, THICK), foot = shoulder(k, way);
+          for (const p of [crest, foot, { ...crest, y: foot.y }]) c.add(p, out, 0, 0, EARTH);
+        }
         for (const [way, m] of [[-1, l], [1, r]] as const) if (m) c.quad(across(bed[k] - 0.1, way, 0), across(bed[k] - 0.1, way, m), across(roof[k], way, m), across(roof[k], way, 0), out, four, [bed[k], bed[k], roof[k], roof[k]], WALL);
         for (const [way, m] of [[-1, l], [1, r]] as const) if (m) c.quad(across(roof[k] - 0.5, way, m), across(roof[k] - 0.5, way, m, 0.5), across(top, way, m, 0.5), across(top, way, m), [sides[k][0] * way, 0, sides[k][1] * way], four, [roof[k], roof[k], top, top], WALL);
       }

@@ -149,6 +149,21 @@ test("trains move with the clock, and nothing shows deep in a tunnel", async () 
   rails.clock(0); rails.update(5); near(rails.clock(), 5);
   rails.dispose();
 });
+test("a coach stays until its tail enters but its nose never runs beyond the lit tunnel lead", async () => {
+  const data = small();
+  data.trains.short.cars = ["end"];
+  const rails = await build(data), time = timeline(data.routes[0], 20.6, 20);
+  for (const front of [510, 540, 680, 710]) {
+    let lo = 0, hi = time.total;
+    for (let i = 0; i < 20; i++) {
+      const mid = (lo + hi) / 2;
+      if (time.at(mid) < front) lo = mid; else hi = mid;
+    }
+    rails.clock(hi);
+    assert.equal(rails.trains.length, front === 510 || front === 710 ? 1 : 0, `front at ${front}`);
+  }
+  rails.dispose();
+});
 test("Warsaw's railways pass the check, and mistakes are named", () => {
   const warsaw = JSON.parse(readFileSync(new URL("../../../places/pl/warsaw/rails.json", import.meta.url), "utf8"));
   assert.deepEqual(checkRails(warsaw), []); assert.deepEqual(checkRails(small()), []);
