@@ -23,6 +23,7 @@ import { HOURS, type Time } from "./light.ts";
 import { hourAt, moonAt, moved, nameOf, nightAt, type Sun, sunAt } from "./sun.ts";
 import { GROVE, type Grove, grovesOf, type Moment, noticed, thickest } from "./season.ts";
 import { CHERRY, IPE, JACARANDA, KANZAN } from "./tree-shapes.mjs";
+import type { SpottedKind } from "./spotted.ts";
 import { apart, beside, blocksOf, holds, only, pick, seenOf, shell, type Solid, solidsOf, wallsInSteps } from "./pick.ts";
 import { awaited, caughtUp, drawing, prepare as prepareFor, shown, taking } from "./prepare.ts";
 import { type Car, drivesLeft } from "./traffic.ts";
@@ -96,6 +97,8 @@ export type Options = {
   /** Whether the requested building detail needs a retry. */
   onTileError?: (failed: boolean) => void;
 };
+/** What is at a spot that someone pointed at. `place` is the city it belongs to, which can be the one next door. */
+export type Spotted = { kind: SpottedKind; place: string; at: [lat: number, lon: number]; id?: string; name?: string };
 export type CityView = Awaited<ReturnType<typeof start>>;
 type Pose = { angle: number; rise: number; distance: number; at: [lat: number, lon: number] };
 export type Gaze = { cam: Pose; goal: Pose; lift: number; /** The building it is going to on the next map, by its map id. */ elsewhere?: string | null };
@@ -463,6 +466,26 @@ async function start(el: HTMLElement, { place: id, base = "https://opencities.de
     caster.setFromCamera(new THREE.Vector2(x, y), camera);
     // Buildings without a map id have nothing to tell, but they still stand in front of others.
     return pick(caster.ray, [...solids(), ...(streaming ? mapWalls() : walls())], city.ground)?.id || null;
+  };
+  /** Who wants to know what the next tap is on. Until they have it, a tap chooses nothing. */
+  let pointed: ((what: Spotted | null) => void) | null = null, spot: ReturnType<typeof import("./spotted.ts").spotter> | null = null, marker: ReturnType<typeof import("./explore/landing.ts").ringOn> | null = null;
+  const pointAt = async (x: number, y: number) => {
+    const tell = pointed, caster = new THREE.Raycaster();
+    caster.setFromCamera(new THREE.Vector2(x, y), camera);
+    const { spotter } = await import("./spotted.ts");
+    if (gone() || tell !== pointed) return;
+    spot ??= spotter({ ...data, reach: place.reach }, groundAt);
+    const got = spot(caster.ray, { solids: [...solids(), ...(streaming ? mapWalls() : walls())], trees: city.trees(), lights: person ? [] : city.lamps(), posts: person?.posts() ?? [] });
+    if (!got) return tell?.(null);
+    const streets = got.road !== undefined || got.deck !== undefined ? await roadFacts().catch(() => null) : null;
+    if (gone() || tell !== pointed) return;
+    const name = got.id ? facts[got.id]?.name : got.road !== undefined ? streets?.road(got.road)?.name : got.deck !== undefined ? streets?.deck(got.deck)?.name : undefined;
+    const { ringOn } = await import("./explore/landing.ts");
+    if (gone() || tell !== pointed) return;
+    const on = new THREE.Vector3(got.x, got.y + 0.1, got.z);
+    (marker ??= ringOn(city.scene)).show(on, Math.max(0.5, camera.position.distanceTo(on) * 0.022));
+    wake();
+    tell?.({ kind: got.kind, place: next?.owner(got.x, got.z)?.id ?? place.id, at: [place.center[0] - got.z / 111320, place.center[1] + got.x / (111320 * Math.cos((place.center[0] * Math.PI) / 180))], ...(got.id && { id: got.id }), ...(name && { name }) });
   };
   /** The side to look from: open country far below, and not much of a turn. A cliff shows its face there, and a fall its whole drop. */
   const facing = (x: number, z: number, distance: number) => {
@@ -1277,9 +1300,11 @@ async function start(el: HTMLElement, { place: id, base = "https://opencities.de
       view.style.cursor = "grab";
       // A drag never counts as a tap.
       if (walked > 8 || fingers.size || e.button) return;
+      const r = view.getBoundingClientRect();
+      if (pointed) return void pointAt(((e.clientX - r.left) / r.width) * 2 - 1, 1 - ((e.clientY - r.top) / r.height) * 2);
       const name = idUnder(e, e.pointerType === "mouse" ? 2 : 9);
       if (name) return choose(name);
-      const r = view.getBoundingClientRect(), ray = new THREE.Raycaster();
+      const ray = new THREE.Raycaster();
       ray.setFromCamera(new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, 1 - ((e.clientY - r.top) / r.height) * 2), camera);
       if (watchTrain(ray.ray)) return;
       const hit = pick(ray.ray, solids())?.id ?? null;
@@ -1537,6 +1562,9 @@ async function start(el: HTMLElement, { place: id, base = "https://opencities.de
       const [e, n] = flat(at), x = e / 2, z = -n / 2, wall = solids().filter((o) => !o.open && apart(o.ring, x, -z) < 8);
       chosen = tagAt(name, new THREE.Vector3(x, Math.max(city.ground(x, z) + 10, ...wall.map((o) => o.high + 6)), z), "#ffffff");
       Object.assign(goal, { x, z, distance: Math.min(goal.distance, distance) });
+      // Among towers the view looks far above the street, which would leave a spot this close below the picture.
+      const near = park ? Math.min(1, goal.distance / home.distance) : 1;
+      framed = { aloft: (chosen.at.y - level(x, z, near)) / near, distance: goal.distance };
       nudge();
     },
     /** Where a building or a sight stands, or null while the map doesn't have it. */
@@ -1573,11 +1601,16 @@ async function start(el: HTMLElement, { place: id, base = "https://opencities.de
     select: (building: string | null) => select(building, true),
     /** Chooses whatever is at a spot on the screen, from -1 to 1 each way, while someone walks. It leaves them where they are. */
     tap(x: number, y: number) {
+      if (pointed) return void pointAt(x, y);
       const px = ((x + 1) / 2) * width, py = ((1 - y) / 2) * height, r = box.getBoundingClientRect();
       const name = idUnder({ clientX: r.left + px, clientY: r.top + py }, 6);
       if (name) return choose(name);
       choose(under(x, y));
     },
+    /** Tells what each tap is on, such as a tree or a road, and marks the spot with a ring. Until it is called with null, taps choose nothing. */
+    pointOut(tell: ((what: Spotted | null) => void) | null) { pointed = tell; if (!tell) { marker?.show(null); wake(); } },
+    /** Whether someone is pointing something out right now. */
+    pointing: () => pointed !== null,
     /** Whether a building with a page is at a spot on the screen, from -1 to 1 each way. It chooses nothing. */
     has: (x: number, y: number) => under(x, y) !== null,
     /** Shows the stops of a tour as numbered pins. `seen` holds the ids already visited, and `aim` the one someone is on the way to, which shows its name. */

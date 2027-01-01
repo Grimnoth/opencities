@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import { DAY, HOUR } from "../src/lib/limits.ts";
-import { NOTE, parse, TAGS } from "../src/lib/report.ts";
+import { FITS, NOTE, parse, spotId, spotIn, TAGS } from "../src/lib/report.ts";
 import { clean, KEPT, LIMITS, newest, receive, reported, wrong } from "../src/lib/reports.ts";
 import { linesOf } from "../scripts/reports.mjs";
 
@@ -32,8 +32,19 @@ const nth = (n) => ({ ...report, id: id(n), on: `w${n}` });
 test("a report is read only when every part of it makes sense", () => {
   assert.deepEqual(parse({ ...report, note: "hello" }, places), report, "words are left out without Something else");
   assert.deepEqual(parse({ ...report, tags: ["name", "shape", "name"] }, places), report, "a tag counts once");
-  assert.deepEqual(parse({ ...report, tags: [...TAGS], version: "a".repeat(40) }, places)?.tags, [...TAGS]);
+  assert.deepEqual(parse({ ...report, tags: [...FITS.building], version: "a".repeat(40) }, places)?.tags, [...FITS.building]);
   for (const [why, x] of Object.entries({ nothing: null, text: "hi", "a bad id": { ...report, id: "../own/secret" }, "an unknown place": { ...report, place: "pt/porto" }, "a map id with words": { ...report, on: "w12 hi" }, "no building": { ...report, on: "" }, "no tags": { ...report, tags: [] }, "an unknown tag": { ...report, tags: ["shape", "ugly"] }, "tags as text": { ...report, tags: "shape" }, "too many tags": { ...report, tags: Array(8).fill("shape") }, "words as the version": { ...report, version: "hello" } })) assert.equal(parse(x, places), null, why);
+});
+test("anything on the map can be reported, with words, by its kind and its spot", () => {
+  for (const [kind, tags] of Object.entries(FITS)) {
+    const on = spotId(kind, [38.7139123, -9.1394]), sent = { ...report, on, tags: ["other"], note: "It floats" };
+    assert.deepEqual(parse(sent, places), sent, kind);
+    assert.deepEqual(parse({ ...report, on, tags: [...tags] }, places)?.tags, TAGS.filter((t) => tags.includes(t)), kind);
+  }
+  assert.equal(spotId("tree", [38.7139123, -9.1394]), "tree@38.71391,-9.13940");
+  assert.deepEqual(spotIn("tree@38.71391,-9.13940"), { kind: "tree", at: [38.71391, -9.1394] });
+  for (const on of ["cat@38.71391,-9.13940", "tree@98.71391,-9.13940", "tree@38.7,-9.1", "tree@38.71391,-9.13940 hi", "constructor@38.71391,-9.13940"]) assert.equal(parse({ ...report, on, tags: ["other"] }, places), null, on);
+  assert.equal(parse({ ...report, on: "tree@38.71391,-9.13940", tags: ["name"] }, places), null, "a tree has no name to get wrong");
 });
 test("a report is kept once, and nothing says who sent it", async () => {
   const b = base();

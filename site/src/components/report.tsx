@@ -1,13 +1,13 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { NOTE, type Reported, REPORTS, type Tag, TAGS } from "@/lib/report";
+import { FITS, NOTE, type Reported, REPORTS, type Tag, TAGS } from "@/lib/report";
 import { useText } from "./text";
 
-const Icon = ({ path, size = 22 }: { path: string; size?: number }) => <svg className="shrink-0" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d={path} /></svg>;
-const FLAG = "M5 21V4h13l-2.500 4.500L18 13H5", TICK = "M5 12.500l4.500 4.500L19 7.500";
+export const Icon = ({ path, size = 22 }: { path: string; size?: number }) => <svg className="shrink-0" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d={path} /></svg>;
+export const FLAG = "M5 21V4h13l-2.500 4.500L18 13H5", TICK = "M5 12.500l4.500 4.500L19 7.500";
 
 type Outcome = "sent" | "already" | "often" | "failed";
-async function send(id: string, place: string, on: string, tags: Tag[], note?: string): Promise<Outcome> {
+export async function send(id: string, place: string, on: string, tags: Tag[], note?: string): Promise<Outcome> {
   try {
     const r = await fetch("/api/reports", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id, place, on, tags, note, version: /^[0-9a-f]{40}$/.test(process.env.LIVE_COMMIT ?? "") ? process.env.LIVE_COMMIT : "" }), signal: AbortSignal.timeout(20_000) });
     return r.status === 202 ? "sent" : r.status === 409 ? "already" : r.status === 429 ? "often" : "failed";
@@ -66,7 +66,7 @@ export function ReportWrong({ place, on, onSent }: { place: string; on: string; 
     <section ref={form} tabIndex={-1} aria-labelledby="report-title" className="grid gap-3 rounded-lg border border-line bg-surface p-4 outline-none">
       <h3 id="report-title" className="text-lg leading-snug font-semibold">{t("report.title")}</h3>
       <div className="flex flex-wrap gap-2">
-        {TAGS.map((tag) => {
+        {FITS.building.map((tag) => {
           const chosen = tags.includes(tag);
           return <button key={tag} aria-pressed={chosen} disabled={busy} onClick={() => setTags(chosen ? tags.filter((x) => x !== tag) : [...tags, tag])} className={`flex min-h-11 items-center gap-1.5 rounded-lg border px-3.5 text-base font-medium ${chosen ? "border-[#1d5fae] bg-[#1d5fae] text-white" : "border-line bg-page hover:border-ink"}`}>{chosen && <Icon path={TICK} size={16} />}{t(`report.${tag}`)}</button>;
         })}

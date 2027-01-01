@@ -536,7 +536,7 @@ export function Walk({ onPhoto, places, found, area: areaId, box, layer, listen,
   const spotOf = (e: React.PointerEvent) => { const r = e.currentTarget.getBoundingClientRect(); return [((e.clientX - r.left) / r.width) * 2 - 1, 1 - ((e.clientY - r.top) / r.height) * 2] as const; };
   const shopAt = (e: React.PointerEvent) => me.current?.shop(...spotOf(e)) ?? null;
   /** A shop's sign first, then the building. Anywhere else closes what was open. */
-  const tap = (e: React.PointerEvent) => { const found = shopAt(e); setShop(found); setTray(false); setEmoji(false); setCrowd(false); if (!found) city.current?.tap(...spotOf(e)); };
+  const tap = (e: React.PointerEvent) => { if (city.current?.pointing()) return city.current.tap(...spotOf(e)); const found = shopAt(e); setShop(found); setTray(false); setEmoji(false); setCrowd(false); if (!found) city.current?.tap(...spotOf(e)); };
   /** What is going on with rides, and what someone can do about it. Both people must want it, and either can end it. */
   const yes = () => live.current?.answer(true), no = () => live.current?.answer(false), off = () => live.current?.off();
   type Press = [label: string, press: () => void, main?: boolean];
