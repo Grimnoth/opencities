@@ -8,7 +8,9 @@ const SHORT = 150;
 /** A main cable sags by about a tenth of the span, so its towers rise about a ninth of it above the road. The towers of straight cables are taller: about a fifth of the span between two, and two fifths of the longer side from a single one. */
 const RISE = { suspension: 1 / 9, stayed: 1 / 5, single: 2 / 5 };
 
-const isHung = (t) => /^(suspension|cable-stayed|self-anchored_suspension)$/.test(t?.["bridge:structure"] ?? ""), isTower = (t) => t?.["bridge:support"] === "pylon";
+const isHung = (t) => /^(suspension|cable-stayed|self-anchored_suspension)$/.test(t?.["bridge:structure"] ?? ""), 
+  // Some tag the whole road as the tower.
+  isTower = (t) => t?.["bridge:support"] === "pylon" && !isHung(t);
 /** Takes these out of what the map says about the ground, unless they are something there too. */
 export function takeHung(ground) {
   const hung = ground.filter((e) => isHung(e.tags) || isTower(e.tags)), other = (t) => ["natural", "landuse", "leisure", "waterway"].some((k) => t[k]);

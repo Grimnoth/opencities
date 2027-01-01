@@ -1,0 +1,219 @@
+{
+  "id": "gb/bromsgrove",
+  "name": "Bromsgrove",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Bromsgrove",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Bromsgrove",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Bromsgrove",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Bromsgrove",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Bromsgrove",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Bromsgrove",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Bromsgrove",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Bromsgrove",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Bromsgrove",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Bromsgrove",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Bromsgrove",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Bromsgrove",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Bromsgrove",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Bromsgrove",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Bromsgrove",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Bromsgrove",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Bromsgrove",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Bromsgrove",
+      "region": "England"
+    },
+    "th": {
+      "name": "Bromsgrove",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    52.332,
+    -2.059
+  ],
+  "reach": 4000,
+  "population": 29237,
+  "populationSource": "https://www.wikidata.org/wiki/Q1190876",
+  "qualifies": "Bromsgrove has about 29,237 people.",
+  "osm": "relation/1875160",
+  "wikidata": "Q1190876",
+  "style": "bromsgrove",
+  "maintainers": [
+    "dirk1978"
+  ],
+  "photos": [
+    800,
+    1840,
+    4200
+  ],
+  "counts": {
+    "mapped": 14755,
+    "drawn": 14755,
+    "recorded": 14336,
+    "floors": 0,
+    "guessed": 419,
+    "sections": 5813,
+    "bridges": 100,
+    "trees": 88808,
+    "mappedTrees": 57657
+  },
+  "relief": 150,
+  "built": "2026-12-29",
+  "added": "2026-12-29",
+  "view": {
+    "at": [
+      52.33416,
+      -2.0646
+    ],
+    "facing": 35,
+    "distance": 420,
+    "rise": 0.32
+  },
+  "landmarks": [
+    {
+      "id": "w54513616",
+      "name": "St John the Baptist Church",
+      "names": {
+        "es": "Iglesia de San Juan Bautista",
+        "hi": "सेंट जॉन द बैप्टिस्ट चर्च, ब्रोम्सग्रोव"
+      }
+    },
+    {
+      "id": "w37828250",
+      "name": "Danzey Green Windmill"
+    },
+    {
+      "id": "w121519283",
+      "name": "St Bartholomew's Church",
+      "names": {}
+    },
+    {
+      "id": "w54859220",
+      "name": "Bromsgrove School Chapel"
+    },
+    {
+      "id": "w54869293",
+      "name": "Artrix",
+      "names": {
+        "es": "Artrix",
+        "fr": "Artrix",
+        "de": "Artrix"
+      }
+    }
+  ],
+  "unfinished": [
+    {
+      "id": "w54871673",
+      "why": "The Dolphin Centre was demolished, and the laser scan shows bare ground. The map still has it.",
+      "source": "https://www.cotswoldjournal.co.uk/news/regional/17710853.bulldozers-move-in-on-bromsgrove-dolphin-centre/",
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "w67884278",
+      "why": "The map still has it, but the laser scan shows bare ground, so it was demolished.",
+      "source": "https://environment.data.gov.uk/survey",
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "w67884385",
+      "why": "The map still has it, but the laser scan shows bare ground, so it was demolished.",
+      "source": "https://environment.data.gov.uk/survey",
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "w340676521",
+      "why": "The map still has it, but the laser scan shows bare ground, so it was demolished.",
+      "source": "https://environment.data.gov.uk/survey",
+      "checked": "2026-12-29"
+    }
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Environment Agency, LIDAR Composite 1 m (2022), edited by OpenCities",
+      "license": "OGL-UK-3.0",
+      "url": "https://environment.data.gov.uk/survey",
+      "notice": "© Environment Agency copyright and/or database right 2022. All rights reserved.",
+      "used": "Bare ground, and heights and shapes of roofs"
+    },
+    {
+      "name": "Environment Agency, LIDAR Composite 1 m (2022), edited by OpenCities",
+      "license": "OGL-UK-3.0",
+      "url": "https://environment.data.gov.uk/survey",
+      "notice": "© Environment Agency copyright and/or database right 2022. All rights reserved.",
+      "used": "Positions and heights of trees"
+    },
+    {
+      "name": "Contains modified Copernicus Sentinel data 2025",
+      "license": "Copernicus Sentinel data terms (free, full and open)",
+      "url": "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice",
+      "used": "Aerial photos"
+    }
+  ]
+}

@@ -5,4 +5,4 @@ import { guide } from "@/lib/github";
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
 
-export const GET = (request: Request) => arrive(request, appOf(), guide);
+export const GET = (request: Request) => arrive(request, appOf(), guide, true);

@@ -1,0 +1,13 @@
+{
+  "id": "w512166857",
+  "name": "Bear Canyon Suspension Bridge",
+  "by": "tbrecheisen",
+  "facts": {
+    "height": {
+      "value": 33.3,
+      "source": "https://www.usgs.gov/3d-elevation-program",
+      "checked": "2026-12-30"
+    }
+  },
+  "notes": "From the bottom of the gully to the top of the steel portals, measured in the public laser scan of 2023. The deck hangs 24 m over the bottom, and the portals stand 9.3 m over the deck."
+}

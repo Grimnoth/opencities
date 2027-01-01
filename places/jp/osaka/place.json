@@ -116,6 +116,11 @@
   "built": "2026-12-27",
   "added": "2026-12-27",
   "private": ["w245405690", "w268225936", "w428237808"],
+  "blossoms": {"from": "03-27", "to": "04-10", "source": "https://www.nippon.com/ja/guide-to-japan/sakura00127029/", "checked": "2026-12-30"},
+  "famousTrees": [
+    {"species": "Prunus x yedoensis", "parks": [[34.687, 135.524]], "count": 3000, "source": "https://www.nippon.com/ja/guide-to-japan/sakura00127029/", "checked": "2026-12-30"},
+    {"species": "Ginkgo biloba", "streets": ["御堂筋"], "rows": true, "apart": 20, "tall": 15, "source": "https://koyo.walkerplus.com/topics/article/1158419/", "checked": "2026-12-30"}
+  ],
   "sources": [
     {
       "name": "OpenStreetMap contributors",

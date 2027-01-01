@@ -1,0 +1,13 @@
+{
+  "id": "w1014988419",
+  "name": "Estadio León",
+  "by": "VictorMMorG",
+  "facts": {
+    "height": {
+      "value": 20.4,
+      "source": "https://github.com/VictorMMorG/leon-3d/blob/main/monumentos/MEDIDAS.md",
+      "checked": "2026-12-29"
+    }
+  },
+  "notes": "From the street to the inner edge of the roof. The author measured it in INEGI's open 1.5 m surface and terrain models of 2018, and the linked page explains how. The rows of seats are approximate."
+}

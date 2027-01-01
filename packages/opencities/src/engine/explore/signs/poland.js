@@ -1,4 +1,4 @@
-import { frame, plate, put, rect } from './drawing.js';
+import { center, frame, plate, put, rect } from './drawing.js';
 import { polishStreet } from './europe.js';
 import { label } from './fonts.js';
 const text = (value) => String(value ?? '').trim().replace(/\s+/g, ' ');
@@ -51,4 +51,13 @@ function gdansk(sign) {
     }
     return d;
 }
-export const poland = { krakow, gdansk };
+function kielce(sign) {
+    const { kind, street } = polishStreet(sign);
+    const prefix = kind || (/^(aleje|bulwary|wały) /i.test(street) ? '' : 'ulica');
+    const main = label([/^ulica$/i.test(prefix) ? 'ul.' : prefix, street].filter(Boolean).join(' '), 'Barlow Condensed', 36);
+    const d = plate(Math.max(368, main.width + 44), 80, .22, '#fafbfa', 6);
+    frame(d, 4, '#151515', 1.8, 5);
+    center(d, main, 57, '#151515');
+    return d;
+}
+export const poland = { krakow, gdansk, kielce };

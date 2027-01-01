@@ -80,6 +80,7 @@
     "facing": 249,
     "rise": -0.65
   },
+  "rock": {"kind": "beds", "color": "#b98a6a", "source": "https://en.wikipedia.org/wiki/Petra", "checked": "2026-12-30"},
   "landmarks": [
     {"id":"w488848937","facing":249,"name":"The Treasury (Al-Khazneh)","wikidata":"Q1259626","names":{"zh":"卡兹尼神殿","es":"Tesoro de Petra","fr":"Khazneh","ja":"エル・カズネ","pt":"Al Khazneh","it":"El Khasneh al Faroun","ko":"알 카즈네","pl":"Skarbiec Faraona","ru":"Эль-Хазне","he":"אלחזנה","fi":"Al Khazneh","ar":"الخزنة","id":"Al-Khazneh","tr":"Hazine, Petra"}},
     {"id":"w41032088","facing":58,"name":"The Monastery (Ad-Deir)","wikidata":"Q345467","names":{"zh":"代尔修道院","es":"Deir","fr":"Deir","ja":"エド・ディル","de":"Ad Deir","it":"Al Deir","hi":"अद देइर","pl":"Ad-Dajr","ru":"Ад-Дэйр","ar":"الدير"}},
@@ -88,6 +89,12 @@
     {"id":"w115512688","facing":197,"name":"Qasr al-Bint","wikidata":"Q3412437","names":{"fr":"Qasr al-Bint","de":"Qasr Bint Firaun","pt":"Qasr al-Bint","it":"Qasr al-Bint","pl":"Kasr Bint Firaun","ru":"Каср аль-Бинт","ar":"قصر البنت","tr":"Bint Sarayı"}}
   ],
   "sources": [
+    {
+      "name": "Contains modified Copernicus Sentinel data 2024",
+      "license": "Copernicus Sentinel data terms (free, full and open)",
+      "url": "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice",
+      "used": "Colors of the country beyond the map"
+    },
     {
       "name": "OpenStreetMap contributors",
       "license": "ODbL-1.0",

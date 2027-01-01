@@ -1,0 +1,189 @@
+{
+  "id": "es/seville",
+  "name": "Seville",
+  "region": "Andalusia",
+  "country": "Spain",
+  "names": {
+    "zh": {
+      "name": "塞维利亚",
+      "region": "安达鲁西亚"
+    },
+    "es": {
+      "name": "Sevilla",
+      "region": "Andalucía"
+    },
+    "fr": {
+      "name": "Séville",
+      "region": "Andalousie"
+    },
+    "ja": {
+      "name": "セビリア",
+      "region": "アンダルシア州"
+    },
+    "de": {
+      "name": "Sevilla",
+      "region": "Andalusien"
+    },
+    "pt": {
+      "name": "Sevilha",
+      "region": "Andaluzia"
+    },
+    "it": {
+      "name": "Siviglia",
+      "region": "Andalusia"
+    },
+    "ko": {
+      "name": "세비야",
+      "region": "안달루시아"
+    },
+    "hi": {
+      "name": "सेविल",
+      "region": "Andalucía"
+    },
+    "pl": {
+      "name": "Sewilla",
+      "region": "Andaluzja"
+    },
+    "ru": {
+      "name": "Севилья",
+      "region": "Андалусия"
+    },
+    "he": {
+      "name": "סביליה",
+      "region": "אנדלוסיה"
+    },
+    "fi": {
+      "name": "Sevilla",
+      "region": "Andalucia"
+    },
+    "ar": {
+      "name": "إشبيلية",
+      "region": "أندلوسيا"
+    },
+    "id": {
+      "name": "Sevilla",
+      "region": "Andalucía"
+    },
+    "tr": {
+      "name": "Sevilla",
+      "region": "Andalucía"
+    },
+    "vi": {
+      "name": "Sevilla",
+      "region": "Andalucía"
+    },
+    "ne": {
+      "name": "Sevilla",
+      "region": "Andalucía"
+    },
+    "th": {
+      "name": "เซบิยา",
+      "region": "Andalucía"
+    }
+  },
+  "kind": "city",
+  "center": [
+    37.383,
+    -5.95
+  ],
+  "reach": 6500,
+  "population": 688714,
+  "populationSource": "https://www.openstreetmap.org/relation/342563",
+  "qualifies": "Seville has about 688,714 people.",
+  "osm": "relation/342563",
+  "wikidata": "Q8717",
+  "style": "seville",
+  "maintainers": [
+    "gonzalolebron"
+  ],
+  "photos": null,
+  "most": 40000,
+  "counts": {
+    "mapped": 27520,
+    "drawn": 35852,
+    "recorded": 34766,
+    "floors": 395,
+    "guessed": 691,
+    "sections": 2129,
+    "bridges": 717,
+    "trees": 78618,
+    "mappedTrees": 18618,
+    "canopy": 379058
+  },
+  "relief": 74,
+  "built": "2026-12-29",
+  "added": "2026-12-28",
+  "view": {
+    "at": [
+      37.3856,
+      -5.993
+    ],
+    "facing": 38,
+    "distance": 560,
+    "rise": 0.27
+  },
+  "walk": {
+    "at": [
+      37.38622,
+      -5.99165
+    ],
+    "facing": 268,
+    "rise": -0.25
+  },
+  "landmarks": [
+    {"id":"r5641600","name":"Seville Cathedral and Giralda","wikidata":"Q231606","names":{"zh":"塞维利亚主教座堂","es":"Catedral de Sevilla y Giralda","fr":"Cathédrale Notre-Dame-du-Siège de Séville","ja":"セビリア大聖堂","de":"Kathedrale von Sevilla","pt":"Catedral de Sevilha","it":"Cattedrale di Siviglia","ko":"세비야 대성당","hi":"सेविल कैथेड्रल","pl":"Katedra Najświętszej Marii Panny w Sewilli","ru":"Севильский собор","he":"קתדרלת סביליה","fi":"Sevillan katedraali","ar":"كاتدرائية إشبيلية","id":"Katedral Sevilla","tr":"Sevilla Katedrali","vi":"Nhà thờ chính tòa Sevilla","th":"อาสนวิหารเซบิยา"}},
+    {"id":"r15087276","name":"Real Alcázar","wikidata":"Q498261","also":["r15087277","r6616215","r6708034","w444506516","w444786488","w444474049","w444786487","w444786485","w444786492","w444786494","w444102193"],"names":{"zh":"塞维利亚王宫","es":"Reales Alcázares","fr":"Alcazar de Séville","ja":"アルカサル","de":"Reales Alcázares","pt":"Reales Alcázares de Sevilla","it":"Alcázar di Siviglia","ko":"알카사르","pl":"Alkazar w Sewilli","ru":"Севильский Алькасар","he":"מצודת סביליה","fi":"Sevillan Alcázar","ar":"قصر المورق","id":"Kastil Sevilla","tr":"Sevilla Alkazarı","vi":"Alcázar của Sevilla"}},
+    {"id":"r4468922","name":"Plaza de España","wikidata":"Q956018","names":{"zh":"西班牙广场","es":"Plaza de España","fr":"Place d'Espagne","ja":"スペイン広場","de":"Plaza de España","pt":"Plaza de España","it":"Plaza de España","ko":"스페인 광장","pl":"Plac Hiszpański w Sewilli","ru":"Площадь Испании","he":"פלאסה דה אספניה","fi":"Plaza de España","ar":"بلازا دي إسبانيا","tr":"İspanya Meydanı, Sevilla"}},
+    {"id":"w28112279","name":"Torre del Oro","wikidata":"Q943873","names":{"zh":"黄金塔","es":"Torre del Oro","fr":"Torre del Oro","ja":"トーレ・デル・オロ","de":"Torre del Oro","pt":"Torre del Oro","it":"Torre dell'Oro","ko":"황금의 탑","pl":"Torre del Oro","ru":"Торре-дель-Оро","he":"טורה דל אורו","fi":"Torre del Oro","ar":"برج الذهب","id":"Torre del Oro","tr":"Altın Kule, Sevilla"}},
+    {"id":"w236420470","name":"Triana Bridge","wikidata":"Q1862973","names":{"zh":"伊莎贝拉二世大桥","es":"Puente de Isabel II","fr":"Pont Isabelle-II","ja":"イサベル2世橋","de":"Puente de Isabel II","pt":"Ponte de Triana","it":"Puente de Isabel II","ru":"Мост Изабеллы II","tr":"II. Isabel Köprüsü"}}
+  ],
+  "private": [
+    "w853811228",
+    "w310048292",
+    "w435663925",
+    "w372747801",
+    "w426396755"
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Instituto Geográfico Nacional, PNOA-LiDAR, CC BY 4.0 scne.es, through Mapterhorn",
+      "license": "CC BY 4.0",
+      "url": "https://centrodedescargas.cnig.es/CentroDescargas/",
+      "used": "Ground heights on land"
+    },
+    {
+      "name": "Instituto Geográfico Nacional, MDSn Edificación (PNOA-LiDAR, first coverage), CC BY 4.0 scne.es, edited by OpenCities",
+      "license": "CC BY 4.0",
+      "url": "https://wcs-mds.idee.es/mds?service=WCS&request=GetCapabilities",
+      "used": "Heights of buildings that the map has no height for, and rough outlines of buildings that it lacks"
+    },
+    {
+      "name": "Contains modified Copernicus Sentinel data 2026; ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.org/en/data-access",
+      "used": "Where the ground is green, how close trees stand, and where there is farmland"
+    },
+    {
+      "name": "gonzalolebron",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/seville.mjs",
+      "used": "Shape of Cathedral of Seville"
+    }
+  ],
+  "famousTrees": [
+    {"species": "Citrus aurantium", "walks": [{"line": [[37.384, -5.99365], [37.3848, -5.9938], [37.3856, -5.99412], [37.3868, -5.99415], [37.388, -5.99405]], "wide": 10}], "rows": true, "apart": 8, "tall": 5, "only": true, "source": "https://www.sevilla.org/servicios/medio-ambiente-parques-jardines/plan-gestion-arbolado-urbano/documentos-complementarios/directrices_mantenimientoespeciesrepresentativas.pdf", "checked": "2026-12-31"},
+    {"species": "Citrus aurantium", "walks": [{"line": [[37.3865, -5.9936], [37.3866, -5.9926]], "wide": 22}], "only": true, "source": "https://en.andalucia.org/blog/post/the-city-with-the-most-vitamin-c-in-the-world/", "checked": "2026-12-31"},
+    {"species": "Citrus aurantium", "streets": ["Plaza de Doña Elvira", "Plaza de la Alianza", "Plaza de Santa Cruz"], "only": true, "source": "https://en.andalucia.org/blog/post/the-city-with-the-most-vitamin-c-in-the-world/", "checked": "2026-12-31"},
+    {"species": "Jacaranda mimosifolia", "streets": ["Avenida de Menéndez Pelayo", "Avenida Menéndez Pelayo"], "rows": true, "apart": 10, "tall": 10, "only": true, "source": "https://www.sevilla.org/servicios/medio-ambiente-parques-jardines/plan-gestion-arbolado-urbano/documentos-complementarios/directrices_mantenimientoespeciesrepresentativas.pdf", "checked": "2026-12-31"},
+    {"species": "Tipuana tipu", "streets": ["Paseo de Cristóbal Colón"], "rows": true, "apart": 12, "tall": 12, "only": true, "source": "https://www.sevilla.org/servicios/medio-ambiente-parques-jardines/plan-gestion-arbolado-urbano/documentos-complementarios/directrices_mantenimientoespeciesrepresentativas.pdf", "checked": "2026-12-31"},
+    {"species": "Washingtonia robusta", "streets": ["Avenida de la Palmera"], "rows": true, "apart": 12, "tall": 16, "source": "https://www.sevilla.org/servicios/medio-ambiente-parques-jardines/plan-gestion-arbolado-urbano/documentos-complementarios/directrices_mantenimientoespeciesrepresentativas.pdf", "checked": "2026-12-31"},
+    {"species": "Platanus x hispanica", "streets": ["Avenida de Italia", "Avenida de Alemania"], "rows": true, "apart": 12, "tall": 14, "source": "https://www.sevilla.org/servicios/medio-ambiente-parques-jardines/plan-gestion-arbolado-urbano/documentos-complementarios/directrices_mantenimientoespeciesrepresentativas.pdf", "checked": "2026-12-31"},
+    {"species": "Platanus x hispanica", "streets": ["Alameda de Hércules"], "source": "https://www.sevilla.org/servicios/medio-ambiente-parques-jardines/plan-gestion-arbolado-urbano/documentos-complementarios/directrices_mantenimientoespeciesrepresentativas.pdf", "checked": "2026-12-31"}
+  ]
+}

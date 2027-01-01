@@ -1,0 +1,241 @@
+{
+  "id": "us/stanford",
+  "name": "Stanford",
+  "region": "California",
+  "country": "United States",
+  "names": {
+    "zh": {
+      "name": "斯坦福",
+      "region": "加利福尼亚州"
+    },
+    "es": {
+      "name": "Stanford",
+      "region": "California"
+    },
+    "fr": {
+      "name": "Stanford",
+      "region": "Californie"
+    },
+    "ja": {
+      "name": "スタンフォード",
+      "region": "カリフォルニア州"
+    },
+    "de": {
+      "name": "Stanford",
+      "region": "Kalifornien"
+    },
+    "pt": {
+      "name": "Stanford",
+      "region": "Califórnia"
+    },
+    "it": {
+      "name": "Stanford",
+      "region": "California"
+    },
+    "ko": {
+      "name": "스탠퍼드",
+      "region": "캘리포니아"
+    },
+    "hi": {
+      "name": "स्टैनफोर्ड",
+      "region": "कैलिफ़ोर्निया"
+    },
+    "pl": {
+      "name": "Stanford",
+      "region": "Kalifornia"
+    },
+    "ru": {
+      "name": "Стэнфорд",
+      "region": "Калифорния"
+    },
+    "he": {
+      "name": "סטנפורד",
+      "region": "קליפורניה"
+    },
+    "fi": {
+      "name": "Stanford",
+      "region": "Kalifornia"
+    },
+    "ar": {
+      "name": "ستانفورد",
+      "region": "كاليفورنيا"
+    },
+    "id": {
+      "name": "Stanford",
+      "region": "California"
+    },
+    "tr": {
+      "name": "Stanford",
+      "region": "Kaliforniya"
+    },
+    "vi": {
+      "name": "Stanford",
+      "region": "Ca Li"
+    },
+    "ne": {
+      "name": "स्ट्यानफोर्ड",
+      "region": "क्यालिफोर्निया"
+    },
+    "th": {
+      "name": "สแตนฟอร์ด",
+      "region": "รัฐแคลิฟอร์เนีย"
+    }
+  },
+  "kind": "city",
+  "center": [
+    37.4275,
+    -122.1697
+  ],
+  "reach": 3500,
+  "population": 13809,
+  "populationSource": "https://www.openstreetmap.org/relation/1546085",
+  "qualifies": "Stanford has about 13,809 people.",
+  "osm": "relation/1546085",
+  "wikidata": "Q173813",
+  "style": "stanford",
+  "maintainers": [
+    "andyszy"
+  ],
+  "photos": [
+    700,
+    1610,
+    3675
+  ],
+  "most": 30000,
+  "counts": {
+    "mapped": 29417,
+    "drawn": 29417,
+    "recorded": 42,
+    "floors": 754,
+    "guessed": 28621,
+    "sections": 363,
+    "bridges": 94,
+    "trees": 85325,
+    "mappedTrees": 29560,
+    "measured": 27410,
+    "notMeasured": 2002
+  },
+  "relief": 138,
+  "built": "2026-12-30",
+  "added": "2026-12-30",
+  "view": {
+    "at": [
+      37.427,
+      -122.1701
+    ],
+    "facing": 165,
+    "distance": 190,
+    "rise": 0.384
+  },
+  "walk": {
+    "at": [
+      37.427723,
+      -122.170173
+    ],
+    "facing": 193,
+    "rise": -0.12
+  },
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "USDA NAIP through USGS",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+      "used": "Aerial photos"
+    },
+    {
+      "name": "US Geological Survey 3DEP",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "used": "Building heights, ground heights and trees from the 2020 laser scan"
+    }
+  ],
+  "measured": "2026-12-30",
+  "heights": "Measured by the 2020 laser scan where possible, otherwise from OpenStreetMap or estimated",
+  "landmarks": [
+    {
+      "id": "w232805688",
+      "name": "Hoover Tower",
+      "wikidata": "Q5898829",
+      "names": {
+        "zh": "胡佛塔"
+      }
+    },
+    {
+      "id": "w836474103",
+      "name": "Memorial Church",
+      "wikidata": "Q1547699",
+      "names": {
+        "de": "Stanford Memorial Church",
+        "ja": "スタンフォード・メモリアル・チャーチ",
+        "fr": "Stanford Memorial Church",
+        "es": "Stanford Memorial Church",
+        "zh": "斯坦福纪念教堂",
+        "ar": "كنيسة ستانفورد التذكارية",
+        "id": "Gereja Memorial Stanford",
+        "ko": "스탠퍼드 기념 교회",
+        "hi": "स्टैनफ़ोर्ड मेमोरियल चर्च"
+      }
+    },
+    {
+      "id": "r35820",
+      "name": "Main Quad",
+      "wikidata": "Q18153987",
+      "names": {}
+    },
+    {
+      "id": "r12236339",
+      "name": "Cantor Arts Center",
+      "wikidata": "Q1672708",
+      "names": {
+        "zh": "艾芮絲與B.杰拉德康托視覺藝術中心",
+        "ja": "アイリス&B・ジェラルド・カンター視覚芸術センター",
+        "fr": "Iris & B. Gerald Cantor Center for Visual Arts",
+        "de": "Iris & B. Gerald Cantor Center for Visual Arts"
+      }
+    },
+    {
+      "id": "r18564360",
+      "name": "Stanford Stadium",
+      "shape": [
+        {
+          "ends": [
+            [
+              37.435384,
+              -122.161094
+            ],
+            [
+              37.433674,
+              -122.161094
+            ]
+          ],
+          "width": 190,
+          "low": 10,
+          "high": 45
+        }
+      ],
+      "wikidata": "Q692470",
+      "names": {
+        "ja": "スタンフォード・スタジアム",
+        "ar": "ملعب ستانفورد",
+        "ko": "스탠퍼드 스타디움",
+        "ru": "Стэнфорд Стэдиум",
+        "zh": "史丹福體育場",
+        "id": "Stadion Stanford",
+        "he": "אצטדיון סטנפורד",
+        "vi": "Sân vận động Stanford"
+      }
+    }
+  ]
+}

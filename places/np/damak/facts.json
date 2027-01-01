@@ -1,0 +1,134 @@
+{
+  "w351225791": {
+    "name": "Gorkha Department Store"
+  },
+  "w517973199": {
+    "name": "Damak Police Station",
+    "use": "police"
+  },
+  "w517987738": {
+    "name": "Krishna Mandir",
+    "use": "place_of_worship"
+  },
+  "w518407605": {
+    "name": "Purbanchal Bakery"
+  },
+  "w518551474": {
+    "name": "shopping center",
+    "use": "commercial"
+  },
+  "w518595078": {
+    "name": "YFC Center"
+  },
+  "w518675721": {
+    "name": "Purwanchal School"
+  },
+  "w518927130": {
+    "name": "Madarasatul Taswid & Noorani Masjid",
+    "use": "mosque"
+  },
+  "w518934979": {
+    "name": "Kulung bangur farm house"
+  },
+  "w518934985": {
+    "name": "Kulung bangur Farm",
+    "height": 4,
+    "use": "farm_auxiliary"
+  },
+  "w519311323": {
+    "name": "Prabin Nirmad sewa (Construction )",
+    "use": "company"
+  },
+  "w519311326": {
+    "name": "FOODWHEELS PVT LTD",
+    "use": "restaurant"
+  },
+  "w519355388": {
+    "name": "BST Pustak Pasal"
+  },
+  "w519355391": {
+    "name": "Apple Katiya House",
+    "use": "restaurant"
+  },
+  "w519374616": {
+    "name": "Siddhartha Boarding Secondery School",
+    "use": "school"
+  },
+  "w519423670": {
+    "name": "Agriculture dev bank",
+    "use": "bank"
+  },
+  "w519608303": {
+    "name": "Sanjay And Bijaya Store",
+    "use": "marketplace"
+  },
+  "w519876663": {
+    "name": "Namaste MArket",
+    "use": "marketplace"
+  },
+  "w519993842": {
+    "name": "Kirat Bhawan",
+    "height": 10.8
+  },
+  "w616542490": {
+    "name": "Durga Mandir",
+    "use": "place_of_worship"
+  },
+  "w905914453": {
+    "name": "NIC Asia Bank - CampusMode Branch",
+    "use": "bank"
+  },
+  "w906021303": {
+    "name": "Aarati Copy Udhyog"
+  },
+  "w906021315": {
+    "name": "Kaka Variety Stores"
+  },
+  "w908296106": {
+    "name": "Shree Saraswati Secondary School",
+    "use": "school"
+  },
+  "w909246809": {
+    "name": "Revenue Office of Damak",
+    "use": "government"
+  },
+  "w936823515": {
+    "name": "Siddhartha Kinder Garden School",
+    "use": "kindergarten"
+  },
+  "w954329317": {
+    "name": "Siddhartha School Hostel",
+    "use": "hostel"
+  },
+  "w954329319": {
+    "name": "Kanchanjunga hall Siddhartha Boarding SS",
+    "use": "townhall"
+  },
+  "w1012426092": {
+    "name": "Everest Shopping Center"
+  },
+  "w1060177309": {
+    "name": "Survey Office Damak",
+    "use": "government"
+  },
+  "w1065788899": {
+    "name": "Firstlink Communications Pvt. Ltd",
+    "use": "telecommunication",
+    "website": "https://firstlink.net.np"
+  },
+  "w1181411818": {
+    "name": "Gurkha Combat Ultimate Fitness Center"
+  },
+  "w1181412522": {
+    "name": "Himjyoti English Boarding School",
+    "use": "school"
+  },
+  "w1181415718": {
+    "name": "Pathibhara Petrol Pump",
+    "use": "fuel"
+  },
+  "w1181415719": {
+    "name": "Sagarmatha Petrol Pump",
+    "use": "fuel"
+  }
+}

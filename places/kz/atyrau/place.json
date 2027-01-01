@@ -1,0 +1,195 @@
+{
+  "id": "kz/atyrau",
+  "name": "Atyrau",
+  "region": "Atyrau Region",
+  "country": "Kazakhstan",
+  "names": {
+    "zh": {
+      "name": "阿特劳",
+      "region": "阿特劳州"
+    },
+    "es": {
+      "name": "Atirau",
+      "region": "Atyrau"
+    },
+    "fr": {
+      "name": "Atyraou",
+      "region": "Oblys d'Atyraou"
+    },
+    "ja": {
+      "name": "アティラウ",
+      "region": "アティラウ州"
+    },
+    "de": {
+      "name": "Atyrau",
+      "region": "Gebiet Atyrau"
+    },
+    "pt": {
+      "name": "Atyrau",
+      "region": "Atyrau"
+    },
+    "it": {
+      "name": "Atyrau",
+      "region": "Regione di Atyrau"
+    },
+    "ko": {
+      "name": "아티라우",
+      "region": "아티라우주"
+    },
+    "hi": {
+      "name": "अतिराऊ",
+      "region": "अतिरऊ प्रांत"
+    },
+    "pl": {
+      "name": "Atyrau",
+      "region": "Obwód atyrauski"
+    },
+    "ru": {
+      "name": "Атырау",
+      "region": "Атырауская область"
+    },
+    "he": {
+      "name": "אטיראו",
+      "region": "מחוז אטיראו"
+    },
+    "fi": {
+      "name": "Atıraw",
+      "region": "Atıraw’n alue"
+    },
+    "ar": {
+      "name": "أتيراو",
+      "region": "أوبليس أتيراو"
+    },
+    "id": {
+      "name": "Atyrau",
+      "region": "Provinsi Atyrau"
+    },
+    "tr": {
+      "name": "Atırau",
+      "region": "Atırau Eyaleti"
+    },
+    "vi": {
+      "name": "Atyrau",
+      "region": "Atyrau"
+    },
+    "th": {
+      "name": "อาเตอเรา"
+    }
+  },
+  "kind": "city",
+  "center": [
+    47.106,
+    51.915
+  ],
+  "reach": 5000,
+  "elevation": -5,
+  "population": 323295,
+  "populationSource": "https://www.openstreetmap.org/relation/9347854",
+  "qualifies": "Atyrau has about 323,295 people.",
+  "osm": "relation/9347854",
+  "wikidata": "Q486913",
+  "within": null,
+  "alone": {
+    "source": "https://www.openstreetmap.org/relation/9347854",
+    "checked": "2027-01-01"
+  },
+  "style": "atyrau",
+  "maintainers": [
+    "dickinsonre"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 31834,
+    "drawn": 26000,
+    "recorded": 27,
+    "floors": 11807,
+    "guessed": 14166,
+    "sections": 463,
+    "bridges": 31,
+    "trees": 26487,
+    "mappedTrees": 87,
+    "joined": 5834,
+    "blocks": 5415
+  },
+  "relief": 0,
+  "built": "2027-01-01",
+  "added": "2027-01-01",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "w126387447",
+      "name": "Imangali Mosque"
+    },
+    {
+      "id": "w127853775",
+      "name": "Assumption Cathedral"
+    },
+    {
+      "id": "w125004408",
+      "name": "Makhambet Drama Theater",
+      "wikidata": "Q16436271",
+      "names": {
+        "ru": "Атырауский областной драматический театр"
+      }
+    },
+    {
+      "id": "w126489009",
+      "name": "Zhanturin Philharmonic Hall",
+      "wikidata": "Q12530680",
+      "names": {
+        "ru": "Атырауская областная филармония"
+      }
+    },
+    {
+      "id": "w669511934",
+      "name": "Central Bridge",
+      "shape": [
+        {
+          "ends": [
+            [
+              47.104912,
+              51.9158
+            ],
+            [
+              47.104961,
+              51.9224
+            ]
+          ],
+          "width": 27,
+          "low": 2,
+          "high": 9
+        }
+      ]
+    }
+  ],
+  "view": {
+    "at": [
+      47.10504,
+      51.90014
+    ],
+    "facing": 20,
+    "distance": 190,
+    "rise": 0.3
+  },
+  "walk": {
+    "at": [
+      47.1054,
+      51.9004
+    ],
+    "facing": 20,
+    "rise": 0.06
+  }
+}

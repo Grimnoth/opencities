@@ -80,7 +80,7 @@ const FAR = 80;
 const LAMP = 0.65;
 
 /** The nearest few, each with its strength: weaker the closer it comes to the first one left out, so none appears or goes all at once. */
-function nearest<T>(all: readonly T[], many: number, awayOf: (one: T) => number): [one: T, strength: number][] {
+export function nearest<T>(all: readonly T[], many: number, awayOf: (one: T) => number): [one: T, strength: number][] {
   const near: { one: T; away: number }[] = [];
   for (const one of all) {
     const away = awayOf(one);
@@ -97,13 +97,17 @@ function nearest<T>(all: readonly T[], many: number, awayOf: (one: T) => number)
 /** How much a car's headlights point toward a spot, from 0 to 1. A headlight dims as it turns away, like the lamp itself. */
 const towardOf = (c: VehicleSpot, x: number, z: number) => Math.max(0, Math.min(1, ((x - c.x) * c.sin + (z - c.z) * c.cos) / Math.max(Math.hypot(c.x - x, c.z - z), 0.001) / 0.45));
 
+/** The middle between a car's headlights. `long` is half its length, and the lamps sit just inside its front, where vehicles.ts draws them. */
+export function headlightOf(car: Pick<VehicleSpot, "x" | "y" | "z" | "sin" | "cos" | "pitch" | "long">) {
+  const c = Math.cos(car.pitch), s = Math.sin(car.pitch), ahead = c * (car.long - 0.14) - s * LAMP;
+  return { x: car.x + car.sin * ahead, y: car.y + c * LAMP + s * (car.long - 0.14), z: car.z + car.cos * ahead };
+}
+
 /** The lights that puddles around a spot mirror: six fixed ones, and the headlights of two cars that come toward it. */
 export function nearbyLights(sources: readonly NightSource[], cars: readonly VehicleSpot[], x: number, z: number): NightSource[] {
   const fixed = nearest(sources, 6, (s) => Math.hypot(s.x - x, s.z - z) * (s.counts ?? 1)).map(([s, strength]) => ({ ...s, color: s.color.clone().multiplyScalar(strength) }));
   const coming = nearest(cars, 2, (c) => c.y > NOTHING && towardOf(c, x, z) > 0 ? Math.hypot(c.x - x, c.z - z) : Infinity).map(([car, strength]) => {
-    // `long` is half a car's length. The lamps sit just inside its front, where vehicles.ts draws them.
-    const c = Math.cos(car.pitch), s = Math.sin(car.pitch), ahead = c * (car.long - 0.14) - s * LAMP;
-    return { x: car.x + car.sin * ahead, y: car.y + c * LAMP + s * (car.long - 0.14), z: car.z + car.cos * ahead, width: 0.8, color: new THREE.Color(1, 0.94, 0.8).multiplyScalar(towardOf(car, x, z) * strength) };
+    return { ...headlightOf(car), width: 0.8, color: new THREE.Color(1, 0.94, 0.8).multiplyScalar(towardOf(car, x, z) * strength) };
   });
   return [...fixed, ...coming];
 }

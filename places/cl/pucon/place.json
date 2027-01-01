@@ -1,0 +1,159 @@
+{
+  "id": "cl/pucon",
+  "name": "Pucón",
+  "region": "La Araucanía",
+  "country": "Chile",
+  "names": {
+    "zh": {
+      "name": "Pucón",
+      "region": "阿劳卡尼亚大区"
+    },
+    "es": {
+      "name": "Pucón",
+      "region": "Región de la Araucanía"
+    },
+    "fr": {
+      "name": "Pucón",
+      "region": "Araucanie"
+    },
+    "ja": {
+      "name": "Pucón",
+      "region": "ラ・アラウカニア州"
+    },
+    "de": {
+      "name": "Pucón",
+      "region": "Region IX Araukanien"
+    },
+    "pt": {
+      "name": "Pucón",
+      "region": "Región de la Araucanía"
+    },
+    "it": {
+      "name": "Pucón",
+      "region": "Regione dell'Araucanía"
+    },
+    "ko": {
+      "name": "Pucón",
+      "region": "Región de la Araucanía"
+    },
+    "hi": {
+      "name": "Pucón",
+      "region": "Región de la Araucanía"
+    },
+    "pl": {
+      "name": "Pucón",
+      "region": "Región de la Araucanía"
+    },
+    "ru": {
+      "name": "Pucón",
+      "region": "Араукания"
+    },
+    "he": {
+      "name": "Pucón",
+      "region": "Región de la Araucanía"
+    },
+    "fi": {
+      "name": "Pucón",
+      "region": "Región de la Araucanía"
+    },
+    "ar": {
+      "name": "Pucón",
+      "region": "إقليم أروكانيا"
+    },
+    "id": {
+      "name": "Pucón",
+      "region": "Región de la Araucanía"
+    },
+    "tr": {
+      "name": "Pucón",
+      "region": "Región de la Araucanía"
+    },
+    "vi": {
+      "name": "Pucón",
+      "region": "Región de la Araucanía"
+    },
+    "ne": {
+      "name": "Pucón",
+      "region": "Región de la Araucanía"
+    },
+    "th": {
+      "name": "Pucón",
+      "region": "Región de la Araucanía"
+    }
+  },
+  "kind": "city",
+  "center": [
+    -39.276,
+    -71.964
+  ],
+  "reach": 2550,
+  "population": 17538,
+  "populationSource": "https://www.openstreetmap.org/relation/1734577",
+  "qualifies": "Pucón has about 17,538 people.",
+  "osm": "relation/1734577",
+  "wikidata": "Q51590",
+  "style": "pucon",
+  "maintainers": [
+    "FabsHazard"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 4276,
+    "drawn": 4276,
+    "recorded": 0,
+    "floors": 46,
+    "guessed": 4230,
+    "sections": 33,
+    "bridges": 0,
+    "trees": 46706,
+    "mappedTrees": 173
+  },
+  "relief": 137,
+  "built": "2026-12-30",
+  "added": "2026-12-30",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "view": {
+    "at": [
+      -39.27385,
+      -71.9778
+    ],
+    "facing": 164,
+    "distance": 950,
+    "rise": 0.155
+  },
+  "landmarks": [
+    {
+      "id": "w396967184",
+      "name": "Parroquia Santa Cruz"
+    },
+    {
+      "id": "w831300042",
+      "name": "Edificio Playa Pucón"
+    },
+    {
+      "id": "w603532792",
+      "name": "Biblioteca Municipal de Pucón"
+    },
+    {
+      "id": "w266894373",
+      "name": "Municipalidad de Pucón"
+    },
+    {
+      "id": "w181098467",
+      "name": "Centro Comercial Suiza"
+    }
+  ]
+}

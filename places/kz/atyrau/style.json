@@ -1,0 +1,10 @@
+{
+  "about": "Sand-colored and cream plaster, yellow brick and pale panels, with brown, gray and blue metal roofs on dry, almost bare ground.",
+  "walls": ["#e4d9c1", "#d6c09a", "#c9a778", "#e9e4d8", "#bfb7a8", "#b08263", "#a7adb0"],
+  "roofs": ["#a19d94", "#858b8f", "#b8b2a5"],
+  "ground": "#b8ab8d",
+  "road": "#67686a",
+  "green": "#74805a",
+  "tiles": ["#8c5a45", "#5f7c93", "#747a7c", "#a06f55"],
+  "glass": 0.3
+}

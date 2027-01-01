@@ -18,7 +18,9 @@ async function newest() {
 
 /** A file on the web, read in pieces as they are needed, each kept on disk like any other download. */
 async function remote(url) {
-  const head = await fetch(url, { method: "HEAD", signal: AbortSignal.timeout(60_000) });
+  const ask = () => fetch(url, { method: "HEAD", signal: AbortSignal.timeout(60_000) });
+  // One lost connection among hundreds of files shouldn't end the whole run.
+  const head = await ask().catch(ask).catch(ask);
   const byteLength = Number(head.headers.get("content-length"));
   if (!head.ok || !byteLength) throw new Error(`${new URL(url).host} answered ${head.status}`);
   return { byteLength, slice: async (start, end = byteLength) => { const b = await getBytes(url, { range: [start, end - start], timeout: 120_000 }); return b.buffer.slice(b.byteOffset, b.byteOffset + b.length); } };
@@ -37,6 +39,9 @@ export function pieceOf(r) {
 }
 
 const BUCKET = "https://overturemaps-us-west-2.s3.us-west-2.amazonaws.com";
+/** What a page of the bucket's own list holds, and where the next page starts. */
+export const listed = (xml) => ({ folders: [...xml.matchAll(/<Prefix>release\/(\d{4}-\d\d-\d\d\.\d+)\/<\/Prefix>/g)].map((m) => m[1]), files: [...xml.matchAll(/<Key>([^<]*\.parquet)<\/Key>/g)].map((m) => m[1]), next: xml.match(/<NextContinuationToken>([^<]*)/)?.[1] });
+
 /** The addresses of the files that hold a kind of thing, such as `buildings/building`. Overture's catalog says which of them reach into the box. Where it can't be read, its storage lists them all, and each file's own index says the rest. */
 async function filesOf(kind, over, say) {
   try {
@@ -50,9 +55,10 @@ async function filesOf(kind, over, say) {
     }
     return { release, urls: out, all: boxes.length };
   } catch (e) {
-    const list = async (query) => { const r = await fetch(`${BUCKET}/?list-type=2&${query}`, { signal: AbortSignal.timeout(60_000) }); if (!r.ok) throw e; return r.text(); };
-    const release = [...(await list("prefix=release/&delimiter=/")).matchAll(/<Prefix>release\/(\d{4}-\d\d-\d\d\.\d+)\/<\/Prefix>/g)].map((m) => m[1]).sort().at(-1), [theme, type] = kind.split("/");
-    const keys = [...(await list(`prefix=release/${release}/theme=${theme}/type=${type}/`)).matchAll(/<Key>([^<]+\.parquet)<\/Key>/g)].map((m) => m[1]);
+    const list = async (query) => { const out = { folders: [], files: [] }; for (let next = ""; next !== undefined; ) { const page = listed((await getBytes(`${BUCKET}/?list-type=2&${query}${next && `&continuation-token=${encodeURIComponent(next)}`}`, { maxAge: RECENT })).toString("utf8")); out.folders.push(...page.folders); out.files.push(...page.files); next = page.next; } return out; };
+    const release = (await list("prefix=release/&delimiter=/")).folders.sort().at(-1), [theme, type] = kind.split("/");
+    if (!release) throw e;
+    const keys = (await list(`prefix=${encodeURIComponent(`release/${release}/theme=${theme}/type=${type}/`)}`)).files;
     if (!keys.length) throw e;
     say("Overture's catalog can't be read, so every file is asked what it holds.");
     return { release, urls: keys.map((k) => `${BUCKET}/${k.replaceAll("=", "%3D")}`), all: keys.length };
@@ -78,11 +84,33 @@ export async function overtureRows(kind, about, [s, w, n, e], columns, visit, sa
   for (let i = 0; i < urls.length; i += 8) for (const rows of await Promise.all(urls.slice(i, i + 8).map(read))) rows.forEach(visit);
 }
 
+/** What `take` makes of every building inside a box of [south, west, north, east]. */
+async function buildingsIn(box, take, say, more = []) {
+  const out = [];
+  await overtureRows("buildings/building", "buildings", box, ["sources", "height", "is_underground", "geometry", ...more], (r) => out.push(...take(r)), say);
+  return out;
+}
+
 /** Every building inside a box of [south, west, north, east] that OpenStreetMap doesn't supply. */
 export async function overturePieces(box, say = () => {}) {
-  const out = [];
-  await overtureRows("buildings/building", "buildings", box, ["sources", "height", "is_underground", "geometry"], (r) => { const q = pieceOf(r); if (q) out.push(q); }, say);
+  const out = await buildingsIn(box, (r) => [pieceOf(r)].filter(Boolean), say);
   const by = Object.entries(Object.groupBy(out, (q) => q.found)).map(([k, v]) => `${v.length} from ${k}`).join(", ");
   say(`Overture has ${out.length} buildings here that OpenStreetMap doesn't supply${by ? `: ${by}` : ""}.`);
   return out;
+}
+
+/** The rings of one building that comes from OpenStreetMap, each with its map id, its kind, and what the map says about its height. */
+export function mappedOf(r) {
+  const source = r.sources?.find((s) => s.dataset === "OpenStreetMap"), id = source?.record_id?.split("@")[0];
+  if (!/^[wr]\d+$/.test(id ?? "") || r.is_underground) return [];
+  // Overture sometimes takes a height from someone else, and says so.
+  const theirs = r.sources.some((s) => s.dataset !== "OpenStreetMap" && /height|floors/.test(s.property ?? ""));
+  const g = r.geometry, rings = g?.type === "Polygon" ? [g.coordinates[0]] : g?.type === "MultiPolygon" ? g.coordinates.map((p) => p[0]) : [], m = Number(r.height), floors = Number(r.num_floors);
+  return rings.filter((ring) => ring.length > 3).map((ring) => ({ id, kind: r.class ?? "yes", ring: ring.slice(0, -1), ...(!theirs && m >= 2 && m <= 830 && { m }), ...(!theirs && floors >= 1 && floors <= 200 && { floors }) }));
+}
+
+/** Every building inside a box that comes from OpenStreetMap, for a network or a map that can't ask OpenStreetMap itself. In order of map id, because the files arrive in any order. */
+export async function mappedBuildings(box, say = () => {}) {
+  const out = await buildingsIn(box, mappedOf, say, ["num_floors", "class"]);
+  return out.sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : a.ring[0][0] - b.ring[0][0] || a.ring[0][1] - b.ring[0][1]));
 }

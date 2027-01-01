@@ -1,0 +1,1258 @@
+{
+  "w172106984": {
+    "name": "Pharmacy block",
+    "use": "school"
+  },
+  "w172107221": {
+    "name": "Civil Engineering",
+    "use": "school"
+  },
+  "w172107400": {
+    "name": "KU Social Hall"
+  },
+  "w172476042": {
+    "name": "KU Mesh",
+    "use": "food_court"
+  },
+  "w172476067": {
+    "name": "LMTC Boys Hostel"
+  },
+  "w172476691": {
+    "name": "Dhulikhel Municipality Office",
+    "use": "house",
+    "website": "https://www.dhulikhelmun.gov.np/"
+  },
+  "w186277012": {
+    "name": "NEA Kharipati"
+  },
+  "w189984534": {
+    "name": "Santalum Album H.S. School",
+    "use": "school"
+  },
+  "w194899356": {
+    "name": "Administration Block",
+    "height": 15.1,
+    "use": "office"
+  },
+  "w194899357": {
+    "name": "Kathmandu University Central Library",
+    "height": 10.8,
+    "use": "library"
+  },
+  "w194899597": {
+    "name": "Spinal Injury Rahabilitation Center",
+    "use": "hospital"
+  },
+  "w194900833": {
+    "name": "BL Khetan Science Block",
+    "use": "university"
+  },
+  "w194900835": {
+    "name": "CV Raman Auditorium",
+    "use": "university"
+  },
+  "w194900836": {
+    "name": "Inge Johanshon Engineering Block",
+    "height": 21,
+    "use": "school"
+  },
+  "w194900838": {
+    "name": "UMN Science Block",
+    "use": "school"
+  },
+  "w194902255": {
+    "name": "shed",
+    "height": 4,
+    "use": "dormitory"
+  },
+  "w194902256": {
+    "name": "shed",
+    "height": 4,
+    "use": "dormitory"
+  },
+  "w206049819": {
+    "name": "new girls hostel KU",
+    "height": 14.2,
+    "use": "dormitory"
+  },
+  "w206049829": {
+    "name": "Kathmandu University International Hostel",
+    "use": "dormitory"
+  },
+  "w206054843": {
+    "name": "Carpet Factory"
+  },
+  "w206055889": {
+    "name": "KU Cafe",
+    "height": 4
+  },
+  "w206055912": {
+    "name": "Manakamana Bakery and Cafe",
+    "use": "cafe"
+  },
+  "w206057171": {
+    "name": "Prabesh Garage",
+    "use": "garage"
+  },
+  "w209176715": {
+    "name": "Dhulikhel Campus",
+    "use": "office"
+  },
+  "w209331025": {
+    "name": "Chandika Hotel",
+    "use": "hotel"
+  },
+  "w209362831": {
+    "name": "Aadarsha Vidya Mandir School",
+    "use": "school"
+  },
+  "w209362834": {
+    "name": "Krishna Agro Mechanary Supplier",
+    "height": 14.2,
+    "use": "residential"
+  },
+  "w209362838": {
+    "name": "private building"
+  },
+  "w209363038": {
+    "name": "Nepal Majdoor Kishan Party Office",
+    "height": 4
+  },
+  "w209363156": {
+    "name": "Infrastructure Development Bank",
+    "height": 17.6
+  },
+  "w209363402": {
+    "name": "Bagmati English Secondary School",
+    "height": 10.8,
+    "use": "school"
+  },
+  "w209363478": {
+    "name": "Sawaswoti Lower Secondary School",
+    "height": 7.4,
+    "use": "school"
+  },
+  "w209710819": {
+    "name": "banepa supermarket"
+  },
+  "w210573292": {
+    "name": "kushadevi school",
+    "use": "school"
+  },
+  "w211108674": {
+    "name": "Gyan Jyoti English Secondary School",
+    "use": "school"
+  },
+  "w213324061": {
+    "name": "FarmHouse"
+  },
+  "w215268905": {
+    "name": "Innovative Academy",
+    "use": "school"
+  },
+  "w219017797": {
+    "name": "Durgum Colony"
+  },
+  "w219021944": {
+    "name": "SOM- Lab",
+    "height": 4,
+    "use": "university"
+  },
+  "w219022886": {
+    "name": "Admin Block",
+    "height": 10
+  },
+  "w219059763": {
+    "name": "Golden Colony"
+  },
+  "w219060376": {
+    "name": "Balaram Tara Energy Block",
+    "use": "university"
+  },
+  "w219636514": {
+    "height": 4,
+    "year": "1990-2000",
+    "use": "school"
+  },
+  "w219636515": {
+    "height": 7.4,
+    "year": "2000-2013",
+    "use": "school"
+  },
+  "w219636516": {
+    "height": 4,
+    "year": "1960-1990",
+    "use": "school"
+  },
+  "w219636517": {
+    "height": 4,
+    "year": "2000-2013",
+    "use": "school"
+  },
+  "w219636519": {
+    "height": 7.4,
+    "year": "2000-2013",
+    "use": "school"
+  },
+  "w219636520": {
+    "height": 4,
+    "year": "2000-2013",
+    "use": "school"
+  },
+  "w219636526": {
+    "height": 4,
+    "year": "2000-2013",
+    "use": "school"
+  },
+  "w219639041": {
+    "height": 7.4,
+    "year": "2000-2013",
+    "use": "school"
+  },
+  "w220558789": {
+    "height": 4,
+    "year": "2000-2013",
+    "use": "school"
+  },
+  "w220558790": {
+    "height": 4,
+    "year": "2000-2013",
+    "use": "school"
+  },
+  "w220558791": {
+    "height": 4,
+    "year": "2000-2013",
+    "use": "school"
+  },
+  "w220558792": {
+    "height": 4,
+    "year": "2000-2013",
+    "use": "school"
+  },
+  "w220558793": {
+    "height": 4,
+    "year": "1990-2000",
+    "use": "school"
+  },
+  "w220559558": {
+    "height": 4,
+    "year": "1960-1990",
+    "use": "school"
+  },
+  "w220559559": {
+    "height": 4,
+    "year": "1990-2000",
+    "use": "school"
+  },
+  "w220559560": {
+    "height": 14.2,
+    "year": "2000-2013",
+    "use": "school"
+  },
+  "w220559561": {
+    "height": 4,
+    "year": "1990-2000",
+    "use": "school"
+  },
+  "w220559563": {
+    "height": 4,
+    "year": "2000-2013",
+    "use": "school"
+  },
+  "w220559564": {
+    "height": 14.2,
+    "year": "2000-2013",
+    "use": "school"
+  },
+  "w220559565": {
+    "height": 14.2,
+    "year": "2000-2013",
+    "use": "school"
+  },
+  "w220559566": {
+    "height": 4,
+    "year": "1960-1990",
+    "use": "school"
+  },
+  "w220559567": {
+    "height": 14.2,
+    "year": "1990-2000",
+    "use": "school"
+  },
+  "w220560205": {
+    "height": 4,
+    "year": "2000-2013",
+    "use": "school"
+  },
+  "w220560208": {
+    "height": 7.4,
+    "year": "2000-2013",
+    "use": "school"
+  },
+  "w220561966": {
+    "height": 4,
+    "year": "1990-2000",
+    "use": "school"
+  },
+  "w220561967": {
+    "height": 7.4,
+    "year": "2000-2013",
+    "use": "school"
+  },
+  "w220561968": {
+    "height": 7.4,
+    "year": "1990-2000",
+    "use": "school"
+  },
+  "w220561971": {
+    "height": 4,
+    "year": "2000-2013",
+    "use": "school"
+  },
+  "w220561972": {
+    "height": 4,
+    "year": "1990-2000",
+    "use": "school"
+  },
+  "w220561973": {
+    "height": 4,
+    "year": "1990-2000",
+    "use": "school"
+  },
+  "w220561974": {
+    "name": "Shree Ganesh Secondary School",
+    "height": 10.8,
+    "year": "1990-2000",
+    "use": "school"
+  },
+  "w220561975": {
+    "height": 10.8,
+    "year": "2000-2013",
+    "use": "school"
+  },
+  "w220564426": {
+    "height": 4,
+    "year": "1990-2000",
+    "use": "school"
+  },
+  "w220564428": {
+    "height": 14.2,
+    "year": "2000-2013",
+    "use": "school"
+  },
+  "w220564430": {
+    "height": 4,
+    "year": "1990-2000",
+    "use": "school"
+  },
+  "w220564431": {
+    "height": 10.8,
+    "year": "2000-2013",
+    "use": "school"
+  },
+  "w220564433": {
+    "height": 4,
+    "year": "1990-2000",
+    "use": "school"
+  },
+  "w220564434": {
+    "height": 10.8,
+    "year": "2000-2013",
+    "use": "school"
+  },
+  "w220564435": {
+    "height": 4,
+    "year": "2000-2013",
+    "use": "school"
+  },
+  "w220564436": {
+    "height": 7.4,
+    "year": "2000-2013",
+    "use": "school"
+  },
+  "w220565949": {
+    "height": 4,
+    "year": "1990-2000",
+    "use": "health_post"
+  },
+  "w221199665": {
+    "name": "Bageshwori VDC office",
+    "use": "government"
+  },
+  "w221199667": {
+    "height": 4,
+    "year": "1990-2000",
+    "use": "school"
+  },
+  "w221199668": {
+    "height": 7.4,
+    "year": "1960-1990",
+    "use": "school"
+  },
+  "w221199669": {
+    "height": 4,
+    "year": "2000-2013",
+    "use": "school"
+  },
+  "w221199670": {
+    "height": 4,
+    "year": "2000-2013",
+    "use": "school"
+  },
+  "w221199931": {
+    "height": 4,
+    "year": "1960-1990",
+    "use": "school"
+  },
+  "w221201561": {
+    "height": 4,
+    "year": "before_1960",
+    "use": "school"
+  },
+  "w221201562": {
+    "height": 4,
+    "year": "1990-2000",
+    "use": "health_post"
+  },
+  "w221201886": {
+    "height": 4,
+    "year": "1960-1990",
+    "use": "school"
+  },
+  "w221201887": {
+    "height": 7.4,
+    "year": "2000-2013",
+    "use": "school"
+  },
+  "w221201888": {
+    "height": 7.4,
+    "year": "1990-2000",
+    "use": "school"
+  },
+  "w221296525": {
+    "height": 7.4,
+    "year": "2000-2013",
+    "use": "school"
+  },
+  "w221296528": {
+    "height": 10.8,
+    "year": "2000-2013",
+    "use": "school"
+  },
+  "w221349067": {
+    "height": 10.8,
+    "year": "1990-2000",
+    "use": "school"
+  },
+  "w225517419": {
+    "height": 4,
+    "year": "1960-1990",
+    "use": "school"
+  },
+  "w225517420": {
+    "height": 4,
+    "year": "1990-2000",
+    "use": "school"
+  },
+  "w225517421": {
+    "height": 7.4,
+    "year": "2000-2013",
+    "use": "school"
+  },
+  "w225517422": {
+    "height": 14.2,
+    "year": "1990-2000",
+    "use": "school"
+  },
+  "w225517423": {
+    "height": 14.2,
+    "year": "2000-2013",
+    "use": "school"
+  },
+  "w225517424": {
+    "height": 7.4,
+    "year": "2000-2013",
+    "use": "school"
+  },
+  "w225517425": {
+    "height": 4,
+    "year": "1960-1990",
+    "use": "school"
+  },
+  "w225517427": {
+    "height": 4,
+    "year": "1960-1990",
+    "use": "school"
+  },
+  "w225517428": {
+    "height": 4,
+    "year": "1990-2000",
+    "use": "school"
+  },
+  "w225517429": {
+    "height": 4,
+    "year": "1960-1990",
+    "use": "school"
+  },
+  "w225517430": {
+    "height": 7.4,
+    "year": "1990-2000",
+    "use": "school"
+  },
+  "w226273249": {
+    "height": 10.8,
+    "year": "1990-2000",
+    "use": "school"
+  },
+  "w226278236": {
+    "height": 7.4,
+    "year": "1990-2000",
+    "use": "school"
+  },
+  "w226278237": {
+    "height": 4,
+    "year": "1990-2000",
+    "use": "school"
+  },
+  "w226278681": {
+    "height": 10.8,
+    "year": "2000-2013",
+    "use": "school"
+  },
+  "w226278682": {
+    "height": 14.2,
+    "year": "2000-2013",
+    "use": "school"
+  },
+  "w226279350": {
+    "height": 10.8,
+    "year": "2000-2013",
+    "use": "school"
+  },
+  "w226279351": {
+    "height": 4,
+    "year": "1990-2000",
+    "use": "school"
+  },
+  "w226279352": {
+    "height": 4,
+    "year": "1990-2000",
+    "use": "school"
+  },
+  "w226279353": {
+    "height": 10.8,
+    "year": "2000-2013",
+    "use": "school"
+  },
+  "w226391034": {
+    "height": 4,
+    "year": "2000-2013",
+    "use": "school"
+  },
+  "w227894338": {
+    "height": 4,
+    "year": "2000-2013",
+    "use": "school"
+  },
+  "w227894339": {
+    "height": 4,
+    "year": "2000-2013",
+    "use": "school"
+  },
+  "w230054274": {
+    "name": "KUMS Basic Science",
+    "use": "educational_institution"
+  },
+  "w230055222": {
+    "name": "Kathmandu University School of Medical Sciences - Clinical Building",
+    "use": "educational_institution"
+  },
+  "w230055227": {
+    "name": "Staff Apartments",
+    "use": "apartments"
+  },
+  "w230055228": {
+    "name": "Pediatrics and Gyn/Obs",
+    "use": "hospital"
+  },
+  "w230154483": {
+    "name": "Kathmandu University High School",
+    "use": "educational_institution"
+  },
+  "w230294926": {
+    "name": "National Gym center"
+  },
+  "w230294933": {
+    "name": "Bhakteshor School",
+    "use": "school"
+  },
+  "w230299077": {
+    "name": "SOS Herman Village School's Hostel",
+    "use": "school"
+  },
+  "w230299081": {
+    "name": "SOS Herman Village School's Hostel",
+    "use": "school"
+  },
+  "w230299082": {
+    "name": "SOS Herman Village School's Hostel",
+    "use": "school"
+  },
+  "w230299089": {
+    "name": "SOS Herman Village School's Hostel",
+    "use": "school"
+  },
+  "w230299090": {
+    "name": "SOS Herman Village School's Hostel",
+    "use": "school"
+  },
+  "w230299091": {
+    "name": "SOS Herman Village School's Hostel",
+    "use": "school"
+  },
+  "w230299092": {
+    "name": "SOS Herman Village School's Canteen",
+    "use": "school"
+  },
+  "w230299096": {
+    "name": "SOS Herman Village School's Hostel",
+    "use": "school"
+  },
+  "w230299098": {
+    "name": "SOS Herman Village School's Hostel",
+    "use": "school"
+  },
+  "w233702947": {
+    "name": "Rita Didi Ko Pasal",
+    "height": 7.4
+  },
+  "w233703317": {
+    "name": "Poultry Farming",
+    "height": 4
+  },
+  "w233703319": {
+    "name": "Meeting Hall"
+  },
+  "w238158032": {
+    "name": "Bhimsen Temple",
+    "use": "place_of_worship"
+  },
+  "w238393606": {
+    "name": "shoe factory"
+  },
+  "w239848544": {
+    "name": "Nepal Red Cross Society, Sudal Sub-Chapter"
+  },
+  "w239848677": {
+    "name": "Sudal VDC"
+  },
+  "w239850282": {
+    "name": "Shree Saraswoti HS School",
+    "height": 7.4,
+    "year": "2000-2013",
+    "use": "school"
+  },
+  "w239854186": {
+    "name": "Mahamanjushree Temple",
+    "use": "place_of_worship"
+  },
+  "w240117311": {
+    "name": "Rato Pati Ganesh Mandir",
+    "use": "place_of_worship"
+  },
+  "w253151705": {
+    "name": "Lab",
+    "height": 14.2
+  },
+  "w255192174": {
+    "name": "Resting place"
+  },
+  "w255192175": {
+    "name": "Kokas resturant and guest house",
+    "use": "commercial"
+  },
+  "w255192176": {
+    "name": "Dhulikhel Church",
+    "use": "place_of_worship"
+  },
+  "w255389679": {
+    "name": "nabil bank",
+    "use": "commercial"
+  },
+  "w255389681": {
+    "name": "chaproma",
+    "use": "restaurant"
+  },
+  "w258727183": {
+    "name": "Banepa Fast Food",
+    "use": "restaurant"
+  },
+  "w258727186": {
+    "name": "Royal Bakhundol Pool & Snooker House",
+    "use": "sports_hall"
+  },
+  "w260879287": {
+    "name": "KU MBBS BOYS HOSTEL"
+  },
+  "w263118354": {
+    "name": "DMI Hostel",
+    "use": "hostel"
+  },
+  "w263126605": {
+    "name": "Dhulikhel Medical Institute",
+    "use": "educational_institution"
+  },
+  "w270540728": {
+    "name": "Office Municipality Banepa"
+  },
+  "w270540730": {
+    "name": "banepa community police building"
+  },
+  "w270542235": {
+    "name": "Ram Bhakta Memorial School",
+    "use": "school"
+  },
+  "w275866763": {
+    "name": "chandeshwori temple",
+    "use": "place_of_worship"
+  },
+  "w275867833": {
+    "name": "Veterinary centre",
+    "use": "veterinary"
+  },
+  "w281266983": {
+    "name": "Deaf School",
+    "use": "school"
+  },
+  "w300290298": {
+    "name": "Sichhya Sadan",
+    "use": "school"
+  },
+  "w300592055": {
+    "name": "HNK heaven resturant",
+    "use": "restaurant"
+  },
+  "w301015673": {
+    "name": "chandeshwori temple",
+    "use": "place_of_worship"
+  },
+  "w303570872": {
+    "name": "Bajaj Autoworkshop"
+  },
+  "w303570873": {
+    "name": "Bhimsenthan",
+    "use": "temple"
+  },
+  "w307746034": {
+    "name": "shakya bakery and cake shop"
+  },
+  "w309943877": {
+    "name": "Bal Niketan Higher Secondary School",
+    "height": 10.8,
+    "use": "school"
+  },
+  "w310238099": {
+    "name": "Kabhre Krishi Bazaar",
+    "use": "marketplace"
+  },
+  "w313431722": {
+    "name": "Library Block"
+  },
+  "w317770987": {
+    "name": "Turbine Testing Lab",
+    "use": "university"
+  },
+  "w337564312": {
+    "name": "KUTTC- Boys Hostel",
+    "use": "dormitory"
+  },
+  "w337564313": {
+    "name": "KUTTC-girls hostel",
+    "use": "dormitory"
+  },
+  "w338958627": {
+    "name": "Hotel Mirabel",
+    "height": 10.8,
+    "use": "hotel"
+  },
+  "w340582322": {
+    "name": "Tathali Ward Office",
+    "use": "government"
+  },
+  "w341480623": {
+    "name": "Dhulikhel Hospital OPD Building"
+  },
+  "w341480628": {
+    "name": "bhawan division kaeyalaya",
+    "use": "house"
+  },
+  "w341596560": {
+    "name": "Mahindra Service"
+  },
+  "w341600465": {
+    "name": "Dhagpo Sheydrub Ling Monastery",
+    "use": "temple"
+  },
+  "w341769159": {
+    "name": "Grand Summer Palace Resort",
+    "use": "restaurant"
+  },
+  "w341779522": {
+    "name": "Pool Restaurant at Dwarika's",
+    "use": "restaurant"
+  },
+  "w341779525": {
+    "name": "Dwarika's top bar",
+    "use": "cafe"
+  },
+  "w341780533": {
+    "name": "Dwarika's Resort Dhulikhel",
+    "use": "hotel"
+  },
+  "w341852201": {
+    "name": "Spa"
+  },
+  "w341934531": {
+    "name": "Dhulikhel Hospital Dental Institute"
+  },
+  "w341980393": {
+    "name": "Mewa Ko Pasal",
+    "height": 9.1
+  },
+  "w342054656": {
+    "name": "KN banquet",
+    "use": "restaurant"
+  },
+  "w342118355": {
+    "name": "banepa"
+  },
+  "w342118431": {
+    "name": "chandeshwori temple",
+    "use": "place_of_worship"
+  },
+  "w342118442": {
+    "name": "chandeshwori temple",
+    "use": "place_of_worship"
+  },
+  "w342118448": {
+    "name": "Ashok Stupa",
+    "use": "place_of_worship"
+  },
+  "w342118507": {
+    "name": "Lion & Leo club"
+  },
+  "w342118575": {
+    "name": "Ashok Stupa",
+    "use": "place_of_worship"
+  },
+  "w342118606": {
+    "name": "Nepal Water Supply"
+  },
+  "w342163223": {
+    "name": "Ananda Nirman Godown"
+  },
+  "w342213258": {
+    "name": "bhawan division karyalaya",
+    "use": "house"
+  },
+  "w342213259": {
+    "name": "Mini Mart"
+  },
+  "w342213276": {
+    "name": "setidevi upavokta samiti",
+    "height": 7.4,
+    "use": "community_centre"
+  },
+  "w342213288": {
+    "name": "Green House",
+    "height": 14.2,
+    "use": "residential"
+  },
+  "w342213298": {
+    "name": "Girls Hostel"
+  },
+  "w342216254": {
+    "name": "Abyaya Upachaar Kendra"
+  },
+  "w342216366": {
+    "name": "Banepa Municipality Office",
+    "use": "government",
+    "website": "https://www.banepamun.gov.np"
+  },
+  "w342312151": {
+    "name": "KU-TTC",
+    "height": 15,
+    "use": "university"
+  },
+  "w342316084": {
+    "name": "Lotus",
+    "use": "restaurant"
+  },
+  "w342316086": {
+    "name": "Brew & Bite",
+    "use": "cafe"
+  },
+  "w342318249": {
+    "name": "shyam's poultry Firm"
+  },
+  "w342351792": {
+    "name": "Khanepani sansthan",
+    "use": "government"
+  },
+  "w342407820": {
+    "name": "Mayur Cinema",
+    "use": "cinema"
+  },
+  "w342631870": {
+    "name": "United GYM Centre"
+  },
+  "w342751341": {
+    "name": "Chandeshwori temple",
+    "use": "place_of_worship"
+  },
+  "w343067969": {
+    "name": "Mandala Devi Primary School",
+    "use": "school"
+  },
+  "w343449608": {
+    "name": "ADRA Nepal"
+  },
+  "w343449609": {
+    "name": "ADRA Nepal"
+  },
+  "w343449616": {
+    "name": "ADRA Nepal"
+  },
+  "w343449624": {
+    "name": "ADRA Nepal"
+  },
+  "w343489707": {
+    "name": "Chittapol Hospital",
+    "use": "hospital"
+  },
+  "w343719638": {
+    "name": "Balodwar School"
+  },
+  "w343720355": {
+    "name": "Devithan",
+    "use": "place_of_worship"
+  },
+  "w343761822": {
+    "name": "ID development bank",
+    "use": "bank"
+  },
+  "w344199052": {
+    "name": "kushadevi health post",
+    "height": 4
+  },
+  "w344541501": {
+    "name": "Banepa Hospital",
+    "use": "hospital"
+  },
+  "w345040557": {
+    "name": "Sundar Tailoring Centre"
+  },
+  "w345403806": {
+    "name": "ward no. 8 office"
+  },
+  "w348066675": {
+    "name": "chandeshwori temple",
+    "use": "place_of_worship"
+  },
+  "w352177353": {
+    "name": "House 111"
+  },
+  "w391847150": {
+    "name": "KU Canteen",
+    "use": "fast_food"
+  },
+  "w400911881": {
+    "name": "KU-TTC",
+    "height": 14.9,
+    "use": "university"
+  },
+  "w428167687": {
+    "name": "Kriti bihar",
+    "use": "place_of_worship"
+  },
+  "w429573283": {
+    "name": "SOS Hermann Gmeiner School kavre, Hostel",
+    "use": "residential"
+  },
+  "w429573815": {
+    "name": "sos kavre hostel",
+    "use": "residential"
+  },
+  "w429573816": {
+    "name": "hostel sos kavre",
+    "use": "residential"
+  },
+  "w429575293": {
+    "name": "SOS kavre, hostel",
+    "use": "residential"
+  },
+  "w429575626": {
+    "name": "SOS kavre,hostel",
+    "use": "residential"
+  },
+  "w432322723": {
+    "name": "बनेपा डिजिटल नापी का्रयालय",
+    "use": "yes"
+  },
+  "w432324720": {
+    "name": "Nepal Red Cross Society",
+    "use": "hospital"
+  },
+  "w435127830": {
+    "name": "kushadevi police station..."
+  },
+  "w435434044": {
+    "name": "Block 10",
+    "height": 7.4,
+    "use": "university"
+  },
+  "w435437800": {
+    "name": "hostel"
+  },
+  "w435440471": {
+    "name": "resturant"
+  },
+  "w435441195": {
+    "name": "Cafeteria",
+    "use": "cafe"
+  },
+  "w435582542": {
+    "name": "toilet",
+    "use": "detached"
+  },
+  "w435582759": {
+    "name": "Nirp kiranan pasal"
+  },
+  "w495932756": {
+    "name": "Bindabasini Temple",
+    "use": "place_of_worship"
+  },
+  "w506986630": {
+    "name": "Exam Controller Office, KU",
+    "use": "university"
+  },
+  "w507755788": {
+    "name": "P.P Wine House"
+  },
+  "w540667619": {
+    "name": "Department of Computer Science and Engineering",
+    "height": 14.2,
+    "use": "university"
+  },
+  "w545171565": {
+    "name": "Workshop Laxman",
+    "use": "industrial"
+  },
+  "w558056762": {
+    "name": "KU Fitness Centre"
+  },
+  "w558057038": {
+    "name": "West Wing Multipurpose Hall",
+    "use": "warehouse"
+  },
+  "w697946984": {
+    "name": "Nagarkot Ranger camp",
+    "use": "ranger_station"
+  },
+  "w697957795": {
+    "name": "Manila resort",
+    "use": "hotel"
+  },
+  "w739773679": {
+    "name": "Banepa Phalam Udhyog",
+    "height": 10.8
+  },
+  "w897163252": {
+    "name": "Engineers room",
+    "height": 8
+  },
+  "w906790993": {
+    "name": "Shree Balodwar Ma. Bi"
+  },
+  "w908870450": {
+    "name": "chandeshwori temple",
+    "use": "place_of_worship"
+  },
+  "w921128722": {
+    "name": "Jesus Plan Church"
+  },
+  "w929997293": {
+    "name": "Timberland"
+  },
+  "w930189680": {
+    "name": "Bamel Cinemas",
+    "use": "cafe"
+  },
+  "w930203320": {
+    "name": "Divya Girls Hostel",
+    "use": "hostel"
+  },
+  "w930206023": {
+    "name": "Kathmandu University Production Unit",
+    "use": "university"
+  },
+  "w955010340": {
+    "name": "Santosh store",
+    "use": "retail"
+  },
+  "w955010344": {
+    "name": "Sherpa Hotel",
+    "use": "commercial"
+  },
+  "w976056539": {
+    "name": "The Brew House",
+    "use": "cafe"
+  },
+  "w976056540": {
+    "name": "Bakhundol Futsal"
+  },
+  "w1042969907": {
+    "name": "Kshitij English Boarding School",
+    "use": "educational_institution"
+  },
+  "w1042970430": {
+    "name": "Kshitij English Boarding School",
+    "use": "educational_institution"
+  },
+  "w1042978351": {
+    "name": "Dhulikhel Clinic Center",
+    "use": "clinic"
+  },
+  "w1042983425": {
+    "name": "Sammunat Academy",
+    "use": "kindergarten"
+  },
+  "w1070774093": {
+    "name": "NASIKASTHAN DEVI TEMPLE",
+    "use": "temple"
+  },
+  "w1070774098": {
+    "name": "Banepa Municipality Office ward no14",
+    "use": "townhall"
+  },
+  "w1083829557": {
+    "name": "temple",
+    "use": "place_of_worship"
+  },
+  "w1087141170": {
+    "name": "dakshinkali",
+    "use": "temple"
+  },
+  "w1089014122": {
+    "name": "Health Post"
+  },
+  "w1093362790": {
+    "name": "chandeshwori temple",
+    "use": "place_of_worship"
+  },
+  "w1093362791": {
+    "name": "chandeshwori temple",
+    "use": "place_of_worship"
+  },
+  "w1093362792": {
+    "name": "chandeshwori temple",
+    "use": "place_of_worship"
+  },
+  "w1094764772": {
+    "name": "Everfresh bakery",
+    "use": "cafe"
+  },
+  "w1097062448": {
+    "name": "Kabhre Krishi Bazaar",
+    "use": "marketplace"
+  },
+  "w1125552952": {
+    "name": "Survey Office Dhulikhel",
+    "use": "office"
+  },
+  "w1150349204": {
+    "name": "Masjid",
+    "height": 7.4
+  },
+  "w1171538555": {
+    "name": "NTIC",
+    "use": "university"
+  },
+  "w1206645211": {
+    "name": "Training Block",
+    "height": 10.8
+  },
+  "w1206645214": {
+    "name": "Programme Hall"
+  },
+  "w1208476983": {
+    "name": "Mountain Wing",
+    "use": "hotel"
+  },
+  "w1240484269": {
+    "name": "Kathmandu University School of Law",
+    "height": 10.8,
+    "use": "university"
+  },
+  "w1289069089": {
+    "name": "Digital Napi Karyalaya Banepa",
+    "use": "government"
+  },
+  "w1319019827": {
+    "name": "grocery shop",
+    "height": 7,
+    "use": "house"
+  },
+  "w1326183364": {
+    "name": "pool house",
+    "height": 4
+  },
+  "w1326183910": {
+    "name": "KU-TTC hostel",
+    "use": "dormitory"
+  },
+  "w1339229750": {
+    "name": "Royal Bakhundol"
+  },
+  "w1339235249": {
+    "name": "AWMRC Building",
+    "height": 10.8
+  },
+  "w1349560620": {
+    "name": "KU Corner",
+    "use": "museum"
+  },
+  "w1349578092": {
+    "name": "Green Hydrogen Lab",
+    "height": 4,
+    "use": "research"
+  },
+  "w1377458873": {
+    "name": "Kathmandu university School of law"
+  },
+  "w1377460456": {
+    "name": "Bishal cafe center",
+    "use": "house"
+  },
+  "w1377467476": {
+    "name": "Multipurpose hall",
+    "use": "house"
+  },
+  "w1553951163": {
+    "name": "Fit Land HQ"
+  },
+  "r2625179": {
+    "name": "KU Boys hostel",
+    "use": "dormitory"
+  },
+  "r3088060": {
+    "name": "SOS Herman Village School",
+    "use": "school"
+  },
+  "r4206374": {
+    "name": "LMTC Girls Hostel"
+  },
+  "r10876666": {
+    "name": "KU Girls' Hostel"
+  }
+}

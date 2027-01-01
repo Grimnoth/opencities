@@ -1,0 +1,187 @@
+{
+  "id": "fr/metz",
+  "name": "Metz",
+  "region": "Grand Est",
+  "country": "France",
+  "names": {
+    "zh": {
+      "name": "梅斯",
+      "region": "大东部大区"
+    },
+    "es": {
+      "name": "Metz",
+      "region": "Gran Este"
+    },
+    "fr": {
+      "name": "Metz",
+      "region": "Grand Est"
+    },
+    "ja": {
+      "name": "メス",
+      "region": "グラン・テスト"
+    },
+    "de": {
+      "name": "Metz",
+      "region": "Groß-Osten"
+    },
+    "pt": {
+      "name": "Metz",
+      "region": "Grande Leste"
+    },
+    "it": {
+      "name": "Metz",
+      "region": "Grande Est"
+    },
+    "ko": {
+      "name": "메스",
+      "region": "Grand Est"
+    },
+    "hi": {
+      "name": "मेस",
+      "region": "Grand Est"
+    },
+    "pl": {
+      "name": "Metz",
+      "region": "Grand Est"
+    },
+    "ru": {
+      "name": "Мец",
+      "region": "Гранд-Эст"
+    },
+    "he": {
+      "name": "מץ",
+      "region": "Grand Est"
+    },
+    "fi": {
+      "name": "Metz",
+      "region": "Grand Est"
+    },
+    "ar": {
+      "name": "متز",
+      "region": "الشرق العظيم"
+    },
+    "id": {
+      "name": "Metz",
+      "region": "Grand Est"
+    },
+    "tr": {
+      "name": "Metz",
+      "region": "Grand Est"
+    },
+    "vi": {
+      "name": "Metz",
+      "region": "Grand Est"
+    },
+    "ne": {
+      "name": "Metz",
+      "region": "Grand Est"
+    },
+    "th": {
+      "name": "แม็ส",
+      "region": "Grand Est"
+    }
+  },
+  "kind": "city",
+  "center": [
+    49.116,
+    6.1765
+  ],
+  "reach": 3000,
+  "population": 120874,
+  "populationSource": "https://www.openstreetmap.org/relation/450381",
+  "qualifies": "Metz has about 120,874 people.",
+  "osm": "relation/450381",
+  "wikidata": "Q22690",
+  "within": null,
+  "alone": {
+    "source": "https://en.wikipedia.org/wiki/Metz",
+    "checked": "2026-12-31"
+  },
+  "style": "metz",
+  "maintainers": [
+    "HackTechDev"
+  ],
+  "photos": [
+    600,
+    1380,
+    3150
+  ],
+  "counts": {
+    "mapped": 33681,
+    "drawn": 26000,
+    "recorded": 25116,
+    "floors": 65,
+    "guessed": 819,
+    "sections": 24116,
+    "bridges": 412,
+    "trees": 63051,
+    "mappedTrees": 3051,
+    "joined": 7681,
+    "blocks": 2249,
+    "canopy": 70436
+  },
+  "relief": 81,
+  "built": "2026-12-31",
+  "added": "2026-12-31",
+  "view": {
+    "at": [
+      49.1204,
+      6.174
+    ],
+    "facing": 98,
+    "distance": 430,
+    "rise": 0.34
+  },
+  "walk": {
+    "at": [
+      49.12116,
+      6.17292
+    ],
+    "facing": 230,
+    "rise": -0.12
+  },
+  "landmarks": [
+    {"id":"w32694789","name":"Cathédrale Saint-Étienne","names":{"zh":"梅斯主教座堂","es":"Catedral de Metz","fr":"Cathédrale Saint-Étienne de Metz","de":"Kathedrale von Metz","pt":"Catedral Saint Etienne","it":"Cattedrale di Metz","pl":"Katedra św. Szczepana w Metzu","ru":"Собор Сент-Этьенн","he":"קתדרלת מץ","ar":"كاتدرائية متز","id":"Katedral Metz","tr":"Metz Katedrali","th":"อาสนวิหารแม็ส"}},
+    {"id":"w504908414","name":"Centre Pompidou-Metz","names":{"zh":"龐畢度中心梅斯分館","es":"Centre Pompidou-Metz","fr":"Centre Pompidou-Metz","ja":"ポンピドゥー・センター・メス","de":"Centre Pompidou-Metz","pt":"Centro Pompidou-Metz","it":"Centro Pompidou Metz","ko":"퐁피두 센터 메스","ru":"Центр Помпиду-Мец","fi":"Centre Pompidou-Metz","id":"Centre Pompidou-Metz","tr":"Centre Pompidou-Metz"}},
+    {"id":"w33204323","name":"Temple Neuf","names":{"zh":"新教堂","fr":"Temple Neuf de Metz","de":"Temple Neuf","it":"Temple Neuf","hi":"ताँप्ल नोफ़"}},
+    {"id":"w34110522","name":"Gare de Metz","names":{"zh":"梅斯車站","fr":"Metz-Ville","ja":"メス・ヴェレ駅","de":"Bahnhof Metz","it":"Stazione di Metz-Ville","hi":"गारे द मेट्ज़-विल","pl":"Gare de Metz-Ville"}},
+    {"id":"w35214195","name":"Porte des Allemands","names":{"zh":"德意志门","es":"Porte des Allemands","fr":"Porte des Allemands","de":"Deutsches Tor","pt":"Portão dos alemães","it":"Porta dei Tedeschi","hi":"जर्मनों का द्वार","ru":"Ворота Немцев","ar":"البوابة الألمانية"}}
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "IGN, LiDAR HD",
+      "license": "Licence Ouverte 2.0",
+      "url": "https://www.data.gouv.fr/datasets/mnt-lidar-hd",
+      "used": "Ground heights"
+    },
+    {
+      "name": "IGN, BD TOPO",
+      "license": "Licence Ouverte 2.0",
+      "url": "https://geoservices.ign.fr/bdtopo",
+      "used": "Heights of buildings up to the gutter, and what their roofs and walls are made of"
+    },
+    {
+      "name": "IGN, BD ORTHO",
+      "license": "Licence Ouverte 2.0",
+      "url": "https://geoservices.ign.fr/bdortho",
+      "used": "Aerial photos, and where trees stand in parks"
+    },
+    {
+      "name": "IGN, LiDAR HD",
+      "license": "Licence Ouverte 2.0",
+      "url": "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+      "used": "Shapes of roofs, and the landmarks"
+    }
+  ],
+  "private": [
+    "w48858759",
+    "w48858760",
+    "w99085738"
+  ]
+}

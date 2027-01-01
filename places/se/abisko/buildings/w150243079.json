@@ -1,0 +1,13 @@
+{
+  "id": "w150243079",
+  "name": "Aurora Sky Station",
+  "by": "jgerell",
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/150243079",
+    "https://commons.wikimedia.org/wiki/File:Aurora_sky_station.jpg"
+  ],
+  "notes": "The outline is from the map. The photo was taken at night, so the height, roof and colors are estimates.",
+  "sections": [
+    {"outline":[[68.3617412,18.7232373],[68.3616398,18.7232323],[68.361639,18.7235897],[68.3617393,18.7235934]],"top":6.5,"roof":"gable","roofHeight":2.6,"roofColor":"#44484b","wall":"#4b3a31","windows":"separate"}
+  ]
+}

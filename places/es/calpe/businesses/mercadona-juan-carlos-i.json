@@ -1,0 +1,16 @@
+{
+  "id": "mercadona-juan-carlos-i",
+  "name": "Mercadona",
+  "category": "supermarket",
+  "at": [
+    38.65013,
+    0.07204
+  ],
+  "building": "w376241810",
+  "address": "Avenida Juan Carlos I",
+  "website": "https://www.mercadona.es/",
+  "hours": "Mon to Sat 9:00 to 21:30",
+  "source": "https://www.openstreetmap.org/node/482570126",
+  "checked": "2026-12-29",
+  "by": "journeysbyjoke"
+}

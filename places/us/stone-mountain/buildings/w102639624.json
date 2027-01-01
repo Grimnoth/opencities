@@ -1,0 +1,35 @@
+{
+  "id": "w102639624",
+  "name": "Stone Mountain Depot & Visitors Center",
+  "by": "groundscoreapp2",
+  "facts": {
+    "height": {
+      "value": 8.4,
+      "source": "https://www.usgs.gov/3d-elevation-program",
+      "checked": "2026-12-30"
+    }
+  },
+  "shapeSources": [
+    "https://www.usgs.gov/3d-elevation-program",
+    "https://www.openstreetmap.org/way/102639624",
+    "https://commons.wikimedia.org/wiki/File:Stone_Mountain_Depot,_Stone_Mountain_GA.jpg"
+  ],
+  "notes": "Outline from OpenStreetMap; eaves (5.0 m) and ridge height (8.4 m) above the 316.2 m ground measured from the 2018 USGS 3DEP laser scan (GA_Statewide_B3_2018). Quarried granite wall and dark shingle roof colors estimated from the Wikimedia Commons photo; wide timber-bracketed eaves are simplified into the gable roof.",
+  "sections": [
+    {
+      "outline": [
+        [33.8068173, -84.1706795],
+        [33.806836, -84.1705092],
+        [33.8064183, -84.1704426],
+        [33.8063995, -84.1706127]
+      ],
+      "base": 0,
+      "top": 8.4,
+      "roof": "gable",
+      "roofHeight": 3.4,
+      "wall": "#c5bda9",
+      "roofColor": "#46484b",
+      "windows": "separate"
+    }
+  ]
+}

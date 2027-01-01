@@ -1,10 +1,13 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { betweenStreets, grain, mergeHouses, outlineOf } from "../src/builder/blocks.mjs";
+import { betweenStreets, grain, lighter, mergeHouses, outlineOf, squared } from "../src/builder/blocks.mjs";
 import { area, inside } from "../src/builder/geo.mjs";
 import { ashore, buildScene } from "../src/builder/scene.mjs";
+import { PerspectiveCamera, Vector3, Vector4 } from "three";
+import { buildingGeometry } from "../src/engine/build.ts";
 import { deckGeometry } from "../src/engine/hills.ts";
 import { partGeometry } from "../src/engine/parts.ts";
+import { APART, BEHIND, buildingVertex } from "../src/engine/shaders.ts";
 
 const box = (x, y, w, d = w) => [[x, y], [x + w, y], [x + w, y + d], [x, y + d]], turn = (r, a) => r.map(([x, y]) => [Math.round(x * Math.cos(a) - y * Math.sin(a)), Math.round(x * Math.sin(a) + y * Math.cos(a))]);
 
@@ -42,6 +45,50 @@ test("stacked sections share a wall only up to the next floor, even when the upp
     .filter((i) => normal.getZ(i) === direction).map((i) => position.getY(i)).sort((a, b) => a - b);
   assert.deepEqual(heights(1), [3, 3, 13, 13, 13, 13, 65, 65]);
   assert.deepEqual(heights(-1), [3, 3, 13, 13, 14, 14, 65, 65]);
+});
+
+test("where two buildings touch, the front of the taller one's wall is closer than the back of the lower one's", () => {
+  // The same rule as in the shader, for the corners of real walls and a real camera.
+  assert.match(buildingVertex, new RegExp(`if \\(aWall\\.y >= 0\\.0 && dot\\(mat3\\(modelViewMatrix\\) \\* aTurn\\.xyz, mv\\.xyz\\) > 0\\.0\\) late \\+= ${BEHIND};\\s+gl_Position\\.z -= late \\* projectionMatrix\\[3\\]\\[2\\];`));
+  const none = { stadiums: [] }, city = (...buildings) => buildingGeometry({ ...none, buildings }, () => 0, () => 0).attributes;
+  // Green Street in Urbana-Champaign: 9 m and 11 m high, with a wall in common.
+  const low = city(["w1", 18, ...box(0, 0, 40).flat()]), tall = city(["w2", 22, ...box(40, 0, 40).flat()]);
+  const depths = ({ position, normal, aWall }, camera) => Array.from({ length: position.count }, (_, i) => i).filter((i) => Math.abs(position.getX(i) - 20) < 1e-6 && Math.abs(normal.getX(i)) === 1).map((i) => {
+    const at = new Vector3().fromBufferAttribute(position, i).applyMatrix4(camera.matrixWorldInverse), way = new Vector3().fromBufferAttribute(normal, i).transformDirection(camera.matrixWorldInverse), clip = new Vector4(at.x, at.y, at.z, 1).applyMatrix4(camera.projectionMatrix), back = aWall.getY(i) >= 0 && way.dot(at) > 0;
+    return { back, moved: back ? BEHIND * -camera.projectionMatrix.elements[14] : 0, depth: (clip.z + (back ? BEHIND * -camera.projectionMatrix.elements[14] : 0)) / clip.w, plain: clip.z / clip.w };
+  });
+  for (const [near, away, up] of [[0.3, 3, 10], [0.3, 19, 10], [0.3, 400, 60], [4, 900, 500], [50, 3000, 2000]]) {
+    const camera = new PerspectiveCamera(38, 1, near, 60_000);
+    camera.position.set(20 - away, up, -10);
+    camera.lookAt(20, 9, -10);
+    camera.updateMatrixWorld();
+    const own = depths(low, camera), next = depths(tall, camera);
+    assert.ok(own.length && own.every((c) => c.back), "the lower one's wall is seen from behind");
+    assert.ok(next.length && next.every((c) => !c.back && c.depth === c.plain), "a front never moves");
+    // At least three steps of a 24-bit depth buffer.
+    for (const c of own) assert.ok(c.depth - c.plain > (3 * 2) / 2 ** 24, `${away} m away: ${(c.depth - c.plain) * 2 ** 23} steps`);
+  }
+});
+
+test("two buildings in the same place never tie, and one always wins", () => {
+  assert.ok(buildingVertex.includes(`float late = ${APART} * fract(aLow.x * 0.6180339);`));
+  // The front of any building still beats the back of any other.
+  assert.ok(APART < BEHIND / 2);
+  // Leonard Hall in Urbana-Champaign is on the map twice, with the same walls and the same height.
+  const late = (seed) => APART * ((seed * 0.6180339) % 1), ring = box(0, 0, 40).flat();
+  const { position, aBuild } = buildingGeometry({ stadiums: [], buildings: [["w1", 28, ...ring], ["r2", 28, ...ring]] }, () => 0, () => 0).attributes;
+  const seeds = new Map();
+  for (let i = 0; i < position.count; i++) {
+    const at = [position.getX(i), position.getY(i), position.getZ(i)].join();
+    seeds.set(at, (seeds.get(at) ?? new Set()).add(aBuild.getX(i)));
+  }
+  const walls = [...seeds.values()].filter((s) => s.size > 1);
+  assert.ok(walls.length >= 8 && walls.every((s) => new Set([...s].map(late)).size === 2), "each corner that both have is at two depths");
+  // Any two of a city's buildings, 20 m away and seen on foot, differ by at least a step of a 24-bit depth buffer nearly always.
+  const step = 2 ** -23, depth = (l) => (l * 2 * 0.3 * 60_000) / (60_000 - 0.3) / 20, all = Array.from({ length: 3000 }, (_, i) => late((i * 7.31) % 97));
+  let tied = 0, pairs = 0;
+  for (let i = 0; i < all.length; i += 7) for (let j = i + 1; j < all.length; j += 11, pairs++) if (Math.abs(depth(all[i] - all[j])) < step) tied++;
+  assert.ok(tied / pairs < 0.05, `${tied} of ${pairs} pairs tie`);
 });
 
 test("raised roads and flat roofs store each corner once", () => {
@@ -110,4 +157,15 @@ test("a small block keeps four corners where a place asks for it, and is as befo
   assert.ok(outlineOf(rings).every((r) => r.length < 4), "the plain rule cuts it to a triangle or nothing");
   assert.ok(outlineOf(thin, undefined, true)[0].length >= 4);
   assert.deepEqual(outlineOf(big, undefined, true), outlineOf(big));
+});
+
+test("an outline that nearly fills a rectangle becomes one of the same size, and a ragged one doesn't", () => {
+  const nearly = [[0, 0], [40, 0], [40, 20], [30, 20], [30, 18], [0, 18]], ragged = [[0, 0], [40, 0], [40, 4], [4, 4], [4, 40], [0, 40]];
+  const box = squared(nearly, 0.8);
+  assert.equal(box.length, 4);
+  assert.ok(Math.abs(area(box) - area(nearly)) < 1e-6);
+  assert.equal(squared(ragged, 0.6), undefined);
+  assert.ok(Math.abs(area(squared([...nearly].reverse(), 0.8)) + area(nearly)) < 1e-6, "it keeps the direction of its walls");
+  const [b] = lighter([{ ring: nearly, height: 5 }], { stray: 2, least: 10, box: 0.8 });
+  assert.ok(b.ring.length === 4 && b.ring.flat().every((v) => v % 2 === 0));
 });

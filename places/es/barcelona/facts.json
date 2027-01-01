@@ -1742,7 +1742,6 @@
 "w1063551567":{"name":"Biblioteca Gabriel García Márquez","year":"2022-05-28","architect":"SUMA Arquitectura","use":"public","website":"https://www.barcelona.cat/bibgarciamarquez","wikidata":"Q112194663"},
 "w1066245125":{"name":"Gal·leria de primats","height":3.8},
 "w1066362732":{"name":"antigues grades piscina Poblenou","use":"grandstand"},
-"w1075714753":{"name":"Parking Esperança i Park Güell","use":"parking","website":"https://blackhill.es/es/portfolio-item/parking-esperanza"},
 "w1075852646":{"name":"Capella de Santa Llúcia","height":10,"use":"chapel"},
 "w1076454807":{"name":"Centre d'Atenció Primària Gornal","height":7.8,"use":"clinic"},
 "w1080498638":{"name":"Edifici el Far","height":10.8,"use":"public"},
@@ -2307,9 +2306,10 @@
 "w136363076":{"name":"Plaça de la Bella Dorita"},
 "r5503051":{"name":"Camp Nou"},
 "w1276469501":{"name":"El Molino"},
-"w753439997":{"name":"Carrer de Salvà"},
-"w338491784": {"name":"Passeig de Gràcia"},
-"w679024127": {"name":"Passeig de Gràcia"},
-"w249407036": {"name":"Passeig de Gràcia"},
-"w648710797": {"name":"Passeig de Gràcia"}
+"w61885588":{"name":"Plaça de les Cascades"},
+"w35816134":{"name":"Font Màgica de Montjuïc"},
+"r14721229":{"name":"Avinguda de la Reina Maria Cristina"},
+"w126301387":{"name":"Passeig de Gràcia"},
+"r1819559":{"name":"Les Quatre Columnes"},
+"w753439997":{"name":"Carrer de Salvà"}
 }

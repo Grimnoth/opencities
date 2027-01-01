@@ -1,0 +1,49 @@
+{
+  "id": "severinsbruecke",
+  "name": "Severinsbrücke",
+  "by": "andyszy",
+  "type": "stayed",
+  "facts": {
+    "height": {
+      "value": 77.2,
+      "source": "https://de.wikipedia.org/wiki/Severinsbr%C3%BCcke",
+      "checked": "2026-12-30"
+    }
+  },
+  "deck": 11,
+  "width": 27,
+  "towerWidth": 38,
+  "color": "#6f9a83",
+  "stays": 3,
+  "cableThickness": 0.35,
+  "meet": 75.5,
+  "legThickness": 1.9,
+  "attach": [
+    48,
+    72
+  ],
+  "towers": [
+    {
+      "at": [
+        50.93095,
+        6.96924
+      ],
+      "top": 77.2
+    }
+  ],
+  "ends": [
+    [
+      50.93041,
+      6.96502
+    ],
+    [
+      50.93121,
+      6.97135
+    ]
+  ],
+  "shapeSources": [
+    "https://de.wikipedia.org/wiki/Severinsbr%C3%BCcke",
+    "https://www.openstreetmap.org/way/375981247"
+  ],
+  "notes": "Wikipedia gives a tower like an A, 77.2 m high, with feet 42.12 m apart, spans of 301.67 and 150.68 m beside it, three cables to each side and Cologne's bridge green. The outline on OpenStreetMap is as long as the spans, and has the tower's pier. The heights where the cables are fixed and the thickness of the steel are estimated."
+}

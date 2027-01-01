@@ -1,0 +1,39 @@
+{
+  "about": "Lime-washed white walls and roofs, with a few in ochre, pink and gray, on brown and red volcanic rock.",
+  "walls": [
+    "#f3f1ec",
+    "#efece5",
+    "#f5f3ef",
+    "#ece8df",
+    "#f1eee8",
+    "#f6f4ef",
+    "#eeeae2",
+    "#f2efe9",
+    "#f4f2ed",
+    "#f0ede6",
+    "#e8d8ba",
+    "#e9d3c8"
+  ],
+  "roofs": [
+    "#f7f5f0",
+    "#f1eee7",
+    "#faf8f4",
+    "#e8e3d8"
+  ],
+  "ground": "#a8977f",
+  "road": "#747068",
+  "green": "#7f8058",
+  "wild": "#8f7f69",
+  "glass": 0,
+  "rock": "#8b7365",
+  "photo": 0.75,
+  "clear": 24000,
+  "scrub": true,
+  "front": {
+    "bay": 4.2,
+    "inset": 0.36,
+    "sill": 0.34,
+    "frame": 0.1,
+    "brick": 2
+  }
+}

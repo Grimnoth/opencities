@@ -1,0 +1,36 @@
+{
+  "id": "w563942702",
+  "name": "Hotel Rosarito · A",
+  "by": "chekos",
+  "shapeSources": [
+    "https://github.com/chekos/baja-california-3d/blob/6f4181b0a9718dc08b2d3de2b0494592d437437f/review/opencities-revision/osm/playas-de-rosarito.json"
+  ],
+  "notes": "Plain extrusion. The height is a generic estimate. No tower names are inferred from room listings.",
+  "sections": [
+    {
+      "outline": [
+        [
+          32.3349481,
+          -117.0555592
+        ],
+        [
+          32.3342453,
+          -117.0552235
+        ],
+        [
+          32.3342862,
+          -117.0551055
+        ],
+        [
+          32.3344236,
+          -117.0551694
+        ],
+        [
+          32.334989,
+          -117.0554322
+        ]
+      ],
+      "top": 12.5
+    }
+  ]
+}

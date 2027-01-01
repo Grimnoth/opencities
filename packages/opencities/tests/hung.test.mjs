@@ -169,7 +169,67 @@ test("the facts of each street still fit after a bridge is drawn", () => {
 
 test("the lists that name a road by its place follow it when an old cable goes", () => {
   const spec = { type: "suspension", deck: 40, width: 20, color: "#999999", towers: [-250, 250].map((x) => ({ at: [at(x).lat, at(x).lon], top: 100 })), ends: [at(-500), at(500)].map((q) => [q.lat, q.lon]) };
-  const scene = { decks: [[12, 4000, 0, 20, 5000, 0, 20], [1, -900, 0, 200, 900, 0, 200], ...structuredClone(decks), [3, 4000, 900, 20, 5000, 900, 20]], beams: [], buildings: [], banks: [0, 2], oneWay: { roads: [5], decks: [2] }, deckPaths: { 3: "footway" } };
+  const scene = { decks: [[12, 4000, 0, 20, 5000, 0, 20], [1, -900, 0, 200, 900, 0, 200], ...structuredClone(decks), [3, 4000, 900, 20, 5000, 900, 20]], beams: [], buildings: [], banks: [0, 2], oneWay: { roads: [5], decks: [2] }, deckPaths: { 3: "footway" }, drives: [[["decks", 0], ["roads", 5], ["decks", 2]]] };
   hang(scene, [spec], center);
-  assert.deepEqual([scene.banks, scene.oneWay, scene.deckPaths], [[0, 1], { roads: [5], decks: [1] }, { 2: "footway" }]);
+  assert.deepEqual([scene.banks, scene.oneWay, scene.deckPaths, scene.drives], [[0, 1], { roads: [5], decks: [1] }, { 2: "footway" }, [[["decks", 0], ["roads", 5], ["decks", 1]]]]);
+});
+
+test("parallel cables in the middle of the road are fixed where the bridge says", () => {
+  const spec = { type: "stayed", deck: 20, width: 30, color: "#999999", stays: 4, cables: [0], attach: [47, 101], mast: { base: 2, tip: 1.5 }, towers: [{ at: [at(0).lat, at(0).lon], top: 103 }], ends: [at(-250), at(250)].map((q) => [q.lat, q.lon]) };
+  const { beams } = shapeBridge(spec, center, () => 20), cables = beams.filter((r) => r[1] === 0.16);
+  assert.equal(cables.length, 8);
+  assert.deepEqual(cables.slice(0, 4).map((r) => r[7] / 2), [47, 65, 83, 101]);
+  // Parallel cables all rise at the same slope.
+  const slopes = cables.map((r) => (r[7] - r[4]) / Math.hypot(r[2] - r[5], r[3] - r[6]));
+  assert.ok(Math.max(...slopes) / Math.min(...slopes) < 1.03);
+  assert.ok(cables.every((r) => Math.abs(r[3] - r[6]) < 1));
+});
+
+test("a stayed bridge whose towers are buildings gets only cables", () => {
+  const spec = { type: "stayed", deck: 20, width: 20, legs: 0, color: "#999999", stays: 3, towers: [{ at: [at(0).lat, at(0).lon], top: 95 }], ends: [at(-100), at(300)].map((q) => [q.lat, q.lon]) };
+  assert.equal(shapeBridge(spec, center, () => 20).beams.length, 12);
+});
+
+test("a road that is tagged as its own tower doesn't count as one", () => {
+  const stayed = { ...outline, tags: { ...outline.tags, "bridge:structure": "cable-stayed", "bridge:support": "pylon" } };
+  assert.equal(hangFromMap([stayed], p, center, road).drawn.length, 0);
+});
+
+test("a carriageway drawn too low beside a high one is lifted, and a lower deck stays below", () => {
+  const b = { type: "stayed", deck: 40, width: 40, towers: [{ at: [at(0).lat, at(0).lon], top: 100 }], ends: [at(-300), at(300)].map((q) => [q.lat, q.lon]) }, line = (y, z) => [-600, y, z, 600, y, z];
+  const scene = { decks: [[12, ...line(0, 80)], [12, ...line(30, 40)], [12, ...line(0, 40)]] };
+  assert.equal(liftRoads(scene, b, center), 1);
+  assert.deepEqual(scene.decks.map((d) => d[3]), [80, 80, 40]);
+});
+
+test("the roads that go on from a lifted one rise with it, and no joint opens", () => {
+  const b = { deck: 70, width: 20, towers: [], ends: [at(-500), at(500)].map((q) => [q.lat, q.lon]) };
+  const own = [20, -1000, 0, 20, 1000, 0, 20], long = [20, 1000, 0, 20, 2000, 0, 20, 9000, 0, 20], ramp = [8, 9000, 0, 20, 9400, 0, 0], short = [20, -1400, 0, 4, -1000, 0, 20], below = [10, 1000, -400, 10, 1000, 400, 10];
+  const scene = { decks: [own, long, ramp, short, below], posts: [[2000, 0, 20, 0, 20], [1000, -300, 10, 0, 10]] };
+  liftRoads(scene, b, center);
+  assert.deepEqual([own[3], own[6]], [140, 140]);
+  assert.deepEqual([long[3], long[6], long[9]], [140, 100, 20], "it sinks by 4 cm in every meter");
+  assert.deepEqual(ramp, [8, 9000, 0, 20, 9400, 0, 0], "the lift ends before it");
+  assert.deepEqual([short[3], short[6]], [4, 140], "it still reaches the ground where it did");
+  assert.deepEqual(below, [10, 1000, -400, 10, 1000, 400, 10], "a road that passes below stays");
+  assert.deepEqual(scene.posts.map((q) => q[2]), [100, 10]);
+});
+
+test("a low road goes as high as the one beside it, and a neighboring bridge leaves it there", () => {
+  const spec = (y) => ({ deck: 40, width: 30, towers: [], ends: [-300, 300].map((x) => [at(x, y).lat, at(x, y).lon]) });
+  const scene = { decks: [[12, -600, 0, 66, 600, 0, 66], [8, -600, 24, 40, 600, 24, 40], [12, -600, 80, 30, 600, 80, 30]] };
+  liftRoads(scene, spec(0), center); liftRoads(scene, spec(40), center);
+  assert.deepEqual(scene.decks.map((d) => d[3]), [66, 66, 80]);
+});
+
+test("one bridge can be drawn while the others stay as they are", () => {
+  const folder = mkdtempSync(join(tmpdir(), "bridge-")), write = (f, v) => writeFileSync(join(folder, f), JSON.stringify(v));
+  const spec = (x) => ({ type: "stayed", deck: 40, width: 20, color: "#999999", towers: [{ at: [at(x).lat, at(x).lon], top: 100 }], ends: [at(x - 150), at(x + 150)].map((q) => [q.lat, q.lon]) }), old = ["#999999", 0.16, -4000, 0, 80, -4100, 0, 180];
+  mkdirSync(join(folder, "bridges")); write("bridges/a.json", spec(-2000)); write("bridges/b.json", spec(0)); write("place.json", { center }); write("scene.json", { roads: [], decks: structuredClone(decks), beams: [old], buildings: [] });
+  hangBridges(folder, undefined, ["b"]);
+  const { beams } = JSON.parse(readFileSync(join(folder, "scene.json"), "utf8"));
+  assert.deepEqual(beams[0], old);
+  assert.ok(beams.length > 1 && beams.slice(1).every((r) => Math.abs(r[2]) < 400));
+  assert.throws(() => hangBridges(folder, undefined, ["c"]), /has no c\.json/);
+  rmSync(folder, { recursive: true });
 });

@@ -31,4 +31,9 @@ function typicalRoof({ t, n, size, box: [x, y, u, v], ring, how, height }, proje
 
 // At Nakwon the street stays at grade. It is the market above it that rises.
 const passages = new Set([517318140, 670402099, 717851361, 1013396415, 1013396417]);
-export default { box: [37.54, 126.95, 37.61, 127.02], ground: townGround, groundSource: GEDTM, bare: true, typicalRoof, passages };
+/** Bukhansan stands 5 to 12 km north of the palace, Dobongsan behind it and Gwanaksan south of the river. The world's heights leave its granite summits about 25 m short, and Insubong's dome hardly shows. Heights of the first three: https://en.wikipedia.org/wiki/Bukhansan. Insubong's spot was read from the satellite's picture. May 16, 2026 had no clouds, and leaves were out on the oaks. */
+const backdrop = {
+  reach: 17_000, step: 125, photo: "S2C_52SCG_20260516_0_L2A",
+  peaks: [{ lat: 37.659, lon: 126.9777, height: 836.5 }, { lat: 37.6605, lon: 126.9812, height: 810.5 }, { lat: 37.6561, lon: 126.9798, height: 787 }],
+};
+export default { backdrop, box: [37.54, 126.95, 37.61, 127.02], ground: townGround, groundSource: GEDTM, bare: true, typicalRoof, passages };

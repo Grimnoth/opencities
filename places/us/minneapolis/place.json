@@ -88,7 +88,7 @@
   "qualifies": "Minneapolis has about 429,954 people.",
   "osm": "relation/136712",
   "wikidata": "Q36091",
-  "style": "city",
+  "style": "midwest",
   "maintainers": [
     "zhou-boxuan"
   ],
@@ -105,11 +105,13 @@
     "guessed": 22697,
     "sections": 3521,
     "bridges": 1162,
-    "trees": 72952,
+    "trees": 72918,
     "mappedTrees": 12952,
     "canopy": 126682,
     "measured": 23801,
-    "notMeasured": 2110
+    "notMeasured": 2110,
+    "joined": 106769,
+    "blocks": 59297
   },
   "relief": 58,
   "built": "2026-12-26",

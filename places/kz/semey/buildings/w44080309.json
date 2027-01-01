@@ -1,0 +1,13 @@
+{
+ "id": "w44080309",
+ "name": "Semey Bridge",
+ "by": "dickinsonre",
+ "facts": {
+  "height": {
+   "value": 90.5,
+   "source": "https://structurae.net/en/structures/semipalatinsk-irtysh-river-bridge",
+   "checked": "2026-12-31"
+  }
+ },
+ "notes": "A bridge, drawn from bridges/semey-bridge.json."
+}

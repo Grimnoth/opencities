@@ -52,9 +52,11 @@
     "guessed": 2725,
     "sections": 16379,
     "bridges": 668,
-    "trees": 100000,
-    "mappedTrees": 213011,
-    "canopy": 135536
+    "trees": 99972,
+    "mappedTrees": 99972,
+    "canopy": 135536,
+    "joined": 169702,
+    "blocks": 37097
   },
   "relief": 69,
   "built": "2026-12-24",
@@ -101,7 +103,7 @@
       "name": "NYC Office of Technology and Innovation, Building Footprints",
       "license": "No restrictions (NYC Administrative Code 23-502)",
       "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
-      "used": "Heights of buildings that the map has no height for"
+      "used": "Heights of buildings that the map has no height for, and when buildings were built"
     },
     {
       "name": "NYC Parks, Forestry Tree Points",
@@ -116,6 +118,12 @@
       "used": "Where street signs are brown"
     },
     {
+      "name": "NYC Landmarks Preservation Commission, Individual Landmark and Historic District Building Database",
+      "license": "No restrictions (NYC Administrative Code 23-502)",
+      "url": "https://data.cityofnewyork.us/d/gpmc-yuvp",
+      "used": "When listed buildings were built, and which are row houses of brownstone, brick or limestone"
+    },
+    {
       "name": "USDA NAIP through USGS",
       "license": "Public domain",
       "url": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
@@ -128,5 +136,9 @@
       "used": "Original geometry and materials for the Empire State Building and four buildings near Prince and Mercer Streets"
     },
     {"name":"andyszy","license":"MIT","url":"https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/new-york-broadway.mjs","used":"Paving, stone blocks, planters and tables of Broadway's plazas"}
+  ],
+  "famousTrees": [
+    {"species": "Ulmus americana", "walks": [{"line": [[40.769832, -73.973986], [40.773304, -73.971908]], "wide": 30}], "source": "https://www.centralparknyc.org/plants/american-elm", "checked": "2026-12-30"},
+    {"species": "Ulmus americana", "streets": ["5th Avenue"], "between": [[40.7646, -73.9732], [40.7968, -73.9494]], "source": "https://www.centralparknyc.org/plants/american-elm", "checked": "2026-12-30"}
   ]
 }

@@ -1,0 +1,50 @@
+{
+  "id": "john-paul-ii-bridge",
+  "name": "Third Millennium John Paul II Bridge",
+  "by": "andyszy",
+  "type": "stayed",
+  "facts": {
+    "height": {
+      "value": 100,
+      "source": "https://pub.pg.edu.pl/en/download/156703-pomiar-sil-w-wantach-mostu-podwieszonego",
+      "checked": "2026-12-30"
+    }
+  },
+  "deck": 13.8,
+  "width": 20,
+  "towerWidth": 28,
+  "color": "#e2e2de",
+  "towerColor": "#bdb9ae",
+  "stays": 15,
+  "meet": 62,
+  "legThickness": 2,
+  "attach": [
+    60,
+    96
+  ],
+  "towers": [
+    {
+      "at": [
+        54.35541,
+        18.69468
+      ],
+      "top": 100
+    }
+  ],
+  "ends": [
+    [
+      54.35442,
+      18.69528
+    ],
+    [
+      54.35736,
+      18.69353
+    ]
+  ],
+  "shapeSources": [
+    "https://pub.pg.edu.pl/en/download/156703-pomiar-sil-w-wantach-mostu-podwieszonego",
+    "https://en.wikipedia.org/wiki/John_Paul_II_Bridge_(Gda%C5%84sk)",
+    "https://www.openstreetmap.org/way/620028818"
+  ],
+  "notes": "Gdańsk University of Technology gives a concrete tower 100 m high, like a Y turned upside down, spans of 25, 230 and 117 m and 60 cables on the main span. The tower stands on the southern bank, because only there the main span reaches over the river on the map. The height where the legs meet, where the cables are fixed and the colors are estimated."
+}

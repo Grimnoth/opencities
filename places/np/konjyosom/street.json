@@ -1,0 +1,8 @@
+{"source":"OpenStreetMap contributors","license":"ODbL","read":"2027-01-01","timeZone":"Asia/Kathmandu","raised":{"w342943963":"bridge"},"buried":[],"shops":[
+{"id":"w341414040","name":"lele resort","kind":"restaurant","at":[27.56451,85.34605],"address":"mahadev khola street"},
+{"id":"w341418852","name":"kotdada vally view restaurant","kind":"restaurant","at":[27.56248,85.30755]},
+{"id":"w341689028","name":"Lama Cold Store","kind":"butcher","at":[27.57409,85.31154],"address":"Kanti Lokhpath"},
+{"id":"w341689029","name":"Bhairab Fastfood","kind":"restaurant","at":[27.57418,85.31167],"cuisine":"fast_food","address":"Kanti Lokhpath"},
+{"id":"w343779128","name":"Lumbini Development Bank","kind":"bank","at":[27.57558,85.31359],"address":"Satdobato — Tikabhairab"},
+{"id":"w499597039","name":"swabhalamban laguudgyog bank ltd","kind":"bank","at":[27.5722,85.33307],"address":"lele street"}
+]}

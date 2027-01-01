@@ -1,0 +1,292 @@
+{
+  "id": "in/aranmula",
+  "name": "Aranmula",
+  "region": "Kerala",
+  "country": "India",
+  "names": {
+    "zh": {
+      "name": "Aranmula",
+      "region": "喀拉拉邦"
+    },
+    "es": {
+      "name": "Aranmula",
+      "region": "Kerala"
+    },
+    "fr": {
+      "name": "Aranmula",
+      "region": "Kérala"
+    },
+    "ja": {
+      "name": "Aranmula",
+      "region": "ケーララ州"
+    },
+    "de": {
+      "name": "Aranmula",
+      "region": "Kerala"
+    },
+    "pt": {
+      "name": "Aranmula",
+      "region": "Querala"
+    },
+    "it": {
+      "name": "Aranmula",
+      "region": "Kerala"
+    },
+    "ko": {
+      "name": "Aranmula",
+      "region": "케랄라"
+    },
+    "hi": {
+      "name": "आरन्मुला",
+      "region": "केरल"
+    },
+    "pl": {
+      "name": "Aranmula",
+      "region": "Kerala"
+    },
+    "ru": {
+      "name": "Аранмула",
+      "region": "Керала"
+    },
+    "he": {
+      "name": "Aranmula",
+      "region": "קרלה"
+    },
+    "fi": {
+      "name": "Aranmula",
+      "region": "Kerala"
+    },
+    "ar": {
+      "name": "Aranmula",
+      "region": "كيرلا"
+    },
+    "id": {
+      "name": "Aranmula",
+      "region": "Kerala"
+    },
+    "tr": {
+      "name": "Aranmula",
+      "region": "Kerala"
+    },
+    "vi": {
+      "name": "Aranmula",
+      "region": "Kerala"
+    },
+    "ne": {
+      "name": "Aranmula",
+      "region": "Kerala"
+    },
+    "th": {
+      "name": "Aranmula",
+      "region": "Kerala"
+    }
+  },
+  "kind": "city",
+  "center": [
+    9.33,
+    76.69
+  ],
+  "reach": 5000,
+  "population": null,
+  "populationSource": null,
+  "qualifies": "Aranmula is a college town.",
+  "osm": "node/7804833861",
+  "wikidata": "Q4784130",
+  "style": "aranmula",
+  "maintainers": [
+    "rajivjc"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 8743,
+    "drawn": 8743,
+    "recorded": 7,
+    "floors": 53,
+    "guessed": 8683,
+    "sections": 121,
+    "bridges": 13,
+    "trees": 66930,
+    "mappedTrees": 67432,
+    "joined": 53867,
+    "blocks": 38086
+  },
+  "relief": 88,
+  "built": "2026-12-29",
+  "added": "2026-12-29",
+  "view": {
+    "at": [
+      9.3279,
+      76.68795
+    ],
+    "facing": 292,
+    "distance": 200,
+    "rise": 0.42
+  },
+  "walk": {
+    "at": [
+      9.32803,
+      76.68855
+    ],
+    "facing": 270
+  },
+  "landmarks": [
+    {
+      "id": "r3824886",
+      "name": "Aranmula Parthasarathy Temple",
+      "facing": 232,
+      "wikidata": "Q4784133",
+      "names": {}
+    },
+    {
+      "id": "w1547643665",
+      "name": "Aranmula Snake Boats",
+      "facing": 190,
+      "names": {}
+    },
+    {
+      "id": "w287466003",
+      "name": "Kozhencherry Old Bridge",
+      "facing": 20,
+      "names": {}
+    },
+    {
+      "id": "w1550283880",
+      "name": "Maramon Convention Riverbed",
+      "facing": 35,
+      "wikidata": "Q6754751",
+      "names": {}
+    },
+    {
+      "id": "w767817983",
+      "name": "Arattupuzha Palliyodam",
+      "facing": 150,
+      "names": {}
+    }
+  ],
+  "private": [
+    "w729451134",
+    "w742835364",
+    "w742835365",
+    "w795927402",
+    "w795930861",
+    "w795939664",
+    "w795939665",
+    "w795939667",
+    "w795939668",
+    "w795939669",
+    "w795939670",
+    "w795939673",
+    "w795942992",
+    "w795942993",
+    "w795942994",
+    "w795942995",
+    "w795942996",
+    "w795944397",
+    "w795944398",
+    "w795944399",
+    "w795944400",
+    "w795946994",
+    "w795946995",
+    "w795946996",
+    "w795946997",
+    "w795946998",
+    "w795949313",
+    "w795949314",
+    "w795949315",
+    "w795949316",
+    "w795949317",
+    "w795949318",
+    "w795949320",
+    "w795949321",
+    "w796386871",
+    "w796391763",
+    "w796757974",
+    "w796771461",
+    "w796771462",
+    "w796970923",
+    "w797821956",
+    "w798417156",
+    "w798825135",
+    "w799563912",
+    "w800143521",
+    "w800143799",
+    "w800144234",
+    "w800144439",
+    "w800144567",
+    "w800145067",
+    "w815807093",
+    "w815807094",
+    "w815807095",
+    "w815807096",
+    "w815807097",
+    "w817831294",
+    "w895604696",
+    "w953728811",
+    "w953989655",
+    "w954648347",
+    "w956058399",
+    "w958918698",
+    "w958919644",
+    "w962876977",
+    "w1060109317",
+    "w1060114339",
+    "w799457064",
+    "w804119528",
+    "w851187696",
+    "w1499004209",
+    "w795939672",
+    "w954964108",
+    "w953990257"
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights along the water"
+    },
+    {
+      "name": "OpenGeoHub, GEDTM30 v1.2, edited by OpenCities",
+      "license": "CC BY 4.0",
+      "url": "https://zenodo.org/records/18887460",
+      "used": "Bare ground"
+    },
+    {
+      "name": "Overture Maps Foundation, from Microsoft Global ML Building Footprints and Google Open Buildings",
+      "license": "ODbL-1.0 (Microsoft); CC BY 4.0, also offered under ODbL-1.0 (Google)",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Houses that OpenStreetMap doesn't have"
+    },
+    {
+      "name": "Meta and World Resources Institute, Canopy Height Maps v2 (2026), source imagery © 2016 Vantor",
+      "short": "Meta & WRI CHMv2, imagery © 2016 Vantor",
+      "license": "CC BY 4.0",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "used": "Where trees stand and how tall they are, estimated from canopy peaks"
+    },
+    {
+      "name": "Contains modified Copernicus Sentinel data 2025; ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.org/en/data-access",
+      "used": "Where the ground is green and trees stand, and where there is farmland"
+    },
+    {
+      "name": "rajivjc",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/aranmula.mjs",
+      "used": "3D models of the five landmarks, with outlines from OpenStreetMap"
+    },
+    {
+      "name": "Photographers on Wikimedia Commons",
+      "license": "CC BY, CC BY-SA and others, listed for each photo",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/places/in/aranmula/SOURCES.md",
+      "used": "Photos that the landmarks are drawn after"
+    }
+  ]
+}

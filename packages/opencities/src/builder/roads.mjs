@@ -493,7 +493,8 @@ export function layOut({ V, h, lines, flat, here }, { wet, h: edge, clip, simpli
     run((a, b) => Math.max(lift(a), lift(b)) > 0.06 && isIn(a) && isIn(b), (path) => {
       if (!l.bridge) banks.push(decks.length);
       // The model of a small bridge has its own path. People walk on the map's, which stays out of sight.
-      const middle = V[path[path.length >> 1]], kind = l.surfaceKind ?? (l.arched && held(middle.x, middle.y) ? "model" : undefined);
+      // A measured path can say so too. Without the model, it is drawn as usual.
+      const middle = V[path[path.length >> 1]], own = l.surfaceKind === "model" && !held(middle.x, middle.y) ? "walk" : l.surfaceKind, kind = own ?? (l.arched && held(middle.x, middle.y) ? "model" : undefined);
       if (kind) deckPaths[decks.length] = kind;
       if (l.one && l.width >= BUSY) oneWay.decks.push(decks.length);
       // Between the houses or walls of a bridge such as Pulteney Bridge, the road reaches under them, so its low walls don't stand in front. The ramps at its ends do too.

@@ -2,6 +2,12 @@
 
 Build with `npm run new -- "Seoul, South Korea" --name Seoul --at "37.5745,126.9870" --reach 2500 --extract .cache/Seoul.osm.pbf`.
 
+Then run `npm run woods -- places/kr/seoul`. It gives the hills their red pines and
+oaks, and takes trees off the bare granite of Inwangsan and Bugaksan. The kinds come
+from surveys of Bukhansan and their shares are rounded, because no map shows single trees.
+Bukhansan itself stands past the map's edge, in `backdrop` in `builder/cities/kr-seoul.mjs`.
+The world's heights leave its summits about 25 m short and blur Insubong away, so the three highest are raised.
+
 Run `node --experimental-strip-types site/scripts/art/seoul-hanok.mjs` after
 each rebuild. It adds curved eaves over the original walls, leaving the
 inside of L- and U-shaped houses open. A second run skips existing roofs.
@@ -98,6 +104,13 @@ Run it again after a rebuild or `npm run roads`, because it follows the street's
 - **Paving needs a point every meter.** With one every 2.5 m, the street came through where the ground bends.
 - The street's map id, way 215843535, came from the sources that Overture Maps lists for its roads.
 
+## Heights that nobody recorded
+
+- **The first map guessed too tall.** Most recorded heights here are towers, and the usual height came from them: 41 m for 250 to 900 square meters, 52 m above that. The map was built hours before the builder learned to allow for that.
+- `npm run guesses -- places/kr/seoul` now gives each one the height of its lower neighbors, at most 24 m. It changes no recorded height and none that a script here set by hand.
+- **Satellite surface heights don't help.** In the free 30 m Copernicus model, a tower of 131 m reads 3 m. Google's Open Buildings doesn't cover Seoul.
+- The national building register would be better than any guess. It is under KOGL Type 1, which asks for credit: https://www.data.go.kr/data/15029175/standard.do . Nobody has connected it yet.
+
 ## The museum with the glass box (MMCA Seoul)
 
 ```sh
@@ -110,4 +123,4 @@ Run it again after a rebuild, because it stands on the ground in `scene.json` an
 - The bands, the clear windows, the slope and the path are from the author's own photo. The architects' page gave the clay walls, the dark glass strip and the brick building's height, and confirmed the height of the box. The panels' width, the slope's exact shape and the trees' spots are estimated.
 - **Milky glass that glows evenly is a picture that is lit after dark,** with `withPictures` from `masonry.mjs`. The material `lamp` came out too yellow, `neon` is white by day, and `glass` lights single windows at random.
 - **A slope of grass in a model needs `floors` to hold people up.** On its outer parts they stood on the map's own ground, up to 90 cm under the grass. The script lays strips along the slope into `scene.json`, each as low as the grass anywhere under it. People now stand within 10 cm of the grass.
-- **Look at a landmark's neighbors too.** The map gives no height for the museum's other wings, and the builder's guess for such wide buildings in the center was 47 to 57 m. They are at most 12 m. Okcheopdang, a hall of one floor, was 38 m. Other wide buildings here without a height may be just as wrong.
+- **Look at a landmark's neighbors too.** The map gives no height for the museum's other wings, and the builder's guess for such wide buildings in the center was 47 to 57 m. They are at most 12 m. Okcheopdang, a hall of one floor, was 38 m. The rest is fixed too: see "Heights that nobody recorded".

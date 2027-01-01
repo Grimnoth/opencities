@@ -189,5 +189,8 @@
       "url": "https://data.melbourne.vic.gov.au/explore/dataset/2018-aerial-imagery-true-ortho/information/",
       "used": "Aerial photos"
     }
+  ],
+  "famousTrees": [
+    {"species": "Ulmus procera", "streets": ["Royal Parade"], "rows": true, "count": 358, "tall": 14, "source": "https://trusttrees.org.au/tree/VIC/Parkville/Royal_Parade", "checked": "2026-12-30"}
   ]
 }

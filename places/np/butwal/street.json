@@ -1,0 +1,1543 @@
+{
+  "source": "OpenStreetMap contributors",
+  "license": "ODbL",
+  "read": "2026-12-30",
+  "timeZone": "Asia/Kathmandu",
+  "raised": {},
+  "buried": [
+    "w1282522675",
+    "w1298972698"
+  ],
+  "shops": [
+    {
+      "id": "n10543513761",
+      "name": "Denovo",
+      "kind": "restaurant",
+      "at": [
+        27.68384,
+        83.46135
+      ]
+    },
+    {
+      "id": "n10590329381",
+      "name": "KFC",
+      "kind": "fast_food",
+      "at": [
+        27.69422,
+        83.46813
+      ],
+      "cuisine": "chicken"
+    },
+    {
+      "id": "n10590337808",
+      "name": "Pizza Hut",
+      "kind": "restaurant",
+      "at": [
+        27.69393,
+        83.46813
+      ],
+      "cuisine": "pizza"
+    },
+    {
+      "id": "n10591279267",
+      "name": "Thapa Fresh House",
+      "kind": "butcher",
+      "at": [
+        27.68454,
+        83.48133
+      ],
+      "address": "Pushpa Path"
+    },
+    {
+      "id": "n10591279268",
+      "name": "Balika Kirana Pasal",
+      "kind": "convenience",
+      "at": [
+        27.68458,
+        83.48124
+      ],
+      "address": "Bhakti Singh Path"
+    },
+    {
+      "id": "n10796965006",
+      "name": "Hotel Royal Chautari",
+      "kind": "cafe",
+      "at": [
+        27.70131,
+        83.46675
+      ]
+    },
+    {
+      "id": "n11102723105",
+      "name": "Mega Bank Nepal Limited",
+      "kind": "bank",
+      "at": [
+        27.69,
+        83.46492
+      ],
+      "address": "Siddhartha Highway;Mahendra Highway",
+      "website": "http://www.megabank.com/",
+      "hours": "Sa-We 09:00-18:00; Th 09:30-14:00"
+    },
+    {
+      "id": "n12133500580",
+      "name": "KTM Valley Momo",
+      "kind": "fast_food",
+      "at": [
+        27.70416,
+        83.46324
+      ],
+      "checked": "2024-08-24"
+    },
+    {
+      "id": "n12133500581",
+      "name": "Momo",
+      "kind": "fast_food",
+      "at": [
+        27.69016,
+        83.47209
+      ],
+      "checked": "2024-08-24"
+    },
+    {
+      "id": "n12163245815",
+      "name": "Divya Tara Tractors",
+      "kind": "agrarian",
+      "at": [
+        27.67271,
+        83.46514
+      ],
+      "checked": "2024-09-08"
+    },
+    {
+      "id": "n13269809201",
+      "name": "Ganapati Misthan Bhandar",
+      "kind": "dairy",
+      "at": [
+        27.69101,
+        83.44783
+      ]
+    },
+    {
+      "id": "n13394313581",
+      "name": "QFX butwal",
+      "kind": "cinema",
+      "at": [
+        27.69364,
+        83.4678
+      ]
+    },
+    {
+      "id": "n13394350795",
+      "name": "Sonam",
+      "kind": "clothes",
+      "at": [
+        27.69412,
+        83.46802
+      ]
+    },
+    {
+      "id": "n13394363704",
+      "name": "Four season ultimate fashion",
+      "kind": "clothes",
+      "at": [
+        27.69269,
+        83.46801
+      ]
+    },
+    {
+      "id": "n13647896012",
+      "name": "Yume Brews",
+      "kind": "cafe",
+      "at": [
+        27.66486,
+        83.4648
+      ],
+      "cuisine": "coffee_shop"
+    },
+    {
+      "id": "n14324340583",
+      "name": "Nepasys Technology",
+      "kind": "computer",
+      "at": [
+        27.70071,
+        83.46641
+      ],
+      "hours": "Su-Fr 09:00-19:00; Sa off"
+    },
+    {
+      "id": "n4104044905",
+      "name": "Chauraha Bus Stop;misthan vandar",
+      "kind": "confectionery",
+      "at": [
+        27.68569,
+        83.46545
+      ]
+    },
+    {
+      "id": "n4213417995",
+      "name": "Everest Bank",
+      "kind": "bank",
+      "at": [
+        27.70176,
+        83.46495
+      ]
+    },
+    {
+      "id": "n4213422292",
+      "name": "Sewa Bikash Bank",
+      "kind": "bank",
+      "at": [
+        27.69911,
+        83.46548
+      ]
+    },
+    {
+      "id": "n4340747892",
+      "name": "RSDC Laghubitta Bittiya Sanstha",
+      "kind": "bank",
+      "at": [
+        27.67373,
+        83.46503
+      ],
+      "address": "Kalikanagar Butwal",
+      "website": "https://www.rsdcmf.com/",
+      "hours": "Su-Th 10:00-17:00, Fr 10:00-15:00"
+    },
+    {
+      "id": "n4790221723",
+      "name": "Sunrise Photo",
+      "kind": "copyshop",
+      "at": [
+        27.69409,
+        83.46488
+      ],
+      "address": "Sidhartha Highway"
+    },
+    {
+      "id": "n5111355600",
+      "name": "Bhat-Bhateni",
+      "kind": "supermarket",
+      "at": [
+        27.69354,
+        83.468
+      ]
+    },
+    {
+      "id": "n5473684501",
+      "name": "S & H Garment",
+      "kind": "clothes",
+      "at": [
+        27.65849,
+        83.46778
+      ]
+    },
+    {
+      "id": "n5784658154",
+      "name": "Tinau Development Bank",
+      "kind": "bank",
+      "at": [
+        27.66729,
+        83.4646
+      ]
+    },
+    {
+      "id": "n5784658703",
+      "name": "NIC Asia Bank Limited",
+      "kind": "bank",
+      "at": [
+        27.66011,
+        83.46611
+      ]
+    },
+    {
+      "id": "n5795982649",
+      "name": "Garima Development Bank",
+      "kind": "bank",
+      "at": [
+        27.6658,
+        83.4653
+      ]
+    },
+    {
+      "id": "n7721381193",
+      "name": "Butwal Smart Interior",
+      "kind": "interior_decoration",
+      "at": [
+        27.68495,
+        83.45833
+      ],
+      "website": "http://butwalsmartinterior.com.np/"
+    },
+    {
+      "id": "n8219562954",
+      "name": "Great Deal Electronics",
+      "kind": "supermarket",
+      "at": [
+        27.68653,
+        83.42737
+      ]
+    },
+    {
+      "id": "n8657746417",
+      "name": "Dalle",
+      "kind": "restaurant",
+      "at": [
+        27.69346,
+        83.46833
+      ]
+    },
+    {
+      "id": "n8807243875",
+      "name": "franky or katti roll fast food shop",
+      "kind": "fast_food",
+      "at": [
+        27.69075,
+        83.46872
+      ]
+    },
+    {
+      "id": "n9796982398",
+      "name": "NADEP , Area Office Butwal",
+      "kind": "bank",
+      "at": [
+        27.71237,
+        83.46673
+      ]
+    },
+    {
+      "id": "n9796982399",
+      "name": "Century , majhgawa",
+      "kind": "bank",
+      "at": [
+        27.70826,
+        83.46474
+      ]
+    },
+    {
+      "id": "n9796982400",
+      "name": "NIC , Belbas",
+      "kind": "bank",
+      "at": [
+        27.70826,
+        83.46479
+      ]
+    },
+    {
+      "id": "n9796982401",
+      "name": "Manju , Butwal",
+      "kind": "bank",
+      "at": [
+        27.70626,
+        83.46743
+      ]
+    },
+    {
+      "id": "n9796982402",
+      "name": "NABIL , Butwal Branch",
+      "kind": "bank",
+      "at": [
+        27.70466,
+        83.46724
+      ]
+    },
+    {
+      "id": "n9796982403",
+      "name": "Kamana , Mainabagar",
+      "kind": "bank",
+      "at": [
+        27.70437,
+        83.4585
+      ]
+    },
+    {
+      "id": "n9796982404",
+      "name": "Samriddhi , Butwal",
+      "kind": "bank",
+      "at": [
+        27.70433,
+        83.46499
+      ]
+    },
+    {
+      "id": "n9796982405",
+      "name": "Jyoti , Butwal",
+      "kind": "bank",
+      "at": [
+        27.70414,
+        83.46459
+      ]
+    },
+    {
+      "id": "n9796982406",
+      "name": "Mahalaxmi , Amarpath-011",
+      "kind": "bank",
+      "at": [
+        27.70409,
+        83.46445
+      ]
+    },
+    {
+      "id": "n9796982407",
+      "name": "Kumari , Butwal",
+      "kind": "bank",
+      "at": [
+        27.70358,
+        83.46526
+      ]
+    },
+    {
+      "id": "n9796982408",
+      "name": "Prabhu , Amarpath",
+      "kind": "bank",
+      "at": [
+        27.70329,
+        83.46463
+      ]
+    },
+    {
+      "id": "n9796982409",
+      "name": "Global , B.P Chowk,Butwal",
+      "kind": "bank",
+      "at": [
+        27.70325,
+        83.46564
+      ]
+    },
+    {
+      "id": "n9796982410",
+      "name": "NBL , Province Office 5",
+      "kind": "bank",
+      "at": [
+        27.70314,
+        83.46533
+      ]
+    },
+    {
+      "id": "n9796982411",
+      "name": "NIC , Ram Mandir- Butwal",
+      "kind": "bank",
+      "at": [
+        27.70312,
+        83.46506
+      ]
+    },
+    {
+      "id": "n9796982412",
+      "name": "NBL , Khasauli",
+      "kind": "bank",
+      "at": [
+        27.70289,
+        83.46554
+      ]
+    },
+    {
+      "id": "n9796982413",
+      "name": "BestFC , Amarpath Branch",
+      "kind": "bank",
+      "at": [
+        27.70283,
+        83.46394
+      ]
+    },
+    {
+      "id": "n9796982414",
+      "name": "NIBL , BUTWAL BRANCH",
+      "kind": "bank",
+      "at": [
+        27.70275,
+        83.46671
+      ]
+    },
+    {
+      "id": "n9796982415",
+      "name": "LumbiniDB , Traffic Chowk",
+      "kind": "bank",
+      "at": [
+        27.70255,
+        83.46672
+      ]
+    },
+    {
+      "id": "n9796982416",
+      "name": "Sunrise , Ram Mandir Line Branch",
+      "kind": "bank",
+      "at": [
+        27.70244,
+        83.46568
+      ]
+    },
+    {
+      "id": "n9796996317",
+      "name": "MBL , Butwal",
+      "kind": "bank",
+      "at": [
+        27.70224,
+        83.46561
+      ]
+    },
+    {
+      "id": "n9796996318",
+      "name": "Mega , BP Chowk Branch",
+      "kind": "bank",
+      "at": [
+        27.70187,
+        83.46526
+      ]
+    },
+    {
+      "id": "n9796996319",
+      "name": "EBL , BUTWAL BRANCH",
+      "kind": "bank",
+      "at": [
+        27.70175,
+        83.46494
+      ]
+    },
+    {
+      "id": "n9796996320",
+      "name": "ICFC , Butwal",
+      "kind": "bank",
+      "at": [
+        27.70158,
+        83.465
+      ]
+    },
+    {
+      "id": "n9796996321",
+      "name": "GMBFL , Butwal Branch",
+      "kind": "bank",
+      "at": [
+        27.7015,
+        83.46466
+      ]
+    },
+    {
+      "id": "n9796996322",
+      "name": "Mega , Butwal Branch-1",
+      "kind": "bank",
+      "at": [
+        27.70141,
+        83.45721
+      ]
+    },
+    {
+      "id": "n9796996323",
+      "name": "AChautari , Lumbini Province office",
+      "kind": "bank",
+      "at": [
+        27.70135,
+        83.468
+      ]
+    },
+    {
+      "id": "n9796996324",
+      "name": "AChautari , Butwal Branch(Shantichowk)",
+      "kind": "bank",
+      "at": [
+        27.70128,
+        83.46802
+      ]
+    },
+    {
+      "id": "n9796996325",
+      "name": "CBL , Butwal",
+      "kind": "bank",
+      "at": [
+        27.70119,
+        83.46564
+      ]
+    },
+    {
+      "id": "n9796996326",
+      "name": "NSBI , Butwal",
+      "kind": "bank",
+      "at": [
+        27.70096,
+        83.46632
+      ]
+    },
+    {
+      "id": "n9796996327",
+      "name": "HBL , Butwal Branch",
+      "kind": "bank",
+      "at": [
+        27.70074,
+        83.46634
+      ]
+    },
+    {
+      "id": "n9796996328",
+      "name": "NCC , BUTWAL BRANCH",
+      "kind": "bank",
+      "at": [
+        27.70065,
+        83.46644
+      ]
+    },
+    {
+      "id": "n9796996329",
+      "name": "Citizen , Butwal Branch",
+      "kind": "bank",
+      "at": [
+        27.70064,
+        83.46512
+      ]
+    },
+    {
+      "id": "n9796996330",
+      "name": "Citizen , Province Office, Province 5(Butwal)",
+      "kind": "bank",
+      "at": [
+        27.70064,
+        83.46509
+      ]
+    },
+    {
+      "id": "n9796996331",
+      "name": "NBBL , Butwal Branch",
+      "kind": "bank",
+      "at": [
+        27.70055,
+        83.46561
+      ]
+    },
+    {
+      "id": "n9796996332",
+      "name": "Century , Butwal",
+      "kind": "bank",
+      "at": [
+        27.70053,
+        83.46503
+      ]
+    },
+    {
+      "id": "n9796996333",
+      "name": "Mukti , Butwal RO",
+      "kind": "bank",
+      "at": [
+        27.70016,
+        83.46537
+      ]
+    },
+    {
+      "id": "n9796996334",
+      "name": "Mukti , Butwal Branch",
+      "kind": "bank",
+      "at": [
+        27.70016,
+        83.46537
+      ]
+    },
+    {
+      "id": "n9796996335",
+      "name": "Sanima , Butwal Branch",
+      "kind": "bank",
+      "at": [
+        27.70008,
+        83.46516
+      ]
+    },
+    {
+      "id": "n9796996336",
+      "name": "Sanima , Province Number 5",
+      "kind": "bank",
+      "at": [
+        27.70007,
+        83.46515
+      ]
+    },
+    {
+      "id": "n9796996337",
+      "name": "NMB , Traffic Chowk - Butwal",
+      "kind": "bank",
+      "at": [
+        27.70007,
+        83.46565
+      ]
+    },
+    {
+      "id": "n9796996338",
+      "name": "Shangrila , Butwal Branch",
+      "kind": "bank",
+      "at": [
+        27.7,
+        83.46604
+      ]
+    },
+    {
+      "id": "n9796996339",
+      "name": "Reliance , Butwal Branch",
+      "kind": "bank",
+      "at": [
+        27.69982,
+        83.46463
+      ]
+    },
+    {
+      "id": "n9796996340",
+      "name": "BOK , Butwal Branch",
+      "kind": "bank",
+      "at": [
+        27.69981,
+        83.46553
+      ]
+    },
+    {
+      "id": "n9796996341",
+      "name": "Shine , amarpathBranch",
+      "kind": "bank",
+      "at": [
+        27.69978,
+        83.4648
+      ]
+    },
+    {
+      "id": "n9796996342",
+      "name": "Laxmi , Province 5 Office - East",
+      "kind": "bank",
+      "at": [
+        27.69965,
+        83.46495
+      ]
+    },
+    {
+      "id": "n9796996343",
+      "name": "Shine , Butwal Branch",
+      "kind": "bank",
+      "at": [
+        27.69963,
+        83.46594
+      ]
+    },
+    {
+      "id": "n9796996344",
+      "name": "Laxmi , Butwal",
+      "kind": "bank",
+      "at": [
+        27.69955,
+        83.46509
+      ]
+    },
+    {
+      "id": "n9796996345",
+      "name": "SBL , Amarpath Branch",
+      "kind": "bank",
+      "at": [
+        27.69915,
+        83.46513
+      ]
+    },
+    {
+      "id": "n9796996346",
+      "name": "Kamana , Butwal Branch",
+      "kind": "bank",
+      "at": [
+        27.69906,
+        83.46604
+      ]
+    },
+    {
+      "id": "n9796996347",
+      "name": "Garima , Butwal Branch",
+      "kind": "bank",
+      "at": [
+        27.69887,
+        83.46552
+      ]
+    },
+    {
+      "id": "n9796996348",
+      "name": "RBB , Butwal Khasauli",
+      "kind": "bank",
+      "at": [
+        27.69817,
+        83.46594
+      ]
+    },
+    {
+      "id": "n9796996349",
+      "name": "Citizen , HOSPITALLINE",
+      "kind": "bank",
+      "at": [
+        27.69687,
+        83.46549
+      ],
+      "checked": "2023-10-14"
+    },
+    {
+      "id": "n9796996350",
+      "name": "NIC , Butwal",
+      "kind": "bank",
+      "at": [
+        27.69669,
+        83.46645
+      ]
+    },
+    {
+      "id": "n9796996351",
+      "name": "NIC , Dipnagar",
+      "kind": "bank",
+      "at": [
+        27.69318,
+        83.43212
+      ]
+    },
+    {
+      "id": "n9796996352",
+      "name": "SCBNL , Butwal Branch",
+      "kind": "bank",
+      "at": [
+        27.69181,
+        83.46484
+      ]
+    },
+    {
+      "id": "n9796996353",
+      "name": "Prabhu , Butwal DOFE-Ramnagar",
+      "kind": "bank",
+      "at": [
+        27.69173,
+        83.44661
+      ]
+    },
+    {
+      "id": "n9796996354",
+      "name": "Prabhu , Regional office Province No. 5",
+      "kind": "bank",
+      "at": [
+        27.69173,
+        83.44181
+      ]
+    },
+    {
+      "id": "n9796996355",
+      "name": "NIC , Tamnagar",
+      "kind": "bank",
+      "at": [
+        27.69136,
+        83.43349
+      ]
+    },
+    {
+      "id": "n9796996356",
+      "name": "EBL , PROV 5 REF OFF",
+      "kind": "bank",
+      "at": [
+        27.69129,
+        83.44538
+      ]
+    },
+    {
+      "id": "n9796996357",
+      "name": "ADBNL , Branch Office, Butwal",
+      "kind": "bank",
+      "at": [
+        27.691,
+        83.43329
+      ]
+    },
+    {
+      "id": "n9796996358",
+      "name": "Global , BUTWAL MILANCHWOK II BRANCH",
+      "kind": "bank",
+      "at": [
+        27.6907,
+        83.4652
+      ]
+    },
+    {
+      "id": "n9796996359",
+      "name": "Jana , Butwal Branch",
+      "kind": "bank",
+      "at": [
+        27.69066,
+        83.46363
+      ]
+    },
+    {
+      "id": "n9796996360",
+      "name": "Prabhu , Butwal",
+      "kind": "bank",
+      "at": [
+        27.69062,
+        83.46493
+      ]
+    },
+    {
+      "id": "n9796996361",
+      "name": "Sunrise , Butwal Branch",
+      "kind": "bank",
+      "at": [
+        27.69026,
+        83.46491
+      ]
+    },
+    {
+      "id": "n9796996362",
+      "name": "ADBNL , Branch Office,Khasauli",
+      "kind": "bank",
+      "at": [
+        27.69021,
+        83.46563
+      ]
+    },
+    {
+      "id": "n9796996363",
+      "name": "Prime , HORIZONCHOWK BRANCH",
+      "kind": "bank",
+      "at": [
+        27.69014,
+        83.42354
+      ]
+    },
+    {
+      "id": "n9796996364",
+      "name": "Central , Butwal",
+      "kind": "bank",
+      "at": [
+        27.6901,
+        83.46491
+      ]
+    },
+    {
+      "id": "n9796996365",
+      "name": "Mega , Province 5 Regional Office",
+      "kind": "bank",
+      "at": [
+        27.68992,
+        83.46453
+      ]
+    },
+    {
+      "id": "n9796996366",
+      "name": "MahuliMF , Butwal Branch",
+      "kind": "bank",
+      "at": [
+        27.6899,
+        83.43357
+      ]
+    },
+    {
+      "id": "n9796996367",
+      "name": "SBL , Province Office-5, Butwal",
+      "kind": "bank",
+      "at": [
+        27.68957,
+        83.46369
+      ]
+    },
+    {
+      "id": "n9796996368",
+      "name": "SBL , Butwal",
+      "kind": "bank",
+      "at": [
+        27.6894,
+        83.46494
+      ]
+    },
+    {
+      "id": "n9796996369",
+      "name": "Sanakisan , Area Office Butwal",
+      "kind": "bank",
+      "at": [
+        27.6893,
+        83.46296
+      ]
+    },
+    {
+      "id": "n9796996370",
+      "name": "Citizen , Sukkhanagar",
+      "kind": "bank",
+      "at": [
+        27.68896,
+        83.47321
+      ]
+    },
+    {
+      "id": "n9796996371",
+      "name": "BestFC , Milanchowk Branch",
+      "kind": "bank",
+      "at": [
+        27.68878,
+        83.46554
+      ]
+    },
+    {
+      "id": "n9796996372",
+      "name": "NMB , Butwal",
+      "kind": "bank",
+      "at": [
+        27.68852,
+        83.4653
+      ]
+    },
+    {
+      "id": "n9796996373",
+      "name": "Nirdhan , Butwal",
+      "kind": "bank",
+      "at": [
+        27.6881,
+        83.46564
+      ]
+    },
+    {
+      "id": "n9796996374",
+      "name": "Sunrise , Province 5 (Butwal)",
+      "kind": "bank",
+      "at": [
+        27.68808,
+        83.43975
+      ]
+    },
+    {
+      "id": "n9796996375",
+      "name": "Prime , BUTWAL BRANCH",
+      "kind": "bank",
+      "at": [
+        27.68807,
+        83.43274
+      ]
+    },
+    {
+      "id": "n9796996376",
+      "name": "NABIL , Extension Counter Butwal Malpot Office",
+      "kind": "bank",
+      "at": [
+        27.68761,
+        83.47004
+      ]
+    },
+    {
+      "id": "n9796996377",
+      "name": "NADEP , Butwal",
+      "kind": "bank",
+      "at": [
+        27.68758,
+        83.43203
+      ]
+    },
+    {
+      "id": "n9796996378",
+      "name": "Kumari , SUKRAPATH",
+      "kind": "bank",
+      "at": [
+        27.68736,
+        83.43234
+      ]
+    },
+    {
+      "id": "n9796996379",
+      "name": "Prime , BUTWAL2 BRANCH",
+      "kind": "bank",
+      "at": [
+        27.6869,
+        83.46453
+      ]
+    },
+    {
+      "id": "n9796996380",
+      "name": "Shine , Belbas Branch",
+      "kind": "bank",
+      "at": [
+        27.6869,
+        83.43263
+      ]
+    },
+    {
+      "id": "n9796996381",
+      "name": "Citizen,Belbas",
+      "kind": "bank",
+      "at": [
+        27.68686,
+        83.43209
+      ]
+    },
+    {
+      "id": "n9796996382",
+      "name": "ADBNL , Lumbini Provincial Hospital,Ex Counter",
+      "kind": "bank",
+      "at": [
+        27.68683,
+        83.43181
+      ]
+    },
+    {
+      "id": "n9796996383",
+      "name": "Chhimek , West Regional Office",
+      "kind": "bank",
+      "at": [
+        27.68652,
+        83.46889
+      ]
+    },
+    {
+      "id": "n9796996384",
+      "name": "LumbiniDB , Butwal",
+      "kind": "bank",
+      "at": [
+        27.68648,
+        83.45955
+      ]
+    },
+    {
+      "id": "n9796996385",
+      "name": "Chhimek , Butwal Branch Office",
+      "kind": "bank",
+      "at": [
+        27.68645,
+        83.46893
+      ]
+    },
+    {
+      "id": "n9796996386",
+      "name": "Mega , Nayagaun Branch",
+      "kind": "bank",
+      "at": [
+        27.68623,
+        83.42292
+      ]
+    },
+    {
+      "id": "n9796996388",
+      "name": "Mega , Butwal-III Branch",
+      "kind": "bank",
+      "at": [
+        27.68617,
+        83.46524
+      ]
+    },
+    {
+      "id": "n9796996389",
+      "name": "Rastra , Butwal Branch (BUT)",
+      "kind": "bank",
+      "at": [
+        27.68605,
+        83.4725
+      ]
+    },
+    {
+      "id": "n9796996390",
+      "name": "RBB , Ramnagar",
+      "kind": "bank",
+      "at": [
+        27.68577,
+        83.46465
+      ]
+    },
+    {
+      "id": "n9796996391",
+      "name": "NICMF , Nayagaun",
+      "kind": "bank",
+      "at": [
+        27.68573,
+        83.42451
+      ]
+    },
+    {
+      "id": "n9796996392",
+      "name": "NMB , Devinagar",
+      "kind": "bank",
+      "at": [
+        27.68567,
+        83.45637
+      ]
+    },
+    {
+      "id": "n9796996393",
+      "name": "NIC , Devinagar",
+      "kind": "bank",
+      "at": [
+        27.68567,
+        83.45633
+      ]
+    },
+    {
+      "id": "n9796996394",
+      "name": "Global , Milan Chowk, Butwal",
+      "kind": "bank",
+      "at": [
+        27.68529,
+        83.46523
+      ]
+    },
+    {
+      "id": "n9796996395",
+      "name": "NMB , Ramnagar (Extension Counter)",
+      "kind": "bank",
+      "at": [
+        27.68517,
+        83.47781
+      ]
+    },
+    {
+      "id": "n9796996396",
+      "name": "DIPROSC , Butwal - Rupandhihi",
+      "kind": "bank",
+      "at": [
+        27.6851,
+        83.4662
+      ]
+    },
+    {
+      "id": "n9796996397",
+      "name": "NEPALGBB , Branch Office Shankarnagar",
+      "kind": "bank",
+      "at": [
+        27.68501,
+        83.46333
+      ]
+    },
+    {
+      "id": "n9796996399",
+      "name": "CBL , Manigram",
+      "kind": "bank",
+      "at": [
+        27.68416,
+        83.46518
+      ]
+    },
+    {
+      "id": "n9796996400",
+      "name": "NEPALGBB , Head Office",
+      "kind": "bank",
+      "at": [
+        27.68407,
+        83.4652
+      ]
+    },
+    {
+      "id": "n9796996401",
+      "name": "Pokhara , Butwal",
+      "kind": "bank",
+      "at": [
+        27.6831,
+        83.46467
+      ]
+    },
+    {
+      "id": "n9796996402",
+      "name": "Mukti , Chauraha Chowk",
+      "kind": "bank",
+      "at": [
+        27.68303,
+        83.46477
+      ]
+    },
+    {
+      "id": "n9796996403",
+      "name": "NERUDE , Province Office,Butwal",
+      "kind": "bank",
+      "at": [
+        27.68133,
+        83.45823
+      ]
+    },
+    {
+      "id": "n9796996404",
+      "name": "Mahila , Branch Butwal",
+      "kind": "bank",
+      "at": [
+        27.68018,
+        83.46103
+      ]
+    },
+    {
+      "id": "n9796996405",
+      "name": "NABIL , Kalikanagar",
+      "kind": "bank",
+      "at": [
+        27.67972,
+        83.46103
+      ]
+    },
+    {
+      "id": "n9796996406",
+      "name": "Kamana , Horizonchowk Branch",
+      "kind": "bank",
+      "at": [
+        27.6794,
+        83.46179
+      ]
+    },
+    {
+      "id": "n9796996407",
+      "name": "Kumari , DRIVER TOLE",
+      "kind": "bank",
+      "at": [
+        27.67707,
+        83.42457
+      ]
+    },
+    {
+      "id": "n9796996408",
+      "name": "NIC , Butwal Sub- Metropolitan Extension Counter",
+      "kind": "bank",
+      "at": [
+        27.67653,
+        83.42327
+      ]
+    },
+    {
+      "id": "n9796996409",
+      "name": "Citizen , Kalikanagar",
+      "kind": "bank",
+      "at": [
+        27.67593,
+        83.46453
+      ]
+    },
+    {
+      "id": "n9796996410",
+      "name": "Jana , Head Office",
+      "kind": "bank",
+      "at": [
+        27.67547,
+        83.46511
+      ]
+    },
+    {
+      "id": "n9796996413",
+      "name": "RSDCMF , Head office",
+      "kind": "bank",
+      "at": [
+        27.67377,
+        83.465
+      ]
+    },
+    {
+      "id": "n9796996414",
+      "name": "Global , Butwal Industrial Area",
+      "kind": "bank",
+      "at": [
+        27.67349,
+        83.43769
+      ]
+    },
+    {
+      "id": "n9796996415",
+      "name": "Jalapa , Head Office",
+      "kind": "bank",
+      "at": [
+        27.67136,
+        83.46454
+      ]
+    },
+    {
+      "id": "n9796996416",
+      "name": "Global , Devinagar Branch",
+      "kind": "bank",
+      "at": [
+        27.67057,
+        83.42381
+      ]
+    },
+    {
+      "id": "n9796996417",
+      "name": "Summit , Motipur",
+      "kind": "bank",
+      "at": [
+        27.66012,
+        83.42424
+      ]
+    },
+    {
+      "id": "n9796996419",
+      "name": "Global , Motipur Branch",
+      "kind": "bank",
+      "at": [
+        27.6582,
+        83.43493
+      ]
+    },
+    {
+      "id": "n9797025434",
+      "name": "Sunrise",
+      "kind": "bank",
+      "at": [
+        27.66731,
+        83.46467
+      ]
+    },
+    {
+      "id": "n9797025435",
+      "name": "UnnatiMF",
+      "kind": "bank",
+      "at": [
+        27.66717,
+        83.46696
+      ]
+    },
+    {
+      "id": "n9797025439",
+      "name": "Manakamana",
+      "kind": "bank",
+      "at": [
+        27.66138,
+        83.46595
+      ]
+    },
+    {
+      "id": "n9797025440",
+      "name": "NFL",
+      "kind": "bank",
+      "at": [
+        27.65717,
+        83.46496
+      ]
+    },
+    {
+      "id": "w1053827692",
+      "name": "Nikhil stationary",
+      "kind": "stationery",
+      "at": [
+        27.68529,
+        83.47852
+      ]
+    },
+    {
+      "id": "w1118096691",
+      "name": "Puja samagri pasal",
+      "kind": "yes",
+      "at": [
+        27.72957,
+        83.46895
+      ]
+    },
+    {
+      "id": "w1125097564",
+      "name": "sharukhkhan sailoon",
+      "kind": "hairdresser",
+      "at": [
+        27.68565,
+        83.47826
+      ]
+    },
+    {
+      "id": "w1457722585",
+      "name": "One town cottage and restaurant",
+      "kind": "restaurant",
+      "at": [
+        27.67239,
+        83.44506
+      ]
+    },
+    {
+      "id": "w1458654981",
+      "name": "Everest comfort footware pvt. Ltd.",
+      "kind": "shoes",
+      "at": [
+        27.69515,
+        83.45267
+      ]
+    },
+    {
+      "id": "w951503459",
+      "name": "kalika cinema hall",
+      "kind": "cinema",
+      "at": [
+        27.6851,
+        83.46367
+      ]
+    },
+    {
+      "id": "w972754851",
+      "name": "DDC Lumbini Milk Supply",
+      "kind": "dairy",
+      "at": [
+        27.68012,
+        83.48552
+      ]
+    },
+    {
+      "id": "w983647734",
+      "name": "Acharya Infotech",
+      "kind": "hardware",
+      "at": [
+        27.68719,
+        83.48001
+      ]
+    },
+    {
+      "id": "w983647736",
+      "name": "Sujan and Subham meat shop",
+      "kind": "butcher",
+      "at": [
+        27.68724,
+        83.47996
+      ]
+    },
+    {
+      "id": "w983647744",
+      "name": "Top-one Salon",
+      "kind": "hairdresser",
+      "at": [
+        27.68703,
+        83.47983
+      ]
+    },
+    {
+      "id": "w983648074",
+      "name": "Pathak kirana pasal",
+      "kind": "yes",
+      "at": [
+        27.6851,
+        83.4778
+      ]
+    },
+    {
+      "id": "w983648178",
+      "name": "Badimalika stationary shop",
+      "kind": "stationery",
+      "at": [
+        27.68976,
+        83.47497
+      ]
+    },
+    {
+      "id": "w984182203",
+      "name": "NIC ASIA BANK Ltd deepnagar counter",
+      "kind": "bank",
+      "at": [
+        27.68923,
+        83.4757
+      ]
+    },
+    {
+      "id": "w984257683",
+      "name": "Tiptop Suit Tailor",
+      "kind": "tailor",
+      "at": [
+        27.6857,
+        83.47915
+      ]
+    },
+    {
+      "id": "w984257823",
+      "name": "Babi Meat shop",
+      "kind": "butcher",
+      "at": [
+        27.68572,
+        83.47867
+      ]
+    },
+    {
+      "id": "w984257969",
+      "name": "neupaney dairy shop",
+      "kind": "dairy",
+      "at": [
+        27.6874,
+        83.47827
+      ]
+    },
+    {
+      "id": "w984460248",
+      "name": "Paicho Pasal Pvt. Ltd.",
+      "kind": "greengrocer",
+      "at": [
+        27.69111,
+        83.46821
+      ]
+    }
+  ]
+}

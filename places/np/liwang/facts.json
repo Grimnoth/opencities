@@ -1,0 +1,30 @@
+{
+  "w519249011": {
+    "name": "Santoshi Hotel",
+    "use": "hotel"
+  },
+  "w519472556": {
+    "name": "The Sunrise Hotel and Lodge",
+    "use": "hotel"
+  },
+  "n8708945746": {
+    "name": "Libang Tundikhel",
+    "use": "park"
+  },
+  "n9785610970": {
+    "name": "Jaljala Multiple Campus",
+    "use": "college"
+  },
+  "w816072223": {
+    "name": "Bal Kalyan Namuna School",
+    "use": "school"
+  },
+  "n5984614706": {
+    "name": "Peepal Chautara",
+    "use": "landmark"
+  },
+  "n9785610973": {
+    "name": "Rolpa Polytechnic Institute",
+    "use": "school"
+  }
+}

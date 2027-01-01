@@ -1,87 +1,41 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { EMPTY, heightOf, scaleOf, wholePicture } from "../src/builder/catalonia.mjs";
-import { lightWells, readsAcrossEdge, slightCorners } from "../src/builder/records.mjs";
-import { besideRoads, matched, withoutOldBlocks } from "../src/builder/matched.mjs";
-import sharp from "sharp";
-import { enclosed, withoutWells } from "../src/builder/wells.mjs";
+import { catalonia, fileOf, placer, roofColor, squares } from "../src/builder/catalonia.mjs";
+import barcelona from "../src/builder/cities/es-barcelona.mjs";
+import badalona from "../src/builder/cities/es-badalona.mjs";
 
-const colorOf = (n) => [n >> 16, (n >> 8) & 255, n & 255];
-
-test("each color of the scale starts at its own height", () => {
-  const scale = scaleOf("a-layer", -100, 2, 300);
-  assert.match(scale, /<Name>a-layer<\/Name>/);
-  assert.match(scale, /color="#000001" quantity="-10\.0"/);
-  assert.match(scale, /color="#000101" quantity="41\.2"/);
-  assert.equal(scale.match(/<ColorMapEntry /g).length, 301);
+test("each square kilometer of Catalonia has its own file", () => {
+  assert.ok(fileOf(437, 4588).endsWith("/full10km4358/lidar-territorial-full1km437588.laz"));
+  assert.ok(fileOf(402, 4603).endsWith("/full10km4060/lidar-territorial-full1km402603.laz"));
+  assert.deepEqual(squares([41.446, 2.2478], 100), [fileOf(437, 4588)]);
 });
 
-test("a color gives back the middle of its step of height", () => {
-  assert.equal(heightOf(...colorOf(1), -100, 2), -99);
-  assert.equal(heightOf(...colorOf(626), -100, 2), 1151);
-  assert.equal(heightOf(...colorOf(5), 4, 1), 8);
+test("the survey's meters land on the right spot of the map", () => {
+  // The seaward corner of the Anís del Mono factory, in both grids.
+  const [east, north] = placer(fileOf(437, 4588), [41.44245, 2.24648])(437053, 4588149);
+  assert.ok(Math.hypot(east, north) < 1.5, `${east}, ${north}`);
 });
 
-test("a spot without a color is empty, and one above the scale is asked for again", () => {
-  assert.equal(heightOf(0, 0, 0, -100, 2), EMPTY);
-  assert.equal(heightOf(255, 255, 255, -100, 2), EMPTY);
-  assert.equal(heightOf(...colorOf(301), -100, 2, 300), Infinity);
+test("a clay roof stays clay when half of it is in the shade", () => {
+  const spot = (r, g, b) => r | (g << 8) | (b << 16);
+  assert.match(roofColor([...Array(10).fill(spot(60, 60, 66)), ...Array(10).fill(spot(170, 115, 90))]), /^#(94553f|a65f45|b56b4e)$/);
+  assert.equal(roofColor([]), "");
 });
 
-test("a mapped tree keeps its place and shape and takes the height of the treetop beside it", () => {
-  assert.deepEqual(matched([[0, 0, 7, "palm"], [100, 0, 6]], [[3, 0, 15], [40, 0, 9]]), [[0, 0, 15, "palm"], [100, 0, 6], [40, 0, 9]]);
+test("a town's own file gives every kind of measurement", () => {
+  const scan = catalonia({ area: { center: [41.4485, 2.2375], half: 100 } });
+  for (const k of ["ground", "roofs", "decks"]) assert.equal(typeof scan[k], "function");
+  assert.equal(typeof scan.trees({}), "function");
 });
 
-test("one treetop belongs to the nearest mapped tree only", () => {
-  assert.deepEqual(matched([[0, 0, 7], [6, 0, 7]], [[5, 0, 12]]), [[0, 0, 7], [6, 0, 12]]);
-});
+test("Badalona and Barcelona don't share a spot", () => assert.ok(barcelona.box[2] <= badalona.box[0]));
 
-test("only Barcelona leaves out the light wells inside its blocks", () => {
-  assert.deepEqual(lightWells([41.387, 2.1701]), { most: 40, under: 0.75 });
-  assert.equal(lightWells([48.8566, 2.3522]), undefined);
-  assert.equal(slightCorners([41.387, 2.1701]), 0.5);
-  assert.equal(slightCorners([48.8566, 2.3522]), 0);
-  assert.equal(readsAcrossEdge([41.387, 2.1701]), true);
-  assert.equal(readsAcrossEdge([48.8566, 2.3522]), false);
-});
-
-const box = (x, y, w, h, top = 40) => ({ ring: [[x, y], [x + w, y], [x + w, y + h], [x, y + h]], size: (w * h) / 4, base: 0, top });
-test("a low section goes only when the rest of its building is all around it", () => {
-  // A block of four wings around a shaft of 5 by 5 m, with a low porch at the street and a low wing at one corner.
-  const wings = [box(0, 0, 40, 15), box(0, 25, 40, 15), box(0, 15, 15, 10), box(25, 15, 15, 10)], shaft = box(15, 15, 10, 10, 4), porch = box(10, -6, 10, 6, 4), corner = box(40, 0, 10, 10, 6);
-  assert.deepEqual(withoutWells([...wings, shaft, porch, corner], { most: 40, under: 0.75 }), [...wings, porch, corner]);
-  assert.equal(enclosed(shaft.ring, wings.map((w) => w.ring)), 1);
-  assert.equal(enclosed([...shaft.ring].reverse(), wings.map((w) => w.ring)), 1);
-  assert.ok(enclosed(porch.ring, wings.map((w) => w.ring)) < 0.5);
-  // A shaft that is nearly as tall as its building, or a large courtyard hall, stays too.
-  assert.equal(withoutWells([...wings, { ...shaft, top: 35 }], { most: 40, under: 0.75 }).length, 5);
-  assert.equal(withoutWells([...wings, shaft], { most: 20, under: 0.75 }).length, 5);
-});
-
-test("a picture that was cut off isn't taken for a whole one", async () => {
-  const png = await sharp({ create: { width: 40, height: 40, channels: 3, background: "#456" } }).png().toBuffer();
-  assert.equal(wholePicture(png, 40, 40), true);
-  assert.equal(wholePicture(png.subarray(0, png.length - 5), 40, 40), false);
-  assert.equal(wholePicture(png.subarray(0, 30), 40, 40), false);
-  assert.equal(wholePicture(Buffer.from("<html>busy</html>"), 40, 40), false);
-  assert.equal(wholePicture(png, 40, 41), false);
-});
-
-test("a treetop over a street goes back to the sidewalk, and none stands in the traffic", () => {
-  // A street 10 m wide that runs north, in half meters.
-  const roads = [[10, [[0, -200], [0, 200]]]], trees = [[7, 0, 9], [30, 0, 9], [1, 50, 9], [-6, 80, 12, 3], [8, 100, 9]];
-  const kept = besideRoads(trees, roads, { standing: [[12, 101, 8]] });
-  // The one on the sidewalk stays, the ones near the edge move out, and the ones in the middle or beside another tree go.
-  assert.deepEqual(kept, [[30, 0, 9], [11, 0, 9], [-11, 80, 12, 3]]);
-  assert.deepEqual(besideRoads([[7, 0, 9]], roads, { closed: ([x]) => x > 10 }), []);
-  // One that a mapper drew moves only a little, and is never lost.
-  assert.deepEqual(besideRoads([[8, 0, 9], [1, 50, 9]], roads, { most: 2, keep: true }), [[11, 0, 9], [1, 50, 9]]);
-});
-
-test("the old outline of a block goes once each of its houses is on the map", () => {
-  const house = (x, y, w, h) => ({ ...box(x, y, w, h), box: [x, y, x + w, y + h] }), block = house(0, 0, 90, 60), houses = [house(0, 0, 30, 60), house(30, 0, 30, 60), house(60, 0, 30, 60)];
-  assert.deepEqual(withoutOldBlocks([block, ...houses]), houses);
-  // A large building with a few small ones on it, and one that somebody named, stay.
-  assert.equal(withoutOldBlocks([block, ...houses.slice(0, 2), house(65, 5, 5, 5)]).length, 4);
-  assert.equal(withoutOldBlocks([block, ...houses], (b) => b === block).length, 4);
+test("no street or path in Badalona has a step where a bridge meets the next piece of road", () => {
+  // Every deck is its width and then x, y and height, in half meters.
+  const { decks } = JSON.parse(readFileSync(new URL("../../../places/es/badalona/scene.json", import.meta.url), "utf8"));
+  for (const [, ...p] of decks) for (let i = 0; i + 5 < p.length; i += 3) {
+    const far = Math.hypot(p[i + 3] - p[i], p[i + 4] - p[i + 1]), up = Math.abs(p[i + 5] - p[i + 2]);
+    assert.ok(up <= 1 || up / far < 0.3, `${up / 2} m in ${far / 2} m at ${p[i] / 2}, ${p[i + 1] / 2}`);
+  }
 });

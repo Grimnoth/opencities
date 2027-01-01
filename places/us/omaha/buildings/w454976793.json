@@ -1,0 +1,13 @@
+{
+ "id": "w454976793",
+ "name": "Bob Kerrey Pedestrian Bridge",
+ "by": "william-wei-zhu",
+ "facts": {
+  "height": {
+   "value": 64,
+   "source": "https://www.councilbluffs-ia.gov/DocumentCenter/View/498/BOB-KERREY-PEDESTRIAN-BRIDGE-FACTS---revised",
+   "checked": "2026-12-30"
+  }
+ },
+ "notes": "The published height of its two pylons, 210 feet over the river. The 3D model follows the 2016 laser scan."
+}

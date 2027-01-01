@@ -1,0 +1,319 @@
+{
+  "id": "np/pokhara",
+  "name": "Pokhara",
+  "region": "Gandaki Province",
+  "country": "Nepal",
+  "names": {
+    "zh": {
+      "name": "博卡拉",
+      "region": "甘达基省"
+    },
+    "es": {
+      "name": "Pokhara",
+      "region": "Provincia de Gandaki"
+    },
+    "fr": {
+      "name": "Pokhara",
+      "region": "Gandaki"
+    },
+    "ja": {
+      "name": "ポカラ",
+      "region": "ガンダキ州"
+    },
+    "de": {
+      "name": "Pokhara",
+      "region": "Provinz Gandaki"
+    },
+    "pt": {
+      "name": "Pokhara",
+      "region": "Gandaki Pradesh"
+    },
+    "it": {
+      "name": "Pokhara",
+      "region": "Gandaki Pradesh"
+    },
+    "ko": {
+      "name": "Pokhara",
+      "region": "간다키주"
+    },
+    "hi": {
+      "name": "पोखरा",
+      "region": "गण्डकी प्रदेश"
+    },
+    "pl": {
+      "name": "Pokhara",
+      "region": "Prowincja 4"
+    },
+    "ru": {
+      "name": "Покхара",
+      "region": "Гандаки-Прадеш"
+    },
+    "he": {
+      "name": "Pokhara"
+    },
+    "fi": {
+      "name": "Pokhara"
+    },
+    "ar": {
+      "name": "بوخارا"
+    },
+    "id": {
+      "name": "Pokhara"
+    },
+    "tr": {
+      "name": "Pokhara",
+      "region": "Gandaki"
+    },
+    "vi": {
+      "name": "Pokhara"
+    },
+    "ne": {
+      "name": "पोखरा महानगरपालिका",
+      "region": "गण्डकी प्रदेश"
+    },
+    "th": {
+      "name": "Pokhara"
+    }
+  },
+  "kind": "city",
+  "center": [
+    28.2096,
+    83.9596
+  ],
+  "reach": 5000,
+  "population": 500000,
+  "populationSource": "https://www.openstreetmap.org/relation/6104486",
+  "qualifies": "Pokhara has about 500,000 people.",
+  "osm": "relation/6104486",
+  "wikidata": "Q6640",
+  "style": "nepal",
+  "maintainers": [
+    "meravi"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 66129,
+    "drawn": 26000,
+    "recorded": 28,
+    "floors": 1144,
+    "guessed": 24828,
+    "sections": 156,
+    "bridges": 1,
+    "trees": 47609,
+    "mappedTrees": 374
+  },
+  "relief": 716,
+  "built": "2026-12-30",
+  "added": "2026-12-30",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "view": {
+    "at": [
+      28.2061,
+      83.9556
+    ],
+    "facing": 30,
+    "distance": 380,
+    "rise": 0.35
+  },
+  "landmarks": [
+    {
+      "id": "w418261030",
+      "name": "Tal Barahi Temple",
+      "wikidata": "Q16172918",
+      "names": {
+        "zh": "塔爾巴拉希神廟",
+        "ja": "タル・バラヒ寺院",
+        "ko": "바라히 사원",
+        "ne": "तालबाराही मन्दिर",
+        "th": "ตาลพาราหีมนเทียร"
+      }
+    },
+    {
+      "id": "w596603713",
+      "name": "World Peace Pagoda",
+      "wikidata": "Q13186128",
+      "names": {
+        "fr": "Shanti Stupa",
+        "ne": "विश्व शान्ति स्तूप",
+        "th": "ศานติสถูป"
+      }
+    },
+    {
+      "id": "r18009450",
+      "name": "Bindhyabasini Temple",
+      "wikidata": "Q16254765",
+      "names": {
+        "fr": "Temple de Bindhyabasini",
+        "ne": "विन्ध्यवासिनी मन्दिर",
+        "th": "พินธยพาสินีมนเทียร"
+      }
+    },
+    {
+      "id": "w108189936",
+      "name": "International Mountain Museum",
+      "wikidata": "Q28183979",
+      "names": {
+        "zh": "國際山岳博物館",
+        "es": "Museo Internacional de la Montaña",
+        "fr": "Musée international de la montagne",
+        "ne": "अन्तर्राष्ट्रिय पर्वतीय सङ्ग्रहालय"
+      }
+    },
+    {
+      "id": "w1237826953",
+      "name": "Sarangkot View Tower"
+    }
+  ],
+  "private": [
+    "w204127994",
+    "w367945052",
+    "w399363550",
+    "w399566287",
+    "w399588661",
+    "w400101753",
+    "w400936781",
+    "w403842389",
+    "w403843947",
+    "w403992479",
+    "w403998721",
+    "w404677081",
+    "w404677082",
+    "w404677083",
+    "w404677084",
+    "w406715442",
+    "w406803655",
+    "w407759093",
+    "w408036191",
+    "w408036233",
+    "w408036237",
+    "w413554541",
+    "w413558874",
+    "w414766373",
+    "w414835365",
+    "w414937568",
+    "w415111229",
+    "w415115147",
+    "w415214148",
+    "w415774136",
+    "w416518427",
+    "w416863001",
+    "w417140400",
+    "w417201389",
+    "w417531140",
+    "w417765993",
+    "w419169750",
+    "w419171754",
+    "w419183039",
+    "w419183056",
+    "w419656785",
+    "w419656875",
+    "w420007296",
+    "w420007338",
+    "w420241801",
+    "w420464291",
+    "w420505603",
+    "w421122890",
+    "w421275120",
+    "w421303819",
+    "w421316081",
+    "w421501968",
+    "w421584408",
+    "w421596866",
+    "w422041239",
+    "w422047960",
+    "w422178438",
+    "w422346259",
+    "w422346294",
+    "w422570846",
+    "w422570849",
+    "w422570854",
+    "w422570858",
+    "w422570899",
+    "w422570904",
+    "w422570927",
+    "w422570948",
+    "w422570952",
+    "w422570969",
+    "w422573144",
+    "w422573146",
+    "w422573152",
+    "w422573153",
+    "w422573156",
+    "w422573165",
+    "w422575182",
+    "w422575203",
+    "w422575204",
+    "w422575211",
+    "w422575215",
+    "w422575222",
+    "w422575224",
+    "w422575228",
+    "w422575229",
+    "w422594166",
+    "w422618105",
+    "w422916956",
+    "w425279543",
+    "w425296498",
+    "w425300022",
+    "w427560018",
+    "w428457174",
+    "w429416036",
+    "w429416042",
+    "w429417591",
+    "w429417593",
+    "w429418591",
+    "w429605552",
+    "w429605553",
+    "w429605560",
+    "w429793445",
+    "w429793642",
+    "w429793951",
+    "w430145372",
+    "w436337994",
+    "w436668967",
+    "w436852089",
+    "w436852090",
+    "w436852100",
+    "w456959983",
+    "w502542244",
+    "w521153261",
+    "w532545752",
+    "w540622831",
+    "w540932331",
+    "w540932334",
+    "w545409679",
+    "w594235069",
+    "w620237954",
+    "w626209226",
+    "w769598770",
+    "w814114703",
+    "w940337776",
+    "w1013798194",
+    "w1066393635",
+    "w1073727559",
+    "w1101467535",
+    "w1122589919",
+    "w1175518650",
+    "w1232643521",
+    "w1232643522",
+    "w1232643669",
+    "w1237981153",
+    "w1283877310",
+    "w1366112383",
+    "w1369113488",
+    "n4315906989"
+  ]
+}

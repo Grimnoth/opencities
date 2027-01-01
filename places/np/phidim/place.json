@@ -1,0 +1,131 @@
+{
+  "id": "np/phidim",
+  "name": "Phidim",
+  "region": "Koshi Province",
+  "country": "Nepal",
+  "kind": "city",
+  "center": [
+    27.14413,
+    87.7661
+  ],
+  "reach": 6000,
+  "population": 48495,
+  "populationSource": "https://citypopulation.de/en/nepal/mun/admin/panchthar/0206__phidim/",
+  "qualifies": "Phidim has about 48,495 people.",
+  "osm": "relation/12378586",
+  "style": "city",
+  "maintainers": [
+    "meravi"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 17018,
+    "drawn": 17018,
+    "recorded": 0,
+    "floors": 0,
+    "guessed": 17018,
+    "sections": 0,
+    "bridges": 2,
+    "trees": 43562,
+    "mappedTrees": 0
+  },
+  "relief": 1699,
+  "built": "2026-12-31",
+  "added": "2026-12-31",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "view": {
+    "at": [
+      27.14413,
+      87.7661
+    ],
+    "facing": 35,
+    "distance": 600,
+    "rise": 0.35
+  },
+  "landmarks": [
+    {
+      "id": "w588989019",
+      "name": "Phidim Municipal Office"
+    },
+    {
+      "id": "w963486167",
+      "name": "Hotel Lali Siwahang"
+    },
+    {
+      "id": "n5019666547",
+      "name": "NIC Asia Bank",
+      "shape": [
+        {
+          "ends": [
+            [
+              27.14625,
+              87.76584
+            ],
+            [
+              27.14639,
+              87.76584
+            ]
+          ],
+          "width": 16,
+          "low": 757,
+          "high": 777
+        }
+      ]
+    },
+    {
+      "id": "n5019681526",
+      "name": "Bindas Market",
+      "shape": [
+        {
+          "ends": [
+            [
+              27.14632,
+              87.76602
+            ],
+            [
+              27.14646,
+              87.76602
+            ]
+          ],
+          "width": 16,
+          "low": 758,
+          "high": 778
+        }
+      ]
+    },
+    {
+      "id": "n5019713422",
+      "name": "Machhapuchchhre Bank",
+      "shape": [
+        {
+          "ends": [
+            [
+              27.14536,
+              87.76571
+            ],
+            [
+              27.1455,
+              87.76571
+            ]
+          ],
+          "width": 16,
+          "low": 760,
+          "high": 780
+        }
+      ]
+    }
+  ]
+}

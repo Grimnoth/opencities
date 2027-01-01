@@ -128,6 +128,7 @@
     ],
     "facing": 225
   },
+  "rock": {"kind": "domes", "color": "#b3a693", "source": "https://en.wikipedia.org/wiki/Geology_of_Hong_Kong", "checked": "2026-12-30"},
   "landmarks": [
     {"id":"w25604760","name":"Bank of China Tower","names":{"zh":"中银大厦","es":"Bank of China Tower","fr":"Tour de la Bank de Chine","ja":"中国銀行タワー","de":"Bank of China Tower","pt":"Bank of China Tower","it":"Bank of China Tower","ko":"중국은행 타워","pl":"Bank of China Tower","ru":"Башня Банка Китая","he":"מגדל הבנק של סין","fi":"Bank of China Tower","ar":"برج شاينا تاور","id":"Menara Bank of China","tr":"Çin Bankası Kulesi","vi":"Bank of China Tower","th":"แบงค์ออฟไชน่าทาวเวอร์"}},
     {"id":"w25590249","name":"International Commerce Centre","names":{"zh":"环球贸易广场","es":"International Commerce Centre","fr":"International Commerce Center","ja":"環球貿易広場","de":"International Commerce Centre","pt":"International Commerce Centre","it":"International Commerce Centre","ko":"국제상업센터","hi":"अन्तर्राष्ट्रीय वाणिज्य केन्द्र","pl":"International Commerce Centre","ru":"Международный коммерческий центр","he":"מגדל ICC","fi":"International Commerce Centre","ar":"مركز التجارة الدولي","id":"International Commerce Centre","tr":"Uluslararası Ticaret Merkezi","vi":"Trung tâm Thương mại Quốc tế, Hồng Kông","th":"อินเตอร์เนชันแนลคอมเมิร์ซเซ็นเตอร์"}},
@@ -136,6 +137,12 @@
     {"id":"w37664321","name":"Tsim Sha Tsui Clock Tower","names":{"zh":"尖沙咀钟楼","es":"Torre del Reloj","fr":"Tour de l'horloge","ja":"尖沙咀鐘楼","de":"Clock Tower","pt":"Torre do Relógio","ko":"젠사쥐 종루","he":"מגדל השעון צים שא צוי","ar":"برج الساعة","vi":"Tháp đồng hồ Tiêm Sa Chủy"}}
   ],
   "sources": [
+    {
+      "name": "Contains modified Copernicus Sentinel data 2025",
+      "license": "Copernicus Sentinel data terms (free, full and open)",
+      "url": "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice",
+      "used": "Colors of the country beyond the map"
+    },
     {
       "name": "OpenStreetMap contributors",
       "license": "ODbL-1.0",
@@ -154,5 +161,8 @@
       "url": "https://zenodo.org/records/18887460",
       "used": "Ground heights"
     }
+  ],
+  "famousTrees": [
+    {"species": "Ficus microcarpa", "streets": ["Forbes Street"], "rows": true, "count": 22, "tall": 13, "source": "https://www.scmp.com/article/985239/wall-tree-protection-sets-benchmark", "checked": "2026-12-30"}
   ]
 }

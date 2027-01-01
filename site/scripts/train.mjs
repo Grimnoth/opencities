@@ -2,10 +2,12 @@
 // This file holds only the rules. It starts nothing by itself, writes nothing on GitHub and never pushes.
 // It handles commits as data: `merge-tree` and `commit-tree` write no files, so nothing from a pull request runs here.
 // The ideas come from Andy's own Merge Marshal: a train is bound to exact versions, an unclear answer is never a pass, and a pull request stays out only after failing alone.
+import { decides } from "./kinds.mjs";
 import { createHash } from "node:crypto";
 import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { onlyPlaces } from "./clearing.mjs";
 import { must, run } from "./pull-request.mjs";
 
 /** The most pull requests in one train. Their numbers and versions have to fit in the name of a check. */
@@ -58,7 +60,7 @@ export async function joinsAs(cwd, base, number) {
   await git(cwd, "fetch", "-q", "--no-tags", "--no-recurse-submodules", "origin", `refs/pull/${number}/head`);
   const sha = await git(cwd, "rev-parse", "FETCH_HEAD"), r = await run("git", args(["merge-tree", "--write-tree", base, sha]), { cwd, env: PLAIN }), tree = r.said.split("\n")[0];
   const fits = r.ok ? tree : await solved(cwd, base, sha);
-  return { sha, changed: SHA.test(fits ?? "") ? await changes(cwd, base, fits) : null };
+  return { sha, tree: SHA.test(fits ?? "") ? fits : null, changed: SHA.test(fits ?? "") ? await changes(cwd, base, fits) : null };
 }
 
 /** Why what a pull request really changes isn't what the rules looked at, or null: only ordinary files that GitHub lists for it. One that a person `cleared` may also delete files, make them programs, or link one of our skills, because they looked. A pull request that takes a change `back` may only delete one, because taking back a merge that added a file deletes it.
@@ -102,8 +104,6 @@ export async function everChanged(cwd, sha, main, changed) {
   }
 }
 
-/** The guides that many pull requests add a line to. Nothing runs or builds from them. The pages that say who may merge and how, in `docs` and `.agents`, aren't among them. */
-const GUIDES = ["AGENTS.md", "BUILDING.md", "STYLE.md"];
 /** The lines that a file gains and loses between two commits, in order and without their numbers, or null when git gives none. */
 async function linesOf(cwd, from, to, path) {
   // `--text`, because a repository's own settings can call a file binary, and then git would show no line at all.
@@ -112,18 +112,21 @@ async function linesOf(cwd, from, to, path) {
 }
 /** Those of `paths` in which a person who read pull request `sha` joined with main `read` would find nothing new on `main`:
  *  - `main` now holds the very file that the pull request holds, and the joined file is the one they read.
- *  - It is one of the GUIDES, both versions join cleanly, and the pull request still adds and takes away exactly the lines they read.
+ *  - Main changed another part of the file: both versions join cleanly, and the pull request still adds and takes away exactly the lines they read (Andy, December 31, 2026). Files that decide what lands and who may land it don't count, see `decides`.
  *  Everything else is left out, so it is read again. */
 export async function stillRead(cwd, read, main, sha, paths) {
-  const all = [...new Set(paths)], moved = new Set((await changes(cwd, read, main)).map((c) => c.path)), asked = all.filter((p) => GUIDES.includes(p) || moved.has(p)), held = new Set();
+  const names = (await git(cwd, "log", "-m", "--no-renames", "--name-only", "--format=", "-z", `${read}..${main}`)).split(/[\0\n]+/), touched = new Set(names), asked = [...new Set(paths)].filter((p) => touched.has(p)), held = new Set();
   if (!asked.length || read === main) return held;
   const trees = [];
   for (const on of [read, main]) { const r = await run("git", args(["merge-tree", "--write-tree", on, sha]), { cwd, env: PLAIN }), tree = r.said.split("\n")[0]; if (!r.ok || !SHA.test(tree)) return held; trees.push(tree); }
   const [was, now] = trees, entry = async (at, path) => (await git(cwd, "--literal-pathspecs", "ls-tree", "-z", at, "--", path)).split("\t")[0];
+  // Gets all their versions at once. The job's copy has none of them, and one by one, 40 files took 13 seconds.
+  const compared = asked.filter((p) => !decides(p));
+  if (compared.length) for (const [from, to] of [[read, was], [main, now]]) await git(cwd, "--literal-pathspecs", "diff-tree", "-r", "--numstat", "--no-renames", "--no-ext-diff", "--no-textconv", from, to, "--", ...compared);
   for (const path of asked) {
     const [own, there, before, after] = await Promise.all([sha, main, was, now].map((at) => entry(at, path)));
     if (own && own === there && before === after && own === after) { held.add(path); continue; }
-    if (!GUIDES.includes(path) || ![own, there, before, after].every((e) => e.startsWith("100644 blob "))) continue;
+    if (decides(path) || ![own, there, before, after].every((e) => e.startsWith("100644 blob "))) continue;
     const [then, today] = await Promise.all([linesOf(cwd, read, was, path), linesOf(cwd, main, now, path)]);
     if (then !== null && then === today) held.add(path);
   }
@@ -204,14 +207,19 @@ export async function solved(cwd, tip, sha) {
       const blob = await must("git", args(["hash-object", "-w", "--no-filters", join(dir, "joined")]), { cwd, env: PLAIN });
       await must("git", args(["update-index", "--cacheinfo", `100644,${blob},${path}`]), { cwd, env });
     }
-    return await must("git", args(["write-tree"]), { cwd, env });
+    // Without `--missing-ok` git first downloads every file of the project into the copy without them that the job works in, which took four minutes.
+    return await must("git", args(["write-tree", "--missing-ok"]), { cwd, env });
   } finally { await rm(dir, { recursive: true, force: true }); }
 }
 
-/** Joins them to `base` in order, with one merge commit each, so the contributors page and the certificates find every one. One that doesn't fit stays out, and the rest go on. The same base, pull requests and time always give the same commit, so another job can build it again and compare. One with `files`, as GitHub lists them, may change only those. One that a person `cleared` may change any file, but only into an ordinary file, a program or a link to one of our skills, or delete it, and none that an earlier one changes. Where a cleared one conflicts and `solved` can join it, it goes in that way, and the train says so with `both`, so that the next job builds the same again. */
-export async function joinCars(cwd, { base, cars, at }) {
+/** The last line of what a train puts on main. Check.yml reads it from the newest commit of a push: with CHECKED, those checks ran on this very version already, so they don't run again. A train joined to a newer main has another version, and one that takes a change back has to make main pass again, so both say LATER. */
+export const CHECKED = "Checked: by its merge train", LATER = "Checked: on main, after it landed";
+/** Whether it takes a change back, by the name of its branch. */
+export const isBack = (c) => /\/take-back\/\d+$/.test(c.from);
+/** Joins them to `base` in order, with one merge commit each, so the contributors page and the certificates find every one. One that doesn't fit stays out, and the rest go on. The same base, pull requests and time always give the same commit, so another job can build it again and compare. One with `files`, as GitHub lists them, may change only those. One that a person `cleared` may change any file, but only into an ordinary file, a program or a link to one of our skills, or delete it, and none that an earlier one changes. Where a cleared one conflicts and `solved` can join it, it goes in that way, and the train says so with `both`, so that the next job builds the same again. `moved` says that main is newer than the one that the train was checked on. */
+export async function joinCars(cwd, { base, cars, at, moved = false }) {
   const joined = [], out = new Map(), changed = new Map();
-  let tip = base;
+  let tip = base, later = moved;
   for (const car of cars) {
     const { number, sha, title, from, files, cleared, both: added } = car;
     const r = await run("git", args(["merge-tree", "--write-tree", tip, sha]), { cwd, env: PLAIN });
@@ -236,7 +244,8 @@ export async function joinCars(cwd, { base, cars, at }) {
     const both = mine.length && await everChanged(cwd, base, tip, mine.filter((c) => !held.has(c.path)));
     if (both) { const [n] = (await Promise.all(joined.map(async (c) => [c.number, await git(cwd, "--literal-pathspecs", "rev-list", "--full-history", "-n", "1", c.sha, `^${base}`, "--", both)]))).find(([, r]) => r) ?? []; out.set(number, `${n ? `#${n}` : "an earlier one"} in this train also changes ${both}, which someone read without it`); continue; }
     const date = `${at} +0000`, env = { ...PLAIN, GIT_AUTHOR_NAME: BOT, GIT_AUTHOR_EMAIL: EMAIL, GIT_AUTHOR_DATE: date, GIT_COMMITTER_NAME: BOT, GIT_COMMITTER_EMAIL: EMAIL, GIT_COMMITTER_DATE: date };
-    tip = await must("git", args(["commit-tree", tree, "-p", tip, "-p", sha, "-m", `Merge pull request #${number} from ${from}`, "-m", title]), { cwd, env });
+    later ||= isBack(car);
+    tip = await must("git", args(["commit-tree", tree, "-p", tip, "-p", sha, "-m", `Merge pull request #${number} from ${from}`, "-m", title, "-m", later ? LATER : CHECKED]), { cwd, env });
     joined.push({ number, sha, title, from, ...(mended ? { both: true } : {}) });
     changed.set(number, now);
   }
@@ -260,7 +269,7 @@ export const nameOf = (cars) => cars.map(keyOf).join(" ");
 /** What earlier trains did, newest first, from the names and answers of their checks on GitHub. Each run has its `checks` and the time it ended, `at`. Only a finished check that said no counts as failed, and only three that ran and said yes as passed. Everything else is unclear. */
 export function historyOf(runs) {
   return runs.flatMap(({ checks, at }) => {
-    const parts = checks.flatMap((c) => { const m = /^(\w+) of ((?:#\d+@[0-9a-f]{12} ?)+)$/.exec(c.name); return m && PARTS.includes(m[1]) ? [{ part: m[1], cars: m[2].trim(), c }] : []; });
+    const parts = checks.flatMap((c) => { const m = /^(?:train \/ )?(\w+) of ((?:#\d+@[0-9a-f]{12} ?)+)$/.exec(c.name); return m && PARTS.includes(m[1]) ? [{ part: m[1], cars: m[2].trim(), c }] : []; });
     if (!parts.length || parts.some((p) => p.cars !== parts[0].cars)) return [];
     const says = (c, answer) => c.conclusion === answer && c.steps?.some((s) => s.name === STEP && s.conclusion === answer);
     const failed = parts.some(({ c }) => says(c, "FAILURE"));
@@ -269,8 +278,21 @@ export function historyOf(runs) {
   });
 }
 
+export const LANES = ["fast", "slow"];
+/** The lane of a pull request, from what joining it changes, which git says. Only its own places, with their drawing scripts, take the fast lane, where only those are built. One that takes a change back takes the slow lane, because it mends a failing `main`.
+ *  @param {{ changed: { path: string }[] | null, back?: boolean }} pull @param {string[]} places */
+export const laneOf = ({ changed, back }, places) => (!back && changed && onlyPlaces(changed.map((c) => c.path), places) ? "fast" : "slow");
+/** How many fill a train of the slow lane, and how long one waits for the others, in minutes. */
+export const FULL = 3, LONGEST = 60;
+/** Why a train of the slow lane waits for more, or null. It leaves at once for one that takes a change back, that no person had to clear, or that a train checked before, because those have waited already. */
+export function waitsFor(ready, history, now = Date.now()) {
+  if (ready.length >= FULL || ready.some((p) => p.back || !p.clearedAt || history.some((t) => t.cars.includes(keyOf(p))))) return null;
+  const left = Math.ceil(LONGEST - (now - Math.min(...ready.map((p) => p.clearedAt))) / 60_000);
+  return left > 0 ? `${ready.length === 1 ? "one is" : `${ready.length} are`} ready, and it leaves with ${FULL} or in ${left} minutes` : null;
+}
+
 /** Who goes next. `ready` is in the order they came, and `history` is newest first.
- *  Those that weren't in a failed train go together, first come first served. In between, a failed train is tried again by halves, until one fails alone. Only that one stays out, and only after two tries, because main itself can be broken for a moment. One without a clear answer three times only rests for an hour. */
+ *  Those that weren't in a failed train go together, first come first served. In between, a failed train is tried again by halves, until one fails alone, unless one of it has left since. Only one that fails alone stays out, and only after two tries, because main itself can be broken for a moment. One without a clear answer three times only rests for an hour. */
 export function nextTrain(ready, history, now = Date.now()) {
   const out = new Map(), alone = (key, result) => history.filter((t) => t.result === result && t.cars.length === 1 && t.cars[0] === key);
   const left = ready.filter((p) => {
@@ -280,9 +302,12 @@ export function nextTrain(ready, history, now = Date.now()) {
   });
   // The last train that each was in. A pass clears it.
   const last = new Map(left.map((p) => [keyOf(p), history.find((t) => t.cars.includes(keyOf(p)))]));
-  const suspect = (p) => { const t = last.get(keyOf(p)); return Boolean(t && t.result !== "passed"); };
-  // Those that passed but didn't land go after the ones that haven't had a train yet, so ten that keep missing it never hold up the rest.
-  const fresh = left.filter((p) => !suspect(p)).sort((a, b) => +Boolean(last.get(keyOf(a))) - +Boolean(last.get(keyOf(b)))), suspects = left.filter(suspect);
+  // Once one of a failed train has a new commit or isn't ready any more, and it never passed since, the others may go with everybody again. It was most likely the cause, and by halves each of them would cost a whole train. If not, that next train fails and its halves find out.
+  const here = new Set(ready.map(keyOf)), freed = (t) => t.cars.some((k) => !here.has(k) && history.find((h) => h.cars.includes(k)) === t);
+  const suspect = (p) => { const t = last.get(keyOf(p)); return Boolean(t && t.result !== "passed" && !freed(t)); };
+  // Those that passed but didn't land get up to half of the seats, whoever missed it first, so a stream of new ones never leaves them behind, and ten that keep missing it never hold up the rest.
+  const missed = (p) => (last.get(keyOf(p))?.result === "passed" ? last.get(keyOf(p)) : undefined), all = left.filter((p) => !suspect(p)), back = all.filter(missed).sort((a, b) => history.indexOf(missed(b)) - history.indexOf(missed(a))), first = all.filter((p) => !missed(p));
+  const half = Math.max(Math.floor(MOST / 2), MOST - first.length), fresh = [...back.slice(0, half), ...first, ...back.slice(half)], suspects = left.filter(suspect);
   // They take turns, so neither waits for the other forever. The last train was a second try when one in it had gone wrong before that.
   const again = history[0]?.cars.some((k) => { const before = history.slice(1).find((t) => t.cars.includes(k)); return before && before.result !== "passed"; });
   const turn = suspects.length && (!fresh.length || (!again && suspects.some((p) => !history[0]?.cars.includes(keyOf(p)))));

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { makersOf } from "../src/lib/makers.ts";
+import { makersOf, withParts } from "../src/lib/makers.ts";
 
 const s = "us/seattle";
 const works = {
@@ -20,4 +20,11 @@ test("whoever added the place comes first, then whoever made the most", () => {
 });
 test("a building names whoever made the more detailed shape, and nobody for facts alone", () => {
   assert.deepEqual(made().shapes, { w1: "Ana", w2: "ana", w3: "cleo" });
+});
+test("who built a part of a city stands beside it, and is never credited for the whole city", () => {
+  const of = (id) => makersOf(id, { added: id === s ? ["ana"] : [], works }), part = (id, name) => ({ id, name, names: { de: { name: `${name} de` } } });
+  const both = withParts(of(s), [part("us/seattle-north", "North"), part("us/seattle-south", "South")], of);
+  assert.deepEqual(both.parts, [{ id: "us/seattle-north", name: "North", names: { de: { name: "North de" } }, users: ["dan"] }], "a part that nobody is credited for is left out");
+  assert.deepEqual([both.people, both.shapes], [made().people, made().shapes]);
+  assert.equal(withParts(of(s), [], of).parts, undefined);
 });

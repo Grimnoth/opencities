@@ -1,0 +1,33 @@
+{
+  "about": "Pale plaster and bare concrete under red clay tiles, metal sheets and gray flat roofs, scattered through cardamom and coffee gardens and dark evergreen forest, among bare gray-brown rock hills around a long blue lake.",
+  "walls": [
+    "#ece7dc",
+    "#e2d4ba",
+    "#dfc9b2",
+    "#e8e3d9",
+    "#cfd6cf",
+    "#c9cbc6",
+    "#d9c5a4"
+  ],
+  "roofs": [
+    "#a8a39a",
+    "#8d8983",
+    "#bfb9ae"
+  ],
+  "ground": "#6f7a55",
+  "road": "#626467",
+  "green": "#40692f",
+  "tiles": [
+    "#a5523b",
+    "#904735",
+    "#b2644b",
+    "#8c8983",
+    "#a7a299",
+    "#7c5e50"
+  ],
+  "wild": "#3f6634",
+  "rock": "#6f675c",
+  "clear": 24000,
+  "glass": 0.2,
+  "photo": 1
+}

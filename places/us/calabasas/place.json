@@ -1,0 +1,196 @@
+{
+  "id": "us/calabasas",
+  "name": "Calabasas",
+  "region": "California",
+  "country": "United States",
+  "names": {
+    "zh": {
+      "name": "Calabasas",
+      "region": "加利福尼亚州"
+    },
+    "es": {
+      "name": "Calabasas",
+      "region": "California"
+    },
+    "fr": {
+      "name": "Calabasas",
+      "region": "Californie"
+    },
+    "ja": {
+      "name": "Calabasas",
+      "region": "カリフォルニア州"
+    },
+    "de": {
+      "name": "Calabasas",
+      "region": "Kalifornien"
+    },
+    "pt": {
+      "name": "Calabasas",
+      "region": "Califórnia"
+    },
+    "it": {
+      "name": "Calabasas",
+      "region": "California"
+    },
+    "ko": {
+      "name": "Calabasas",
+      "region": "캘리포니아"
+    },
+    "hi": {
+      "name": "Calabasas",
+      "region": "कैलिफ़ोर्निया"
+    },
+    "pl": {
+      "name": "Calabasas",
+      "region": "Kalifornia"
+    },
+    "ru": {
+      "name": "Calabasas",
+      "region": "Калифорния"
+    },
+    "he": {
+      "name": "Calabasas",
+      "region": "קליפורניה"
+    },
+    "fi": {
+      "name": "Calabasas",
+      "region": "Kalifornia"
+    },
+    "ar": {
+      "name": "Calabasas",
+      "region": "كاليفورنيا"
+    },
+    "id": {
+      "name": "Calabasas",
+      "region": "California"
+    },
+    "tr": {
+      "name": "Calabasas",
+      "region": "Kaliforniya"
+    },
+    "vi": {
+      "name": "Calabasas",
+      "region": "Ca Li"
+    },
+    "ne": {
+      "name": "Calabasas",
+      "region": "क्यालिफोर्निया"
+    },
+    "th": {
+      "name": "Calabasas",
+      "region": "รัฐแคลิฟอร์เนีย"
+    }
+  },
+  "kind": "city",
+  "center": [
+    34.13,
+    -118.675
+  ],
+  "reach": 6000,
+  "population": 23241,
+  "populationSource": "https://www.openstreetmap.org/relation/3353286",
+  "qualifies": "Calabasas has about 23,241 people.",
+  "osm": "relation/3353286",
+  "wikidata": "Q629088",
+  "style": "calabasas",
+  "maintainers": [
+    "gdilla"
+  ],
+  "photos": [
+    1200,
+    2760,
+    6300
+  ],
+  "photoSpots": {
+    "near": [
+      34.0975,
+      -118.707
+    ],
+    "mid": [
+      34.153,
+      -118.645
+    ]
+  },
+  "most": 44200,
+  "counts": {
+    "mapped": 25553,
+    "drawn": 25553,
+    "recorded": 24819,
+    "floors": 134,
+    "guessed": 600,
+    "sections": 107,
+    "bridges": 113,
+    "trees": 87854,
+    "mappedTrees": 1640,
+    "canopy": 50058,
+    "measured": 24090,
+    "notMeasured": 1460
+  },
+  "relief": 513,
+  "built": "2026-12-28",
+  "added": "2026-12-28",
+  "view": {
+    "at": [
+      34.09563,
+      -118.70916
+    ],
+    "facing": 220,
+    "distance": 110,
+    "rise": 0.34
+  },
+  "landmarks": [
+    {"id":"w229130819","name":"Malibu Hindu Temple","wikidata":"Q6743404","names":{"ne":"बेङ्कटेश्वर मन्दिर"}},
+    {"id":"w380715507","name":"Leonis Adobe","wikidata":"Q6526640","names":{"zh":"Leonis Adobe","fr":"Leonis Adobe"}},
+    {"id":"w164255245","name":"King Gillette Ranch","wikidata":"Q122987311","names":{}},
+    {"id":"w931871042","name":"Malibu Creek State Park"},
+    {"id":"w429565326","name":"Calabasas City Hall"}
+  ],
+  "private": [
+    "w461780795",
+    "w433087155",
+    "w414598322",
+    "w432101296",
+    "w461762045"
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/229130819",
+      "used": "Shape of Malibu Hindu Temple"
+    },
+    {
+      "name": "USDA NAIP through USGS",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+      "used": "Aerial photos, and where trees stand in parks"
+    },
+    {
+      "name": "US Geological Survey 3DEP",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "used": "Building heights, ground heights and trees from the 2023 and 2019 laser scans"
+    }
+  ],
+  "measured": "2026-12-28",
+  "heights": "Measured by the 2023 and 2019 laser scans where possible, otherwise from OpenStreetMap or estimated",
+  "walk": {
+    "at": [
+      34.0952,
+      -118.70918
+    ],
+    "facing": 238
+  }
+}

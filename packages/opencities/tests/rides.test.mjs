@@ -8,6 +8,7 @@ import { bike } from "../src/engine/explore/rides/bike.ts";
 import { driveOf } from "../src/engine/explore/drive.ts";
 import { duck } from "../src/engine/explore/rides/duck.ts";
 import { tub } from "../src/engine/explore/rides/tub.ts";
+import { loadRide } from "../src/engine/explore/rides/index.ts";
 
 /** A stick figure with the bones the avatars have, facing +z, with its left on +x. */
 function figure() {
@@ -142,4 +143,19 @@ test("two people fit on the bike, and only the driver pedals", () => {
   assert.ok(x === 0 && z > d.seat[2] + 0.7 && z < 0.63);
   group.position.set(...d.more[0]); group.add(person); group.updateMatrixWorld(true);
   assert.ok(person.getObjectByName("Hips").getWorldPosition(new THREE.Vector3()).y > 0.3, "above the deck");
+});
+
+test("a ride is handed over once the graphics chip is ready for all of it, or at once when nobody wants it anymore", async () => {
+  const scene = new THREE.Scene(), seen = [];
+  let ready = 0;
+  const gl = { SIGNALED: 1, UNSIGNALED: 0, fenceSync: () => ({}), flush() {}, getSyncParameter: () => 1, deleteSync() {}, isContextLost: () => false };
+  const renderer = { info: { programs: [] }, getContext: () => gl, getPixelRatio: () => 1, getDrawingBufferSize: (v) => v.set(390, 844), capabilities: { getMaxAnisotropy: () => 1 },
+    compileAsync: async (part, camera, target) => { seen.push([part, target]); await new Promise((r) => setTimeout(r, 20)); ready++; } };
+  const duck = await loadRide("duck", "red", "", renderer, {}, scene, () => false);
+  assert.equal(ready, 2, "it waits for both parts");
+  assert.deepEqual(new Set(seen.map(([part]) => part)), new Set([duck.group, duck.jets]));
+  // Prepared for the lights of the city, but not in it yet.
+  assert.ok(seen.every(([, target]) => target === scene) && !scene.children.length);
+  await loadRide("duck", "red", "", renderer, {}, scene, () => true);
+  assert.equal(seen.length, 2);
 });

@@ -1,0 +1,6 @@
+{
+  "about": "The timber-framed houses of Petite France. Roofs and heights are measured. Which house shows its timbers isn't recorded, so their pattern and colors are typical.",
+  "rules": [
+    {"style": "half-timbered", "height": [5, 20], "size": [25, 500], "share": 0.88, "streets": ["Rue des Dentelles", "Petite Rue des Dentelles", "Rue des Moulins", "Place Benjamin Zix", "Rue du Bain aux Plantes"], "source": "https://en.wikipedia.org/wiki/Petite_France,_Strasbourg", "checked": "2026-12-30"}
+  ]
+}

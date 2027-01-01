@@ -1,0 +1,32 @@
+{
+  "about": "Cream, sand and terracotta stucco, pale panels and glass by the lake, under brown and gray roofs, between orchards, vineyards and dry golden hills with open pine woods.",
+  "walls": [
+    "#d9ceb9",
+    "#c7ad8b",
+    "#b98f70",
+    "#e3ddd0",
+    "#a3a9a6",
+    "#8f7d69",
+    "#bfc4c2"
+  ],
+  "roofs": [
+    "#827d76",
+    "#9a958c",
+    "#66686a"
+  ],
+  "ground": "#a39c86",
+  "green": "#72884f",
+  "tiles": [
+    "#6b5a4d",
+    "#5c5a58",
+    "#7a6250",
+    "#55595c"
+  ],
+  "wild": "#8a8a58",
+  "rock": "#a99c86",
+  "glass": 0.35,
+  "road": "#646568",
+  "conifers": true,
+  "clear": 40000,
+  "photo": 0.5
+}

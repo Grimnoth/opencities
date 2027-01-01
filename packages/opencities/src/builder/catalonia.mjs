@@ -1,107 +1,118 @@
-// Catalonia's laser scans from the air, which the Institut Cartogràfic i Geològic de Catalunya (ICGC) shares under CC BY 4.0: the bare ground, the highest thing the laser met, and how tall the plants are.
-// The files themselves stand on a server that refuses many data centers. The institute's map service answers everywhere, but draws heights as colors. A map service takes a color scale from whoever asks (a styled layer descriptor), so this sends one in which every color is one step of height, and reads the heights back from the picture.
-// Any town in the metropolitan area of Barcelona can use it. Give its file in `cities/` a `box`, and take the functions below, as `es-barcelona.mjs` does.
+// Catalonia's laser scan from the air, which its mapping institute (ICGC) shares under CC BY 4.0 as clouds of points, flown from 2021 to 2023. Every point is marked as ground, water, roof, plant or bridge, and has the color that a photo from the same flight gave it.
+// Any town in Catalonia can use it. Give its file in `cities/` a `box` and an `area`, as `es-badalona.mjs` does.
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import sharp from "sharp";
+import { Worker } from "node:worker_threads";
+import proj4 from "proj4";
 import { METERS } from "./geo.mjs";
-import { cacheDir, getBytes } from "./net.mjs";
-import { fitRoofs } from "./prague.mjs";
-import { around, groundAt, lowered, treesIn } from "./scotland.mjs";
+import { cacheDir } from "./net.mjs";
+import { fitRoofs, paintOf } from "./prague.mjs";
+import { whole } from "./quebec.mjs";
+import { EMPTY, lowered, treesIn } from "./scotland.mjs";
 
-export const ICGC = { name: "Institut Cartogràfic i Geològic de Catalunya (ICGC), laser scans of 2021 to 2023, edited by OpenCities", license: "CC BY 4.0", url: "https://www.icgc.cat/en/Geoinformation-and-Maps/Data-and-products/Elevations/Territorial-elevations/Elevation-models" };
-export const EMPTY = -32768;
-const SERVER = "https://geoserveis.icgc.cat/servei/catalunya/elevacions-territorial/wms", TILE = 1000;
-/** The ground and the surface are the metropolitan area's own scan of 2022, with a spot every 25 cm. The plants come from the scan of the whole region. `step` and `low` are in decimeters. */
-const LAYERS = {
-  ground: { name: "model-elevacions-terreny-amb-lidar-25cm-2022", low: -100, step: 2 },
-  top: { name: "model-superficies-amb-lidar-25cm-2022", low: -100, step: 2 },
-  plants: { name: "model-alcaries-vegetacio-catalunya-lidar-1m-2021-2023", low: 4, step: 1 },
-};
-/** How many steps one picture can tell apart. The server refuses a scale of about 2,000. */
-const STEPS = 1700;
+export const ICGC = { name: "Institut Cartogràfic i Geològic de Catalunya (ICGC), LiDAR Territorial v3.1 (2021 to 2023), edited by OpenCities", license: "CC-BY-4.0", url: "https://www.icgc.cat/ca/Geoinformacio-i-mapes/Dades-i-productes/Elevacions/Elevacions-territorial/LiDAR-Territorial" };
+const FILES = "https://datacloud.icgc.cat/datacloud/lidar-territorial/vigent/laz_unzip";
+const UTM = proj4("+proj=utm +zone=31 +ellps=GRS80 +units=m +no_defs");
+const GRIDS = ["ground", "roof", "plant", "deck"];
 
-/** A color scale in which the nth color stands for the nth step of height from `low`, in decimeters. */
-export function scaleOf(name, low, step, steps = STEPS) {
-  const colors = Array.from({ length: steps + 1 }, (_, i) => `<ColorMapEntry color="#${(i + 1).toString(16).padStart(6, "0")}" quantity="${((low + i * step) / 10).toFixed(1)}"/>`).join("");
-  return `<StyledLayerDescriptor version="1.0.0"><NamedLayer><Name>${name}</Name><UserStyle><FeatureTypeStyle><Rule><RasterSymbolizer><ColorMap>${colors}</ColorMap></RasterSymbolizer></Rule></FeatureTypeStyle></UserStyle></NamedLayer></StyledLayerDescriptor>`;
+/** The file of one square of 1 km, from the kilometers east and north of its southwest corner. */
+export const fileOf = (east, north) => `${FILES}/full10km${Math.floor(east / 10)}${Math.floor((north % 1000) / 10)}/lidar-territorial-full1km${east}${String(north % 1000).padStart(3, "0")}.laz`;
+
+/** The files that a map needs. */
+export function squares(center, half) {
+  const kx = METERS * Math.cos((center[0] * Math.PI) / 180), out = new Set(), steps = Math.ceil((half * 2) / 200);
+  for (let j = 0; j <= steps; j++) for (let i = 0; i <= steps; i++) {
+    const [e, n] = UTM.forward([center[1] + (-half + (i * half * 2) / steps) / kx, center[0] + (-half + (j * half * 2) / steps) / METERS]);
+    out.add(fileOf(Math.floor(e / 1000), Math.floor(n / 1000)));
+  }
+  return [...out].sort();
 }
 
-/** The height that a color stands for, in decimeters: the middle of its step. `EMPTY` where the survey has nothing, and Infinity where the spot is higher than the scale. */
-export function heightOf(red, green, blue, low, step, steps = STEPS) {
-  const k = (red << 16) + (green << 8) + blue;
-  return k < 1 || k > steps + 1 ? EMPTY : k === steps + 1 ? Infinity : low + (k - 1) * step + (step >> 1);
-}
-
-/** Whether a PNG picture came through to its end, at the size that was asked for. A download that was cut off starts like a good one, so the first bytes don't tell. */
-export const wholePicture = (b, w, h) => b.length > 24 && b.readUInt32BE(0) === 0x89504e47 && b.toString("latin1", b.length - 8, b.length - 4) === "IEND" && b.readUInt32BE(16) === w && b.readUInt32BE(20) === h;
-
-/** Heights in decimeters above the sea on a square grid around a center, a spot every meter, row by row from the northwest. The grid is kept on disk. */
-export async function heights(layer, center, half) {
-  const n = half * 2, file = join(cacheDir, `catalonia-${createHash("sha256").update(JSON.stringify([layer, center, half])).digest("hex").slice(0, 20)}.bin`);
-  if (existsSync(file)) { const b = readFileSync(file); return { up: new Int16Array(b.buffer, b.byteOffset, n * n), n, half }; }
-  const { name, low, step } = LAYERS[layer], up = new Int16Array(n * n).fill(EMPTY), kx = METERS * Math.cos((center[0] * Math.PI) / 180), jobs = [];
-  for (let r = 0; r < n; r += TILE) for (let c = 0; c < n; c += TILE) jobs.push([r, c]);
-  const read = async ([r, c]) => {
-    const w = Math.min(TILE, n - c), h = Math.min(TILE, n - r), box = [center[1] + (c - half) / kx, center[0] + (half - r - h) / METERS, center[1] + (c + w - half) / kx, center[0] + (half - r) / METERS];
-    // A hill higher than the scale is asked for again with a scale that starts where the last one ended.
-    for (let from = low, left = true; left && from < 32000; from += STEPS * step) {
-      const body = new URLSearchParams({ SERVICE: "WMS", VERSION: "1.1.1", REQUEST: "GetMap", LAYERS: name, STYLES: "", SRS: "EPSG:4326", BBOX: box.map((v) => v.toFixed(8)).join(","), WIDTH: String(w), HEIGHT: String(h), FORMAT: "image/png", SLD_BODY: scaleOf(name, from, step) }).toString();
-      const { data, info } = await sharp(await getBytes(SERVER, { body, whole: (b) => wholePicture(b, w, h), timeout: 90_000 })).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
-      if (info.width !== w || info.height !== h) throw new Error("Catalonia's laser scan came back in another form.");
-      left = false;
-      for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
-        const i = (y * w + x) * 4, k = (r + y) * n + c + x;
-        if (from !== low && up[k] !== 32767) continue;
-        const v = data[i + 3] < 128 ? EMPTY : heightOf(data[i], data[i + 1], data[i + 2], from, step);
-        if (v === Infinity) left = true;
-        up[k] = v === Infinity ? 32767 : v;
-      }
-    }
+/** Turns the survey's meters into meters east and north of the center. The two grids are hardly curved over 100 m, so only every 100 m is worked out in full. */
+export function placer(url, center) {
+  const [, east, north] = /full1km(\d{3})(\d{3})\.laz$/.exec(url).map(Number), kx = METERS * Math.cos((center[0] * Math.PI) / 180), W = 13, x0 = east * 1000 - 100, y0 = (4000 + north) * 1000 - 100;
+  const knots = Float64Array.from({ length: W * W * 2 }, (_, k) => { const i = k >> 1, [lon, lat] = UTM.inverse([x0 + (i % W) * 100, y0 + Math.floor(i / W) * 100]); return k & 1 ? (lat - center[0]) * METERS : (lon - center[1]) * kx; });
+  const spot = [0, 0];
+  return (x, y) => {
+    const u = (x - x0) / 100, v = (y - y0) / 100, i = Math.max(0, Math.min(W - 2, Math.floor(u))), j = Math.max(0, Math.min(W - 2, Math.floor(v))), p = u - i, q = v - j, a = (j * W + i) * 2;
+    for (const m of [0, 1]) spot[m] = (knots[a + m] * (1 - p) + knots[a + 2 + m] * p) * (1 - q) + (knots[a + W * 2 + m] * (1 - p) + knots[a + W * 2 + 2 + m] * p) * q;
+    return spot;
   };
-  // Three at a time, to be polite.
-  await Promise.all([0, 1, 2].map(async () => { for (let job; (job = jobs.shift()); ) await read(job); }));
+}
+
+/** Heights in decimeters above the sea on a square grid around a center, a spot every meter, row by row from the northwest: the bare `ground`, and the highest `roof`, `plant` and bridge `deck`. `color` holds red, green and blue of each spot of roof. The points are gigabytes, so only the grids are kept on disk. */
+export async function heights(center, half, say = () => {}) {
+  const n = half * 2, cells = n * n, file = join(cacheDir, `catalonia-${createHash("sha256").update(JSON.stringify([center, half])).digest("hex").slice(0, 20)}.bin`);
+  if (existsSync(file)) {
+    const b = readFileSync(file);
+    return { ...Object.fromEntries(GRIDS.map((name, i) => [name, new Int16Array(b.buffer, b.byteOffset + i * cells * 2, cells)])), color: new Uint32Array(b.buffer, b.byteOffset + GRIDS.length * cells * 2, cells), n, half };
+  }
+  const shared = Object.fromEntries([...GRIDS, "top"].map((name) => [name, new Int16Array(new SharedArrayBuffer(cells * 2)).fill(EMPTY)])), color = new Uint32Array(new SharedArrayBuffer(cells * 4));
+  const queue = squares(center, half), all = queue.length;
+  say(`Reading ${all} pieces of Catalonia's laser scan, about 250 MB each. The first time takes most of an hour...`);
+  let read = 0, missing = 0;
+  await Promise.all(Array.from({ length: Math.min(5, all) }, () => new Promise((done, fail) => {
+    const w = new Worker(new URL("./catalonia-worker.mjs", import.meta.url), { workerData: { center, half, ...shared, color } });
+    const next = () => { const url = queue.pop(); if (url) w.postMessage(url); else w.terminate().then(done); };
+    w.on("message", ({ failed, none }) => {
+      if (failed) { queue.length = 0; w.terminate(); return fail(new Error(failed)); }
+      if (none) missing++;
+      if (++read % 5 === 0) say(`Read ${read} of ${all}`);
+      next();
+    });
+    w.on("error", fail);
+    next();
+  })));
+  if (missing === all) throw new Error("Catalonia's laser scan has nothing here");
+  // Copied as a whole: `from` walks a shared grid spot by spot, and runs out of memory on a wide map.
+  const out = { ...Object.fromEntries(GRIDS.map((name) => [name, new Int16Array(shared[name])])), color: new Uint32Array(color), n, half };
+  out.ground = whole(out.ground, new Int16Array(shared.top), n);
   mkdirSync(cacheDir, { recursive: true });
-  writeFileSync(file, Buffer.from(up.buffer));
-  return { up, n, half };
+  writeFileSync(file, Buffer.concat([...GRIDS.map((name) => out[name]), out.color].map((a) => Buffer.from(a.buffer))));
+  return out;
 }
 
-/** The last grids, because the ground, the roofs and the trees are read from the same ones. */
-const kept = new Map();
-const once = (layer, center, half) => { const key = `${layer} ${center} ${half}`; if (!kept.has(key)) kept.set(key, heights(layer, center, half)); return kept.get(key); };
-
-/** The bare ground, for `ground` in a city's file. It has nothing out at sea, where the world's heights stand in. */
-export async function cataloniaGround(box, say = () => {}) {
-  say("Reading bare ground from Catalonia's laser scan...");
-  const { center, half } = around(box);
-  return groundAt(await once("ground", center, half), center);
+/** What one kind of thing measures above the ground, in decimeters. */
+function above(up, ground) {
+  const out = new Int16Array(up.length).fill(EMPTY);
+  for (let k = 0; k < up.length; k++) if (up[k] !== EMPTY && ground[k] !== EMPTY) out[k] = Math.max(0, up[k] - ground[k]);
+  return out;
 }
 
-/** Every roof's gutter, ridge and shape, for `roofs` in a city's file. The scan has no colors, so roofs keep the ones of the city's style. */
-export async function cataloniaRoofs(buildings, box, { center, drawn = [], say = () => {} } = {}) {
-  say("Reading roofs from Catalonia's laser scan...");
-  const { half } = around(box), [ground, top] = await Promise.all([once("ground", center, half), once("top", center, half)]), up = new Int16Array(top.up.length).fill(EMPTY);
-  for (let k = 0; k < up.length; k++) if (top.up[k] !== EMPTY && ground.up[k] !== EMPTY) up[k] = Math.max(0, top.up[k] - ground.up[k]);
-  return lowered(buildings, fitRoofs(buildings, { up, n: top.n, half, center, drawn, say, paint: () => "", whose: "laser scan", newer: true, stepped: true }));
+/** A roof's color, from the sunny half of its spots, so that shade doesn't make it gray. */
+export function roofColor(seen) {
+  const spots = seen.map((v) => [v & 255, (v >> 8) & 255, (v >> 16) & 255]).sort((a, b) => a[0] + a[1] + a[2] - b[0] - b[1] - b[2]), clay = spots.filter(([r, g, b]) => r > g * 1.12 && r > b * 1.18), sunny = clay.length > spots.length * 0.4 ? clay.slice(clay.length >> 1) : spots.slice(spots.length >> 1);
+  return sunny.length ? paintOf([0, 1, 2].map((k) => sunny.reduce((s, q) => s + q[k], 0) / sunny.length)) : "";
 }
 
-/** Trees at the tops of their crowns, for `trees.read` in a city's file. The institute has already told plants from roofs, so no crown is left out for being smooth. */
-export async function cataloniaTrees(box, options) {
-  const { center, half } = around(box);
-  return treesIn(await once("plants", center, half), center, { rough: 0, ...options });
+/** The bare ground, the roofs, the bridges and the trees of one town, for its file in `cities/`. `area` is the center of the map and how far the grid goes from it. Every step asks for a slightly different box, and they all share that grid. */
+export function catalonia({ area }) {
+  const kept = new Map(), around = ([s, w, n, e]) => {
+    const own = { center: [(s + n) / 2, (w + e) / 2], half: Math.ceil(((n - s) * METERS) / 2) + 40 }, off = Math.max(Math.abs(own.center[0] - area.center[0]) * METERS, Math.abs(own.center[1] - area.center[1]) * METERS * Math.cos((area.center[0] * Math.PI) / 180));
+    return own.half - 40 + off <= area.half ? area : own;
+  };
+  const once = (box, say) => { const { center, half } = around(box), key = `${center} ${half}`; if (!kept.has(key)) kept.set(key, heights(center, half, say).then((grid) => ({ ...grid, center }))); return kept.get(key); };
+  const spotOf = ({ center, half }, lat, lon) => [Math.floor((lon - center[1]) * METERS * Math.cos((center[0] * Math.PI) / 180) + half), Math.floor(half - (lat - center[0]) * METERS)];
+  const middle = (up, n, c, r, far, step) => { const seen = []; for (let j = r - far; j <= r + far; j += step) for (let i = c - far; i <= c + far; i += step) if (i >= 0 && j >= 0 && i < n && j < n && up[j * n + i] !== EMPTY) seen.push(up[j * n + i]); return { seen: seen.length, up: seen.sort((a, b) => a - b)[seen.length >> 1] / 10 }; };
+  return {
+    once,
+    async ground(box, say = () => {}) {
+      say("Reading bare ground from Catalonia's laser scan...");
+      const grid = await once(box, say);
+      return (lat, lon, world) => { const { seen, up } = middle(grid.ground, grid.n, ...spotOf(grid, lat, lon), 2, 2); return seen ? up : world < 20 ? null : undefined; };
+    },
+    async roofs(buildings, box, { drawn = [], say = () => {} } = {}) {
+      say("Reading roofs from Catalonia's laser scan...");
+      const { ground, roof, color, n, half, center } = await once(box, say);
+      return lowered(buildings, fitRoofs(buildings, { up: above(roof, ground), n, half, center, drawn, say, paint: (spots) => roofColor(spots.map(([c, r]) => color[r * n + c])), whose: "laser scan", newer: true, stepped: true }));
+    },
+    /** How high raised roads stand, for `bridges` in a city's file, in meters above the sea. Null where the survey saw no bridge. Beside a short bridge it can see the road above or the edge of another one, which `doubt` says. */
+    async decks(box, say = () => {}) {
+      const grid = await once(box, say);
+      return Object.assign((lat, lon) => { const { seen, up } = middle(grid.deck, grid.n, ...spotOf(grid, lat, lon), 2, 1); return seen >= 8 ? up : null; }, { doubt: true, every: true });
+    },
+    /** Trees at the tops of their crowns. The survey marks plants, so roofs and masts need no guessing. */
+    trees: (how) => async (box, say) => { const { ground, plant, n, half, center } = await once(box, say); return treesIn({ up: above(plant, ground), n, half }, center, { rough: 0, ...how }); },
+  };
 }
-
-/** An aerial photo with the ground under every plant taller than 2 m in green shade. The map draws a tree as one round crown, so without it the pale earth of a photo shines through between the crowns of a thick wood. */
-export async function shadeUnderTrees(photo, [w, s, e, n], size) {
-  const body = new URLSearchParams({ SERVICE: "WMS", VERSION: "1.1.1", REQUEST: "GetMap", LAYERS: LAYERS.plants.name, STYLES: "", SRS: "EPSG:4326", BBOX: [w, s, e, n].join(","), WIDTH: String(size), HEIGHT: String(size), FORMAT: "image/png", SLD_BODY: scaleOf(LAYERS.plants.name, 20, 10, 60) }).toString();
-  const { data: plants, info: got } = await sharp(await getBytes(SERVER, { body, whole: (b) => wholePicture(b, size, size), timeout: 90_000 })).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
-  if (got.width !== size || got.height !== size) throw new Error("Catalonia's map of plants came back in another form.");
-  const tall = Buffer.alloc(size * size);
-  for (let i = 0; i < tall.length; i++) if (plants[i * 4 + 3] > 127 && (plants[i * 4] << 16) + (plants[i * 4 + 1] << 8) + plants[i * 4 + 2] > 1) tall[i] = 255;
-  const soft = await sharp(tall, { raw: { width: size, height: size, channels: 1 } }).blur(1.5).extractChannel(0).raw().toBuffer(), { data, info } = await sharp(photo).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
-  for (let i = 0; i < soft.length; i++) for (let c = 0, a = soft[i] / 255; c < 3; c++) data[i * 4 + c] = Math.round(shaded(data[i * 4 + c], c, a));
-  return sharp(data, { raw: { width: info.width, height: info.height, channels: 4 } }).png({ compressionLevel: 1 }).toBuffer();
-}
-/** A color of the photo on its way to the floor of a wood, as far as `a` says. */
-const FLOOR = [62, 74, 46], shaded = (v, c, a) => v + (Math.min(v, v * 0.35 + FLOOR[c] * 0.65) - v) * a;

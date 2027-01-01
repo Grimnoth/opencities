@@ -1,0 +1,233 @@
+{
+  "id": "in/ponnani",
+  "name": "Ponnani",
+  "region": "Kerala",
+  "country": "India",
+  "names": {
+    "zh": {
+      "name": "Ponnani",
+      "region": "喀拉拉邦"
+    },
+    "es": {
+      "name": "Ponnani",
+      "region": "Kerala"
+    },
+    "fr": {
+      "name": "Ponnani",
+      "region": "Kérala"
+    },
+    "ja": {
+      "name": "Ponnani",
+      "region": "ケーララ州"
+    },
+    "de": {
+      "name": "Ponnani",
+      "region": "Kerala"
+    },
+    "pt": {
+      "name": "Ponnani",
+      "region": "Querala"
+    },
+    "it": {
+      "name": "Ponnani",
+      "region": "Kerala"
+    },
+    "ko": {
+      "name": "Ponnani",
+      "region": "케랄라"
+    },
+    "hi": {
+      "name": "पोन्नानी",
+      "region": "केरल"
+    },
+    "pl": {
+      "name": "Ponnani",
+      "region": "Kerala"
+    },
+    "ru": {
+      "name": "Поннани",
+      "region": "Керала"
+    },
+    "he": {
+      "name": "Ponnani",
+      "region": "קרלה"
+    },
+    "fi": {
+      "name": "Ponnani",
+      "region": "Kerala"
+    },
+    "ar": {
+      "name": "بوناني",
+      "region": "كيرلا"
+    },
+    "id": {
+      "name": "Ponnani",
+      "region": "Kerala"
+    },
+    "tr": {
+      "name": "Ponnani",
+      "region": "Kerala"
+    },
+    "vi": {
+      "name": "Ponnani",
+      "region": "Kerala"
+    },
+    "ne": {
+      "name": "Ponnani",
+      "region": "Kerala"
+    },
+    "th": {
+      "name": "Ponnani",
+      "region": "Kerala"
+    }
+  },
+  "kind": "city",
+  "center": [
+    10.824,
+    75.945
+  ],
+  "reach": 6200,
+  "population": 90491,
+  "populationSource": "https://www.census2011.co.in/data/town/803272-ponnani-kerala.html",
+  "qualifies": "Ponnani has about 90,491 people.",
+  "osm": "node/1804884838",
+  "wikidata": "Q2568315",
+  "style": "ponnani",
+  "maintainers": [
+    "rajivjc"
+  ],
+  "photos": null,
+  "photoSpots": {
+    "near": [
+      10.7785,
+      75.918
+    ]
+  },
+  "most": 44200,
+  "counts": {
+    "mapped": 34664,
+    "drawn": 34664,
+    "recorded": 21,
+    "floors": 26,
+    "guessed": 34617,
+    "sections": 62,
+    "bridges": 61,
+    "trees": 60000,
+    "mappedTrees": 0,
+    "joined": 55492,
+    "blocks": 41970,
+    "canopy": 1141376
+  },
+  "relief": 17,
+  "built": "2026-12-29",
+  "added": "2026-12-28",
+  "view": {
+    "at": [
+      10.86345,
+      75.9823
+    ],
+    "facing": 308,
+    "distance": 80,
+    "rise": 0.45
+  },
+  "walk": {
+    "at": [
+      10.86372,
+      75.98216
+    ],
+    "facing": 287
+  },
+  "landmarks": [
+    {
+      "id": "w799031232",
+      "name": "Thirunavaya Navamukunda Temple"
+    },
+    {
+      "id": "w977751445",
+      "name": "Valiya Juma Masjid"
+    },
+    {
+      "id": "w1560107235",
+      "name": "Ponnani Lighthouse"
+    },
+    {
+      "id": "w167057069",
+      "name": "Chamravattom Regulator-cum-Bridge"
+    },
+    {
+      "id": "w386667955",
+      "name": "Biyyam Hanging Bridge"
+    }
+  ],
+  "private": [
+    "w726055618",
+    "w726063671",
+    "w736704288",
+    "w845798121",
+    "w845804258",
+    "w845807382",
+    "w847260713",
+    "w906730428",
+    "w906730430",
+    "w906730431",
+    "w906730432",
+    "w906730433",
+    "w906730434",
+    "w906730435",
+    "w906730436",
+    "w906730437",
+    "w908444275",
+    "w893003939",
+    "w1215936464",
+    "w1215937298",
+    "w1223828247",
+    "w1535245467",
+    "w1015044167",
+    "w1215938139",
+    "w1215937050"
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights along the water"
+    },
+    {
+      "name": "OpenGeoHub, GEDTM30 v1.2, edited by OpenCities",
+      "license": "CC BY 4.0",
+      "url": "https://zenodo.org/records/18887460",
+      "used": "Bare ground, adjusted along the OpenStreetMap shoreline"
+    },
+    {
+      "name": "Overture Maps Foundation, from Microsoft Global ML Building Footprints and Google Open Buildings",
+      "license": "ODbL-1.0 (Microsoft); CC BY 4.0, also offered under ODbL-1.0 (Google)",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Houses that OpenStreetMap doesn't have"
+    },
+    {
+      "name": "Contains modified Copernicus Sentinel data 2025; ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.org/en/data-access",
+      "used": "Where the ground is green and trees stand, and where there is farmland"
+    },
+    {
+      "name": "rajivjc",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/ponnani.mjs",
+      "used": "Shapes of the temple, the mosque, the lighthouse and both bridges"
+    },
+    {
+      "name": "Photographers on Wikimedia Commons, listed in SOURCES.md",
+      "license": "CC BY, CC BY-SA and others, listed for each photo",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/places/in/ponnani/SOURCES.md",
+      "used": "Photos that the temple, the mosque, the lighthouse and both bridges are drawn after"
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+ "id": "w340680101",
+ "name": "Market shed",
+ "by": "dickinsonre",
+ "facts": {},
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/340680101",
+  "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Phnom_Penh%27s_Central_Market_(September_2021).jpg"
+ ],
+ "notes": "The outline is from OpenStreetMap. The height and the dark roof are estimated from an open photo, named in SOURCES.md.",
+ "sections": [
+  {
+   "outline": [
+    [
+     11.5700909,
+     104.9204711
+    ],
+    [
+     11.5700357,
+     104.9204778
+    ],
+    [
+     11.5700699,
+     104.9206991
+    ],
+    [
+     11.5699998,
+     104.9207118
+    ],
+    [
+     11.5700121,
+     104.9207849
+    ],
+    [
+     11.5699414,
+     104.9207978
+    ],
+    [
+     11.56995,
+     104.920869
+    ],
+    [
+     11.5698859,
+     104.9208815
+    ],
+    [
+     11.5699096,
+     104.9210505
+    ],
+    [
+     11.56997,
+     104.9210422
+    ],
+    [
+     11.5699832,
+     104.9211148
+    ],
+    [
+     11.570054,
+     104.9211038
+    ],
+    [
+     11.5700657,
+     104.9211723
+    ],
+    [
+     11.5701342,
+     104.9211585
+    ],
+    [
+     11.5701723,
+     104.9213884
+    ],
+    [
+     11.5702258,
+     104.9213773
+    ]
+   ],
+   "top": 6.5,
+   "wall": "#d9d4c6",
+   "windows": "none",
+   "roofColor": "#4d4f52"
+  }
+ ]
+}

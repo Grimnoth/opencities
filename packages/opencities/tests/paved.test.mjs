@@ -5,7 +5,7 @@ import { streetPaths } from "../src/builder/copenhagen-streets.mjs";
 import { knownBridges } from "../src/builder/bridges.mjs";
 import { project } from "../src/builder/geo.mjs";
 import { betweenWalls, isPaved, leavesStreets, outsideOf, overBridge, pavedPaths, pavingOf, withHoles } from "../src/builder/paved.mjs";
-import { CITIES, pavedWalkIn, pavesWalks } from "../src/builder/records.mjs";
+import { CITIES, pavedWalkIn, pavesWalks, surfacedIn } from "../src/builder/records.mjs";
 import { roadsOf as roadsAgain } from "../src/builder/refresh.mjs";
 import { buildScene } from "../src/builder/scene.mjs";
 import { readStreets } from "../src/builder/streets.mjs";
@@ -52,6 +52,17 @@ test("a paved walking street leaves the streets for cars, and what isn't on the 
   // A city that doesn't ask for it keeps every street.
   assert.equal(pavesWalks(CHICAGO), false);
   assert.deepEqual(streets.filter(pavedWalkIn(CHICAGO)), []);
+});
+
+test("a city's file can name the paving of walking streets where the map gives none", () => {
+  const city = { ...asks, surfaces: { 1: "sett", 2: "sett", 3: "sett", 4: "sett" } }, streets = [way(1, { highway: "pedestrian" }), way(2, { highway: "pedestrian", surface: "paved" }), way(3, { highway: "pedestrian", surface: "asphalt" }), way(4, { highway: "residential" }), way(5, { highway: "pedestrian" })];
+  CITIES.push(city);
+  try {
+    assert.deepEqual(streets.map((w) => surfacedIn(SEA)(w).tags.surface), ["sett", "sett", "asphalt", "sett", undefined]);
+    assert.deepEqual(streets.filter(pavedWalkIn(SEA, [], sea)).map((w) => w.id), [1, 2]);
+  } finally { CITIES.splice(CITIES.indexOf(city), 1); }
+  // Relations have ids of their own, and a city without the list changes nothing.
+  assert.equal(surfacedIn(CHICAGO)(streets[0]), streets[0]);
 });
 
 test("houses on the two sides of a paved walking street stay apart, though it is no street for cars", async () => {
@@ -196,4 +207,10 @@ test("a shop keeps its sign on a walking street or a paved square, though cars d
   assert.deepEqual(faces(shopStreets(cars, { ...none, plazas: [[-40, -60, 80, -60, 80, -1, -40, -1]] })), [0, 1]);
   // The street has no width for them, so an awning 1.1 m deep still fits over it.
   assert.ok(street.edge(4, 1.1) > 0.35);
+});
+
+test("a city's list of map ids paves walks that the map doesn't call paved", () => {
+  const walked = pavedWalkIn([37.4275, -122.1697]), plain = { highway: "pedestrian" };
+  assert.equal(walked({ type: "way", id: 696250800, tags: plain, geometry: [] }), true);
+  assert.equal(walked({ type: "way", id: 1, tags: plain, geometry: [] }), false);
 });

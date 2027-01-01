@@ -1,0 +1,13 @@
+{
+  "id": "w621374790",
+  "name": "Marco Polo Parkview",
+  "by": "gdilla",
+  "facts": {
+    "height": {
+      "value": 101,
+      "source": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Metro_Cebu",
+      "checked": "2026-12-28"
+    }
+  },
+  "notes": "The height is from a list on Wikipedia. OpenStreetMap's floors came to 92 m."
+}

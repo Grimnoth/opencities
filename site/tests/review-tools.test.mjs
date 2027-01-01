@@ -4,8 +4,8 @@ import { chmodSync, cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rm
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
-import { changesOf, privateIn, sharedOf } from "../scripts/findings.mjs";
-import { backToPull, bare, cleanUp, diffCommand, gently, handedOver, newCode, isLive, mainRemote, memoryFor, mergeOf, must, mustGently, onlyHere, pool, readForTrain, REPO, roomFor, stateOf, stillRead, watch } from "../scripts/pull-request.mjs";
+import { changesOf, privateIn, sharedOf, slowsOthers } from "../scripts/findings.mjs";
+import { askMerge, backToPull, bare, cleanUp, diffCommand, failed, gently, handedOver, isLive, mainRemote, memoryFor, mergeOf, must, mustGently, newCode, onlyHere, pool, readForTrain, REPO, roomFor, stateOf, stillRead, tested, watch } from "../scripts/pull-request.mjs";
 import { ownRuns, ranOn } from "../scripts/auto-merge.mjs";
 import { READING } from "../scripts/claude-review.mjs";
 import { mergeOnMain, thank, thanked, thanksOf, wordsFor } from "../scripts/thank.mjs";
@@ -15,6 +15,7 @@ test("only what other cities can feel is shared", () => {
   const own = [c("places/it/rome/scene.json"), c("site/scripts/art/rome.mjs", "A", 0), c("packages/opencities/src/builder/lazio.mjs", "A", 0), c("places/it/rome/style.json", "A", 0), c("DATA-LICENSE.md", "M", 0)];
   const shared = [c("packages/opencities/src/builder/cities/it-rome.mjs", "A", 0), c("packages/opencities/src/builder/cities/it-rome.mjs"), c("packages/opencities/src/builder/records.mjs", "M", 0), c("packages/opencities/src/builder/sections.mjs"), c("packages/opencities/src/engine/styles.ts", "M", 0), c("AGENTS.md", "M", 0), c("package.json"), c("site/src/app/new.tsx", "A", 0), c("site/scripts/art/tools.mjs")];
   assert.deepEqual(sharedOf([...own, ...shared]), shared);
+  assert.deepEqual(slowsOthers([...own, ...shared]), shared.filter(({ file }) => !/it-rome|AGENTS/.test(file)), "a city with a file of its own needs no speed test");
 });
 test("git's two lists become one", () => {
   assert.deepEqual(changesOf("M\0a b.md\0A\0x.bin\0", "3\t1\ta b.md\0-\t-\tx.bin\0"), [{ status: "M", file: "a b.md", added: 3, removed: 1 }, { status: "A", file: "x.bin", added: 0, removed: 0 }]);
@@ -111,6 +112,76 @@ test("the merge on main is found, also when main moved after the review", async 
     await save("later");
     assert.equal(await mergeOf(head, "main", cwd), merge);
   } finally { rmSync(cwd, { recursive: true, force: true }); }
+});
+test("the merge is found when somebody else's push moved it off main's first line", async () => {
+  const cwd = mkdtempSync(join(tmpdir(), "merge-side-")), git = (...a) => must("git", ["-c", "user.name=Test", "-c", "user.email=test@example.com", "-c", "commit.gpgsign=false", ...a], { cwd }), save = async (m) => { await git("commit", "-q", "--allow-empty", "-m", m); return git("rev-parse", "HEAD"); };
+  try {
+    await git("init", "-q", "-b", "main"); await save("start");
+    await git("checkout", "-q", "-b", "work"); const head = await save("their work");
+    await git("checkout", "-q", "-b", "other", "main"); await save("another city");
+    await git("checkout", "-q", "main"); await git("merge", "-q", "--no-ff", "-m", "Merge pull request #31 from ann/work", "work"); const merge = await git("rev-parse", "HEAD");
+    // The other reviewer takes main into their own merge and pushes that, so its first parent is their work and ours is the second.
+    await git("checkout", "-q", "other"); await git("merge", "-q", "--no-ff", "-m", "Bring another city up to date with main", "main");
+    await git("checkout", "-q", "main"); await git("merge", "-q", "--ff-only", "other");
+    await save("Merge pull request #31 from a later commit that only says so");
+    assert.equal(await mergeOf(head, "main", cwd, 31), merge);
+    // Without a title that says so, it is still the merge that the work came into from the side. #3 is not #31.
+    assert.equal(await mergeOf(head, "main", cwd, 3), merge);
+    assert.equal(await mergeOf(head, "main", cwd), merge);
+  } finally { rmSync(cwd, { recursive: true, force: true }); }
+});
+test("of several merges with one title, the one that landed is found", async () => {
+  const cwd = mkdtempSync(join(tmpdir(), "merge-twice-")), git = (...a) => must("git", ["-c", "user.name=Test", "-c", "user.email=test@example.com", "-c", "commit.gpgsign=false", ...a], { cwd }), save = async (m) => { await git("commit", "-q", "--allow-empty", "-m", m); return git("rev-parse", "HEAD"); };
+  const title = "Merge pull request #31: a city", at = () => git("rev-parse", "HEAD");
+  try {
+    await git("init", "-q", "-b", "main"); await save("start");
+    await git("checkout", "-q", "-b", "work"); const head = await save("their work");
+    // Merged on somebody's computer, but main moved twice before the push, so they merged that merge again.
+    await git("checkout", "-q", "-b", "local", "main"); await git("merge", "-q", "--no-ff", "-m", title, "work"); let landed;
+    for (const n of [1, 2]) {
+      await git("checkout", "-q", "main"); await save(`main moves ${n}`);
+      await git("checkout", "-q", "-b", `again-${n}`); await git("merge", "-q", "--no-ff", "-m", title, n === 1 ? "local" : "again-1"); landed = await at();
+    }
+    await git("checkout", "-q", "main"); await git("merge", "-q", "--ff-only", "again-2"); await save("later");
+    assert.equal(await mergeOf(head, "main", cwd, 31), landed);
+    // It was taken back, and the contributor went on from main. The new merge counts for the new commit, and the old one for the old commit.
+    await git("checkout", "-q", "-b", "second"); const next = await save("their fix");
+    await git("checkout", "-q", "main"); await git("merge", "-q", "--no-ff", "-m", title, "second");
+    assert.equal(await mergeOf(next, "main", cwd, 31), await at());
+    assert.equal(await mergeOf(head, "main", cwd, 31), landed);
+    // A merge that only has the title, because main had the work already, doesn't count.
+    await git("checkout", "-q", "-b", "third"); const plain = await save("more work");
+    await git("checkout", "-q", "main"); await git("merge", "-q", "--no-ff", "-m", "Work from several people", "third"); const real = await at();
+    await git("checkout", "-q", "-b", "extra"); await save("something else"); await git("checkout", "-q", "main"); await git("merge", "-q", "--no-ff", "-m", "Merge pull request #32 from ann/work", "extra");
+    assert.equal(await mergeOf(plain, "main", cwd, 32), real);
+  } finally { rmSync(cwd, { recursive: true, force: true }); }
+});
+test("a merge without checks of its own takes those of the next commit on main that was tested", async () => {
+  const cwd = mkdtempSync(join(tmpdir(), "merge-checks-")), git = (...a) => must("git", ["-c", "user.name=Test", "-c", "user.email=test@example.com", "-c", "commit.gpgsign=false", ...a], { cwd }), save = async (m) => { await git("commit", "-q", "--allow-empty", "-m", m); return git("rev-parse", "HEAD"); };
+  try {
+    await git("init", "-q", "-b", "main"); await save("start"); const middle = await save("in the middle of a train"), also = await save("also in the middle"), tip = await save("the train's last"); await save("much later");
+    // A branch that took in main has checks too, but they are about that branch.
+    await git("checkout", "-q", "-b", "side", middle); const side = await save("somebody's branch");
+    await git("checkout", "-q", "main"); await git("merge", "-q", "--no-ff", "-m", "Merge pull request #5 from ann/side", "side");
+    const none = { checks: null, deploy: null, tested: false }, pass = [{ name: "tests", result: "success" }], fail = [{ name: "tests", result: "failure" }];
+    const asked = async (says) => { const seen = [], a = await askMerge(middle, "main", cwd, async (c) => { seen.push(c); return c in says ? says[c] : none; }); return { a, seen }; };
+    let r = await asked({ [middle]: { checks: pass, deploy: "success", tested: true } });
+    assert.equal(r.a.from, undefined); assert.deepEqual(r.a.checks, pass); assert.deepEqual(r.seen, [middle]);
+    r = await asked({ [side]: { checks: fail, deploy: null, tested: true }, [tip]: { checks: pass, deploy: "failure", tested: true } });
+    assert.deepEqual(r.a, { ...none, checks: pass, from: tip }); assert.deepEqual(r.seen, [middle, also, tip]);
+    // Still running is not a pass, a failure is said, and a refusal is asked again.
+    assert.equal((await asked({ [tip]: { ...none, tested: true } })).a.checks, null);
+    assert.deepEqual((await asked({ [tip]: { ...none, checks: fail, tested: true } })).a.checks, fail);
+    assert.equal((await asked({ [tip]: null })).a, null);
+    assert.deepEqual((await asked({})).a, none);
+    // A failure of its own stays, also when a later commit passed and while the rest still runs.
+    const broken = { ...none, failed: true }; r = await asked({ [middle]: broken, [tip]: { checks: pass, deploy: null, tested: true } });
+    assert.deepEqual(r.a, broken); assert.deepEqual(r.seen, [middle]);
+  } finally { rmSync(cwd, { recursive: true, force: true }); }
+  assert.equal(tested(answer(check("tests", "QUEUED"))), true);
+  for (const no of [undefined, answer(), answer(check("compose", "COMPLETED", "SUCCESS"), status("SUCCESS", "tests"))]) assert.equal(tested(no), false);
+  assert.equal(failed(answer(check("build", "COMPLETED", "FAILURE"), check("places", "QUEUED"))), true);
+  assert.equal(failed(answer(check("build", "COMPLETED", "SUCCESS"), check("bundle", "COMPLETED", "SKIPPED"), check("places", "QUEUED"))), false);
 });
 test("thanks find the merge on the main repository's main, also in a fork's copy", async () => {
   const cwd = mkdtempSync(join(tmpdir(), "thank-main-")), git = (...a) => must("git", ["-c", "user.name=Test", "-c", "user.email=test@example.com", "-c", "commit.gpgsign=false", ...a], { cwd }), save = async (m) => { await git("commit", "-q", "--allow-empty", "-m", m); return git("rev-parse", "HEAD"); };
@@ -247,6 +318,9 @@ test("a thank-you says soon until the site has the merge", async () => {
   assert.equal(await posted("live", false, [{ name: "taken-back" }]), undefined);
   for (const words of [await posted("not yet"), await posted("unknown"), await posted("live", true)]) { assert.match(words, /is on its way to the map:[\s\S]*Soon anyone can[\s\S]*as soon as your change is live/); assert.doesNotMatch(words, /is live now|can now/); }
   assert.match(thanksOf({ user: "ann", number: "7", places: [], soon: true }), /on its way to the live site/);
+  const imported = (user) => thanksOf({ user, number: "7", places: [{ slug: "austin", name: "Austin", full: "Austin, Texas", added: false, landmarks: [], works: [{ name: "Frost Tower", building: "w12", maker: "Some-Studio" }] }] });
+  assert.equal(imported("ann"), "Thank you, @ann! You imported 1 building by Some-Studio, who is credited on the map and among our contributors.");
+  assert.match(imported("some-studio"), /certificate for this work/, "its own maker brought it");
 });
 const check = (name, status, conclusion = null) => ({ __typename: "CheckRun", name, status, conclusion }), status = (state, context = "Vercel") => ({ __typename: "StatusContext", context, state });
 const answer = (...nodes) => ({ data: { repository: { object: { statusCheckRollup: { contexts: { nodes } } } } } });
@@ -317,6 +391,43 @@ test("a train is read from the pull request joined with main, never from what a 
     // A branch from before the file for each city must be brought up to date by its contributor first.
     git(root, "checkout", "-q", "--orphan", "old"); git(root, "rm", "-rqf", "."); put(root, "x", "x\n"); git(root, "add", "-A"); git(root, "commit", "-qm", "old");
     assert.match((await readForTrain(root, join(dir, "pr-8"), "8", git(root, "rev-parse", "HEAD"), "main")).why, /one file for each city/);
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
+test("a worktree for a train leaves out the places that the pull request doesn't change, and nothing that it changes", async () => {
+  const dir = mkdtempSync(join(tmpdir(), "light-")), root = join(dir, "root"), tree = join(dir, "pr-7");
+  const git = (cwd, ...a) => { const r = spawnSync("git", ["-c", "user.name=t", "-c", "user.email=t@t", ...a], { cwd, encoding: "utf8" }); assert.equal(r.status, 0, r.stderr); return r.stdout.trim(); };
+  const put = (at, f, text) => { mkdirSync(join(at, f, ".."), { recursive: true }); writeFileSync(join(at, f), text); }, here = (f) => existsSync(join(tree, f));
+  // Names that git would read as rules, not as names.
+  const odd = ["places/us/new/buildings/!w1.json", "places/us/new/buildings/#w[2]*.json", "places/us/new/buildings/w 3 .json", "places/us/new/buildings/w\n4.json", "places/us/new/buildings/w\\5.json", "places/us/new/buildings/\u6771\u4eac.json"];
+  try {
+    mkdirSync(root);
+    git(root, "init", "-q", "-b", "main");
+    for (const id of ["us/old", "us/gone", "us/other"]) { put(root, `places/${id}/place.json`, "{}\n"); put(root, `places/${id}/scene.json`, "big\n"); put(root, `places/${id}/facts.json`, "{}\n"); }
+    put(root, "packages/opencities/src/builder/cities/a.mjs", "a\n"); git(root, "add", "-A"); git(root, "commit", "-qm", "main");
+    git(root, "checkout", "-qb", "pr"); put(root, "places/us/old/facts.json", '{"w1":"new"}\n'); rmSync(join(root, "places/us/gone/facts.json")); for (const f of ["places/us/new/scene.json", ...odd]) put(root, f, "new\n");
+    git(root, "add", "-A"); git(root, "commit", "-qm", "changes"); const sha = git(root, "rev-parse", "HEAD"); git(root, "checkout", "-q", "main");
+    const read = await readForTrain(root, tree, "7", sha, "main");
+    assert.equal(read.why, undefined);
+    for (const f of ["packages/opencities/src/builder/cities/a.mjs", "places/us/old/facts.json", "places/us/other/place.json", "places/us/new/scene.json", ...odd]) assert.ok(here(f), f);
+    for (const f of ["places/us/old/scene.json", "places/us/other/scene.json", "places/us/gone/facts.json"]) assert.ok(!here(f), f);
+    // It is as strict as a whole one: the same files as a git tree, and nothing of anybody else's.
+    assert.equal(git(tree, "status", "--porcelain"), ""); assert.equal(git(tree, "rev-parse", "HEAD^{tree}"), read.tree);
+    assert.equal(await stillRead(root, tree, { sha, ...read }), null);
+    put(tree, "places/us/other/scene.json", "mine\n");
+    assert.match(await stillRead(root, tree, { sha, ...read }), /isn't what was read/);
+    git(tree, "checkout", "-q", "--", "."); git(tree, "sparse-checkout", "reapply");
+    // A newer commit brings in what it changes, also in a worktree that is there already.
+    git(root, "checkout", "-q", "pr"); put(root, "places/us/other/scene.json", "newer\n"); git(root, "commit", "-qam", "more"); const next = git(root, "rev-parse", "HEAD"); git(root, "checkout", "-q", "main");
+    assert.equal((await readForTrain(root, tree, "7", next, "main")).why, undefined);
+    assert.equal(readFileSync(join(tree, "places/us/other/scene.json"), "utf8"), "newer\n");
+    assert.ok(!here("places/us/old/scene.json"));
+    // An ordinary review runs the checks, so it gets everything.
+    git(root, "branch", "-f", "review-7", next);
+    assert.equal(await backToPull(root, tree, "7", next, "main"), null);
+    assert.ok(here("places/us/old/scene.json")); assert.equal(git(tree, "symbolic-ref", "HEAD"), "refs/heads/review-7"); assert.equal(git(tree, "status", "--porcelain"), "");
+    // The main folder keeps all of its files.
+    assert.ok(existsSync(join(root, "places/us/old/scene.json"))); assert.equal(git(root, "status", "--porcelain"), "");
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });
 
@@ -446,7 +557,7 @@ function gitHub(repo, pulls, posted, reading, state) {
   // What the rules of the trains ask: everything passed, and nobody marked it yet.
   const list = (...nodes) => ({ totalCount: nodes.length, nodes }), claude = { context: "claude-review", state: "SUCCESS", description: "Claude passed it", createdAt: at, creator: { login: "github-actions" } }, link = `https://github.com/${repo}/pull/31#review-1`, bot = { login: "github-actions[bot]", id: 41898282 };
   const checks = ["places", "tests", "build"].map((name) => ({ name, conclusion: "SUCCESS", checkSuite: { app: { slug: "github-actions" }, workflowRun: { event: "pull_request", workflow: { resourcePath: `/${repo}/actions/workflows/check.yml` } } } }));
-  const whole = { ...full(31), title: "A change", state, isDraft: false, mergeable: "MERGEABLE", author: { login: "ann" }, labels: list(), assignees: list(), comments: list(...comments), reviews: list(), files: list({ path: "site/new.mjs", changeType: "ADDED" }), commits: { nodes: [{ commit: { oid: pulls[31], status: { context: marks[0] ? { ...marks[0], state: marks[0].state.toUpperCase() } : null, claude }, statusCheckRollup: { contexts: list(...checks, claude) } } }] } };
+  const whole = { ...full(31), title: "A change", state, isDraft: false, mergeable: "MERGEABLE", author: { login: "ann" }, labels: list(), released: list(), assignees: list(), comments: list(...comments), reviews: list(), files: list({ path: "site/new.mjs", changeType: "ADDED" }), commits: { nodes: [{ commit: { oid: pulls[31], status: { context: marks[0] ? { ...marks[0], state: marks[0].state.toUpperCase() } : null, claude }, statusCheckRollup: { contexts: list(...checks, claude) } } }] } };
   if (path.includes("/statuses?")) return say([...marks, { context: "claude-review", state: "success", target_url: link, creator: bot, created_at: at }, { context: "claude-review", state: "pending", description: reading, target_url: link, creator: bot, created_at: at }]);
   if (path === "graphql") return say({ data: { repository: { pullRequest: whole, pullRequests: { totalCount: 1, pageInfo: { hasNextPage: false, endCursor: null }, nodes: [full(31)] } } } });
   process.exit(1);

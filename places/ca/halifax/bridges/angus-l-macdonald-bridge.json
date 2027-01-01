@@ -1,0 +1,24 @@
+{
+  "id": "angus-l-macdonald-bridge",
+  "name": "Angus L. Macdonald Bridge",
+  "by": "gdilla",
+  "type": "suspension",
+  "facts": {
+    "height": { "value": 102.9, "source": "https://halifaxharbourbridges.ca/about/macdonaldhistory", "checked": "2026-12-28" }
+  },
+  "deck": 54.7,
+  "width": 11.2,
+  "lowest": 2,
+  "color": "#7f978a",
+  "towerColor": "#7f978a",
+  "legs": 2,
+  "legThickness": 1.4,
+  "crossbars": [98.5, 78, 47],
+  "towers": [
+    { "at": [44.661180, -63.586945], "top": 100 },
+    { "at": [44.664532, -63.583914], "top": 100 }
+  ],
+  "ends": [[44.659958, -63.588035], [44.665743, -63.582822]],
+  "shapeSources": ["https://open.canada.ca/data/en/dataset/0fe65119-e96e-4a57-8bfe-9d9245fba06b", "https://halifaxharbourbridges.ca/about/macdonaldhistory"],
+  "notes": "Halifax Harbour Bridges gives the towers 102.9 m, without saying from where that counts. The laser scan in the national height mosaic has their tops 100 m above the water, so they are drawn at that height. The places of the towers, the road's height and the width between the cables are read from the same scan. The spans that hang from the cables follow the published 762.1 m. The published height of the road in the middle is 54 m, and the scan has 54.7 m. Crossbars, leg sizes and color are estimated, and no photo was compared."
+}

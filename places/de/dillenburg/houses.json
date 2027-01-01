@@ -1,0 +1,6 @@
+{
+  "about": "The old town below the castle hill, with timber-framed houses. Roofs and heights are measured. Some timbers are hidden under plaster, and which ones isn't recorded, so the pattern is typical.",
+  "rules": [
+    {"style": "half-timbered", "height": [4, 18], "size": [25, 350], "share": 0.75, "walls": ["#f3efe6", "#f5f2ea", "#efe8d8", "#ece3cf"], "roofs": ["#4b4f54", "#54585c", "#44484d", "#5d5f60"], "area": [[50.7411, 8.2885], [50.7402, 8.2905], [50.7386, 8.2905], [50.7372, 8.2903], [50.7372, 8.2888], [50.7384, 8.2878], [50.739, 8.2869]], "source": "https://www.dillenburg.de/wp-content/uploads/2026/07/2024-08-10-Gestaltungsfibel-Dillenburg.pdf", "checked": "2026-12-30"}
+  ]
+}

@@ -29,3 +29,4 @@
 - The front stairs of the cathedral are plain and their steps are estimated.
 - Nobody has drawn the postboxes of this country yet, so there are none. Dutch isn't a language of the site, and `stations.mjs` has no signs for the Brussels metro.
 - Photos of 4,096 pixels made the place 12.4 MB, over the limit of 10 MB, so they have 2,048.
+- **Make it lighter after every build:** `npm run plainer -- places/be/brussels`. With its tracks and trains it took 241 of the 250 MB allowed for shapes. The command straightens steps of up to 0.5 m in the outlines of plain buildings away from the center.

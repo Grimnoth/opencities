@@ -1,0 +1,33 @@
+Simulated pedestrians in OpenCities
+
+The Rocketbox figures and recorded walks were adapted from Jetpack City's
+src/assets/folk. The poses, pedestrian behaviors and companions are adapted
+from src/scene/poses.ts, people.ts, walkers.ts, animals.ts and wear.ts.
+OpenCities uses simplified meshes and precomputed poses, not a live crowd feed.
+
+Jetpack City behavior: https://github.com/dannomayernotabot/jetpack-city/tree/b0eb1f97a2008b0d39672a3f0fdc9518da6f2669
+Pack inputs, including the seated poses: https://github.com/dannomayernotabot/jetpack-city/tree/3084e8ae9341d8e2f818301ee6f0c75b3ceb19d1
+Microsoft Rocketbox: https://github.com/microsoft/Microsoft-Rocketbox
+
+MIT License
+
+Copyright (c) 2026 dannomayernotabot
+Copyright (c) 2020 Microsoft
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

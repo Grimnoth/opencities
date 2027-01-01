@@ -1,0 +1,19 @@
+{"source":"OpenStreetMap contributors","license":"ODbL","read":"2026-12-30","style":"generic",
+"names":[
+["Bhansar Road"],
+["Main Road"],
+["rana gau jane bato"],
+["ring road"],
+["Bhim Datta Panta Highway"],
+["Rajpur Road"]
+],
+"nodes":[
+1459841897,
+5164785055,
+7076413755
+],
+"corners":[
+[28.704561,80.565700,0,44.8,1,106],
+[28.740695,80.560990,2,178.4,3,89.7],
+[28.740771,80.566578,4,163.3,5,89.4]
+]}

@@ -1,0 +1,155 @@
+{
+  "w432362783": {
+    "name": "Nepal Bank Ltd.",
+    "use": "bank"
+  },
+  "w432362909": {
+    "name": "Yeti Development Bank",
+    "use": "bank"
+  },
+  "w432363544": {
+    "name": "Multi Complex"
+  },
+  "w432363996": {
+    "name": "Agriculture Development Bank",
+    "use": "bank"
+  },
+  "w432368023": {
+    "name": "District Technical Office, Rukum",
+    "use": "government"
+  },
+  "w432368740": {
+    "name": "District Post Office, Rukum",
+    "use": "post_office"
+  },
+  "w432369282": {
+    "name": "Chandigard Cafe",
+    "use": "restaurant"
+  },
+  "w432369364": {
+    "name": "Bajeko Sekuwa",
+    "use": "restaurant"
+  },
+  "w432369557": {
+    "name": "Khadka Hotel",
+    "use": "restaurant"
+  },
+  "w432370011": {
+    "name": "Municipality, Musikot",
+    "use": "government"
+  },
+  "w432370121": {
+    "name": "Kali Temple",
+    "use": "place_of_worship"
+  },
+  "w432370268": {
+    "name": "Hotel Asian",
+    "use": "hotel"
+  },
+  "w432370326": {
+    "name": "Everest Hotel",
+    "use": "hotel"
+  },
+  "w432370606": {
+    "name": "Bhutani Hotel",
+    "use": "hotel"
+  },
+  "w432370935": {
+    "name": "Everest Computer",
+    "use": "educational_institution"
+  },
+  "w432373483": {
+    "name": "Nepal Electrical Authority, rukum",
+    "use": "government"
+  },
+  "w432981152": {
+    "name": "worda no. 1 office",
+    "use": "house"
+  },
+  "w432984788": {
+    "name": "Kumari Bank Ltd.",
+    "use": "bank"
+  },
+  "w432985140": {
+    "name": "Global IME Bank Limited",
+    "use": "bank"
+  },
+  "w432985722": {
+    "name": "ekant hotel and khaja ghar",
+    "use": "house"
+  },
+  "w432988478": {
+    "name": "Everest Bank Limited",
+    "use": "bank"
+  },
+  "w452936586": {
+    "name": "Baphikot Gaunpalika Office",
+    "use": "government",
+    "website": "https://banphikotmun.gov.np/"
+  },
+  "w455989548": {
+    "name": "Mahendra secondary school",
+    "use": "institutional"
+  },
+  "w455989549": {
+    "name": "Mahendra secondary school",
+    "use": "institutional"
+  },
+  "w455989616": {
+    "name": "Mahendra secondary school",
+    "use": "institutional"
+  },
+  "w455989680": {
+    "name": "Mahendra secondary school",
+    "use": "institutional"
+  },
+  "w456190991": {
+    "name": "Education Development and Coordination Unit, Rukum",
+    "use": "office"
+  },
+  "w456352534": {
+    "name": "temporary police post"
+  },
+  "w456355583": {
+    "name": "temporary traffic office"
+  },
+  "w456422495": {
+    "name": "worda no 6 office"
+  },
+  "w456548086": {
+    "name": "kalimaty school"
+  },
+  "w722673755": {
+    "name": "Rukum Everest Boarding School ,Sally Rukum",
+    "use": "school"
+  },
+  "w732667810": {
+    "name": "Salle Police Post",
+    "use": "police"
+  },
+  "w763083165": {
+    "name": "Pani Gatta"
+  },
+  "w904008222": {
+    "name": "musikot municipality temporary office"
+  },
+  "w904014642": {
+    "name": "6 no health post"
+  },
+  "w907670101": {
+    "name": "Sisne Bus counter",
+    "height": 16
+  },
+  "w907671150": {
+    "name": "Samikshya Chaumin Factary",
+    "height": 17.6,
+    "use": "factory"
+  },
+  "w922357800": {
+    "name": "Rapti Samaj Hospital"
+  },
+  "w922436429": {
+    "name": "Bijay shori s.School",
+    "use": "school"
+  }
+}

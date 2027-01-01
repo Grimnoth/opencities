@@ -1,0 +1,180 @@
+{
+  "id": "ru/omsk",
+  "name": "Omsk",
+  "region": "Omsk Oblast",
+  "country": "Russia",
+  "names": {
+    "zh": {
+      "name": "鄂木斯克",
+      "region": "鄂木斯克州"
+    },
+    "es": {
+      "name": "Omsk",
+      "region": "Óblast de Omsk"
+    },
+    "fr": {
+      "name": "Omsk",
+      "region": "Oblast d'Omsk"
+    },
+    "ja": {
+      "name": "オムスク",
+      "region": "オムスク州"
+    },
+    "de": {
+      "name": "Omsk",
+      "region": "Oblast Omsk"
+    },
+    "pt": {
+      "name": "Omsk"
+    },
+    "it": {
+      "name": "Omsk"
+    },
+    "ko": {
+      "name": "옴스크"
+    },
+    "pl": {
+      "name": "Omsk",
+      "region": "Obwód omski"
+    },
+    "ru": {
+      "name": "Омск",
+      "region": "Омская область"
+    },
+    "he": {
+      "name": "אומסק",
+      "region": "מחוז אומסק"
+    },
+    "fi": {
+      "name": "Omsk"
+    },
+    "ar": {
+      "name": "أومسك",
+      "region": "أوبلاست أومسك"
+    },
+    "id": {
+      "name": "Omsk"
+    },
+    "tr": {
+      "name": "Omsk"
+    },
+    "vi": {
+      "name": "Omsk"
+    },
+    "th": {
+      "name": "ออมสค์"
+    }
+  },
+  "kind": "city",
+  "center": [
+    54.986,
+    73.37
+  ],
+  "reach": 5500,
+  "population": 1139897,
+  "populationSource": "https://www.openstreetmap.org/relation/1558108",
+  "qualifies": "Omsk has about 1,139,897 people.",
+  "osm": "relation/1558108",
+  "wikidata": "Q898",
+  "within": null,
+  "alone": {
+    "source": "https://www.openstreetmap.org/relation/1558108",
+    "checked": "2026-12-31"
+  },
+  "style": "omsk",
+  "maintainers": [
+    "dickinsonre"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 51988,
+    "drawn": 26000,
+    "recorded": 43,
+    "floors": 6186,
+    "guessed": 19771,
+    "sections": 3553,
+    "bridges": 129,
+    "trees": 47160,
+    "mappedTrees": 3241,
+    "joined": 25988,
+    "blocks": 19504
+  },
+  "relief": 57,
+  "built": "2026-12-31",
+  "added": "2026-12-31",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "dickinsonre",
+      "license": "CC0-1.0",
+      "url": "https://github.com/dickinsonre/opencities",
+      "used": "Shape of Assumption Cathedral"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "w58369390",
+      "name": "Assumption Cathedral",
+      "wikidata": "Q2437225",
+      "names": {
+        "es": "Catedral de Asunción",
+        "fr": "Cathédrale de la Dormition d'Omsk",
+        "pl": "Sobór Zaśnięcia Matki Bożej w Omsku",
+        "ru": "Успенский собор"
+      }
+    },
+    {
+      "id": "w52735075",
+      "name": "Omsk Drama Theatre",
+      "wikidata": "Q4334714",
+      "names": {
+        "ru": "Омский академический театр драмы"
+      }
+    },
+    {
+      "id": "w86483392",
+      "name": "Fire Tower"
+    },
+    {
+      "id": "w52735094",
+      "name": "Vrubel Museum",
+      "wikidata": "Q19844167",
+      "names": {
+        "de": "Wrubel-Kunstmuseum Omsk",
+        "ru": "Омский областной музей изобразительных искусств имени М. А. Врубеля"
+      }
+    },
+    {
+      "id": "w134110542",
+      "name": "Tobolsk Gate"
+    }
+  ],
+  "view": {
+    "at": [
+      54.98975,
+      73.36675
+    ],
+    "facing": 20,
+    "distance": 190,
+    "rise": 0.2
+  },
+  "walk": {
+    "at": [
+      54.98965,
+      73.3666
+    ],
+    "facing": 25,
+    "rise": 0.12
+  }
+}

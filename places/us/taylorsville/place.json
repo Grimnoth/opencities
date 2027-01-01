@@ -1,0 +1,867 @@
+{
+  "id": "us/taylorsville",
+  "name": "Taylorsville",
+  "region": "Utah",
+  "country": "United States",
+  "names": {
+    "zh": {
+      "name": "Taylorsville",
+      "region": "犹他州"
+    },
+    "es": {
+      "name": "Taylorsville",
+      "region": "Utah"
+    },
+    "fr": {
+      "name": "Taylorsville",
+      "region": "Utah"
+    },
+    "ja": {
+      "name": "Taylorsville",
+      "region": "ユタ州"
+    },
+    "de": {
+      "name": "Taylorsville",
+      "region": "Utah"
+    },
+    "pt": {
+      "name": "Taylorsville",
+      "region": "Utah"
+    },
+    "it": {
+      "name": "Taylorsville",
+      "region": "Utah"
+    },
+    "ko": {
+      "name": "Taylorsville",
+      "region": "유타"
+    },
+    "hi": {
+      "name": "Taylorsville",
+      "region": "यूटा"
+    },
+    "pl": {
+      "name": "Taylorsville",
+      "region": "Utah"
+    },
+    "ru": {
+      "name": "Тэйлорсвилл",
+      "region": "Юта"
+    },
+    "he": {
+      "name": "Taylorsville",
+      "region": "יוטה"
+    },
+    "fi": {
+      "name": "Taylorsville",
+      "region": "Utah"
+    },
+    "ar": {
+      "name": "Taylorsville",
+      "region": "يوتا"
+    },
+    "id": {
+      "name": "Taylorsville",
+      "region": "Utah"
+    },
+    "tr": {
+      "name": "Taylorsville",
+      "region": "Utah"
+    },
+    "vi": {
+      "name": "Taylorsville",
+      "region": "Utah"
+    },
+    "ne": {
+      "name": "Taylorsville",
+      "region": "Utah"
+    },
+    "th": {
+      "name": "Taylorsville",
+      "region": "Utah"
+    }
+  },
+  "kind": "city",
+  "center": [
+    40.668,
+    -111.945
+  ],
+  "reach": 4500,
+  "population": 58048,
+  "populationSource": "https://www.openstreetmap.org/relation/198766",
+  "qualifies": "Taylorsville has about 58,048 people.",
+  "osm": "relation/198766",
+  "wikidata": "Q52475",
+  "style": "taylorsville",
+  "maintainers": [
+    "tbrecheisen"
+  ],
+  "photos": [
+    900,
+    2070,
+    4725
+  ],
+  "photoSpots": {
+    "near": [
+      40.6695,
+      -111.9487
+    ],
+    "mid": [
+      40.6695,
+      -111.9487
+    ]
+  },
+  "most": 44200,
+  "counts": {
+    "mapped": 55310,
+    "drawn": 44200,
+    "recorded": 1,
+    "floors": 200,
+    "guessed": 43999,
+    "sections": 75893,
+    "bridges": 194,
+    "trees": 87816,
+    "mappedTrees": 10726,
+    "joined": 11110,
+    "blocks": 8862,
+    "canopy": 17663,
+    "measured": 50015,
+    "notMeasured": 3042
+  },
+  "relief": 114,
+  "built": "2026-12-31",
+  "added": "2026-12-31",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "USDA NAIP through USGS",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+      "used": "Aerial photos, and where trees stand in parks"
+    },
+    {
+      "name": "US Geological Survey 3DEP",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "used": "Building heights, ground heights and trees from the 2013 laser scan. The temple and its grounds, the Student Center and the Heritage Center from the 2023 scan"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/taylorsville-temple.mjs",
+      "used": "Shape of Taylorsville Utah Temple"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/taylorsville-temple-parking.mjs",
+      "used": "Shape of Taylorsville Utah Temple parking"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/taylorsville-temple-name-stone.mjs",
+      "used": "Shape of Taylorsville Utah Temple name stone"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/taylorsville-temple-grounds.mjs",
+      "used": "Shape of Taylorsville Utah Temple grounds"
+    },
+    {
+      "name": "Noto Serif",
+      "license": "OFL-1.1",
+      "url": "https://github.com/notofonts/latin-greek-cyrillic",
+      "used": "Letters on the name stone of the temple"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/taylorsville-campus.mjs",
+      "used": "Shape of Salt Lake Community College campus"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/taylorsville-heritage.mjs",
+      "used": "Shape of Taylorsville-Bennion Heritage Center"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/taylorsville-arena.mjs",
+      "used": "Shape of Maverik Center"
+    },
+    {
+      "name": "Photographers on Wikimedia Commons",
+      "license": "CC BY-SA 4.0, listed for the photo",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/places/us/taylorsville/SOURCES.md",
+      "used": "Photo that the arena's colors and glass front follow"
+    }
+  ],
+  "measured": "2026-12-31",
+  "heights": "Measured by the 2013 laser scan where possible, otherwise from OpenStreetMap or estimated",
+  "pits": [
+    {
+      "name": "Taylorsville Utah Temple, garage ramp",
+      "edge": [
+        [
+          40.6669323,
+          -111.955836
+        ],
+        [
+          40.6670078,
+          -111.955836
+        ],
+        [
+          40.6670931,
+          -111.955836
+        ],
+        [
+          40.6671839,
+          -111.955836
+        ],
+        [
+          40.6672557,
+          -111.9558064
+        ],
+        [
+          40.6672845,
+          -111.9557685
+        ],
+        [
+          40.6673078,
+          -111.9556927
+        ],
+        [
+          40.6673096,
+          -111.9555719
+        ],
+        [
+          40.6673105,
+          -111.9554677
+        ],
+        [
+          40.667245,
+          -111.9554677
+        ],
+        [
+          40.6672441,
+          -111.9555719
+        ],
+        [
+          40.6672234,
+          -111.9555719
+        ],
+        [
+          40.6672234,
+          -111.9556927
+        ],
+        [
+          40.667209,
+          -111.9557164
+        ],
+        [
+          40.6671839,
+          -111.9557295
+        ],
+        [
+          40.6670931,
+          -111.9557295
+        ],
+        [
+          40.6670078,
+          -111.9557295
+        ],
+        [
+          40.6669323,
+          -111.9557295
+        ]
+      ],
+      "floor": [
+        [
+          [
+            40.6669323,
+            -111.955836,
+            1306.66
+          ],
+          [
+            40.6670078,
+            -111.955836,
+            1306.19
+          ],
+          [
+            40.6670078,
+            -111.9557295,
+            1306.19
+          ],
+          [
+            40.6669323,
+            -111.9557295,
+            1306.66
+          ]
+        ],
+        [
+          [
+            40.6670078,
+            -111.955836,
+            1306.19
+          ],
+          [
+            40.6670931,
+            -111.955836,
+            1305.32
+          ],
+          [
+            40.6670931,
+            -111.9557295,
+            1305.32
+          ],
+          [
+            40.6670078,
+            -111.9557295,
+            1306.19
+          ]
+        ],
+        [
+          [
+            40.6670931,
+            -111.955836,
+            1305.32
+          ],
+          [
+            40.6671839,
+            -111.955836,
+            1304.42
+          ],
+          [
+            40.6671839,
+            -111.9557295,
+            1304.42
+          ],
+          [
+            40.6670931,
+            -111.9557295,
+            1305.32
+          ]
+        ],
+        [
+          [
+            40.6671839,
+            -111.955836,
+            1304.42
+          ],
+          [
+            40.6672557,
+            -111.9558064,
+            1304.03
+          ],
+          [
+            40.667209,
+            -111.9557164,
+            1304.03
+          ],
+          [
+            40.6671839,
+            -111.9557295,
+            1304.42
+          ]
+        ],
+        [
+          [
+            40.6672557,
+            -111.9558064,
+            1304.03
+          ],
+          [
+            40.6672845,
+            -111.9557685,
+            1303.96
+          ],
+          [
+            40.667209,
+            -111.9557164,
+            1304.03
+          ]
+        ],
+        [
+          [
+            40.6672845,
+            -111.9557685,
+            1303.96
+          ],
+          [
+            40.6673078,
+            -111.9556927,
+            1303.6
+          ],
+          [
+            40.6672234,
+            -111.9556927,
+            1303.6
+          ],
+          [
+            40.667209,
+            -111.9557164,
+            1304.03
+          ]
+        ],
+        [
+          [
+            40.6673078,
+            -111.9556927,
+            1303.6
+          ],
+          [
+            40.6673096,
+            -111.9555719,
+            1302.67
+          ],
+          [
+            40.6672234,
+            -111.9555719,
+            1302.67
+          ],
+          [
+            40.6672234,
+            -111.9556927,
+            1303.6
+          ]
+        ],
+        [
+          [
+            40.6673096,
+            -111.9555719,
+            1302.67
+          ],
+          [
+            40.6673105,
+            -111.9554677,
+            1301.97
+          ],
+          [
+            40.667245,
+            -111.9554677,
+            1301.97
+          ],
+          [
+            40.6672441,
+            -111.9555719,
+            1302.67
+          ]
+        ]
+      ]
+    },
+    {
+      "name": "Taylorsville Utah Temple, west stairwell",
+      "edge": [
+        [
+          40.6665335,
+          -111.9546766
+        ],
+        [
+          40.6665335,
+          -111.9546032
+        ],
+        [
+          40.6665865,
+          -111.9546032
+        ],
+        [
+          40.6665865,
+          -111.9546766
+        ]
+      ],
+      "floor": [
+        [
+          [
+            40.6665865,
+            -111.9546304,
+            1307.02
+          ],
+          [
+            40.6665865,
+            -111.9546032,
+            1307.02
+          ],
+          [
+            40.6665506,
+            -111.9546032,
+            1304.27
+          ],
+          [
+            40.6665506,
+            -111.9546304,
+            1304.27
+          ]
+        ],
+        [
+          [
+            40.6665335,
+            -111.9546577,
+            1304.27
+          ],
+          [
+            40.6665335,
+            -111.9546032,
+            1304.27
+          ],
+          [
+            40.6665506,
+            -111.9546032,
+            1304.27
+          ],
+          [
+            40.6665506,
+            -111.9546577,
+            1304.27
+          ]
+        ],
+        [
+          [
+            40.6665506,
+            -111.9546577,
+            1304.27
+          ],
+          [
+            40.6665506,
+            -111.9546304,
+            1304.27
+          ],
+          [
+            40.6665865,
+            -111.9546304,
+            1302.27
+          ],
+          [
+            40.6665865,
+            -111.9546577,
+            1302.27
+          ]
+        ],
+        [
+          [
+            40.6665335,
+            -111.9546766,
+            1300.92
+          ],
+          [
+            40.6665335,
+            -111.9546577,
+            1300.92
+          ],
+          [
+            40.6665865,
+            -111.9546577,
+            1300.92
+          ],
+          [
+            40.6665865,
+            -111.9546766,
+            1300.92
+          ]
+        ]
+      ]
+    },
+    {
+      "name": "Taylorsville Utah Temple, stairwell in the parking",
+      "edge": [
+        [
+          40.6662236,
+          -111.955463
+        ],
+        [
+          40.6662236,
+          -111.9554168
+        ],
+        [
+          40.6662721,
+          -111.9554168
+        ],
+        [
+          40.6662721,
+          -111.955463
+        ]
+      ],
+      "floor": [
+        [
+          [
+            40.6662721,
+            -111.9554381,
+            1306.47
+          ],
+          [
+            40.6662721,
+            -111.9554168,
+            1306.47
+          ],
+          [
+            40.6662352,
+            -111.9554168,
+            1304.27
+          ],
+          [
+            40.6662352,
+            -111.9554381,
+            1304.27
+          ]
+        ],
+        [
+          [
+            40.6662236,
+            -111.955463,
+            1304.27
+          ],
+          [
+            40.6662236,
+            -111.9554168,
+            1304.27
+          ],
+          [
+            40.6662352,
+            -111.9554168,
+            1304.27
+          ],
+          [
+            40.6662352,
+            -111.955463,
+            1304.27
+          ]
+        ],
+        [
+          [
+            40.6662352,
+            -111.955463,
+            1304.27
+          ],
+          [
+            40.6662352,
+            -111.9554381,
+            1304.27
+          ],
+          [
+            40.6662721,
+            -111.9554381,
+            1302.42
+          ],
+          [
+            40.6662721,
+            -111.955463,
+            1302.42
+          ]
+        ]
+      ]
+    },
+    {
+      "name": "Taylorsville Utah Temple, sunken yard",
+      "edge": [
+        [
+          40.6665955,
+          -111.9540217
+        ],
+        [
+          40.6665955,
+          -111.9539317
+        ],
+        [
+          40.6665586,
+          -111.9539364
+        ],
+        [
+          40.6665182,
+          -111.9539494
+        ],
+        [
+          40.666476,
+          -111.9539731
+        ],
+        [
+          40.6664374,
+          -111.9540051
+        ],
+        [
+          40.6663987,
+          -111.9540466
+        ],
+        [
+          40.6663646,
+          -111.9540702
+        ],
+        [
+          40.6663646,
+          -111.9541389
+        ],
+        [
+          40.6664392,
+          -111.9541389
+        ],
+        [
+          40.6664392,
+          -111.9540217
+        ]
+      ],
+      "floor": [
+        [
+          [
+            40.6665955,
+            -111.9540217,
+            1303.46
+          ],
+          [
+            40.6665955,
+            -111.9539317,
+            1303.46
+          ],
+          [
+            40.6665586,
+            -111.9539364,
+            1303.46
+          ],
+          [
+            40.6665182,
+            -111.9539494,
+            1303.46
+          ],
+          [
+            40.666476,
+            -111.9539731,
+            1303.46
+          ],
+          [
+            40.6664374,
+            -111.9540051,
+            1303.46
+          ],
+          [
+            40.6664392,
+            -111.9540217,
+            1303.46
+          ]
+        ],
+        [
+          [
+            40.6664392,
+            -111.9540217,
+            1302.17
+          ],
+          [
+            40.6664374,
+            -111.9540051,
+            1302.17
+          ],
+          [
+            40.6663987,
+            -111.9540466,
+            1302.17
+          ],
+          [
+            40.6663646,
+            -111.9540702,
+            1302.17
+          ],
+          [
+            40.6663646,
+            -111.9541389,
+            1302.17
+          ],
+          [
+            40.6664392,
+            -111.9541389,
+            1302.17
+          ]
+        ]
+      ]
+    }
+  ],
+  "view": {
+    "at": [
+      40.6714,
+      -111.945
+    ],
+    "facing": 238,
+    "distance": 300,
+    "rise": 0.26
+  },
+  "walk": {
+    "at": [
+      40.67155,
+      -111.94455
+    ],
+    "facing": 88,
+    "rise": -0.06
+  },
+  "private": [
+    "w709691003",
+    "w864850058",
+    "w1049968612",
+    "n13275229056",
+    "n6587926292",
+    "n9664756237"
+  ],
+  "landmarks": [
+    {
+      "id": "w38621130",
+      "name": "Salt Lake Community College",
+      "facing": 238,
+      "wikidata": "Q7405883",
+      "also": [
+        "w38621075",
+        "w38621386",
+        "w38621417",
+        "w38621448",
+        "w38621329"
+      ],
+      "names": {
+        "zh": "鹽湖社區學院",
+        "fr": "Salt Lake Community College",
+        "ja": "ソルトレイク・コミュニティカレッジ"
+      }
+    },
+    {
+      "id": "w1217873875",
+      "name": "Taylorsville Utah Temple",
+      "facing": 85,
+      "wikidata": "Q112316868",
+      "names": {
+        "es": "Templo de Taylorsville"
+      }
+    },
+    {
+      "id": "w986897418",
+      "name": "Taylorsville-Bennion Heritage Center",
+      "facing": 12
+    },
+    {
+      "id": "w33615892",
+      "name": "Maverik Center",
+      "facing": 325,
+      "wikidata": "Q1911946",
+      "names": {
+        "fr": "Maverik Center",
+        "ja": "マーベリック・センター",
+        "de": "Maverik Center",
+        "ko": "매버릭 센터",
+        "ru": "Маверик-центр",
+        "fi": "Maverik Center",
+        "id": "Pusat Maverik"
+      }
+    },
+    {
+      "id": "w1119752915",
+      "name": "Mid-Valley Performing Arts Center",
+      "facing": 250
+    }
+  ]
+}

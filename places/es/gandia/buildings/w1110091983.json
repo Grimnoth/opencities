@@ -1,0 +1,48 @@
+{
+ "id": "w1110091983",
+ "name": "Tinglado Nº 14",
+ "by": "gdilla",
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/1110091983",
+  "https://www.laval.fr/fileadmin/Galeries_photos_et_videos/Associations___Jumelages/Gandia_pura_historia.pdf"
+ ],
+ "notes": "A plain shed. The city's brochure describes vaulted sheds in a row with the clock tower in the middle. Three flat strips stand in for the vault, and every shed gets the same shape. Heights are estimated, and it was not compared with photos.",
+ "sections": [
+  {
+   "outline": [
+    [38.9941372,-0.1561088],
+    [38.9941536,-0.1560636],
+    [38.9939914,-0.1559671],
+    [38.9939748,-0.1560166]
+   ],
+   "top": 7,
+   "roof": "slope",
+   "roofHeight": 2,
+   "slopeToward": 245,
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [38.9941536,-0.1560636],
+    [38.9941771,-0.1559984],
+    [38.9940136,-0.1559011],
+    [38.9939914,-0.1559671]
+   ],
+   "top": 7,
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [38.9941771,-0.1559984],
+    [38.9941948,-0.1559495],
+    [38.9940301,-0.1558519],
+    [38.9940136,-0.1559011]
+   ],
+   "top": 7,
+   "roof": "slope",
+   "roofHeight": 2,
+   "slopeToward": 65,
+   "windows": "none"
+  }
+ ]
+}

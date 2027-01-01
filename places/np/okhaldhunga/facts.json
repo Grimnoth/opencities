@@ -1,0 +1,26 @@
+{
+  "w346101724": {
+    "name": "Siddhicharan Municipal Office",
+    "use": "government",
+    "website": "https://www.siddhicharanmun.gov.np/"
+  },
+  "w463013617": {
+    "name": "Okhaldhunga Community Hospital",
+    "use": "hospital"
+  },
+  "w1015231024": {
+    "name": "Shree Jalpa Secondary School",
+    "use": "school"
+  },
+  "w1188762939": {
+    "name": "Jalpa Motorcycle Workshop"
+  },
+  "w343372350": {
+    "name": "Okhaldhunga Campus",
+    "use": "college"
+  },
+  "w1188762506": {
+    "name": "Survey Office Okhaldhunga",
+    "use": "government"
+  }
+}

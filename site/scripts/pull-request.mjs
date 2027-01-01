@@ -1,6 +1,6 @@
 // What `npm run ready` and `npm run review` share: running checks side by side, a site to look at, and pictures of the landmarks.
 import { execFile, spawn } from "node:child_process";
-import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { createServer } from "node:net";
 import { totalmem } from "node:os";
 import { join } from "node:path";
@@ -167,10 +167,22 @@ export async function newCode(cwd, reviewed, main) {
 /** The same, for one that has to work. */
 export const mustGently = async (cwd, what, ...a) => { const r = await gently(cwd, what, ...a); if (!r.ok) throw new Error(`git ${what} stopped in ${cwd}, maybe so as not to overwrite a file that git ignores. Move it, then run this again.\n${r.out}`); return r.said; };
 
-/** The commit on main that brought in `head`. When main moved after a review, GitHub can name the merge of main into the branch instead, which never deploys. */
-export async function mergeOf(head, main, cwd) {
-  const list = async (...a) => (await must("git", ["rev-list", ...a, main, `^${head}`], { cwd })).split("\n").filter(Boolean), after = new Set(await list("--ancestry-path"));
-  return (await list("--first-parent")).findLast((c) => after.has(c)) ?? null;
+/** The commit on main that brought in `head`, or null. When main moved after a review, GitHub can name the merge of main into the branch instead, which never deploys.
+ *  Main's first line doesn't say it: when somebody else joined main into their own work and pushed that, this merge is on a side line, and a later one on the first line brought in other people's cities too.
+ *  So with `number` it looks for the merge that says so, anywhere on main. Without one, it is the oldest merge that `head` came into from the side. */
+export async function mergeOf(head, main, cwd, number) {
+  const within = async (a, b) => { const { code, out } = await run("git", ["merge-base", "--is-ancestor", a, b], { cwd }); if (code !== 0 && code !== 1) throw new Error(`git can't compare ${a} and ${b}\n${out}`); return code === 0; };
+  /** Whether `m` brought in `c`, which its first parent didn't have. */
+  const brought = async (m, c) => !(await within(c, m.parents[0])) && within(c, m.sha);
+  const merges = (await must("git", ["log", "--merges", "--topo-order", "--reverse", "--ancestry-path", "--format=%H%x09%P%x09%s", main, `^${head}`], { cwd })).split("\n").filter(Boolean)
+    .map((l) => { const [sha, parents, ...title] = l.split("\t"); return { sha, parents: parents.split(" "), title: title.join("\t") }; });
+  const said = number ? merges.filter((m) => new RegExp(`^Merge pull request #${number}(?: from |: )`).test(m.title)) : [];
+  let found;
+  // A title alone isn't enough: the merge has to bring `head` in too. Somebody can merge on their own computer, and then merge that merge into a newer main. The last of them is the one that landed.
+  for (const m of said) if (await brought(m, found ?? head)) found = m.sha;
+  if (found) return found;
+  for (const m of merges) if (await brought(m, head)) return m.sha;
+  return null;
 }
 
 /** The remote that is the main repository, because "origin" is a fork for many people. Both its addresses have to name it, so nothing is ever pushed anywhere else. */
@@ -192,7 +204,17 @@ export async function onlyHere(cwd, tips, kept) {
   }
   return own;
 }
+/** Whether `tree` holds only a part of the project. */
+const isLight = async (tree) => (await run("git", ["config", "--bool", "core.sparseCheckout"], { cwd: tree })).said === "true";
+/** Leaves the places out of `tree`, which are over 4 GB, except each `place.json` and what differs between `main` and `head`. None of a pull request's code runs for a train, so nothing there needs the rest, and git still has it.
+ *  A `*` stands for everything unusual in a name, so no name can be read as a rule. It can only bring in more. */
+async function light(tree, main, head) {
+  const changed = (await must("git", ["diff", "--no-renames", "--name-only", "-z", main, head, "--", "places"], { cwd: tree })).split("\0").filter(Boolean);
+  const rules = ["/*", "!/places/*/*/*", "/places/*/*/place.json", ...changed.map((f) => `/${f.replace(/[^\w./-]+/g, "*")}`)];
+  await must("git", ["sparse-checkout", "set", "--no-cone", "--stdin"], { cwd: tree, input: `${rules.join("\n")}\n` });
+}
 /** The files a person reads for a train in `tree`: pull request `number`'s own commit `sha` joined with `base` by git alone, never a review's branch or what anybody added here.
+ *  A new worktree holds only the places' files that the pull request changes, see `light`. One from an ordinary review stays whole.
  *  Refuses a worktree with changes, or with commits that are neither the pull request's nor main's. Gives `{ main, tree, head }`, the files as a git tree, or `why` not. */
 export async function readForTrain(root, tree, number, sha, base) {
   const at = { cwd: tree }, branch = `refs/heads/review-${number}`, other = `A train is read from the pull request itself. Remove ${tree}, or push what it has to the pull request's branch, then run this again.`;
@@ -205,8 +227,18 @@ export async function readForTrain(root, tree, number, sha, base) {
   const joined = await run("git", ["merge-tree", "--write-tree", base, sha], { cwd: root }), main = await must("git", ["rev-parse", base], { cwd: root });
   if (!joined.ok) return { why: `#${number} doesn't join main cleanly. The contributor brings in the newest main first, and pushes.` };
   const files = joined.said.split("\n")[0], head = await must("git", ["-c", "user.name=OpenCities review", "-c", "user.email=review@opencities.dev", "commit-tree", files, "-p", main, "-p", sha, "-m", `#${number} joined with main, as read for a train`], { cwd: root });
-  if (!existsSync(tree)) { if (!(await run("git", ["rev-parse", "-q", "--verify", branch], { cwd: root })).ok) await must("git", ["branch", `review-${number}`, sha], { cwd: root }); await must("git", [...NO_HOOKS, "worktree", "add", "-q", "--detach", tree, head], { cwd: root }); }
-  else if (!(await gently(tree, "checkout", "-q", "--detach", head)).ok) return { why: `Git wouldn't put what is read in ${tree} without overwriting files that it ignores. ${other}` };
+  if (!existsSync(tree)) {
+    if (!(await run("git", ["rev-parse", "-q", "--verify", branch], { cwd: root })).ok) await must("git", ["branch", `review-${number}`, sha], { cwd: root });
+    await must("git", [...NO_HOOKS, "worktree", "add", "-q", "--detach", "--no-checkout", tree, head], { cwd: root });
+    // A copy that was only half made would look like somebody's changes the next time.
+    try { await light(tree, main, head); await must("git", [...NO_HOOKS, "checkout", "-q", "--detach", head], at); }
+    catch (e) { await run("git", ["worktree", "remove", "--force", tree], { cwd: root }); throw e; }
+  } else {
+    if (await isLight(tree)) await light(tree, main, head);
+    if (!(await gently(tree, "checkout", "-q", "--detach", head)).ok) return { why: `Git wouldn't put what is read in ${tree} without overwriting files that it ignores. ${other}` };
+  }
+  const gone = (await must("git", ["diff", "--no-renames", "--name-only", "--diff-filter=d", "-z", main, head], at)).split("\0").filter((f) => f && !lstatSync(join(tree, f), { throwIfNoEntry: false }));
+  if (gone.length) return { why: `${tree} lacks ${gone[0]}, which the pull request changes. ${other}` };
   return { main, tree: files, head };
 }
 /** Puts a review's worktree `tree` that a train review left without a branch back on `review-NUMBER` at the pull request's commit `sha`, so that an ordinary review and finish go on there.
@@ -218,6 +250,11 @@ export async function backToPull(root, tree, number, sha, base) {
   if (await must("git", ["status", "--porcelain"], at)) return why;
   const mine = await run("git", ["rev-parse", "-q", "--verify", `refs/heads/review-${number}`], { cwd: root }), own = await onlyHere(root, [await must("git", ["rev-parse", "HEAD"], at), ...(mine.ok ? [mine.said] : [])], [sha, base]).catch(() => null);
   if (own === null || own.length) return why;
+  // An ordinary review runs the checks, which need every place.
+  if (await isLight(tree)) {
+    const all = await run("git", ["sparse-checkout", "disable"], at);
+    if (!all.ok || await must("git", ["status", "--porcelain"], at)) return `Git couldn't bring the rest of the project into ${tree}. Is the disk full? Remove that worktree, then run this again.\n${all.out}`;
+  }
   return (await gently(tree, "checkout", "-q", "-B", `review-${number}`, sha)).ok ? null : `Git wouldn't put ${tree} back on review-${number} without overwriting files that it ignores. Remove that worktree, then run this again.`;
 }
 /** Why what `read` says a person read for a train isn't commit `read.sha` joined with `read.main` by git, or isn't what `tree` holds now, or null. */
@@ -265,10 +302,27 @@ export function stateOf(answer) {
     deploy: said.find((s) => s === "failure" || s === "error") ?? (said.length && said.every((s) => s === "success") ? "success" : null),
   };
 }
+/** Whether the project's own checks ran on that commit, or still do. Other jobs run there too, such as the one for trains. */
+export const tested = (answer) => (answer?.data?.repository?.object?.statusCheckRollup?.contexts?.nodes ?? []).some((n) => n.__typename === "CheckRun" && n.name === "tests");
+/** Whether a check on that commit failed, also while others still run. */
+export const failed = (answer) => (answer?.data?.repository?.object?.statusCheckRollup?.contexts?.nodes ?? []).some((n) => n.__typename === "CheckRun" && n.status === "COMPLETED" && !/^(success|skipped|neutral)$/i.test(n.conclusion ?? ""));
 /** Asks GitHub once. Null means that it refused, or couldn't be reached. */
 export async function askGitHub(commit, cwd) {
   const [owner, name] = REPO.split("/"), r = await run("gh", ["api", "graphql", "-f", `query=${QUESTION}`, "-f", `owner=${owner}`, "-f", `name=${name}`, "-f", `sha=${commit}`], { cwd });
-  try { return r.ok ? stateOf(JSON.parse(r.said)) : null; } catch { return null; }
+  try { const a = JSON.parse(r.said); return r.ok ? { ...stateOf(a), tested: tested(a), failed: failed(a) } : null; } catch { return null; }
+}
+/** Asks about a merge on main. GitHub only checks the newest commit of a push, so a merge in the middle of a train, or on somebody's side line, never gets checks of its own. Then the first later commit on main that was tested speaks for it, because it has the merge in it, and `from` names it. A failure of the merge's own always counts.
+ * @returns {Promise<{ checks: { name: string, result: string }[] | null, deploy: string | null, tested: boolean, failed: boolean, from?: string } | null>} */
+export async function askMerge(merge, main, cwd, ask = askGitHub) {
+  const own = await ask(merge, cwd);
+  if (!own || own.tested || own.failed) return own;
+  const list = async (...a) => (await must("git", ["rev-list", ...a, main, `^${merge}`], { cwd })).split("\n").filter(Boolean), after = new Set(await list("--ancestry-path"));
+  for (const c of (await list("--first-parent")).filter((c) => after.has(c)).reverse().slice(0, 10)) {
+    const a = await ask(c, cwd);
+    if (!a) return null;
+    if (a.tested) return { ...own, checks: a.checks, from: c };
+  }
+  return own;
 }
 /** Looks every 30 seconds until the checks and the deploy are over, or the time is up. After a refusal it waits a minute, because asking again at once only makes it worse. */
 export function watch(ask, { minutes = 8, sleep = wait, now = Date.now, say = console.log } = {}) {

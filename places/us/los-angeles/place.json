@@ -92,7 +92,7 @@
   "qualifies": "Los Angeles has about 4,030,904 people.",
   "osm": "relation/207359",
   "wikidata": "Q65",
-  "style": "city",
+  "style": "los-angeles",
   "maintainers": [
     "zhou-boxuan"
   ],
@@ -112,23 +112,31 @@
     ]
   },
   "most": 44200,
+  "ownHouses": [{ "at": [34.035, -118.315], "reach": 1200 }],
   "counts": {
     "mapped": 207413,
-    "drawn": 44200,
+    "drawn": 50241,
     "recorded": 40443,
     "floors": 603,
     "guessed": 3154,
     "sections": 12903,
     "bridges": 2921,
-    "trees": 63699,
-    "mappedTrees": 3699,
+    "trees": 64085,
+    "mappedTrees": 3682,
     "canopy": 82870,
     "measured": 42728,
-    "notMeasured": 1493
+    "notMeasured": 1493,
+    "joined": 150144,
+    "blocks": 30710,
+    "ownHouses": 6041
   },
   "relief": 313,
   "built": "2026-12-26",
   "added": "2026-12-26",
+  "famousTrees": [
+    {"species": "Washingtonia robusta", "streets": ["North Highland Avenue", "South Highland Avenue"], "between": [[34.0837, -118.3386], [34.0622, -118.3386]], "rows": "middle", "apart": 10, "tall": 24, "source": "https://hphae1.wildapricot.org/Highland-Median", "checked": "2026-12-30"},
+    {"species": "Phoenix canariensis", "streets": ["North Windsor Boulevard", "South Windsor Boulevard"], "rows": true, "apart": 14, "tall": 14, "source": "https://losangelesexplorersguild.com/2022/03/02/palm-trees-of-los-angeles/", "checked": "2026-12-30"}
+  ],
   "sources": [
     {
       "name": "OpenStreetMap contributors",

@@ -92,7 +92,7 @@
   "qualifies": "Salt Lake City has about 200,133 people.",
   "osm": "relation/198770",
   "wikidata": "Q23337",
-  "style": "city",
+  "style": "rockies",
   "maintainers": [
     "zhou-boxuan"
   ],
@@ -109,11 +109,13 @@
     "guessed": 24710,
     "sections": 2638,
     "bridges": 675,
-    "trees": 75076,
-    "mappedTrees": 25983,
+    "trees": 74919,
+    "mappedTrees": 25891,
     "canopy": 49093,
     "measured": 24641,
-    "notMeasured": 1360
+    "notMeasured": 1360,
+    "joined": 49245,
+    "blocks": 32446
   },
   "relief": 675,
   "built": "2026-12-26",

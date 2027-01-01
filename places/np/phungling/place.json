@@ -1,0 +1,103 @@
+{
+  "id": "np/phungling",
+  "name": "Phungling",
+  "region": "Koshi Province",
+  "country": "Nepal",
+  "kind": "city",
+  "center": [
+    27.3587,
+    87.67273
+  ],
+  "reach": 6000,
+  "population": 28449,
+  "populationSource": "https://www.citypopulation.de/en/nepal/mun/admin/01__taplejung/",
+  "qualifies": "Phungling has about 28,449 people.",
+  "osm": "relation/10419782",
+  "wikidata": "Q7684703",
+  "style": "city",
+  "maintainers": [
+    "meravi"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 11769,
+    "drawn": 11769,
+    "recorded": 0,
+    "floors": 2,
+    "guessed": 11767,
+    "sections": 0,
+    "bridges": 1,
+    "trees": 44404,
+    "mappedTrees": 2
+  },
+  "relief": 1879,
+  "built": "2026-12-31",
+  "added": "2026-12-31",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "view": {
+    "at": [
+      27.3587,
+      87.67273
+    ],
+    "facing": 35,
+    "distance": 600,
+    "rise": 0.35
+  },
+  "landmarks": [
+    {
+      "id": "w498904658",
+      "name": "Phungling Municipality Office"
+    },
+    {
+      "id": "w513978056",
+      "name": "Taplejung District Hospital",
+      "shape": [
+        {
+          "ends": [
+            [
+              27.35934,
+              87.6743
+            ],
+            [
+              27.35948,
+              87.6743
+            ]
+          ],
+          "width": 20,
+          "low": 1256,
+          "high": 1268
+        }
+      ]
+    },
+    {
+      "id": "w1307926278",
+      "name": "Land Revenue Office Taplejung"
+    },
+    {
+      "id": "w1096078286",
+      "name": "Survey Office Taplejung"
+    },
+    {
+      "id": "w499270638",
+      "name": "Hotel Pathibhara"
+    }
+  ],
+  "private": [
+    "w498922816",
+    "w498922817",
+    "w498922818"
+  ]
+}

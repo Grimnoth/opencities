@@ -52,14 +52,14 @@ function posts({ near, far, put, stop }, line, from, to, u) {
   }
 }
 const blocks = [
-  { id: "water-street-1", building: "w136258924", right: [7, abbott - 5.5], left: [6, abbott - 7.5] },
-  { id: "water-street-2", building: "w136570544", right: [abbott + 5.5, cambie - 5.5], left: [abbott + 7.5, cambie - 9] },
-  { id: "water-street-3", building: "w183489019", right: [cambie + 5.5, line.long - 3], left: [cambie + 8, line.long - 14] },
+  { id: "water-street-1", right: [7, abbott - 5.5], left: [6, abbott - 7.5] },
+  { id: "water-street-2", right: [abbott + 5.5, cambie - 5.5], left: [abbott + 7.5, cambie - 9] },
+  { id: "water-street-3", right: [cambie + 5.5, line.long - 3], left: [cambie + 8, line.long - 14] },
 ];
 // The bricks in front of the Byrnes Block, where the statue of Gassy Jack stood until 2022.
 const corner = [[1061.6, 50], [1080.6, 35], [1077.4, 23.4], [1059.9, 29.2], [1060.4, 45], [1059, 49.6]], middle = [1071.5, 50.5];
 for (const [k, b] of blocks.entries()) await place.model({
-  at: line.at((b.right[0] + b.right[1]) / 2, 0), id: b.id, name: "Water Street", building: b.building,
+  at: line.at((b.right[0] + b.right[1]) / 2, 0), id: b.id, name: "Water Street", building: "w1314274896",
   notes: `Part ${k + 1} of 3 of Water Street's brick sidewalks, with their circles, curb stones, posts and chains${k ? "" : ", and the brick of Maple Tree Square"}. The look is from openly licensed photos. The size of the bricks and circles and the distances between them and between the posts are estimated${k ? "" : ", and so are the patches of red and slate in the square"}. Left out: the lamps with their globes, benches, and the asphalt patches.`,
 }, (to) => {
   const look = { up: UP, across: 3, edge: "stone #928e86", plain: "stone #8f5a50" };
@@ -72,9 +72,9 @@ for (const [k, b] of blocks.entries()) await place.model({
   const [x, y] = middle;
   fill(to, Array.from({ length: 48 }, (_, i) => [x + R * Math.cos((i * Math.PI) / 24), y + R * Math.sin((i * Math.PI) / 24)]), [], circle, along([[x - R, y + R], [x + R, y + R]]), { up: ROAD, plain: "stone #7c5650" });
 });
-for (const b of blocks) for (const [[from, to], side] of [[b.right, 1], [b.left, -1]]) for (const u of [2, 3.6]) place.hold(line, from + 1.8, to - 1.8, side * (CURB + u), 1.8, UP - 0.01);
+for (const b of blocks) for (const [[from, to], side] of [[b.right, 1], [b.left, -1]]) place.tread(line, ...[CURB, CURB + WIDE].map((u) => side * u).sort((p, q) => p - q), () => [[from, to]], UP);
 const down = along([[1069.6, 52], [1068.7, 21]]);
-for (let u = -12; u <= 12; u += 2.4) for (const [a, b] of inside(corner, [], down, u)) if (b - a > 2.5) place.hold(down, a + 0.8, b - 0.8, u, 1.8, UP - 0.01);
+place.tread(down, -12, 12, (u) => inside(corner, [], down, u), UP);
 // The round brick in the middle of the square: strips from edge to edge, side by side.
 for (let y = -9.6; y <= 9.6; y += 2.4) { const reach = Math.sqrt(R * R - y * y), across = along([[middle[0] - reach, middle[1] + y], [middle[0] + reach, middle[1] + y]]); place.hold(across, 1, across.long - 1, 0, 1.8, ROAD); }
 place.finish("Brick sidewalks, posts and chains of Water Street, and the brick of Maple Tree Square");

@@ -1,0 +1,12 @@
+{
+  "about": "Painted wood in gray, sage, blue, brown and cream, with red brick, pale terracotta and gray-green glass downtown, under gray and brown shingles, among dark firs. Typical and not measured.",
+  "walls": ["#b7b8b0", "#d9d2c3", "#8f9c8b", "#8f5a48", "#93a2aa", "#a68c74"],
+  "roofs": ["#9d978a", "#c0bbae", "#dcd7ca"],
+  "ground": "#9f9c8e",
+  "road": "#64666a",
+  "green": "#57793f",
+  "tiles": ["#6d6b62", "#807d72", "#979386", "#69635b"],
+  "wild": "#4f6b44",
+  "close": 1280,
+  "glass": 0.8
+}

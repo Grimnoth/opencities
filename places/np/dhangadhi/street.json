@@ -1,0 +1,1046 @@
+{
+  "source": "OpenStreetMap contributors",
+  "license": "ODbL",
+  "read": "2026-12-30",
+  "timeZone": "Asia/Kathmandu",
+  "raised": {},
+  "buried": [],
+  "shops": [
+    {
+      "id": "n10126736582",
+      "name": "Prabhu Bank",
+      "kind": "bank",
+      "at": [
+        28.70473,
+        80.56516
+      ]
+    },
+    {
+      "id": "n10126736583",
+      "name": "NMB Bank",
+      "kind": "bank",
+      "at": [
+        28.70471,
+        80.56516
+      ],
+      "hours": "summer 10-5 winter 10-4"
+    },
+    {
+      "id": "n11031943451",
+      "name": "OM GL Fancy",
+      "kind": "supermarket",
+      "at": [
+        28.7035,
+        80.5649
+      ],
+      "address": "Bhansar Road",
+      "hours": "Mo-Su 07:00-22:00"
+    },
+    {
+      "id": "n2406134866",
+      "name": "Agricultural Development Bank",
+      "kind": "bank",
+      "at": [
+        28.70473,
+        80.58015
+      ],
+      "address": "Main road",
+      "hours": "10:00-17:00"
+    },
+    {
+      "id": "n2406134867",
+      "name": "Bells Cafe",
+      "kind": "restaurant",
+      "at": [
+        28.70453,
+        80.57848
+      ]
+    },
+    {
+      "id": "n2406134869",
+      "name": "Mahalakshmi Bikash Bank",
+      "kind": "bank",
+      "at": [
+        28.70433,
+        80.57797
+      ],
+      "address": "Main road",
+      "hours": "Su-Fr 10:00-16:00"
+    },
+    {
+      "id": "n3120404785",
+      "name": "Kanchan Development Bank",
+      "kind": "bank",
+      "at": [
+        28.70467,
+        80.57999
+      ],
+      "address": "Main road",
+      "hours": "10:00-17:00"
+    },
+    {
+      "id": "n3120404786",
+      "name": "Kumari Bank Ltd",
+      "kind": "bank",
+      "at": [
+        28.70469,
+        80.57502
+      ]
+    },
+    {
+      "id": "n3121911973",
+      "name": "Globle IME Bank",
+      "kind": "bank",
+      "at": [
+        28.70427,
+        80.56666
+      ]
+    },
+    {
+      "id": "n3121911975",
+      "name": "Joshi Medical Hall",
+      "kind": "pharmacy",
+      "at": [
+        28.70497,
+        80.585
+      ]
+    },
+    {
+      "id": "n3121911976",
+      "name": "Laxmi Bank Ltd",
+      "kind": "bank",
+      "at": [
+        28.70464,
+        80.56744
+      ]
+    },
+    {
+      "id": "n3121911977",
+      "name": "Mega Bank Ltd",
+      "kind": "bank",
+      "at": [
+        28.70426,
+        80.56837
+      ]
+    },
+    {
+      "id": "n3131843979",
+      "name": "Everest bank",
+      "kind": "bank",
+      "at": [
+        28.70436,
+        80.57168
+      ],
+      "address": "Main Road",
+      "hours": "Su-Fr 10:00-17:00"
+    },
+    {
+      "id": "n3131843980",
+      "name": "Nabil bank",
+      "kind": "bank",
+      "at": [
+        28.70463,
+        80.57172
+      ]
+    },
+    {
+      "id": "n3131843982",
+      "name": "SBI bank",
+      "kind": "bank",
+      "at": [
+        28.70432,
+        80.57657
+      ],
+      "address": "Main road",
+      "hours": "Su-Fr 10:00-16:00"
+    },
+    {
+      "id": "n3152041947",
+      "name": "NIC Asia",
+      "kind": "bank",
+      "at": [
+        28.70344,
+        80.58685
+      ]
+    },
+    {
+      "id": "n3152041948",
+      "name": "Nepal Bank Ltd.",
+      "kind": "bank",
+      "at": [
+        28.70467,
+        80.58125
+      ]
+    },
+    {
+      "id": "n4099011059",
+      "name": "Delight Cafe",
+      "kind": "cafe",
+      "at": [
+        28.70466,
+        80.57555
+      ]
+    },
+    {
+      "id": "n4099011062",
+      "name": "Krishi Bikas Bank",
+      "kind": "bank",
+      "at": [
+        28.70452,
+        80.5762
+      ]
+    },
+    {
+      "id": "n4099011064",
+      "name": "Sunrise Bank",
+      "kind": "bank",
+      "at": [
+        28.70438,
+        80.57594
+      ],
+      "address": "Main road",
+      "hours": "Su-Fr 10:00-16:00"
+    },
+    {
+      "id": "n4230764618",
+      "name": "Ugratara",
+      "kind": "electronics",
+      "at": [
+        28.70439,
+        80.57541
+      ]
+    },
+    {
+      "id": "n4250264811",
+      "name": "Akriti cosmetics",
+      "kind": "beauty",
+      "at": [
+        28.7007,
+        80.59305
+      ],
+      "address": "Main Road"
+    },
+    {
+      "id": "n5180303908",
+      "name": "Himalayan Bank",
+      "kind": "bank",
+      "at": [
+        28.70445,
+        80.57617
+      ],
+      "address": "Main road",
+      "hours": "Su-Fr 10:00-16:00"
+    },
+    {
+      "id": "n8230470075",
+      "name": "Sajha Bikash Bank",
+      "kind": "bank",
+      "at": [
+        28.70403,
+        80.57671
+      ],
+      "address": "Main road",
+      "hours": "Su-Fr 10:00-16:00"
+    },
+    {
+      "id": "n8460552565",
+      "name": "Hamro Krishi Sahakari",
+      "kind": "bank",
+      "at": [
+        28.7415,
+        80.57912
+      ],
+      "hours": "10:00-17:00"
+    },
+    {
+      "id": "n8463781446",
+      "name": "Navajeevan Sahakari Sastha",
+      "kind": "bank",
+      "at": [
+        28.74046,
+        80.56632
+      ],
+      "hours": "10:00-17:00"
+    },
+    {
+      "id": "n8463781464",
+      "name": "National microfinance",
+      "kind": "bank",
+      "at": [
+        28.73946,
+        80.56725
+      ],
+      "hours": "10:00-17:00"
+    },
+    {
+      "id": "n9530827223",
+      "name": "Jay Kishan Krishak Sahakari Sanstha Limited",
+      "kind": "bank",
+      "at": [
+        28.74526,
+        80.5399
+      ]
+    },
+    {
+      "id": "n9799160204",
+      "name": "RBB",
+      "kind": "bank",
+      "at": [
+        28.70696,
+        80.56748
+      ]
+    },
+    {
+      "id": "n9799160205",
+      "name": "Sanima",
+      "kind": "bank",
+      "at": [
+        28.70613,
+        80.56742
+      ]
+    },
+    {
+      "id": "n9799160206",
+      "name": "Prabhu",
+      "kind": "bank",
+      "at": [
+        28.70599,
+        80.56761
+      ]
+    },
+    {
+      "id": "n9799160207",
+      "name": "Global",
+      "kind": "bank",
+      "at": [
+        28.70595,
+        80.56723
+      ]
+    },
+    {
+      "id": "n9799160208",
+      "name": "NABIL",
+      "kind": "bank",
+      "at": [
+        28.7053,
+        80.57538
+      ]
+    },
+    {
+      "id": "n9799160210",
+      "name": "Civil bank",
+      "kind": "bank",
+      "at": [
+        28.70498,
+        80.56663
+      ],
+      "address": "Godawari Road"
+    },
+    {
+      "id": "n9799160211",
+      "name": "NBL",
+      "kind": "bank",
+      "at": [
+        28.70477,
+        80.58125
+      ]
+    },
+    {
+      "id": "n9799160212",
+      "name": "Citizen",
+      "kind": "bank",
+      "at": [
+        28.70466,
+        80.57224
+      ]
+    },
+    {
+      "id": "n9799160213",
+      "name": "MBL",
+      "kind": "bank",
+      "at": [
+        28.70463,
+        80.57097
+      ]
+    },
+    {
+      "id": "n9799160214",
+      "name": "NMB",
+      "kind": "bank",
+      "at": [
+        28.7046,
+        80.58002
+      ]
+    },
+    {
+      "id": "n9799160215",
+      "name": "NBBL",
+      "kind": "bank",
+      "at": [
+        28.70462,
+        80.56827
+      ]
+    },
+    {
+      "id": "n9799181118",
+      "name": "NCC",
+      "kind": "bank",
+      "at": [
+        28.70452,
+        80.56963
+      ]
+    },
+    {
+      "id": "n9799181119",
+      "name": "Mega",
+      "kind": "bank",
+      "at": [
+        28.70442,
+        80.56857
+      ]
+    },
+    {
+      "id": "n9799181120",
+      "name": "EBL",
+      "kind": "bank",
+      "at": [
+        28.70435,
+        80.57154
+      ]
+    },
+    {
+      "id": "n9799181121",
+      "name": "NSBI",
+      "kind": "bank",
+      "at": [
+        28.70438,
+        80.57653
+      ]
+    },
+    {
+      "id": "n9799181122",
+      "name": "HBL",
+      "kind": "bank",
+      "at": [
+        28.70432,
+        80.57572
+      ]
+    },
+    {
+      "id": "n9799181123",
+      "name": "Century",
+      "kind": "bank",
+      "at": [
+        28.70416,
+        80.56925
+      ]
+    },
+    {
+      "id": "n9799181125",
+      "name": "NIC",
+      "kind": "bank",
+      "at": [
+        28.70308,
+        80.56753
+      ]
+    },
+    {
+      "id": "n9799181126",
+      "name": "ADBNL",
+      "kind": "bank",
+      "at": [
+        28.69707,
+        80.60707
+      ]
+    },
+    {
+      "id": "n9799181129",
+      "name": "Kamana",
+      "kind": "bank",
+      "at": [
+        28.68744,
+        80.61744
+      ]
+    },
+    {
+      "id": "n9799225152",
+      "name": "Summit",
+      "kind": "bank",
+      "at": [
+        28.73436,
+        80.59608
+      ]
+    },
+    {
+      "id": "n9799225153",
+      "name": "Swalamban",
+      "kind": "bank",
+      "at": [
+        28.71231,
+        80.57648
+      ]
+    },
+    {
+      "id": "n9799225154",
+      "name": "NABIL",
+      "kind": "bank",
+      "at": [
+        28.70931,
+        80.5685
+      ]
+    },
+    {
+      "id": "n9799225155",
+      "name": "NCC",
+      "kind": "bank",
+      "at": [
+        28.70825,
+        80.56878
+      ]
+    },
+    {
+      "id": "n9799225157",
+      "name": "Sanima",
+      "kind": "bank",
+      "at": [
+        28.70604,
+        80.56772
+      ]
+    },
+    {
+      "id": "n9799225158",
+      "name": "Mukti",
+      "kind": "bank",
+      "at": [
+        28.70615,
+        80.56689
+      ]
+    },
+    {
+      "id": "n9799225160",
+      "name": "Global",
+      "kind": "bank",
+      "at": [
+        28.70586,
+        80.56738
+      ]
+    },
+    {
+      "id": "n9799225162",
+      "name": "Goodwill",
+      "kind": "bank",
+      "at": [
+        28.70541,
+        80.56749
+      ]
+    },
+    {
+      "id": "n9799225164",
+      "name": "CBL",
+      "kind": "bank",
+      "at": [
+        28.70517,
+        80.56696
+      ]
+    },
+    {
+      "id": "n9799225165",
+      "name": "Garima",
+      "kind": "bank",
+      "at": [
+        28.70492,
+        80.56648
+      ]
+    },
+    {
+      "id": "n9799225167",
+      "name": "LumbiniDB",
+      "kind": "bank",
+      "at": [
+        28.7049,
+        80.56812
+      ]
+    },
+    {
+      "id": "n9799225168",
+      "name": "Global",
+      "kind": "bank",
+      "at": [
+        28.70467,
+        80.5663
+      ]
+    },
+    {
+      "id": "n9799225169",
+      "name": "NIBL",
+      "kind": "bank",
+      "at": [
+        28.70465,
+        80.57079
+      ]
+    },
+    {
+      "id": "n9799225170",
+      "name": "Citizen",
+      "kind": "bank",
+      "at": [
+        28.70464,
+        80.57224
+      ]
+    },
+    {
+      "id": "n9799225171",
+      "name": "MBL",
+      "kind": "bank",
+      "at": [
+        28.70464,
+        80.57105
+      ]
+    },
+    {
+      "id": "n9799225172",
+      "name": "Reliance",
+      "kind": "bank",
+      "at": [
+        28.70462,
+        80.57472
+      ]
+    },
+    {
+      "id": "n9799225175",
+      "name": "Bhairab Furniture House",
+      "kind": "furniture",
+      "at": [
+        28.70466,
+        80.57313
+      ]
+    },
+    {
+      "id": "n9799225176",
+      "name": "SBL",
+      "kind": "bank",
+      "at": [
+        28.70461,
+        80.5667
+      ]
+    },
+    {
+      "id": "n9799225177",
+      "name": "NSBI",
+      "kind": "bank",
+      "at": [
+        28.70438,
+        80.57662
+      ]
+    },
+    {
+      "id": "n9799225178",
+      "name": "Manju",
+      "kind": "bank",
+      "at": [
+        28.70432,
+        80.56736
+      ]
+    },
+    {
+      "id": "n9799225179",
+      "name": "NCC",
+      "kind": "bank",
+      "at": [
+        28.7043,
+        80.56964
+      ]
+    },
+    {
+      "id": "n9799225180",
+      "name": "RBB",
+      "kind": "bank",
+      "at": [
+        28.70332,
+        80.60452
+      ]
+    },
+    {
+      "id": "n9799225182",
+      "name": "Unique",
+      "kind": "bank",
+      "at": [
+        28.70299,
+        80.57607
+      ]
+    },
+    {
+      "id": "n9799225183",
+      "name": "Mega",
+      "kind": "bank",
+      "at": [
+        28.70199,
+        80.57775
+      ]
+    },
+    {
+      "id": "n9799225184",
+      "name": "Shangrila",
+      "kind": "bank",
+      "at": [
+        28.70168,
+        80.60397
+      ]
+    },
+    {
+      "id": "n9799225185",
+      "name": "ForwardMF",
+      "kind": "bank",
+      "at": [
+        28.70083,
+        80.59352
+      ]
+    },
+    {
+      "id": "n9799225186",
+      "name": "ADBNL",
+      "kind": "bank",
+      "at": [
+        28.6993,
+        80.59577
+      ]
+    },
+    {
+      "id": "n9799225187",
+      "name": "Kisan(NRN)",
+      "kind": "bank",
+      "at": [
+        28.69881,
+        80.57516
+      ]
+    },
+    {
+      "id": "n9799225189",
+      "name": "NICMF",
+      "kind": "bank",
+      "at": [
+        28.69803,
+        80.6075
+      ]
+    },
+    {
+      "id": "n9799225190",
+      "name": "ADBNL",
+      "kind": "bank",
+      "at": [
+        28.69772,
+        80.60692
+      ]
+    },
+    {
+      "id": "n9799225191",
+      "name": "RBB",
+      "kind": "bank",
+      "at": [
+        28.69547,
+        80.61452
+      ]
+    },
+    {
+      "id": "n9799225192",
+      "name": "ADBNL",
+      "kind": "bank",
+      "at": [
+        28.69482,
+        80.61606
+      ]
+    },
+    {
+      "id": "n9799225213",
+      "name": "MBL",
+      "kind": "bank",
+      "at": [
+        28.74562,
+        80.56451
+      ]
+    },
+    {
+      "id": "n9799238816",
+      "name": "EBL",
+      "kind": "bank",
+      "at": [
+        28.7044,
+        80.5716
+      ]
+    },
+    {
+      "id": "n9953952851",
+      "name": "Gharana Chulo",
+      "kind": "restaurant",
+      "at": [
+        28.70711,
+        80.58776
+      ]
+    },
+    {
+      "id": "w1053990765",
+      "name": "Ucchakoti Aushadalya",
+      "kind": "medical_supply",
+      "at": [
+        28.70462,
+        80.57854
+      ]
+    },
+    {
+      "id": "w1059320281",
+      "name": "Shubharambha Pharmacy",
+      "kind": "pharmacy",
+      "at": [
+        28.71331,
+        80.57022
+      ]
+    },
+    {
+      "id": "w1061651541",
+      "name": "Godawari Trading Group pvt ltd",
+      "kind": "hardware",
+      "at": [
+        28.71294,
+        80.56984
+      ]
+    },
+    {
+      "id": "w1061651542",
+      "name": "New Bhawani raders",
+      "kind": "supermarket",
+      "at": [
+        28.71246,
+        80.57146
+      ]
+    },
+    {
+      "id": "w1061651544",
+      "name": "City-Med \\ The City Store",
+      "kind": "pharmacy",
+      "at": [
+        28.71244,
+        80.57192
+      ]
+    },
+    {
+      "id": "w1061651546",
+      "name": "Shree Om Suppliers",
+      "kind": "hardware",
+      "at": [
+        28.71263,
+        80.57347
+      ]
+    },
+    {
+      "id": "w1061651549",
+      "name": "LIght Heart Cafe",
+      "kind": "restaurant",
+      "at": [
+        28.71243,
+        80.57236
+      ]
+    },
+    {
+      "id": "w1061651550",
+      "name": "P.B trade concern",
+      "kind": "hardware",
+      "at": [
+        28.71275,
+        80.57339
+      ]
+    },
+    {
+      "id": "w1061651553",
+      "name": "Sathi Mart",
+      "kind": "supermarket",
+      "at": [
+        28.71218,
+        80.5742
+      ]
+    },
+    {
+      "id": "w1062355376",
+      "name": "Chicken Station",
+      "kind": "restaurant",
+      "at": [
+        28.71033,
+        80.56917
+      ]
+    },
+    {
+      "id": "w1085031745",
+      "name": "Bohara Hotel",
+      "kind": "restaurant",
+      "at": [
+        28.70717,
+        80.56835
+      ],
+      "cuisine": "indian;chinese",
+      "address": "Bhimdatta Highway",
+      "hours": "Mo-Su 06:00-22:00"
+    },
+    {
+      "id": "w1287628611",
+      "name": "Sunaulo Pharmacy",
+      "kind": "pharmacy",
+      "at": [
+        28.71245,
+        80.57167
+      ]
+    },
+    {
+      "id": "w232245392",
+      "name": "Joshi Talkies",
+      "kind": "cinema",
+      "at": [
+        28.70384,
+        80.58192
+      ]
+    },
+    {
+      "id": "w302984306",
+      "name": "नेपाल राष्ट्र बैंक",
+      "kind": "bank",
+      "at": [
+        28.70901,
+        80.58536
+      ]
+    },
+    {
+      "id": "w450699391",
+      "name": "Nabil bank",
+      "kind": "bank",
+      "at": [
+        28.70464,
+        80.57177
+      ]
+    },
+    {
+      "id": "w504565067",
+      "name": "Machhapuchare",
+      "kind": "bank",
+      "at": [
+        28.70425,
+        80.57053
+      ]
+    },
+    {
+      "id": "w504565068",
+      "name": "Siddhartha",
+      "kind": "bank",
+      "at": [
+        28.70429,
+        80.57
+      ],
+      "hours": "su-fr 10:00-17:00"
+    },
+    {
+      "id": "w504565084",
+      "name": "NCC bank, Century bank",
+      "kind": "bank",
+      "at": [
+        28.70424,
+        80.56941
+      ],
+      "hours": "su-fr 10:00-17:00"
+    },
+    {
+      "id": "w504565107",
+      "name": "bank of kathmandu lumbini ltd",
+      "kind": "bank",
+      "at": [
+        28.70421,
+        80.56897
+      ],
+      "address": "main raod"
+    },
+    {
+      "id": "w505267936",
+      "name": "Rhino Restaurant and garden",
+      "kind": "restaurant",
+      "at": [
+        28.71293,
+        80.5728
+      ]
+    },
+    {
+      "id": "w505267939",
+      "name": "Sudurshop.com",
+      "kind": "supermarket",
+      "at": [
+        28.71267,
+        80.57305
+      ]
+    },
+    {
+      "id": "w505271154",
+      "name": "BB Mart",
+      "kind": "supermarket",
+      "at": [
+        28.71289,
+        80.56846
+      ]
+    },
+    {
+      "id": "w505475057",
+      "name": "Shivkedar Pharmacy",
+      "kind": "pharmacy",
+      "at": [
+        28.71446,
+        80.56705
+      ]
+    },
+    {
+      "id": "w525363535",
+      "name": "aachal pharmacy",
+      "kind": "pharmacy",
+      "at": [
+        28.70287,
+        80.57584
+      ],
+      "address": "spa road",
+      "hours": "su-fr 06:00-19:00"
+    },
+    {
+      "id": "w525521251",
+      "name": "Agriculture Development",
+      "kind": "bank",
+      "at": [
+        28.69877,
+        80.60479
+      ],
+      "address": "Campus Road 8",
+      "hours": "10:00-17:00"
+    },
+    {
+      "id": "w525547327",
+      "name": "NIDC Bank",
+      "kind": "bank",
+      "at": [
+        28.7042,
+        80.57229
+      ],
+      "address": "Main Road"
+    },
+    {
+      "id": "w531890000",
+      "name": "गलै नाथ पुस्तक पसल एण्ड स्टसनरी",
+      "kind": "stationery",
+      "at": [
+        28.71237,
+        80.57377
+      ]
+    },
+    {
+      "id": "w532538348",
+      "name": "Swabalamban Bikash Bank Ltd.",
+      "kind": "bank",
+      "at": [
+        28.70704,
+        80.57166
+      ],
+      "address": "04 Omshanti tole",
+      "hours": "Su-Sa 07:00-17:00"
+    }
+  ]
+}

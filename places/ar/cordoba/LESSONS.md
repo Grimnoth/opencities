@@ -15,3 +15,4 @@ To rebuild, download [the map of the whole country](https://download.geofabrik.d
 - **Faro del Bicentenario opened in 2011,** and its designer's rights last. It stays a plain round column with a mast. Please don't add its turning shape.
 - **Look for homes with a person's name after every build.** Look in `street.json` too: a shop's name held a person's name and phone number. Seven ids are in `private` in `place.json`, one of them for a joke.
 - **The population is corrected by hand in `place.json`.** OpenStreetMap says 1,655,481. The [2022 census](https://www.argentina.gob.ar/pais/poblacion/centros) counted 1,505,250. Check it again after a build.
+- **Make it lighter after every build:** `npm run plainer -- places/ar/cordoba`. It took 249 of the 250 MB allowed for shapes. The command straightens outlines away from the center by up to 2 m, and turns blocks of joined houses that are nearly rectangles into rectangles.

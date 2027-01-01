@@ -1,4 +1,4 @@
-{"source":"OpenStreetMap contributors and Wikidata","license":"ODbL","read":"2026-12-29",
+{"source":"OpenStreetMap contributors and Wikidata","license":"ODbL","read":"2027-01-01",
 "buildings":{
 "r10000521":{"address":"115 Carrer de Santiago Rusiñol"},
 "r10012057":{"address":"11-13 Carrer del Comerç"},
@@ -1297,7 +1297,6 @@
 "w1073409080":{"address":"30 Carrer de Manso"},
 "w1073409081":{"address":"24 Carrer de Manso"},
 "w1073409082":{"address":"35 Carrer de Viladomat"},
-"w1075714753":{"entry":"ticket"},
 "w1076454807":{"address":"20-26 Carrer dels Joncs","hours":"Mo-Fr 08:00-20:00"},
 "w1078339213":{"address":"63 Carrer de Viladomat"},
 "w1078339214":{"address":"61 Carrer de Viladomat"},
