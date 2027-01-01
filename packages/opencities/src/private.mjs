@@ -29,11 +29,13 @@ const HOMES = new Set([undefined, "yes", "residential", "house", "detached", "se
  * No script can tell a family's name from a house's or a shop's. Left out are names that the map had `before`, names that stand there twice, such as those of a chain, and buildings with an entry of their own in Wikidata.
  */
 export function namesToRead({ facts = {}, shops = [] }, before = {}) {
-  const old = new Set([...Object.entries(before.facts ?? {}), ...(before.shops ?? []).map((s) => [s.id, s])].map(([id, f]) => `${id} ${f.name}`)), times = new Map();
-  for (const { name } of [...Object.values(facts), ...shops]) if (name) times.set(name, (times.get(name) ?? 0) + 1);
+  const namedShops = (list) => list.flatMap((s) => s.signName && s.signName !== s.name ? [s, { ...s, name: s.signName }] : [s]);
+  const named = namedShops(shops);
+  const old = new Set([...Object.entries(before.facts ?? {}), ...namedShops(before.shops ?? []).map((s) => [s.id, s])].map(([id, f]) => `${id} ${f.name}`)), times = new Map();
+  for (const { name } of [...Object.values(facts), ...named]) if (name) times.set(name, (times.get(name) ?? 0) + 1);
   const open = ([id, f]) => f.name && !f.wikidata && times.get(f.name) === 1 && !old.has(`${id} ${f.name}`);
   return {
     homes: Object.entries(facts).filter(([, f]) => HOMES.has(f.use)).filter(open).map(([id, f]) => ({ id, kind: f.use ?? "building", name: f.name })),
-    shops: shops.map((s) => [s.id, s]).filter(open).map(([id, s]) => ({ id, kind: s.kind, name: s.name })),
+    shops: named.map((s) => [s.id, s]).filter(open).map(([id, s]) => ({ id, kind: s.kind, name: s.name })),
   };
 }

@@ -318,7 +318,7 @@ export function checkSigns({ source, license, read, style, green, names, nodes, 
 
 /** How to put it right, without the number itself, because everybody can read what a check says. */
 const NUMBER = "Take it out, correct it on OpenStreetMap too, and never write it in the pull request";
-const SHOP = ["id", "name", "kind", "at", "cuisine", "address", "website", "hours", "level", "checked"];
+const SHOP = ["id", "name", "signName", "kind", "at", "cuisine", "address", "website", "hours", "level", "checked"];
 /** `street.json` is made by a command, so only its shape is checked. */
 export function checkStreet({ source, read, shops, timeZone, raised, buried, paths }, { center, reach }) {
   if (!/OpenStreetMap/.test(source ?? "") || !DAY.test(read ?? "") || !Array.isArray(shops)) return ["must be made with npm run street"];
@@ -341,10 +341,12 @@ export function checkStreet({ source, read, shops, timeZone, raised, buried, pat
     ids.add(s.id);
     for (const k of Object.keys(s)) if (!SHOP.includes(k)) say(`"${k}" isn't a field we use`);
     if (!text(s.name, 200) || !text(s.kind, 100)) say("needs a name and a kind");
+    if (s.signName !== undefined && !text(s.signName, 200)) say("needs a valid storefront name");
     if (!spot(s.at) || Math.max(...to({ lat: s.at[0], lon: s.at[1] }).map(Math.abs)) > reach * 2 + 200) say("is outside this map");
     if (s.website !== undefined) say(link(s.website, "website"));
     if (typeof s.address === "string" && phoneIn(s.address)) say(`its address holds a phone number. ${NUMBER}`);
     if (typeof s.name === "string" && nameOnly(s.name) !== s.name) say(`its name holds a phone number or an email address. ${NUMBER}`);
+    if (typeof s.signName === "string" && nameOnly(s.signName) !== s.signName) say(`its storefront name holds a phone number or an email address. ${NUMBER}`);
   }
   return bad;
 }

@@ -77,6 +77,10 @@ test("shops keep their names, kinds, spots and addresses in the small file", () 
   assert.deepEqual(rows, [{ name: "A", kind: "bar", spots: [[40.7, -74]], addresses: ["1 Main Street"] }, { name: "B", kind: "cafe", spots: [[40.77403, -73.95976], [40.75125, -73.97321]], addresses: [] }]);
   assert.deepEqual(closest(rows[1].spots, [40.7512, -73.973]), [40.75125, -73.97321]);
 });
+test("search keeps the English shop name when a storefront has a local label", () => {
+  const list = shopList([{ name: "Insadong Geujib", signName: "인사동그집", kind: "restaurant", at: [37.57445, 126.98454] }]);
+  assert.deepEqual(list.names, ["Insadong Geujib"]);
+});
 test("a large city's shops are searched within a few frames", () => {
   const { shops } = JSON.parse(readFileSync(new URL("fr/paris/street.json", root), "utf8")), list = shopRows(shopList(shops)).map((s) => entry(s.name, [s.name]));
   const start = performance.now();

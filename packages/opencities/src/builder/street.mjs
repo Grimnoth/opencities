@@ -16,7 +16,7 @@ const said = (v) => v !== undefined && v !== "no";
 export function shopsFrom(elements) {
   const seen = new Set(), shops = [];
   for (const { type, id, tags: t = {}, ...e } of elements) {
-    const at = e.center ?? e, name = nameOnly((t["name:en"] ?? t.name ?? "").trim()), kind = ISSHOP.test(t.amenity ?? "") ? t.amenity : t.shop;
+    const at = e.center ?? e, local = nameOnly(t.name?.trim() ?? ""), name = nameOnly(t["name:en"]?.trim() ?? "") || local, kind = ISSHOP.test(t.amenity ?? "") ? t.amenity : t.shop;
     if (!name || !kind || /^(vacant|no)$/.test(kind) || !Number.isFinite(at.lat) || t.opening_hours === "closed") continue;
     if (Object.keys(t).some((k) => /^(disused|abandoned|demolished|closed):(shop|amenity)$/.test(k))) continue;
     // The same shop is sometimes drawn twice, as a point and as a building.
@@ -24,7 +24,7 @@ export function shopsFrom(elements) {
     if (seen.has(same)) continue;
     seen.add(same);
     shops.push({
-      id: `${type[0]}${id}`, name, kind, at: [at.lat, at.lon].map((n) => Math.round(n * 1e5) / 1e5), cuisine: t.cuisine,
+      id: `${type[0]}${id}`, name, signName: local && local !== name ? local : undefined, kind, at: [at.lat, at.lon].map((n) => Math.round(n * 1e5) / 1e5), cuisine: t.cuisine,
       address: t["addr:street"] ? [houseNumber(t["addr:housenumber"]), t["addr:street"]].filter(Boolean).join(" ") : undefined,
       website: web(t.website ?? t["contact:website"] ?? ""), hours: t.opening_hours, level: t.level, checked: /^\d{4}-\d{2}-\d{2}$/.test(t["check_date:opening_hours"] ?? t.check_date ?? "") ? t["check_date:opening_hours"] ?? t.check_date : undefined,
     });
@@ -61,7 +61,7 @@ export async function addStreet(folder, say, { extract } = {}) {
   const readExtract = extract && (await import("./extract.mjs")).readExtract;
   const ask = async (filters, out) => extract ? readExtract(extract, [filters.flatMap((f) => ["node", "way", "relation"].map((type) => type + f))], edges.map(Number))[0].map(withCenter) : overpass(`[out:json][timeout:180];(${filters.map((f) => `nwr${f}${box};`).join("")});out ${out};`, { maxAge: RECENT });
   try {
-    const shops = shopsFrom(await ask([`["name"]["amenity"~"^(${AMENITY})$"]`, '["name"]["shop"]'], "tags center"))
+    const shops = shopsFrom(await ask(["name", "name:en"].flatMap((key) => [`["${key}"]["amenity"~"^(${AMENITY})$"]`, `["${key}"]["shop"]`]), "tags center"))
       // A mall can touch the edge of the map while its middle lies outside.
       .filter((s) => !place.private?.includes(s.id) && Math.abs(s.at[0] - lat) <= dLat && Math.abs(s.at[1] - lon) <= dLon), drawn = new Set([...scene.buildings.map((b) => b[0]), ...(scene.parts ?? []).map((p) => p[9])]);
     const { raised, buried } = liftedFrom(await ask(['["building"]["layer"]', '["building"]["min_height"]', '["building"]["building:min_level"]', '["building"="bridge"]', '["building"]["bridge"]', '["building"]["location"="underground"]'], "tags"));
