@@ -103,8 +103,7 @@ const make = (id) => {
   // Where the ground of the maps beside it is, as plain text, because another thread can't be handed a function. It isn't in `given`, so a place is known by what those files hold and not by where they are.
   const job = { ...about, folder, scenes: Object.fromEntries((about.beside ?? []).filter((o) => o.scene).map((o) => [o.area.id, sceneFile(o.area.id)])) };
   if (makers) return makers.make(job);
-  const forest = join(folder, "trees.bin");
-  return makePlace({ ...job, sharp, makeScenery: (trees) => prepareScenery(join(to, id), trees ?? (existsSync(forest) ? readFileSync(forest) : null), json(join(folder, "place.json")).photos ? PHOTO_BANDS.map((n) => join(folder, `${n}.webp`)) : null) });
+  return makePlace({ ...job, sharp, makeScenery: (trees) => prepareScenery(join(to, id), trees, json(join(folder, "place.json")).photos ? PHOTO_BANDS.map((n) => join(folder, `${n}.webp`)) : null) });
 };
 // Small releases of Node keep the same engine, so GitHub's checks can use what Vercel made.
 const machine = [createHash("sha256").update(maker.contents).digest("hex"), process.versions.v8.split(".").slice(0, 2).join("."), process.platform, process.arch, sharp.versions], keeper = preview ? null : keeperOf();

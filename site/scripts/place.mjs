@@ -7,6 +7,7 @@ import { join } from "node:path";
 import { piecesOf } from "../../packages/opencities/src/builder/about.mjs";
 import { clearRaised } from "../../packages/opencities/src/builder/blocked.mjs";
 import { boatsOf } from "../../packages/opencities/src/builder/boats.mjs";
+import { clearTrees } from "../../packages/opencities/src/builder/curbs.mjs";
 import { airportPaving } from "../../packages/opencities/src/builder/pavement.mjs";
 import { seamOf } from "../../packages/opencities/src/builder/meet.mjs";
 import { smoothPlace } from "../../packages/opencities/src/builder/smooth.mjs";
@@ -15,7 +16,7 @@ import { settleWater } from "../../packages/opencities/src/builder/water.mjs";
 import { withoutWindows } from "../../packages/opencities/src/builder/windowless.mjs";
 import { placeLandmarks } from "../../packages/opencities/src/builder/tour.mjs";
 import { clearGreenStreet } from "../../packages/opencities/src/engine/chicago-crossings.ts";
-import { applyEdits, flatten, howKnown, withoutBuildings } from "../../packages/opencities/src/engine/data.ts";
+import { applyEdits, flatten, howKnown, useOf, withoutBuildings } from "../../packages/opencities/src/engine/data.ts";
 import { walksOf } from "../../packages/opencities/src/engine/freeways.ts";
 import { smallOnes } from "../../packages/opencities/src/engine/heavy.ts";
 import { groundOf } from "../../packages/opencities/src/engine/hills.ts";
@@ -81,14 +82,21 @@ export async function makePlace({ id, folder, shared: whole, near, spans, touche
   // No house stands up through a raised road, wherever the two heights come from.
   const cleared = clearRaised(data, new Set(Object.values(edits.buildings).map((b) => b.id)));
   if (id === "us/chicago") clearGreenStreet(data, place.center);
-  const sites = addSites(folder, place, data, groundOf);
+  // The folder keeps the spots that a list or a scan gave. What people see has no tree in a lane or on the stairs.
+  const forest = existsSync(join(folder, "trees.bin")) ? readFileSync(join(folder, "trees.bin")) : null;
+  // Paving needs the original mapped-tree prefix, before road clearance can drop rows.
+  let unpaved = forest;
   if (!data.airfield && existsSync(join(folder, "airports.json"))) {
-    const airports = json(join(folder, "airports.json")), forest = join(folder, "trees.bin");
-    const { layers, trees } = airportPaving(airports, place, groundOf(data.hills).folds, existsSync(forest) ? readFileSync(forest) : undefined);
+    const airports = json(join(folder, "airports.json"));
+    const { layers, trees } = airportPaving(airports, place, groundOf(data.hills).folds, forest);
     data.airfield = layers;
-    if (trees) { files.set("trees.bin", trees); place.counts.trees = trees.length / 6; }
+    if (trees) unpaved = trees;
     if (airports.runways.some((r) => r.record)) place.sources.push({ name: "OurAirports", license: "Public domain", url: "https://ourairports.com/data/", used: "Runway ends, dimensions, designators and displaced thresholds" });
   }
+  const trees = unpaved && clearTrees(unpaved, data, place, { stairs: existsSync(join(folder, "stairs.json")) && json(join(folder, "stairs.json")), ground: groundOf(data.hills) });
+  if (trees && !trees.equals(forest)) files.set("trees.bin", trees);
+  if (unpaved !== forest) place.counts.trees = trees.length / 6;
+  const sites = addSites(folder, place, data, groundOf);
   const scene = shared || smoothed || cleared || sites || calm || walks.length || buried.length || blank.length || data.airfield ? JSON.stringify(data) : raw;
   if (scene !== raw) files.set("scene.json", scene);
   if (near.length) {
@@ -109,7 +117,7 @@ export async function makePlace({ id, folder, shared: whole, near, spans, touche
   // The map in squares, so the first view opens before the rest arrives.
   const stream = preview || STREAMED.has(place.id);
   const drawn = applyEdits(data, edits, place.center);
-  const { base, spots, rows, details } = cut(drawn, place.center, tilesOf(lookOf(place)), (id) => howKnown(id, facts, edits), stream, housesOf(folder, place));
+  const { base, spots, rows, details } = cut(drawn, place.center, tilesOf(lookOf(place)), (id) => howKnown(id, facts, edits), stream, housesOf(folder, place), (id) => useOf(facts[id]));
   // Solar panels lie on the roofs as they are drawn, so they are laid here, before the squares are taken apart.
   const sunny = existsSync(join(folder, "solar.json")) ? json(join(folder, "solar.json")) : { panels: [] }, share = shareOf(place)?.share;
   let solar = false;
@@ -149,7 +157,7 @@ export async function makePlace({ id, folder, shared: whole, near, spans, touche
   const street = existsSync(join(folder, "street.json")) ? json(join(folder, "street.json")) : null, lights = street && planLights(drawn, street, place.center);
   if (lights) files.set("hours.json", JSON.stringify(lights));
   // On the site, trees and photos still load whole. By tiles, Philadelphia lost its distant woods and sharp ground.
-  const scenery = await makeScenery?.(files.get("trees.bin"));
+  const scenery = await makeScenery?.(trees);
   // The viewer draws as much of its neighbors as fits into its memory limit, so it has to know how large they and their squares are before it loads them.
   const mb = new Map(), size = touches && await sizeOf(drawn, place.center, lookOf(place), stream, housesOf(folder, place), (key, bytes) => mb.set(key, Math.round(bytes / 1e5) / 10));
   for (const spot of spots) if (mb.has(spot.key)) spot.mb = mb.get(spot.key);

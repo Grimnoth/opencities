@@ -1,0 +1,10 @@
+{
+  "about": "Beige, brown brick and gray concrete with flat gray roofs, and glass towers, on pale dry ground.",
+  "walls": ["#d3c6b0", "#b79a78", "#c9c4ba", "#a98465", "#dcd5c6", "#b4aea4"],
+  "roofs": ["#8d8b87", "#a19e98", "#77757a"],
+  "ground": "#b3aa98",
+  "road": "#626469",
+  "green": "#64804a",
+  "tiles": ["#8a5a45", "#6d6a68", "#9c6a4e"],
+  "glass": 0.3
+}
