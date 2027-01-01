@@ -225,7 +225,20 @@ export function cuttings(ground: Ground, solid: (p: Point) => Corners, flat = fa
             }
             // Shared beds need no inner wall, but adjacent roofs can differ in
             // height or end at different places. Let their earth banks overlap.
-            c.quad(shoulder(i, way), shoulder(j, way), beside(j, way * (wide(j, way) + THICK), top[1]), beside(i, way * (wide(i, way) + THICK), top[0]), [0, 1, 0], none, none, EARTH);
+            const feet = [shoulder(i, way), shoulder(j, way)];
+            const crest = [i, j].map((k, m) => beside(k, way * (wide(k, way) + THICK), top[m]));
+            if (flat && floor) {
+              // Ease the shared bank into the plain rather than meeting it
+              // at the full slope. Keep the ends flush with the front wall.
+              const toes = feet.map((p, m) => {
+                if (m + i === 0 || m + i === n - 1) return p;
+                const q = crest[m], toe = { x: p.x + (p.x - q.x) * 0.45, y: p.y, z: p.z + (p.z - q.z) * 0.45 };
+                p.y += (q.y - p.y) * 0.08;
+                return toe;
+              });
+              c.quad(toes[0], toes[1], feet[1], feet[0], [0, 1, 0], none, none, EARTH);
+            }
+            c.quad(feet[0], feet[1], crest[1], crest[0], [0, 1, 0], none, none, EARTH);
           } else if (lone) {
             // The wall stands a little over the street, and is lower where the cutting begins. Beside a higher track it only reaches up to that one, and beside one as low as this there is none.
             const high = [i, j].map((k, m) => Math.max(bed[k], edge[m] + PARAPET * Math.min(1, under[k] / 1.2)));

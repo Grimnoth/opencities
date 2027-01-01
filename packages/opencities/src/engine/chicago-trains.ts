@@ -8,7 +8,7 @@ import { crossingLights } from "./crossing-lights.ts";
 import { darkness, type Edge } from "./cuttings.ts";
 import { flatten } from "./data.ts";
 import { pavedTracks } from "./embedded-rails.ts";
-import { lineOf, ROOFED, type Coach, type Point, type Rails } from "./rails.ts";
+import { lineOf, PROUD, ROOFED, type Coach, type Point, type Rails } from "./rails.ts";
 import { trainDoors } from "./train-doors.ts";
 import { pickTrain } from "./train-follow.ts";
 
@@ -72,7 +72,29 @@ function canalCover(tracks: number[][], center: [number, number]) {
     edges.push([edge, edge]);
   }
   const mouths: [boolean, boolean] = [true, false];
-  return { leads, piece: { line, edges, floor, sides: line.map(() => [-1, 0]), mouths, dark: darkness(line, mouths) } };
+  const piece = { line, edges, floor, sides: line.map(() => [-1, 0]), mouths, dark: darkness(line, mouths) };
+  // The four approaches fan out from three crossings of the sidewalk. Cut
+  // one trapezoid from the curb to the jambs, not four overlapping trenches.
+  const approaches: number[][] = [], curb: Point[] = [];
+  for (const track of tracks) {
+    if (track[0] > 1 || Math.abs(track[1] / 10 - line[0].x) > 30 || Math.abs(-track[2] / 10 - start) > 40) continue;
+    const path = lineOf(track, 1);
+    const atFront = (p: Point) => paths.some(([q]) => p.x === q.x && p.z === q.z);
+    if (atFront(path[0])) path.reverse();
+    if (!atFront(path.at(-1)!)) continue;
+    approaches.push(track);
+    if (Math.abs(path[0].y - PROUD) < 0.001) curb.push(path[0]);
+  }
+  if (approaches.length !== paths.length || curb.length !== 3) return { leads, piece };
+  const [a, , b] = curb.sort((a, b) => b.z - a.z);
+  const dx = a.x - b.x, dz = a.z - b.z, span = Math.hypot(dx, dz);
+  const edge: Edge = { wide: span / 2 + 2.3, shared: false, up: 0 };
+  const approach = {
+    line: [{ x: (a.x + b.x) / 2, y: PROUD, z: (a.z + b.z) / 2 }, line[0]],
+    sides: [[dx / span, dz / span], piece.sides[0]],
+    edges: [[edge, edge] as [Edge, Edge], edges[0]], floor: [PROUD - 0.25, floor[0]], dark: [0, 0],
+  };
+  return { leads, piece, approaches, approach };
 }
 
 /** Only the Chicago map loads the local survey and CTA rolling stock. */

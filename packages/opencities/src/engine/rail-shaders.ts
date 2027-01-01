@@ -48,7 +48,17 @@ export const railFragment = /* glsl */ `
   // The ground as it is drawn beside the track, so a bank belongs to it.
   vec3 land() {
     vec3 c = uLand;
-    #ifdef PAINTED
+    #ifndef PAINTED
+    // Match the flat layer's photo grain at the foot of a raised tunnel.
+    if (vAbout.z > 18.5) {
+    #ifdef PHOTO
+      vec3 real = fromAbove(vPos.xz) * (1.0 + 0.07 * (grain(vPos.xz * 2.5) - 0.5) * (1.0 - smoothstep(150.0, 420.0, vDist)));
+      float seen = uPhoto * (1.0 - smoothstep(0.89 * uWidth.z, 0.992 * uWidth.z, max(abs(vPos.x), abs(vPos.z))));
+      c = mix(c, real, seen * (c.g > c.r * 1.05 ? 1.0 : uTown));
+    #endif
+      return c;
+    }
+    #else
     vec4 plain = texture2D(uPaint, vec2(vPos.x, -vPos.z) / (2.0 * uHalf) + 0.5); if (plain.a > 0.5) c = plain.rgb / plain.a;
     #endif
     #ifdef PHOTO

@@ -203,6 +203,16 @@ test("a flat bank meets the shadow plane without a second shaded skirt or a buri
   assert.ok(bank.some((q) => q.some((p) => Math.abs(p.z) > 3 && Math.abs(p.y) < 0.05)));
   assert.ok(bank.every((q) => q.every((p) => p.y >= 0) && q.some((p) => p.y > 0.05)));
 });
+test("a wide shared tunnel bank flattens out before meeting the riverside", () => {
+  const faces = [], dig = cuttings(flat, () => ({ quad: (...args) => faces.push(args), add() {} }), true);
+  const line = [0, 4, 8].map((x) => ({ x, y: -1.3, z: 0 }));
+  const edge = { wide: 7, up: 0, shared: false };
+  dig.add({ line, edges: line.map(() => [edge, edge]), sides: line.map(() => [0, 1]), mouths: [true, false], dark: [0, 0.1, 0.2], floor: [-2, -2, -2], gravel: 20 });
+  const bank = faces.filter((q) => q[7] === 19).flatMap((q) => q.slice(0, 4)).filter((p) => p.x === 4 && p.z > 7);
+  const [toe, bend, crest] = [...new Map(bank.map((p) => [p.z, p])).values()].sort((a, b) => b.z - a.z);
+  assert.ok(crest && toe.y < bend.y && bend.y < crest.y);
+  assert.ok((bend.y - toe.y) / (toe.z - bend.z) < 0.15);
+});
 test("the openings in the ground face up, so from a cutting people see the sky", () => {
   const p = (x) => ({ x, y: -5, z: 0 }), dig = cuttings(() => 0, () => ({ quad() {} })), edge = { wide: 2.3, up: 0, shared: false };
   dig.add({ line: [p(0), p(20), p(40)], edges: [0, 1, 2].map(() => [edge, edge]), sides: [0, 1, 2].map(() => [0, 1]), dark: [] });

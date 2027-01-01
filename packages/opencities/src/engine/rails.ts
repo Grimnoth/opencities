@@ -193,7 +193,7 @@ export function carTop({ long, nose = 0, look }: Coach, ahead: number, side: num
 }
 
 /** How high the wire hangs over the rails, and how high its posts are, with the thickness of a road above them. */
-const WIRE = 5.7, POST = 7.4 + 2.6;
+const WIRE = 5.7, POST = 7.4 + 2.6, WIRE_DROP = 40;
 
 /** The posts of the wires that have room to stand. None goes up through a road over the tracks, however the place was made. */
 export function standing(masts: number[], overhead: ReturnType<typeof overheadOf>) {
@@ -463,7 +463,8 @@ export async function buildRails(data: Rails, ground: Ground, skin: Skin, rest: 
     }
     // Wires come down to pass under a roof.
     const [low, high] = [line[0], line[line.length - 1]].map((p) => (met.get(spotOf(p))?.roofed ?? 0) > 0);
-    const hung = (at: number) => (roofed ? 4.4 : WIRE - 1.3 * Math.max(0, 1 - Math.min(low ? at : Infinity, high ? whole - at : Infinity) / 40));
+    const toMouth = (at: number) => Math.min(low ? at : Infinity, high ? whole - at : Infinity);
+    const hung = (at: number) => (roofed ? 4.4 : WIRE - 1.3 * Math.max(0, 1 - toMouth(at) / WIRE_DROP));
     const sides = line.map((p, i) => { const a = line[Math.max(0, i - 1)], b = line[Math.min(line.length - 1, i + 1)], l = Math.hypot(b.x - a.x, b.z - a.z) || 1; return [-(b.z - a.z) / l, (b.x - a.x) / l]; });
     const beside = (i: number, off: number, down: number): Point => ({ x: line[i].x + sides[i][0] * off, y: line[i].y - down, z: line[i].z + sides[i][1] * off });
     /** Where the bed ends beside the track. */
@@ -474,6 +475,8 @@ export async function buildRails(data: Rails, ground: Ground, skin: Skin, rest: 
     const under = laid ? line.map((p, i) => sunken(ground, p, sides[i])) : [], mouths = roofed ? mouthsOf(line) : undefined, dark = mouths ? darkness(line, mouths) : [];
     if (roofed && cover?.leads.includes(track)) {
       if (track === cover.leads[0]) dug.add({ ...cover.piece, gravel: BED });
+    } else if (cover?.approaches?.includes(track) && cover.approach) {
+      if (track === cover.approaches[0]) dug.add({ ...cover.approach, gravel: BED });
     } else if (roofed || under.some((d) => d > 0)) dug.add({ line, edges: laid!.edges, sides, mouths, dark, gravel: BED });
     for (let i = 0; i + 1 < line.length; i++) {
       const long = Math.hypot(line[i + 1].x - line[i].x, line[i + 1].z - line[i].z), { bed, over } = squareAt(line[i]), v: [number, number, number, number] = [gone, gone, gone + long, gone + long], shade = (kind: number): number | [number, number, number, number] => (mouths ? [dim(kind, dark[i]), dim(kind, dark[i]), dim(kind, dark[i + 1]), dim(kind, dark[i + 1])] : kind);
@@ -543,6 +546,20 @@ export async function buildRails(data: Rails, ground: Ground, skin: Skin, rest: 
         if (posted) for (; post < gone + long; post += 18) { const t = (post - gone) / long, p = { x: line[i].x + (line[i + 1].x - line[i].x) * t, y: line[i].y + (line[i + 1].y - line[i].y) * t, z: line[i].z + (line[i + 1].z - line[i].z) * t }, low = ground(p.x, p.z); if (p.y - low > 6.5 || (p.y - low > 3 && line.length > 2)) box(bed, p, sides[i][1], -sides[i][0], 0.8, 2, low - 1, p.y - 1.5, STONE); }
       }
       if (![1, 3, 5, 6, 9].includes(track[0])) hang(line[i], line[i + 1], hung(gone), hung(gone + long));
+      // In a paired cutting the usual posts would be buried. Carry the
+      // contact wire from the outside wall where it starts down to the bore.
+      if (track[0] === 0 && under[i] > 0.7 && laid && i > 0 &&
+        toMouth(gone) >= WIRE_DROP - long / 2 && toMouth(gone) < WIRE_DROP + long / 2) {
+        const [a, b] = laid.edges[i];
+        if (a.shared !== b.shared && overhead(line[i].x, line[i].y, line[i].z, 3) >= POST) {
+          const off = a.shared ? b.wide : -a.wide, height = line[i].y + hung(gone);
+          if (Math.abs(off) >= 2) {
+            const base = beside(i, off, 0), [u, v] = sides[i];
+            box(bed, base, u, v, 0.08, 0.08, base.y, height + 0.4, STEEL);
+            box(bed, beside(i, off / 2, 0), u, v, Math.abs(off) / 2 + 0.1, 0.06, height, height + 0.1, STEEL);
+          }
+        }
+      }
       gone += long;
     }
   }
