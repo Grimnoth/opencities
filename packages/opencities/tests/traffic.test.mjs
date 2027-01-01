@@ -197,6 +197,14 @@ test("motor lanes must fit one complete joined, directed route", async () => {
   for (const bad of [null, 1, false, 0, '', {}, [null], [good, good]]) assert.ok(errors(bad).length);
 });
 
+test("identical one-way streets cannot take each other's motor lanes", async () => {
+  const { motorLanes } = await import("../src/engine/traffic.ts");
+  const roads = [[11, 0, 0, 0, 500], [11, 0, 0, 0, 500]];
+  const { errors, byRoute } = motorLanes(roads, { roads: [0, 1], decks: [], lanes: [{ roads: [1], centers: [-2] }] });
+  assert.equal(byRoute.size, 0);
+  assert.equal(errors.length, 1);
+});
+
 test("both queues follow a taper without switching sides or changing the route", async () => {
   const { motorLanes, carLane, laneShift } = await import("../src/engine/traffic.ts");
   const { placement, spotOf } = await import("../src/engine/lanes.ts");

@@ -83,8 +83,9 @@ export function motorLanes(roads: Road[], one: OneWay, lines?: Road[]) {
       if (w !== line[0] || x !== line.at(-2) || y !== line.at(-1)) { line.length = 0; break; }
       line.push(...rest);
     }
-    const route = lines.findIndex((r) => r.length === line.length && r.every((v, k) => v === line[k]));
-    if (route < 0 || byRoute.has(route)) {
+    const matches = (r: Road) => r.length === line.length && r.every((v, k) => v === line[k]);
+    const route = lines.findIndex(matches);
+    if (route < 0 || byRoute.has(route) || lines.some((r, j) => j > route && matches(r))) {
       errors.push(`${name} must cover one complete joined street in order, only once`);
       continue;
     }
