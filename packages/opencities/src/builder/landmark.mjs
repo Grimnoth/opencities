@@ -50,7 +50,7 @@ export async function addLandmark(folder, file, o, say = () => {}) {
   const s = moved(turned, { by }), box = boxOf(s.position), size = [0, 1, 2].map((j) => box.high[j] - box.low[j]);
   const simple = o.plain ? moved(moved((await readGlb(readFileSync(o.plain))).soup, { scale: o.scale, turn: o.turn }), { by }) : s, light = o.far ? { ...simple, color: simple.color.map(o.far) } : simple;
   const houses = Array.isArray(o.houses) ? o.houses : o.houses && [o.building, ...(o.replaces ?? [])].flatMap((building) => (outlines.get(building) ?? []).map((ring) => ({ building, outline: ring.map((q) => { const { lat, lon } = p.from(q); return [lat, lon].map((n) => Math.round(n * 1e6) / 1e6); }) })));
-  const { corners, faces } = await lightShape(light), model = { id, name: o.name, building: o.building, by: o.by, at: at.map((n) => Math.round(n * 1e6) / 1e6), source: o.source, license: o.license, near: true, ...(o.partly && { partly: true }), ...(o.hollow && { hollow: true }), ...(o.land && { land: true }), replaces: o.replaces ?? [], ...(houses && { houses }), ...(o.open && { open: true }), ...(o.road && { road: o.road }), ...(o.gates && { gates: o.gates }), notes: o.notes ?? "Shape from the author's own 3D model, simplified for this map.", corners, faces };
+  const { corners, faces } = await lightShape(light), model = { id, name: o.name, building: o.building, by: o.by, at: at.map((n) => Math.round(n * 1e6) / 1e6), source: o.source, license: o.license, near: true, ...(o.partly && { partly: true }), ...(o.hollow && { hollow: true }), ...(o.land && { land: true }), replaces: o.replaces ?? [], ...(houses && { houses }), ...(o.open && { open: true }), ...(o.carries && { carries: true }), ...(o.road && { road: o.road }), ...(o.gates && { gates: o.gates }), notes: o.notes ?? "Shape from the author's own 3D model, simplified for this map.", corners, faces };
   if (o.terrainFit) model.terrainFit = true;
   const bad = checkModel(model, `${id}.json`, { center: place.center, reach: scene.reach, outlines, low: lowestOf(scene.hills) });
   if (bad.length) throw new Error(bad.join("\n"));
@@ -61,8 +61,8 @@ export async function addLandmark(folder, file, o, say = () => {}) {
   saveModel(folder, model);
   writeFileSync(join(folder, "scene.json"), JSON.stringify(addToScene(scene, model, place.center)));
   // The map often names only one part of a landmark, or gives the height of its lowest roof.
-  // Houses in a row keep their own names and heights.
-  const known = o.houses ? {} : (facts[o.building] = { ...facts[o.building], name: o.name }), height = known.height;
+  // Houses in a row keep their own names and heights, and one wing says nothing about how tall the whole building is.
+  const known = o.houses ? {} : (facts[o.building] = { ...facts[o.building], name: o.name }), height = o.partly ? undefined : known.height;
   if (height && Math.abs(height - box.high[1]) > box.high[1] * 0.1) delete known.height;
   writeFileSync(join(folder, "facts.json"), `{\n${Object.entries(facts).map(([k, v]) => `${JSON.stringify(k)}:${JSON.stringify(v)}`).join(",\n")}\n}\n`);
   if (!place.sources.some((q) => o.source.startsWith(q.url))) { place.sources.push({ name: o.credit ?? o.by, license: o.license, url: o.source, used: `Shape of ${o.name}` }); writeFileSync(join(folder, "place.json"), `${JSON.stringify(place, null, 2)}\n`); }

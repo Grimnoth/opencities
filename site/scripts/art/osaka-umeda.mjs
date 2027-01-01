@@ -12,7 +12,8 @@ import { glb } from "./tools.mjs";
 
 const PHOTOS = "Fronts and colors follow openly licensed photos, which were only looked at. Lit rooms and shop windows are a made-up pattern.";
 const MODELS = {
-  "osaka-station": { name: "Osaka Station", open: true, notes: `Only the big roof over the platforms, its trusses and the bridges under it, and a plain low floor under the tracks. Osaka City gives about 180 by 100 m for the roof. Its place is read off the open aerial photo on this map, and the heights of its edges are estimated from photos.` },
+  "osaka-station": { name: "Osaka Station", open: true, notes: "Only the big roof over the platforms, its trusses and the bridges under it. Osaka City gives about 180 by 100 m for the roof. Its place is read off the open aerial photo on this map, and the heights of its edges are estimated from photos." },
+  "osaka-station-street": { name: "Osaka Station", partly: true, carries: true, notes: "The street floor under the tracks: the Central and Midosuji Concourses, the passages between them and the ticket gates. Colors, columns, ceilings and floors follow photos of both halls. Where the walls and columns stand is estimated, and signs, maps and shops are left plain." },
   "north-gate-building": { name: "North Gate Building", notes: "The heights of the wings are estimated from photos." },
   "south-gate-building": { name: "South Gate Building", notes: "No good photo shows the north side, over the tracks, so it repeats the south side." },
   "umeda-sky-building": { name: "Umeda Sky Building", open: true, notes: "The north and west sides repeat the south and east ones." },
