@@ -685,6 +685,13 @@ A change to walls, trees, cars or the ground is also seen from the street. Press
 - If Claude in Chrome isn't connected, say so and ask your person to connect it. With another coding agent, use a browser window that your person can see.
 - The project's own commands, such as `npm run speed` and `site/scripts/shots.mjs`, may still start their own browser, because they measure and take pictures the same way every time.
 
+## Check what sits on the ground
+
+- **Whenever terrain changes,** recheck how buildings, roads and railways fit the changed ground. Look for buried or floating buildings, roads and tracks, and check crossings, bridge approaches and track beds. Run `npm run check -- places/us/boston` and `npm run neighbors -- us/boston` for each affected place, substituting its own path. Where the changed ground overlaps another map, inspect the same area in both maps and cross the seam both ways. The neighbor check does not replace a look at buildings or tracks on both maps.
+- **Whenever building geometry changes,** check ground clearance across the changed footprint and from more than one side on the running site. Make sure the intended base meets the ground, walls and roofs aren't buried, and raised parts still have the clearance they are meant to have.
+
+See [Ground, photos and trees](BUILDING.md#ground-photos-and-trees) to tell a real slope from a terrain or building error. Refresh only affected layers with their existing commands; don't rebuild the whole place just to check the fit. Say what you checked and what you couldn't verify in the pull request.
+
 ## Before you open a pull request
 
 **Don't add `hold` for routine work.** Keep unfinished work in draft until the required evidence, including any speed measurements, is ready. Drafts, CI and pending reviews already have their own gates. Only use `hold` for a deliberate exception, with a public reason, owner and release condition as in [On hold](docs/decision-cards.md#on-hold). Never release it just because checks passed or someone said Go.
