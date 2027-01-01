@@ -1,0 +1,10 @@
+{
+  "about": "Earth-brown walls, cream plaster and bare blocks, with bright and rusty metal roofs on dry, red-brown savanna.",
+  "walls": ["#dccbaa", "#c9ab84", "#e8dec9", "#bba488", "#d2b07c", "#b0a594", "#c3906c"],
+  "roofs": ["#b3b0a8", "#a0765d", "#8f8f8b", "#c0bcb2"],
+  "ground": "#b49b72",
+  "road": "#6a6765",
+  "green": "#87894f",
+  "tiles": ["#9f6249", "#8b9192", "#a8a69f", "#8a5443"],
+  "glass": 0.3
+}
