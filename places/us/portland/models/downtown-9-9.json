@@ -1,0 +1,22 @@
+{
+  "id": "downtown-9-9",
+  "name": "Southwest Harvey Milk Street",
+  "building": "w759022040",
+  "by": "modeselektr",
+  "at": [
+    45.51913762127201,
+    -122.66938433913731
+  ],
+  "source": "https://www.openstreetmap.org/way/759022040",
+  "license": "ODbL-1.0",
+  "near": true,
+  "partly": true,
+  "open": true,
+  "hollow": true,
+  "land": true,
+  "terrainFit": true,
+  "replaces": [],
+  "notes": "City of Portland curb, corner, sidewalk, island and pavement markings with OpenStreetMap track axes and pedestrian crossings. Includes the downtown ground streets, MAX and Streetcar corridors. Individual stripe spacing, symbols, panel joints, finishes and clearances are estimates. See LESSONS.md.",
+  "corners": [-916,68,202,-44,0,-111,0,0,-14,97,1,243,-8,0,-7,0,0,1,3,0,6,5,0,13,-5,0,-12,16,0,40,24,0,49,-4,0,2],
+  "faces": [["#b6afa2","plain",0,1,2,3,4,0,2,3,0,3,5,4,3,6,5,3,7,8,9,7,3,10,11,9,3,10,9,3,8,6]]
+}
