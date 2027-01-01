@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url";
 import { recordsOf } from "../src/builder/years-file.mjs";
 import { DRAWN, houseFronts, MOST } from "../src/engine/house-fronts.ts";
 import { HOUSES, styleHouses } from "../src/engine/houses.ts";
+import { FACADE } from "../src/engine/shaders.ts";
 import { checkHouses } from "../src/houses.mjs";
 
 const CENTER = [40, -74], SOURCE = { source: "https://example.org/houses", checked: "2026-12-30" };
@@ -119,6 +120,47 @@ test("fronts have real corners and stay within the limit of triangles", () => {
     assert.ok(triangles > 0, `${name} draws something`);
     assert.ok(triangles <= MOST.small, name);
   }
+});
+
+test("tall Georgian fronts on Beacon Hill and in Dublin have five finite rows of windows", () => {
+  const boston = [40, 0, 0, 0, 0, 4, "", "", 116077, "w405903337", 1869, 123, 1853, 121, 1859, 94, 1876, 96];
+  const dublin = [38, 0, 0, 0, 0, 4, "", "", 106491, "w249785476", 2791, -2196, 2788, -2199, 2796, -2209, 2816, -2192, 2808, -2183];
+  // Dublin's slope lifts the eaves above the six-storey threshold.
+  const heights = new Map([[1395.5, 10.63], [1394, 10.46], [1398, 10.25], [1408, 11.28], [1404, 11.55]]);
+  const rows = [{ b: [], p: [boston, dublin], t: [], h: { georgian: [[116077, 0, 2, 5, 145, 0, 0], [106491, 0, 3, 11, 27, 0, 0]] } }];
+  for (const part of [boston, dublin]) for (const small of [true, false]) {
+    const heads = new Set();
+    for (const g of houseFronts(rows, (x) => heights.get(x) ?? 0, part[10] / 2, -part[11] / 2, true, small)) {
+      if (!g) continue;
+      const { position, aTurn, aLow } = g.attributes;
+      assert.ok(position.array.every(Number.isFinite));
+      // Each pane carries its head height in aLow, shared by windows on the same floor.
+      for (let i = 0; i < position.count; i++) if (aTurn.array[4 * i + 3] === FACADE.glass) heads.add(aLow.getY(i));
+    }
+    assert.equal(heads.size, 5, part[9]);
+  }
+});
+
+test("an invalid front leaves its neighbors intact and warns once per style", (t) => {
+  const warning = t.mock.method(console, "warn", () => {});
+  const styled = dress("georgian"), marks = marksOf(styled, "georgian");
+  const draw = (m, ground) => [...houseFronts([{ b: [], p: styled.whole, t: [], h: { georgian: m } }], ground, 12, 0, true, false)].filter(Boolean);
+  const expected = draw(marks.slice(1), () => 0);
+  assert.ok(expected.length);
+  for (const height of [1e40, NaN]) {
+    const actual = draw(marks, (x) => x < 1 ? height : 0);
+    assert.deepEqual(actual.map((g) => g.attributes.position.array), expected.map((g) => g.attributes.position.array));
+    assert.deepEqual(actual.map((g) => g.index.array), expected.map((g) => g.index.array));
+  }
+  assert.equal(warning.mock.callCount(), 1);
+  assert.match(warning.mock.calls[0].arguments[0], /georgian.*non-finite/i);
+  // A bad second endpoint reaches the checkpoint with a finite footing and eaves.
+  const brownstones = dress("brownstone");
+  brownstones.whole[0][12] = NaN;
+  const rows = [{ b: [], p: brownstones.whole, t: [], h: { brownstone: marksOf(brownstones, "brownstone").slice(0, 1) } }];
+  for (let i = 0; i < 2; i++) assert.equal([...houseFronts(rows, () => 0, 0, 0, true, false)].filter(Boolean).length, 0);
+  assert.equal(warning.mock.callCount(), 2);
+  assert.match(warning.mock.calls[1].arguments[0], /brownstone.*non-finite/i);
 });
 
 test("upright pieces count as wall, so lamps light them and snow stays off", () => {

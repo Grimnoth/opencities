@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
 import { UNSURE, resultOf } from "../scripts/claude-review.mjs";
-import { NOT_ITS_OWN, onlyPlaces } from "../scripts/clearing.mjs";
+import { NOT_ITS_OWN, forPlaces, onlyPlaces } from "../scripts/clearing.mjs";
 import { clear, look, wordsOf } from "../scripts/decided.mjs";
 import { MARKER } from "../src/lib/decisions.ts";
 import { OWNER, backWhy, clearWords, joinMain, openHeads, mayClear, onlyMissing, mergers, mergersOf, ownReview, ownRuns, placesAt, pullUrl, readOne, twinsFor, twinsNow, twinsOf, minutesLeft, readPull, reasonFor, broken, landed, smallOnes, still, stopped, toThank } from "../scripts/auto-merge.mjs";
@@ -80,7 +80,7 @@ const pages = (twins, other) => async (q) => q.startsWith("pullRequests(") ? { p
 const claude = (state, description, createdAt = day(19)) => ({ context: "claude-review", state, description, createdAt, creator: { login: "github-actions" } });
 const checkRuns = good.checks.map((c) => ({ name: c.name, conclusion: "SUCCESS", checkSuite: { app: { slug: c.app }, workflowRun: { event: "pull_request", workflow: { resourcePath: c.from.slice(13) } } } }));
 const reads = async (mark, { says: answer = claude("SUCCESS", "Claude passed it"), oid = "a", trains = true, table = async () => people, checks = checkRuns, twins = pair(), changed = null, since = async () => null, main = null, cwd = ".", ...more } = {}) => (await readPull(7, { quick: true, trains, changed, since, main, cwd, table: table ?? undefined, asks: pages(twins, { pullRequest: {
-  number: 7, title: "New code", state: "OPEN", isDraft: false, mergeable: "MERGEABLE", baseRefName: "main", headRefName: "x", headRefOid: "a", author: { login: "cat" }, labels: list(), comments: list(), reviews: list(), files: list({ path: "site/x.mjs", changeType: "ADDED" }),
+  number: 7, title: "New code", state: "OPEN", isDraft: false, mergeable: "MERGEABLE", baseRefName: "main", headRefName: "x", headRefOid: "a", author: { login: "cat" }, labels: list(), released: list(), comments: list(), reviews: list(), files: list({ path: "site/x.mjs", changeType: "ADDED" }),
   commits: { nodes: [{ commit: { oid, status: mark && { context: mark }, statusCheckRollup: { contexts: list(...checks, answer) } } }] }, ...more,
 } }) }));
 const says = async (...a) => (await reads(...a)).why;
@@ -159,7 +159,7 @@ test("they also clear a place's own build script and drawing scripts, when the p
   assert.equal(ok([krakow, art("krakow.mjs")], "cy"), false, "somebody in another row");
   assert.equal(ok([krakow, art("krakow.mjs")], "ann", "cat", []), false, "without the places on main nobody knows whose it is");
   // Another place's, shared code, and everything else.
-  for (const extra of [builder("us-bath"), art("bath.mjs"), builder("us-krakow"), art("krakowska.mjs"), art("car.mjs"), art("deep/krakow.mjs"), art("krakow.sh"), data("us-bath"), data("us-krakow"), data("pl-krakowska"), data("deep/pl-krakow"), "packages/opencities/src/builder/cities/data/pl-krakow.mjs", "packages/opencities/src/builder/cities/pl-krakow.json", "packages/opencities/src/builder/poland.mjs", "packages/opencities/src/engine/x.ts", "packages/opencities/tests/krakow-trees.test.mjs", "packages/opencities/tests/bath.test.mjs", "packages/opencities/tests/trees.test.mjs", "packages/opencities/tests/fixtures/krakow.test.mjs", "packages/opencities/tests/krakow.mjs", "site/tests/krakow.test.mjs", "BUILDING.md", "package.json", ".github/workflows/check.yml", "site/scripts/art/../krakow.mjs", "site/scripts/krakow.mjs"]) assert.equal(ok([krakow, builder("pl-krakow"), extra]), false, extra);
+  for (const extra of [builder("us-bath"), art("bath.mjs"), builder("us-krakow"), art("krakowska.mjs"), art("car.mjs"), art("deep/krakow.mjs"), art("krakow.sh"), data("us-bath"), data("us-krakow"), data("pl-krakowska"), data("deep/pl-krakow"), "packages/opencities/src/builder/cities/data/pl-krakow.mjs", "packages/opencities/src/builder/cities/pl-krakow.json", "packages/opencities/src/engine/x.ts", "packages/opencities/tests/fixtures/krakow.test.mjs", "packages/opencities/tests/krakow.mjs", "site/tests/krakow.test.mjs", "package.json", ".github/workflows/check.yml", "site/scripts/art/../krakow.mjs", "site/scripts/krakow.mjs"]) assert.equal(ok([krakow, builder("pl-krakow"), extra]), false, extra);
   // Names that begin alike: the longest that fits decides.
   const jose = "places/us/san-jose/scene.json", cabo = "places/mx/san-jose-del-cabo/scene.json";
   assert.ok(ok([jose, art("san-jose-cathedral.mjs")])); assert.ok(ok([cabo, art("san-jose-del-cabo-church.mjs")]));
@@ -178,8 +178,16 @@ test("they also clear a place's own build script and drawing scripts, when the p
   assert.equal(ok(["places/gb/bath/place.json", art("bath-abbey.mjs")]), false);
   assert.ok(ok([krakow, "site/x.mjs"], "bo", "bo"), "those with everything still clear everything");
 });
-test("they also clear a place's own test, by its whole name", () => {
-  const main = ["pl/krakow", "es/granada", "ni/granada", "us/chicago", "hk/hong-kong"], ok = (files, places = main) => mayClear(people, "ann", "cat", files, places), own = (name) => `packages/opencities/tests/${name}.test.mjs`, map = (id) => `places/${id}/place.json`;
+test("they also clear the shared code that builds maps, when it comes with a place", () => {
+  const main = ["pl/krakow", "us/bath"], krakow = "places/pl/krakow/scene.json", ok = (files, login = "ann", author = "cat") => mayClear(people, login, author, files, main), own = "packages/opencities/src/builder/cities/pl-krakow.mjs";
+  const shared = ["packages/opencities/src/builder/records.mjs", "packages/opencities/src/builder/streets/lanes.mjs", "packages/opencities/src/plants/acer.json", "packages/opencities/bin/opencities.mjs", "packages/opencities/tests/trees.test.mjs", "BUILDING.md"];
+  for (const f of shared) { assert.ok(ok([krakow, own, f]), f); assert.equal(ok([f]), false, `${f} alone`); assert.equal(ok([krakow, f], "ann", "Ann"), false, "their own"); assert.equal(ok([krakow, f], "cy"), false, "somebody in another row"); assert.equal(onlyPlaces([krakow, f], main), false, `${f} still goes in the slow lane`); }
+  assert.ok(ok([krakow, own, ...shared])); assert.equal(ok(shared), false, "all of it without a place");
+  for (const f of ["packages/opencities/src/builder/cities/us-bath.mjs", "packages/opencities/src/builder/../engine/x.mjs", "packages/opencities/src/builder/x.ts", "packages/opencities/src/check.mjs", "packages/opencities/src/engine/hills.ts", "packages/opencities/npm/README.md", "packages/opencities/package.json", "site/scripts/clearing.mjs", "site/scripts/art/car.mjs", "docs/reviewing.md", "AGENTS.md", "package-lock.json", ".agents/skills/land/SKILL.md", ".github/workflows/check.yml"]) assert.equal(ok([krakow, ...shared, f]), false, f);
+  assert.ok([null, undefined, []].every((files) => forPlaces(files, main) === false));
+});
+test("a place's own test counts as its own, by its whole name", () => {
+  const main = ["pl/krakow", "es/granada", "ni/granada", "us/chicago", "hk/hong-kong"], ok = (files, places = main) => onlyPlaces(files, places), own = (name) => `packages/opencities/tests/${name}.test.mjs`, map = (id) => `places/${id}/place.json`;
   for (const name of ["krakow", "pl-krakow"]) assert.ok(ok([map("pl/krakow"), own(name)]), name);
   assert.equal(ok([own("krakow")]), false, "a test alone");
   assert.equal(ok([map("pl/krakow"), own("krakow")], []), false, "without the places on main nobody knows whose it is");
@@ -275,6 +283,15 @@ test("a cleared one still needs everything else", async () => {
   assert.match(await says(cleared(), { mergeable: "CONFLICTING" }), /cleanly/);
   assert.match(await says(cleared(), { checks: checkRuns.slice(1) }), /hasn't passed/);
   assert.match(await says(cleared(), { comments: { totalCount: 101, nodes: [] } }), /too many/);
+});
+test("taking the label hold off ends what was cleared before, and a new clearing counts", async () => {
+  const off = (at, name = "hold") => list({ createdAt: day(at), label: { name } });
+  for (const at of [20, 21]) assert.equal(await says(cleared(), { released: off(at) }), "its label hold came off after it was cleared", "also in the same second, and whoever took it off");
+  assert.equal(await says(cleared({ createdAt: day(22) }), { released: off(21) }), null);
+  assert.equal(await says(cleared(), { released: off(21, "waiting-on-contributor") }), null, "another label says nothing about landing");
+  // Someone put it on and took it off twice, and the later time decides.
+  assert.match(await says(cleared(), { released: list(...off(18).nodes, ...off(21).nodes) }), /came off/);
+  for (const released of [undefined, null, {}]) assert.match(await says(cleared(), { released }), /didn't say whether it was on hold/);
 });
 test("whoever speaks up after the clearing stops it", async () => {
   const comment = (login, authorAssociation, createdAt) => ({ comments: list({ author: { login }, authorAssociation, createdAt }) }), review = (login, authorAssociation, state, submittedAt) => ({ reviews: list({ author: { login }, authorAssociation, state, submittedAt }) });
@@ -437,7 +454,7 @@ const cardOf = (at, more) => word("bo", `${MARKER}\n\`\`\`json\n${JSON.stringify
 const decided = async ({ me = "bo", mark = null, answer = claude("SUCCESS", "Claude passed it"), checks = checkRuns, said = [cardOf(18)], card = said[0]?.url ?? null, assigned = [], joins = [{ path: "site/x.mjs", mode: "100644" }], reviewed = { sha: COMMIT, main: "0123456789ab" }, since = async () => null, ran = async () => null, now = {}, later = said, ...more } = {}) => {
   let n = 0;
   const asks = pages(list({ number: 7, headRefOid: COMMIT }), { pullRequest: {
-    number: 7, title: "New code", state: "OPEN", isDraft: false, mergeable: "MERGEABLE", baseRefName: "main", headRefName: "x", headRefOid: COMMIT, author: { login: "cat" }, labels: list(), assignees: list(...assigned.map((login) => ({ login }))), comments: list(...said), reviews: list(), files: list({ path: "site/x.mjs", changeType: "ADDED" }),
+    number: 7, title: "New code", state: "OPEN", isDraft: false, mergeable: "MERGEABLE", baseRefName: "main", headRefName: "x", headRefOid: COMMIT, author: { login: "cat" }, labels: list(), released: list(), assignees: list(...assigned.map((login) => ({ login }))), comments: list(...said), reviews: list(), files: list({ path: "site/x.mjs", changeType: "ADDED" }),
     commits: { nodes: [{ commit: { oid: COMMIT, status: { context: mark, claude: answer }, statusCheckRollup: { contexts: list(...checks, answer) } } }] }, ...more,
   } });
   const r = await look({ number: 7, sha: COMMIT, card }, { read: READ, me, main: "0123456789abcdef", page: PAGE, cwd: "/", joined: async () => joins, asks: async (...q) => { const a = await asks(...q); return a.pullRequest && n++ ? { ...a, pullRequest: { ...a.pullRequest, comments: list(...later) } } : a; }, quick: true, ran, since, reviewed: () => reviewed, ...now });
@@ -459,7 +476,7 @@ test("a Go on the board clears a commit that was read, and only by somebody who 
 test("a Go doesn't overrule what stops a train", async () => {
   for (const [more, why] of [
     [{ headRefOid: "d".repeat(40) }, /newer commit/], [{ state: "CLOSED" }, /isn't open/], [{ joins: null }, /doesn't join/], [{ joins: [{ path: ".github/workflows/x.yml", mode: "100644" }] }, /changes \.github/],
-    [{ labels: list({ name: "hold" }) }, /label hold.*take the label off yourself/], [{ isDraft: true }, /draft/], [{ checks: checkRuns.slice(1) }, /check "places" hasn't passed/], [{ ran: async () => "its checks ran on something else" }, /ran on something else/],
+    [{ labels: list({ name: "hold" }) }, /label hold.*take the label off yourself, then choose Go again/], [{ released: list({ createdAt: day(23), label: { name: "hold" } }) }, /hold came off after the board was read/], [{ isDraft: true }, /draft/], [{ checks: checkRuns.slice(1) }, /check "places" hasn't passed/], [{ ran: async () => "its checks ran on something else" }, /ran on something else/],
     [{ answer: claude("FAILURE", "Claude found something") }, /Claude/], [{ answer: claude("SUCCESS", "x"), reviews: list({ author: { login: "ann" }, authorAssociation: "MEMBER", state: "CHANGES_REQUESTED", submittedAt: day(19) }) }, /ann asked for changes/],
     [{ mark: cleared({ state: "FAILURE", creator: { login: "ann", __typename: "User" }, description: "ann took it off the train" }) }, /off the train/],
     [{ said: [cardOf(18), word("ann", "Wait", 23)] }, /ann said something after the board was read/], [{ said: [cardOf(18), word("bo", "Wait", 23)] }, /bo said something after/], [{ said: [cardOf(18), word("ann", "Wait", 17, { lastEditedAt: day(23) })] }, /ann said/],

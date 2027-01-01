@@ -69,9 +69,9 @@ function kit({ near, far, put, stop }) {
 const moved = ([x, y], turn, a, b) => [x + a * Math.cos(turn) - b * Math.sin(turn), y + a * Math.sin(turn) + b * Math.cos(turn)], round = (p, r) => Array.from({ length: 8 }, (_, k) => moved(p, (k * Math.PI) / 4, r, 0));
 
 const parts = [
-  { key: "flatiron", id: "flatiron-plazas", name: "Flatiron Public Plazas", building: "w264645706", at: [-335, -2000], shade: "#e8b53a", rooms: { w474864229: 5.2, r14877917: 6, w530038747: 6 },
+  { key: "flatiron", id: "flatiron-plazas", name: "Flatiron Public Plazas", building: "w474864229", at: [-335, -2000], shade: "#e8b53a", rooms: { w474864229: 5.2, r14877917: 6, w530038747: 6 },
     line: [[-372, -2125], [-308, -1868]], notes: "The plazas of Broadway from 22nd to 25th Street, beside the Flatiron Building. Their outlines and each block of granite are from OpenStreetMap. The tan paving, planters, tables and yellow umbrellas are as in openly licensed photos of 2017 to 2025, but the map doesn't say where the planters and tables stand, so their spots are made up. Sizes are estimated. Left out: the lawn, kiosks, clock, signs and the posts along the bike lanes." },
-  { key: "herald", id: "herald-square-plazas", name: "Herald Square and Greeley Square plazas", building: "w265301722", at: [-222, -1140], shade: "#31508f", rooms: { r15001528: 6, w1121932360: 0, r15004229: 6 },
+  { key: "herald", id: "herald-square-plazas", name: "Herald Square and Greeley Square plazas", building: "r15001528", at: [-222, -1140], shade: "#31508f", rooms: { r15001528: 6, w1121932360: 0, r15004229: 6 },
     line: [[-262, -1275], [-190, -1005]], notes: "The plazas of Broadway from 32nd to 35th Street, with the two small parks beside them. Their outlines and each block of granite are from OpenStreetMap. The paving, planters, tables and blue umbrellas are as in openly licensed photos of 2022 and 2023, but the map doesn't say where the planters and tables stand, so their spots are made up. Sizes are estimated. Left out: the monuments, fences, kiosks, lamps and table tennis tables." },
 ];
 // Houses of the map near a plaza, whose walls can stand a little inside its outline.

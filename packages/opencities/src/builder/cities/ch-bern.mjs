@@ -7,5 +7,5 @@ const SCAN = { ...SURFACE, used: "Heights, shapes and colors of roofs, and posit
 export default {
   box: BERN, ground: swissGround, whole: true, hilly: true, step: 16, groundSource: { ...GROUND, used: "Bare ground" },
   roofs: swissRoofs, source: SCAN,
-  trees: { whole: true, every: true, read: (box) => swissTrees(MOST)(box, console.log), source: SCAN }, mostTrees: MOST,
+  trees: { positionsOnly: true, whole: true, every: true, read: (box) => swissTrees(MOST)(box, console.log), source: SCAN }, mostTrees: MOST,
 };

@@ -24,6 +24,12 @@ export async function cityTrees(center, box, shapesOnly = false, say) {
 /** A survey that names trees already on the map, without planting new ones. */
 export const treeSurveyIn = (center) => cityAt(center)?.survey;
 
+/** Whether a city's own data takes precedence over a shared inventory. */
+export const hasCityTreeInventory = (center) => {
+  const city = cityAt(center);
+  return Boolean(city?.trees || city?.survey);
+};
+
 /** Whether mountains stand inside this city, so it needs finer ground and the country around it. */
 export const hasMountains = (center) => Boolean(cityAt(center)?.mountains);
 
@@ -41,6 +47,8 @@ export const drawsFalls = (center) => Boolean(cityAt(center)?.falls);
 
 /** How far apart this city's ground heights are, in meters, where a cliff needs them closer than usual. */
 export const groundStep = (center) => cityAt(center)?.step ?? null;
+/** How far the country around a mountain map is drawn, in meters from its middle, for a place that is known for a summit farther away than usual, such as Etna seen from Taormina. */
+export const farIn = (center) => cityAt(center)?.far;
 
 /** Whether raised railways are drawn as well as raised roads. */
 export const raisesRails = (center) => Boolean(cityAt(center)?.rails);

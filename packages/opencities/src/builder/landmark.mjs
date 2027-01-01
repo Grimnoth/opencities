@@ -36,6 +36,8 @@ export async function addLandmark(folder, file, o, say = () => {}) {
   if (!outlines.has(o.building) && o.at) outlines.set(o.building, []);
   if (!outlines.has(o.building)) throw new Error(`${o.building} isn't on this map. Click the building on the site to find its id, or add --at "lat, lon" if the map doesn't count it as a building.`);
   if (existsSync(join(folder, "buildings", `${o.building}.json`)) && json(`buildings/${o.building}.json`).sections?.length) throw new Error(`Someone already shaped this building in buildings/${o.building}.json, and its sections would hide the model. Take out its sections first, and say so in the pull request.`);
+  // The model's name goes to its map id. On a street that must be the street's own way, or the house whose id it borrows is called after the street.
+  if (o.paving && facts[o.building]?.name !== o.name && [...scene.buildings.map((b) => b[0]), ...(scene.parts ?? []).map((q) => q[9])].includes(o.building)) throw new Error(`${o.building} is a building, and the paving would name it "${o.name}". Use the map id of the street or square itself.`);
   const id = o.id ?? o.name.toLowerCase().replace(/œ/g, "oe").replace(/æ/g, "ae").normalize("NFD").replace(/\p{M}/gu, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   const { soup, ...pictures } = await readGlb(readFileSync(file)), turned = moved(soup, { scale: o.scale, turn: o.turn }), first = boxOf(turned.position), p = project(place.center);
   let at = o.at, by = [0, 0, 0];
@@ -48,7 +50,7 @@ export async function addLandmark(folder, file, o, say = () => {}) {
   const s = moved(turned, { by }), box = boxOf(s.position), size = [0, 1, 2].map((j) => box.high[j] - box.low[j]);
   const simple = o.plain ? moved(moved((await readGlb(readFileSync(o.plain))).soup, { scale: o.scale, turn: o.turn }), { by }) : s, light = o.far ? { ...simple, color: simple.color.map(o.far) } : simple;
   const houses = Array.isArray(o.houses) ? o.houses : o.houses && [o.building, ...(o.replaces ?? [])].flatMap((building) => (outlines.get(building) ?? []).map((ring) => ({ building, outline: ring.map((q) => { const { lat, lon } = p.from(q); return [lat, lon].map((n) => Math.round(n * 1e6) / 1e6); }) })));
-  const { corners, faces } = await lightShape(light), model = { id, name: o.name, building: o.building, by: o.by, at: at.map((n) => Math.round(n * 1e6) / 1e6), source: o.source, license: o.license, near: true, ...(o.partly && { partly: true }), ...(o.hollow && { hollow: true }), ...(o.land && { land: true }), replaces: o.replaces ?? [], ...(houses && { houses }), ...(o.open && { open: true }), ...(o.road && { road: o.road }), ...(o.gates && { gates: o.gates }), notes: o.notes ?? "Shape from the author's own 3D model, simplified for this map.", corners, faces };
+  const { corners, faces } = await lightShape(light), model = { id, name: o.name, building: o.building, by: o.by, at: at.map((n) => Math.round(n * 1e6) / 1e6), source: o.source, license: o.license, near: true, ...(o.partly && { partly: true }), ...(o.hollow && { hollow: true }), ...(o.land && { land: true }), replaces: o.replaces ?? [], ...(houses && { houses }), ...(o.open && { open: true }), ...(o.carries && { carries: true }), ...(o.road && { road: o.road }), ...(o.gates && { gates: o.gates }), notes: o.notes ?? "Shape from the author's own 3D model, simplified for this map.", corners, faces };
   if (o.terrainFit) model.terrainFit = true;
   const bad = checkModel(model, `${id}.json`, { center: place.center, reach: scene.reach, outlines, low: lowestOf(scene.hills) });
   if (bad.length) throw new Error(bad.join("\n"));
@@ -59,8 +61,8 @@ export async function addLandmark(folder, file, o, say = () => {}) {
   saveModel(folder, model);
   writeFileSync(join(folder, "scene.json"), JSON.stringify(addToScene(scene, model, place.center)));
   // The map often names only one part of a landmark, or gives the height of its lowest roof.
-  // Houses in a row keep their own names and heights.
-  const known = o.houses ? {} : (facts[o.building] = { ...facts[o.building], name: o.name }), height = known.height;
+  // Houses in a row keep their own names and heights, and one wing says nothing about how tall the whole building is.
+  const known = o.houses ? {} : (facts[o.building] = { ...facts[o.building], name: o.name }), height = o.partly ? undefined : known.height;
   if (height && Math.abs(height - box.high[1]) > box.high[1] * 0.1) delete known.height;
   writeFileSync(join(folder, "facts.json"), `{\n${Object.entries(facts).map(([k, v]) => `${JSON.stringify(k)}:${JSON.stringify(v)}`).join(",\n")}\n}\n`);
   if (!place.sources.some((q) => o.source.startsWith(q.url))) { place.sources.push({ name: o.credit ?? o.by, license: o.license, url: o.source, used: `Shape of ${o.name}` }); writeFileSync(join(folder, "place.json"), `${JSON.stringify(place, null, 2)}\n`); }
