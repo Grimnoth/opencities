@@ -193,6 +193,9 @@
     "facing": 228,
     "rise": -0.25
   },
+  "famousTrees": [
+    {"species": "Platanus x hispanica", "walks": [{"line": [[41.38459, 2.17067], [41.38374, 2.17124], [41.38305, 2.17169], [41.38131, 2.17313], [41.3802, 2.1741], [41.37946, 2.17473], [41.37863, 2.1755], [41.37735, 2.17633]], "wide": 10}], "rows": true, "apart": 9, "tall": 15, "source": "https://bcnroc.ajuntament.barcelona.cat/jspui/bitstream/11703/91364/4/11506.pdf.txt", "checked": "2026-12-30"}
+  ],
   "pits": [
     {
       "name": "Escales de Montjuïc",

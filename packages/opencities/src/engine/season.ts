@@ -3,7 +3,7 @@ import type { Blossoms } from "./data.ts";
 /** The first and the last day of something, as "03-22". It can run over New Year. */
 export type Season = { from: string; to: string };
 /** What a place can have at a time of the year. */
-export type Moment = "cherry" | "jacaranda" | "christmas";
+export type Moment = "cherry" | "jacaranda" | "ipe" | "christmas";
 /** The Christmas lights of a place: when they are on, and the spots with the most of them, each with how far they reach in meters. The site takes this from `christmas.json`. */
 export type Merry = Season & { spots?: [lat: number, lon: number, within: number][] };
 type Has = { blossoms?: Pick<Blossoms, "from" | "to" | "tree">; merry?: Season };

@@ -3,7 +3,7 @@ import { siteModel } from "../builder/site-model.mjs";
 import { modelGeometry } from "./models.ts";
 import { buildingGeometry, flatGeometry, roadGeometry, type SceneData } from "./build.ts";
 import { compact, letGo } from "./corners.ts";
-import { picture, treeShapes } from "./detail.ts";
+import { manyOf, picture, treeShapes } from "./detail.ts";
 import { frontOf, pairs } from "./facades.ts";
 import { tileOf } from "./grid.ts";
 import { type Deck, decksOf, type Ground, paintFlat } from "./hills.ts";
@@ -183,8 +183,7 @@ export function mountWorld(el: HTMLElement, { base = "/world", camera: start, on
         }
         const middle = new THREE.Vector3(x0 + wide / 2, ground(x0 + wide / 2, z0 + deep / 2) + 10, z0 + deep / 2);
         const shadow = new THREE.Group(), [near, far] = crowns.sort(spots, feet).map((groups, simple) => new THREE.Group().add(...groups.map(({ model, count, spots, feet }) => {
-          const g = new THREE.InstancedBufferGeometry();
-          for (const name of ["position", "normal", "aLeaf"]) g.setAttribute(name, model.attributes[name].clone());
+          const g = manyOf(model, true);
           g.setAttribute("aTree", spots); g.setAttribute("aGround", feet);
           g.instanceCount = count;
           g.boundingSphere = new THREE.Sphere(middle, Math.hypot(wide, deep) / 2 + 40);

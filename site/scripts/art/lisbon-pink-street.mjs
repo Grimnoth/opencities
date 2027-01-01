@@ -16,7 +16,7 @@ function pink(s, v) {
 }
 const paint = await picture({ long: 4, wide: 2 * HALF, pixels: [480, 648], color: pink, surface: "paint" });
 await place.model({
-  at: street.at(street.long / 2, 0), id: "pink-street", name: "Pink Street", building: "w96358448",
+  at: street.at(street.long / 2, 0), id: "pink-street", name: "Pink Street", building: "w708571905",
   notes: "The pink asphalt of Rua Nova do Carvalho. It covers the part without cars on the map, through the arch under Rua do Alecrim. Openly licensed photos show pink on both sides of the arch and under it. The color is from them too. The width of the pink, 3.8 m between two white bands, is estimated from people in them and from the 8 m between the houses. The sidewalks are the map's own. Left out: the white lines across it, which only older photos show, and the umbrellas, terraces, signs and posts.",
 }, (to) => ribbon(to, street, paint, { from: 0, to: street.long, u0: -HALF, u1: HALF, up: UP, across: 4, edge: "stone #8b8982", plain: "plain #d6608f" }));
 // The ground tilts sideways and along the street, so strips run across it, one behind the other up to both ends.
