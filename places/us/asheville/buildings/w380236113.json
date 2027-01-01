@@ -1,0 +1,163 @@
+{
+  "id": "w380236113",
+  "name": "Asheville City Hall",
+  "by": "groundscoreapp2",
+  "facts": {
+    "height": {
+      "value": 58.2,
+      "source": "https://skyscraperpage.com/cities/?buildingID=1265",
+      "checked": "2026-12-30"
+    }
+  },
+  "shapeSources": [
+    "https://apps.nationalmap.gov/downloader/",
+    "https://commons.wikimedia.org/wiki/File:Asheville_City_Hall,_Asheville,_NC_(46691736032).jpg"
+  ],
+  "notes": "Stepped Art Deco setbacks and octagonal terracotta lantern proportions from 2017 USGS 3DEP 1m LiDAR (NC_Phase5_Buncombe_2017) and Wikimedia Commons photos. Cupola peak rises ~60.5 m above the sloping average ground under the footprint (east plaza drops lower than the Pack Square main entrance).",
+  "sections": [
+    {
+      "outline": [
+        [
+          35.5955959,
+          -82.5486676
+        ],
+        [
+          35.5956753,
+          -82.548299
+        ],
+        [
+          35.5953497,
+          -82.548193
+        ],
+        [
+          35.5952703,
+          -82.5485615
+        ]
+      ],
+      "top": 15.5,
+      "windows": "separate",
+      "wall": "#d8ceb8",
+      "roofColor": "#a69d8e"
+    },
+    {
+      "outline": [
+        [
+          35.5953704,
+          -82.548237
+        ],
+        [
+          35.5956396,
+          -82.5483247
+        ],
+        [
+          35.5955752,
+          -82.5486236
+        ],
+        [
+          35.595306,
+          -82.5485359
+        ]
+      ],
+      "base": 14.5,
+      "top": 45.5,
+      "windows": "separate",
+      "wall": "#b89674",
+      "roofColor": "#9c8f82"
+    },
+    {
+      "outline": [
+        [
+          35.5953971,
+          -82.5482856
+        ],
+        [
+          35.5955968,
+          -82.5483507
+        ],
+        [
+          35.5955485,
+          -82.5485749
+        ],
+        [
+          35.5953488,
+          -82.5485098
+        ]
+      ],
+      "base": 44.5,
+      "top": 50.5,
+      "roof": "pointed",
+      "roofHeight": 2.5,
+      "windows": "separate",
+      "wall": "#c4a382",
+      "roofColor": "#a85d52"
+    },
+    {
+      "outline": [
+        [
+          35.5954238,
+          -82.5483343
+        ],
+        [
+          35.595554,
+          -82.5483768
+        ],
+        [
+          35.5955218,
+          -82.5485262
+        ],
+        [
+          35.5953916,
+          -82.5484838
+        ]
+      ],
+      "base": 49,
+      "top": 54.5,
+      "windows": "none",
+      "wall": "#cbb090",
+      "roofColor": "#a85d52"
+    },
+    {
+      "outline": [
+        [
+          35.5955119,
+          -82.548443
+        ],
+        [
+          35.5954931,
+          -82.5484732
+        ],
+        [
+          35.5954624,
+          -82.5484783
+        ],
+        [
+          35.5954378,
+          -82.5484552
+        ],
+        [
+          35.5954337,
+          -82.5484175
+        ],
+        [
+          35.5954525,
+          -82.5483873
+        ],
+        [
+          35.5954832,
+          -82.5483822
+        ],
+        [
+          35.5955078,
+          -82.5484053
+        ]
+      ],
+      "base": 53.5,
+      "top": 60.5,
+      "roof": "dome",
+      "roofHeight": 5.5,
+      "windows": "none",
+      "wall": "#b85d52",
+      "roofColor": "#b85d52"
+    }
+  ]
+}

@@ -3,16 +3,18 @@ import * as THREE from "three";
 import type { Look } from "./bird-looks.ts";
 import type { Measures } from "./bird-shape.ts";
 
-// The graphics card folds and beats the wings, turns the heads and bends birds down to eat. aGo.x is 1 with folded wings, 0 in the air and up to 2 for a bird that rests on its belly, y is how the wings beat or -1 for gliding, z is where the head turns, and w how far the head is down (above 0) or pushed forward (below 0).
+// The graphics card folds and beats the wings, turns the heads and bends birds down to eat. aGo.x is 1 with folded wings, 0 in the air and up to 2 for a bird that rests on its belly, y is how the wings beat or -1 for gliding, z is where the head turns, and w how far the head is down (above 0) or pushed forward (below 0). aWater is the height of the water that it swims in.
 
 /** How far a bird that rests comes down, of the height of its belly. */
 export const LOW = 0.85;
 /** Lit like the posts and benches around them. See posts.ts. */
 const FRAGMENT = /* glsl */ `
   uniform vec3 uSun, uBeam, uShade, uHorizon; uniform float uStorm, uFar; uniform vec2 uMarks;
-  varying vec3 vColor; varying vec3 vOut; varying float vDist; varying vec4 vAt;
+  varying vec3 vColor; varying vec3 vOut; varying float vDist, vOver; varying vec4 vAt;
   float dots(vec2 p) { vec2 c = floor(p), f = fract(p) - 0.5, o = fract(sin(vec2(dot(c, vec2(12.99, 78.23)), dot(c, vec2(39.35, 11.14)))) * 4375.5) - 0.5; return 1.0 - smoothstep(0.1, 0.26, length(f - o * 0.5)); }
   void main() {
+    // The sea is drawn without depth, so it would show the feet of a bird that swims in it.
+    if (vOver < 0.0) discard;
     vec3 n = normalize(gl_FrontFacing ? vOut : -vOut), k = vColor;
     // Markings fade out before they are finer than the screen.
     float close = 1.0 - smoothstep(5.0, 14.0, vDist);
@@ -28,12 +30,12 @@ const FRAGMENT = /* glsl */ `
     gl_FragColor = vec4(mix(c, uHorizon, smoothstep(uFar * 0.32, uFar * 1.25, vDist)), 1.0);
   }`;
 const HEAD = /* glsl */ `
-  attribute vec3 aColor; attribute float aLimb; attribute vec4 aGo;
-  varying vec3 vColor; varying vec3 vOut; varying float vDist; varying vec4 vAt;
+  attribute vec3 aColor; attribute float aLimb, aWater; attribute vec4 aGo;
+  varying vec3 vColor; varying vec3 vOut; varying float vDist, vOver; varying vec4 vAt;
   void swing(inout vec3 p, inout vec3 n, vec3 o, float a) { float s = sin(a), c = cos(a); p -= o; p.yz = vec2(c * p.y - s * p.z, s * p.y + c * p.z); n.yz = vec2(c * n.y - s * n.z, s * n.y + c * n.z); p += o; }`;
 const TAIL = /* glsl */ `
     vColor = aColor * instanceColor; vOut = mat3(instanceMatrix) * n;
-    vec4 mv = modelViewMatrix * instanceMatrix * vec4(p, 1.0);
+    vec4 at = instanceMatrix * vec4(p, 1.0), mv = modelViewMatrix * at; vOver = at.y - aWater;
     vDist = -mv.z; gl_Position = projectionMatrix * mv;`;
 
 export function birdPaint(look: Look, m: Measures, uniforms: Record<string, THREE.IUniform>) {

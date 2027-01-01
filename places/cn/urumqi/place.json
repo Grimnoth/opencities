@@ -1,0 +1,162 @@
+{
+  "id": "cn/urumqi",
+  "name": "Ürümqi",
+  "region": "Xinjiang",
+  "country": "China",
+  "names": {
+    "zh": {
+      "name": "乌鲁木齐市",
+      "region": "新疆维吾尔自治区"
+    },
+    "es": {
+      "name": "Urumchi",
+      "region": "Sinkiang"
+    },
+    "fr": {
+      "name": "Ürümqi",
+      "region": "Xinjiang"
+    },
+    "ja": {
+      "name": "ウルムチ市",
+      "region": "新疆ウイグル自治区"
+    },
+    "de": {
+      "name": "Urumtschi",
+      "region": "Xinjiang"
+    },
+    "pt": {
+      "name": "Ürümqi",
+      "region": "Xinjiang"
+    },
+    "it": {
+      "name": "Ürümqi",
+      "region": "Xinjiang"
+    },
+    "ko": {
+      "name": "우루무치시",
+      "region": "신장위구르자치구"
+    },
+    "hi": {
+      "name": "उरुमची",
+      "region": "शिंजियांग"
+    },
+    "pl": {
+      "name": "Urumczi",
+      "region": "Sinciang"
+    },
+    "ru": {
+      "name": "Урумчи",
+      "region": "Синьцзян"
+    },
+    "he": {
+      "name": "אורומצ'י",
+      "region": "שינג'יאנג"
+    },
+    "fi": {
+      "name": "Ürümqi",
+      "region": "Xinjiang"
+    },
+    "ar": {
+      "name": "أورومتشي",
+      "region": "سنجان"
+    },
+    "id": {
+      "name": "Wulumuqi",
+      "region": "Xinjiang"
+    },
+    "tr": {
+      "name": "Urumçi",
+      "region": "Sincan Uygur Özerk Bölgesi"
+    },
+    "vi": {
+      "name": "Ürümqi",
+      "region": "Tân Cương"
+    },
+    "ne": {
+      "name": "उरुम्की"
+    },
+    "th": {
+      "name": "อุรุมชี",
+      "region": "เขตปกครองตนเองซินเจียงอุยกูร์"
+    }
+  },
+  "kind": "city",
+  "center": [
+    43.81,
+    87.605
+  ],
+  "reach": 6000,
+  "population": 4054369,
+  "populationSource": "https://www.openstreetmap.org/relation/2752472",
+  "qualifies": "Ürümqi has about 4,054,369 people.",
+  "osm": "relation/2752472",
+  "wikidata": "Q16959",
+  "within": null,
+  "alone": {
+    "source": "https://www.openstreetmap.org/relation/2752472",
+    "checked": "2026-12-31"
+  },
+  "style": "urumqi",
+  "maintainers": [
+    "dickinsonre"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 10508,
+    "drawn": 10508,
+    "recorded": 6,
+    "floors": 7581,
+    "guessed": 2921,
+    "sections": 31,
+    "bridges": 995,
+    "trees": 50784,
+    "mappedTrees": 7
+  },
+  "relief": 426,
+  "built": "2026-12-31",
+  "added": "2026-12-31",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "dickinsonre",
+      "license": "CC0-1.0",
+      "url": "https://github.com/dickinsonre/opencities",
+      "used": "Shape of International Grand Bazaar"
+    }
+  ],
+  "landmarks": [
+    {"id":"w37519381","name":"International Grand Bazaar","wikidata":"Q5594309","names":{"zh":"新疆国际大巴扎","es":"Gran Bazar Internacional de Xinjiang","ja":"大バザール","ko":"신장 국제 대바자르","ar":"بازار شينجيانغ الدولي الكبير","id":"Bazar Besar"}},
+    {"id":"w1422983169","name":"Xinjiang Museum","wikidata":"Q4306190","names":{"zh":"新疆维吾尔自治区博物馆","es":"Museo de Sinkiang","fr":"Musée de la région autonome ouïghoure du Xinjiang","ja":"新疆ウイグル自治区博物館","it":"Museo dello Xinjiang","ru":"Музей Синьцзян-Уйгурского автономного района","id":"Museum Wilayah Xinjiang"}},
+    {"id":"w37519112","name":"People's Theater","wikidata":"Q65053026","names":{"zh":"新疆人民剧场"}},
+    {"id":"w780634161","name":"Fortune Plaza","wikidata":"Q8070910","names":{"zh":"中信银行大厦","fr":"Fortune Plaza","ja":"中信銀行大廈","pl":"Fortune Plaza"}},
+    {"id":"w1054985248","name":"Shaanxi Grand Mosque","wikidata":"Q25695395","names":{"zh":"乌鲁木齐陕西大寺","fr":"Mosquée Shaanxi d'Ürümqi","ja":"ウルムチ陕西モスク"}}
+  ],
+  "view": {
+    "at": [
+      43.7786,
+      87.6151
+    ],
+    "facing": 20,
+    "distance": 420,
+    "rise": 0.3
+  },
+  "walk": {
+    "at": [
+      43.7779,
+      87.6152
+    ],
+    "facing": 0,
+    "rise": 0.25
+  }
+}

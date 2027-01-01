@@ -1,0 +1,81 @@
+{
+  "id": "np/chainpur",
+  "name": "Chainpur",
+  "region": "Sudurpashchim Province",
+  "country": "Nepal",
+  "kind": "city",
+  "center": [
+    29.5515,
+    81.1973
+  ],
+  "reach": 6000,
+  "population": 21933,
+  "populationSource": "https://www.citypopulation.de/en/nepal/mun/admin/bajhang/6805__jaya_prithvi/",
+  "qualifies": "Chainpur is in Jaya Prithvi Municipality, which has about 21,933 people.",
+  "osm": "relation/10470785",
+  "wikidata": "Q17870386",
+  "style": "city",
+  "maintainers": [
+    "meravi"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 8984,
+    "drawn": 8984,
+    "recorded": 1,
+    "floors": 0,
+    "guessed": 8983,
+    "sections": 1,
+    "bridges": 2,
+    "trees": 45303,
+    "mappedTrees": 346
+  },
+  "relief": 1487,
+  "built": "2026-12-31",
+  "added": "2026-12-31",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "view": {
+    "at": [
+      29.5515,
+      81.1973
+    ],
+    "facing": 35,
+    "distance": 600,
+    "rise": 0.35
+  },
+  "landmarks": [
+    {
+      "id": "w833898098",
+      "name": "Jayaprithibi Municipality office"
+    },
+    {
+      "id": "w370329721",
+      "name": "Surma Devi Mandir"
+    },
+    {
+      "id": "w437403849",
+      "name": "Saipal Dental Hospital"
+    },
+    {
+      "id": "w836043542",
+      "name": "District Administrative Office"
+    },
+    {
+      "id": "w456284466",
+      "name": "Hotel K-P Plaza"
+    }
+  ]
+}

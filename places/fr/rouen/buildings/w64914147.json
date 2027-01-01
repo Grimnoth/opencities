@@ -1,0 +1,24 @@
+{
+  "id": "w64914147",
+  "name": "Marégraphe de Rouen",
+  "by": "omartineau",
+  "facts": {
+    "height": {
+      "value": 22.81,
+      "source": "https://data.geopf.fr/telechargement/download/LiDARHD-NUALID/NUALHD_1-0__LAZ_LAMB93_ID_2024-12-20/LHD_FXX_0560_6929_PTS_LAMB93_IGN69.copc.laz",
+      "checked": "2026-12-29"
+    }
+  },
+  "shapeSources": [
+    "https://api.openstreetmap.org/api/0.6/way/64914147/full.json",
+    "https://data.geopf.fr/telechargement/download/LiDARHD-NUALID/NUALHD_1-0__LAZ_LAMB93_ID_2024-12-20/LHD_FXX_0560_6929_PTS_LAMB93_IGN69.copc.laz",
+    "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+    "https://www.data.gouv.fr/datasets/mnt-lidar-hd",
+    "https://geoservices.ign.fr/bdortho",
+    "https://commons.wikimedia.org/wiki/File%3ACh%C3%A2teau_Eau_Mar%C3%A9graphe_Quai_Boisguilbert_-_Rouen_%28FR76%29_-_2023-06-16_-_1.jpg",
+    "https://commons.wikimedia.org/wiki/File%3ACh%C3%A2teau_Eau_Mar%C3%A9graphe_Quai_Boisguilbert_-_Rouen_%28FR76%29_-_2023-06-16_-_2.jpg",
+    "https://commons.wikimedia.org/wiki/File%3ACh%C3%A2teau_Eau_Mar%C3%A9graphe_Quai_Boisguilbert_-_Rouen_%28FR76%29_-_2023-06-16_-_3.jpg",
+    "https://commons.wikimedia.org/wiki/File%3ACh%C3%A2teau_Eau_Mar%C3%A9graphe_Quai_Boisguilbert_-_Rouen_%28FR76%29_-_2023-06-16_-_4.jpg"
+  ],
+  "notes": "The unclassified roof points are about half a metre east and north of the mapped centre in the tower's own axes. The model follows those points. Corbels, masonry patterns and dial markings are simplified. The tips may extend above the highest return."
+}

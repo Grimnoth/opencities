@@ -1,0 +1,45 @@
+{
+  "id": "w163839747",
+  "name": "Helm Building",
+  "by": "fredericktommymartinez",
+  "facts": {
+    "height": {
+      "value": 37.8,
+      "source": "https://skyscraperpage.com/b24569/fresno/helm-building",
+      "checked": "2026-12-31"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/163839747",
+    "https://skyscraperpage.com/b24569/fresno/helm-building",
+    "https://commons.wikimedia.org/wiki/File:Helm_Building_Fresno_CA.JPG",
+    "https://www.usgs.gov/3d-elevation-program"
+  ],
+  "notes": "SkyscraperPage gives the roof as 124 feet from Sanborn Maps. The 2021 scan drew 6 m. The outline is OpenStreetMap's. Tan brick and a flat roof are from the Commons photo.",
+  "sections": [
+    {
+      "outline": [
+        [
+          36.7350652,
+          -119.7919762
+        ],
+        [
+          36.7347733,
+          -119.791696
+        ],
+        [
+          36.7348901,
+          -119.7915391
+        ],
+        [
+          36.735164,
+          -119.7918417
+        ]
+      ],
+      "top": 37.8,
+      "wall": "#b7a48c",
+      "roofColor": "#cfc8ba",
+      "windows": "separate"
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "id": "np/damauli",
+  "name": "Damauli",
+  "region": "Gandaki Province",
+  "country": "Nepal",
+  "names": {
+    "ne": {
+      "name": "दमौली",
+      "region": "गण्डकी प्रदेश"
+    }
+  },
+  "kind": "city",
+  "center": [
+    27.97671,
+    84.26935
+  ],
+  "reach": 6000,
+  "population": 78939,
+  "populationSource": "https://www.citypopulation.de/en/nepal/mun/admin/tanahun/3805__vyas/",
+  "qualifies": "Vyas Municipality, with the town of Damauli, has about 78,939 people.",
+  "osm": "relation/12405044",
+  "wikidata": "Q1835777",
+  "style": "city",
+  "maintainers": [
+    "meravi"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 20293,
+    "drawn": 20293,
+    "recorded": 1,
+    "floors": 1393,
+    "guessed": 18899,
+    "sections": 4,
+    "bridges": 2,
+    "trees": 45814,
+    "mappedTrees": 3
+  },
+  "relief": 652,
+  "built": "2026-12-31",
+  "added": "2026-12-31",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "private": [
+    "w340900040",
+    "w404109850",
+    "w423067593",
+    "w340866701",
+    "w340916451"
+  ],
+  "view": {
+    "at": [
+      27.97671,
+      84.26935
+    ],
+    "facing": 35,
+    "distance": 600,
+    "rise": 0.35
+  },
+  "landmarks": [
+    {
+      "id": "w340742835",
+      "name": "Survey Office Tanahu"
+    },
+    {
+      "id": "w302585149",
+      "name": "Tanahu District Hospital"
+    },
+    {
+      "id": "w404096413",
+      "name": "Sujan Banking Office"
+    },
+    {
+      "id": "w404100103",
+      "name": "Radha Madhav Samiti-Radha Temple"
+    },
+    {
+      "id": "w404107651",
+      "name": "Bhandari Medical Hall"
+    }
+  ]
+}

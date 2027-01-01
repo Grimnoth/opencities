@@ -1,0 +1,103 @@
+{
+  "id": "np/lahan",
+  "name": "Lahan",
+  "region": "Madhesh Province",
+  "country": "Nepal",
+  "kind": "city",
+  "center": [
+    26.71439,
+    86.48125
+  ],
+  "reach": 6000,
+  "population": 102031,
+  "populationSource": "https://www.citypopulation.de/en/nepal/mun/admin/16__siraha/",
+  "qualifies": "Lahan has about 102,031 people.",
+  "osm": "relation/10423319",
+  "wikidata": "Q1748922",
+  "style": "city",
+  "maintainers": [
+    "meravi"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 23801,
+    "drawn": 23801,
+    "recorded": 3,
+    "floors": 2,
+    "guessed": 23796,
+    "sections": 1,
+    "bridges": 5,
+    "trees": 44471,
+    "mappedTrees": 2
+  },
+  "relief": 46,
+  "built": "2026-12-31",
+  "added": "2026-12-31",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "private": [
+    "w1087827635",
+    "w1164370404",
+    "w1189705678"
+  ],
+  "view": {
+    "at": [
+      26.71439,
+      86.48125
+    ],
+    "facing": 35,
+    "distance": 600,
+    "rise": 0.35
+  },
+  "landmarks": [
+    {
+      "id": "w916711483",
+      "name": "Lahan Municipality"
+    },
+    {
+      "id": "n6270819093",
+      "name": "Sagarmatha Choudhary Eye Hospital",
+      "shape": [
+        {
+          "ends": [
+            [
+              26.7087,
+              86.49223
+            ],
+            [
+              26.70884,
+              86.49223
+            ]
+          ],
+          "width": 20,
+          "low": 43,
+          "high": 55
+        }
+      ]
+    },
+    {
+      "id": "w787891299",
+      "name": "Lifeline Care Hospital And Research Centre Pvt. Ltd."
+    },
+    {
+      "id": "w223823089",
+      "name": "GyanJyoti Primary School"
+    },
+    {
+      "id": "w223823092",
+      "name": "Lahan Traffic Office"
+    }
+  ]
+}

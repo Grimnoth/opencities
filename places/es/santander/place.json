@@ -1,0 +1,355 @@
+{
+  "id": "es/santander",
+  "name": "Santander",
+  "region": "Cantabria",
+  "country": "Spain",
+  "names": {
+    "zh": {
+      "name": "桑坦德",
+      "region": "坎塔布里亚"
+    },
+    "es": {
+      "name": "Santander",
+      "region": "Cantabria"
+    },
+    "fr": {
+      "name": "Santander",
+      "region": "Cantabrie"
+    },
+    "ja": {
+      "name": "サンタンデール",
+      "region": "カンタブリア州"
+    },
+    "de": {
+      "name": "Santander",
+      "region": "Kantabrien"
+    },
+    "pt": {
+      "name": "Santander",
+      "region": "Cantábria"
+    },
+    "it": {
+      "name": "Santander",
+      "region": "Cantabria"
+    },
+    "ko": {
+      "name": "Santander",
+      "region": "칸타브리아 지방"
+    },
+    "hi": {
+      "name": "Santander",
+      "region": "Cantabria"
+    },
+    "pl": {
+      "name": "Santander",
+      "region": "Kantabria"
+    },
+    "ru": {
+      "name": "Сантандер",
+      "region": "Кантабрия"
+    },
+    "he": {
+      "name": "סנטנדר",
+      "region": "קנטבריה"
+    },
+    "fi": {
+      "name": "Santander",
+      "region": "Kantabria"
+    },
+    "ar": {
+      "name": "سانتاندير",
+      "region": "كانتابريا"
+    },
+    "id": {
+      "name": "Santander",
+      "region": "Cantabria"
+    },
+    "tr": {
+      "name": "Santander",
+      "region": "Cantabria"
+    },
+    "vi": {
+      "name": "Santander",
+      "region": "Cantabria"
+    },
+    "ne": {
+      "name": "Santander",
+      "region": "Cantabria"
+    },
+    "th": {
+      "name": "Santander",
+      "region": "Cantabria"
+    }
+  },
+  "kind": "city",
+  "center": [
+    43.4675,
+    -3.7945
+  ],
+  "reach": 4500,
+  "population": 175082,
+  "populationSource": "https://www.openstreetmap.org/relation/340797",
+  "qualifies": "Santander has about 175,082 people.",
+  "osm": "relation/340797",
+  "wikidata": "Q12233",
+  "style": "santander",
+  "maintainers": [
+    "minijbs07"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 11424,
+    "drawn": 11424,
+    "recorded": 3,
+    "floors": 10584,
+    "guessed": 837,
+    "sections": 24354,
+    "bridges": 229,
+    "trees": 35404,
+    "mappedTrees": 17366
+  },
+  "relief": 60,
+  "built": "2026-12-28",
+  "added": "2026-12-28",
+  "view": {
+    "at": [
+      43.4612,
+      -3.8038
+    ],
+    "facing": 345,
+    "distance": 780,
+    "rise": 0.28
+  },
+  "walk": {
+    "at": [
+      43.46125,
+      -3.80425
+    ],
+    "facing": 15,
+    "rise": -0.1
+  },
+  "landmarks": [
+    {"id":"w704279933","name":"Palacio de la Magdalena","wikidata":"Q2625319","names":{"zh":"馬格達萊納宮","es":"Palacio de la Magdalena","fr":"Palais de la Madeleine","ja":"ラ・マグダレーナ宮殿","pt":"Palácio da Madalena","it":"Palazzo della Magdalena","ru":"Королевский дворец Ла-Магдалена","ar":"بالاسيو دي لا ماجدالينا"}},
+    {"id":"w1074204537","name":"Centro Botín","wikidata":"Q5402606","names":{"zh":"博坦中心","es":"Centro Botín","fr":"Centre Botín","ja":"ボティン芸術文化センター","de":"Centro Botin","it":"Centro Botín","ru":"Центр Ботин"}},
+    {"id":"r9815566","name":"Santander Cathedral","wikidata":"Q922172","names":{"zh":"桑坦德主教座堂","es":"Catedral de Nuestra Señora de la Asunción de Santander","fr":"Cathédrale de Santander","ja":"サンタンデール大聖堂","de":"Kathedrale von Santander","pt":"Catedral de Santander","it":"Cattedrale di Santander","hi":"संतनदेर बड़ा गिरजाघर","ru":"Сантандерский собор","he":"קטדרלת סנטנדר","id":"Katedral Santander","tr":"Santander Katedrali","vi":"Nhà thờ chính tòa Santander"}},
+    {"id":"w812591973","name":"Gran Casino Sardinero","wikidata":"Q5593984","names":{"zh":"萨迪内罗大赌场","es":"Gran Casino Sardinero","ja":"グラン・カジノ・サルディネーロ"}},
+    {"id":"w969477705","name":"Cabo Mayor Lighthouse","wikidata":"Q5856365","names":{"es":"Faro de Cabo Mayor","fr":"Phare de Cabo Mayor","de":"El Faro de Cabo Mayor"}}
+  ],
+  "private": [
+    "w786200003",
+    "w789295756",
+    "w981961286"
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Instituto Geográfico Nacional, PNOA-LiDAR, CC BY 4.0 scne.es, through Mapterhorn",
+      "license": "CC BY 4.0",
+      "url": "https://centrodedescargas.cnig.es/CentroDescargas/",
+      "used": "Ground heights on land"
+    },
+    {
+      "name": "minijbs07",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/santander.mjs",
+      "used": "Shape of Cabo Mayor Lighthouse"
+    },
+    {
+      "name": "minijbs07",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/santander-city.mjs",
+      "used": "Shape of Estadio El Sardinero"
+    },
+    {
+      "name": "minijbs07",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/santander-sardinero.mjs",
+      "used": "Shape of Gran Hotel Sardinero"
+    },
+    {
+      "name": "minijbs07",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/santander-center.mjs",
+      "used": "Shape of Plaza Porticada Norte — Antigua Sede Caja Cantabria"
+    },
+    {
+      "name": "minijbs07",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/santander-puertochico.mjs",
+      "used": "Shape of Real Club Marítimo de Santander"
+    },
+    {
+      "name": "minijbs07",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/santander-campus.mjs",
+      "used": "Shape of ETS de Ingenieros de Caminos, Canales y Puertos"
+    },
+    {
+      "name": "minijbs07",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/santander-valdecilla.mjs",
+      "used": "Shape of Hospital Universitario Marqués de Valdecilla — Edificio Las Torres"
+    },
+    {
+      "name": "minijbs07",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/santander-personality.mjs",
+      "used": "Shape of Edificio La Equitativa"
+    },
+    {
+      "name": "minijbs07",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/santander-pereda.mjs",
+      "used": "Shape of Paseo de Pereda 1"
+    },
+    {
+      "name": "minijbs07",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/santander-sardinero-plus.mjs",
+      "used": "Shape of Edificios Maura"
+    },
+    {
+      "name": "minijbs07",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/santander-tus.mjs",
+      "used": "Shape of Oficina de Atención al Usuario del TUS — Edificio La Paz"
+    },
+    {
+      "name": "minijbs07",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/santander-icons.mjs",
+      "used": "Shape of Iglesia de Nuestra Señora del Carmen y Santa Teresa (Carmelitas)"
+    },
+    {
+      "name": "minijbs07",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/santander-monuments.mjs",
+      "used": "Shape of Hospital de Santa Clotilde"
+    },
+    {
+      "name": "minijbs07",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/santander-castelar-mythic.mjs",
+      "used": "Shape of Calle Castelar 1 — Frente Puertochico"
+    },
+    {
+      "name": "minijbs07",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/santander-corridor-centro.mjs",
+      "used": "Road-corridor 3D buildings (centro)"
+    },
+    {
+      "name": "minijbs07",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/santander-corridor-castilla.mjs",
+      "used": "Road-corridor 3D buildings (castilla)"
+    },
+    {
+      "name": "minijbs07",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/santander-corridor-canalejas.mjs",
+      "used": "Road-corridor 3D buildings (canalejas)"
+    },
+    {
+      "name": "minijbs07",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/santander-corridor-davila.mjs",
+      "used": "Road-corridor 3D buildings (davila)"
+    },
+    {
+      "name": "minijbs07",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/santander-corridor-sardinero-roads.mjs",
+      "used": "Road-corridor 3D buildings (sardinero-roads)"
+    },
+    {
+      "name": "minijbs07",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/santander-corridor-oeste.mjs",
+      "used": "Road-corridor 3D buildings (oeste)"
+    },
+    {
+      "name": "minijbs07",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/santander-hist-casco.mjs",
+      "used": "Historic & Cantabrian houses 3D models (hist-casco)"
+    },
+    {
+      "name": "minijbs07",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/santander-hist-ensanche.mjs",
+      "used": "Historic & Cantabrian houses 3D models (hist-ensanche)"
+    },
+    {
+      "name": "minijbs07",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/santander-hist-bib-alta.mjs",
+      "used": "Historic & Cantabrian houses 3D models (hist-bib-alta)"
+    },
+    {
+      "name": "minijbs07",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/santander-hist-puertochico.mjs",
+      "used": "Historic & Cantabrian houses 3D models (hist-puertochico)"
+    },
+    {
+      "name": "minijbs07",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/santander-casas-sardinero-cueto.mjs",
+      "used": "Historic & Cantabrian houses 3D models (casas-sardinero-cueto)"
+    },
+    {
+      "name": "minijbs07",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/santander-casas-monte-oeste.mjs",
+      "used": "Historic & Cantabrian houses 3D models (casas-monte-oeste)"
+    },
+    {
+      "name": "minijbs07",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/santander-gems-villas.mjs",
+      "used": "Named Santander landmark 3D models (villas)"
+    },
+    {
+      "name": "minijbs07",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/santander-gems-civic.mjs",
+      "used": "Named Santander landmark 3D models (civic)"
+    },
+    {
+      "name": "minijbs07",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/santander-gems-sports-coastal.mjs",
+      "used": "Named Santander landmark 3D models (sports-coastal)"
+    },
+    {
+      "name": "minijbs07",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/santander-gems-towers-transit.mjs",
+      "used": "Named Santander landmark 3D models (towers-transit)"
+    },
+    {
+      "name": "minijbs07",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/santander-sardinero-sector.mjs",
+      "used": "Complete El Sardinero, Reina Victoria, Las Llamas, Valdenoja & Cueto constructora ensembles (1,914 buildings)"
+    },
+    {
+      "name": "Vuela Santander (vuelasantander.es)",
+      "license": "CC-BY-4.0",
+      "url": "https://github.com/diegoctal/vuela-santander-mapas",
+      "used": "Handcrafted 3D monument models (CC BY 4.0) and PNOA/MDT05 building roof & gallery metadata (ODbL / IGN CC-BY 4.0 scne.es)"
+    },
+    {
+      "name": "minijbs07",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/santander-compact.mjs",
+      "used": "Consolidated Santander neighborhood 3D blocks (Sectors 1–5, road corridors, historic ensembles & Cantabrian houses)"
+    }
+  ]
+}

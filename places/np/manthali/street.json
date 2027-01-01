@@ -1,0 +1,8 @@
+{"source":"OpenStreetMap contributors","license":"ODbL","read":"2026-12-31","timeZone":"Asia/Kathmandu","raised":{},"buried":["w1265831510","w1279288486"],"shops":[
+{"id":"n9794285022","name":"cereals and tubers","kind":"food_court","at":[27.3375,86.0843]},
+{"id":"w342053303","name":"parvati medical hall","kind":"medical_supply","at":[27.38232,86.05928]},
+{"id":"w342053447","name":"agriculture development bank","kind":"bank","at":[27.38223,86.05953]},
+{"id":"w342058408","name":"Himganga Store","kind":"convenience","at":[27.38001,86.06058]},
+{"id":"w342058428","name":"Okhaldhunga Store","kind":"convenience","at":[27.38028,86.06063]},
+{"id":"w342904614","name":"Ramechhap computer cwbter","kind":"computer","at":[27.3814,86.05851]}
+]}

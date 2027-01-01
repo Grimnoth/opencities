@@ -1,0 +1,35 @@
+{
+  "w747484026": {
+    "name": "IDEAL SCHOOL",
+    "use": "school"
+  },
+  "w747484027": {
+    "name": "EVERGREEEN SCHOOL",
+    "use": "school"
+  },
+  "w747484059": {
+    "name": "Kalika School",
+    "use": "school"
+  },
+  "w747484060": {
+    "name": "Kalika School",
+    "use": "school"
+  },
+  "w747484061": {
+    "name": "Kalika School",
+    "use": "school"
+  },
+  "w747484062": {
+    "name": "Kalika School",
+    "use": "school"
+  },
+  "w909997492": {
+    "name": "Myanglung Municipal Office",
+    "use": "government",
+    "website": "https://www.myanglungmun.gov.np/"
+  },
+  "n4607340590": {
+    "name": "Terhathum District Hospital",
+    "use": "hospital"
+  }
+}

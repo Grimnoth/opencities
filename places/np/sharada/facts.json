@@ -1,0 +1,23 @@
+{
+  "w380232002": {
+    "name": "Salyan District Hospital",
+    "use": "hospital"
+  },
+  "w468767600": {
+    "name": "Sharada Municipal Office",
+    "use": "government",
+    "website": "https://www.shaaradamun.gov.np/"
+  },
+  "w472112101": {
+    "name": "Shree Vhuwaneshori Primary School Khairabang Salyan",
+    "use": "school"
+  },
+  "n11984905295": {
+    "name": "Shiva Mandir",
+    "use": "place_of_worship"
+  },
+  "n10758994050": {
+    "name": "Survey Office Salyan",
+    "use": "government"
+  }
+}

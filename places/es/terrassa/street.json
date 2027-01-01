@@ -1,4 +1,4 @@
-{"source":"OpenStreetMap contributors","license":"ODbL","read":"2026-12-29","timeZone":"Europe/Madrid","raised":{},"buried":["w171633933","w1153968500","w1482874181"],"shops":[
+{"source":"OpenStreetMap contributors","license":"ODbL","read":"2026-12-31","timeZone":"Europe/Madrid","raised":{},"buried":["w1153968500","w1482874181"],"shops":[
 {"id":"n10041229217","name":"Santa Lucía","kind":"bakery","at":[41.5807,2.00916],"address":"57 Carrer de Fàtima"},
 {"id":"n1005037243","name":"La Campana","kind":"cafe","at":[41.5634,2.02204]},
 {"id":"n1005037245","name":"Fuji","kind":"video","at":[41.56334,2.0217]},

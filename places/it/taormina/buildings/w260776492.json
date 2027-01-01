@@ -1,0 +1,56 @@
+{
+  "id": "w260776492",
+  "name": "Unnamed building",
+  "by": "gdilla",
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/260776492"
+  ],
+  "notes": "It stands on a steep slope, where one flat roof would lie under the ground. So it steps up with the hill, in strips. Each is about as tall over its own ground as the map's block, or 2.5 m over its highest corner if that is more. The lowest strips can be taller, because a roof can't lie below the average ground of the whole building. The steps are estimated.",
+  "sections": [
+    {
+      "outline": [
+        [37.8449935, 15.2770179],
+        [37.8450501, 15.2771574],
+        [37.8451482, 15.2770921]
+      ],
+      "top": 3
+    },
+    {
+      "outline": [
+        [37.8450255, 15.2769209],
+        [37.8449693, 15.2769583],
+        [37.8449935, 15.2770179],
+        [37.8451482, 15.2770921],
+        [37.8452462, 15.2770269]
+      ],
+      "top": 5
+    },
+    {
+      "outline": [
+        [37.8451235, 15.2768556],
+        [37.8450255, 15.2769209],
+        [37.8452462, 15.2770269],
+        [37.8453443, 15.2769616]
+      ],
+      "top": 7
+    },
+    {
+      "outline": [
+        [37.8452216, 15.2767904],
+        [37.8451235, 15.2768556],
+        [37.8453443, 15.2769616],
+        [37.8454005, 15.2769242],
+        [37.8453763, 15.2768646]
+      ],
+      "top": 8.1
+    },
+    {
+      "outline": [
+        [37.8453196, 15.2767251],
+        [37.8452216, 15.2767904],
+        [37.8453763, 15.2768646]
+      ],
+      "top": 9.2
+    }
+  ]
+}

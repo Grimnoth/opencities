@@ -7,6 +7,8 @@ export type About = {
   near?: string[];
   /** The neighborhood it is in, as its people write it and in English, where streets have no names. */
   area?: string[];
+  /** When it was built, from the city's own records in `years.json`, or from OpenStreetMap where nobody is named. `about` says that the year is only right to about a decade. */
+  built?: { year: number; about?: true; by?: string; url?: string; read?: string };
   inside?: { name: string; kind: string; website?: string }[];
 };
 /** The piece a building is in, as `piecesOf` in the builder cuts them. */

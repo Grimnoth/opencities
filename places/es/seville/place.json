@@ -175,5 +175,15 @@
       "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/seville.mjs",
       "used": "Shape of Cathedral of Seville"
     }
+  ],
+  "famousTrees": [
+    {"species": "Citrus aurantium", "walks": [{"line": [[37.384, -5.99365], [37.3848, -5.9938], [37.3856, -5.99412], [37.3868, -5.99415], [37.388, -5.99405]], "wide": 10}], "rows": true, "apart": 8, "tall": 5, "only": true, "source": "https://www.sevilla.org/servicios/medio-ambiente-parques-jardines/plan-gestion-arbolado-urbano/documentos-complementarios/directrices_mantenimientoespeciesrepresentativas.pdf", "checked": "2026-12-31"},
+    {"species": "Citrus aurantium", "walks": [{"line": [[37.3865, -5.9936], [37.3866, -5.9926]], "wide": 22}], "only": true, "source": "https://en.andalucia.org/blog/post/the-city-with-the-most-vitamin-c-in-the-world/", "checked": "2026-12-31"},
+    {"species": "Citrus aurantium", "streets": ["Plaza de Doña Elvira", "Plaza de la Alianza", "Plaza de Santa Cruz"], "only": true, "source": "https://en.andalucia.org/blog/post/the-city-with-the-most-vitamin-c-in-the-world/", "checked": "2026-12-31"},
+    {"species": "Jacaranda mimosifolia", "streets": ["Avenida de Menéndez Pelayo", "Avenida Menéndez Pelayo"], "rows": true, "apart": 10, "tall": 10, "only": true, "source": "https://www.sevilla.org/servicios/medio-ambiente-parques-jardines/plan-gestion-arbolado-urbano/documentos-complementarios/directrices_mantenimientoespeciesrepresentativas.pdf", "checked": "2026-12-31"},
+    {"species": "Tipuana tipu", "streets": ["Paseo de Cristóbal Colón"], "rows": true, "apart": 12, "tall": 12, "only": true, "source": "https://www.sevilla.org/servicios/medio-ambiente-parques-jardines/plan-gestion-arbolado-urbano/documentos-complementarios/directrices_mantenimientoespeciesrepresentativas.pdf", "checked": "2026-12-31"},
+    {"species": "Washingtonia robusta", "streets": ["Avenida de la Palmera"], "rows": true, "apart": 12, "tall": 16, "source": "https://www.sevilla.org/servicios/medio-ambiente-parques-jardines/plan-gestion-arbolado-urbano/documentos-complementarios/directrices_mantenimientoespeciesrepresentativas.pdf", "checked": "2026-12-31"},
+    {"species": "Platanus x hispanica", "streets": ["Avenida de Italia", "Avenida de Alemania"], "rows": true, "apart": 12, "tall": 14, "source": "https://www.sevilla.org/servicios/medio-ambiente-parques-jardines/plan-gestion-arbolado-urbano/documentos-complementarios/directrices_mantenimientoespeciesrepresentativas.pdf", "checked": "2026-12-31"},
+    {"species": "Platanus x hispanica", "streets": ["Alameda de Hércules"], "source": "https://www.sevilla.org/servicios/medio-ambiente-parques-jardines/plan-gestion-arbolado-urbano/documentos-complementarios/directrices_mantenimientoespeciesrepresentativas.pdf", "checked": "2026-12-31"}
   ]
 }

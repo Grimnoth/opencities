@@ -1,0 +1,7 @@
+# What Boulder taught us
+
+- **USGS 3DEP covers Boulder at 1 m.** The 2020 `CO_DRCOG_1_2020` and `CO_DRCOG_2_2020` laser scans measure 25,749 of 26,000 buildings (99%) and place 79,087 trees across town and the foothills.
+- **Set `mountains: true` for the Flatirons and Front Range.** A city config in `packages/opencities/src/builder/cities/us-boulder.mjs` with `mountains: true` keeps the 761 m relief and extends the backdrop past the map edge so Bear Peak, Green Mountain, the Flatirons, Flagstaff Mountain, and Mount Sanitas frame the skyline.
+- **Space tour landmarks apart downtown.** Boulder County Courthouse and Hotel Boulderado sit 127 m apart near Pearl Street, close enough that arriving at one can check off the other. Keeping Hotel Boulderado as an improved building while choosing Boulder Dushanbe Tea House (375 m away) as a tour stop kept all five landmarks well spaced.
+- **A local palette captures Lyons sandstone and CU Boulder's tile roofs.** `style.json` warms the default walls toward buff and dusty-rose Lyons sandstone and red brick, gives CU Boulder and downtown terracotta roofs, and sets the Flatirons rock to `#b0846a` with `clear: 30000` for Front Range visibility.
+- **Modern concrete landmarks stay clean as simple massing.** NCAR Mesa Laboratory's 1967 bush-hammered concrete towers read clearly from the foothills and campus as six stepped massing sections without roof masts or fine trim.

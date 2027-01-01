@@ -1,0 +1,97 @@
+{
+  "id": "np/godawari",
+  "name": "Godawari",
+  "region": "Bagmati Province",
+  "country": "Nepal",
+  "kind": "city",
+  "center": [
+    27.595,
+    85.3778
+  ],
+  "reach": 4000,
+  "population": 97633,
+  "populationSource": "https://www.citypopulation.de/en/nepal/mun/admin/lalitpur/2502__godawari/",
+  "qualifies": "Godawari has about 97,633 people.",
+  "osm": "relation/10535033",
+  "within": {
+    "city": "Lalitpur",
+    "wikidata": "Q6647",
+    "source": "https://www.openstreetmap.org/relation/10535033",
+    "checked": "2027-01-01"
+  },
+  "style": "nepal",
+  "maintainers": [
+    "meravi"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 14136,
+    "drawn": 14136,
+    "recorded": 0,
+    "floors": 254,
+    "guessed": 13882,
+    "sections": 155,
+    "bridges": 0,
+    "trees": 44002,
+    "mappedTrees": 1
+  },
+  "relief": 1157,
+  "built": "2027-01-01",
+  "added": "2027-01-01",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "World Bank Climate Change Knowledge Portal, ERA5 0.25 degree (contains modified Copernicus Climate Change Service information)",
+      "license": "CC BY 4.0",
+      "url": "https://datacatalog.worldbank.org/search/dataset/0065626/climate-change-knowledge-portal-observed-climate-data-era5-0-25-degree",
+      "used": "Average rain and warmth, for how wild grass looks"
+    }
+  ],
+  "private": [
+    "w340594482",
+    "w341558657",
+    "w499580507"
+  ],
+  "view": {
+    "at": [
+      27.595,
+      85.3778
+    ],
+    "facing": 35,
+    "distance": 600,
+    "rise": 0.35
+  },
+  "landmarks": [
+    {
+      "id": "w341365812",
+      "name": "badikhelhealthpost"
+    },
+    {
+      "id": "w225014817",
+      "name": "Godavari Area Post Office"
+    },
+    {
+      "id": "w341073909",
+      "name": "Jharuwarasi Healthpost"
+    },
+    {
+      "id": "w194947230",
+      "name": "Lamatar Community Hall"
+    },
+    {
+      "id": "w194947236",
+      "name": "Lamatar Municipality (1,2,3,4) Office"
+    }
+  ]
+}

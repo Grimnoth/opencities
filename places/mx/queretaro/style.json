@@ -1,0 +1,11 @@
+{
+  "about": "Querétaro: warm colonial lime plaster in cream, ochre, dusty salmon and pale pink cantera stone across the historic center, mixed with beige and light gray concrete farther out, under flat roofs with red or white acrylic waterproofing and black water tanks, on a semi-arid highland valley.",
+  "walls": ["#e6d8c3", "#d9b991", "#dfcab0", "#c9927a", "#e8e0d2", "#c8b9a3", "#d4a67e"],
+  "roofs": ["#97655a", "#c9c6be", "#a27a6c", "#9b9994", "#d6d3cb", "#a89f95"],
+  "tanks": { "colors": ["#2c2d2e", "#2c2d2e", "#b9a78c"], "share": 0.7 },
+  "ground": "#aba191",
+  "road": "#646569",
+  "green": "#5d7a46",
+  "wild": "#707a52",
+  "glass": 0.25
+}

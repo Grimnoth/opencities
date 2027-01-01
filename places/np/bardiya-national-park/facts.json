@@ -1,0 +1,34 @@
+{
+  "w478708150": {
+    "name": "Community Safe Shelter",
+    "height": 4,
+    "use": "shelter"
+  },
+  "w483011886": {
+    "name": "Community Safe Shelter",
+    "height": 4,
+    "use": "shelter"
+  },
+  "w507870827": {
+    "name": "Community Safe Shelter",
+    "height": 7.4,
+    "use": "shelter"
+  },
+  "w655289078": {
+    "name": "Pashupati Ma Vi Pasupatinagar- Open Space",
+    "use": "Open_Space"
+  },
+  "w655290813": {
+    "name": "Geruwa Rural Municiality",
+    "use": "Local_Government_Office"
+  },
+  "w971875075": {
+    "name": "Madhuwan municiaplity ward no. 1 office",
+    "use": "government"
+  },
+  "w1458492668": {
+    "name": "Elephant Stable",
+    "height": 4,
+    "use": "stable"
+  }
+}

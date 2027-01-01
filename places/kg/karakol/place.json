@@ -1,0 +1,173 @@
+{
+  "id": "kg/karakol",
+  "name": "Karakol",
+  "region": "Issyk-Kul Region",
+  "country": "Kyrgyzstan",
+  "names": {
+    "zh": {
+      "name": "卡拉科尔",
+      "region": "伊塞克湖州"
+    },
+    "es": {
+      "name": "Karakol",
+      "region": "Provincia de Ysyk-Kol"
+    },
+    "fr": {
+      "name": "Karakol",
+      "region": "Province d'Yssykköl"
+    },
+    "ja": {
+      "name": "カラコル",
+      "region": "イシク・クル州"
+    },
+    "de": {
+      "name": "Karakol",
+      "region": "Gebiet Yssykköl"
+    },
+    "pt": {
+      "name": "Karakol",
+      "region": "Issyk-Kul"
+    },
+    "it": {
+      "name": "Karakol",
+      "region": "Regione di Ysyk-Köl"
+    },
+    "ko": {
+      "name": "카라콜",
+      "region": "이식쿨주"
+    },
+    "hi": {
+      "name": "काराकोल",
+      "region": "इसिक कुल प्रांत"
+    },
+    "pl": {
+      "name": "Karakoł",
+      "region": "Obwód issykkulski"
+    },
+    "ru": {
+      "name": "Каракол",
+      "region": "Иссык-Кульская область"
+    },
+    "he": {
+      "name": "קארקול"
+    },
+    "fi": {
+      "name": "Karakul",
+      "region": "Yssyk-Kölin alue"
+    },
+    "ar": {
+      "name": "قاراقول",
+      "region": "ايسيك كول أوبلاستي"
+    },
+    "id": {
+      "name": "Karakol",
+      "region": "Provinsi Issyk Kul"
+    },
+    "tr": {
+      "name": "Karakol",
+      "region": "Issık-Göl ili"
+    },
+    "vi": {
+      "name": "Karakol",
+      "region": "Issyk-Kul"
+    },
+    "th": {
+      "name": "คาราคอล",
+      "region": "จังหวัดอือซึก-เกิล"
+    }
+  },
+  "kind": "city",
+  "center": [
+    42.4905,
+    78.393
+  ],
+  "reach": 4000,
+  "population": 63400,
+  "populationSource": "https://www.openstreetmap.org/relation/15585749",
+  "qualifies": "Karakol has about 63,400 people.",
+  "osm": "relation/15585749",
+  "wikidata": "Q194452",
+  "within": null,
+  "alone": {
+    "source": "https://www.openstreetmap.org/relation/15585749",
+    "checked": "2027-01-01"
+  },
+  "style": "karakol",
+  "maintainers": [
+    "dickinsonre"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 24024,
+    "drawn": 24024,
+    "recorded": 73,
+    "floors": 401,
+    "guessed": 23550,
+    "sections": 35,
+    "bridges": 0,
+    "trees": 16018,
+    "mappedTrees": 638
+  },
+  "relief": 338,
+  "built": "2027-01-01",
+  "added": "2027-01-01",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "w434950512",
+      "name": "Holy Trinity Cathedral"
+    },
+    {
+      "id": "w392412106",
+      "name": "Dungan Mosque",
+      "wikidata": "Q12823048",
+      "names": {
+        "zh": "易卜拉欣哈吉清真寺",
+        "de": "Dunganische Moschee",
+        "ru": "Дунганская мечеть"
+      }
+    },
+    {
+      "id": "w374576034",
+      "name": "Karakol History Museum"
+    },
+    {
+      "id": "w1409121958",
+      "name": "Karakol Airport"
+    },
+    {
+      "id": "w179915294",
+      "name": "Issyk-Kul State University"
+    }
+  ],
+  "view": {
+    "at": [
+      42.48954,
+      78.39405
+    ],
+    "facing": 125,
+    "distance": 140,
+    "rise": 0.28
+  },
+  "walk": {
+    "at": [
+      42.48935,
+      78.39435
+    ],
+    "facing": 120,
+    "rise": 0.08
+  }
+}

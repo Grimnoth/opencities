@@ -1,0 +1,216 @@
+{
+  "id": "in/guruvayur",
+  "name": "Guruvayur",
+  "region": "Kerala",
+  "country": "India",
+  "names": {
+    "zh": {
+      "name": "Guruvayur",
+      "region": "喀拉拉邦"
+    },
+    "es": {
+      "name": "Guruvayur",
+      "region": "Kerala"
+    },
+    "fr": {
+      "name": "Guruvayur",
+      "region": "Kérala"
+    },
+    "ja": {
+      "name": "Guruvayur",
+      "region": "ケーララ州"
+    },
+    "de": {
+      "name": "Guruvayur",
+      "region": "Kerala"
+    },
+    "pt": {
+      "name": "Guruvayur",
+      "region": "Querala"
+    },
+    "it": {
+      "name": "Guruvayur",
+      "region": "Kerala"
+    },
+    "ko": {
+      "name": "Guruvayur",
+      "region": "케랄라"
+    },
+    "hi": {
+      "name": "गुरुवायुर",
+      "region": "केरल"
+    },
+    "pl": {
+      "name": "Guruvayur",
+      "region": "Kerala"
+    },
+    "ru": {
+      "name": "Гуруваюр",
+      "region": "Керала"
+    },
+    "he": {
+      "name": "Guruvayur",
+      "region": "קרלה"
+    },
+    "fi": {
+      "name": "Guruvayur",
+      "region": "Kerala"
+    },
+    "ar": {
+      "name": "غوروايور",
+      "region": "كيرلا"
+    },
+    "id": {
+      "name": "Guruvayur",
+      "region": "Kerala"
+    },
+    "tr": {
+      "name": "Guruvayur",
+      "region": "Kerala"
+    },
+    "vi": {
+      "name": "Guruvayur",
+      "region": "Kerala"
+    },
+    "ne": {
+      "name": "Guruvayur",
+      "region": "Kerala"
+    },
+    "th": {
+      "name": "Guruvayur",
+      "region": "Kerala"
+    }
+  },
+  "kind": "city",
+  "center": [
+    10.5943,
+    76.0394
+  ],
+  "reach": 4500,
+  "elevation": 5.1,
+  "population": null,
+  "populationSource": null,
+  "qualifies": "Guruvayur is a college town.",
+  "osm": "node/1981613388",
+  "wikidata": "Q720084",
+  "style": "guruvayur",
+  "maintainers": [
+    "rajivjc"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 5701,
+    "drawn": 5701,
+    "recorded": 10,
+    "floors": 20,
+    "guessed": 5671,
+    "sections": 100,
+    "bridges": 19,
+    "trees": 60002,
+    "mappedTrees": 2,
+    "joined": 62525,
+    "blocks": 44641,
+    "canopy": 788566
+  },
+  "relief": 20,
+  "built": "2026-12-28",
+  "added": "2026-12-28",
+  "view": {
+    "at": [
+      10.5945,
+      76.0401
+    ],
+    "facing": 250,
+    "distance": 190,
+    "rise": 0.42
+  },
+  "walk": {
+    "at": [
+      10.59453,
+      76.04055
+    ],
+    "facing": 272
+  },
+  "landmarks": [
+    {
+      "id": "w1052248958",
+      "name": "Guruvayur Temple",
+      "wikidata": "Q2666459",
+      "names": {
+        "hi": "गुरुवायुर मन्दिर",
+        "ru": "Храм Кришны в Гуруваюре"
+      }
+    },
+    {
+      "id": "w425751509",
+      "name": "Punnathur Kotta"
+    },
+    {
+      "id": "w1409479929",
+      "name": "Palayur Church",
+      "wikidata": "Q7591995",
+      "names": {
+        "hi": "सेंट थॉमस सीरो-मलाबार कैथोलिक चर्च, पलायूर"
+      }
+    },
+    {
+      "id": "w374730613",
+      "name": "Guruvayur Railway Station"
+    },
+    {
+      "id": "w1559000276",
+      "name": "Chetwai Lighthouse",
+      "wikidata": "Q18387166",
+      "names": {
+        "hi": "चेट्टुवा लाइटहाउस",
+        "pl": "Latarnia morska Chetwai",
+        "id": "Mercusuar Chetwai"
+      }
+    }
+  ],
+  "private": [
+    "w962932852",
+    "w965614238",
+    "w425886135",
+    "w430000732",
+    "n4292310597"
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights along the water"
+    },
+    {
+      "name": "OpenGeoHub, GEDTM30 v1.2, edited by OpenCities",
+      "license": "CC BY 4.0",
+      "url": "https://zenodo.org/records/18887460",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Overture Maps Foundation, from Google Open Buildings",
+      "license": "CC BY 4.0, also offered under ODbL-1.0",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Houses that OpenStreetMap doesn't have"
+    },
+    {
+      "name": "Contains modified Copernicus Sentinel data 2026; ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.org/en/data-access",
+      "used": "Where the ground is green and trees stand, and where there is farmland"
+    },
+    {
+      "name": "rajivjc",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/guruvayur.mjs",
+      "used": "Shape of Guruvayur Temple"
+    }
+  ]
+}

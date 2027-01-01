@@ -1,0 +1,13 @@
+{
+  "source": "OpenStreetMap contributors and Wikidata",
+  "license": "ODbL",
+  "read": "2026-12-31",
+  "buildings": {
+    "w1232643622": {
+      "hours": "24/7"
+    },
+    "w380800623": {
+      "hours": "Su-Fr 10:00-16:00"
+    }
+  }
+}

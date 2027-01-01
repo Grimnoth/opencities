@@ -1,0 +1,13 @@
+{
+  "id": "w1058228579",
+  "name": "Robert E. Coyle United States Courthouse",
+  "by": "fredericktommymartinez",
+  "facts": {
+    "height": {
+      "value": 68.9,
+      "source": "https://www.caed.uscourts.gov/caednew/assets/File/United_States_Courthouse__Fresno__CA.pdf",
+      "checked": "2026-12-31"
+    }
+  },
+  "notes": "The court brochure says the building is 226 feet high. OpenStreetMap's 86.5 m is not used. The 2021 scan drew the highest part at 65.5 m. The stepped wings stay as the scan drew them."
+}

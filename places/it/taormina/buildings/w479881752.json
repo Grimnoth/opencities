@@ -1,0 +1,49 @@
+{
+  "id": "w479881752",
+  "name": "Hotel Meridiana Taormina",
+  "by": "gdilla",
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/479881752"
+  ],
+  "notes": "It stands on a steep slope, where one flat roof would lie under the ground. So it steps up with the hill, in strips. Each is about as tall over its own ground as the map's block, or 2.5 m over its highest corner if that is more. The lowest strips can be taller, because a roof can't lie below the average ground of the whole building. The steps are estimated.",
+  "sections": [
+    {
+      "outline": [
+        [37.8502748, 15.2866231],
+        [37.8502379, 15.2867082],
+        [37.8501795, 15.2867139],
+        [37.8501795, 15.2868049],
+        [37.8502513, 15.2867935],
+        [37.8502603, 15.2869129],
+        [37.8502808, 15.2869108]
+      ],
+      "top": 1.7
+    },
+    {
+      "outline": [
+        [37.8503761, 15.2867286],
+        [37.8503726, 15.2867309],
+        [37.8503726, 15.2868049],
+        [37.8503187, 15.286765],
+        [37.8503277, 15.2866285],
+        [37.8502873, 15.2865944],
+        [37.8502748, 15.2866231],
+        [37.8502808, 15.2869108],
+        [37.8503681, 15.2869016],
+        [37.8503805, 15.2869395]
+      ],
+      "top": 6.2
+    },
+    {
+      "outline": [
+        [37.85044, 15.2866854],
+        [37.8503761, 15.2867286],
+        [37.8503805, 15.2869395],
+        [37.8503996, 15.2869983],
+        [37.8504804, 15.2869812],
+        [37.8504445, 15.2868731]
+      ],
+      "top": 9.6
+    }
+  ]
+}

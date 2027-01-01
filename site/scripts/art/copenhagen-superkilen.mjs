@@ -39,7 +39,7 @@ const looks = Object.fromEntries(await Promise.all(REDS.map(async (c, k) => [c, 
 looks[SKATE] = await picture({ long: 3, wide: 3, pixels: [512, 512], surface: "paint", color: rough(rgb(SKATE)) });
 const spine = along([[-2333, 2195], [-2254, 2418]]);
 await place.model({
-  at: [-2292, 2300], id: "superkilen-red-square", name: "Den Røde Plads", building: "w103063440",
+  at: [-2292, 2300], id: "superkilen-red-square", name: "Den Røde Plads", building: "w122137116",
   notes: "The red square of Superkilen. Its outline and skate areas are from OpenStreetMap. Big facets with sharp corners in several reds, as in openly licensed photos of 2012 and 2013, but where each one lies is made up. Since 2018 it is paved in bricks of four reds, says the city. Their shades and size are estimated. Left out: the cycle path, signs, benches and play equipment.",
 }, (to) => { for (const [color, P] of pieces) fill(to, P, [], looks[color], spine, { up: UP, plain: `stone ${color}`, step: 4 }); rim(to, red, "stone #7a4037"); });
 
@@ -50,7 +50,7 @@ const islands = [[[-2281.8, 2453.8], 5, 4.6], [[-2300, 2463], 9, 5.5], [[-2279.5
 const flow = (s, u) => islands.reduce((v, [x, y, a, b]) => { const r = ((s - x) / a) ** 2 + ((u - y) / b) ** 2; return r > 1 ? v - (u - y) / r : v; }, u), dry = (s, u) => islands.some(([x, y, a, b]) => ((s - x) / a) ** 2 + ((u - y) / b) ** 2 < 1.02), GAP = 0.8, LINE = 0.065;
 const asphalt = await picture({ long: 3, wide: 3, pixels: [512, 512], color: rough([62, 63, 67]) });
 await place.model({
-  at: ways.at(ways.long / 2, 0), id: "superkilen-black-square", name: "Den Sorte Plads", building: "w154917035",
+  at: ways.at(ways.long / 2, 0), id: "superkilen-black-square", name: "Den Sorte Plads", building: "w145130395",
   notes: "The black square of Superkilen. Its outline, the fountain and the trees are from OpenStreetMap. The white lines flow around the fountain and the groups of trees by a formula, in the manner of openly licensed photos of 2013 to 2022, so no single line is exact. Their width, 13 cm, and their spacing, 80 cm where nothing is in the way, are estimated. Left out: the mound beyond the north end, the fountain, the octopus slide and other furniture.",
 }, (to) => {
   fill(to, black, [], asphalt, ways, { up: UP, edge: "stone #6c6c6c", plain: "stone #55565a", step: 1.5 });

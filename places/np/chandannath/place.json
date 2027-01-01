@@ -1,0 +1,98 @@
+{
+  "id": "np/chandannath",
+  "name": "Chandannath",
+  "region": "Karnali Province",
+  "country": "Nepal",
+  "names": {
+    "ne": {
+      "name": "चन्दननाथ",
+      "region": "कर्णाली प्रदेश"
+    }
+  },
+  "kind": "city",
+  "center": [
+    29.2749,
+    82.1833
+  ],
+  "reach": 6000,
+  "population": 21036,
+  "populationSource": "https://www.citypopulation.de/en/nepal/mun/admin/jumla/6301__chandannath/",
+  "qualifies": "Chandannath has about 21,036 people.",
+  "osm": "relation/10472734",
+  "wikidata": "Q3413942",
+  "style": "city",
+  "maintainers": [
+    "meravi"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 7787,
+    "drawn": 7787,
+    "recorded": 2,
+    "floors": 21,
+    "guessed": 7764,
+    "sections": 6,
+    "bridges": 1,
+    "trees": 44892,
+    "mappedTrees": 4
+  },
+  "relief": 1216,
+  "built": "2026-12-31",
+  "added": "2026-12-31",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "private": [
+    "w340605708",
+    "w559146873",
+    "w647442422",
+    "w653308315",
+    "w732006087",
+    "w875395174",
+    "w1079358962",
+    "w1230895681",
+    "w1288223784"
+  ],
+  "view": {
+    "at": [
+      29.2749,
+      82.1833
+    ],
+    "facing": 35,
+    "distance": 600,
+    "rise": 0.35
+  },
+  "landmarks": [
+    {
+      "id": "w563747770",
+      "name": "Karnali Academy of Health Sciences"
+    },
+    {
+      "id": "w1079358899",
+      "name": "Chandannath Temple"
+    },
+    {
+      "id": "w1196685056",
+      "name": "Ward no.4 Office"
+    },
+    {
+      "id": "w650027307",
+      "name": "airport"
+    },
+    {
+      "id": "w556167758",
+      "name": "bhairabnath temple"
+    }
+  ]
+}

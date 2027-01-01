@@ -1,0 +1,21 @@
+{
+  "id": "santander-barrio-260",
+  "name": "Santander — Manzana 260",
+  "building": "w230830044",
+  "by": "minijbs07",
+  "at": [
+    43.457752,
+    -3.771799
+  ],
+  "source": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/santander-compact.mjs",
+  "license": "MIT",
+  "near": true,
+  "terrainFit": true,
+  "replaces": [],
+  "notes": "Consolidated neighborhood block (1 buildings) built from OpenStreetMap footprints and IGN PNOA/MDT05 roof & gallery data via Vuela Santander (ODbL / CC-BY 4.0 scne.es).",
+  "houses": [
+    {"building":"w230830044","outline":[[43.457722,-3.771961],[43.457663,-3.771775],[43.457749,-3.771726],[43.457753,-3.771744],[43.457776,-3.771738],[43.457785,-3.771763],[43.457762,-3.771775],[43.457807,-3.771911]]}
+  ],
+  "corners": [-131,-25,-34,150,0,-65,0,95,0,-150,0,65,190,-95,30,0,95,0,-10,-95,30,0,95,0,-20,-95,10,0,95,0,-10,-95,-25,0,95,0,-110,-95,50,0,95,0],
+  "faces": [["#b5684d","windows",0,1,2,0,2,3,1,4,5,1,5,2,4,6,7,4,7,5,6,8,9,6,9,7,8,10,11,8,11,9,10,12,13,10,13,11,12,0,3,12,3,13],["#908b82","plain",11,13,3,3,2,5,5,7,9,11,3,5,5,9,11]]
+}

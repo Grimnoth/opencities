@@ -1,0 +1,185 @@
+{
+  "id": "us/hendersonville",
+  "name": "Hendersonville",
+  "region": "North Carolina",
+  "country": "United States",
+  "names": {
+    "zh": {
+      "name": "Hendersonville",
+      "region": "北卡罗来纳州"
+    },
+    "es": {
+      "name": "Hendersonville",
+      "region": "Carolina del Norte"
+    },
+    "fr": {
+      "name": "Hendersonville",
+      "region": "Caroline du Nord"
+    },
+    "ja": {
+      "name": "Hendersonville",
+      "region": "北カロライナ"
+    },
+    "de": {
+      "name": "Hendersonville",
+      "region": "Nord-Carolina"
+    },
+    "pt": {
+      "name": "Hendersonville",
+      "region": "Carolina do Norte"
+    },
+    "it": {
+      "name": "Hendersonville",
+      "region": "Carolina del Nord"
+    },
+    "ko": {
+      "name": "Hendersonville",
+      "region": "노스캐롤라이나"
+    },
+    "hi": {
+      "name": "Hendersonville",
+      "region": "उत्तर केरोलाइना"
+    },
+    "pl": {
+      "name": "Hendersonville",
+      "region": "Karolina Północna"
+    },
+    "ru": {
+      "name": "Hendersonville",
+      "region": "Северная Каролина"
+    },
+    "he": {
+      "name": "Hendersonville",
+      "region": "קרוליינה הצפונית"
+    },
+    "fi": {
+      "name": "Hendersonville",
+      "region": "Pohjois-Carolina"
+    },
+    "ar": {
+      "name": "Hendersonville",
+      "region": "كارولاينا الشمالية"
+    },
+    "id": {
+      "name": "Hendersonville",
+      "region": "Carolina Utara"
+    },
+    "tr": {
+      "name": "Hendersonville",
+      "region": "Kuzey Karolina"
+    },
+    "vi": {
+      "name": "Hendersonville",
+      "region": "Bắc Carolina"
+    },
+    "ne": {
+      "name": "Hendersonville",
+      "region": "North Carolina"
+    },
+    "th": {
+      "name": "Hendersonville",
+      "region": "รัฐนอร์ทแคโรไลนา"
+    }
+  },
+  "kind": "city",
+  "center": [
+    35.3,
+    -82.465
+  ],
+  "reach": 4500,
+  "population": 11808,
+  "populationSource": "https://www.openstreetmap.org/relation/179008",
+  "qualifies": "Hendersonville has about 11,808 people.",
+  "osm": "relation/179008",
+  "wikidata": "Q678740",
+  "style": "hendersonville",
+  "maintainers": [
+    "groundscoreapp2"
+  ],
+  "photos": [
+    900,
+    2070,
+    4725
+  ],
+  "photoSpots": {
+    "near": [
+      35.315,
+      -82.461
+    ]
+  },
+  "counts": {
+    "mapped": 5745,
+    "drawn": 5745,
+    "recorded": 0,
+    "floors": 9,
+    "guessed": 5736,
+    "sections": 35,
+    "bridges": 31,
+    "trees": 47705,
+    "mappedTrees": 9,
+    "canopy": 22851,
+    "measured": 5254,
+    "notMeasured": 491
+  },
+  "relief": 194,
+  "built": "2026-12-31",
+  "added": "2026-12-31",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "USDA NAIP through USGS",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+      "used": "Aerial photos, and where trees stand in parks"
+    },
+    {
+      "name": "US Geological Survey 3DEP",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "used": "Building heights, ground heights and trees from the 2017 laser scan"
+    }
+  ],
+  "measured": "2026-12-31",
+  "heights": "Measured by the 2017 laser scan where possible, otherwise from OpenStreetMap or estimated",
+  "private": [
+    "w593223898",
+    "w353442014",
+    "w533048356",
+    "w1094110908"
+  ],
+  "view": {
+    "at": [
+      35.3145,
+      -82.4604
+    ],
+    "facing": 290,
+    "distance": 200,
+    "rise": 0.25
+  },
+  "walk": {
+    "at": [
+      35.3147,
+      -82.4598
+    ],
+    "facing": 260,
+    "rise": 0.05
+  },
+  "landmarks": [
+    {"id":"w241216142","name":"Historic Henderson County Courthouse","wikidata":"Q5713264","names":{}},
+    {"id":"w305929240","name":"Hendersonville Depot"},
+    {"id":"w1009008941","name":"St. John in the Wilderness","wikidata":"Q23302332","names":{"zh":"荒野中的聖約翰","he":"כנסיית סנט ג'ון בשממה"}},
+    {"id":"w952409720","name":"Flat Rock Playhouse","wikidata":"Q5457794","names":{}},
+    {"id":"w326241117","name":"Carl Sandburg Home","wikidata":"Q5040758","names":{"fr":"Carl Sandburg Home National Historic Site","ja":"カール・サンドバーグ家屋国立歴史史跡","de":"Carl Sandburg Home National Historic Site","pt":"Carl Sandburg Home National Historic Site","it":"Carl Sandburg Home National Historic Site","ko":"칼 샌드버그 자택 국립사적지","pl":"Carl Sandburg Home National Historic Site","fi":"Carl Sandburg Home National Historic Site","id":"Carl Sandburg Home National Historic Site","vi":"Địa danh Lịch sử Quốc gia Nhà Carl Sandburg"}}
+  ]
+}

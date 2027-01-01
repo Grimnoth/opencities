@@ -1,0 +1,99 @@
+{
+  "id": "np/langtang-national-park",
+  "name": "Langtang National Park",
+  "region": "Bagamati Province",
+  "country": "Nepal",
+  "names": {
+    "zh": {
+      "name": "蓝塘国家公园",
+      "region": "巴格马蒂省"
+    },
+    "de": {
+      "name": "Langtang-Nationalpark",
+      "region": "Provinz Bagmati"
+    },
+    "hi": {
+      "name": "लाङ्टाङ् राष्ट्रिय निकुञ्‍ज",
+      "region": "बागमती प्रदेश"
+    },
+    "ne": {
+      "name": "लाङ्टाङ् राष्ट्रिय निकुञ्‍ज",
+      "region": "बागमती प्रदेश"
+    }
+  },
+  "kind": "park",
+  "center": [
+    28.2118,
+    85.568
+  ],
+  "reach": 5000,
+  "population": null,
+  "populationSource": null,
+  "qualifies": "Langtang National Park is a protected national or major park.",
+  "osm": "relation/1268964",
+  "wikidata": "Q4351267",
+  "style": "park",
+  "maintainers": [
+    "meravi"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 286,
+    "drawn": 286,
+    "recorded": 0,
+    "floors": 211,
+    "guessed": 75,
+    "sections": 143,
+    "bridges": 0,
+    "trees": 42058,
+    "mappedTrees": 0
+  },
+  "relief": 2635,
+  "built": "2026-12-30",
+  "added": "2026-12-30",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "view": {
+    "at": [
+      28.2118,
+      85.568
+    ],
+    "facing": 300,
+    "distance": 1200,
+    "rise": 0.3
+  },
+  "landmarks": [
+    {
+      "id": "w249485795",
+      "name": "Nimakpa Monastery"
+    },
+    {
+      "id": "w1249819184",
+      "name": "Kyanjin Cheese Factory"
+    },
+    {
+      "id": "w1249791888",
+      "name": "Langtang Health Post"
+    },
+    {
+      "id": "w1249819168",
+      "name": "Kyangjin Gumba Society Nepal"
+    },
+    {
+      "id": "w249485773",
+      "name": "Mundu Home Stay"
+    }
+  ]
+}

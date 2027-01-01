@@ -658,6 +658,126 @@
     {
       "name": "OpenStreetMap contributors",
       "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/",
+      "used": "Downtown street names, directions, lanes, rail alignment, pedestrian connections, surface lot outlines and access drives, paths and land cover"
+    },
+    {
+      "name": "City of Portland, Bureau of Transportation",
+      "license": "PDDL-1.0",
+      "url": "https://www.portlandmaps.com/od/rest/services/COP_OpenData_Transportation/MapServer/71",
+      "used": "Downtown pavement sections"
+    },
+    {
+      "name": "City of Portland, Bureau of Transportation",
+      "license": "PDDL-1.0",
+      "url": "https://www.portlandmaps.com/od/rest/services/COP_OpenData_Transportation/MapServer/74",
+      "used": "Downtown curb lines"
+    },
+    {
+      "name": "City of Portland, Bureau of Transportation",
+      "license": "PDDL-1.0",
+      "url": "https://www.portlandmaps.com/od/rest/services/COP_OpenData_Transportation/MapServer/78",
+      "used": "Downtown improved corners"
+    },
+    {
+      "name": "City of Portland, Bureau of Transportation",
+      "license": "PDDL-1.0",
+      "url": "https://www.portlandmaps.com/od/rest/services/COP_OpenData_Transportation/MapServer/61",
+      "used": "Downtown curb ramps"
+    },
+    {
+      "name": "City of Portland, Bureau of Transportation",
+      "license": "PDDL-1.0",
+      "url": "https://www.portlandmaps.com/od/rest/services/COP_OpenData_Transportation/MapServer/218",
+      "used": "Downtown traffic islands"
+    },
+    {
+      "name": "City of Portland, Bureau of Transportation",
+      "license": "PDDL-1.0",
+      "url": "https://www.portlandmaps.com/od/rest/services/COP_OpenData_Transportation/MapServer/198",
+      "used": "Downtown street symbols"
+    },
+    {
+      "name": "City of Portland, Bureau of Transportation",
+      "license": "PDDL-1.0",
+      "url": "https://www.portlandmaps.com/od/rest/services/COP_OpenData_Transportation/MapServer/200",
+      "used": "Downtown painted areas"
+    },
+    {
+      "name": "City of Portland, Bureau of Transportation",
+      "license": "PDDL-1.0",
+      "url": "https://www.portlandmaps.com/od/rest/services/COP_OpenData_Transportation/MapServer/201",
+      "used": "Downtown lane and crossing markings"
+    },
+    {
+      "name": "City of Portland, Bureau of Transportation",
+      "license": "PDDL-1.0",
+      "url": "https://www.portlandmaps.com/od/rest/services/COP_OpenData_Transportation/MapServer/210",
+      "used": "Downtown parking inventory"
+    },
+    {
+      "name": "City of Portland, Bureau of Transportation",
+      "license": "PDDL-1.0",
+      "url": "https://www.portlandmaps.com/od/rest/services/COP_OpenData_Transportation/MapServer/58",
+      "used": "Downtown pay station locations"
+    },
+    {
+      "name": "City of Portland, Oregon",
+      "license": "PDDL-1.0",
+      "url": "https://www.portlandmaps.com/od/rest/services/COP_OpenData_Boundary/MapServer/3",
+      "used": "Downtown study boundary"
+    },
+    {
+      "name": "City of Portland, Bureau of Transportation",
+      "license": "City of Portland Data Distribution Policy",
+      "url": "https://www.portlandmaps.com/arcgis/rest/services/Public/PBOT_Assets/MapServer/142",
+      "used": "Landscaped areas"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/27401099",
+      "used": "Governor Tom McCall Waterfront Park outline, paths and paving exclusions, checked December 31, 2026"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/relation/2130034",
+      "used": "Governor Tom McCall Waterfront Park outline, paths and paving exclusions, checked December 31, 2026"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/130666914",
+      "used": "South Waterfront Park outline, paths and paving exclusions, checked December 31, 2026"
+    },
+    {
+      "name": "City of Portland, Oregon",
+      "url": "https://www.portlandmaps.com/od/rest/services/COP_OpenData_Environment/MapServer/35",
+      "license": "PDDL-1.0",
+      "used": "Park boundaries on the west waterfront, checked December 31, 2026"
+    },
+    {
+      "name": "City of Portland, Oregon",
+      "url": "https://www.portlandmaps.com/od/rest/services/COP_OpenData_Environment/MapServer/31",
+      "license": "PDDL-1.0",
+      "used": "Cultivated vegetation and estimates under trees on the west waterfront, checked December 31, 2026"
+    },
+    {
+      "name": "City of Portland, Oregon",
+      "url": "https://www.portlandmaps.com/od/rest/services/COP_OpenData_Environment/MapServer/27",
+      "license": "PDDL-1.0",
+      "used": "Existing trail alignments and widths on the west waterfront, checked December 31, 2026"
+    },
+    {
+      "name": "City of Portland, Oregon",
+      "url": "https://www.portlandmaps.com/od/rest/services/COP_OpenData_Transportation/MapServer/77",
+      "license": "PDDL-1.0",
+      "used": "Sidewalk outlines on the west waterfront, checked December 31, 2026"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
       "url": "https://www.openstreetmap.org/way/1490064580",
       "used": "Holladay sidewalk, Oregon Convention Center plaza paths and planted areas"
     },

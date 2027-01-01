@@ -1,0 +1,211 @@
+{
+  "id": "fr/foix",
+  "name": "Foix",
+  "region": "Occitania",
+  "country": "France",
+  "names": {
+    "zh": {
+      "name": "富瓦",
+      "region": "奥克西塔尼大区"
+    },
+    "es": {
+      "name": "Foix",
+      "region": "Occitania"
+    },
+    "fr": {
+      "name": "Foix",
+      "region": "Occitanie"
+    },
+    "ja": {
+      "name": "フォワ",
+      "region": "オクシタニー地域圏"
+    },
+    "de": {
+      "name": "Foix",
+      "region": "Okzitanien"
+    },
+    "pt": {
+      "name": "Foix",
+      "region": "Occitânia"
+    },
+    "it": {
+      "name": "Foix",
+      "region": "Occitania"
+    },
+    "ko": {
+      "name": "푸아",
+      "region": "Occitanie"
+    },
+    "hi": {
+      "name": "Foix",
+      "region": "Occitanie"
+    },
+    "pl": {
+      "name": "Foix",
+      "region": "Oksytania"
+    },
+    "ru": {
+      "name": "Фуа",
+      "region": "Окситания"
+    },
+    "he": {
+      "name": "Foix",
+      "region": "Occitanie"
+    },
+    "fi": {
+      "name": "Foix",
+      "region": "Oksitania"
+    },
+    "ar": {
+      "name": "Foix",
+      "region": "أوسيتاني"
+    },
+    "id": {
+      "name": "Foix",
+      "region": "Occitanie"
+    },
+    "tr": {
+      "name": "Foix",
+      "region": "Occitanie"
+    },
+    "vi": {
+      "name": "Foix",
+      "region": "Occitanie"
+    },
+    "ne": {
+      "name": "Foix",
+      "region": "Occitanie"
+    },
+    "th": {
+      "name": "Foix",
+      "region": "Occitanie"
+    }
+  },
+  "kind": "city",
+  "center": [
+    42.9639,
+    1.60538
+  ],
+  "reach": 1800,
+  "population": 9472,
+  "populationSource": "https://www.openstreetmap.org/relation/74088",
+  "qualifies": "Foix has about 9,472 people.",
+  "osm": "relation/74088",
+  "wikidata": "Q184392",
+  "style": "foix",
+  "maintainers": [
+    "mouette"
+  ],
+  "photos": [
+    360,
+    828,
+    1890
+  ],
+  "counts": {
+    "mapped": 6106,
+    "drawn": 6106,
+    "recorded": 5683,
+    "floors": 2,
+    "guessed": 421,
+    "sections": 1853,
+    "bridges": 66,
+    "trees": 47351,
+    "mappedTrees": 364,
+    "canopy": 46987
+  },
+  "relief": 398,
+  "built": "2026-12-29",
+  "added": "2026-12-29",
+  "view": {
+    "at": [
+      42.96562,
+      1.60468
+    ],
+    "facing": 265,
+    "distance": 320,
+    "rise": 0.14
+  },
+  "walk": {
+    "at": [
+      42.96396,
+      1.6029
+    ],
+    "facing": 39,
+    "rise": -0.15
+  },
+  "landmarks": [
+    {
+      "id": "w317839389",
+      "name": "Château de Foix",
+      "also": [
+        "w317839394",
+        "w317839395"
+      ],
+      "wikidata": "Q1011806",
+      "names": {
+        "zh": "富瓦城堡",
+        "es": "Castillo de Foix",
+        "fr": "Château de Foix",
+        "de": "Burg Foix",
+        "pt": "Castelo de Foix",
+        "it": "Castello di Foix",
+        "pl": "Zamek w Foix",
+        "ru": "Фуа",
+        "id": "Château de Foix",
+        "tr": "Foix Kalesi"
+      }
+    },
+    {
+      "id": "w62716285",
+      "name": "Abbatiale Saint-Volusien",
+      "wikidata": "Q11937330",
+      "names": {
+        "zh": "富瓦圣沃吕西安修道院",
+        "fr": "Abbatiale Saint-Volusien"
+      }
+    },
+    {
+      "id": "w63174362",
+      "name": "Chapelle Notre-Dame de Montgauzy",
+      "wikidata": "Q38401365",
+      "names": {
+        "fr": "Chapelle Notre-Dame de Montgauzy",
+        "tr": "Notre-Dame de Montgauzy Şapeli"
+      }
+    },
+    {
+      "id": "w63159826",
+      "name": "Hôtel de ville de Foix"
+    },
+    {
+      "id": "w63171234",
+      "name": "L'Estive"
+    }
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "IGN, LiDAR HD",
+      "license": "Licence Ouverte 2.0",
+      "url": "https://www.data.gouv.fr/datasets/mnt-lidar-hd",
+      "used": "Ground heights"
+    },
+    {
+      "name": "IGN, BD TOPO",
+      "license": "Licence Ouverte 2.0",
+      "url": "https://geoservices.ign.fr/bdtopo",
+      "used": "Heights of buildings up to the gutter, and what their roofs and walls are made of"
+    },
+    {
+      "name": "IGN, BD ORTHO",
+      "license": "Licence Ouverte 2.0",
+      "url": "https://geoservices.ign.fr/bdortho",
+      "used": "Aerial photos, and where trees stand in parks"
+    }
+  ]
+}

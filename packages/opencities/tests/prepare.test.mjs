@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { awaited, caughtUp, drawing, handed, prepare, taking } from "../src/engine/prepare.ts";
+import { awaited, caughtUp, drawing, handed, prepare, shown, taking } from "../src/engine/prepare.ts";
 
 /** A graphics chip that is done after it was asked a number of times. */
 const chip = (busy, { lost = false, fence = {} } = {}) => { const calls = []; return { calls, UNSIGNALED: 0, SIGNALED: 1, fenceSync: () => { calls.push("fence"); return fence; }, flush: () => calls.push("flush"), getSyncParameter: () => { calls.push("ask"); return busy-- > 0 ? 0 : 1; }, isContextLost: () => lost, deleteSync: () => calls.push("gone") }; };
@@ -103,5 +103,21 @@ test("a fence from before the graphics chip was lost and came back holds nothing
   handed(gl);
   assert.equal(taking(gl), false);
   await caughtUp(gl);
+  assert.ok(performance.now() - since < 1000);
+});
+
+test("the next part waits for a picture, also when the map skips some", async () => {
+  const gl = chip(0);
+  let frames = 0, woken = 0;
+  await shown(gl, () => { woken++; }, () => false, 5000, async () => { assert.ok(!gl.calls.includes("fence"), "nothing is asked before the picture"); if (++frames === 4) drawing(gl); });
+  assert.equal(frames, 4);
+  assert.equal(woken, 1);
+  assert.ok(gl.calls.includes("fence"), "then it waits for the graphics chip");
+});
+test("it doesn't wait for a picture that never comes", async () => {
+  const gl = chip(0), since = performance.now(), frame = () => new Promise((r) => setTimeout(r, 5));
+  await shown(gl, () => {}, () => true, 5000, frame);
+  assert.ok(!gl.calls.includes("fence"), "a map that rests is left alone");
+  await shown(gl, () => {}, () => false, 40, frame);
   assert.ok(performance.now() - since < 1000);
 });

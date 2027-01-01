@@ -1,0 +1,211 @@
+{
+  "id": "in/panaji",
+  "name": "Panaji",
+  "region": "Goa",
+  "country": "India",
+  "names": {
+    "zh": {
+      "name": "帕纳吉",
+      "region": "果阿邦"
+    },
+    "es": {
+      "name": "Panaji",
+      "region": "Goa"
+    },
+    "fr": {
+      "name": "Panaji",
+      "region": "Goa"
+    },
+    "ja": {
+      "name": "パナジー",
+      "region": "ゴア"
+    },
+    "de": {
+      "name": "Panaji",
+      "region": "Goa"
+    },
+    "pt": {
+      "name": "Pangim",
+      "region": "Goa"
+    },
+    "it": {
+      "name": "Panaji",
+      "region": "Goa"
+    },
+    "ko": {
+      "name": "Panaji",
+      "region": "고아"
+    },
+    "hi": {
+      "name": "पणजी",
+      "region": "गोवा"
+    },
+    "pl": {
+      "name": "Panaji",
+      "region": "Goa"
+    },
+    "ru": {
+      "name": "Панаджи",
+      "region": "Гоа"
+    },
+    "he": {
+      "name": "פאנאג'י",
+      "region": "גואה"
+    },
+    "fi": {
+      "name": "Panaji",
+      "region": "Goa"
+    },
+    "ar": {
+      "name": "باناجي",
+      "region": "Goa"
+    },
+    "id": {
+      "name": "Panaji",
+      "region": "Goa"
+    },
+    "tr": {
+      "name": "Panaji",
+      "region": "Goa"
+    },
+    "vi": {
+      "name": "Panaji",
+      "region": "Goa"
+    },
+    "ne": {
+      "name": "Panaji",
+      "region": "Goa"
+    },
+    "th": {
+      "name": "Panaji",
+      "region": "Goa"
+    }
+  },
+  "kind": "city",
+  "center": [
+    15.496,
+    73.863
+  ],
+  "reach": 7000,
+  "population": 114759,
+  "populationSource": "https://www.openstreetmap.org/node/1687216929",
+  "qualifies": "Panaji has about 114,759 people.",
+  "osm": "relation/21793032",
+  "wikidata": "Q214681",
+  "style": "panaji",
+  "maintainers": [
+    "gdilla"
+  ],
+  "photos": null,
+  "most": 44200,
+  "counts": {
+    "mapped": 4549,
+    "drawn": 4549,
+    "recorded": 4040,
+    "floors": 184,
+    "guessed": 325,
+    "sections": 140,
+    "bridges": 218,
+    "trees": 60389,
+    "mappedTrees": 389,
+    "joined": 49197,
+    "blocks": 34924,
+    "canopy": 1249713
+  },
+  "relief": 81,
+  "built": "2026-12-28",
+  "added": "2026-12-28",
+  "view": {
+    "at": [
+      15.50103,
+      73.91096
+    ],
+    "facing": 110,
+    "distance": 150,
+    "rise": 0.24
+  },
+  "walk": {
+    "at": [
+      15.50106,
+      73.91098
+    ],
+    "facing": 106
+  },
+  "landmarks": [
+    {"id":"r3569663","name":"Basilica of Bom Jesus","wikidata":"Q391123","names":{"zh":"慈悲耶穌大教堂","es":"Basílica del Buen Jesús de Goa","fr":"Basilique du Bon-Jésus de Goa","ja":"ボム・ジェズ・バシリカ","de":"Basílica do Bom Jesus","pt":"Basílica do Bom Jesus","it":"Basilica del Bom Jesus","hi":"बॉम जीसस का बेसिलिका","pl":"Bazylika Bom Jesus","ru":"Базилика Бон-Жезуш","he":"בזיליקת בום ז'זוש","id":"Basilika Bom Jesus"}},
+    {"id":"w201243945","name":"Se Cathedral","wikidata":"Q2942482","names":{"zh":"圣加大肋纳主教座堂","es":"Catedral de Goa","fr":"Cathédrale Sainte-Catherine de Goa","ja":"セー大聖堂","de":"Kathedrale von Goa","pt":"Sé Catedral de Santa Catarina","it":"Cattedrale di Santa Caterina","ko":"세 대성당","pl":"Katedra Sé w Starym Goa","ru":"Собор Святой Екатерины","id":"Katedral Se"}},
+    {"id":"w429448104","name":"Our Lady of the Immaculate Conception","wikidata":"Q7111015","names":{"es":"Iglesia de Nuestra Señora de la Inmaculada Concepción","fr":"Église Notre-Dame-de-l'Immaculée-Conception de Panaji","pt":"Igreja de Nossa Senhora da Conceição","hi":"आवर लेडी ऑफ़ द इमैक्युलेट कंसेप्शन चर्च"}},
+    {"id":"w194550880","name":"Reis Magos Fort","wikidata":"Q10283654","names":{"pt":"Fortaleza dos Reis Magos de Goa"}},
+    {"id":"w1349501088","name":"St Augustine's Tower"}
+  ],
+  "private": ["n4535566802", "n5181779598", "n7968024485", "n8121195293", "n9432715817", "r4252688", "w1304022053", "w1307601891", "w1307601892", "w385085616", "w429791449", "w435535289", "w452857450", "w456150225", "w456153217", "w456153218", "w618726588", "w618726590", "w729357254", "w838437803", "w914968181", "w914971193"],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights along the water"
+    },
+    {
+      "name": "OpenGeoHub, GEDTM30 v1.2, edited by OpenCities",
+      "license": "CC BY 4.0",
+      "url": "https://zenodo.org/records/18887460",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Overture Maps Foundation, from Microsoft Global ML Building Footprints and Google Open Buildings, with heights from Google Open Buildings 2.5D Temporal (2023)",
+      "license": "ODbL-1.0 (Microsoft); CC BY 4.0, also offered under ODbL-1.0 (Google)",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Houses that OpenStreetMap doesn't have, and heights that nobody recorded"
+    },
+    {
+      "name": "Contains modified Copernicus Sentinel data 2026; ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.org/en/data-access",
+      "used": "Where the ground is green and trees stand, and where there is farmland"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/relation/3569663",
+      "used": "Shape of Basilica of Bom Jesus"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/201243945",
+      "used": "Shape of Se Cathedral"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/429448104",
+      "used": "Shape of Our Lady of the Immaculate Conception"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/194550880",
+      "used": "Shape of Reis Magos Fort"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/1349501088",
+      "used": "Shape of Tower of the Church of St Augustine"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/1467001285",
+      "used": "Shape of Church of St Cajetan"
+    }
+  ],
+  "heights": "Satellite estimates from 2023 for nearly every building. The monuments follow published sizes where there are any, and estimates otherwise"
+}

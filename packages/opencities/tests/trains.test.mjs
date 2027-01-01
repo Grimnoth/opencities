@@ -140,6 +140,9 @@ test("a laser scan's height of a bridge counts more than an estimate, and carrie
 test("no posts stand under a railway bridge that has a model of its own", () => {
   const net = [way(1, rail, [[-900, 0, 1], [-100, 0, 2]]), way(2, { ...rail, bridge: "yes" }, [[-100, 0, 2], [100, 0, 3]]), way(3, rail, [[100, 0, 3], [900, 0, 4]])], kinds = (models) => new Set(layRails([net, [], [], [], []], { center, reach }, scene(), () => {}, { models }).tracks.map((t) => t[0]));
   assert.ok(kinds([]).has(2)); assert.ok(!kinds([{ road: { along: [[0, -100 / M, 9], [0, 100 / M, 9]] } }]).has(2));
+  // A station that holds up the tracks with columns of its own. Its two blocks leave the hall between them open.
+  const station = { at: [0, 0], corners: [-1200, 0, -200, 400, 0, 0, 0, 0, 400, 1600, 0, -400, 400, 0, 0, 0, 0, 400], faces: [["#a9a69e", "plain", 0, 1, 2, 3, 4, 5]] };
+  assert.ok(kinds([station]).has(2)); assert.ok(!kinds([{ ...station, carries: true }]).has(2)); assert.ok(kinds([{ ...station, carries: true, at: [1000 / M, 0] }]).has(2));
 });
 /** How high the rails are at x. */
 const railAt = (rails, x) => { const all = rails.tracks.map((t) => lineOf(t, 1)); for (const l of all) for (let i = 1; i < l.length; i++) { const [p, q] = [l[i - 1], l[i]]; if ((p.x - x) * (q.x - x) <= 0 && p.x !== q.x) return p.y + ((q.y - p.y) * (x - p.x)) / (q.x - p.x); } return null; };

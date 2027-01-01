@@ -1,0 +1,13 @@
+{
+"w129928191":{"name":"Lago Pehoé Camping","use":"restaurant"},
+"w129928199":{"name":"Explora Torres del Paine","use":"commercial","website":"https://www.explora.com"},
+"w537212269":{"name":"refugio picnic","use":"shelter"},
+"w537212283":{"name":"Cafetería Pudeto","use":"cafe"},
+"w1074962824":{"name":"Guardería Los Perros","use":"ranger_station"},
+"w1124649780":{"name":"Campemento Italiano"},
+"w1340270030":{"name":"Lago Pehoé ranger station","use":"information","website":"https://parquetorresdelpaine.cl/"},
+"n778244277":{"name":"Torres del Paine","wikidata":"Q124305089"},
+"n778244963":{"name":"Cuernos del Paine","wikidata":"Q137762258"},
+"r11257801":{"name":"Grey Glacier","wikidata":"Q5608166"},
+"n348210361":{"name":"Salto Grande","wikidata":"Q38709"}
+}

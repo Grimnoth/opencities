@@ -1,0 +1,177 @@
+{
+  "id": "la/luang-prabang",
+  "name": "Luang Prabang",
+  "region": "Luang Prabang Province",
+  "country": "Laos",
+  "names": {
+    "zh": {
+      "name": "琅勃拉邦",
+      "region": "琅勃拉邦省"
+    },
+    "es": {
+      "name": "Luang Prabang",
+      "region": "Provincia de Luang Prabang"
+    },
+    "fr": {
+      "name": "Luang Prabang",
+      "region": "Province de Louangphabang"
+    },
+    "ja": {
+      "name": "ルアンパバーン",
+      "region": "ルアンパバーン"
+    },
+    "de": {
+      "name": "Luang Prabang",
+      "region": "Provinz Luang Prabang"
+    },
+    "ko": {
+      "name": "루앙프라방",
+      "region": "루앙프라방"
+    },
+    "ru": {
+      "name": "Луангпхабанг",
+      "region": "Луангпхабанг"
+    },
+    "he": {
+      "name": "לואנג פרבאנג"
+    },
+    "vi": {
+      "name": "Luổng Phạ Bang",
+      "region": "Luangprabang"
+    },
+    "th": {
+      "name": "หลวงพะบาง",
+      "region": "แขวงหลวงพระบาง"
+    }
+  },
+  "kind": "city",
+  "center": [
+    19.89,
+    102.137
+  ],
+  "reach": 3000,
+  "population": 53792,
+  "populationSource": "https://www.openstreetmap.org/node/116056557",
+  "qualifies": "Luang Prabang has about 53,792 people.",
+  "osm": "node/116056557",
+  "wikidata": "Q190165",
+  "within": null,
+  "alone": {
+    "source": "https://www.openstreetmap.org/node/116056557",
+    "checked": "2026-12-31"
+  },
+  "style": "luang-prabang",
+  "maintainers": [
+    "dickinsonre"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 4942,
+    "drawn": 24468,
+    "recorded": 2,
+    "floors": 18,
+    "guessed": 24448,
+    "sections": 56,
+    "bridges": 3,
+    "trees": 45192,
+    "mappedTrees": 4
+  },
+  "relief": 178,
+  "built": "2026-12-31",
+  "added": "2026-12-31",
+  "view": {
+    "at": [
+      19.8935,
+      102.1385
+    ],
+    "facing": 210,
+    "distance": 900,
+    "rise": 0.33
+  },
+  "walk": {
+    "at": [
+      19.8914,
+      102.1367
+    ],
+    "facing": 310,
+    "rise": 0.1
+  },
+  "landmarks": [
+    {
+      "id": "w203194600",
+      "name": "Haw Pha Bang"
+    },
+    {
+      "id": "w374248214",
+      "name": "Wat Xieng Thong",
+      "wikidata": "Q2671118",
+      "names": {
+        "zh": "香通寺",
+        "fr": "Vat Xieng Thong",
+        "ja": "ワット・シエントーン",
+        "ko": "씨앙텅 사원",
+        "pl": "Wat Xieng Thong",
+        "ru": "Ват Сиенг Тхонг",
+        "fi": "Wat Sieng Thong",
+        "id": "Wat Xieng Thong",
+        "vi": "Wat Xieng Thong",
+        "th": "วัดเชียงทอง"
+      }
+    },
+    {
+      "id": "w203194601",
+      "name": "Royal Palace Museum",
+      "wikidata": "Q3361219",
+      "names": {
+        "zh": "琅勃拉邦王宮",
+        "es": "Palacio real de Luang Prabang",
+        "fr": "Palais royal de Luang Prabang",
+        "ja": "王宮博物館",
+        "it": "Palazzo reale di Luang Prabang",
+        "ko": "왕궁 박물관",
+        "he": "הארמון המלכותי בלואנג פראבאנג",
+        "th": "หอพิพิธภัณฑ์แห่งชาติหลวงพระบาง"
+      }
+    },
+    {
+      "id": "w374819322",
+      "name": "That Chomsi"
+    },
+    {
+      "id": "w374233712",
+      "name": "Wat Mai",
+      "wikidata": "Q7972939",
+      "names": {
+        "fr": "Wat Mai Suwannaphumaham",
+        "ja": "ワット・マイ・スワンナプームマラーム",
+        "de": "Wat Mai Suwannaphumaham",
+        "pl": "Wat Mai Suwannaphumaham",
+        "id": "Wat Mai Suwannaphumaham",
+        "th": "วัดใหม่สุวรรณภูมาราม"
+      }
+    }
+  ],
+  "private": [
+    "n5261796121"
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Overture Maps Foundation, from Microsoft Global ML Building Footprints and Google Open Buildings",
+      "license": "ODbL-1.0 (Microsoft); CC BY 4.0, also offered under ODbL-1.0 (Google)",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Houses that OpenStreetMap doesn't have"
+    }
+  ]
+}

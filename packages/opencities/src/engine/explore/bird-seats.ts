@@ -8,11 +8,14 @@ import type { Roads } from "./roads.ts";
 import type { Post, thingsOf } from "./things.ts";
 
 export type Spot = { x: number; y: number; z: number };
+/** Distance along a visible cable is measured in plan, not along its sag. */
+export type Wire = { length: number; along: number; yaw: number; at: (distance: number) => Spot; present: () => boolean };
+export type Wires = (x: number, z: number, far: number) => Wire[];
 /** A spot to sit, and which way to look from there if it matters. */
-export type Place = Spot & { yaw?: number; /** On top of tall grass. */ stem?: boolean };
+export type Place = Spot & { yaw?: number; /** On top of tall grass. */ stem?: boolean; present?: () => boolean };
 /** The grass that is drawn: how high it stands over a spot, and the top of a tall stem near one. */
 export type Grass = { tall(x: number, z: number): number; stem(x: number, z: number, far: number): Spot | null };
-export type Land = Pick<SceneData, "green" | "water" | "land" | "inland" | "islands">;
+export type Land = Pick<SceneData, "green" | "water" | "land" | "inland" | "islands"> & Partial<Pick<SceneData, "piers">>;
 export type Things = Pick<ReturnType<typeof thingsOf>, "clear" | "treesNear" | "standing">;
 /** Lamps and lights that a bird can sit on, by the post's height, and where its top really is. */
 const TOPS = new Map([[8, 8.12], [4.4, 4.42]]);
@@ -41,11 +44,15 @@ export function spacing(count: number, gap: number) {
 }
 
 /** Finds real spots for birds around someone: places to stand, roof edges, treetops, lamps and water. */
-export function seatsOf(world: Pick<World, "ground" | "floor" | "push" | "bridge" | "brim">, roads: Pick<Roads, "edge">, things: Things, land: Land, grass?: Grass) {
+export function seatsOf(world: Pick<World, "ground" | "floor" | "push" | "bridge" | "brim">, roads: Pick<Roads, "edge">, things: Things, land: Land, grass?: Grass, wires?: Wires) {
   const coastal = !land.inland && land.land.length > 0, parks = areas(), water = areas(), shore = areas(), islands = areas(), test = { x: 0, y: 0, z: 0 };
   /** Reading a whole city's parks takes a while, so it goes on between frames. */
-  const reading = (function* () { for (const [into, rings] of [[parks, land.green], [water, land.water], [islands, land.islands], [shore, coastal ? land.land : []]] as const) for (const ring of rings) { yield* into.add(ring); yield; } })();
+  const reading = (function* () { for (const [into, rings] of [[parks, land.green], [water, land.water], [islands, land.islands], [islands, land.piers ?? []], [shore, coastal ? land.land : []]] as const) for (const ring of rings) { yield* into.add(ring); yield; } })();
   const wet = (x: number, z: number) => (water.has(x, z) || (coastal && !shore.has(x, z))) && !islands.has(x, z);
+  /** Out here the sea is drawn, at 0. Coarse ground heights can say more, as beside the narrow walls off Waikiki. */
+  const sea = (x: number, z: number) => coastal && !shore.has(x, z) && !water.has(x, z) && !islands.has(x, z);
+  /** What is under a spot, for birds: the sea where nothing stands in it. */
+  const under = (x: number, y: number, z: number) => { const top = world.floor(x, y, z); return top > 0 && sea(x, z) && top < world.ground(x, z) + 0.01 ? 0 : top; };
   const roofed = (x: number, y: number, z: number) => world.floor(x, y + 400, z) > y + 1;
 
   /** The ground where a bird can stand with some room, or null. Never the road, nor behind the houses, nor in grass that is higher than they are. */
@@ -63,7 +70,7 @@ export function seatsOf(world: Pick<World, "ground" | "floor" | "push" | "bridge
   const afloat = (x: number, z: number, room = 2) => {
     if (!wet(x, z) || !wet(x + room, z) || !wet(x - room, z) || !wet(x, z + room) || !wet(x, z - room)) return null;
     const y = world.ground(x, z);
-    return world.bridge(x, y + 30, z) > y - 3 || roofed(x, y, z) ? null : y;
+    return world.bridge(x, y + 30, z) > y - 3 || roofed(x, y, z) ? null : sea(x, z) ? 0 : y;
   };
   /** Follows a line away from the street until a roof begins, and gives the spot just inside its edge. */
   const eave = (x: number, z: number, dx: number, dz: number, far: number) => {
@@ -113,7 +120,7 @@ export function seatsOf(world: Pick<World, "ground" | "floor" | "push" | "bridge
   };
 
   return {
-    wet, footing, afloat,
+    wet, footing, afloat, under,
     /** Reads on for some milliseconds. Returns whether everything is known. */
     read(ms: number) { const until = performance.now() + ms; let done; do done = reading.next().done; while (!done && performance.now() < until); return Boolean(done); },
     /** Spots for up to `count` birds near one place, or null if this isn't one. `wide` is how far one spreads its wings. */
@@ -122,6 +129,7 @@ export function seatsOf(world: Pick<World, "ground" | "floor" | "push" | "bridge
       if (seat === "lamp") {
         let best: Spot | null = null, near = 26;
         for (const p of things.standing) {
+          if (p.utility) continue;
           const top = TOPS.get(p.tall), d = Math.hypot(p.x - x, p.z - z);
           if (top === undefined || d > near) continue;
           const at = { x: p.x, y: world.ground(p.x, p.z) + top, z: p.z };
@@ -149,9 +157,19 @@ export function seatsOf(world: Pick<World, "ground" | "floor" | "push" | "bridge
         const stand = (px: number, pz: number) => { if (wet(px, pz) || roads.edge(px, pz) < 1.2) return null; const y = world.ground(px, pz); return roofed(px, y, pz) || world.bridge(px, y + 30, pz) > y - 3 || !things.clear(px, pz, -0.4) ? null : world.floor(px, y + 0.4, pz); }, y = stand(x, z);
         return y === null ? null : around(x, z, count, spread, stand, y);
       }
+      if (seat === "wire") {
+        const margin = Math.max(1.5, wide * 3), offsets = spacing(count, Math.max(0.35, wide * 1.8)), needed = offsets[offsets.length - 1];
+        for (const wire of wires?.(x, z, 24) ?? []) {
+          if (wire.length < 2 * margin + needed) continue;
+          const start = Math.max(margin, Math.min(wire.length - margin - needed, wire.along - needed / 2));
+          const row = offsets.map((d) => ({ ...wire.at(start + d), yaw: wire.yaw + (Math.random() < 0.5 ? 0 : Math.PI) + between(-0.15, 0.15), present: wire.present }));
+          if (row.every((p) => !taken(p) && things.clear(p.x, p.z, wide * 0.5) && world.floor(p.x, p.y + 400, p.z) <= p.y - 0.5 && !world.push({ ...p }, wide * 0.55, 0.5))) return row;
+        }
+        return null;
+      }
       // Tall grass would hide them, so only small birds come down there, on top of its stems.
       if (grass && grass.tall(x, z) > 0.2) {
-        if (wide > 0.17) return null;
+        if (wide > 0.255) return null;
         const out: Place[] = [];
         for (let k = 0; k < count * 2 && out.length < Math.min(count, 5); k++) {
           const a = Math.random() * TAU, d = k && between(0.7, 3.5), at = grass.stem(x + Math.sin(a) * d, z + Math.cos(a) * d, 0.8);

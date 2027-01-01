@@ -1,0 +1,120 @@
+{
+  "id": "np/pathari-sanischare",
+  "name": "Pathari-Sanischare",
+  "region": "Koshi Province",
+  "country": "Nepal",
+  "kind": "city",
+  "center": [
+    26.6611,
+    87.5583
+  ],
+  "reach": 4000,
+  "population": 72451,
+  "populationSource": "https://www.citypopulation.de/en/nepal/mun/admin/morang/0512__pathari_shanishchare/",
+  "qualifies": "Pathari-Sanischare has about 72,451 people.",
+  "osm": "node/2824204063",
+  "style": "nepal",
+  "maintainers": [
+    "meravi"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 15220,
+    "drawn": 15220,
+    "recorded": 0,
+    "floors": 1,
+    "guessed": 15219,
+    "sections": 2,
+    "bridges": 2,
+    "trees": 45129,
+    "mappedTrees": 41
+  },
+  "relief": 88,
+  "built": "2027-01-01",
+  "added": "2027-01-01",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "World Bank Climate Change Knowledge Portal, ERA5 0.25 degree (contains modified Copernicus Climate Change Service information)",
+      "license": "CC BY 4.0",
+      "url": "https://datacatalog.worldbank.org/search/dataset/0065626/climate-change-knowledge-portal-observed-climate-data-era5-0-25-degree",
+      "used": "Average rain and warmth, for how wild grass looks"
+    }
+  ],
+  "view": {
+    "at": [
+      26.6611,
+      87.5583
+    ],
+    "facing": 35,
+    "distance": 600,
+    "rise": 0.35
+  },
+  "landmarks": [
+    {
+      "id": "w527352764",
+      "name": "Pathari Shanishchare Municipal Office"
+    },
+    {
+      "id": "n2824226530",
+      "name": "Narbadeshwar Temple",
+      "shape": [
+        {
+          "ends": [
+            [
+              26.66011,
+              87.56338
+            ],
+            [
+              26.66023,
+              87.56338
+            ]
+          ],
+          "width": 14,
+          "low": 34,
+          "high": 44
+        }
+      ]
+    },
+    {
+      "id": "n9802044230",
+      "name": "Bhulke Mandir",
+      "shape": [
+        {
+          "ends": [
+            [
+              26.66525,
+              87.56219
+            ],
+            [
+              26.66537,
+              87.56219
+            ]
+          ],
+          "width": 14,
+          "low": 38,
+          "high": 48
+        }
+      ]
+    },
+    {
+      "id": "w456714043",
+      "name": "Kanchan Calachitra Mandir"
+    },
+    {
+      "id": "w698072443",
+      "name": "Pathari Multiple College"
+    }
+  ]
+}

@@ -1,0 +1,135 @@
+{
+  "id": "np/ilam",
+  "name": "Ilam",
+  "region": "Koshi Province",
+  "country": "Nepal",
+  "names": {
+    "ja": {
+      "name": "イラーム",
+      "region": "コシ州"
+    },
+    "hi": {
+      "name": "इलाम",
+      "region": "कोशी प्रदेश"
+    },
+    "pl": {
+      "name": "Ilam"
+    },
+    "ne": {
+      "name": "इलाम",
+      "region": "कोशी प्रदेश"
+    }
+  },
+  "kind": "city",
+  "center": [
+    26.91039,
+    87.92819
+  ],
+  "reach": 2500,
+  "population": 18633,
+  "populationSource": "https://www.openstreetmap.org/node/2424953267",
+  "qualifies": "Ilam has about 18,633 people.",
+  "osm": "node/2424953267",
+  "wikidata": "Q950072",
+  "style": "city",
+  "maintainers": [
+    "meravi"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 7743,
+    "drawn": 7743,
+    "recorded": 0,
+    "floors": 3,
+    "guessed": 7740,
+    "sections": 0,
+    "bridges": 0,
+    "trees": 42916,
+    "mappedTrees": 1
+  },
+  "relief": 820,
+  "built": "2026-12-31",
+  "added": "2026-12-31",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "view": {
+    "at": [
+      26.91039,
+      87.92819
+    ],
+    "facing": 35,
+    "distance": 600,
+    "rise": 0.35
+  },
+  "landmarks": [
+    {
+      "id": "w234764220",
+      "name": "MRM college"
+    },
+    {
+      "id": "w481009390",
+      "name": "American Corner Ilam"
+    },
+    {
+      "id": "w905849949",
+      "name": "Illam Municipality"
+    },
+    {
+      "id": "n9776941344",
+      "name": "Rastriya Banijya Bank",
+      "shape": [
+        {
+          "ends": [
+            [
+              26.90996,
+              87.92698
+            ],
+            [
+              26.9101,
+              87.92698
+            ]
+          ],
+          "width": 16,
+          "low": 757,
+          "high": 777
+        }
+      ]
+    },
+    {
+      "id": "n9776941343",
+      "name": "Nepal Bank Ltd. Ilam Branch",
+      "shape": [
+        {
+          "ends": [
+            [
+              26.9115,
+              87.93009
+            ],
+            [
+              26.91164,
+              87.93009
+            ]
+          ],
+          "width": 16,
+          "low": 781,
+          "high": 801
+        }
+      ]
+    }
+  ],
+  "private": [
+    "w1054123043"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "source": "OpenStreetMap contributors and Wikidata",
+  "license": "ODbL",
+  "read": "2027-01-01",
+  "buildings": {
+    "w216029899": {
+      "address": "5 Changu Narayan Road"
+    },
+    "w306783062": {
+      "hours": "Su-Fr 09:00-18:00"
+    },
+    "w340774658": {
+      "address": "1 Changu Narayan Road"
+    },
+    "w692369759": {
+      "hours": "24/7"
+    },
+    "w692369761": {
+      "hours": "Mo-Su 06:30-18:30; PH closed"
+    }
+  }
+}

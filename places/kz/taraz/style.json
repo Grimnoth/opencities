@@ -1,0 +1,10 @@
+{
+  "about": "Sand, cream and pale pink plaster, buff brick and gray panels, with gray and rust metal roofs on dry, light ground between green streets.",
+  "walls": ["#e2d3b2", "#d3b58a", "#cdc7ba", "#c08a63", "#ece5d6", "#dcb9a0", "#b3a48d"],
+  "roofs": ["#9c9a94", "#878988", "#b9b4a8"],
+  "ground": "#b3a583",
+  "road": "#656668",
+  "green": "#6a8049",
+  "tiles": ["#8d5140", "#66747a", "#74796c", "#9c6750"],
+  "glass": 0.3
+}

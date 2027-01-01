@@ -1,0 +1,90 @@
+{
+  "id": "np/beni",
+  "name": "Beni",
+  "region": "Gandaki Province",
+  "country": "Nepal",
+  "names": {
+    "ne": {
+      "name": "बेनी",
+      "region": "गण्डकी प्रदेश"
+    }
+  },
+  "kind": "city",
+  "center": [
+    28.3445,
+    83.56664
+  ],
+  "reach": 6000,
+  "population": 32697,
+  "populationSource": "https://www.citypopulation.de/en/nepal/mun/admin/myagdi/4302__beni/",
+  "qualifies": "Beni Municipality has about 32,697 people.",
+  "osm": "relation/10515349",
+  "wikidata": "Q2096921",
+  "style": "city",
+  "maintainers": [
+    "meravi"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 18790,
+    "drawn": 18790,
+    "recorded": 1,
+    "floors": 0,
+    "guessed": 18789,
+    "sections": 0,
+    "bridges": 2,
+    "trees": 46106,
+    "mappedTrees": 2
+  },
+  "relief": 1609,
+  "built": "2026-12-31",
+  "added": "2026-12-31",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "private": [
+    "w803277525"
+  ],
+  "view": {
+    "at": [
+      28.3445,
+      83.56664
+    ],
+    "facing": 35,
+    "distance": 600,
+    "rise": 0.35
+  },
+  "landmarks": [
+    {
+      "id": "w237764283",
+      "name": "Ruchee Cinema Hall"
+    },
+    {
+      "id": "w348158621",
+      "name": "Sherchan Guest House"
+    },
+    {
+      "id": "w348782245",
+      "name": "GC's Fast & Fresh Restaurant"
+    },
+    {
+      "id": "w370234140",
+      "name": "Gram Prakash Higher Secondary School"
+    },
+    {
+      "id": "w237764264",
+      "name": "Myagdi cinema hall"
+    }
+  ]
+}

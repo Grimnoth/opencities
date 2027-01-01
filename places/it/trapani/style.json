@@ -1,0 +1,13 @@
+{
+  "about": "Pale tuff and cream plaster under sandy clay tiles and white terraces, on a spit of land between the sea and the salt pans, below the gray limestone and pines of Erice.",
+  "walls": ["#e8dcc2", "#dfcda6", "#efe6d3", "#d9c49c", "#e3d3b8", "#cfc3ac", "#ead9b4"],
+  "roofs": ["#c9c0ae", "#b7ad9b", "#d6cdbd"],
+  "ground": "#b5ab92",
+  "road": "#6b6965",
+  "green": "#6a7a42",
+  "tiles": ["#c19a75", "#b08765", "#c9aa86", "#a57c5b"],
+  "wild": "#79804f",
+  "rock": "#b6ae9f",
+  "clear": 30000,
+  "glass": 0.15
+}

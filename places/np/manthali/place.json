@@ -1,0 +1,87 @@
+{
+  "id": "np/manthali",
+  "name": "Manthali",
+  "region": "Bagmati Province",
+  "country": "Nepal",
+  "names": {
+    "ne": {
+      "name": "मन्थली",
+      "region": "बागमती प्रदेश"
+    }
+  },
+  "kind": "city",
+  "center": [
+    27.38162,
+    86.06076
+  ],
+  "reach": 6000,
+  "population": 39695,
+  "populationSource": "https://www.citypopulation.de/en/nepal/mun/admin/ramechhap/2105__manthali/",
+  "qualifies": "Manthali Municipality has about 39,695 people.",
+  "osm": "relation/12393600",
+  "wikidata": "Q7129748",
+  "style": "city",
+  "maintainers": [
+    "meravi"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 15878,
+    "drawn": 15878,
+    "recorded": 0,
+    "floors": 0,
+    "guessed": 15878,
+    "sections": 0,
+    "bridges": 1,
+    "trees": 43977,
+    "mappedTrees": 3
+  },
+  "relief": 1021,
+  "built": "2026-12-31",
+  "added": "2026-12-31",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "view": {
+    "at": [
+      27.38162,
+      86.06076
+    ],
+    "facing": 35,
+    "distance": 600,
+    "rise": 0.35
+  },
+  "landmarks": [
+    {
+      "id": "w342904732",
+      "name": "Ramechhap district court office"
+    },
+    {
+      "id": "w343048041",
+      "name": "District police station"
+    },
+    {
+      "id": "w342053327",
+      "name": "Jilla prasasan karyalaye"
+    },
+    {
+      "id": "w906963979",
+      "name": "Manthali Municipality office"
+    },
+    {
+      "id": "w342053447",
+      "name": "agriculture development bank"
+    }
+  ]
+}

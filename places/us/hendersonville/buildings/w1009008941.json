@@ -1,0 +1,72 @@
+{
+  "id": "w1009008941",
+  "name": "St. John in the Wilderness",
+  "by": "groundscoreapp2",
+  "shapeSources": [
+    "https://apps.nationalmap.gov/downloader/",
+    "https://commons.wikimedia.org/wiki/File:Historic_American_Buildings_Survey,_Stewart_Rogers,_Photographer_January_23,_1934_EAST_ELEVATION_(FRONT)._-_Church_of_St._John-in-the-Wilderness,_U.S._Route_25,_Flat_Rock,_HABS_NC,45-FLARO,1-1.tif"
+  ],
+  "notes": "1836 Italianate brick nave with pitched gable roof (11.2 m) and square front bell tower (16.2 m peak on scan) measured from 2017 USGS 3DEP 1m LiDAR and public-domain HABS elevation photos.",
+  "sections": [
+    {
+      "outline": [
+        [
+          35.2824712,
+          -82.4433482
+        ],
+        [
+          35.2823711,
+          -82.4433537
+        ],
+        [
+          35.2823799,
+          -82.4435898
+        ],
+        [
+          35.2825085,
+          -82.4435826
+        ],
+        [
+          35.2825068,
+          -82.4435358
+        ],
+        [
+          35.2824782,
+          -82.4435374
+        ]
+      ],
+      "top": 11.2,
+      "roof": "gable",
+      "roofHeight": 4.5,
+      "windows": "separate",
+      "wall": "#9c5646",
+      "roofColor": "#5a5652"
+    },
+    {
+      "outline": [
+        [
+          35.2824116,
+          -82.4433558
+        ],
+        [
+          35.2824136,
+          -82.4434108
+        ],
+        [
+          35.2823706,
+          -82.4434132
+        ],
+        [
+          35.2823685,
+          -82.4433582
+        ]
+      ],
+      "top": 16.2,
+      "roof": "pointed",
+      "roofHeight": 1.5,
+      "windows": "none",
+      "wall": "#9c5646",
+      "roofColor": "#524e4a"
+    }
+  ]
+}

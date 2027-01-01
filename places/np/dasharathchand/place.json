@@ -1,0 +1,89 @@
+{
+  "id": "np/dasharathchand",
+  "name": "Dasharathchand",
+  "region": "Sudurpashchim Province",
+  "country": "Nepal",
+  "names": {
+    "ne": {
+      "name": "दशरथचन्द",
+      "region": "सुदूरपश्चिम प्रदेश"
+    }
+  },
+  "kind": "city",
+  "center": [
+    29.5606,
+    80.4164
+  ],
+  "reach": 6000,
+  "population": 31567,
+  "populationSource": "https://www.citypopulation.de/en/nepal/mun/admin/baitadi/7401__dasharathchand/",
+  "qualifies": "Dasharathchand has about 31,567 people.",
+  "osm": "relation/10467164",
+  "style": "city",
+  "maintainers": [
+    "meravi"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 4882,
+    "drawn": 4882,
+    "recorded": 0,
+    "floors": 8,
+    "guessed": 4874,
+    "sections": 5,
+    "bridges": 1,
+    "trees": 44726,
+    "mappedTrees": 2
+  },
+  "relief": 1440,
+  "built": "2026-12-31",
+  "added": "2026-12-31",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "private": [
+    "w1071061281"
+  ],
+  "view": {
+    "at": [
+      29.5606,
+      80.4164
+    ],
+    "facing": 35,
+    "distance": 600,
+    "rise": 0.35
+  },
+  "landmarks": [
+    {
+      "id": "w1154684199",
+      "name": "Dehimandau Ward Office (DCM-2)"
+    },
+    {
+      "id": "w914295100",
+      "name": "Dasharathchand Municipality office"
+    },
+    {
+      "id": "w1313030282",
+      "name": "Krishi Bikash Bank (ADBL)"
+    },
+    {
+      "id": "w1311411891",
+      "name": "Rastriya Banijya Bank"
+    },
+    {
+      "id": "w1311411879",
+      "name": "Global IME Bank"
+    }
+  ]
+}

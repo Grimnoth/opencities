@@ -1,0 +1,117 @@
+{
+  "id": "np/khandbari",
+  "name": "Khandbari",
+  "region": "Koshi Province",
+  "country": "Nepal",
+  "kind": "city",
+  "center": [
+    27.36668,
+    87.2068
+  ],
+  "reach": 6000,
+  "population": 35565,
+  "populationSource": "https://www.citypopulation.de/en/nepal/mun/admin/sankhuwasabha/0905__khandbari/",
+  "qualifies": "Khandbari has about 35,565 people.",
+  "osm": "relation/10420684",
+  "style": "city",
+  "maintainers": [
+    "meravi"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 17287,
+    "drawn": 17287,
+    "recorded": 0,
+    "floors": 3,
+    "guessed": 17284,
+    "sections": 2,
+    "bridges": 0,
+    "trees": 44244,
+    "mappedTrees": 0
+  },
+  "relief": 897,
+  "built": "2026-12-31",
+  "added": "2026-12-31",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "view": {
+    "at": [
+      27.36668,
+      87.2068
+    ],
+    "facing": 35,
+    "distance": 600,
+    "rise": 0.35
+  },
+  "landmarks": [
+    {
+      "id": "w994962866",
+      "name": "Khandbari Municipality Office"
+    },
+    {
+      "id": "w606935943",
+      "name": "LingLing ,School"
+    },
+    {
+      "id": "w867652168",
+      "name": "Tundikhel",
+      "shape": [
+        {
+          "ends": [
+            [
+              27.37536,
+              87.20845
+            ],
+            [
+              27.3755,
+              87.20845
+            ]
+          ],
+          "width": 20,
+          "low": 774,
+          "high": 786
+        }
+      ]
+    },
+    {
+      "id": "w749105911",
+      "name": "sandip shop"
+    },
+    {
+      "id": "n13444491101",
+      "name": "Citizens Bank",
+      "shape": [
+        {
+          "ends": [
+            [
+              27.37931,
+              87.20653
+            ],
+            [
+              27.37945,
+              87.20653
+            ]
+          ],
+          "width": 16,
+          "low": 802,
+          "high": 822
+        }
+      ]
+    }
+  ],
+  "private": [
+    "w606029056"
+  ]
+}

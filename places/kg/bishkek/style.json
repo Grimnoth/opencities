@@ -1,0 +1,10 @@
+{
+  "about": "Pale stone, white marble and cream plaster, gray panels and tan brick, with gray and rust metal roofs among green, tree-lined streets.",
+  "walls": ["#e6ddc9", "#d3bd97", "#c8c5bd", "#b5805f", "#efece4", "#a9998a", "#95a3a8"],
+  "roofs": ["#9c9b96", "#868a8b", "#b8b4aa"],
+  "ground": "#ada385",
+  "road": "#636568",
+  "green": "#647d45",
+  "tiles": ["#8a4f40", "#5e7079", "#74796d", "#9b6550"],
+  "glass": 0.35
+}

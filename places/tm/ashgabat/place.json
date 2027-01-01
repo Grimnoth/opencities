@@ -1,0 +1,238 @@
+{
+  "id": "tm/ashgabat",
+  "name": "Ashgabat",
+  "region": null,
+  "country": "Turkmenistan",
+  "names": {
+    "zh": {
+      "name": "阿什哈巴德",
+      "region": null
+    },
+    "es": {
+      "name": "Asjabad",
+      "region": null
+    },
+    "fr": {
+      "name": "Achgabat",
+      "region": null
+    },
+    "ja": {
+      "name": "アシガバート",
+      "region": null
+    },
+    "de": {
+      "name": "Aschgabat",
+      "region": null
+    },
+    "pt": {
+      "name": "Asgabate",
+      "region": null
+    },
+    "it": {
+      "name": "Aşgabat",
+      "region": null
+    },
+    "ko": {
+      "name": "아시가바트",
+      "region": null
+    },
+    "hi": {
+      "name": "अश्क़ाबाद",
+      "region": null
+    },
+    "pl": {
+      "name": "Aszchabad",
+      "region": null
+    },
+    "ru": {
+      "name": "Ашхабад",
+      "region": null
+    },
+    "he": {
+      "name": "אשגאבט",
+      "region": null
+    },
+    "fi": {
+      "name": "Ašgabat",
+      "region": null
+    },
+    "ar": {
+      "name": "عشق آباد",
+      "region": null
+    },
+    "id": {
+      "name": "Ashgabat",
+      "region": null
+    },
+    "tr": {
+      "name": "Aşkabat",
+      "region": null
+    },
+    "vi": {
+      "name": "Ashgabat",
+      "region": null
+    },
+    "ne": {
+      "name": "अस्गाबत",
+      "region": null
+    },
+    "th": {
+      "name": "อาชกาบัต",
+      "region": null
+    }
+  },
+  "kind": "city",
+  "center": [
+    37.93,
+    58.38
+  ],
+  "reach": 5500,
+  "population": 1030063,
+  "populationSource": "https://www.openstreetmap.org/relation/7328329",
+  "qualifies": "Ashgabat has about 1,030,063 people.",
+  "osm": "relation/7328329",
+  "wikidata": "Q23438",
+  "within": null,
+  "alone": {
+    "source": "https://www.openstreetmap.org/relation/7328329",
+    "checked": "2026-12-31"
+  },
+  "style": "ashgabat",
+  "maintainers": [
+    "dickinsonre"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 38454,
+    "drawn": 26000,
+    "recorded": 52,
+    "floors": 822,
+    "guessed": 25126,
+    "sections": 1219,
+    "bridges": 156,
+    "trees": 91758,
+    "mappedTrees": 193152,
+    "joined": 12454,
+    "blocks": 7552
+  },
+  "relief": 162,
+  "built": "2026-12-31",
+  "added": "2026-12-31",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "w257737556",
+      "name": "Monument of Neutrality",
+      "wikidata": "Q2564552",
+      "names": {
+        "zh": "中立纪念碑",
+        "es": "Monumento de la Neutralidad",
+        "fr": "Arche de la Neutralité",
+        "ja": "ニュートラリティ・アーチ",
+        "de": "Neutralitätsmonument",
+        "pt": "Arco da Neutralidade",
+        "it": "Monumento alla neutralità",
+        "ru": "Монумент нейтралитета",
+        "he": "אנדרטת הניטרליות",
+        "ar": "نصب الحياد",
+        "tr": "Tarafsızlık Anıtı",
+        "th": "อนุสาวรีย์ความเป็นกลาง"
+      }
+    },
+    {
+      "id": "w259552289",
+      "name": "Independence Monument",
+      "wikidata": "Q3323339",
+      "names": {
+        "zh": "独立纪念碑",
+        "es": "Monumento a la Independencia",
+        "fr": "Monument de l'indépendance",
+        "ja": "独立記念塔",
+        "de": "Unabhängigkeitsdenkmal",
+        "pt": "Monumento à Independência",
+        "hi": "स्वतंत्रता स्मारक",
+        "pl": "Pomnik Niepodległości w Aszchabadzie",
+        "ru": "Монумент Независимости",
+        "ar": "نصب الاستقلال",
+        "tr": "Bağımsızlık Anıtı",
+        "th": "อนุสาวรีย์เอกราช"
+      }
+    },
+    {
+      "id": "r22254655",
+      "name": "Ertuğrul Gazi Mosque",
+      "wikidata": "Q993863",
+      "names": {
+        "zh": "埃尔图鲁尔加齐清真寺",
+        "fr": "Mosquée Ertuğrul Gazi",
+        "ja": "Ertuğrul Gaziモスク",
+        "de": "Ertuğrul-Gazi-Moschee",
+        "ru": "Мечеть Эртугрул Гази",
+        "ar": "مسجد أرطغرل غازي",
+        "id": "Masjid Ertuğrul Gazi",
+        "tr": "Ertuğrul Gazi Camii",
+        "th": "มัสยิดแอร์ทูรุลกาซี"
+      }
+    },
+    {
+      "id": "w257737558",
+      "name": "Monument to the Constitution",
+      "wikidata": "Q4302176",
+      "names": {
+        "es": "Monumento a la Constitución",
+        "fr": "Monument de la Constitution",
+        "ja": "憲法記念塔",
+        "de": "Verfassungsdenkmal",
+        "hi": "संविधान स्मारक",
+        "ru": "Монумент Конституции",
+        "ar": "نصب الدستور",
+        "tr": "Anayasa Anıtı"
+      }
+    },
+    {
+      "id": "w257735550",
+      "name": "Wedding Palace",
+      "wikidata": "Q4155911",
+      "names": {
+        "ja": "バグト・コシュギ",
+        "de": "Hochzeitspalast Aşgabat",
+        "pt": "Palácio do Casamento",
+        "ru": "Дворец бракосочетаний «Багт кошги»",
+        "tr": "Baht Köşkü"
+      }
+    }
+  ],
+  "view": {
+    "at": [
+      37.8822,
+      58.3333
+    ],
+    "facing": 20,
+    "distance": 260,
+    "rise": 0.25
+  },
+  "walk": {
+    "at": [
+      37.8812,
+      58.3329
+    ],
+    "facing": 20,
+    "rise": 0.15
+  },
+  "private": [
+    "n3774789221"
+  ]
+}

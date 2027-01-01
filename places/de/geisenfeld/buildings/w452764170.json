@@ -1,0 +1,92 @@
+{
+ "id": "w452764170",
+ "name": "Building in Geisenfeldwinden",
+ "by": "Soachkatzl",
+ "shapeSources": [
+  "https://download1.bayernwolke.de/a/lod2/citygml/690_5394.gml"
+ ],
+ "notes": "Walls, eaves and roofs follow the state's 3D model (LoD2). No open photo shows it from the street, so windows are estimated. The roof color is from the public aerial photo, the wall color is estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     48.6836628,
+     11.5978784
+    ],
+    [
+     48.6836587,
+     11.5978779
+    ],
+    [
+     48.683662,
+     11.5978149
+    ],
+    [
+     48.6836666,
+     11.5978154
+    ]
+   ],
+   "top": 10.76,
+   "roofColor": "#776745",
+   "roof": "slope",
+   "roofHeight": 4.0,
+   "slopeToward": 276,
+   "wall": "#d9d3c6",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     48.6836666,
+     11.5978154
+    ],
+    [
+     48.6836944,
+     11.5978188
+    ],
+    [
+     48.6836877,
+     11.5979475
+    ],
+    [
+     48.6836588,
+     11.5979445
+    ]
+   ],
+   "top": 4.15,
+   "roofColor": "#776745",
+   "roof": "slope",
+   "roofHeight": 1.25,
+   "slopeToward": 5,
+   "wall": "#d9d3c6",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     48.6836628,
+     11.5978784
+    ],
+    [
+     48.6836588,
+     11.5979445
+    ],
+    [
+     48.6836553,
+     11.5979441
+    ],
+    [
+     48.6836587,
+     11.5978779
+    ]
+   ],
+   "top": 10.76,
+   "roofColor": "#776745",
+   "roof": "slope",
+   "roofHeight": 4.2,
+   "slopeToward": 96,
+   "wall": "#d9d3c6",
+   "windows": "separate"
+  }
+ ]
+}

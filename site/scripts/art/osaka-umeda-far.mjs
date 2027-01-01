@@ -1,11 +1,11 @@
 // The light shapes that people see from far away: only the big faces of each drawing, so a city still opens quickly.
-import { shape } from "./tools.mjs"; import { block, chance, edges, flat, pane, side, up } from "./osaka-umeda-parts.mjs"; import { FLOORS, ring } from "./osaka-umeda-dojima.mjs"; import { PLACES, REAL, placed } from "./osaka-umeda-fit.mjs";
+import { shape } from "./tools.mjs"; import { block, chance, edges, flat, pane, side, up } from "./osaka-umeda-parts.mjs"; import { FLOORS, ring } from "./osaka-umeda-dojima.mjs"; import { PLACES, REAL, placed, stationStreet } from "./osaka-umeda-fit.mjs"; import { hallFar } from "./osaka-umeda-hall.mjs";
 /** The smallest triangle that is kept, in square meters. */
 const LEAST = { "osaka-station": 60, "umeda-sky-building": 40, "north-gate-building": 100, "south-gate-building": 60, "grand-front-osaka-north": 60, "grand-front-osaka-south": 25, "grand-front-owners-tower": 25 };
 /** These two have too little glass for the map to light it at night, so their lit rooms are drawn below in place of the small ones. */
 const ROOMS = ["north-gate-building", "south-gate-building"];
-/** Heights between which the walls below replace the whole drawing. Glass has to be most of what is left, or the map doesn't light it at night. */
-const SKIP = { "grand-front-owners-tower": [6, 163] };
+/** Heights between which the walls below replace the whole drawing. Glass has to be most of what is left, or the map doesn't light it at night. The station leaves out the slab over its halls, which would stop the people under it. */
+const SKIP = { "grand-front-owners-tower": [6, 163], "osaka-station": [6.1, 6.3] };
 function big(s, least, dark, [low, high] = [0, 0]) {
   const o = shape();
   for (const [m, p] of s.sets) for (let i = 0; i < p.length; i += 9) {
@@ -50,6 +50,7 @@ const WALLS = {
 function rooms(s, v, a, b, y0, y1, share, out = 0.3) { const n = Math.max(1, Math.round((b - a) / 8)), p = (b - a) / n, m = Math.round((y1 - y0) / 5.4), h = (y1 - y0) / m; for (let j = 0; j < m; j++) for (let i = 0; i < n; i++) if (chance(i, j, a, y0, v.l) < share) { const wide = Math.min(p, chance(j, i, b) < 0.4 ? 3.8 : 7.4), t = a + i * p + (p - wide) * chance(i, b, j); pane(s, "lamp #efcd8a", v, t, t + wide, y0 + j * h + 1, y0 + j * h + 3.9, out); } }
 function striped(s, v, a, b, y0, y1, out, wall, glass, n, wide) { pane(s, wall, v, a, b, y0, y1, out); const p = (b - a) / n; for (let i = 0; i < n; i++) pane(s, glass, v, a + (i + 0.5) * p - wide / 2, a + (i + 0.5) * p + wide / 2, y0 + 1, y1 - 1, out + 0.15); }
 export function far(name) {
+  if (name === "osaka-station-street") { const s = shape(); hallFar(s, stationStreet()); return s; }
   if (name === "one-dojima") {
     // Dark glass between white bands, one for every third floor, with fewer corners on the round ends.
     const s = shape(), few = (y, d) => ring(y, d).filter((_, k) => ![4, 6, 7, 8, 10].includes(k % 14)), top = FLOORS.at(-1);

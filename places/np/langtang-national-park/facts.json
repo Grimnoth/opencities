@@ -1,0 +1,340 @@
+{
+  "w204837686": {
+    "name": "Home Small Star",
+    "height": 4,
+    "use": "hotel"
+  },
+  "w204837687": {
+    "name": "Kyangjin Gumba Souvenir Shop",
+    "height": 7.4,
+    "use": "hotel"
+  },
+  "w204837688": {
+    "name": "Friendly Guest House",
+    "height": 4,
+    "use": "hotel"
+  },
+  "w204837807": {
+    "name": "Hotel Yala Peak",
+    "height": 7.4,
+    "use": "hotel"
+  },
+  "w249485771": {
+    "name": "Hotel Villand Lodge",
+    "use": "hotel"
+  },
+  "w249485773": {
+    "name": "Mundu Home Stay",
+    "use": "guest_house"
+  },
+  "w249485784": {
+    "name": "Hotel Yala Peak",
+    "height": 4,
+    "use": "hotel"
+  },
+  "w249485785": {
+    "name": "Mendo Family Homestay",
+    "height": 7.4,
+    "use": "hotel"
+  },
+  "w249485786": {
+    "name": "Buddha Tea Shop",
+    "height": 4,
+    "use": "shop"
+  },
+  "w249485789": {
+    "name": "Snow Leopard Hotel & Lodge",
+    "height": 4,
+    "use": "house"
+  },
+  "w249485794": {
+    "name": "Hotel Yala Peak",
+    "height": 7.4,
+    "use": "hotel"
+  },
+  "w249485795": {
+    "name": "Nimakpa Monastery",
+    "height": 4,
+    "use": "monastery"
+  },
+  "w277793956": {
+    "name": "Snow Leopard Hotel & Lodge",
+    "height": 4,
+    "use": "hotel"
+  },
+  "w278145529": {
+    "name": "Happy Home",
+    "height": 4,
+    "use": "hotel"
+  },
+  "w278145534": {
+    "name": "Kyangjin Gumba Bakery & Cafe",
+    "height": 4,
+    "use": "hotel"
+  },
+  "w341233753": {
+    "name": "Tip Top Guest House",
+    "height": 7.4,
+    "use": "hotel"
+  },
+  "w542168913": {
+    "name": "Hard Rock Cafe",
+    "height": 4,
+    "use": "hotel"
+  },
+  "w846899258": {
+    "name": "Golden Holidays Guest House",
+    "height": 7.4,
+    "use": "hotel"
+  },
+  "w846900228": {
+    "name": "Yamphu Tea Shop & Khaja Ghar",
+    "height": 4,
+    "use": "hotel"
+  },
+  "w846900234": {
+    "name": "Sindum Valley Home Stay",
+    "height": 4,
+    "use": "hotel"
+  },
+  "w847054755": {
+    "name": "Thoks Mo:Mo center",
+    "height": 4,
+    "use": "hotel"
+  },
+  "w848269314": {
+    "name": "Panorama Guest House",
+    "height": 10.8,
+    "use": "hotel"
+  },
+  "w848269315": {
+    "name": "Sunrise guest house",
+    "height": 7.4,
+    "use": "hotel"
+  },
+  "w935146860": {
+    "name": "Himalayan Bakery Cafe",
+    "height": 7.4,
+    "use": "hotel"
+  },
+  "w935146875": {
+    "name": "Mindu Tibetan Tea Shop",
+    "use": "retail"
+  },
+  "w1249791826": {
+    "name": "traditional village",
+    "height": 7.4,
+    "use": "house"
+  },
+  "w1249791839": {
+    "name": "Me very Happy Guest House",
+    "height": 4,
+    "use": "hotel"
+  },
+  "w1249791843": {
+    "name": "Sindum Valley Home Stay",
+    "height": 4,
+    "use": "hotel"
+  },
+  "w1249791844": {
+    "name": "Sindum Valley Home Stay",
+    "height": 4,
+    "use": "hotel"
+  },
+  "w1249791845": {
+    "name": "Sindum Valley Home Stay",
+    "height": 4,
+    "use": "hotel"
+  },
+  "w1249791852": {
+    "name": "Solukhubhu Sherpa Guest House",
+    "height": 4,
+    "use": "hotel"
+  },
+  "w1249791853": {
+    "name": "Me very Happy Guest House",
+    "height": 4,
+    "use": "hotel"
+  },
+  "w1249791854": {
+    "name": "Me very Happy Guest House",
+    "height": 4,
+    "use": "hotel"
+  },
+  "w1249791866": {
+    "name": "Everest Guest House",
+    "height": 10.8,
+    "use": "hotel"
+  },
+  "w1249791888": {
+    "name": "Langtang Health Post",
+    "height": 4,
+    "use": "health post"
+  },
+  "w1249791889": {
+    "name": "Langtang Health Post",
+    "height": 4,
+    "use": "health post"
+  },
+  "w1249791890": {
+    "name": "Golden Holidays Guest House and Resturant",
+    "height": 10.8,
+    "use": "hotel"
+  },
+  "w1249819089": {
+    "name": "Tibet Guest House",
+    "height": 10.8,
+    "use": "hotel"
+  },
+  "w1249819091": {
+    "name": "Hollyland Guest House",
+    "height": 14.2,
+    "use": "hotel"
+  },
+  "w1249819095": {
+    "name": "Snow Leopard Hotel & Lodge",
+    "height": 4,
+    "use": "hotel"
+  },
+  "w1249819110": {
+    "name": "Summit Guest House",
+    "height": 14.2,
+    "use": "hotel"
+  },
+  "w1249819111": {
+    "name": "Higher Guest House",
+    "height": 14.2,
+    "use": "hotel"
+  },
+  "w1249819112": {
+    "name": "Yangon Bakery",
+    "use": "bakery"
+  },
+  "w1249819116": {
+    "name": "Hotel Little Home",
+    "height": 4,
+    "use": "hotel"
+  },
+  "w1249819118": {
+    "name": "Hotel View Point",
+    "height": 10.8,
+    "use": "hotel"
+  },
+  "w1249819119": {
+    "name": "Buddha Inn",
+    "height": 10.8
+  },
+  "w1249819120": {
+    "name": "Buddha Guest House",
+    "height": 7.4,
+    "use": "hotel"
+  },
+  "w1249819127": {
+    "name": "Hotel Evening View",
+    "height": 10.8,
+    "use": "hotel"
+  },
+  "w1249819128": {
+    "name": "Lovely Guest House",
+    "height": 10.8,
+    "use": "hotel"
+  },
+  "w1249819130": {
+    "name": "Hotel Sherpa",
+    "height": 4,
+    "use": "house"
+  },
+  "w1249819131": {
+    "name": "Hotel Sherpa",
+    "height": 4,
+    "use": "hotel"
+  },
+  "w1249819132": {
+    "name": "Comfort Home Stay& Restaurant",
+    "height": 7.4,
+    "use": "hotel"
+  },
+  "w1249819141": {
+    "name": "Kyangjin Handicraft Shop & Mini Mart",
+    "height": 4,
+    "use": "shop"
+  },
+  "w1249819148": {
+    "name": "100% pure tibatan yak wool Hanidcraft shop & Grossary minimart shop",
+    "height": 4,
+    "use": "shop"
+  },
+  "w1249819150": {
+    "name": "Hotel Little Home",
+    "height": 14.2,
+    "use": "hotel"
+  },
+  "w1249819152": {
+    "name": "Moon Light Guest House",
+    "height": 10.8,
+    "use": "hotel"
+  },
+  "w1249819168": {
+    "name": "Kyangjin Gumba Society Nepal",
+    "height": 7.4,
+    "use": "office"
+  },
+  "w1249819178": {
+    "name": "Tibetan Handicraft & Grocery Shop",
+    "height": 4,
+    "use": "shop"
+  },
+  "w1249819181": {
+    "name": "Dorje Bakery Cafe & Coffee Center",
+    "height": 4,
+    "use": "hotel"
+  },
+  "w1249819182": {
+    "name": "Dorje Bakery Cafe & Coffee Center",
+    "height": 4,
+    "use": "hotel"
+  },
+  "w1249819184": {
+    "name": "Kyanjin Cheese Factory",
+    "use": "factory"
+  },
+  "w1249819186": {
+    "name": "Cheese production center",
+    "height": 4,
+    "use": "office"
+  },
+  "w1249819195": {
+    "name": "Monastery Guest house",
+    "height": 7.4,
+    "use": "hotel"
+  },
+  "w1249819199": {
+    "name": "Himalaya Hilton",
+    "height": 14.2,
+    "use": "hotel"
+  },
+  "w1249830979": {
+    "name": "kyanja Gumba Bakery",
+    "height": 4,
+    "use": "bakery"
+  },
+  "w1249830980": {
+    "name": "Prabhu Bank",
+    "height": 10.8,
+    "use": "hotel"
+  },
+  "w1249830981": {
+    "name": "Nurling Kyangin Gumba Guest House",
+    "height": 14.2,
+    "use": "hotel"
+  },
+  "w1249839801": {
+    "name": "Namaste Guest House",
+    "height": 10.8,
+    "use": "hotel"
+  },
+  "w1334529443": {
+    "name": "Red Panda Hotel",
+    "use": "hotel"
+  }
+}

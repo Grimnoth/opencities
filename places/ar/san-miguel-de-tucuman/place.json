@@ -171,5 +171,9 @@
       "url": "https://esa-worldcover.org/en/data-access",
       "used": "Where the ground is green, how close trees stand, and where there is farmland"
     }
+  ],
+  "famousTrees": [
+    {"species": "Citrus aurantium", "streets": ["Monteagudo", "Laprida", "25 de Mayo", "Catamarca"], "between": [[-26.814, -65.2045], [-26.842, -65.2032]], "rows": true, "apart": 9, "tall": 5, "source": "https://www.lagaceta.com.ar/nota/1133905/sociedad/recoleccion-naranjas-sorprendio-tucumanos-quejas-vecinos-defensa-municipalidad-capitalina.html", "checked": "2026-12-30"},
+    {"species": "Citrus aurantium", "streets": ["Marcos Paz"], "between": [[-26.822, -65.192], [-26.82, -65.216]], "rows": true, "apart": 9, "tall": 5, "source": "https://www.lagaceta.com.ar/nota/1133905/sociedad/recoleccion-naranjas-sorprendio-tucumanos-quejas-vecinos-defensa-municipalidad-capitalina.html", "checked": "2026-12-30"}
   ]
 }

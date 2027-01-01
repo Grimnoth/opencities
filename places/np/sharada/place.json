@@ -1,0 +1,121 @@
+{
+  "id": "np/sharada",
+  "name": "Sharada",
+  "region": "Karnali Province",
+  "country": "Nepal",
+  "names": {
+    "ne": {
+      "name": "शारदा",
+      "region": "कर्णाली प्रदेश"
+    }
+  },
+  "kind": "city",
+  "center": [
+    28.3881,
+    82.1664
+  ],
+  "reach": 6000,
+  "population": 34663,
+  "populationSource": "https://www.citypopulation.de/en/nepal/mun/admin/salyan/5509__sharada/",
+  "qualifies": "Sharada has about 34,663 people.",
+  "osm": "relation/10507086",
+  "wikidata": "Q18016527",
+  "style": "city",
+  "maintainers": [
+    "meravi"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 10196,
+    "drawn": 10196,
+    "recorded": 0,
+    "floors": 0,
+    "guessed": 10196,
+    "sections": 0,
+    "bridges": 0,
+    "trees": 44907,
+    "mappedTrees": 0
+  },
+  "relief": 927,
+  "built": "2026-12-31",
+  "added": "2026-12-31",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "view": {
+    "at": [
+      28.3881,
+      82.1664
+    ],
+    "facing": 35,
+    "distance": 600,
+    "rise": 0.35
+  },
+  "landmarks": [
+    {
+      "id": "w468767600",
+      "name": "Sharada Municipal Office"
+    },
+    {
+      "id": "w380232002",
+      "name": "Salyan District Hospital"
+    },
+    {
+      "id": "w472112101",
+      "name": "Shree Vhuwaneshori Primary School Khairabang Salyan"
+    },
+    {
+      "id": "n11984905295",
+      "name": "Shiva Mandir",
+      "shape": [
+        {
+          "ends": [
+            [
+              28.36529,
+              82.19312
+            ],
+            [
+              28.36543,
+              82.19312
+            ]
+          ],
+          "width": 16,
+          "low": 47,
+          "high": 70
+        }
+      ]
+    },
+    {
+      "id": "n10758994050",
+      "name": "Survey Office Salyan",
+      "shape": [
+        {
+          "ends": [
+            [
+              28.3788,
+              82.16433
+            ],
+            [
+              28.37894,
+              82.16433
+            ]
+          ],
+          "width": 18,
+          "low": 562,
+          "high": 585
+        }
+      ]
+    }
+  ]
+}

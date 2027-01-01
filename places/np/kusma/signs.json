@@ -1,0 +1,40 @@
+{"source":"OpenStreetMap contributors","license":"ODbL","read":"2026-12-31","style":"generic",
+"names":[
+["Pokhara - Baglung Highway"],
+["dobilla-phalewas sadak"],
+["Bagaicha to taara road"],
+["bagaicha to sindhali road"],
+["Deupur -Lapsibot-Langdi-Ghurunga"],
+["Pokhara Baglung Highway"],
+["Dobilla-Phalewas Sadak"],
+["Mudikudwa-Huwas-Ranipani"],
+["mudikudwa-Huwas-Ranipani"],
+["Bajung-Patichaur"],
+["bagaincha-dhaanda road"],
+["Bagaicha Marga"],
+["Karagar Marga"]
+],
+"nodes":[
+574892160,
+1345860754,
+2638372418,
+3485526093,
+3495542488,
+3495542741,
+3512255219,
+3542873527,
+3600489481,
+3834463469
+],
+"corners":[
+[28.233665,83.710373,0,14.6,1,125.4],
+[28.249118,83.650284,2,116.7,3,22.8],
+[28.271979,83.737802,4,10.6,5,109.3],
+[28.207578,83.690679,6,77.6,1,65.5],
+[28.176640,83.662525,7,167.5,8,63],
+[28.194228,83.663556,7,164.4,1,77.3],
+[28.271039,83.735488,9,146,5,49.5],
+[28.255379,83.651385,3,24.1,10,64.5],
+[28.215491,83.679766,11,55.9,12,15.5],
+[28.214530,83.697538,6,60.8,1,177.7]
+]}

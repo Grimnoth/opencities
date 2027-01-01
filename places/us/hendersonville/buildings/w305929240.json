@@ -1,0 +1,41 @@
+{
+  "id": "w305929240",
+  "name": "Hendersonville Depot",
+  "by": "groundscoreapp2",
+  "shapeSources": [
+    "https://apps.nationalmap.gov/downloader/"
+  ],
+  "notes": "Single-story Southern Railway depot and hipped roof ridge (8.8 m peak on scan) measured from 2017 USGS 3DEP 1m LiDAR.",
+  "sections": [
+    {
+      "outline": [
+        [
+          35.3209607,
+          -82.4571421
+        ],
+        [
+          35.3209794,
+          -82.4570774
+        ],
+        [
+          35.3205799,
+          -82.4569329
+        ],
+        [
+          35.3205427,
+          -82.4570563
+        ],
+        [
+          35.3209462,
+          -82.4571978
+        ]
+      ],
+      "top": 8.8,
+      "roof": "pointed",
+      "roofHeight": 4.2,
+      "windows": "separate",
+      "wall": "#d8cab0",
+      "roofColor": "#8c4c3f"
+    }
+  ]
+}

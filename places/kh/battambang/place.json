@@ -1,0 +1,125 @@
+{
+  "id": "kh/battambang",
+  "name": "Battambang",
+  "region": "Battambang Province",
+  "country": "Cambodia",
+  "names": {
+    "fr": {
+      "name": "Battambang",
+      "region": "Battambang"
+    },
+    "th": {
+      "name": "พระตะบอง",
+      "region": "พระตะบอง"
+    }
+  },
+  "kind": "city",
+  "center": [
+    13.098,
+    103.2
+  ],
+  "reach": 3500,
+  "elevation": 14.7,
+  "population": 196709,
+  "populationSource": "https://www.openstreetmap.org/node/9133728837",
+  "qualifies": "Battambang has about 196,709 people.",
+  "osm": "node/9133728837",
+  "wikidata": "Q748336",
+  "within": null,
+  "alone": {
+    "source": "https://www.openstreetmap.org/node/9133728837",
+    "checked": "2026-12-31"
+  },
+  "style": "battambang",
+  "maintainers": [
+    "dickinsonre"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 1132,
+    "drawn": 1132,
+    "recorded": 0,
+    "floors": 2,
+    "guessed": 1130,
+    "sections": 15,
+    "bridges": 8,
+    "trees": 105,
+    "mappedTrees": 6,
+    "joined": 56939,
+    "blocks": 30311
+  },
+  "relief": 11,
+  "built": "2026-12-31",
+  "added": "2026-12-31",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Overture Maps Foundation, from Microsoft Global ML Building Footprints and Google Open Buildings",
+      "license": "ODbL-1.0 (Microsoft); CC BY 4.0, also offered under ODbL-1.0 (Google)",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Houses that OpenStreetMap doesn't have"
+    },
+    {
+      "name": "dickinsonre",
+      "license": "CC0-1.0",
+      "url": "https://github.com/dickinsonre/opencities",
+      "used": "Shape of Phsar Nat"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "w441553144",
+      "name": "Phsar Nat",
+      "also": [
+        "w72549229"
+      ]
+    },
+    {
+      "id": "w91282958",
+      "name": "Governor's Palace"
+    },
+    {
+      "id": "w652394439",
+      "name": "Wat Damrey Sar"
+    },
+    {
+      "id": "w807292348",
+      "name": "Battambang Museum"
+    },
+    {
+      "id": "w807267551",
+      "name": "Sangke Pagoda"
+    }
+  ],
+  "view": {
+    "at": [
+      13.1021,
+      103.1982
+    ],
+    "facing": 55,
+    "distance": 190,
+    "rise": 0.17
+  },
+  "walk": {
+    "at": [
+      13.10265,
+      103.1972
+    ],
+    "facing": 120,
+    "rise": 0.08
+  },
+  "private": [
+    "n6139796347"
+  ]
+}

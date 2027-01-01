@@ -1,0 +1,597 @@
+{
+  "id": "us/arlington-virginia",
+  "name": "Arlington",
+  "region": "Virginia",
+  "country": "United States",
+  "names": {
+    "zh": {
+      "name": "Arlington County",
+      "region": "弗吉尼亚州"
+    },
+    "es": {
+      "name": "Arlington County",
+      "region": "Virginia"
+    },
+    "fr": {
+      "name": "Arlington County",
+      "region": "Virginie"
+    },
+    "ja": {
+      "name": "Arlington County",
+      "region": "バージニア州"
+    },
+    "de": {
+      "name": "Arlington County",
+      "region": "Virginia"
+    },
+    "pt": {
+      "name": "Arlington County",
+      "region": "Virgínia"
+    },
+    "it": {
+      "name": "Arlington County",
+      "region": "Virginia"
+    },
+    "ko": {
+      "name": "Arlington County",
+      "region": "버지니아"
+    },
+    "hi": {
+      "name": "Arlington County",
+      "region": "Virginia"
+    },
+    "pl": {
+      "name": "Arlington County",
+      "region": "Wirginia"
+    },
+    "ru": {
+      "name": "Arlington County",
+      "region": "Виргиния"
+    },
+    "he": {
+      "name": "Arlington County",
+      "region": "וירג'יניה"
+    },
+    "fi": {
+      "name": "Arlington County",
+      "region": "Virginia"
+    },
+    "ar": {
+      "name": "Arlington County",
+      "region": "فيرجينيا"
+    },
+    "id": {
+      "name": "Arlington County",
+      "region": "Virginia"
+    },
+    "tr": {
+      "name": "Arlington County",
+      "region": "Virginia"
+    },
+    "vi": {
+      "name": "Arlington County",
+      "region": "Virginia"
+    },
+    "ne": {
+      "name": "Arlington County",
+      "region": "Virginia"
+    },
+    "th": {
+      "name": "Arlington County",
+      "region": "รัฐเวอร์จิเนีย"
+    }
+  },
+  "kind": "city",
+  "center": [
+    38.882,
+    -77.105
+  ],
+  "reach": 5500,
+  "population": 234965,
+  "populationSource": "https://www.openstreetmap.org/relation/962190",
+  "qualifies": "Arlington has about 234,965 people.",
+  "osm": "relation/962190",
+  "wikidata": "Q107126",
+  "within": null,
+  "alone": {
+    "source": "https://en.wikipedia.org/wiki/Arlington_County,_Virginia",
+    "checked": "2027-01-01"
+  },
+  "style": "washington",
+  "maintainers": [
+    "william-wei-zhu"
+  ],
+  "photos": [
+    1100,
+    2530,
+    5775
+  ],
+  "photoSpots": {
+    "near": [
+      38.8765,
+      -77.066
+    ],
+    "mid": [
+      38.88,
+      -77.072
+    ]
+  },
+  "counts": {
+    "mapped": 81018,
+    "drawn": 26000,
+    "recorded": 387,
+    "floors": 3048,
+    "guessed": 22565,
+    "sections": 4139,
+    "bridges": 1355,
+    "trees": 51186,
+    "mappedTrees": 9395,
+    "joined": 55018,
+    "blocks": 37813,
+    "canopy": 212857,
+    "measured": 61060,
+    "notMeasured": 2736
+  },
+  "relief": 118,
+  "built": "2027-01-01",
+  "added": "2027-01-01",
+  "view": {
+    "at": [
+      38.87105,
+      -77.0559
+    ],
+    "facing": 40,
+    "distance": 1000,
+    "rise": 0.5
+  },
+  "walk": {
+    "at": [
+      38.88822,
+      -77.06845
+    ],
+    "facing": 270,
+    "rise": -0.14
+  },
+  "landmarks": [
+    {
+      "id": "r89605",
+      "name": "The Pentagon",
+      "names": {
+        "zh": "五角大楼",
+        "es": "El Pentágono",
+        "fr": "Pentagone",
+        "ja": "ペンタゴン",
+        "de": "Pentagon",
+        "pt": "O Pentágono",
+        "it": "Il Pentagono",
+        "ko": "펜타곤",
+        "hi": "पेंटागन",
+        "pl": "Pentagon",
+        "ru": "Пентагон",
+        "he": "הפנטגון",
+        "fi": "Pentagon",
+        "ar": "البنتاغون",
+        "id": "Gedung Pentagon",
+        "tr": "Pentagon",
+        "vi": "Lầu Năm Góc",
+        "ne": "पेन्टागन",
+        "th": "เดอะเพนตากอน"
+      }
+    },
+    {
+      "id": "w41279883",
+      "name": "Arlington House",
+      "names": {
+        "zh": "阿灵顿宫",
+        "fr": "Arlington House",
+        "de": "Arlington House, The Robert E. Lee Memorial",
+        "pt": "Arlington House",
+        "it": "Arlington House, The Robert E. Lee Memorial",
+        "pl": "Arlington House",
+        "ru": "Арлингтонская усадьба",
+        "he": "בית ארלינגטון",
+        "ar": "منزل أرلينغتون، نصب روبرت إي لي التذكاري",
+        "vi": "Ngôi nhà Arlington"
+      }
+    },
+    {
+      "id": "w1573456575",
+      "name": "Memorial Amphitheater",
+      "wikidata": "Q4792362",
+      "names": {
+        "zh": "阿灵顿纪念露天剧场",
+        "he": "אמפיתיאטרון הזיכרון"
+      }
+    },
+    {
+      "id": "w41273627",
+      "name": "Netherlands Carillon",
+      "names": {
+        "ja": "ネーデルランド・カリヨン",
+        "he": "קריון הולנד"
+      }
+    },
+    {
+      "id": "r2070476",
+      "name": "Ballston Quarter",
+      "names": {}
+    }
+  ],
+  "unfinished": [
+    {
+      "id": "w211536151",
+      "why": "The laser scan of 2022 shows open ground here.",
+      "source": "https://www.openstreetmap.org/way/211536151",
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "w781866685",
+      "why": "The laser scan of 2022 shows open ground here.",
+      "source": "https://www.openstreetmap.org/way/781866685",
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "w908077238",
+      "why": "The laser scan of 2022 shows open ground here.",
+      "source": "https://www.openstreetmap.org/way/908077238",
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "w236802584",
+      "why": "The laser scan of 2022 shows open ground here.",
+      "source": "https://www.openstreetmap.org/way/236802584",
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "w903899655",
+      "why": "The laser scan of 2022 shows open ground here.",
+      "source": "https://www.openstreetmap.org/way/903899655",
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "w67828796",
+      "why": "The laser scan of 2022 shows open ground here.",
+      "source": "https://www.openstreetmap.org/way/67828796",
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "w856143370",
+      "why": "The laser scan of 2022 shows open ground here.",
+      "source": "https://www.openstreetmap.org/way/856143370",
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "w855583128",
+      "why": "The laser scan of 2022 shows open ground here.",
+      "source": "https://www.openstreetmap.org/way/855583128",
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "w384345385",
+      "why": "The laser scan of 2022 shows open ground here.",
+      "source": "https://www.openstreetmap.org/way/384345385",
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "w384364120",
+      "why": "The laser scan of 2022 shows open ground here.",
+      "source": "https://www.openstreetmap.org/way/384364120",
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "w389211290",
+      "why": "The laser scan of 2022 shows open ground here.",
+      "source": "https://www.openstreetmap.org/way/389211290",
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "w389200476",
+      "why": "The laser scan of 2022 shows open ground here.",
+      "source": "https://www.openstreetmap.org/way/389200476",
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "w474099045",
+      "why": "The laser scan of 2022 shows open ground here.",
+      "source": "https://www.openstreetmap.org/way/474099045",
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "w554533084",
+      "why": "The laser scan of 2022 shows open ground here.",
+      "source": "https://www.openstreetmap.org/way/554533084",
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "w60749921",
+      "why": "The laser scan of 2022 shows open ground here.",
+      "source": "https://www.openstreetmap.org/way/60749921",
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "w303938753",
+      "why": "The laser scan of 2022 shows open ground here.",
+      "source": "https://www.openstreetmap.org/way/303938753",
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "w318725761",
+      "why": "The laser scan of 2022 shows open ground here.",
+      "source": "https://www.openstreetmap.org/way/318725761",
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "w384321242",
+      "why": "The laser scan of 2022 shows open ground here.",
+      "source": "https://www.openstreetmap.org/way/384321242",
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "w389229831",
+      "why": "The laser scan of 2022 shows open ground here.",
+      "source": "https://www.openstreetmap.org/way/389229831",
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "w389229834",
+      "why": "The laser scan of 2022 shows open ground here.",
+      "source": "https://www.openstreetmap.org/way/389229834",
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "w464497786",
+      "why": "The laser scan of 2022 shows open ground here.",
+      "source": "https://www.openstreetmap.org/way/464497786",
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "w464973585",
+      "why": "The laser scan of 2022 shows open ground here.",
+      "source": "https://www.openstreetmap.org/way/464973585",
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "w465280412",
+      "why": "The laser scan of 2022 shows open ground here.",
+      "source": "https://www.openstreetmap.org/way/465280412",
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "w467493790",
+      "why": "The laser scan of 2022 shows open ground here.",
+      "source": "https://www.openstreetmap.org/way/467493790",
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "w474028078",
+      "why": "The laser scan of 2022 shows open ground here.",
+      "source": "https://www.openstreetmap.org/way/474028078",
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "w542297824",
+      "why": "The laser scan of 2022 shows open ground here.",
+      "source": "https://www.openstreetmap.org/way/542297824",
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "w550024313",
+      "why": "The laser scan of 2022 shows open ground here.",
+      "source": "https://www.openstreetmap.org/way/550024313",
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "w550497471",
+      "why": "The laser scan of 2022 shows open ground here.",
+      "source": "https://www.openstreetmap.org/way/550497471",
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "w550937965",
+      "why": "The laser scan of 2022 shows open ground here.",
+      "source": "https://www.openstreetmap.org/way/550937965",
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "w551160064",
+      "why": "The laser scan of 2022 shows open ground here.",
+      "source": "https://www.openstreetmap.org/way/551160064",
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "w552931355",
+      "why": "The laser scan of 2022 shows open ground here.",
+      "source": "https://www.openstreetmap.org/way/552931355",
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "w554533081",
+      "why": "The laser scan of 2022 shows open ground here.",
+      "source": "https://www.openstreetmap.org/way/554533081",
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "w554571751",
+      "why": "The laser scan of 2022 shows open ground here.",
+      "source": "https://www.openstreetmap.org/way/554571751",
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "w556533414",
+      "why": "The laser scan of 2022 shows open ground here.",
+      "source": "https://www.openstreetmap.org/way/556533414",
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "w562343531",
+      "why": "The laser scan of 2022 shows open ground here.",
+      "source": "https://www.openstreetmap.org/way/562343531",
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "w562574681",
+      "why": "The laser scan of 2022 shows open ground here.",
+      "source": "https://www.openstreetmap.org/way/562574681",
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "w565964203",
+      "why": "The laser scan of 2022 shows open ground here.",
+      "source": "https://www.openstreetmap.org/way/565964203",
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "w566013192",
+      "why": "The laser scan of 2022 shows open ground here.",
+      "source": "https://www.openstreetmap.org/way/566013192",
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "w570579673",
+      "why": "The laser scan of 2022 shows open ground here.",
+      "source": "https://www.openstreetmap.org/way/570579673",
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "w570765693",
+      "why": "The laser scan of 2022 shows open ground here.",
+      "source": "https://www.openstreetmap.org/way/570765693",
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "w579969365",
+      "why": "The laser scan of 2022 shows open ground here.",
+      "source": "https://www.openstreetmap.org/way/579969365",
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "w761260142",
+      "why": "The laser scan of 2022 shows open ground here.",
+      "source": "https://www.openstreetmap.org/way/761260142",
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "w761572876",
+      "why": "The laser scan of 2022 shows open ground here.",
+      "source": "https://www.openstreetmap.org/way/761572876",
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "w355484862",
+      "why": "The laser scan of 2022 shows open ground here.",
+      "source": "https://www.openstreetmap.org/way/355484862",
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "w304175267",
+      "why": "The laser scan of 2022 shows open ground here.",
+      "source": "https://www.openstreetmap.org/way/304175267",
+      "checked": "2026-12-31"
+    },
+    {
+      "id": "w549948893",
+      "why": "The laser scan of 2022 shows open ground here.",
+      "source": "https://www.openstreetmap.org/way/549948893",
+      "checked": "2026-12-31"
+    }
+  ],
+  "private": [
+    "w207123293",
+    "w207123296",
+    "w207123301",
+    "w207123347",
+    "w207124365",
+    "w207124374",
+    "w207124383",
+    "w208001368",
+    "w208001376",
+    "w208504405",
+    "w208504410",
+    "w208504418",
+    "w208504461",
+    "w208504469",
+    "w208504485",
+    "w208504525",
+    "w208504532",
+    "w208504594",
+    "w208504618",
+    "w208569488",
+    "w208569982",
+    "w208569990",
+    "w208570174",
+    "w208570177",
+    "w208571606",
+    "w208571611",
+    "w208571619",
+    "w208571621",
+    "w208571630",
+    "w208571631",
+    "w208571632",
+    "w208571634",
+    "w208571646",
+    "w208572146",
+    "w208572149",
+    "w208572168",
+    "w208572170",
+    "w208575874",
+    "w439247877",
+    "w66346813",
+    "w66347509",
+    "w66417620",
+    "w66981819",
+    "w55327373",
+    "w741994283"
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "william-wei-zhu",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/arlington-house.mjs",
+      "used": "Shape of Arlington House"
+    },
+    {
+      "name": "william-wei-zhu",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/arlington-amphitheater.mjs",
+      "used": "Shape of Memorial Amphitheater"
+    },
+    {
+      "name": "william-wei-zhu",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/netherlands-carillon.mjs",
+      "used": "Shape of Netherlands Carillon"
+    },
+    {
+      "name": "USDA NAIP through USGS",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+      "used": "Aerial photos, and where trees stand in parks"
+    },
+    {
+      "name": "World Bank Climate Change Knowledge Portal, ERA5 0.25 degree (contains modified Copernicus Climate Change Service information)",
+      "license": "CC BY 4.0",
+      "url": "https://datacatalog.worldbank.org/search/dataset/0065626/climate-change-knowledge-portal-observed-climate-data-era5-0-25-degree",
+      "used": "Average rain and warmth, for how wild grass looks"
+    },
+    {
+      "name": "US Geological Survey 3DEP",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "used": "Building heights, ground heights and trees from the 2022 and 2018 and 2015 laser scans"
+    }
+  ],
+  "measured": "2027-01-01",
+  "heights": "Measured by the 2022 and 2018 and 2015 laser scans where possible, otherwise from OpenStreetMap or estimated"
+}

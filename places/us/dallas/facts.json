@@ -1214,7 +1214,7 @@
 "w724750337":{"name":"Interurban Building Apartments","height":31,"use":"apartments"},
 "w727591237":{"name":"Dal Tex Building","height":30.5},
 "w727595365":{"name":"Dallas Holocaust and Human Rights Museum","height":10.8,"use":"museum","website":"https://www.dhhrm.org/"},
-"w727595366":{"name":"Texas School Book Depository","height":24.4},
+"w727595366":{"name":"Texas School Book Depository"},
 "w727600552":{"name":"Dallas County Records Building","height":27.4},
 "w736298007":{"name":"The Case Building","height":85.6,"use":"apartments"},
 "w738268296":{"name":"O'Reilly Auto Parts","use":"retail","website":"https://locations.oreillyauto.com/tx/dallas/autoparts-2358.html"},
@@ -1513,5 +1513,7 @@
 "r20679254":{"name":"Aventine at Kessler","use":"apartments","website":"https://www.aventineatkesslerpark.com/"},
 "r21093366":{"name":"Texas Behavioral Health Center","use":"office","website":"https://utswmed.org/locations/tbhc/"},
 "r21663311":{"name":"The Hudson","height":21,"year":"2019","architect":"GFF Architects","use":"apartments","website":"https://www.thehudsonuptown.com/"},
-"w27112448":{"name":"Cotton Bowl Stadium"}
+"w27112448":{"name":"Cotton Bowl Stadium"},
+"w763162034":{"name":"Dealey Plaza North Colonnade"},
+"w763162035":{"name":"Dealey Plaza South Colonnade"}
 }

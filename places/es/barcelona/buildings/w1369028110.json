@@ -1,0 +1,23 @@
+{
+  "id": "w1369028110",
+  "name": "Palau del Vestit",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://api.openstreetmap.org/api/0.6/map?bbox=2.1485,41.36825,2.155,41.376",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz",
+    "https://www.firabarcelona.com/en/montjuic/",
+    "https://guestevents.firabarcelona.com/web/app/uploads/2022/02/fira-montjuic-2.pdf",
+    "https://www.firabarcelona.com/en/montjuic-renovation/"
+  ],
+  "notes": "One, two and three levels in the open floor data replace a 24 m block. The square retains its curved street wall and recessed entrance. The high hall and the lower rear wing, portico, colors and heights are estimates. No future construction is shown. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3735972,2.1495598],[41.3739206,2.1493383],[41.3739026,2.1491527],[41.3739071,2.148991],[41.3739296,2.1488055],[41.373979,2.148578],[41.3740419,2.1484103],[41.3740553,2.1484044],[41.3741003,2.1482966],[41.3740553,2.1482307],[41.3740374,2.1482367],[41.3735568,2.1475782],[41.3735433,2.1475722],[41.3735208,2.1475782],[41.373413,2.1477219],[41.3734894,2.1479494],[41.3736601,2.1485061],[41.3732693,2.1486977],[41.3733008,2.1488055],[41.3733052,2.1487995],[41.3733142,2.1488294],[41.3733097,2.1488354],[41.3735792,2.1495358],[41.3735882,2.1495298]],"top":8.35,"wall":"#d7cdbb","windows":"none","roofColor":"#a8a39b"},
+    {"outline":[[41.3740112,2.1481948],[41.37369,2.1484855],[41.3736615,2.1488689],[41.3734001,2.1490215],[41.3735998,2.149543],[41.3739133,2.1493343],[41.3738951,2.1491488],[41.3739001,2.1489945],[41.373924,2.148803],[41.3739737,2.1485735],[41.3740921,2.1483048]],"base":8.35,"top":13.7,"wall":"#e1d8c6","windows":"none","roofColor":"#b6b3ac"},
+    {"outline":[[41.373639,2.1488708],[41.373405,2.1490316],[41.3735726,2.1494647],[41.3738065,2.149304]],"base":13.7,"top":15.8,"roof":"gable","roofHeight":1.8,"wall":"#b3ada4","windows":"none","roofColor":"#a7aaab","ridge":"short"},
+    {"outline":[[41.3739112,2.1491957],[41.3739067,2.1491449],[41.3739116,2.1489799],[41.3739344,2.1487958],[41.3739737,2.1486179],[41.3740101,2.1485161],[41.3739916,2.1485073],[41.3739508,2.1486162],[41.373913,2.1487903],[41.3738907,2.1489808],[41.3738874,2.1491447],[41.3738911,2.149196]],"base":2.2,"top":11.9,"wall":"#817f78","windows":"glass","roofColor":"#817f78"},
+    {"outline":[[41.3739177,2.1493353],[41.3738618,2.1493738],[41.3738157,2.1492546],[41.3739003,2.1491964]],"base":13.7,"top":15.3,"wall":"#e8dcc5","windows":"none","roofColor":"#bcb7aa"},
+    {"outline":[[41.3739126,2.1492176],[41.3739212,2.149304],[41.3739062,2.1493069],[41.3738977,2.1492211]],"top":10.6,"wall":"#565553","windows":"glass","roofColor":"#565553"},
+    {"outline":[[41.3738514,2.1493782],[41.3736071,2.1495461],[41.373611,2.1495562],[41.3738553,2.1493883]],"base":1.2,"top":12.4,"wall":"#c1baa9","windows":"separate","roofColor":"#c1baa9"}
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "id": "w712994748",
+  "name": "Edificio Calle Alta, 46",
+  "by": "minijbs07",
+  "facts": {
+    "height": {
+      "value": 51.4,
+      "source": "https://es.wikipedia.org/wiki/Santander_(Espa%C3%B1a)",
+      "checked": "2026-12-28"
+    }
+  },
+  "notes": "Corrects an OpenStreetMap Catastro typo (building:levels=29, which drew a 99 m tower). One of Santander's tallest buildings at 17 floors and 51.43 m."
+}

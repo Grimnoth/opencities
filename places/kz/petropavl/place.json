@@ -1,0 +1,173 @@
+{
+  "id": "kz/petropavl",
+  "name": "Petropavl",
+  "region": "North Kazakhstan Region",
+  "country": "Kazakhstan",
+  "names": {
+    "zh": {
+      "name": "彼得罗巴甫洛夫斯克",
+      "region": "北哈萨克斯坦州"
+    },
+    "es": {
+      "name": "Petropavl",
+      "region": "Provincia de Kazajistán Septentrional"
+    },
+    "fr": {
+      "name": "Petropavl",
+      "region": "Kazakhstan-Septentrional"
+    },
+    "ja": {
+      "name": "ペトロパブル",
+      "region": "北カザフスタン州"
+    },
+    "de": {
+      "name": "Petropawl",
+      "region": "Gebiet Nordkasachstan"
+    },
+    "pt": {
+      "name": "Petropavl",
+      "region": "Cazaquistão do Norte"
+    },
+    "it": {
+      "name": "Petropavl",
+      "region": "Regione del Kazakistan Settentrionale"
+    },
+    "ko": {
+      "name": "페트로파블",
+      "region": "북카자흐스탄주"
+    },
+    "hi": {
+      "name": "पेट्रोपाव्ल",
+      "region": "उत्तर क़ज़ाख़स्तान प्रांत"
+    },
+    "pl": {
+      "name": "Petropawł",
+      "region": "Obwód północnokazachstański"
+    },
+    "ru": {
+      "name": "Петропавловск",
+      "region": "Северо-Казахстанская область"
+    },
+    "he": {
+      "name": "פטרופבל"
+    },
+    "fi": {
+      "name": "Petropavl",
+      "region": "Pohjois-Kazakstanin alue"
+    },
+    "ar": {
+      "name": "بتروبافل",
+      "region": "أوبليس كازاخستان الشمالي"
+    },
+    "id": {
+      "name": "Petropavl",
+      "region": "Provinsi Kazakhstan Utara"
+    },
+    "tr": {
+      "name": "Kızılyar",
+      "region": "Kuzey Kazakistan Eyaleti"
+    },
+    "vi": {
+      "name": "Petropavl",
+      "region": "Bắc Kazakhstan"
+    },
+    "th": {
+      "name": "เปียโตรปัฟล์"
+    }
+  },
+  "kind": "city",
+  "center": [
+    54.876,
+    69.14
+  ],
+  "reach": 5000,
+  "population": 222703,
+  "populationSource": "https://www.openstreetmap.org/relation/10062257",
+  "qualifies": "Petropavl has about 222,703 people.",
+  "osm": "relation/10062257",
+  "wikidata": "Q488379",
+  "within": null,
+  "alone": {
+    "source": "https://www.openstreetmap.org/relation/10062257",
+    "checked": "2027-01-01"
+  },
+  "style": "petropavl",
+  "maintainers": [
+    "dickinsonre"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 28767,
+    "drawn": 26000,
+    "recorded": 6,
+    "floors": 1206,
+    "guessed": 24788,
+    "sections": 582,
+    "bridges": 8,
+    "trees": 48628,
+    "mappedTrees": 180
+  },
+  "relief": 51,
+  "built": "2027-01-01",
+  "added": "2027-01-01",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "w467094543",
+      "name": "Kyzylzhar Mosque"
+    },
+    {
+      "id": "w164861447",
+      "name": "Cathedral of Sts Peter and Paul"
+    },
+    {
+      "id": "w164165514",
+      "name": "Regional History Museum"
+    },
+    {
+      "id": "w163499788",
+      "name": "Petropavl Railway Station"
+    },
+    {
+      "id": "w1217691047",
+      "name": "Mukanov Kazakh Drama Theater"
+    }
+  ],
+  "view": {
+    "at": [
+      54.9107,
+      69.14409
+    ],
+    "facing": 235,
+    "distance": 150,
+    "rise": 0.27
+  },
+  "walk": {
+    "at": [
+      54.91058,
+      69.14379
+    ],
+    "facing": 235,
+    "rise": 0.06
+  },
+  "private": [
+    "n11830548878",
+    "n4186768190",
+    "n4363114803",
+    "n7280091526",
+    "n9892792013"
+  ]
+}

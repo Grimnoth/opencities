@@ -1,0 +1,249 @@
+{
+  "source": "OpenStreetMap contributors",
+  "license": "ODbL",
+  "read": "2026-12-30",
+  "timeZone": "Asia/Kathmandu",
+  "raised": {},
+  "buried": [
+    "w1325615912"
+  ],
+  "shops": [
+    {
+      "id": "n12270370892",
+      "name": "NIC ASIA Bank",
+      "kind": "bank",
+      "at": [
+        28.09988,
+        82.85011
+      ]
+    },
+    {
+      "id": "n12270370893",
+      "name": "Kisan Dairy Shop",
+      "kind": "dairy",
+      "at": [
+        28.09982,
+        82.84998
+      ]
+    },
+    {
+      "id": "n12272493145",
+      "name": "Global IME Bank",
+      "kind": "bank",
+      "at": [
+        28.10297,
+        82.85503
+      ]
+    },
+    {
+      "id": "n7079264094",
+      "name": "nepal bank .ltd",
+      "kind": "bank",
+      "at": [
+        28.10339,
+        82.85438
+      ],
+      "hours": "10:00-16:00"
+    },
+    {
+      "id": "n9798021798",
+      "name": "Kalika",
+      "kind": "bank",
+      "at": [
+        28.12138,
+        82.88092
+      ]
+    },
+    {
+      "id": "n9798021799",
+      "name": "VijayMF",
+      "kind": "bank",
+      "at": [
+        28.12122,
+        82.88194
+      ]
+    },
+    {
+      "id": "n9798021800",
+      "name": "NICMF",
+      "kind": "bank",
+      "at": [
+        28.12044,
+        82.87767
+      ]
+    },
+    {
+      "id": "n9798021802",
+      "name": "Chhimek",
+      "kind": "bank",
+      "at": [
+        28.1034,
+        82.85499
+      ]
+    },
+    {
+      "id": "n9798021803",
+      "name": "Muktinath Development Bank",
+      "kind": "bank",
+      "at": [
+        28.10311,
+        82.85546
+      ]
+    },
+    {
+      "id": "n9798021804",
+      "name": "RBB",
+      "kind": "bank",
+      "at": [
+        28.10308,
+        82.8547
+      ]
+    },
+    {
+      "id": "n9798021805",
+      "name": "BOK",
+      "kind": "bank",
+      "at": [
+        28.10297,
+        82.85475
+      ]
+    },
+    {
+      "id": "n9798021806",
+      "name": "Shine",
+      "kind": "bank",
+      "at": [
+        28.10292,
+        82.85392
+      ]
+    },
+    {
+      "id": "n9798021807",
+      "name": "CBL",
+      "kind": "bank",
+      "at": [
+        28.10287,
+        82.85371
+      ]
+    },
+    {
+      "id": "n9798021808",
+      "name": "Nirdhan",
+      "kind": "bank",
+      "at": [
+        28.10231,
+        82.85472
+      ]
+    },
+    {
+      "id": "n9798021809",
+      "name": "NIBL",
+      "kind": "bank",
+      "at": [
+        28.10208,
+        82.85509
+      ]
+    },
+    {
+      "id": "n9798021810",
+      "name": "Siddhartha bank",
+      "kind": "bank",
+      "at": [
+        28.0997,
+        82.84915
+      ]
+    },
+    {
+      "id": "n9798021811",
+      "name": "DIPROSC",
+      "kind": "bank",
+      "at": [
+        28.09948,
+        82.84786
+      ]
+    },
+    {
+      "id": "n9798021812",
+      "name": "NMBMF",
+      "kind": "bank",
+      "at": [
+        28.09983,
+        82.85709
+      ]
+    },
+    {
+      "id": "n9798021813",
+      "name": "SWomi",
+      "kind": "bank",
+      "at": [
+        28.09878,
+        82.84655
+      ]
+    },
+    {
+      "id": "n9798021814",
+      "name": "MeroMF",
+      "kind": "bank",
+      "at": [
+        28.09849,
+        82.84473
+      ]
+    },
+    {
+      "id": "n9798021815",
+      "name": "Shine",
+      "kind": "bank",
+      "at": [
+        28.08726,
+        82.8828
+      ]
+    },
+    {
+      "id": "n9798040317",
+      "name": "EBL",
+      "kind": "bank",
+      "at": [
+        28.11237,
+        82.86436
+      ]
+    },
+    {
+      "id": "n9798040324",
+      "name": "NBL",
+      "kind": "bank",
+      "at": [
+        28.0872,
+        82.88268
+      ]
+    },
+    {
+      "id": "w1326166503",
+      "name": "Vehicle Repair center",
+      "kind": "repair",
+      "at": [
+        28.09995,
+        82.85024
+      ]
+    },
+    {
+      "id": "w361560597",
+      "name": "Riverside Hotel",
+      "kind": "restaurant",
+      "at": [
+        28.12038,
+        82.88179
+      ],
+      "cuisine": "asian",
+      "hours": "6:00 - 6:00"
+    },
+    {
+      "id": "w757800632",
+      "name": "Pyuthan Restaurant",
+      "kind": "restaurant",
+      "at": [
+        28.1034,
+        82.85579
+      ]
+    }
+  ]
+}

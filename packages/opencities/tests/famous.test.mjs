@@ -68,3 +68,18 @@ test("the check names what is missing", () => {
   assert.match(checkFamousTrees([{ ...good, source: "a book" }]).join(), /source/);
   assert.match(checkFamousTrees([{ ...good, share: 3 }]).join(), /share/);
 });
+
+test("a walk without a name gets a row on each side, or one row on the walk itself", () => {
+  const at = (x, y) => [y / 2 / 111319.49, x / 2 / 111319.49], walks = [{ line: [at(0, 2000), at(400, 2000)], wide: 10 }];
+  const rows = (entry) => { const { rows: out } = nameFamous([], [{ species: "Ginkgo biloba", walks, apart: 10, ...entry }], map); return [...new Set([...out].filter((_, i) => i % 3 === 1))].sort((a, b) => a - b); };
+  assert.deepEqual(rows({ rows: true }), [1987, 2013]);
+  assert.deepEqual(rows({ rows: "middle" }), [2000]);
+  const good = { species: "Ginkgo biloba", walks: [{ line: [[1, 1], [1, 1.001]], wide: 10 }], rows: true, source: "https://example.org/trees", checked: "2026-12-28" };
+  assert.deepEqual(checkFamousTrees([good]), []);
+  assert.ok(checkFamousTrees([{ ...good, walks: [{ line: [[1, 1]] }] }]).length);
+});
+
+test("`only` also names the trees that the map just calls broad-leaved, but no palm", () => {
+  const rows = [50, 12, withShape(90, ROUND), 80, -12, withShape(70, PALM)], entry = { species: "Jacaranda mimosifolia", streets: ["Main Street"], only: true };
+  assert.deepEqual(kinds(nameFamous(rows, [entry], map).rows), [JACARANDA, PALM]);
+});

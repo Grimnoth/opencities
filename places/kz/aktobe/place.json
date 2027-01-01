@@ -1,0 +1,154 @@
+{
+  "id": "kz/aktobe",
+  "name": "Aktobe",
+  "region": "Aqtöbe Region",
+  "country": "Kazakhstan",
+  "names": {
+    "zh": {
+      "name": "阿克托别",
+      "region": "厄托别州"
+    },
+    "es": {
+      "name": "Aktobé",
+      "region": "Provincia de Aqtöbe"
+    },
+    "fr": {
+      "name": "Aktioubé",
+      "region": "Oblys d'Aqtöbe"
+    },
+    "ja": {
+      "name": "アクトベ",
+      "region": "アクトベ州"
+    },
+    "de": {
+      "name": "Aqtöbe",
+      "region": "Gebiet Aqtöbe"
+    },
+    "pt": {
+      "name": "Aqtöbe",
+      "region": "região de Aqtöbe"
+    },
+    "it": {
+      "name": "Aqtöbe",
+      "region": "Regione di Aqtöbe"
+    },
+    "ko": {
+      "name": "악퇴베",
+      "region": "악퇴베주"
+    },
+    "hi": {
+      "name": "अक्तोबे",
+      "region": "अकतोबे प्रांत"
+    },
+    "pl": {
+      "name": "Aktobe",
+      "region": "Obwód aktobski"
+    },
+    "ru": {
+      "name": "Актобе",
+      "region": "Актюбинская область"
+    },
+    "he": {
+      "name": "אקטובה",
+      "region": "מחוז אקטובה"
+    },
+    "fi": {
+      "name": "Aqtöbe",
+      "region": "Aqtöben alue"
+    },
+    "ar": {
+      "name": "أكتوبي",
+      "region": "أوبليس أكتوبي"
+    },
+    "id": {
+      "name": "Aktobe",
+      "region": "Provinsi Aqtöbe"
+    },
+    "tr": {
+      "name": "Aktöbe",
+      "region": "Aktöbe Eyaleti"
+    },
+    "vi": {
+      "name": "Aktobe",
+      "region": "Tỉnh Aqtöbe"
+    },
+    "th": {
+      "name": "อักเตอเบีย"
+    }
+  },
+  "kind": "city",
+  "center": [
+    50.286,
+    57.198
+  ],
+  "reach": 6000,
+  "population": 570452,
+  "populationSource": "https://www.openstreetmap.org/relation/14210662",
+  "qualifies": "Aktobe has about 570,452 people.",
+  "osm": "relation/14210662",
+  "wikidata": "Q477232",
+  "within": null,
+  "alone": {
+    "source": "https://www.openstreetmap.org/relation/14210662",
+    "checked": "2026-12-31"
+  },
+  "style": "aktobe",
+  "maintainers": [
+    "dickinsonre"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 34499,
+    "drawn": 26000,
+    "recorded": 26,
+    "floors": 3734,
+    "guessed": 22240,
+    "sections": 1673,
+    "bridges": 26,
+    "trees": 50186,
+    "mappedTrees": 515,
+    "joined": 8499,
+    "blocks": 7336
+  },
+  "relief": 60,
+  "built": "2026-12-31",
+  "added": "2026-12-31",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "landmarks": [
+    {"id":"w1450644503","name":"Nur Ghasyr Mosque","names":{"de":"Nurgasyr-Moschee","ru":"Мечеть Нур Гасыр","ar":"نور عصر"}},
+    {"id":"w1451577783","name":"Saint Nicholas Cathedral","names":{"de":"Nikolaus-Kathedrale","pl":"Sobór św. Mikołaja z Ałmaty w Aktobe","ru":"Свято-Никольский кафедральный собор"}},
+    {"id":"w318210774","name":"Akhtanov Drama Theater","names":{"ru":"Актобинский областной казахский драматический театр"}},
+    {"id":"w317675739","name":"Aktobe Railway Station"},
+    {"id":"w323517871","name":"Nurdaulet Mosque","names":{"ru":"Мечеть Нурдаулет","ar":"نور دولة"}}
+  ],
+  "view": {
+    "at": [
+      50.2819,
+      57.18905
+    ],
+    "facing": 20,
+    "distance": 260,
+    "rise": 0.3
+  },
+  "walk": {
+    "at": [
+      50.2812,
+      57.1888
+    ],
+    "facing": 20,
+    "rise": 0.08
+  }
+}

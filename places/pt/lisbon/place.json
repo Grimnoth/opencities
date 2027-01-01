@@ -141,7 +141,8 @@
   ],
   "blossoms": {"tree": "jacaranda", "from": "05-20", "to": "06-30", "source": "https://www.visitlisboa.com/en/articles/jacarandas-the-purple-lisbon", "checked": "2026-12-30"},
   "famousTrees": [
-    {"species": "Jacaranda mimosifolia", "streets": ["Avenida Dom Carlos I", "Avenida da Torre de Belém"], "rows": true, "tall": 9, "source": "https://www.visitlisboa.com/en/articles/jacarandas-the-purple-lisbon", "checked": "2026-12-30"},
+    {"species": "Jacaranda mimosifolia", "streets": ["Avenida da Torre de Belém"], "rows": true, "tall": 9, "source": "https://www.visitlisboa.com/en/articles/jacarandas-the-purple-lisbon", "checked": "2026-12-30"},
+    {"species": "Jacaranda mimosifolia", "streets": ["Avenida Dom Carlos I"], "between": [[38.7124, -9.1539], [38.7060, -9.1524]], "rows": true, "tall": 9, "source": "https://www.visitlisboa.com/en/articles/jacarandas-the-purple-lisbon", "checked": "2026-12-30"},
     {"species": "Jacaranda mimosifolia", "streets": ["Largo do Carmo", "Largo do Rato"], "source": "https://www.visitlisboa.com/en/articles/jacarandas-the-purple-lisbon", "checked": "2026-12-30"},
     {"species": "Jacaranda mimosifolia", "parks": [[38.729, -9.153]], "share": 0.15, "source": "https://www.visitlisboa.com/en/articles/jacarandas-the-purple-lisbon", "checked": "2026-12-30"}
   ],

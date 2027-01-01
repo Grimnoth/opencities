@@ -1,0 +1,18 @@
+{"source":"OpenStreetMap contributors","license":"ODbL","read":"2026-12-31","style":"generic",
+"names":[
+["Abukhaireni-Gorkha Highway"],
+["Gorkha-Ghyampesal Road"],
+["Sub way"],
+["sub way"],
+["Gorkha - Ghyampesal Road"]
+],
+"nodes":[
+268667381,
+10060026976,
+10230898702
+],
+"corners":[
+[27.999166,84.624539,0,51.4,1,106.1],
+[27.993473,84.628184,2,117.9,3,102.4],
+[27.995097,84.645125,4,148.4,1,141.7]
+]}

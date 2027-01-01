@@ -1,0 +1,44 @@
+{
+  "source": "OpenStreetMap contributors and Wikidata",
+  "license": "ODbL",
+  "read": "2027-01-01",
+  "buildings": {
+    "r12274725": {
+      "address": "50 Devithan Galli, Kimdole Marg"
+    },
+    "w1018703261": {
+      "hours": "Su-Fr 09:00-17:00"
+    },
+    "w1163768099": {
+      "address": "2 Basanta Colony Road"
+    },
+    "w206946865": {
+      "hours": "Mo-Su 09:00-21:00"
+    },
+    "w208004185": {
+      "address": "105/42 Gyan Jyoti Marga-2, Banasthali"
+    },
+    "w208812198": {
+      "hours": "09:00-19:00",
+      "website": "http://nhmnepal.edu.np/"
+    },
+    "w226511220": {
+      "address": "009 Guna Kamdev Marg"
+    },
+    "w238401248": {
+      "website": "http://www.grandhotelnepal.com/"
+    },
+    "w244356330": {
+      "address": "56 Sitapaila Marg"
+    },
+    "w343523193": {
+      "hours": "09:00-16:00"
+    },
+    "w344048576": {
+      "address": "woda no 2 trisuli haiyaw"
+    },
+    "w903647154": {
+      "address": "Easy Rental Station Easy Rental Station, Kavi Marg, Banasthali"
+    }
+  }
+}

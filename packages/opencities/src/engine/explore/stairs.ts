@@ -15,10 +15,10 @@ export type Mosaic = { name: string; flights: string[]; colors: string[]; ribbon
 /** East and south, in meters. */
 type Spot = [x: number, z: number];
 type Rgb = [number, number, number];
-export type Flight = { id: string; kind: Kind; line: Spot[]; wide: number; /** How wide it is at each corner of its line, if the map's squares say so. */ wides?: number[]; /** The terraces that its first and last spot meet. */ on?: [first: Terrace | null, last: Terrace | null]; /** Whether nothing carries on from its first and last spot, as far as the map says. */ open: [first: boolean, last: boolean]; /** The landings, or on a landing the flights, that carry on from its first and last spot. */ joins: [first: Flight | null, last: Flight | null]; /** What stands close beside a wide one: other stairs, and terraces. */ around?: { flights: Flight[]; terraces: Terrace[] }; box: [x0: number, z0: number, x1: number, z1: number] };
+export type Flight = { id: string; kind: Kind; line: Spot[]; wide: number; /** How wide it is at each corner of its line, if the map's squares say so. */ wides?: number[]; /** The terraces that its first and last spot meet. */ on?: [first: Terrace | null, last: Terrace | null]; /** Whether nothing carries on from its first and last spot, as far as the map says. */ open: [first: boolean, last: boolean]; /** The landings, or on a landing the flights, that carry on from its first and last spot. */ joins: [first: Flight | null, last: Flight | null]; /** Everything that its first and last spot meet. */ meets?: [first: Flight[], last: Flight[]]; /** What stands close beside a wide one: other stairs, and terraces. */ around?: { flights: Flight[]; terraces: Terrace[] }; box: [x0: number, z0: number, x1: number, z1: number] };
 type Box = [x0: number, z0: number, x1: number, z1: number];
 /** A level place between wide stairs. */
-export type Terrace = { id: string; ring: Spot[]; box: Box };
+export type Terrace = { id: string; ring: Spot[]; box: Box; /** The flights that begin or end on it. */ flights?: Flight[] };
 /** A step, or a piece of a landing: where it starts and ends along the line, and its height at both ends. */
 export type Tread = { from: number; to: number; low: number; high: number };
 /** One stretch of a flight that has room, with its steps from the start of the line to its end. `up` is 1 when they climb that way, -1 when they come down, and 0 on a landing. */
@@ -34,6 +34,8 @@ const JOIN = 7;
 const MOST_LONG = 40;
 /** A terrace on ground that rises more than `STEEP` isn't really level, one that streets run over is left to them, and people can't step up a wall higher than `WALL`. Stairs more than `GRAND` wide have no rails, because the map doesn't say where they stand. Beside those, a gap of up to `GAP` before a terrace or other stairs is filled with steps, or people would fall into it. One that is more than `WAY` wide everywhere is a way through, and stays. */
 const STEEP = 7, WALL = 0.9, GRAND = 4, GAP = 5, CORNER = 3, WAY = 2;
+/** Stairs rise at least `CLIMB`, or `LONG` if they are long and hardly steeper than a path. Where the map's ground is flatter than that, they would lie on it as a slab, so they are left out. */
+const CLIMB = 0.25, LONG = 0.5, PATH = 0.04;
 /** The low wall around a terrace: how far it stands over the floor, and how thick it is. */
 const PARAPET = 0.85, THICK = 0.35;
 /** One straight piece of that wall. `a` and `b` are the ends of its outer face, and `out` points away from the terrace. */
@@ -55,23 +57,47 @@ function edgeOf([x, z]: Spot, ring: Spot[]) {
   }
   return { off, at };
 }
-const known = new WeakMap<object, Terrace[]>(), levels = new WeakMap<Terrace, { ground: Ground; y: number | null }>();
+const known = new WeakMap<object, Terrace[]>(), levels = new WeakMap<Terrace, { ground: Ground; y: number | null; even: boolean }>(), climbing = new WeakMap<Flight, { ground: Ground; yes: boolean }>();
 /** The terraces of a place, the same ones each time. */
 export function terracesOf(file: StairFile, spot: (at: [number, number]) => readonly [x: number, z: number]): Terrace[] {
   let list = known.get(file);
   if (!list) known.set(file, list = (file.terraces ?? []).map(([id, line]) => { const ring = unpack(line).map((p) => [...spot(p)] as Spot), xs = ring.map((p) => p[0]), zs = ring.map((p) => p[1]); return { id, ring, box: [Math.min(...xs), Math.min(...zs), Math.max(...xs), Math.max(...zs)] }; }));
   return list;
 }
-/** How high a terrace lies: over all of the map's ground there, so none of it shows through. */
+/** Whether a flight has something to climb: the ground along it rises, or it goes up to a terrace or a landing. */
+function climbs(f: Flight, ground: Ground, roads: Pick<Roads, "near" | "away">): boolean {
+  const old = climbing.get(f);
+  if (old?.ground === ground) return old.yes;
+  const { long, spot } = track(f.line), n = Math.max(2, Math.ceil(long / 0.5)), h = Array.from({ length: n + 1 }, (_, i) => ground(...spot((long * i) / n)));
+  for (const t of f.on ?? []) { const y = t && highOf(t, ground, roads).y; if (typeof y === "number") h.push(y - LIFT); }
+  for (const g of f.joins) { const y = g && levelOf(g, ground); if (typeof y === "number") h.push(y - LIFT); }
+  const yes = Math.max(...h) - Math.min(...h) >= Math.max(CLIMB, Math.min(LONG, long * PATH));
+  climbing.set(f, { ground, yes });
+  return yes;
+}
+/** Whether to draw a flight. A level one stays only where it links two that climb, and a landing beside one that climbs. */
+function drawnAt(f: Flight, ground: Ground, roads: Pick<Roads, "near" | "away">) {
+  if (!f.meets || climbs(f, ground, roads)) return true;
+  const ends = f.meets.map((l) => l.some((g) => climbs(g, ground, roads)));
+  return f.kind === "landing" ? ends[0] || ends[1] : ends[0] && ends[1];
+}
+/** How high a terrace lies, or nothing where it isn't raised. On flat ground it is only drawn if stairs climb to it. */
 export function terraceLevel(t: Terrace, ground: Ground, roads: Pick<Roads, "near" | "away">): number | null {
+  const { y, even } = highOf(t, ground, roads);
+  return even && t.flights && !t.flights.some((f) => climbs(f, ground, roads)) ? null : y;
+}
+/** How high a terrace lies: over all of the map's ground there, so none of it shows through. */
+function highOf(t: Terrace, ground: Ground, roads: Pick<Roads, "near" | "away">) {
   const old = levels.get(t);
-  if (old?.ground === ground) return old.y;
+  if (old?.ground === ground) return old;
   const h = t.ring.map((p) => ground(...p)), [x0, z0, x1, z1] = t.box;
   let all = 0, street = 0;
   for (let x = x0 + 0.5; x < x1; x += 1.5) for (let z = z0 + 0.5; z < z1; z += 1.5) if (within([x, z], t.ring)) { all++; h.push(ground(x, z)); for (const p of roads.near(x, z, 20)) if (roads.away(p, x, z) < p.width / 2) { street++; break; } }
-  const most = Math.max(...h), y = most - Math.min(...h) > STEEP || street > all * 0.1 ? null : LIFT + most;
-  levels.set(t, { ground, y });
-  return y;
+  // A meter to both sides of its edge, one of which is outside.
+  const around = t.ring.flatMap(([x, z], i) => { const [u, v] = t.ring[(i + 1) % t.ring.length], l = Math.hypot(u - x, v - z) || 1, ox = (v - z) / l, oz = (x - u) / l; return [ground((x + u) / 2 + ox, (z + v) / 2 + oz), ground((x + u) / 2 - ox, (z + v) / 2 - oz)]; });
+  const most = Math.max(...h), rise = most - Math.min(...h), high = { ground, y: rise > STEEP || street > all * 0.1 ? null : LIFT + most, even: rise < CLIMB && most - Math.min(...around) < CLIMB };
+  levels.set(t, high);
+  return high;
 }
 
 export function flightsOf(file: StairFile, spot: (at: [number, number]) => readonly [x: number, z: number]): Flight[] {
@@ -80,7 +106,7 @@ export function flightsOf(file: StairFile, spot: (at: [number, number]) => reado
     return Array.from({ length: n }, (_, i) => {
       const [a, b] = [(long * i) / n, (long * (i + 1)) / n], line = n < 2 ? whole : [on(a), ...bends(a, b).map((s) => on(s)), on(b)], xs = line.map((p) => p[0]), zs = line.map((p) => p[1]);
       const wides = list && [a, ...bends(a, b), b].map((s) => { let k = 1, from = 0; for (; k < whole.length - 1; k++) { const l = Math.hypot(whole[k][0] - whole[k - 1][0], whole[k][1] - whole[k - 1][1]); if (from + l >= s - 1e-6) break; from += l; } const l = Math.hypot(whole[k][0] - whole[k - 1][0], whole[k][1] - whole[k - 1][1]) || 1; return list[k - 1] + (list[k] - list[k - 1]) * Math.max(0, Math.min(1, (s - from) / l)); });
-      return { id, kind, line, wide: w, wides, open: [true, true], joins: [null, null], box: [Math.min(...xs) - pad, Math.min(...zs) - pad, Math.max(...xs) + pad, Math.max(...zs) + pad] };
+      return { id, kind, line, wide: w, wides, open: [true, true], joins: [null, null], meets: [[], []], box: [Math.min(...xs) - pad, Math.min(...zs) - pad, Math.max(...xs) + pad, Math.max(...zs) + pad] };
     });
   });
   // Ends are looked up by squares of 2 meters.
@@ -90,12 +116,13 @@ export function flightsOf(file: StairFile, spot: (at: [number, number]) => reado
   each((f, e, [x, z]) => {
     for (const k of new Set([key(x - 0.4, z - 0.4), key(x + 0.4, z - 0.4), key(x - 0.4, z + 0.4), key(x + 0.4, z + 0.4)])) for (const [g, , [gx, gz]] of ends.get(k) ?? []) {
       if (g === f || Math.hypot(gx - x, gz - z) > 0.4) continue;
-      f.open[e] = false;
+      f.open[e] = false; f.meets![e].push(g);
       if ((g.kind === "landing") !== (f.kind === "landing")) f.joins[e] ??= g;
     }
   });
   const terraces = terracesOf(file, spot);
-  if (terraces.length) for (const f of all) { const on = [f.line[0], f.line[f.line.length - 1]].map((p) => terraces.find((t) => within(p, t.ring) || edgeOf(p, t.ring).off < 1.2) ?? null); if (on[0] || on[1]) f.on = on as [Terrace | null, Terrace | null]; }
+  for (const t of terraces) t.flights = [];
+  if (terraces.length) for (const f of all) { const on = [f.line[0], f.line[f.line.length - 1]].map((p) => terraces.find((t) => within(p, t.ring) || edgeOf(p, t.ring).off < 1.2) ?? null); if (on[0] || on[1]) f.on = on as [Terrace | null, Terrace | null]; for (const t of new Set(on)) if (t) (t.flights ??= []).push(f); }
   for (const f of all) if (f.wides) {
     const [a, b, c, d] = f.box, close = ({ box }: { box: Box }) => box[0] < c && box[2] > a && box[1] < d && box[3] > b;
     f.around = { flights: all.filter((g) => g !== f && g.id !== f.id && close(g)), terraces: terraces.filter(close) };
@@ -199,6 +226,7 @@ const halfAt = (s: Stretch, d: number, long: number, side = 0) => (s.halves ? be
 
 /** Where a flight has room, how wide it is there, and its steps. */
 export function stretchesOf(f: Flight, ground: Ground, room: Room, roads: Pick<Roads, "near" | "away">): Stretch[] {
+  if (!drawnAt(f, ground, roads)) return [];
   if (f.wides) return grandOf(f, ground, room, roads);
   const along = f.kind === "landing" && !f.joins.some((g) => g && beside(g.line, roads)) ? null : beside(f.line, roads), line = along?.line ?? f.line, { long, spot } = track(line), out: Stretch[] = [];
   if (!(long > 0.4)) return out;
@@ -222,7 +250,7 @@ export function stretchesOf(f: Flight, ground: Ground, room: Room, roads: Pick<R
   if (along || !out.length || f.kind !== "steps") return out;
   for (const [i, at, back] of [[0, line[0], line[1]], [1, line[line.length - 1], line[line.length - 2]]] as const) {
     const on = f.open[i] && onward(at, back, room, roads);
-    if (on) out.push(...stretchesOf({ ...f, kind: "landing", line: on, open: [false, false], joins: [null, null] }, ground, room, roads));
+    if (on) out.push(...stretchesOf({ ...f, kind: "landing", line: on, open: [false, false], joins: [null, null], meets: undefined }, ground, room, roads));
   }
   return out;
 }

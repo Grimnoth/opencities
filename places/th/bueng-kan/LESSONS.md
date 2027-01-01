@@ -1,0 +1,8 @@
+# What we learned building Bueng Kan
+
+- **Shadows in free satellite pictures can place a bridge's towers.** No page says where the four towers of the Fifth Thai–Lao Friendship Bridge stand, and it opened after most open photos were taken. One Sentinel-2 picture with its 10 m pixels shows only a line. In 15 pictures from clear days between October and December 2026, moved by each day's sun and put on top of each other, four spots stay dark beside the road's own shadow. They are 150 m apart, which is the published span. The same shadows put the road about 20 m above the river and the tower tops about 37 m.
+- **OpenStreetMap called the bridge's line approximate,** because it came from newspaper articles. The satellite picture shows that it is right to within a few meters.
+- **The bridge is plain on purpose.** It is from 2025, and its towers are modeled on the khaen, a mouth organ of the region. The map has only straight legs and cables, without that ornament.
+- **A temple's spot can stand for its hall.** OpenStreetMap has a point for each temple and no halls. At both temples the point is on an outline that a computer found, so that outline is the hall here. At Wat Bupphapharat Samoson, one photo with saved coordinates confirms it: the gable's direction fits, and its angle gives a height of about 19 m.
+- **No date was found for the temples, the shrine or the market,** so all four are simple shapes.
+- **Uncertain:** the number of legs and cables of the bridge, everything above the outline of Wat Photharam and the market, and the whole pavilion of the Chao Mae Song Nang Shrine, which only marks the spot. The sources disagree about how many people live here, so the map gives no number.

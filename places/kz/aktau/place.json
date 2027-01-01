@@ -1,0 +1,170 @@
+{
+  "id": "kz/aktau",
+  "name": "Aktau",
+  "region": "Mangystau Region",
+  "country": "Kazakhstan",
+  "names": {
+    "zh": {
+      "name": "阿克套",
+      "region": "曼吉斯套州"
+    },
+    "es": {
+      "name": "Aktau",
+      "region": "Provincia de Mangystau"
+    },
+    "fr": {
+      "name": "Aktaou",
+      "region": "Oblys de Manguistaou"
+    },
+    "ja": {
+      "name": "アクタウ",
+      "region": "マンギスタウ州"
+    },
+    "de": {
+      "name": "Aktau",
+      "region": "Gebiet Mangghystau"
+    },
+    "pt": {
+      "name": "Aktau",
+      "region": "Mangghystau"
+    },
+    "it": {
+      "name": "Aktau",
+      "region": "Regione di Mangghystau"
+    },
+    "ko": {
+      "name": "악타우",
+      "region": "망기스타우주"
+    },
+    "hi": {
+      "name": "अक़तऊ",
+      "region": "मान्गीस्तऊ प्रांत"
+    },
+    "pl": {
+      "name": "Aktau",
+      "region": "Obwód mangystauski"
+    },
+    "ru": {
+      "name": "Актау",
+      "region": "Мангистауская область"
+    },
+    "he": {
+      "name": "אקטאו"
+    },
+    "fi": {
+      "name": "Aqtau",
+      "region": "Mañğıstaw’n alue"
+    },
+    "ar": {
+      "name": "أكتاو",
+      "region": "أوبليس مانكيستاو"
+    },
+    "id": {
+      "name": "Aqtau",
+      "region": "Provinsi Mangystau"
+    },
+    "tr": {
+      "name": "Aktav",
+      "region": "Mangistav Eyaleti"
+    },
+    "vi": {
+      "name": "Aktau",
+      "region": "Mangistau"
+    },
+    "th": {
+      "name": "อักเตา",
+      "region": "แคว้นมังเฆิสเตา"
+    }
+  },
+  "kind": "city",
+  "center": [
+    43.65,
+    51.165
+  ],
+  "reach": 5000,
+  "population": 273830,
+  "populationSource": "https://www.openstreetmap.org/relation/2512086",
+  "qualifies": "Aktau has about 273,830 people.",
+  "osm": "relation/2512086",
+  "wikidata": "Q198989",
+  "within": null,
+  "alone": {
+    "source": "https://www.openstreetmap.org/relation/2512086",
+    "checked": "2026-12-31"
+  },
+  "style": "aktau",
+  "maintainers": [
+    "dickinsonre"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 17781,
+    "drawn": 17781,
+    "recorded": 78,
+    "floors": 2883,
+    "guessed": 14820,
+    "sections": 59,
+    "bridges": 0,
+    "trees": 1780,
+    "mappedTrees": 0
+  },
+  "relief": 26,
+  "built": "2026-12-31",
+  "added": "2026-12-31",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "w415281546",
+      "name": "Melovoy Lighthouse"
+    },
+    {
+      "id": "w327534093",
+      "name": "Beket-Ata Mosque"
+    },
+    {
+      "id": "w336805492",
+      "name": "Zhanturin Theater"
+    },
+    {
+      "id": "w1292854962",
+      "name": "Aktau Philharmonic"
+    },
+    {
+      "id": "w1563005450",
+      "name": "Triumphal Arch"
+    }
+  ],
+  "view": {
+    "at": [
+      43.62945,
+      51.16475
+    ],
+    "facing": 300,
+    "distance": 230,
+    "rise": 0.28
+  },
+  "walk": {
+    "at": [
+      43.62895,
+      51.16385
+    ],
+    "facing": 60,
+    "rise": 0.15
+  },
+  "private": [
+    "n4426985589"
+  ]
+}

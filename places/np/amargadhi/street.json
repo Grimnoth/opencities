@@ -1,0 +1,82 @@
+{
+  "source": "OpenStreetMap contributors",
+  "license": "ODbL",
+  "read": "2026-12-31",
+  "timeZone": "Asia/Kathmandu",
+  "raised": {},
+  "buried": [],
+  "shops": [
+    {
+      "id": "n7859994731",
+      "name": "Bhakta Photo Studio",
+      "kind": "photo",
+      "at": [
+        29.29765,
+        80.58952
+      ]
+    },
+    {
+      "id": "n7860157805",
+      "name": "Nepal Bank Limited",
+      "kind": "bank",
+      "at": [
+        29.3031,
+        80.59203
+      ]
+    },
+    {
+      "id": "n7866826920",
+      "name": "Nishant Fast Food",
+      "kind": "fast_food",
+      "at": [
+        29.29695,
+        80.5907
+      ]
+    },
+    {
+      "id": "n7866826926",
+      "name": "Nagarjun Mobile Shop",
+      "kind": "mobile_phone",
+      "at": [
+        29.29712,
+        80.59049
+      ]
+    },
+    {
+      "id": "n7866826927",
+      "name": "Everest Solar energy Solution",
+      "kind": "electronics",
+      "at": [
+        29.29724,
+        80.59026
+      ]
+    },
+    {
+      "id": "w842555297",
+      "name": "Api Cafe",
+      "kind": "cafe",
+      "at": [
+        29.29837,
+        80.58809
+      ]
+    },
+    {
+      "id": "w842704635",
+      "name": "Rastriya Banijya Bank",
+      "kind": "bank",
+      "at": [
+        29.2987,
+        80.58903
+      ]
+    },
+    {
+      "id": "w843345016",
+      "name": "You like Sewing center",
+      "kind": "clothes",
+      "at": [
+        29.297,
+        80.59042
+      ]
+    }
+  ]
+}

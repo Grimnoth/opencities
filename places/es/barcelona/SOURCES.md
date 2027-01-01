@@ -341,3 +341,111 @@ with the same scale as `scene.json`. Checked 2026-12-29.
 - **The tile:** Antoni Gaudí designed it in 1904, and the city paved the street with a new edition in 1997, says [its maker, Escofet](https://www.escofet.com/en/blog/true-story-gaudis-panot). It is [25 cm wide](https://hardscapeproducts.co.uk/product/urban-paving-gaudi/).
 - **The pattern and the gray** are from photos on Wikimedia Commons: [Panot Gaudí, 2015](https://commons.wikimedia.org/wiki/File:Panot_Gaud%C3%AD.JPG) (CC BY-SA 4.0) and [Fale - Spain - Barcelona - 46](https://commons.wikimedia.org/wiki/File:Fale_-_Spain_-_Barcelona_-_46.jpg) (CC BY-SA 3.0). Nothing is copied from them. The shell, the starfish and the sea plant are drawn in a simpler form.
 - **Estimated:** that the tiles reach from curb to wall on every block, and the granite curbs.
+
+## Camp Nou
+
+Original simple model by miquelt9-bot, MIT, drawn by
+[barcelona.mjs](../../../site/scripts/art/barcelona.mjs). References checked
+2026-12-30. OpenStreetMap contributors, ODbL, provide the stadium outline and
+pitch in `barcelona.json`. FC Barcelona gives the 105 by 68 m playing area,
+the pre-works 49.67 m maximum height, and describes the finished stadium,
+roof included, at almost 105,000 capacity at <https://www.fcbarcelona.com/en/club/facilities>. Its Espai Barça
+page describes the new third tier, double VIP ring, large terraces and
+48,000 m² cable roof at
+<https://espaibarca.fcbarcelona.com/en/spaces/future-spotify-camp-nou>.
+Construction photographs checked for the three terrace slabs and recessed
+structure include Pere López Brosa's July 2025 view
+<https://commons.wikimedia.org/wiki/File:Obres_del_Camp_Nou_-_20250718_193920.jpg>
+(CC BY-SA 4.0) and a December 2025 view
+<https://commons.wikimedia.org/wiki/File:Photograph_of_construction_work_at_Camp_Nou_in_December_2025.jpg>
+(CC0). No photograph or rendering is included or traced. Because Spain's
+public-place exception names pictures rather than 3D models, the model stays
+simple massing with generic stadium parts: no crest, lettering, seat pattern
+or copied facade detail. Tier and terrace heights are estimates. No roof is
+shown: the cable roof was not yet installed in December 2026, so the model
+matches the stadium as it stood then. The roof can be added once it is in
+place.
+
+
+## Avinguda de la Reina Maria Cristina and the climb to the Palau Nacional
+
+Run `node site/scripts/art/maria-cristina.mjs` after rebuilding the Barcelona
+map, roads, road facts and trees. Checked 2026-12-29. The
+[survey](../../../site/scripts/art/maria-cristina.json) comes from this
+[OpenStreetMap extract](https://api.openstreetmap.org/api/0.6/map?bbox=2.1485,41.36825,2.155,41.376)
+by OpenStreetMap contributors, ODbL 1.0. Distances are in metres from the
+middle of the museum's main entrance. The second coordinate runs downhill
+towards the gap between the Venetian Towers. The hall outline uses the
+city's half-metre grid.
+
+* **The avenue.** The two walks r14721228 and r14721229 flank the existing
+  roads. Relations r9385560 through r9385565 give three groups of 11, 8 and
+  3 separate basins on each side. The extract also locates the benches and
+  flagpoles. [Didier Descouens’ view down the avenue](https://commons.wikimedia.org/wiki/File:%28Barcelona%29_Avinguda_de_la_Reina_Maria_Cristina_view_from_Pla%C3%A7a_de_Josep_Puig_i_Cadafalch.jpg) helped with
+  the paving, lamps and edging. The open map already supplies the hedges.
+  Ways w61885619 and w61885626 carry foot traffic across the junction at
+  Rius i Taulet next to w818085813 and w818085816. The bridge widths,
+  clearance, furniture and lamp spacing are estimates.
+* **Plaça de Carles Buïgas.** The [Font Màgica](https://ca.wikipedia.org/wiki/Font_M%C3%A0gica_de_Montju%C3%AFc)
+  by Carles Buïgas has circular upper pools 35 m and 12 m across, with
+  rises of 1.50 m and 1.85 m. The outer pool and lawn use w35816134
+  and w305835540. The plain basins show the fountain at rest.
+  The two raised pools have solid footprints just inside their rims so
+  walkers can pass around them without walking under the water.
+  [Jordi Domènech’s photograph](https://commons.wikimedia.org/wiki/File:La_font_de_Montju%C3%AFc_amb_Collserola_al_fons.jpg) helped locate the rings.
+  [The view from Rius i Taulet](https://commons.wikimedia.org/wiki/File:Barcelona_-_Avinguda_de_Rius_i_Taulet_-_View_SSE_towards_Pla%C3%A7a_de_Carles_Bu%C3%AFgas_%26_Font_Magica_de_Montju%C3%AFc_1922_by_Carles_Bu%C3%AFgas%2C_4_Ionic_Columns_%281928%2C_rebuilt_in_2011%29_by_Josep_Puig_i_Cadafalch_%26_Palau_Nacional_1929.jpg) shows the lower steps on either side
+  of the three channels w532827757, w560644410 and w560644411.
+* **Plaça de Josep Puig i Cadafalch.** [Les Quatre Columnes](https://ca.wikipedia.org/wiki/Les_Quatre_Columnes)
+  gives 20 m including the bases. Relation r1819559 locates all four.
+  [Didier Descouens’ photograph](https://commons.wikimedia.org/wiki/File:%28Barcelona%29_Quatre_Columnes_%28Four_Columns%29_by_Josep_Puig_i_Cadafalch.jpg) shows their spacing and color.
+  Simple shafts and slabs stand for Josep Puig i Cadafalch’s columns.
+  The two flights at each side of w126852908 have a landing between them.
+* **The climb.** Ways w126838622 and w126838623 give 15 steps to
+  Plaça de les Cascades (w61885588), and w61885591 gives 74 above it.
+  The two runs of thirteen pools (r9385566 and r9385567) flank the
+  [three rounded basins](https://commons.wikimedia.org/wiki/File:Barcelona_-_Montju%C3%AFc_-_Pla%C3%A7a_del_Marqu%C3%A8s_de_Foronda_-_View_SSE_towards_Les_Cascades_de_Montju%C3%AFc_%26_Palau_Nacional_1929.jpg). The upper stairs w61885612, w61885587
+  and w1559026060 turn twice around the planted banks. The walk reaches
+  w882862811 on the mirador and the two mapped lines of steps by the
+  entrance, w666599332 and w666599335. The paired halls and the stairs
+  are visible [from the lower square](https://commons.wikimedia.org/wiki/File:Barcelona_-_Pla%C3%A7a_de_Josep_Puig_i_Cadafalch_-_View_SE_towards_Palau_Nacional_1929_-_Palau_d%27Alfons_XIII_%281919%29_%26_Palau_de_Vict%C3%B2ria_Eug%C3%A8nia_%281923%29_-_Neo-Baroque_architecture.jpg).
+
+The three views from Rius i Taulet and the squares are by Txllxt TxllxT.
+The Commons views are CC BY-SA 4.0 except Jordi Domènech’s (CC BY-SA 3.0).
+No images are included. Terrace heights interpolate the city's existing
+IGN ground survey. The other step counts, risers, coping, water levels,
+materials, colors and planting heights are estimates. The builder's extra
+trees on the newly paved area are omitted. The mapped trees remain.
+
+### Exhibition halls on both sides of the avenue
+
+The [OpenStreetMap extract](https://api.openstreetmap.org/api/0.6/map?bbox=2.1485,41.36825,2.155,41.376)
+and the existing Barcelona scene give the outlines. The INSPIRE Buildings
+dataset of the Dirección General del Catastro, December 2026, through
+orbitaloop/barcelona-3d as credited above, has the building parts. Its
+INSPIRE license allows reuse and transformation, as those credits say, and
+place.json names the source. The parts help locate the changes in height at the
+Palau del Vestit and Hall 1. They also show that the restaurant building
+beside Hall 1 (w1106176151) has two levels. Its generated 24.5 m block
+becomes 8.7 m.
+
+[Fira’s venue guide](https://guestevents.firabarcelona.com/web/app/uploads/2022/02/fira-montjuic-2.pdf)
+shows the open Plaça de l’Univers, the exhibition halls and their roof
+profiles. Its Hall 1 sheet gives 13.90 m for the exhibition space, higher
+than the 11 m on the map. The hall gets a 14.15 m wall above average
+ground and shallow pitches to 16.9 m, keeping the roof above a rise in
+the terrain grid. At the Palau de la Metal·lúrgia, w1551280527 locates
+the octagonal roof and n3387999595 the main entrance.
+
+[Fira’s renovation plan](https://www.firabarcelona.com/en/montjuic-renovation/)
+says the new congress centre will stand within the existing Palau d’Alfons XIII.
+Its construction tag left the whole palace off the map. We restore
+w22886369 and draw the two stepped halls beside the fountain with their
+eaves at about the same elevation. The former conference centre and
+Hall 4 stay out, as do the future buildings.
+
+[Fira’s venue page](https://www.firabarcelona.com/en/montjuic/),
+[Canaan’s view of the avenue](https://commons.wikimedia.org/wiki/File:Av_M%C2%AA_Cristina_%2828-4-11%29.jpg)
+and [Txllxt TxllxT’s view of the fountain](https://commons.wikimedia.org/wiki/File:Barcelona_-_Pla%C3%A7a_de_Carles_Bu%C3%AFgas_-_Font_Magica_de_Montju%C3%AFc_-_View_SSE_towards_Palau_Nacional_1929_-_Palau_d%27Alfons_XIII_%281919%29%2C_4_Ionic_Columns_%281928%2C_rebuilt_2011%29%2C_Palau_de_Vict%C3%B2ria_Eug%C3%A8nia_%281923%29_by_Josep_Puig_i_Cadafalch.jpg)
+helped check the colors and silhouettes. Both Commons photos are CC BY-SA
+4.0. No imagery is included. The sections are simple, with estimated
+roof pitches, opening widths, heights and colors. Checked 2026-12-29.

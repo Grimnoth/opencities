@@ -1,0 +1,199 @@
+{
+  "id": "us/levittown",
+  "name": "Levittown",
+  "region": "Pennsylvania",
+  "country": "United States",
+  "names": {
+    "zh": {
+      "name": "Levittown",
+      "region": "宾夕法尼亚"
+    },
+    "es": {
+      "name": "Levittown",
+      "region": "Pensilvania"
+    },
+    "fr": {
+      "name": "Levittown",
+      "region": "Pennsylvanie"
+    },
+    "ja": {
+      "name": "Levittown",
+      "region": "ペンシルベニア州"
+    },
+    "de": {
+      "name": "Levittown",
+      "region": "Pennsylvania"
+    },
+    "pt": {
+      "name": "Levittown",
+      "region": "Pensilvânia"
+    },
+    "it": {
+      "name": "Levittown",
+      "region": "Pennsylvania"
+    },
+    "ko": {
+      "name": "Levittown",
+      "region": "펜실베이니아"
+    },
+    "hi": {
+      "name": "Levittown",
+      "region": "पेनसिल्वेनिया"
+    },
+    "pl": {
+      "name": "Levittown",
+      "region": "Pensylwania"
+    },
+    "ru": {
+      "name": "Levittown",
+      "region": "Пенсильвания"
+    },
+    "he": {
+      "name": "Levittown",
+      "region": "פנסילבניה"
+    },
+    "fi": {
+      "name": "Levittown",
+      "region": "Pennsylvania"
+    },
+    "ar": {
+      "name": "Levittown",
+      "region": "بنسيلفانيا"
+    },
+    "id": {
+      "name": "Levittown",
+      "region": "Pennsylvania"
+    },
+    "tr": {
+      "name": "Levittown",
+      "region": "Pensilvanya"
+    },
+    "vi": {
+      "name": "Levittown",
+      "region": "Pennsylvania"
+    },
+    "ne": {
+      "name": "Levittown",
+      "region": "Pennsylvania"
+    },
+    "th": {
+      "name": "Levittown",
+      "region": "Pennsylvania"
+    }
+  },
+  "kind": "city",
+  "center": [
+    40.1551,
+    -74.8288
+  ],
+  "reach": 3500,
+  "population": 52699,
+  "populationSource": "https://www.openstreetmap.org/node/158905438",
+  "qualifies": "Levittown has about 52,699 people.",
+  "osm": "node/158905438",
+  "wikidata": "Q1183907",
+  "within": null,
+  "alone": {
+    "source": "https://www.openstreetmap.org/node/158905438",
+    "checked": "2026-12-31"
+  },
+  "style": "newengland",
+  "maintainers": [
+    "dickinsonre"
+  ],
+  "photos": [
+    700,
+    1610,
+    3675
+  ],
+  "counts": {
+    "mapped": 5925,
+    "drawn": 14338,
+    "recorded": 8221,
+    "floors": 13,
+    "guessed": 6104,
+    "sections": 40,
+    "bridges": 68,
+    "trees": 44907,
+    "mappedTrees": 5,
+    "canopy": 48933,
+    "measured": 13954,
+    "notMeasured": 384
+  },
+  "relief": 39,
+  "built": "2026-12-31",
+  "added": "2026-12-31",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Overture Maps Foundation, from Microsoft Global ML Building Footprints",
+      "license": "ODbL-1.0",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Houses that OpenStreetMap doesn't have"
+    },
+    {
+      "name": "USDA NAIP through USGS",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+      "used": "Aerial photos, and where trees stand in parks"
+    },
+    {
+      "name": "US Geological Survey 3DEP",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "used": "Building heights, ground heights and trees from the 2015 laser scan"
+    }
+  ],
+  "measured": "2026-12-31",
+  "heights": "Measured by the 2015 laser scan where possible, otherwise from OpenStreetMap or estimated",
+  "landmarks": [
+    {
+      "id": "w556109714",
+      "name": "Church of Saint Michael the Archangel"
+    },
+    {
+      "id": "w592241649",
+      "name": "Walt Disney Elementary School"
+    },
+    {
+      "id": "w242200130",
+      "name": "Fallsington Friends Meeting"
+    },
+    {
+      "id": "w558910112",
+      "name": "First United Methodist Church"
+    },
+    {
+      "id": "w543827857",
+      "name": "St. Frances Cabrini Church"
+    }
+  ],
+  "view": {
+    "at": [
+      40.1537,
+      -74.8245
+    ],
+    "facing": 330,
+    "distance": 700,
+    "rise": 0.42
+  },
+  "walk": {
+    "at": [
+      40.1533,
+      -74.819
+    ],
+    "facing": 330,
+    "rise": 0.05
+  }
+}

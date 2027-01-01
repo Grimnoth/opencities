@@ -1,4 +1,4 @@
-{"source":"OpenStreetMap contributors","license":"ODbL","read":"2026-12-27","fill":["bin","bench"],"typed":218,"pillars":215,"paint":"red",
+{"source":"OpenStreetMap contributors","license":"ODbL","read":"2026-12-31","fill":["bin","bench"],"typed":218,"pillars":215,"paint":"red",
 "spots":{
 "hydrant":[
 ["n1663412981",48.457804,-123.322337],
@@ -3534,4 +3534,7 @@
 ["n9328064242",48.413573,-123.363142],
 ["n14519561759",48.437487,-123.307292],
 ["n14519570503",48.437557,-123.307513]
+],
+"wallace":[
+
 ]}}

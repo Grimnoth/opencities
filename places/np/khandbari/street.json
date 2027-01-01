@@ -1,0 +1,20 @@
+{"source":"OpenStreetMap contributors","license":"ODbL","read":"2026-12-31","timeZone":"Asia/Kathmandu","raised":{},"buried":[],"shops":[
+{"id":"n13444491101","name":"Citizens Bank","kind":"bank","at":[27.37938,87.20653]},
+{"id":"n13447345502","name":"Bijay Books and Stationery Shop","kind":"stationery","at":[27.37771,87.2087]},
+{"id":"n13447345601","name":"Sankhuwasabha Koseli Ghar","kind":"gift","at":[27.37764,87.20875]},
+{"id":"n14382694801","name":"Very basic","kind":"convenience","at":[27.38835,87.15103]},
+{"id":"n14382725401","name":"Basics","kind":"convenience","at":[27.38583,87.15344]},
+{"id":"n14382738301","name":"Basics","kind":"convenience","at":[27.38088,87.15958]},
+{"id":"n14382738401","name":"Good stock","kind":"convenience","at":[27.38089,87.16029]},
+{"id":"n14382745701","name":"Basic","kind":"restaurant","at":[27.37189,87.17369]},
+{"id":"n14382745702","name":"Drinks","kind":"convenience","at":[27.37002,87.17511]},
+{"id":"n14383021701","name":"Khandbari super market","kind":"supermarket","at":[27.37537,87.20739]},
+{"id":"n14383021702","name":"Khandbari Supermarket - great stocked","kind":"supermarket","at":[27.37752,87.20835]},
+{"id":"n14383021801","name":"Basics","kind":"convenience","at":[27.37665,87.20808]},
+{"id":"n14383539301","name":"Almost Home - Bakery & Cafe","kind":"cafe","at":[27.38051,87.20609]},
+{"id":"n14383539302","name":"Good stock","kind":"convenience","at":[27.37771,87.20713]},
+{"id":"n14383539501","name":"Well stocked","kind":"convenience","at":[27.38018,87.20593]},
+{"id":"n14383539801","name":"Aid Restaurant  & Bar","kind":"restaurant","at":[27.3776,87.20709]},
+{"id":"n14389679101","name":"Basics","kind":"convenience","at":[27.40413,87.19511]},
+{"id":"w749105911","name":"sandip shop","kind":"yes","at":[27.40419,87.19493],"address":"maruwa gau path","hours":"sunrise-sunset"}
+]}

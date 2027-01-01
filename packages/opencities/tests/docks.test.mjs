@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { project } from "../src/builder/geo.mjs";
+import { saltIn } from "../src/builder/records.mjs";
 import { buildScene, isDock } from "../src/builder/scene.mjs";
 
 const center = [53.43, -3], p = project(center);
@@ -17,4 +18,9 @@ test("a harbor dock is water, and a dry dock or a line isn't", () => {
 test("a dock reaches the map as water", () => {
   assert.equal(waterOf(dock({})).length, 1);
   assert.equal(waterOf(dock({ dock: "drydock" })).length, 0);
+});
+
+test("the ponds of a salt works are water, where a city asks for them", () => {
+  assert.equal(waterOf({ type: "way", id: 2, tags: { landuse: "salt_pond" }, geometry: ring }).length, 1);
+  assert.ok(saltIn([38.027, 12.548]) && !saltIn(center));
 });

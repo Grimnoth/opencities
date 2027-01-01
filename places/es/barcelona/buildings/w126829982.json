@@ -1,0 +1,16 @@
+{
+  "id": "w126829982",
+  "name": "Pavelló Z6",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://api.openstreetmap.org/api/0.6/map?bbox=2.1485,41.36825,2.155,41.376",
+    "https://www.firabarcelona.com/en/montjuic/",
+    "https://guestevents.firabarcelona.com/web/app/uploads/2022/02/fira-montjuic-2.pdf"
+  ],
+  "notes": "OpenStreetMap gives one storey, metal cladding and an overall height of 11 m. The pitched profile is visible in Fira’s venue overview. Roof pitch, glazing and colors are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3716434,2.1535409],[41.3719757,2.1533134],[41.3716703,2.1525232],[41.3713379,2.1527507]],"top":11,"roof":"gable","roofHeight":4.2,"wall":"#a3acaf","windows":"none","roofColor":"#bdc4c4"},
+    {"outline":[[41.3716241,2.1525508],[41.3713845,2.1527154],[41.3713882,2.152725],[41.3716278,2.1525604]],"top":5.3,"wall":"#798486","windows":"glass","roofColor":"#798486"}
+  ]
+}

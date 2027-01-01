@@ -425,7 +425,7 @@
 "w140213103":{"name":"豊島ビル","height":23.3,"use":"commercial"},
 "w140213202":{"name":"小原ビル","height":16.1},
 "w140213204":{"name":"山下ビル","height":25.3,"use":"apartments"},
-"w140213211":{"name":"Muto House","height":10.5},
+"w140213211":{"height":10.5},
 "w140213250":{"name":"青柳屋ビル","height":21.8,"use":"office"},
 "w140213259":{"name":"井原ビル","height":17.4},
 "w140213268":{"name":"グローバル幟町","height":27.5},

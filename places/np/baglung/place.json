@@ -1,0 +1,95 @@
+{
+  "id": "np/baglung",
+  "name": "Baglung",
+  "region": "Gandaki Province",
+  "country": "Nepal",
+  "names": {
+    "ja": {
+      "name": "バグルン",
+      "region": "ガンダキ州"
+    },
+    "hi": {
+      "name": "बागलुङ",
+      "region": "गण्डकी प्रदेश"
+    },
+    "ne": {
+      "name": "बागलुङ",
+      "region": "गण्डकी प्रदेश"
+    }
+  },
+  "kind": "city",
+  "center": [
+    28.26511,
+    83.60299
+  ],
+  "reach": 3100,
+  "population": 29360,
+  "populationSource": "https://www.openstreetmap.org/node/1043713484",
+  "qualifies": "Baglung has about 29,360 people.",
+  "osm": "node/1043713484",
+  "wikidata": "Q1659597",
+  "style": "city",
+  "maintainers": [
+    "meravi"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 12591,
+    "drawn": 12591,
+    "recorded": 1,
+    "floors": 0,
+    "guessed": 12590,
+    "sections": 8,
+    "bridges": 2,
+    "trees": 44422,
+    "mappedTrees": 4
+  },
+  "relief": 1163,
+  "built": "2026-12-31",
+  "added": "2026-12-31",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "view": {
+    "at": [
+      28.26511,
+      83.60299
+    ],
+    "facing": 35,
+    "distance": 600,
+    "rise": 0.35
+  },
+  "landmarks": [
+    {
+      "id": "w346519763",
+      "name": "Gauridham Shiva Mandir"
+    },
+    {
+      "id": "w345649296",
+      "name": "Bal Mandir"
+    },
+    {
+      "id": "w936545051",
+      "name": "Deer Park"
+    },
+    {
+      "id": "w345830891",
+      "name": "DMC"
+    },
+    {
+      "id": "w936545047",
+      "name": "Bhajan Mandali"
+    }
+  ]
+}

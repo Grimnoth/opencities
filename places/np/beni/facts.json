@@ -1,0 +1,36 @@
+{
+  "w237764264": {
+    "name": "Myagdi cinema hall",
+    "use": "cinema"
+  },
+  "w237764283": {
+    "name": "Ruchee Cinema hall",
+    "use": "cinema"
+  },
+  "w348158621": {
+    "name": "Sherchan Guest House",
+    "use": "hotel"
+  },
+  "w348734225": {
+    "name": "DHAULAGIRI HOTEL & LODGE,BASKHARKA",
+    "height": 10,
+    "use": "hotel"
+  },
+  "w348782245": {
+    "name": "GC'S FAST & FRESH RESTAURANT"
+  },
+  "w348790364": {
+    "name": "Banskharka community dining hall"
+  },
+  "w370234140": {
+    "name": "Gram Prakash Higher Secondary School",
+    "use": "school"
+  },
+  "w820237797": {
+    "name": "water system at waribeni ground"
+  },
+  "w829945731": {
+    "name": "Office of Ward no 5 Jaljala Municipality",
+    "use": "government"
+  }
+}

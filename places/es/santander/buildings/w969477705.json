@@ -1,0 +1,13 @@
+{
+  "id": "w969477705",
+  "name": "Cabo Mayor Lighthouse",
+  "by": "minijbs07",
+  "facts": {
+    "height": {
+      "value": 30,
+      "source": "https://es.wikipedia.org/wiki/Faro_de_Cabo_Mayor",
+      "checked": "2026-12-28"
+    }
+  },
+  "notes": "Tower height above ground (30 m; focal plane 91 m above sea level). OpenStreetMap only had 1 floor (4 m)."
+}

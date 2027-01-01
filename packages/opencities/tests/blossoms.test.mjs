@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 import { checkBlossoms } from "../src/check.mjs";
 import { shapeOf } from "../src/builder/plants.mjs";
-import { dayOf, grovesOf, inSeason, middleOf, momentsOf, noticed, thickest } from "../src/engine/season.ts";
+import { dayOf, grovesOf, inSeason, middleOf, momentsOf, NONE, noticed, thickest } from "../src/engine/season.ts";
 import { CHERRY, KANZAN, RED, ROUND } from "../src/engine/tree-shapes.mjs";
 
 const spring = { from: "03-22", to: "04-14" }, winter = { from: "11-20", to: "01-24" };
@@ -15,6 +15,10 @@ test("a season lasts from its first day through its last one, also over New Year
   assert.equal(dayOf(new Date(2027, 2, 5)), "03-05");
 });
 
+test("with no time of the year picked nothing seasonal is out, also in a season over New Year", () => {
+  assert.deepEqual([spring, winter, { from: "01-01", to: "12-31" }].map((s) => inSeason(s, NONE)), [false, false, false]);
+});
+
 test("picking a season goes to a day in the middle of it", () => {
   assert.equal(middleOf(spring), "04-02");
   for (const s of [spring, winter, { from: "02-01", to: "04-30" }, { from: "12-31", to: "01-01" }, { from: "05-05", to: "05-05" }]) assert.ok(inSeason(s, middleOf(s)), middleOf(s));
@@ -23,7 +27,7 @@ test("picking a season goes to a day in the middle of it", () => {
 test("a place lists what is on now first, and then what comes next", () => {
   const place = { blossoms: spring, merry: winter }, order = (day) => momentsOf(place, day).map((m) => m.kind).join();
   assert.deepEqual(["12-26", "02-01", "04-01", "06-01"].map(order), ["christmas,cherry", "cherry,christmas", "cherry,christmas", "christmas,cherry"]);
-  assert.deepEqual(momentsOf({ blossoms: { ...spring, tree: "jacaranda" } }).map((m) => m.kind), ["jacaranda"]);
+  for (const tree of ["jacaranda", "ipe"]) assert.deepEqual(momentsOf({ blossoms: { ...spring, tree } }).map((m) => m.kind), [tree]);
   assert.deepEqual(momentsOf({}), []);
 });
 

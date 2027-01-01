@@ -1,0 +1,114 @@
+{
+  "id": "np/gamgadhi",
+  "name": "Gamgadhi",
+  "region": "Karnali Province",
+  "country": "Nepal",
+  "kind": "city",
+  "center": [
+    29.548,
+    82.1544
+  ],
+  "reach": 4600,
+  "population": 24527,
+  "populationSource": "https://www.citypopulation.de/en/nepal/mun/admin/mugu/6501__chhayanath_rara/",
+  "qualifies": "Gamgadhi is in Chhayanath Rara Municipality, which has about 24,527 people.",
+  "osm": "relation/10480148",
+  "wikidata": "Q55887536",
+  "style": "city",
+  "maintainers": [
+    "meravi"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 3954,
+    "drawn": 3954,
+    "recorded": 0,
+    "floors": 1,
+    "guessed": 3953,
+    "sections": 5,
+    "bridges": 0,
+    "trees": 44741,
+    "mappedTrees": 0
+  },
+  "relief": 1523,
+  "built": "2026-12-31",
+  "added": "2026-12-31",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "private": [
+    "w392198948",
+    "w392198949",
+    "w392198950",
+    "w392198951",
+    "w392198952",
+    "w392198953",
+    "w392198954",
+    "w392198955",
+    "w392198956",
+    "w392198957",
+    "w392198958",
+    "w392198959",
+    "w392198960",
+    "w392198961",
+    "w392198962",
+    "w392198963",
+    "w392198964",
+    "w392198965",
+    "w392198966",
+    "w392198967",
+    "w392198968",
+    "w392198969",
+    "w392198970",
+    "w392198971",
+    "w392198972",
+    "w392198973",
+    "w392198974",
+    "w392198975",
+    "w392198985",
+    "w392236858",
+    "w1274091513"
+  ],
+  "view": {
+    "at": [
+      29.548,
+      82.1544
+    ],
+    "facing": 35,
+    "distance": 600,
+    "rise": 0.35
+  },
+  "landmarks": [
+    {
+      "id": "w392199121",
+      "name": "Chhayanath mahdev mandir"
+    },
+    {
+      "id": "w392235379",
+      "name": "Jumli Temple"
+    },
+    {
+      "id": "w769265816",
+      "name": "Chhayanath Rara Municipal Office"
+    },
+    {
+      "id": "w392236854",
+      "name": "Rara Campus"
+    },
+    {
+      "id": "w771218574",
+      "name": "District Coordination Office,Mugu"
+    }
+  ]
+}

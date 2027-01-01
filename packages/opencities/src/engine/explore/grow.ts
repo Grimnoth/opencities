@@ -2,7 +2,7 @@
 // Copyright (c) 2026 dannomayernotabot, MIT (see DATA-LICENSE.md).
 import * as THREE from "three";
 import { cherryBoughs, crownOf, frondAt, trunkOf } from "../detail.ts";
-import { BANYAN, BOTTLEBRUSH, CHERRY, COLUMN, CONE, EVERGREEN, JACARANDA, KANZAN, LAYERED, LIVEOAK, OLIVE, OPEN, OVAL, PALM, PARASOL, RED, ROUND, SLENDER, SPREADING, STRAWBERRY, UMBRELLA, WEEPING } from "../tree-shapes.mjs";
+import { BANYAN, BOTTLEBRUSH, CHERRY, COLUMN, CONE, EVERGREEN, formOf, JACARANDA, KANZAN, LAYERED, LIVEOAK, OLIVE, OPEN, OVAL, PALM, PARASOL, RED, ROUND, SLENDER, SPREADING, STRAWBERRY, UMBRELLA, WEEPING } from "../tree-shapes.mjs";
 
 const CARD = { oval: 0, lobed: 2, big: 4, glossy: 5, fig: 6, pod: 8, fir: 10, skirt: 12, cedar: 13, hemlock: 14, feather: 15 };
 const V = THREE.Vector3, TAU = Math.PI * 2, TURN = 2.39996;
@@ -429,8 +429,8 @@ function* foliage(b: Body, r: ReturnType<typeof dice>, tips: Bunch[], shape: num
 }
 
 /** Grow in small steps. The frame that finishes a tree can hand it straight to the instancer. */
-export function* grow(shape: number, variant = 0, level: Level = 0) {
-  const b = new Body(shape, level), r = dice(shape * 101 + 29 + variant * 73);
+export function* grow(kind: number, variant = 0, level: Level = 0) {
+  const shape = formOf(kind), b = new Body(shape, level), r = dice(shape * 101 + 29 + variant * 73);
   if (shape === PALM) yield* palm(b, r);
   else if (shape === CONE || shape === COLUMN) yield* conifer(b, r, shape === COLUMN);
   else {
@@ -454,7 +454,8 @@ export function* grow(shape: number, variant = 0, level: Level = 0) {
 
 /** Two halves of level 1 and the whole of level 2, in one draw. Each instance selects one
  * page. Pad the shorter pages with degenerate triangles; charge the padding to the budget. */
-export function* middle(shape: number) {
+export function* middle(kind: number) {
+  const shape = formOf(kind);
   const half = yield* grow(shape, 0, 1), few = yield* grow(shape, 0, 2);
   const count = Math.max(half.index!.count / 2, few.index!.count);
   const g = new THREE.InstancedBufferGeometry();

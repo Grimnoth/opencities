@@ -6,6 +6,7 @@
 export const EVERYWHERE = ["fr/paris", "gb/london"];
 /** At most this many places are timed, because a test of each takes minutes on a real computer. */
 export const MOST_TIMED = 4;
+export const place = (s) => typeof s === "string" && /^[a-z]{2}\/[a-z0-9-]{1,60}$/.test(s);
 const ENGINE = "packages/opencities/src/engine/";
 const WALK = { walk: true }, NIGHT = { night: true };
 /**
@@ -23,6 +24,7 @@ export const SEEN = [
   [/^(pit)\./, ["fr/rouen"]],
   [/^(interior|room)\./, ["it/rome"]],
   [/^(fence|fence-kinds)\.|^explore\/fences\./, ["gb/edinburgh"], WALK],
+  [/^explore\/power\./, ["ca/calgary"], WALK],
   [/^stair-kinds\.|^explore\/stairs\./, ["it/rome"], WALK],
   [/^garden-kinds\.|^explore\/(garden|meadow)\./, ["us/chicago", "gb/london"], WALK],
   [/^explore\/(furniture|furniture-shapes|street-furniture)\./, ["de/berlin"], WALK],

@@ -1,0 +1,10 @@
+{"sources":["https://www.openstreetmap.org/copyright","https://davidmegginson.github.io/ourairports-data/runways.csv"],"read":"2026-12-31",
+"runways":[
+{"airport":"VTUJ","record":239188,"ends":[[14.86135,103.4973896],[14.8751658,103.4992732]],"width":35.05,"labels":["01","19"],"offsets":[0,0],"ways":["w86056680"],"pavedBeyond":[104.64,1.19]}
+],
+"taxiways":[
+{"id":"w474060970","points":[[14.8714256,103.4987632],[14.8715607,103.4976547]]}
+],
+"aprons":[
+{"id":"w302129061","points":[[14.8703316,103.4969205],[14.8724914,103.4972263],[14.8724186,103.4977762],[14.8702588,103.4974704]]}
+]}

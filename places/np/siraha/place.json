@@ -1,0 +1,154 @@
+{
+  "id": "np/siraha",
+  "name": "Siraha",
+  "region": "Madhesh Province",
+  "country": "Nepal",
+  "names": {
+    "hi": {
+      "name": "सिराहा नगरपालिका",
+      "region": "मधेश प्रदेश"
+    },
+    "ne": {
+      "name": "सिराहा नगरपालिका",
+      "region": "मधेश प्रदेश"
+    }
+  },
+  "kind": "city",
+  "center": [
+    26.656,
+    86.2095
+  ],
+  "reach": 6000,
+  "elevation": 79,
+  "population": 95410,
+  "populationSource": "https://www.citypopulation.de/en/nepal/mun/admin/16__siraha/",
+  "qualifies": "Siraha has about 95,410 people.",
+  "osm": "relation/10424759",
+  "wikidata": "Q1930452",
+  "style": "city",
+  "maintainers": [
+    "meravi"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 41253,
+    "drawn": 26000,
+    "recorded": 0,
+    "floors": 0,
+    "guessed": 26000,
+    "sections": 7,
+    "bridges": 2,
+    "trees": 43893,
+    "mappedTrees": 34,
+    "joined": 15253,
+    "blocks": 4996
+  },
+  "relief": 20,
+  "built": "2026-12-31",
+  "added": "2026-12-31",
+  "private": [
+    "w1052658469"
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "World Bank Climate Change Knowledge Portal, ERA5 0.25 degree (contains modified Copernicus Climate Change Service information)",
+      "license": "CC BY 4.0",
+      "url": "https://datacatalog.worldbank.org/search/dataset/0065626/climate-change-knowledge-portal-observed-climate-data-era5-0-25-degree",
+      "used": "Average rain and warmth, for how wild grass looks"
+    }
+  ],
+  "view": {
+    "at": [
+      26.6566,
+      86.2088
+    ],
+    "facing": 35,
+    "distance": 600,
+    "rise": 0.35
+  },
+  "landmarks": [
+    {
+      "id": "n6368264286",
+      "name": "RamJanki Temple",
+      "shape": [
+        {
+          "ends": [
+            [
+              26.65665,
+              86.20849
+            ],
+            [
+              26.65679,
+              86.20849
+            ]
+          ],
+          "width": 20,
+          "low": 0,
+          "high": 12
+        }
+      ]
+    },
+    {
+      "id": "w916711487",
+      "name": "Siraha Municipality"
+    },
+    {
+      "id": "n11969310355",
+      "name": "Siraha District Hospital",
+      "shape": [
+        {
+          "ends": [
+            [
+              26.65832,
+              86.21035
+            ],
+            [
+              26.65846,
+              86.21035
+            ]
+          ],
+          "width": 20,
+          "low": 0,
+          "high": 12
+        }
+      ]
+    },
+    {
+      "id": "n6368264585",
+      "name": "Hanuman Temple Mahisotha",
+      "shape": [
+        {
+          "ends": [
+            [
+              26.66102,
+              86.20904
+            ],
+            [
+              26.66116,
+              86.20904
+            ]
+          ],
+          "width": 20,
+          "low": 0,
+          "high": 10
+        }
+      ]
+    },
+    {
+      "id": "w987311574",
+      "name": "Jame Masjid"
+    }
+  ]
+}

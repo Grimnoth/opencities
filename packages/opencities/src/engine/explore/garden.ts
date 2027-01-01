@@ -6,7 +6,7 @@ import type { Solid } from "../pick.ts";
 import type { Post } from "./things.ts";
 import { nearby } from "./nearby.ts";
 
-type Kind = "hedge" | "block" | "bed" | "shrub" | "meadow" | "prairie" | "wild";
+type Kind = "hedge" | "block" | "bed" | "shrub" | "meadow" | "prairie" | "wild" | "tropic";
 /** `gardens.json`, which the builder writes. A height or width of 0 isn't on the map. */
 export type GardenFile = { /** Millimeters in an average year, for the color of wild grass. */ rain?: number; plants: [id: string, kind: Kind, line: number[], high?: number, wide?: number][] };
 /** East and south, in meters. */
@@ -393,7 +393,7 @@ async function spraysOf(small: boolean) {
 }
 
 /** Shadows on the ground. Only the first one on a spot is drawn, so two never add up to a darker one. */
-export const shadeOf = (uniforms: Record<string, THREE.IUniform>) => new THREE.ShaderMaterial({ vertexShader: castVertex, fragmentShader: castFragment, side: THREE.DoubleSide, transparent: true, depthWrite: false, stencilWrite: true, stencilRef: 1, stencilFunc: THREE.NotEqualStencilFunc, stencilZPass: THREE.ReplaceStencilOp, uniforms });
+export const shadeOf = (uniforms: Record<string, THREE.IUniform>) => new THREE.ShaderMaterial({ vertexShader: castVertex, fragmentShader: castFragment, side: THREE.DoubleSide, transparent: true, depthWrite: false, stencilWrite: true, stencilRef: 1, stencilFuncMask: 1, stencilFunc: THREE.NotEqualStencilFunc, stencilZPass: THREE.ReplaceStencilOp, uniforms });
 
 /** The hedges, shrubs and flower beds near a person. `solid` hears what people can bump into. */
 export function gardenOf(scene: THREE.Scene, roads: Roads, world: World, uniforms: Record<string, THREE.IUniform>, file: GardenFile, spot: (at: [number, number]) => readonly [x: number, z: number], small: boolean, solid: (list: Post[]) => void, more: Plant[] = []) {

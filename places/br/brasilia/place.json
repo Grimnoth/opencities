@@ -167,5 +167,9 @@
       "url": "https://github.com/william-wei-zhu/opencities",
       "used": "Shape of Juscelino Kubitschek Bridge"
     }
+  ],
+  "blossoms": {"tree": "ipe", "from": "07-15", "to": "09-20", "source": "https://jornaldebrasilia.com.br/brasilia/ipes-amarelos-tomam-conta-do-df-e-anunciam-a-chegada-da-seca/", "checked": "2026-12-30"},
+  "famousTrees": [
+    {"species": "Handroanthus serratifolius", "streets": ["Eixo Rodoviário Norte", "Eixo Rodoviário Sul", "L2 Norte"], "rows": true, "apart": 18, "tall": 8, "share": 0.5, "source": "https://jornaldebrasilia.com.br/brasilia/ipes-amarelos-tomam-conta-do-df-e-anunciam-a-chegada-da-seca/", "checked": "2026-12-30"}
   ]
 }

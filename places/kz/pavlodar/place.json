@@ -1,0 +1,191 @@
+{
+  "id": "kz/pavlodar",
+  "name": "Pavlodar",
+  "region": "Pavlodar Region",
+  "country": "Kazakhstan",
+  "names": {
+    "zh": {
+      "name": "巴夫洛达",
+      "region": "巴甫洛达尔州"
+    },
+    "es": {
+      "name": "Pavlodar",
+      "region": "Provincia de Pavlodar"
+    },
+    "fr": {
+      "name": "Pavlodar",
+      "region": "Oblys de Pavlodar"
+    },
+    "ja": {
+      "name": "パヴロダル",
+      "region": "パブロダール州"
+    },
+    "de": {
+      "name": "Pawlodar",
+      "region": "Gebiet Pawlodar"
+    },
+    "pt": {
+      "name": "Pavlodar",
+      "region": "Pavlodar"
+    },
+    "it": {
+      "name": "Pavlodar",
+      "region": "Regione di Pavlodar"
+    },
+    "ko": {
+      "name": "파블로다르",
+      "region": "파블로다르주"
+    },
+    "hi": {
+      "name": "पाव्लोदार",
+      "region": "पाव्लोदार प्रांत"
+    },
+    "pl": {
+      "name": "Pawłodar",
+      "region": "Obwód pawłodarski"
+    },
+    "ru": {
+      "name": "Павлодар",
+      "region": "Павлодарская область"
+    },
+    "he": {
+      "name": "פבלודר"
+    },
+    "fi": {
+      "name": "Pavlodar",
+      "region": "Pavlodarin alue"
+    },
+    "ar": {
+      "name": "بافلودار",
+      "region": "أوبليس بافلودار"
+    },
+    "id": {
+      "name": "Pavlodar",
+      "region": "Provinsi Pavlodar"
+    },
+    "tr": {
+      "name": "Pavlodar",
+      "region": "Pavlodar Eyaleti"
+    },
+    "vi": {
+      "name": "Pavlodar",
+      "region": "Pavlodar"
+    },
+    "th": {
+      "name": "ปัฟโลดาร์"
+    }
+  },
+  "kind": "city",
+  "center": [
+    52.286,
+    76.953
+  ],
+  "reach": 5000,
+  "population": 367825,
+  "populationSource": "https://www.openstreetmap.org/way/170089891",
+  "qualifies": "Pavlodar has about 367,825 people.",
+  "osm": "way/170089891",
+  "wikidata": "Q486282",
+  "within": null,
+  "alone": {
+    "source": "https://www.openstreetmap.org/way/170089891",
+    "checked": "2027-01-01"
+  },
+  "style": "pavlodar",
+  "maintainers": [
+    "dickinsonre"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 21799,
+    "drawn": 21799,
+    "recorded": 106,
+    "floors": 15168,
+    "guessed": 6525,
+    "sections": 230,
+    "bridges": 24,
+    "trees": 37563,
+    "mappedTrees": 607
+  },
+  "relief": 49,
+  "built": "2027-01-01",
+  "added": "2027-01-01",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "w230503203",
+      "name": "Mashkhur Jusup Mosque",
+      "wikidata": "Q1907069",
+      "names": {
+        "fr": "Mosquée Mashkur Jusup",
+        "ja": "マシュフル・ジュスパ・モスク",
+        "de": "Mäschhür-Schüssip-Moschee",
+        "ru": "Мечеть имени Машхура Жусупа",
+        "ar": "مسجد مشهور جوسوب"
+      }
+    },
+    {
+      "id": "w44639683",
+      "name": "Annunciation Cathedral",
+      "wikidata": "Q1078094",
+      "names": {
+        "fr": "Cathédrale de l'Annonciation",
+        "de": "Mariä-Verkündigungs-Kathedrale",
+        "it": "Cattedrale dell'Annunciazione",
+        "pl": "Sobór Zwiastowania w Pawłodarze",
+        "ru": "Благовещенский собор"
+      }
+    },
+    {
+      "id": "w397420806",
+      "name": "Aimautov Musical Drama Theater",
+      "wikidata": "Q114857171",
+      "names": {
+        "ru": "Казахский драматический театр имени Аймаутова"
+      }
+    },
+    {
+      "id": "w58102563",
+      "name": "Pavlodar Railway Station"
+    },
+    {
+      "id": "w230503204",
+      "name": "Potanin Regional Museum"
+    }
+  ],
+  "view": {
+    "at": [
+      52.28743,
+      76.96329
+    ],
+    "facing": 215,
+    "distance": 330,
+    "rise": 0.24
+  },
+  "walk": {
+    "at": [
+      52.28705,
+      76.96345
+    ],
+    "facing": 230,
+    "rise": 0.08
+  },
+  "private": [
+    "n13234901223",
+    "n5067258603",
+    "n5225420369"
+  ]
+}

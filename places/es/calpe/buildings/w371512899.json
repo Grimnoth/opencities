@@ -1,0 +1,29 @@
+{
+ "id": "w371512899",
+ "name": "La Muralla Roja",
+ "by": "journeysbyjoke",
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/371512899",
+  "https://www.ign.es/wms-inspire/pnoa-ma",
+  "https://en.wikipedia.org/wiki/La_Muralla_Roja",
+  "https://www.archdaily.com/332438/ad-classics-la-muralla-roja-ricardo-bofill"
+ ],
+ "notes": "Simple blocks, on purpose, because the architect's rights may still apply. Wings, courtyards and the pool lie where Spain's official aerial photo shows them. Heights are estimated from the shadows on it and the floors on OpenStreetMap, to about 2 m. The colors follow written descriptions: reds outside, pink and blue courtyards. Which wall has which shade, and the roof towers, are estimates. The stairs, terrace walls and real windows are left out.",
+ "sections": [
+  {"outline":[[38.6394426,0.0408037],[38.6394155,0.0408864],[38.639384,0.0408696],[38.6393688,0.0409162],[38.6394251,0.0409464],[38.6394542,0.0408573],[38.6394675,0.0408644],[38.6394807,0.0408241]],"top":16.64,"wall":"#bd5748","windows":"separate","roof":"flat","roofColor":"#cbc3b8"},
+  {"outline":[[38.6394532,0.0408156],[38.6394442,0.0408432],[38.6394658,0.0408548],[38.6394748,0.0408272]],"base":15.54,"top":18.34,"wall":"#a4463a","windows":"none","roof":"flat","roofColor":"#a4463a"},
+  {"outline":[[38.639442,0.0409006],[38.6394268,0.0409473],[38.6394765,0.0409739],[38.6394918,0.0409273]],"top":15.24,"wall":"#c96856","windows":"separate","roof":"flat","roofColor":"#cbc3b8"},
+  {"outline":[[38.6394552,0.0408603],[38.6394427,0.0408985],[38.6394924,0.0409251],[38.6395049,0.0408869]],"top":9.24,"wall":"#a4463a","windows":"separate","roof":"flat","roofColor":"#cbc3b8"},
+  {"outline":[[38.6393018,0.0408829],[38.6392865,0.0409295],[38.6393246,0.04095],[38.6393108,0.0409924],[38.6393472,0.0410119],[38.6393611,0.0409695],[38.6393943,0.0409872],[38.6394095,0.0409406]],"top":16.04,"wall":"#c96856","windows":"separate","roof":"flat","roofColor":"#cbc3b8"},
+  {"outline":[[38.6393412,0.0409202],[38.6393308,0.040952],[38.6393557,0.0409653],[38.6393661,0.0409335]],"base":14.94,"top":17.94,"wall":"#bd5748","windows":"none","roof":"flat","roofColor":"#bd5748"},
+  {"outline":[[38.639333,0.0409719],[38.6393247,0.0409974],[38.6393446,0.041008],[38.6393529,0.0409826]],"base":14.94,"top":17.34,"wall":"#a4463a","windows":"none","roof":"flat","roofColor":"#a4463a"},
+  {"outline":[[38.639357,0.0408152],[38.6393306,0.0408958],[38.6393671,0.0409154],[38.6393935,0.0408347]],"top":1.34,"wall":"#8f3d37","windows":"none","roof":"flat","roofColor":"#8f3d37"},
+  {"outline":[[38.6392741,0.0408007],[38.6392561,0.0408559],[38.6393306,0.0408958],[38.6393487,0.0408407]],"top":0.54,"wall":"#8f3d37","windows":"none","roof":"flat","roofColor":"#8f3d37"},
+  {"outline":[[38.6392561,0.0408559],[38.6392554,0.040858],[38.6393399,0.0409033],[38.6393406,0.0409012]],"base":0.54,"top":14.54,"wall":"#d98d86","windows":"separate","roof":"flat","roofColor":"#d98d86"},
+  {"outline":[[38.6392215,0.0408424],[38.6392077,0.0408848],[38.6392856,0.0409265],[38.6392994,0.0408841]],"top":10.64,"wall":"#bd5748","windows":"separate","roof":"flat","roofColor":"#cbc3b8"},
+  {"outline":[[38.6392728,0.0408823],[38.6392644,0.0409077],[38.6392843,0.0409184],[38.6392926,0.0408929]],"base":9.54,"top":12.34,"wall":"#a4463a","windows":"none","roof":"flat","roofColor":"#a4463a"},
+  {"outline":[[38.6392446,0.0408074],[38.6392322,0.0408456],[38.6392554,0.040858],[38.6392678,0.0408198]],"top":10.04,"wall":"#d98d86","windows":"separate","roof":"flat","roofColor":"#cbc3b8"},
+  {"outline":[[38.6392595,0.040768],[38.639247,0.0408062],[38.6392934,0.040831],[38.6393059,0.0407928]],"top":13.04,"wall":"#bd5748","windows":"separate","roof":"flat","roofColor":"#cbc3b8"},
+  {"outline":[[38.6392396,0.0407573],[38.6392139,0.0408358],[38.6392305,0.0408447],[38.6392562,0.0407662]],"top":5.54,"wall":"#bd5748","windows":"separate","roof":"flat","roofColor":"#bd5748"}
+ ]
+}

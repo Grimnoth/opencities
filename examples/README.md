@@ -10,4 +10,4 @@ Small projects to copy, all with the [opencities package](https://www.npmjs.com/
 
 Whatever you make, [keep the credit](../ATTRIBUTION.md) where people can see it. Every example shows how.
 
-`bay` is something else: an experiment for the maps on the site, with [its own notes](bay/README.md).
+Two experiments use the engine in this repository rather than the npm package: [the Bay Area](bay/README.md) and [HDR reflections in Chicago](hdr-glints/README.md).

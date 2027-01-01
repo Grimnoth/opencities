@@ -1,0 +1,84 @@
+{
+ "id": "w299418016",
+ "name": "Maiden Tower",
+ "by": "dickinsonre",
+ "facts": {},
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/299418016"
+ ],
+ "notes": "The outline and the 29.5 m are from OpenStreetMap. I found no better source for the height, so none is given as a fact. A plain stone wall without windows, and its color is estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     40.3661711,
+     49.8371213
+    ],
+    [
+     40.3661401,
+     49.8371165
+    ],
+    [
+     40.3661103,
+     49.8371288
+    ],
+    [
+     40.3660869,
+     49.8371559
+    ],
+    [
+     40.3660739,
+     49.8371932
+    ],
+    [
+     40.3660736,
+     49.8372341
+    ],
+    [
+     40.366086,
+     49.8372717
+    ],
+    [
+     40.3661179,
+     49.8373028
+    ],
+    [
+     40.3660854,
+     49.8374232
+    ],
+    [
+     40.3661118,
+     49.8374303
+    ],
+    [
+     40.3661696,
+     49.8373085
+    ],
+    [
+     40.3661968,
+     49.8372884
+    ],
+    [
+     40.3662153,
+     49.8372556
+    ],
+    [
+     40.3662222,
+     49.8372156
+    ],
+    [
+     40.366216,
+     49.8371755
+    ],
+    [
+     40.3661979,
+     49.8371421
+    ]
+   ],
+   "top": 29.5,
+   "wall": "#b99b6c",
+   "windows": "none",
+   "roofColor": "#ab9064"
+  }
+ ]
+}

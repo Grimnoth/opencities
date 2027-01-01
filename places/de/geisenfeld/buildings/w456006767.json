@@ -1,0 +1,123 @@
+{
+ "id": "w456006767",
+ "name": "Building in Geisenfeld",
+ "by": "Soachkatzl",
+ "shapeSources": [
+  "https://download1.bayernwolke.de/a/lod2/citygml/692_5396.gml"
+ ],
+ "notes": "Walls, eaves and roofs follow the state's 3D model (LoD2). No open photo shows it from the street, so windows are estimated. The roof color is from the public aerial photo, the wall color is estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     48.6908655,
+     11.6149978
+    ],
+    [
+     48.6908946,
+     11.6149599
+    ],
+    [
+     48.6908694,
+     11.6149163
+    ]
+   ],
+   "top": 4.33,
+   "roofColor": "#8d7d61",
+   "roof": "slope",
+   "roofHeight": 0.83,
+   "slopeToward": 184,
+   "wall": "#cfc8ba",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     48.6908655,
+     11.6149978
+    ],
+    [
+     48.6909349,
+     11.6150055
+    ],
+    [
+     48.6909352,
+     11.6149999
+    ],
+    [
+     48.6909409,
+     11.6150007
+    ],
+    [
+     48.6909192,
+     11.6149628
+    ],
+    [
+     48.6908946,
+     11.6149599
+    ]
+   ],
+   "top": 4.33,
+   "roofColor": "#8d7d61",
+   "roof": "slope",
+   "roofHeight": 0.83,
+   "slopeToward": 94,
+   "wall": "#cfc8ba",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     48.6909192,
+     11.6149628
+    ],
+    [
+     48.6909409,
+     11.6150007
+    ],
+    [
+     48.6909448,
+     11.6150013
+    ],
+    [
+     48.6909482,
+     11.6149251
+    ]
+   ],
+   "top": 4.33,
+   "roofColor": "#8d7d61",
+   "roof": "slope",
+   "roofHeight": 0.84,
+   "slopeToward": 4,
+   "wall": "#cfc8ba",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     48.6908946,
+     11.6149599
+    ],
+    [
+     48.6909192,
+     11.6149628
+    ],
+    [
+     48.6909482,
+     11.6149243
+    ],
+    [
+     48.6908697,
+     11.6149163
+    ]
+   ],
+   "top": 4.33,
+   "roofColor": "#8d7d61",
+   "roof": "slope",
+   "roofHeight": 0.84,
+   "slopeToward": 274,
+   "wall": "#cfc8ba",
+   "windows": "none"
+  }
+ ]
+}

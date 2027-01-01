@@ -1,0 +1,104 @@
+{
+  "id": "np/musikot",
+  "name": "Musikot",
+  "region": "Karnali Province",
+  "country": "Nepal",
+  "names": {
+    "ne": {
+      "name": "मुसिकोट",
+      "region": "कर्णाली प्रदेश"
+    }
+  },
+  "kind": "city",
+  "center": [
+    28.6292,
+    82.4556
+  ],
+  "reach": 6000,
+  "population": 34270,
+  "populationSource": "https://www.citypopulation.de/en/nepal/mun/admin/west_rukum/5404__musikot/",
+  "qualifies": "Musikot has about 34,270 people.",
+  "osm": "relation/10492500",
+  "style": "city",
+  "maintainers": [
+    "meravi"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 15238,
+    "drawn": 15238,
+    "recorded": 2,
+    "floors": 5,
+    "guessed": 15231,
+    "sections": 1,
+    "bridges": 1,
+    "trees": 44548,
+    "mappedTrees": 19
+  },
+  "relief": 1512,
+  "built": "2026-12-31",
+  "added": "2026-12-31",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "private": [
+    "w432976700",
+    "w432981170",
+    "w432988000",
+    "w435336683",
+    "w456189657",
+    "w456250932",
+    "w456250942",
+    "w722231644",
+    "w722674627",
+    "w732667292",
+    "w914140012",
+    "w927779368",
+    "w1086881621",
+    "w1086881622",
+    "w1307273152",
+    "w1309368005"
+  ],
+  "view": {
+    "at": [
+      28.6292,
+      82.4556
+    ],
+    "facing": 35,
+    "distance": 600,
+    "rise": 0.35
+  },
+  "landmarks": [
+    {
+      "id": "w432370121",
+      "name": "Kali Temple"
+    },
+    {
+      "id": "w432368023",
+      "name": "District Technical Office, Rukum"
+    },
+    {
+      "id": "w432370011",
+      "name": "Municipality, Musikot"
+    },
+    {
+      "id": "w432373483",
+      "name": "Nepal Electrical Authority, rukum"
+    },
+    {
+      "id": "w904014642",
+      "name": "6 no health post"
+    }
+  ]
+}

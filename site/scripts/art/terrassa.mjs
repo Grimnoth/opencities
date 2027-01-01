@@ -274,12 +274,13 @@ const chimney = (tall, stairs) => (s) => {
     k.face("brick #c98d70", w.map((p) => [...p, y + 0.2]), [0, 0, y - 5]); k.face(RED, [[...w[1], y], [...w[2], y], [...w[2], y + 0.2], [...w[1], y + 0.2]], [0, 0, y]); k.face(RED, w.map((p) => [...p, y]), [0, 0, y + 9]);
   }
 };
+/** Where the map has a spot for the chimney and an outline of its foot too, that outline is named, or a block would stand in the chimney. */
 const CHIMNEYS = [
-  ["bobila-almirall", "n480443389", "Xemeneia de la Bòbila Almirall", 41.557702, 1.99959, 61.8, true],
-  ["bobila-almirall-2", "n1826480243", "Xemeneia de la Bòbila Almirall (2)", 41.554784, 1.997623, 42.2],
+  ["bobila-almirall", "n480443389", "Xemeneia de la Bòbila Almirall", 41.557702, 1.99959, 61.8, "w171647200", true],
+  ["bobila-almirall-2", "n1826480243", "Xemeneia de la Bòbila Almirall (2)", 41.554784, 1.997623, 42.2, "w171654693"],
   ["terrassa-industrial", "n1826450402", "Xemeneia de la Terrassa Industrial", 41.557081, 2.01604, 49.2],
   ["tintoreria-lanera", "n1826466376", "Xemeneia Tintoreria Lanera", 41.568476, 2.011974, 40.8],
-  ["manufactura-auxiliar", "n1826532114", "Xemeneia Manufactura Auxiliar", 41.554995, 2.014272, 42],
+  ["manufactura-auxiliar", "n1826532114", "Xemeneia Manufactura Auxiliar", 41.554995, 2.014272, 42, "w171659563"],
   ["manufactura-auxiliar-2", "w171659564", "Xemeneia Manufactura Auxiliar", 41.556085, 2.01538, 31.8],
   ["tipsa", "n1826562034", "Xemeneia de la TIPSA", 41.551021, 2.01537, 27.2],
   ["cal-guardiola", "n5469613178", "Xemeneia de Cal Guardiola", 41.565131, 2.017591, 31],
@@ -298,7 +299,7 @@ const MODELS = {
   "vapor-aymerich": { draw: vapor, building: "w143358490", name: "Vapor Aymerich, Amat i Jover", at: [41.565315, 2.008193], notes: `${SCAN} The rows of vaults were counted in the institute's aerial photo and the scan. The glass and brick follow open photos from inside, and the outer walls and the front are estimated.` },
   "castell-vallparadis": { draw: castell, building: "w100770949", name: "Castell Cartoixa de Vallparadís", at: [41.564611, 2.019149], notes: `${SCAN} The gallery, windows and colors are estimated from open photos. The spot of the bridge is from OpenStreetMap.` },
   "catedral-sant-esperit": { draw: catedral, building: "w143361299", name: "Catedral del Sant Esperit", at: [41.562129, 2.01195], notes: `${SCAN} The belfry's openings, the bell frame and the colors are estimated from open photos. The front dates from 1917 and one of its architects died in 1949, so its design may still be protected. It is a plain wall with three pointed openings on purpose: please don't add its gables, frames, pinnacles or statues.` },
-  ...Object.fromEntries(CHIMNEYS.map(([id, building, name, lat, lon, tall, stairs]) => [id, { draw: chimney(tall, stairs), building, name, at: [lat, lon], ...(stairs && { replaces: ["w171647200"] }), source: `https://www.openstreetmap.org/${building[0] === "n" ? "node" : "way"}/${building.slice(1)}`, notes: `The spot is from OpenStreetMap and the height from the 2021 to 2023 laser scan of the Institut Cartogràfic i Geològic de Catalunya (CC BY 4.0). Its width, foot, collar and color are estimated.${stairs ? " The stairs around its outside follow open photos, and the number of turns is estimated." : ""}` }])),
+  ...Object.fromEntries(CHIMNEYS.map(([id, building, name, lat, lon, tall, outline, stairs]) => [id, { draw: chimney(tall, stairs), building, name, at: [lat, lon], ...(outline && { replaces: [outline] }), source: `https://www.openstreetmap.org/${building[0] === "n" ? "node" : "way"}/${building.slice(1)}`, notes: `The spot is from OpenStreetMap and the height from the 2021 to 2023 laser scan of the Institut Cartogràfic i Geològic de Catalunya (CC BY 4.0). Its width, foot, collar and color are estimated.${stairs ? " The stairs around its outside follow open photos, and the number of turns is estimated." : ""}` }])),
 };
 fs.mkdirSync(folder, { recursive: true });
 for (const [id, { draw, ...o }] of Object.entries(MODELS)) {

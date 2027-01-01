@@ -1,0 +1,39 @@
+{
+ "id": "w1267047157",
+ "name": "Building of the Royal Palace",
+ "by": "dickinsonre",
+ "facts": {},
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/1267047157",
+  "https://commons.wikimedia.org/wiki/File:Throne_Hall_Royal_Palace_Cambodia_0546.jpg"
+ ],
+ "notes": "The outline is from OpenStreetMap. The height, the kind of roof and the colors are typical of the palace and estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     11.5621598,
+     104.9328214
+    ],
+    [
+     11.5621037,
+     104.9328481
+    ],
+    [
+     11.5621308,
+     104.9329076
+    ],
+    [
+     11.562187,
+     104.932881
+    ]
+   ],
+   "top": 5.5,
+   "wall": "#efe9da",
+   "windows": "separate",
+   "roof": "gable",
+   "roofHeight": 2.5,
+   "roofColor": "#c08a45"
+  }
+ ]
+}

@@ -1,0 +1,824 @@
+{
+  "id": "us/bountiful",
+  "name": "Bountiful",
+  "region": "Utah",
+  "country": "United States",
+  "names": {
+    "zh": {
+      "name": "Bountiful",
+      "region": "犹他州"
+    },
+    "es": {
+      "name": "Bountiful",
+      "region": "Utah"
+    },
+    "fr": {
+      "name": "Bountiful",
+      "region": "Utah"
+    },
+    "ja": {
+      "name": "Bountiful",
+      "region": "ユタ州"
+    },
+    "de": {
+      "name": "Bountiful",
+      "region": "Utah"
+    },
+    "pt": {
+      "name": "Bountiful",
+      "region": "Utah"
+    },
+    "it": {
+      "name": "Bountiful",
+      "region": "Utah"
+    },
+    "ko": {
+      "name": "Bountiful",
+      "region": "유타"
+    },
+    "hi": {
+      "name": "Bountiful",
+      "region": "यूटा"
+    },
+    "pl": {
+      "name": "Bountiful",
+      "region": "Utah"
+    },
+    "ru": {
+      "name": "Bountiful",
+      "region": "Юта"
+    },
+    "he": {
+      "name": "Bountiful",
+      "region": "יוטה"
+    },
+    "fi": {
+      "name": "Bountiful",
+      "region": "Utah"
+    },
+    "ar": {
+      "name": "Bountiful",
+      "region": "يوتا"
+    },
+    "id": {
+      "name": "Bountiful",
+      "region": "Utah"
+    },
+    "tr": {
+      "name": "Bountiful",
+      "region": "Utah"
+    },
+    "vi": {
+      "name": "Bountiful",
+      "region": "Utah"
+    },
+    "ne": {
+      "name": "Bountiful",
+      "region": "Utah"
+    },
+    "th": {
+      "name": "Bountiful",
+      "region": "Utah"
+    }
+  },
+  "kind": "city",
+  "center": [
+    40.8555,
+    -111.868
+  ],
+  "reach": 5600,
+  "population": 45762,
+  "populationSource": "https://www.openstreetmap.org/relation/198726",
+  "qualifies": "Bountiful has about 45,762 people.",
+  "osm": "relation/198726",
+  "wikidata": "Q483219",
+  "style": "bountiful",
+  "maintainers": [
+    "tbrecheisen"
+  ],
+  "photos": [
+    1120,
+    2576,
+    5880
+  ],
+  "photoSpots": {
+    "near": [
+      40.88935,
+      -111.88085
+    ],
+    "mid": [
+      40.8829,
+      -111.8468
+    ]
+  },
+  "most": 44200,
+  "counts": {
+    "mapped": 25842,
+    "drawn": 25842,
+    "recorded": 2,
+    "floors": 150,
+    "guessed": 25690,
+    "sections": 1070,
+    "bridges": 88,
+    "trees": 89227,
+    "mappedTrees": 292,
+    "canopy": 59248,
+    "measured": 21145,
+    "notMeasured": 4690
+  },
+  "relief": 987,
+  "built": "2026-12-30",
+  "added": "2026-12-30",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "USDA NAIP through USGS",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+      "used": "Aerial photos, and where trees stand in parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "US Geological Survey 3DEP",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "used": "Building heights, ground heights and trees from the 2013 laser scan"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/bountiful-tabernacle.mjs",
+      "used": "Shape of Bountiful Tabernacle"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/bountiful-tabernacle-grounds.mjs",
+      "used": "Shape of Bountiful Tabernacle grounds"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/bountiful-temple.mjs",
+      "used": "Shape of Bountiful Utah Temple"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/bountiful-temple-entrance.mjs",
+      "used": "Shape of Bountiful Utah Temple entrance"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/bountiful-temple-drive.mjs",
+      "used": "Shape of Bountiful Utah Temple drive"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/bountiful-temple-parking.mjs",
+      "used": "Shape of Bountiful Utah Temple parking"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/bountiful-temple-grounds.mjs",
+      "used": "Shape of Bountiful Utah Temple grounds"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/bountiful-temple-name-stone.mjs",
+      "used": "Shape of Bountiful Utah Temple name stone"
+    },
+    {
+      "name": "Photographers on Wikimedia Commons",
+      "license": "Public domain, CC BY and CC BY-SA, listed for each photo",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/places/us/bountiful/SOURCES.md",
+      "used": "Photos that the landmarks and gardens are drawn after"
+    },
+    {
+      "name": "Noto Serif",
+      "license": "OFL-1.1",
+      "url": "https://github.com/notofonts/latin-greek-cyrillic",
+      "used": "Letters on the name stone of Bountiful Utah Temple"
+    }
+  ],
+  "pits": [
+    {
+      "name": "Bountiful Utah Temple, the round court",
+      "edge": [
+        [
+          40.8835519,
+          -111.846691
+        ],
+        [
+          40.883568,
+          -111.8466938
+        ],
+        [
+          40.8835829,
+          -111.846702
+        ],
+        [
+          40.8835957,
+          -111.846715
+        ],
+        [
+          40.8836056,
+          -111.846732
+        ],
+        [
+          40.8836118,
+          -111.8467518
+        ],
+        [
+          40.8836139,
+          -111.846773
+        ],
+        [
+          40.8836118,
+          -111.8467942
+        ],
+        [
+          40.8836056,
+          -111.846814
+        ],
+        [
+          40.8835957,
+          -111.846831
+        ],
+        [
+          40.8835829,
+          -111.846844
+        ],
+        [
+          40.883568,
+          -111.8468522
+        ],
+        [
+          40.8835519,
+          -111.846855
+        ],
+        [
+          40.8835359,
+          -111.8468522
+        ],
+        [
+          40.8835209,
+          -111.846844
+        ],
+        [
+          40.8835081,
+          -111.846831
+        ],
+        [
+          40.8834982,
+          -111.846814
+        ],
+        [
+          40.883492,
+          -111.8467942
+        ],
+        [
+          40.8834899,
+          -111.846773
+        ],
+        [
+          40.883492,
+          -111.8467518
+        ],
+        [
+          40.8834982,
+          -111.846732
+        ],
+        [
+          40.8835081,
+          -111.846715
+        ],
+        [
+          40.8835209,
+          -111.846702
+        ],
+        [
+          40.8835359,
+          -111.8466938
+        ]
+      ],
+      "floor": [
+        [
+          [
+            40.8835519,
+            -111.846691,
+            1550.6
+          ],
+          [
+            40.883568,
+            -111.8466938,
+            1550.6
+          ],
+          [
+            40.8835829,
+            -111.846702,
+            1550.6
+          ],
+          [
+            40.8835957,
+            -111.846715,
+            1550.6
+          ],
+          [
+            40.8836056,
+            -111.846732,
+            1550.6
+          ],
+          [
+            40.8836118,
+            -111.8467518,
+            1550.6
+          ],
+          [
+            40.8836139,
+            -111.846773,
+            1550.6
+          ],
+          [
+            40.8836118,
+            -111.8467942,
+            1550.6
+          ],
+          [
+            40.8836056,
+            -111.846814,
+            1550.6
+          ],
+          [
+            40.8835957,
+            -111.846831,
+            1550.6
+          ],
+          [
+            40.8835829,
+            -111.846844,
+            1550.6
+          ],
+          [
+            40.883568,
+            -111.8468522,
+            1550.6
+          ],
+          [
+            40.8835519,
+            -111.846855,
+            1550.6
+          ],
+          [
+            40.8835359,
+            -111.8468522,
+            1550.6
+          ],
+          [
+            40.8835209,
+            -111.846844,
+            1550.6
+          ],
+          [
+            40.8835081,
+            -111.846831,
+            1550.6
+          ],
+          [
+            40.8834982,
+            -111.846814,
+            1550.6
+          ],
+          [
+            40.883492,
+            -111.8467942,
+            1550.6
+          ],
+          [
+            40.8834899,
+            -111.846773,
+            1550.6
+          ],
+          [
+            40.883492,
+            -111.8467518,
+            1550.6
+          ],
+          [
+            40.8834982,
+            -111.846732,
+            1550.6
+          ],
+          [
+            40.8835081,
+            -111.846715,
+            1550.6
+          ],
+          [
+            40.8835209,
+            -111.846702,
+            1550.6
+          ],
+          [
+            40.8835359,
+            -111.8466938,
+            1550.6
+          ]
+        ]
+      ]
+    },
+    {
+      "name": "Bountiful Utah Temple, the west ramp",
+      "edge": [
+        [
+          40.883633,
+          -111.8470525
+        ],
+        [
+          40.8836785,
+          -111.8470212
+        ],
+        [
+          40.8837175,
+          -111.8469772
+        ],
+        [
+          40.883748,
+          -111.8469227
+        ],
+        [
+          40.8837684,
+          -111.8468605
+        ],
+        [
+          40.8837774,
+          -111.8467991
+        ],
+        [
+          40.8838168,
+          -111.8468037
+        ],
+        [
+          40.8838062,
+          -111.8468758
+        ],
+        [
+          40.8837822,
+          -111.8469488
+        ],
+        [
+          40.8837464,
+          -111.8470129
+        ],
+        [
+          40.8837006,
+          -111.8470646
+        ],
+        [
+          40.8836472,
+          -111.8471013
+        ]
+      ],
+      "floor": [
+        [
+          [
+            40.883633,
+            -111.8470525,
+            1554.9
+          ],
+          [
+            40.8836785,
+            -111.8470212,
+            1553.9
+          ],
+          [
+            40.8837006,
+            -111.8470646,
+            1553.9
+          ],
+          [
+            40.8836472,
+            -111.8471013,
+            1554.9
+          ]
+        ],
+        [
+          [
+            40.8836785,
+            -111.8470212,
+            1553.9
+          ],
+          [
+            40.8837175,
+            -111.8469772,
+            1552.9
+          ],
+          [
+            40.8837464,
+            -111.8470129,
+            1552.9
+          ],
+          [
+            40.8837006,
+            -111.8470646,
+            1553.9
+          ]
+        ],
+        [
+          [
+            40.8837175,
+            -111.8469772,
+            1552.9
+          ],
+          [
+            40.883748,
+            -111.8469227,
+            1552.1
+          ],
+          [
+            40.8837822,
+            -111.8469488,
+            1552.1
+          ],
+          [
+            40.8837464,
+            -111.8470129,
+            1552.9
+          ]
+        ],
+        [
+          [
+            40.883748,
+            -111.8469227,
+            1552.1
+          ],
+          [
+            40.8837684,
+            -111.8468605,
+            1551.5
+          ],
+          [
+            40.8838062,
+            -111.8468758,
+            1551.5
+          ],
+          [
+            40.8837822,
+            -111.8469488,
+            1552.1
+          ]
+        ],
+        [
+          [
+            40.8837684,
+            -111.8468605,
+            1551.5
+          ],
+          [
+            40.8837774,
+            -111.8467991,
+            1550.9
+          ],
+          [
+            40.8838168,
+            -111.8468037,
+            1550.9
+          ],
+          [
+            40.8838062,
+            -111.8468758,
+            1551.5
+          ]
+        ]
+      ]
+    },
+    {
+      "name": "Bountiful Utah Temple, the east ramp",
+      "edge": [
+        [
+          40.8834776,
+          -111.8464876
+        ],
+        [
+          40.8835281,
+          -111.8464729
+        ],
+        [
+          40.8835797,
+          -111.8464735
+        ],
+        [
+          40.8836262,
+          -111.8464876
+        ],
+        [
+          40.8836694,
+          -111.8465143
+        ],
+        [
+          40.8837075,
+          -111.8465523
+        ],
+        [
+          40.8837345,
+          -111.846514
+        ],
+        [
+          40.8836898,
+          -111.8464695
+        ],
+        [
+          40.8836391,
+          -111.8464382
+        ],
+        [
+          40.8835845,
+          -111.8464216
+        ],
+        [
+          40.8835239,
+          -111.8464209
+        ],
+        [
+          40.8834648,
+          -111.8464382
+        ]
+      ],
+      "floor": [
+        [
+          [
+            40.8834776,
+            -111.8464876,
+            1554.9
+          ],
+          [
+            40.8835281,
+            -111.8464729,
+            1554
+          ],
+          [
+            40.8835239,
+            -111.8464209,
+            1554
+          ],
+          [
+            40.8834648,
+            -111.8464382,
+            1554.9
+          ]
+        ],
+        [
+          [
+            40.8835281,
+            -111.8464729,
+            1554
+          ],
+          [
+            40.8835797,
+            -111.8464735,
+            1553.2
+          ],
+          [
+            40.8835845,
+            -111.8464216,
+            1553.2
+          ],
+          [
+            40.8835239,
+            -111.8464209,
+            1554
+          ]
+        ],
+        [
+          [
+            40.8835797,
+            -111.8464735,
+            1553.2
+          ],
+          [
+            40.8836262,
+            -111.8464876,
+            1552.4
+          ],
+          [
+            40.8836391,
+            -111.8464382,
+            1552.4
+          ],
+          [
+            40.8835845,
+            -111.8464216,
+            1553.2
+          ]
+        ],
+        [
+          [
+            40.8836262,
+            -111.8464876,
+            1552.4
+          ],
+          [
+            40.8836694,
+            -111.8465143,
+            1551.6
+          ],
+          [
+            40.8836898,
+            -111.8464695,
+            1551.6
+          ],
+          [
+            40.8836391,
+            -111.8464382,
+            1552.4
+          ]
+        ],
+        [
+          [
+            40.8836694,
+            -111.8465143,
+            1551.6
+          ],
+          [
+            40.8837075,
+            -111.8465523,
+            1550.9
+          ],
+          [
+            40.8837345,
+            -111.846514,
+            1550.9
+          ],
+          [
+            40.8836898,
+            -111.8464695,
+            1551.6
+          ]
+        ]
+      ]
+    }
+  ],
+  "measured": "2026-12-30",
+  "heights": "Measured by the 2013 laser scan where possible, otherwise from OpenStreetMap or estimated",
+  "view": {
+    "at": [
+      40.88885,
+      -111.88024
+    ],
+    "facing": 98,
+    "distance": 86,
+    "rise": 0.2
+  },
+  "walk": {
+    "at": [
+      40.888866,
+      -111.88028
+    ],
+    "facing": 90,
+    "rise": -0.12
+  },
+  "landmarks": [
+    {
+      "id": "w36806256",
+      "name": "Bountiful Tabernacle",
+      "names": {}
+    },
+    {
+      "id": "w34123466",
+      "name": "Bountiful Utah Temple",
+      "names": {
+        "zh": "猶他邦蒂富爾聖殿",
+        "es": "Templo de Bountiful",
+        "fr": "Temple mormon de Bountiful",
+        "de": "Bountiful-Utah-Tempel",
+        "pt": "Templo de Bountiful"
+      }
+    },
+    {
+      "id": "w35452021",
+      "name": "South Davis Recreation Center"
+    },
+    {
+      "id": "w35046692",
+      "name": "Bountiful City Hall"
+    },
+    {
+      "id": "w1413272402",
+      "name": "Hogan Pioneer Cabin"
+    }
+  ]
+}

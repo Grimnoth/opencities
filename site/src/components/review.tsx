@@ -8,10 +8,10 @@ import { Because, Confirm, decide, First, Ids, MAIN, Name, SECOND, UndoIt, type 
 import { Swipe } from "@/components/swipe";
 import { T, useText } from "@/components/text";
 import { Count, NotSent, NotUndone, Toast } from "@/components/toast";
-import { alone, undo } from "@/lib/ask";
+import { alone, ask as request, undo } from "@/lib/ask";
 import { REPO } from "@/lib/brand";
-import { aged, doesOf, goOf, isSent, saidOf, withoutGo, type Answer, type No } from "@/lib/decide";
-import { answers, approvedBefore, barred, cardKeyOf, clashes, backOf, copied, frontOf, glanceOf, keptOf, optionsOf, PLAIN, pointsOf, refreshed, restore, SECTIONS, shaOf, withPoint, type Choice, type Item, type Review } from "@/lib/decisions";
+import { aged, doesOf, goOf, isSent, saidOf, withoutGo, type Answer, type No, type Outcome, type Release } from "@/lib/decide";
+import { answers, approvedBefore, barred, canRelease, cardKeyOf, clashes, backOf, copied, frontOf, glanceOf, keptOf, optionsOf, PLAIN, pointsOf, refreshed, restore, SECTIONS, shaOf, withPoint, type Choice, type Item, type Review } from "@/lib/decisions";
 import { addressIn, type Key } from "@/lib/language";
 import { GITHUB } from "@/lib/logos";
 import { isGone, type Merged, type Tab, TABS } from "@/lib/queue";
@@ -24,6 +24,64 @@ import { againTab, placeOf, type Trains } from "@/lib/trains";
 // The whole list is `ph-no-capture`, and analytics.ts doesn't start on this page at all.
 
 const KEY = "opencities.decisions", WHO = "opencities.decisions.who", OLD = "opencities.decisions.answered";
+
+function Holds({ items, b, me, since, again }: { items: Item[]; b: Review; me: string | null; since: string; again: () => void }) {
+  const { t, language } = useText(), [busy, setBusy] = useState(0), [result, setResult] = useState<{ n: number; sha: string; out: Outcome } | null>(null);
+  const held = items.filter((i) => i.state === "hold");
+  async function lift(i: Item, approve: boolean) {
+    if (!i.hold || busy) return;
+    const choice = approve ? goOf(i) : "Go";
+    if (!choice) return;
+    const n = i.number, sha = i.head, decision = { number: n, head: sha, sha, read: b.at, main: b.queue.tip ?? "", card: cardKeyOf(i), choice, note: "" };
+    const note = i.record?.event === i.hold.id ? i.record : null;
+    const release: Release = { decision, approve, event: i.hold.id, record: note?.key ?? "", confirmed: false };
+    const send = async (): Promise<Outcome> => {
+      const r = await request({ release });
+      if (r?.ok) return r.json();
+      return { released: r?.status === 401 || !release.confirmed ? false : null, blocked: { why: r?.status === 401 ? "signin" : "look" } };
+    };
+    setBusy(n);
+    setResult(null);
+    try {
+      const check = await send();
+      if (check.blocked) return setResult({ n, sha, out: check });
+      const action = t(approve ? "dev.hold.approve" : "dev.hold.release");
+      const first = approve && i.card?.first ? `\n${t("dev.decisions.first")} ${i.card.first}` : "";
+      const details = [note?.reason || t("dev.hold.none"), note?.owner && `${t("dev.hold.owner")} ${note.owner}`, note?.condition && `${t("dev.hold.when")} ${note.condition}`].filter(Boolean).join("\n");
+      if (!window.confirm(`${action} #${n} · ${i.head}\n${i.title}\n${details}\n${approve ? decision.choice : ""}${first}\n${t("dev.hold.warn")}\n${t("dev.submit.public", { who: `@${me}` })}`)) return;
+      release.confirmed = true;
+      setResult({ n, sha, out: await alone(send) });
+    } catch {
+      setResult({ n, sha, out: { released: null } });
+    } finally { setBusy(0); again(); }
+  }
+  const out = result?.out, a = out?.approval;
+  return (
+    <section className="rounded-xl border border-line bg-surface px-4 py-3 text-base">
+      <h2 className="font-semibold">{t("dev.state.hold")} · {number(language, held.length)}{b.cut && "+"}</h2>
+      {held.map((i) => {
+        const h = i.hold, note = h && i.record?.event === h.id ? i.record : null;
+        const can = canRelease(i, me, b.full);
+        return <div key={i.number} className="mt-3 grid gap-1 border-t border-line pt-3">
+          <p><Pull n={i.number} /> <bdi>{i.title}</bdi> · {h?.by ? user(h.by) : "?"} · {h ? <time dateTime={h.at} title={h.at}>{ago(language, h.at, since)}</time> : "?"} {h && Date.parse(since) - Date.parse(h.at) > 86_400_000 && <strong className="text-unsure">{t("dev.hold.old")}</strong>}</p>
+          <p dir="auto">{note?.reason || t("dev.hold.none")}</p>
+          {note?.owner && <p>{t("dev.hold.owner")} <bdi>{note.owner}</bdi></p>}
+          {note?.condition && <p>{t("dev.hold.when")} <bdi>{note.condition}</bdi></p>}
+          {i.cleared ? <div>{t("dev.hold.marked")} {can && <UndoIt u={{ number: i.number, sha: i.head, what: "back" }} done={again} />}</div>
+            : !h ? <p>{t("dev.cannot.look")}</p> : can && <div className="flex flex-wrap gap-2">
+              <button type="button" className={SECOND} disabled={!!busy} onClick={() => void lift(i, false)}>{t("dev.hold.release")}</button>
+              {b.queue.tip && goOf(i) && !barred({ ...i, state: "reviewer" }, me, b.full) && <button type="button" className={SECOND} disabled={!!busy} onClick={() => void lift(i, true)}>{t("dev.hold.approve")}</button>}
+            </div>}
+        </div>;
+      })}
+      <p role="status">{busy ? `#${busy} · ${t("dev.submit.checking")}` : result && out && <>#{result.n} · {out.released === null ? t("dev.hold.unknown") : <>
+        {out.released && t("dev.hold.done")} {out.blocked === "marked" ? t("dev.hold.marked") : out.blocked && <Because no={out.blocked} />}
+        {a && ("why" in a ? <Because no={a} /> : t(a.ok === "train" ? "dev.toast.approved" : "dev.submit.taken"))}
+        {a && (("ok" in a && a.ok === "train") || ("why" in a && a.why === "still")) && <UndoIt key={result.sha} u={{ number: a.number, sha: result.sha, what: "back" }} done={again} />}
+      </>}</>}</p>
+    </section>
+  );
+}
 const CHIP = "rounded-md border border-line px-1.5 py-0.5 font-mono text-xs uppercase tracking-wide text-muted", PILL = "inline-flex min-h-9 items-center gap-1.5 rounded-full border border-line px-3.5 text-base font-medium text-ink no-underline aria-[current=true]:border-ink aria-[current=true]:bg-ink aria-[current=true]:text-page";
 const WORD: Record<(typeof PLAIN)[number], Key> = { "Go": "dev.decisions.choice.go", "Not yet": "dev.decisions.choice.notyet", "No": "dev.decisions.choice.no" };
 const read = <V,>(key: string, or: V): V => { try { return JSON.parse(localStorage.getItem(key) ?? "null") ?? or; } catch { return or; } };
@@ -186,9 +244,11 @@ const VOICE = { pass: "good", unsure: "unsure", fail: "bad", reading: "go", none
 /** What is in question or what changes, or else why a person is asked. */
 const Line = ({ i, now }: { i: RuleItem; now: RulesNow | null }) => { const says = i.section === "answered" || i.section === "again" ? "" : glanceOf(i); return says ? <span dir="auto">{says}</span> : <Asks i={i} now={now} />; };
 const Voice = ({ i }: { i: Item }) => { const { t } = useText(); return <span className="text-ink"><Spot tone={VOICE[i.claude]} /> {t("dev.claude")} {t(`dev.claude.${i.claude}`)}</span>; };
+/** Whom it is assigned to, where only the front of a card shows, so that nobody approves over somebody without knowing. */
+const Held = ({ i, me }: { i: Item; me: string | null }) => { const { t } = useText(), owners = i.owners ?? []; return owners.length > 0 && !owners.some((o) => o.toLowerCase() === me?.toLowerCase()) && <span>{t("dev.assigned")} <span dir="ltr">{owners.join(", ")}</span></span>; };
 const Chosen = ({ o }: { o: string }) => <span className="max-w-full truncate rounded-full border border-link px-2.5 font-medium text-link"><Label o={o} /></span>;
 /** One that needs a person: a short row with its picture, who made it, what Claude says and one reason, which opens to its card. */
-function Card({ i, at, open, turn, next, no, ...body }: One & { open: boolean; turn: () => void; next: () => void; no: No | null }) {
+function Card({ i, at, open, turn, next, no, me, ...body }: One & { open: boolean; turn: () => void; next: () => void; no: No | null; me: string | null }) {
   const { t } = useText(), picture = i.pictures[0], chosen = answers(body.c, i) && body.c.choice;
   return (
     <li id={`pr-${i.number}`} className="scroll-mt-20 border-b border-line last:border-0">
@@ -197,7 +257,7 @@ function Card({ i, at, open, turn, next, no, ...body }: One & { open: boolean; t
           {picture ? <img src={picture.url} alt="" loading="lazy" referrerPolicy="no-referrer" className="h-12 w-16 shrink-0 rounded-md border border-line object-cover lg:h-24 lg:w-36" /> : <span aria-hidden="true" className="h-12 w-16 shrink-0 rounded-md bg-line/50 lg:h-24 lg:w-36" />}
           <span className="grid min-w-0 flex-1 gap-0.5">
             <span className={`text-base font-medium ${open ? "" : "line-clamp-2"}`}><span className="text-muted" dir="ltr">#{i.number}</span> <span dir="auto">{i.title || t(`dev.kind.${i.kind}`)}</span></span>
-            <span className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5 text-sm text-muted">{chosen && <Chosen o={chosen} />}{i.author && <span dir="ltr">{i.author}</span>}<Voice i={i} /></span>
+            <span className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5 text-sm text-muted">{chosen && <Chosen o={chosen} />}{i.author && <span dir="ltr">{i.author}</span>}<Voice i={i} />{!open && no?.why !== "assigned" && <Held i={i} me={me} />}</span>
             {!open && <span className="truncate text-sm">{no ? <span className="text-ink"><Spot tone="unsure" /> <NoGo no={no} /></span> : <Line i={i} now={body.now} />}</span>}
           </span>
           <span aria-hidden="true" className={`mt-1 shrink-0 text-muted transition-transform ${open ? "rotate-180" : ""}`}>▾</span>
@@ -454,7 +514,7 @@ export function ReviewQueue({ b, first }: { b: Review; first: Trains | null }) {
   const box = "rounded-xl border border-line bg-surface px-5 py-2";
   const swipes = {
     order: deck, find: (n: number) => items.find((i) => i.number === n), choices, can: (i: Item) => (no(i) ? "no" as const : goOf(i) ? "yes" as const : "which" as const), set: mark, back,
-    line: (i: Item) => { const x = no(i); return x ? <><Spot tone="unsure" /> <NoGo no={x} /></> : frontOf(i) ? approvedBefore(choices[i.number], i) && <Before i={i} c={choices[i.number]} /> : <><Before i={i} c={choices[i.number]} /><Line i={i} now={rulesNow} /></>; }, word: (i: Item) => (frontOf(i) && i.card?.recommendation ? <Suggests i={i} /> : <Voice i={i} />), asks: (i: Item) => (frontOf(i) ? <Question i={i} /> : null), tells: (i: Item) => (may ? backOf(i) : null), mark: (i: Item) => (decided(i) ? <Chosen o={choices[i.number].choice} /> : null),
+    line: (i: Item) => { const x = no(i); return x ? <><Spot tone="unsure" /> <NoGo no={x} /></> : frontOf(i) ? approvedBefore(choices[i.number], i) && <Before i={i} c={choices[i.number]} /> : <><Before i={i} c={choices[i.number]} /><Line i={i} now={rulesNow} /></>; }, word: (i: Item) => (frontOf(i) && i.card?.recommendation ? <Suggests i={i} /> : <Voice i={i} />), asks: (i: Item) => (frontOf(i) ? <Question i={i} /> : null), tells: (i: Item) => (may ? backOf(i) : null), mark: (i: Item) => <>{decided(i) && <Chosen o={choices[i.number].choice} />}{!wide && no(i)?.why !== "assigned" && <Held i={i} me={me} />}</>,
     sheet: (i: Item, all: boolean, next: () => void) => <>{all && <><Facts i={i} at={at} /><Why i={i} now={rulesNow} /></>}<Body {...oneProps(i)} no={no(i)} next={next} brief={!all} />{all && <p><a className={LINK} href={`${REPO}/pull/${i.number}`} target="_blank" rel="noopener noreferrer">{t("dev.submit.see")}</a></p>}</>,
   };
   return (
@@ -468,6 +528,7 @@ export function ReviewQueue({ b, first }: { b: Review; first: Trains | null }) {
       <nav aria-label={t("dev.approvals-queue")} className="flex flex-wrap gap-2">
         {SHOWN.map((x) => <a key={x} href={`#${x}`} aria-current={x === tab} className={PILL} onClick={(e) => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); history.pushState(null, "", `#${x}`); show(x); }}>{t(`dev.tab.${x}`)} <b className="font-normal opacity-70">{number(language, counts[x])}</b></a>)}
       </nav>
+      <Holds items={all} b={b} me={me} since={since} again={again} />
       {swiping ? <Swipe {...swipes} close={stop}
         send={main === "submit" ? <button type="button" className={`min-h-14 w-full text-lg ${MAIN}`} disabled={!ready || sending || undoing} onClick={() => { stop(); ask(); }}>{count("dev.submit", ready)}</button> : main === "signin" ? <SignIn className={`flex min-h-14 items-center justify-center text-lg no-underline ${MAIN}`}>{t("dev.submit.signin")}</SignIn> : null} />
         : wide && tab === "person" && deck.length > 0 && (
@@ -494,7 +555,7 @@ export function ReviewQueue({ b, first }: { b: Review; first: Trains | null }) {
       {tab === "person" && (order.length ? parts.map(({ x, some }) => (
         <section key={x} className="grid grid-cols-1 gap-2">
           <h2 className="text-2xl font-semibold">{t(`dev.part.${x}`)} <span className="text-muted">{number(language, some.length)}</span></h2>
-          <ul className="rounded-xl border border-line bg-surface px-5 max-sm:px-3">{some.map((i) => <Card key={i.number} {...oneProps(i)} open={open === i.number} turn={() => turn(i)} next={() => next(i)} no={no(i)} />)}</ul>
+          <ul className="rounded-xl border border-line bg-surface px-5 max-sm:px-3">{some.map((i) => <Card key={i.number} {...oneProps(i)} open={open === i.number} turn={() => turn(i)} next={() => next(i)} no={no(i)} me={me} />)}</ul>
         </section>
       )) : nothing)}
       {tab === "author" && (inTab(tab).length ? <div className={box}>{rows(inTab(tab))}</div> : nothing)}

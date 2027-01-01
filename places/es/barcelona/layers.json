@@ -1,0 +1,22 @@
+{
+  "sites": 1,
+  "border": 1,
+  "street": 1,
+  "postboxes": 1,
+  "gardens": 1,
+  "pools": 1,
+  "solar": 1,
+  "stairs": 1,
+  "fences": 1,
+  "power": 1,
+  "footpaths": 1,
+  "piers": 1,
+  "road-facts": 1,
+  "lifts": 1,
+  "trains": 1,
+  "furniture": 0,
+  "signs": 0,
+  "about": 1,
+  "tree-shapes": 1,
+  "famous-trees": 1
+}

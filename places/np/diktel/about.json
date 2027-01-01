@@ -1,0 +1,19 @@
+{
+  "source": "OpenStreetMap contributors and Wikidata",
+  "license": "ODbL",
+  "read": "2026-12-31",
+  "buildings": {
+    "w1086031541": {
+      "hours": "24/7"
+    },
+    "w1086031542": {
+      "hours": "24/7"
+    },
+    "w1086031543": {
+      "hours": "24/7"
+    },
+    "w540124324": {
+      "address": "1 way to hatdanda"
+    }
+  }
+}

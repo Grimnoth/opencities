@@ -1,0 +1,22 @@
+{
+  "w497637567": {
+    "name": "Manang District Hospital",
+    "use": "hospital"
+  },
+  "w618570829": {
+    "name": "ACAP Check point",
+    "use": "information"
+  },
+  "w618570934": {
+    "name": "Hotel Marshyangdi Mandala",
+    "use": "restaurant"
+  },
+  "n12842083449": {
+    "name": "Rastriya Banijya Bank Ltd",
+    "use": "bank"
+  },
+  "n12842142547": {
+    "name": "Nepal Bank Limited",
+    "use": "bank"
+  }
+}

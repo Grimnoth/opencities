@@ -1,0 +1,173 @@
+{
+  "id": "mx/queretaro",
+  "name": "Querétaro",
+  "region": "Querétaro",
+  "country": "Mexico",
+  "names": {
+    "zh": {
+      "name": "Santiago de Querétaro",
+      "region": "克雷塔罗州"
+    },
+    "es": {
+      "name": "Santiago de Querétaro",
+      "region": "Querétaro"
+    },
+    "fr": {
+      "name": "Santiago de Querétaro",
+      "region": "Querétaro"
+    },
+    "ja": {
+      "name": "Santiago de Querétaro",
+      "region": "ケレタロ州"
+    },
+    "de": {
+      "name": "Santiago de Querétaro",
+      "region": "Querétaro"
+    },
+    "pt": {
+      "name": "Querétaro",
+      "region": "Querétaro"
+    },
+    "it": {
+      "name": "Santiago de Querétaro",
+      "region": "Querétaro"
+    },
+    "ko": {
+      "name": "케레타로",
+      "region": "Querétaro"
+    },
+    "hi": {
+      "name": "Santiago de Querétaro",
+      "region": "Querétaro"
+    },
+    "pl": {
+      "name": "Querétaro",
+      "region": "Querétaro"
+    },
+    "ru": {
+      "name": "Сантьяго-де-Керетаро",
+      "region": "Керетаро"
+    },
+    "he": {
+      "name": "Santiago de Querétaro",
+      "region": "Querétaro"
+    },
+    "fi": {
+      "name": "Santiago de Querétaro",
+      "region": "Querétaro"
+    },
+    "ar": {
+      "name": "Santiago de Querétaro",
+      "region": "كيريتارو"
+    },
+    "id": {
+      "name": "Santiago de Querétaro",
+      "region": "Querétaro"
+    },
+    "tr": {
+      "name": "Santiago de Querétaro",
+      "region": "Querétaro"
+    },
+    "vi": {
+      "name": "Santiago de Querétaro",
+      "region": "Querétaro"
+    },
+    "ne": {
+      "name": "Santiago de Querétaro",
+      "region": "Querétaro"
+    },
+    "th": {
+      "name": "Santiago de Querétaro",
+      "region": "Querétaro"
+    }
+  },
+  "kind": "city",
+  "center": [
+    20.593,
+    -100.3885
+  ],
+  "reach": 3200,
+  "population": 804663,
+  "populationSource": "https://www.openstreetmap.org/relation/4062443",
+  "qualifies": "Querétaro has about 804,663 people.",
+  "osm": "relation/4062443",
+  "wikidata": "Q173121",
+  "style": "queretaro",
+  "maintainers": [
+    "isaaccapitanachi"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 7134,
+    "drawn": 7134,
+    "recorded": 150,
+    "floors": 109,
+    "guessed": 6875,
+    "sections": 161,
+    "bridges": 758,
+    "trees": 9075,
+    "mappedTrees": 469,
+    "joined": 54612,
+    "blocks": 24490
+  },
+  "relief": 154,
+  "built": "2026-12-31",
+  "added": "2026-12-30",
+  "view": {
+    "at": [
+      20.5944,
+      -100.376
+    ],
+    "facing": 248,
+    "distance": 540,
+    "rise": 0.24,
+    "lookUp": 16
+  },
+  "walk": {
+    "at": [
+      20.59445,
+      -100.37555
+    ],
+    "facing": 232,
+    "rise": -0.14
+  },
+  "landmarks": [
+    {"id":"w307091508","name":"Acueducto de Querétaro","wikidata":"Q5657059","names":{"es":"Acueducto de Querétaro","de":"Queretaro-Aquädukt","tr":"Querétaro Su Kemeri"}},
+    {"id":"w315814400","name":"Templo de Santa Rosa de Viterbo","wikidata":"Q56354202","names":{"es":"Templo de Santa Rosa de Viterbo","pt":"Templo de Santa Rosa de Viterbo"}},
+    {"id":"w304920474","name":"Teatro de la República","wikidata":"Q6139978","names":{"es":"Teatro de la República"}},
+    {"id":"w1497716071","name":"Templo de la Santa Cruz","wikidata":"Q5146830","names":{"es":"Templo y exconvento de la Cruz","fr":"Collège Santa Cruz de Querétaro","hi":"सांता क्रूज़ दे केरेतारो महाविद्यालय"}},
+    {"id":"r4147401","name":"Museo Regional de Querétaro","wikidata":"Q24511205","also":["r4147402"],"names":{"es":"Museo Regional de Querétaro"}}
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights along the water"
+    },
+    {
+      "name": "OpenGeoHub, GEDTM30 v1.2, edited by OpenCities",
+      "license": "CC BY 4.0",
+      "url": "https://zenodo.org/records/18887460",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Overture Maps Foundation, from Microsoft Global ML Building Footprints and Google Open Buildings",
+      "license": "ODbL-1.0 (Microsoft); CC BY 4.0, also offered under ODbL-1.0 (Google)",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Houses that OpenStreetMap doesn't have"
+    },
+    {
+      "name": "QROSCAPE: Querétaro en 3D (qroscape.top)",
+      "license": "MIT",
+      "url": "https://github.com/isaaccapitanachi/queretaro-en-3d",
+      "used": "3D models of seven historic landmarks (Acueducto de Querétaro, Templo de Santa Rosa de Viterbo, Teatro de la República, Templo de la Santa Cruz, Museo Regional de Querétaro, Catedral de Querétaro, Palacio de Gobierno)"
+    }
+  ]
+}

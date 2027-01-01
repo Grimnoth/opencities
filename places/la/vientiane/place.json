@@ -1,0 +1,261 @@
+{
+  "id": "la/vientiane",
+  "name": "Vientiane",
+  "region": "Vientiane Prefecture",
+  "country": "Laos",
+  "names": {
+    "zh": {
+      "name": "万象",
+      "region": "万象地区"
+    },
+    "es": {
+      "name": "Vientián",
+      "region": "Prefectura de Vientián"
+    },
+    "fr": {
+      "name": "Vientiane",
+      "region": "Préfecture de Vientiane"
+    },
+    "ja": {
+      "name": "ヴィエンチャン",
+      "region": "ヴィエンチャン"
+    },
+    "de": {
+      "name": "Vientiane",
+      "region": "Präfektur Vientiane"
+    },
+    "pt": {
+      "name": "Vienciana",
+      "region": "Prefeitura Vientiane"
+    },
+    "it": {
+      "name": "Vientiane",
+      "region": "Prefettura di Vientiane"
+    },
+    "ko": {
+      "name": "비엔티안",
+      "region": "비엔티안도"
+    },
+    "hi": {
+      "name": "व्यिंचन",
+      "region": "व्यिंचन प्रशासितक्षेत्र"
+    },
+    "pl": {
+      "name": "Wientian",
+      "region": "Prefektura Wientian"
+    },
+    "ru": {
+      "name": "Вьентьян",
+      "region": "Вьентьян"
+    },
+    "he": {
+      "name": "ויינטיאן"
+    },
+    "fi": {
+      "name": "Vientiane"
+    },
+    "ar": {
+      "name": "فيينتيان",
+      "region": "مقاطعة فيينتيان"
+    },
+    "id": {
+      "name": "Vientiane",
+      "region": "Prefektur Vientiane"
+    },
+    "tr": {
+      "name": "Vientiane"
+    },
+    "vi": {
+      "name": "Viêng Chăn"
+    },
+    "ne": {
+      "name": "भियनटियान"
+    },
+    "th": {
+      "name": "เวียงจันทน์",
+      "region": "นครหลวงเวียงจันทน์"
+    }
+  },
+  "kind": "city",
+  "center": [
+    17.969,
+    102.619
+  ],
+  "reach": 5000,
+  "elevation": 170.1,
+  "population": 783000,
+  "populationSource": "https://www.openstreetmap.org/relation/6979808",
+  "qualifies": "Vientiane has about 783,000 people.",
+  "osm": "relation/6979808",
+  "wikidata": "Q9326",
+  "within": null,
+  "alone": {
+    "source": "https://www.openstreetmap.org/relation/6979808",
+    "checked": "2026-12-31"
+  },
+  "style": "vientiane",
+  "maintainers": [
+    "dickinsonre"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 17122,
+    "drawn": 17122,
+    "recorded": 13,
+    "floors": 305,
+    "guessed": 16804,
+    "sections": 133,
+    "bridges": 2,
+    "trees": 13239,
+    "mappedTrees": 810,
+    "joined": 90230,
+    "blocks": 45729
+  },
+  "relief": 24,
+  "built": "2026-12-31",
+  "added": "2026-12-31",
+  "view": {
+    "at": [
+      17.977,
+      102.6371
+    ],
+    "facing": 240,
+    "distance": 360,
+    "rise": 0.28
+  },
+  "walk": {
+    "at": [
+      17.9762,
+      102.6352
+    ],
+    "facing": 70,
+    "rise": 0.1
+  },
+  "landmarks": [
+    {
+      "id": "r273288",
+      "name": "That Luang",
+      "wikidata": "Q1059720",
+      "names": {
+        "zh": "塔銮",
+        "es": "Pha That Luang",
+        "fr": "Pha That Luang",
+        "ja": "タート・ルアン",
+        "de": "Pha That Luang",
+        "pt": "Pha That Luang",
+        "it": "Pha That Luang",
+        "ko": "파탓루앙",
+        "hi": "फा थाट ल्वाङ",
+        "pl": "Pha That Luang",
+        "ru": "Пха Тхатлуанг",
+        "he": "פא תאט לואנג",
+        "ar": "فا ذات لوانج",
+        "id": "Pha That Luang",
+        "vi": "Thạt Luông",
+        "th": "พระธาตุหลวง"
+      }
+    },
+    {
+      "id": "w41566774",
+      "name": "Patuxai",
+      "wikidata": "Q1442518",
+      "names": {
+        "zh": "凱旋門",
+        "es": "Patūsai",
+        "fr": "Patouxai",
+        "ja": "アヌサーワリー・パトゥーサイ",
+        "de": "Patūsai",
+        "pt": "Patuxai",
+        "it": "Patūsai",
+        "hi": "पातूसय",
+        "pl": "Patūsai",
+        "ru": "Триумфальная арка Патусай",
+        "he": "פטוסאי",
+        "fi": "Patuxai",
+        "id": "Patūsai",
+        "vi": "Patuxai",
+        "th": "ปะตูไซ"
+      }
+    },
+    {
+      "id": "r946799",
+      "name": "Wat Si Saket",
+      "wikidata": "Q1442048",
+      "names": {
+        "zh": "沙格庙",
+        "fr": "Vat Sisakhet",
+        "ja": "ワット・シーサケット",
+        "de": "Wat Si Saket",
+        "hi": "वाट सी साकेत",
+        "pl": "Wat Si Saket",
+        "ru": "Ват Сисакет",
+        "id": "Wat Si Saket",
+        "tr": "Wat Si Saket",
+        "vi": "Wat Si Saket",
+        "th": "วัดสีสะเกด"
+      }
+    },
+    {
+      "id": "w37886433",
+      "name": "Haw Phra Kaew",
+      "wikidata": "Q1442509",
+      "names": {
+        "zh": "玉佛寺",
+        "fr": "Vat Phra Kèo",
+        "ja": "ホー・プラ・ケオ",
+        "it": "Ho Pha Keo",
+        "pl": "Haw Phra Kaew",
+        "ru": "Хо Пха Кео",
+        "id": "Haw Phra Kaew",
+        "tr": "Phrakeo",
+        "vi": "Chùa Phra Keo",
+        "th": "หอพระแก้ว"
+      }
+    },
+    {
+      "id": "w42389632",
+      "name": "Wat Si Muang",
+      "wikidata": "Q1441659",
+      "names": {
+        "zh": "西孟寺",
+        "fr": "Vat Simuong",
+        "ja": "ワット・シームアン",
+        "de": "Wat Si Muang",
+        "pl": "Wat Si Muang",
+        "ru": "Ват Симыанг",
+        "id": "Wat Si Muang",
+        "vi": "Wat Si Muang",
+        "th": "วัดสีเมือง"
+      }
+    }
+  ],
+  "private": [
+    "w960143788"
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Overture Maps Foundation, from Microsoft Global ML Building Footprints and Google Open Buildings",
+      "license": "ODbL-1.0 (Microsoft); CC BY 4.0, also offered under ODbL-1.0 (Google)",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Houses that OpenStreetMap doesn't have"
+    },
+    {
+      "name": "dickinsonre",
+      "license": "CC0-1.0",
+      "url": "https://github.com/dickinsonre/opencities",
+      "used": "Shape of That Luang"
+    }
+  ]
+}

@@ -3,7 +3,7 @@ import { buildCity, type SceneData } from "./build.ts";
 import { type Edits, flatten, type Place } from "./data.ts";
 import { type Area, blendAt, drawerOf, mapFor, maskGrid, neighborX, ownerOf } from "./area-window.ts";
 import { zeroOf } from "./sea.mjs";
-import { squaresFrom, unpack } from "./pack.ts";
+import { baseOf, squaresFrom, unpack } from "./pack.ts";
 import { bringIn, type Rows, type Spot } from "./squares.ts";
 import { lookOf } from "./styles.ts";
 import { drivesLeft } from "./traffic.ts";
@@ -69,7 +69,7 @@ export function sharesOf(sizes: number[], room: number) {
 export function fitting(all: Spot[], drawn: Spot[], size: number, room: number, far: (s: Spot) => number) {
   const now: Spot[] = [], later: Spot[] = [];
   let used = size - all.reduce((sum, s) => sum + (s.mb ?? 0), 0);
-  for (const s of [...drawn].sort((a, b) => far(a) - far(b))) if (!later.length && used + (s.mb ?? 0) <= room) { now.push(s); used += s.mb ?? 0; } else later.push(s);
+  for (const s of [...drawn].sort((a, b) => far(a) - far(b))) if (!later.length && used + (s.mb ?? 0) <= room + 0.01) { now.push(s); used += s.mb ?? 0; } else later.push(s);
   return { now, later, used };
 }
 /** What `fitting` changes after the view has moved. A square that is `here` stays until others are clearly closer, so moving back and forth changes nothing. */
@@ -151,7 +151,8 @@ const UNCUT = /* glsl */ `
 /** What `city.square` and `city.small` built, to take it away again. */
 type Parts = Parameters<City["takeAway"]>[0];
 /** Draws the cities next to this one in the same picture, so a map has no end where another one begins. Each spot is drawn by one city only. */
-export function besides({ place, low, ground, renderer, base, get, rest, gone, eye, wake, credit, sky, clock }: {
+export function besides({ place, low, ground, renderer, base, get, rest, gone, eye, wake, credit, sky, clock, day: opened = null }: {
+  /** The time of the year it opens in, or null for today. */ day?: string | null;
   /** The open map's own, so lights that cross from one map to the next move as one. */
   clock: City["clock"];
   sky: City["pictures"]["uniforms"];
@@ -202,7 +203,7 @@ export function besides({ place, low, ground, renderer, base, get, rest, gone, e
       material.needsUpdate = true;
     }
   });
-  let street = false, closed = false, ready = false, help = false, time: Parameters<City["setTime"]>[0] | null = null, weather: Parameters<City["setWeather"]> = [null], day: string | null = null;
+  let street = false, closed = false, ready = false, help = false, time: Parameters<City["setTime"]>[0] | null = null, weather: Parameters<City["setWeather"]> = [null], day = opened;
   let calm = { key: "", since: 0 }, again: ReturnType<typeof setTimeout> | undefined;
   const over = () => closed || gone();
   const sizes = near.map((a) => a.shapes ?? 0), room = ROOM - (place.shapes ?? 0), shares = sharesOf(sizes, room), /** What each one that is here or on its way takes. */ held = near.map(() => 0);
@@ -255,13 +256,13 @@ export function besides({ place, low, ground, renderer, base, get, rest, gone, e
     const area = near[i], folder = `${base}/${area.id}`, { x, z } = boxes[i], quit = () => over() || open[i] !== null;
     const theirPlace = await get<Place>(`${folder}/place.json`), plan = theirPlace.squares;
     if (!plan) throw new Error(`${area.id} has no squares.`);
-    const large = theirPlace.files ?? folder, files = `${large}/squares/${plan.made}`, data = unpack(await get<SceneData>(`${files}/${plan.packed ? "base-packed" : "base"}.json`));
+    const large = theirPlace.files ?? folder, files = `${large}/squares/${plan.made}`, data = unpack(await get<SceneData>(`${files}/${baseOf(plan)}.json`));
     const square = squaresFrom(plan.spots, (name) => get<Rows>(`${files}/${name}.json`));
     await rest();
     if (quit()) return;
     const from = (a: [number, number]): [number, number] => { const [e, n] = flatten(theirPlace.center)(a); return [e / 2, n / 2]; }, { near: close, mid } = theirPlace.photoSpots ?? {};
     const looked = [close, mid, theirPlace.view?.at, theirPlace.walk?.at].flatMap((a) => (a ? [from(a)] : [])).map(([e, n]): [number, number] => [e, -n]);
-    const city = await buildCity(data, lookOf(theirPlace), { latitude: theirPlace.center[0], zero: zeroOf(data.hills, theirPlace), base: large, photos: theirPlace.photos, spots: { ...(close && { near: from(close) }), ...(mid && { mid: from(mid) }) }, ...(theirPlace.photoSpots && looked.length && { focus: looked }), style: theirPlace.style, country: theirPlace.id.split("/")[0], left: drivesLeft(theirPlace.id), ...(theirPlace.lit && { lights: theirPlace.center, again: wake }), ...(theirPlace.merry && { christmas: theirPlace.center, merry: theirPlace.merry }), ...(theirPlace.clock && { hours: `${folder}/hours.json` }), blossoms: theirPlace.blossoms, first: true, stream: plan.stream === true }, rest);
+    const city = await buildCity(data, lookOf(theirPlace), { latitude: theirPlace.center[0], zero: zeroOf(data.hills, theirPlace), base: large, photos: theirPlace.photos, spots: { ...(close && { near: from(close) }), ...(mid && { mid: from(mid) }) }, ...(theirPlace.photoSpots && looked.length && { focus: looked }), style: theirPlace.style, country: theirPlace.id.split("/")[0], left: drivesLeft(theirPlace.id), ...(theirPlace.lit && { lights: theirPlace.center, again: wake }), ...(theirPlace.merry && { christmas: theirPlace.center, merry: theirPlace.merry }), ...(theirPlace.clock && { hours: `${folder}/hours.json` }), blossoms: theirPlace.blossoms, day, first: true, stream: plan.stream === true }, rest);
     if (quit()) return city.dispose();
     let shown = false;
     const drawn = plan.spots.filter((s) => draws(i, s)), farFrom = (at: { x: number; z: number }) => ({ box }: Spot) => Math.hypot((box[0] + box[2]) / 4 - (at.x - x), -(box[1] + box[3]) / 4 - (at.z - z));

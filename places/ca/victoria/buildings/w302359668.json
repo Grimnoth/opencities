@@ -1,0 +1,68 @@
+{
+  "id": "w302359668",
+  "name": "812 Wharf Street",
+  "by": "gdilla",
+  "shapeSources": [
+    "https://lidar.gov.bc.ca/",
+    "https://www.openstreetmap.org/way/302359668"
+  ],
+  "notes": "The roof is a deck level with Wharf Street, about 9.5 m above the sea in the province's laser scan of November 2023. Its height is given from the average ground around it, which falls about 7 m toward the harbor. The taller building at its north corner is drawn on its own. Windows and colors are estimated.",
+  "sections": [
+    {
+      "outline": [
+        [
+          48.422764,
+          -123.368733
+        ],
+        [
+          48.422773,
+          -123.36876
+        ],
+        [
+          48.422759,
+          -123.368773
+        ],
+        [
+          48.422782,
+          -123.368848
+        ],
+        [
+          48.422795,
+          -123.368841
+        ],
+        [
+          48.422845,
+          -123.36899
+        ],
+        [
+          48.422867,
+          -123.368976
+        ],
+        [
+          48.422885,
+          -123.369037
+        ],
+        [
+          48.422813,
+          -123.369091
+        ],
+        [
+          48.422831,
+          -123.369145
+        ],
+        [
+          48.422773,
+          -123.369186
+        ],
+        [
+          48.422652,
+          -123.368821
+        ]
+      ],
+      "top": 2.4,
+      "windows": "auto",
+      "wall": "#b7b1a5",
+      "roofColor": "#a3a29c"
+    }
+  ]
+}

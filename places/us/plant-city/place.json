@@ -1,0 +1,175 @@
+{
+  "id": "us/plant-city",
+  "name": "Plant City",
+  "region": "Florida",
+  "country": "United States",
+  "names": {
+    "zh": {
+      "name": "Plant City",
+      "region": "佛罗里达州"
+    },
+    "es": {
+      "name": "Plant City",
+      "region": "Florida"
+    },
+    "fr": {
+      "name": "Plant City",
+      "region": "Floride"
+    },
+    "ja": {
+      "name": "Plant City",
+      "region": "フロリダ州"
+    },
+    "de": {
+      "name": "Plant City",
+      "region": "Florida"
+    },
+    "pt": {
+      "name": "Plant City",
+      "region": "Flórida"
+    },
+    "it": {
+      "name": "Plant City",
+      "region": "Florida"
+    },
+    "ko": {
+      "name": "Plant City",
+      "region": "플로리다"
+    },
+    "hi": {
+      "name": "Plant City",
+      "region": "फ़्लोरिडा"
+    },
+    "pl": {
+      "name": "Plant City",
+      "region": "Floryda"
+    },
+    "ru": {
+      "name": "Plant City",
+      "region": "Флорида"
+    },
+    "he": {
+      "name": "Plant City",
+      "region": "פלורידה"
+    },
+    "fi": {
+      "name": "Plant City",
+      "region": "Florida"
+    },
+    "ar": {
+      "name": "Plant City",
+      "region": "فلوريدا"
+    },
+    "id": {
+      "name": "Plant City",
+      "region": "Florida"
+    },
+    "tr": {
+      "name": "Plant City",
+      "region": "Florida"
+    },
+    "vi": {
+      "name": "Plant City",
+      "region": "Florida"
+    },
+    "ne": {
+      "name": "Plant City",
+      "region": "फ्लोरिडा"
+    },
+    "th": {
+      "name": "Plant City",
+      "region": "รัฐฟลอริดา"
+    }
+  },
+  "kind": "city",
+  "center": [
+    28.017,
+    -82.1235
+  ],
+  "reach": 3200,
+  "elevation": 38.2,
+  "population": 31727,
+  "populationSource": "https://www.openstreetmap.org/relation/117704",
+  "qualifies": "Plant City has about 31,727 people.",
+  "osm": "relation/117704",
+  "wikidata": "Q1979443",
+  "within": null,
+  "alone": {
+    "source": "https://www.openstreetmap.org/relation/117704",
+    "checked": "2026-12-31"
+  },
+  "style": "florida",
+  "maintainers": [
+    "dickinsonre"
+  ],
+  "photos": [
+    640,
+    1472,
+    3360
+  ],
+  "counts": {
+    "mapped": 6142,
+    "drawn": 9935,
+    "recorded": 3023,
+    "floors": 128,
+    "guessed": 6784,
+    "sections": 18,
+    "bridges": 33,
+    "trees": 27350,
+    "mappedTrees": 0,
+    "canopy": 27350
+  },
+  "relief": 14,
+  "built": "2026-12-31",
+  "added": "2026-12-31",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Overture Maps Foundation, from Microsoft Global ML Building Footprints",
+      "license": "ODbL-1.0",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Houses that OpenStreetMap doesn't have"
+    },
+    {
+      "name": "USDA NAIP through USGS",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+      "used": "Aerial photos, and where trees stand in parks"
+    }
+  ],
+  "landmarks": [
+    {"id":"w422829433","name":"Union Station Museum"},
+    {"id":"w418203376","name":"Plant City Hall"},
+    {"id":"w418203397","name":"First Baptist Church"},
+    {"id":"w353920364","name":"TECO Expo Hall"},
+    {"id":"w418203396","name":"Bruton Memorial Library","wikidata":"Q16954232","names":{}}
+  ],
+  "view": {
+    "at": [
+      28.0165,
+      -82.1235
+    ],
+    "facing": 200,
+    "distance": 420,
+    "rise": 0.3
+  },
+  "walk": {
+    "at": [
+      28.016,
+      -82.1225
+    ],
+    "facing": 200,
+    "rise": 0.05
+  }
+}

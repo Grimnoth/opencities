@@ -1,0 +1,32 @@
+{
+  "w540124324": {
+    "name": "Devisthan Ekata Samaj",
+    "use": "ngo"
+  },
+  "w840136086": {
+    "name": "Sakela Gaunpalika Office",
+    "use": "house",
+    "website": "https://www.sakelamun.gov.np/"
+  },
+  "w906085933": {
+    "name": "Diktal Rupakot Majhuwagadhi Municipal Office",
+    "use": "house",
+    "website": "https://www.rupakotmajhuwagadhimun.gov.np/"
+  },
+  "w1086031541": {
+    "name": "Shree Janajagriti Secondary School",
+    "use": "school"
+  },
+  "w1086031542": {
+    "name": "Shubam foundation Learning center",
+    "use": "library"
+  },
+  "w1086031543": {
+    "name": "Shubam foundation Learning center",
+    "use": "library"
+  },
+  "w787081514": {
+    "name": "Khotang District Hospital",
+    "use": "hospital"
+  }
+}

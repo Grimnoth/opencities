@@ -1,0 +1,31 @@
+{
+  "about": "White, cream and sand painted apartment towers with blue-gray glass and flat terraces, over white villas and old-town houses in white and pastel plaster under orange clay tiles, on dry pine ground beside pale gray and ocher limestone.",
+  "walls": [
+    "#efebe2",
+    "#e6dfd1",
+    "#f2f0eb",
+    "#dfd0b5",
+    "#e2c9b0",
+    "#d3cdc2"
+  ],
+  "roofs": [
+    "#b9ab9b",
+    "#a89a8d",
+    "#cac3b8"
+  ],
+  "ground": "#a9a08f",
+  "road": "#525357",
+  "green": "#64784a",
+  "tiles": [
+    "#b56d4c",
+    "#a96047",
+    "#bd7b58",
+    "#9d5f48"
+  ],
+  "wild": "#5f6d46",
+  "rock": "#dcd8d1",
+  "clear": 30000,
+  "glass": 0.35,
+  "photo": 0.45,
+  "close": 1280
+}

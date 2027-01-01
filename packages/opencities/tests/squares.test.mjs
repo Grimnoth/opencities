@@ -5,6 +5,7 @@ import test from "node:test";
 import { fileURLToPath } from "node:url";
 import { buildingGeometry } from "../src/engine/build.ts";
 import { compact } from "../src/engine/corners.ts";
+import { USE, useOf } from "../src/engine/data.ts";
 import { decksOf, groundOf } from "../src/engine/hills.ts";
 import { modelGeometry } from "../src/engine/models.ts";
 import { hutsIn, roofed } from "../src/engine/huts.ts";
@@ -77,6 +78,18 @@ test("smaller numbers keep positions and what picks a wall's look exact", () => 
 });
 
 test("buildings keep their numbers when others are taken out", () => assert.deepEqual(numbersOf(4, [0, 2, 3]), [1, 4, 5, 6]));
+
+test("what a building is used for reaches its windows, apart from how much is known", () => {
+  const ring = [0, 0, 40, 0, 40, 30, 0, 30], uses = { w1: USE.home, w2: USE.office };
+  const { rows } = cut({ buildings: [["w1", 60, ...ring], ["w2", 60, ...ring.map((v) => v + 200)], ["w3", 60, ...ring.map((v) => v + 400)]], stadiums: [], roads: [], green: [], water: [] }, [40, -74], undefined, () => 2, false, undefined, (id) => uses[id] ?? 0);
+  const all = Object.assign({}, ...[...rows.values()].map((r) => r.u ?? {}));
+  assert.deepEqual(all, { w1: USE.home, w2: USE.office });
+  const both = compact(buildingGeometry({ buildings: [["w1", 60, ...ring]], stadiums: [] }, () => 0, () => 2, undefined, undefined, false, false, (id) => uses[id])).attributes.aTurn.array[3];
+  // The shader reads it as floor(known / 4) for the use, and the rest for how much is known.
+  const known = Math.floor(both / 8);
+  assert.deepEqual([Math.floor(known / 4), known % 4], [USE.home, 2]);
+  assert.deepEqual([useOf({ use: "apartments" }), useOf({ use: "hotel" }), useOf({ use: "church" }), useOf({ use: "retail" }), useOf()], [USE.home, USE.hotel, USE.none, USE.guess, USE.guess]);
+});
 
 test("buildings keep their look when one is drawn by hand, also where some get pitched roofs", () => {
   // Small houses, which may get a tile roof, between large blocks, which never do.

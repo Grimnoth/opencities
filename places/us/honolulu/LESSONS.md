@@ -1,5 +1,11 @@
 # Lessons from Honolulu
 
+## Waikīkī, Kaimana Beach and Waiʻalae Avenue
+
+- After rebuilding the map or measuring the ground again, run `node --experimental-strip-types site/scripts/art/honolulu-south.mjs places/us/honolulu` for the hotels, Hau Tree, lifeguard station, Queen Theater and beachfront trees. Run `node --experimental-strip-types site/scripts/art/honolulu-sections.mjs places/us/honolulu` for the Waiʻalae shops. Each storefront uses its own ground level because the street climbs about 15 m across these blocks.
+- `waikiki-trees.json` records selected crowns from multiple laser returns, in half meters east and north, then height in decimeters and tree shape. The selection excludes streets, buildings and water. A narrow crown suggests a palm, not an identification. The Moana's broad crown is one banyan, not a palm for every high point. The script skips any tree within 4 m of one already on the map.
+- Give Hau Tree its restaurant node, separate from the hotel. Its canopy is open to walkers, with floor strips under the tables so people stand on the terrace rather than the sand.
+
 ## Kaalawai Place
 
 - `node --experimental-strip-types site/scripts/art/kaalawai.mjs places/us/honolulu` draws the lane, its 27 houses and gardens, and plants their trees. Run it again after `npm run new`, `npm run measure` or a change of the ground. It is safe to repeat.

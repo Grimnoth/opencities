@@ -1,0 +1,81 @@
+{
+  "id": "np/dunai",
+  "name": "Dunai",
+  "region": "Karnali Province",
+  "country": "Nepal",
+  "kind": "city",
+  "center": [
+    28.9555,
+    82.8925
+  ],
+  "reach": 3800,
+  "population": 9861,
+  "populationSource": "https://www.citypopulation.de/en/nepal/mun/admin/dolpa/6207__thuli_bheri/",
+  "qualifies": "Dunai is in Thuli Bheri Municipality, which has about 9,861 people.",
+  "osm": "relation/10495601",
+  "wikidata": "Q55887648",
+  "style": "city",
+  "maintainers": [
+    "meravi"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 1110,
+    "drawn": 1110,
+    "recorded": 0,
+    "floors": 1,
+    "guessed": 1109,
+    "sections": 3,
+    "bridges": 0,
+    "trees": 45085,
+    "mappedTrees": 0
+  },
+  "relief": 2010,
+  "built": "2026-12-31",
+  "added": "2026-12-31",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "view": {
+    "at": [
+      28.9555,
+      82.8925
+    ],
+    "facing": 35,
+    "distance": 600,
+    "rise": 0.35
+  },
+  "landmarks": [
+    {
+      "id": "w352676268",
+      "name": "Survey Office Dolpa"
+    },
+    {
+      "id": "w759852652",
+      "name": "Thulibheri Municipal Office"
+    },
+    {
+      "id": "w897896963",
+      "name": "Ward No. 10 Office, ThuliBheri"
+    },
+    {
+      "id": "w366348232",
+      "name": "Dunai Gompa"
+    },
+    {
+      "id": "w366348252",
+      "name": "Sulighat gulma"
+    }
+  ]
+}

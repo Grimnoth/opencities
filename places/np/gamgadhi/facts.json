@@ -1,0 +1,191 @@
+{
+  "w392198943": {
+    "name": "Shree Nera L.S.School(Block A)",
+    "use": "school"
+  },
+  "w392198944": {
+    "name": "Shree Nera L.S.School(Block B)",
+    "use": "school"
+  },
+  "w392198945": {
+    "name": "Shree Nera L.S.School(Block C)",
+    "use": "school"
+  },
+  "w392198946": {
+    "name": "Shree Nera L.S.School(Block D)",
+    "use": "school"
+  },
+  "w392198947": {
+    "name": "Shree Nera L.S.School(Block D)",
+    "use": "school"
+  },
+  "w392198948": {
+    "use": "house"
+  },
+  "w392198949": {
+    "use": "house"
+  },
+  "w392198950": {
+    "use": "house"
+  },
+  "w392198952": {
+    "use": "house"
+  },
+  "w392198953": {
+    "use": "house"
+  },
+  "w392198956": {
+    "use": "house"
+  },
+  "w392198957": {
+    "use": "house"
+  },
+  "w392198959": {
+    "use": "house"
+  },
+  "w392198960": {
+    "use": "house"
+  },
+  "w392198961": {
+    "use": "house"
+  },
+  "w392198962": {
+    "use": "house"
+  },
+  "w392198963": {
+    "use": "house"
+  },
+  "w392198965": {
+    "use": "house"
+  },
+  "w392198966": {
+    "use": "house"
+  },
+  "w392198967": {
+    "use": "house"
+  },
+  "w392198968": {
+    "use": "house"
+  },
+  "w392198969": {
+    "use": "house"
+  },
+  "w392198970": {
+    "use": "house"
+  },
+  "w392198973": {
+    "use": "house"
+  },
+  "w392198985": {
+    "use": "house"
+  },
+  "w392199121": {
+    "name": "Chhayanath mahdev mandir",
+    "use": "place_of_worship"
+  },
+  "w392199133": {
+    "name": "English Boarding",
+    "use": "school"
+  },
+  "w392199135": {
+    "name": "karkiwada school",
+    "use": "school"
+  },
+  "w392199218": {
+    "name": "office building"
+  },
+  "w392235378": {
+    "name": "Community Forest Office",
+    "use": "yes"
+  },
+  "w392235379": {
+    "name": "Jumli Temple",
+    "use": "place_of_worship"
+  },
+  "w392236831": {
+    "name": "Kalika temple (Khas)",
+    "use": "place_of_worship"
+  },
+  "w392236854": {
+    "name": "Rara Campus",
+    "use": "college"
+  },
+  "w392388447": {
+    "name": "District Administration office Mugu",
+    "use": "government"
+  },
+  "w392388647": {
+    "name": "malika mandir",
+    "use": "house"
+  },
+  "w583159668": {
+    "name": "Birthing centre"
+  },
+  "w743203917": {
+    "name": "Armed police force, office,Mugu",
+    "use": "government"
+  },
+  "w743773265": {
+    "name": "Jail office, Mugu"
+  },
+  "w750429239": {
+    "name": "Rara Shangri-La Resort",
+    "height": 10.8,
+    "use": "hotel"
+  },
+  "w755873648": {
+    "name": "Temple"
+  },
+  "w769206253": {
+    "name": "Shree Mahakali Secondary School, Mugu",
+    "use": "school"
+  },
+  "w769207394": {
+    "name": "District Forest Office, Mugu",
+    "use": "government"
+  },
+  "w769209890": {
+    "name": "District Police Office, Mugu",
+    "use": "government"
+  },
+  "w769214627": {
+    "name": "Chhayanath Rara Municipality Office"
+  },
+  "w769214628": {
+    "name": "District Court, Mugu"
+  },
+  "w769214629": {
+    "name": "District Court,Mugu",
+    "use": "government"
+  },
+  "w769234098": {
+    "name": "Chhayanath Rara Municipality Ward No 2 Office"
+  },
+  "w769265816": {
+    "name": "Chhayanath Rara Municipal Office",
+    "use": "government",
+    "website": "https://www.chhayanathraramun.gov.np/"
+  },
+  "w769265838": {
+    "name": "Food Corporation Mugu",
+    "use": "government"
+  },
+  "w769268607": {
+    "name": "District Post Office, Mugu",
+    "use": "government"
+  },
+  "w771065909": {
+    "name": "NIC, Asia Bank"
+  },
+  "w771065910": {
+    "name": "Rastriya banijya Bank,Branch, Mugu"
+  },
+  "w771218574": {
+    "name": "District Coordination Office,Mugu",
+    "use": "government"
+  },
+  "w1108442341": {
+    "name": "Rara Shangri-La Hospitality",
+    "use": "terrace"
+  }
+}

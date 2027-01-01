@@ -1,0 +1,68 @@
+{
+ "id": "w708005296",
+ "name": "Duna de Zaera",
+ "by": "minijbs07",
+ "facts": {},
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/708005296"
+ ],
+ "notes": "Plain on purpose, because the design is recent: one low block. The outline is from OpenStreetMap. The height and the colors are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     43.4613534,
+     -3.790687
+    ],
+    [
+     43.4613406,
+     -3.7898982
+    ],
+    [
+     43.4613429,
+     -3.7898324
+    ],
+    [
+     43.4613524,
+     -3.7897026
+    ],
+    [
+     43.461378,
+     -3.7894737
+    ],
+    [
+     43.4613893,
+     -3.7893537
+    ],
+    [
+     43.4614685,
+     -3.7893677
+    ],
+    [
+     43.4614924,
+     -3.7895589
+    ],
+    [
+     43.4616146,
+     -3.7905855
+    ],
+    [
+     43.4615967,
+     -3.7905869
+    ],
+    [
+     43.4615974,
+     -3.7906122
+    ],
+    [
+     43.4615992,
+     -3.7906802
+    ]
+   ],
+   "top": 5,
+   "wall": "#c8c4bc",
+   "windows": "none",
+   "roofColor": "#b89468"
+  }
+ ]
+}

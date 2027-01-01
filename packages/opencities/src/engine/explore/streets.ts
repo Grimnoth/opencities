@@ -2,7 +2,7 @@ import * as THREE from "three";
 import { pairs } from "../facades.ts";
 import type { Place } from "../data.ts";
 import type { Ground } from "../hills.ts";
-import { UNPAVED } from "../paved.ts";
+import { UNOPENED, UNPAVED } from "../paved.ts";
 import { inPit, type Pit } from "../pit.ts";
 import { drape } from "./drape.ts";
 import type { Solid } from "../pick.ts";
@@ -23,7 +23,7 @@ import { darkens } from "../tunnel-light.ts";
 type Road = [width: number, ...line: number[]];
 /** With `setts`, stones lie in rows across each street instead of facing north. That many of the first walking streets and squares are small setts, and the rest are slabs. */
 export type Paths = { walk: Road[]; plazas: number[][]; cycles: Road[]; blue: Road[]; setts?: [walk: number, plazas: number] };
-export type Skin = { defines: Record<string, number>; uniforms: Record<string, THREE.IUniform> };
+export type Skin = { defines: Record<string, number>; uniforms: Record<string, THREE.IUniform>; localPaving?: boolean };
 /** How far streets are drawn in detail, how far someone walks before they are drawn again, and how long each piece is. */
 const REACH = 280, AGAIN = 70, STEP = 3;
 /** How far from a person trunks have soil around them, and how far someone walks before they are looked up again. */
@@ -74,6 +74,23 @@ export function throughAt(at: readonly [x: number, y: number], own: readonly [x:
 /** Real streets around a person: asphalt or concrete, sidewalks, lines and crossings. The map alone has only a picture of the ground. The widths come from the map, and the markings are the usual ones of the place, from `road-marks.ts`. `single` holds the one-way roads. */
 export function streetsOf(scene: THREE.Scene, roads: Road[], green: number[][], ground: Ground, skin: Skin, country = false, pits: Pit[] = [], arms = armsOf(roads), small = false, junctions: (x: number, z: number) => Junctions = () => ({ boxes: new Map(), middles: [] }), marks: Marks = PLAIN, single: ReadonlySet<Road> = new Set(), walks: Walks = [], concrete = false, style?: StreetLook) {
   const cut = inPit(pits), mirror = mirrorOf(small), painted = markUniforms(marks);
+  // Islamabad RC3: one shared, repeatable 256px mipmapped channel for road aggregate.
+  let chips: THREE.DataTexture | undefined;
+  if (skin.localPaving) {
+    const side = 256, pixels = new Uint8Array(side * side);
+    let seed = 72631;
+    for (let i = 0; i < pixels.length; i++) {
+      seed ^= seed << 13; seed ^= seed >>> 17; seed ^= seed << 5;
+      pixels[i] = seed >>> 24;
+    }
+    chips = new THREE.DataTexture(pixels, side, side, THREE.RedFormat);
+    chips.wrapS = chips.wrapT = THREE.RepeatWrapping;
+    chips.generateMipmaps = true;
+    chips.minFilter = THREE.LinearMipmapLinearFilter;
+    chips.magFilter = THREE.LinearFilter;
+    chips.anisotropy = 4;
+    chips.needsUpdate = true;
+  }
   const parks = green.map((g) => { const ring = pairs(g); return { ring, box: new THREE.Box2().setFromPoints(ring) }; });
   const inPark = (p: THREE.Vector2) => parks.some(({ ring, box }) => { if (!box.containsPoint(p)) return false; let is = false; for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) { const a = ring[i], b = ring[j]; if (a.y > p.y !== b.y > p.y && p.x < ((b.x - a.x) * (p.y - a.y)) / (b.y - a.y) + a.x) is = !is; } return is; });
   // One look for every cobbled street of a place, walking streets included. Without a look of its own, a stone is 14 cm and gray.
@@ -82,7 +99,8 @@ export function streetsOf(scene: THREE.Scene, roads: Road[], green: number[][], 
   const tone = (hex?: string) => { const n = parseInt(hex?.slice(1) ?? "0", 16); return new THREE.Vector4((n >> 16) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255, hex ? 1 : 0); };
   const own = style?.curb || style?.median ? { uCurb: { value: tone(style.curb) }, uMedian: { value: tone(style.median) } } : null;
   const mesh = (order: number, walk: number) => {
-    const m = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.ShaderMaterial({ defines: { ...skin.defines, ...darkens(skin.uniforms), ...(small && { SMALL: 1 }), ...(concrete && { CONCRETE: 1 }), ...(own && walk === 1 && { LOCAL_STREET: 1 }) }, vertexShader: streetVertex, fragmentShader: streetFragment, uniforms: { ...skin.uniforms, ...mirror.uniforms, ...painted, ...stones, ...(own && walk === 1 && own), uWalk: { value: walk } }, side: THREE.DoubleSide, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: walk===1?0:-2, polygonOffsetUnits: -8, ...(walk !== 1 && UNPAVED) }));
+    const m = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.ShaderMaterial({ defines: { ...skin.defines, ...darkens(skin.uniforms), ...(small && { SMALL: 1 }), ...(concrete && { CONCRETE: 1 }), ...(own && walk === 1 && { LOCAL_STREET: 1 }), ...(chips && walk === 0 && { LOCAL_PAVING: 1 }) }, vertexShader: streetVertex, fragmentShader: streetFragment, uniforms: { ...skin.uniforms, ...mirror.uniforms, ...painted, ...stones, ...(own && walk === 1 && own), uWalk: { value: walk } }, side: THREE.DoubleSide, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: walk===1?0:-2, polygonOffsetUnits: -8, ...(walk === 1 ? UNOPENED : UNPAVED) }));
+    if (chips && walk === 0) m.material.uniforms.uAggregate = { value: chips };
     m.renderOrder = order; m.frustumCulled = false;
     scene.add(m);
     return m;
@@ -512,11 +530,22 @@ export function streetsOf(scene: THREE.Scene, roads: Road[], green: number[][], 
       }
       return height;
     },
-    floor(x: number, base: number, z: number) {
+    /** Whether a sidewalk as drawn now covers a spot, or comes within `near` meters of it. */
+    paved(x: number, z: number, near = 0) {
+      for (const [u, v] of near ? [[0, 0], [near, 0], [-near, 0], [0, near], [0, -near]] : [[0, 0]]) {
+        if (!cells[0]?.has(cell(x + u) * 65536 + cell(z + v))) continue;
+        const base = ground(x + u, z + v);
+        if (this.floor(x + u, base, z + v, true) > base + 0.01) return true;
+      }
+      return false;
+    },
+    /** With `walks`, only sidewalks count, not asphalt or paving. */
+    floor(x: number, base: number, z: number, walks = false) {
       if (!cells.length || Math.abs(base - ground(x,z)) > 0.05) return base;
       const key = cell(x) * 65536 + cell(z);
       let top = base;
       for (const [n, own] of cells.entries()) {
+        if (walks && n) break;
         const list = own.get(key);
         if (!list) continue;
         const { geometry, position: at, scale } = layers[n], pos = geometry.getAttribute("position"), ids = geometry.index!.array;
@@ -538,6 +567,11 @@ export function streetsOf(scene: THREE.Scene, roads: Road[], green: number[][], 
     materials: () => layers.map((m) => m.material),
     /** Leaves out the streets that are only for walking, where the footpaths draw their paving. Otherwise a plaza would get asphalt and curbs. */
     walking(is: (road: Road) => boolean) { walked = is; again(); },
+    hasSidewalk(road: Road, side: "left" | "right") {
+      if (country || walked?.(road) || beside(road)?.[side] === false) return false;
+      const mid = 1 + 2 * (road.length >> 2);
+      return !inPark(new THREE.Vector2(road[mid] / 2, road[mid + 1] / 2));
+    },
     sidewalks(read: (i: number) => Sidewalk | undefined) {
       sidewalks = new Map();
       for (const [i, road] of roads.entries()) {
@@ -600,6 +634,6 @@ export function streetsOf(scene: THREE.Scene, roads: Road[], green: number[][], 
     },
     /** Chooses the lights to mirror around a spot. Cars move, so this runs every frame. */
     lights(signs: readonly NightSource[], cars: readonly VehicleSpot[], x: number, z: number) { mirror.lights(nearbyLights(signs, cars, x, z)); },
-    dispose() { next = undefined; cells = []; mirror.dispose(); for (const m of beds ? [...layers, beds] : layers) { m.removeFromParent(); m.geometry.dispose(); m.material.dispose(); } },
+    dispose() { next = undefined; cells = []; chips?.dispose(); mirror.dispose(); for (const m of beds ? [...layers, beds] : layers) { m.removeFromParent(); m.geometry.dispose(); m.material.dispose(); } },
   };
 }

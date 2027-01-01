@@ -1,0 +1,109 @@
+{
+ "id": "r2297508",
+ "name": "Gallery around the Silver Pagoda",
+ "by": "dickinsonre",
+ "facts": {},
+ "shapeSources": [
+  "https://www.openstreetmap.org/relation/2297508",
+  "https://commons.wikimedia.org/wiki/File:Throne_Hall_Royal_Palace_Cambodia_0546.jpg"
+ ],
+ "notes": "The outline is from OpenStreetMap. The height, the kind of roof and the colors are typical of the palace and estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     11.5625468,
+     104.930894
+    ],
+    [
+     11.5615282,
+     104.9315139
+    ],
+    [
+     11.5616188,
+     104.9315353
+    ],
+    [
+     11.562514,
+     104.9309834
+    ]
+   ],
+   "top": 6,
+   "wall": "#efe9da",
+   "windows": "none",
+   "roofColor": "#c08a45"
+  },
+  {
+   "outline": [
+    [
+     11.5615282,
+     104.9315139
+    ],
+    [
+     11.5623238,
+     104.9328348
+    ],
+    [
+     11.5623375,
+     104.9327497
+    ],
+    [
+     11.5616188,
+     104.9315353
+    ]
+   ],
+   "top": 6,
+   "wall": "#efe9da",
+   "windows": "none",
+   "roofColor": "#c08a45"
+  },
+  {
+   "outline": [
+    [
+     11.5623238,
+     104.9328348
+    ],
+    [
+     11.5633401,
+     104.9322298
+    ],
+    [
+     11.5632489,
+     104.932207
+    ],
+    [
+     11.5623375,
+     104.9327497
+    ]
+   ],
+   "top": 6,
+   "wall": "#efe9da",
+   "windows": "none",
+   "roofColor": "#c08a45"
+  },
+  {
+   "outline": [
+    [
+     11.5633401,
+     104.9322298
+    ],
+    [
+     11.5625468,
+     104.930894
+    ],
+    [
+     11.562514,
+     104.9309834
+    ],
+    [
+     11.5632489,
+     104.932207
+    ]
+   ],
+   "top": 6,
+   "wall": "#efe9da",
+   "windows": "none",
+   "roofColor": "#c08a45"
+  }
+ ]
+}

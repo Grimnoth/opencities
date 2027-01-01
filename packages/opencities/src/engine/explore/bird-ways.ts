@@ -1,11 +1,14 @@
+import { dayOf, inSeason, type Season } from "../season.ts";
 import type { Way } from "./bird-looks.ts";
 
 /** Where birds come down: on pavement, on grass, along the edge of a roof, in the top of a tree, on a lamp, on water, on land beside it, or on a stem of tall grass. */
-export type Seat = "ground" | "lawn" | "roof" | "tree" | "lamp" | "water" | "shore" | "stem";
+export type Seat = "ground" | "lawn" | "roof" | "tree" | "lamp" | "water" | "shore" | "stem" | "wire";
 export type Habit = {
   /** The fewest and the most birds that keep together. */ many: [number, number];
   /** How near someone who stands still may come, and how fast they fly, in meters and meters per second. */ shy: number; fast: number;
   /** How they like each kind of spot. */ seats: Partial<Record<Seat, number>>;
+  /** How much this species likes a power line, when one is visible nearby. */
+  wire?: number;
   /** How they get about on the ground, how fast, and how far from where they came down. */ step: "walk" | "hop" | "dash" | "still"; pace: number; roam: number;
   /** The share of their flight that is gliding, and how often the whole flock circles before it lands. */ glide: number; wheel: number;
   /** Runs from people first and flies only when it must. */ runs?: boolean;
@@ -39,7 +42,8 @@ const FINCH: Partial<Habit> = { seats: { lawn: 5, tree: 4, ground: 1 }, step: "h
 /** Birds that live a little differently from others of their kind. */
 const OWN: Record<string, Partial<Habit>> = { "cattle-egret": EGRET, "eastern-cattle-egret": EGRET, "golden-plover": { many: [1, 1] }, kookaburra: { shy: 2.4 }, "burrowing-owl": { seats: { lawn: 1 }, out: "both" }, starling: { many: [6, 14] }, bushtit: { ...FINCH, seats: { tree: 1 } }, "azure-winged-magpie": { ...FINCH, step: "walk" }, "red-crested-cardinal": { many: [2, 4], seats: { lawn: 6, ground: 2, tree: 1 } },
   ...Object.fromEntries(["goldfinch", "american-goldfinch", "junco", "white-throated-sparrow", "white-crowned-sparrow", "waxbill", "scaly-munia"].map((id) => [id, FINCH])) };
-export const habitOf = (id: string, way: Way): Habit => ({ ...HABITS[way], ...OWN[id] });
+const WIRE_BIRDS = /(?:^|-)(?:pigeon|dove|sparrow|starling|myna|crow|raven|rook|jackdaw|magpie|grackle)$/;
+export const habitOf = (id: string, way: Way): Habit => ({ ...HABITS[way], ...OWN[id], ...(WIRE_BIRDS.test(id) ? { wire: 5 } : {}) });
 
 /** Kinds whose birds look different from each other, and how many of each there are among them. */
 const MIXED: Record<string, [id: string, share: number][]> = {
@@ -59,3 +63,54 @@ export function pick<T>(list: readonly (readonly [T, number])[], chance = Math.r
   let at = chance() * list.reduce((n, [, k]) => n + k, 0);
   return (list.find(([, k]) => (at -= k) < 0) ?? list[list.length - 1])?.[0];
 }
+
+/** Where a place is, for the birds that leave it in winter: the country code of its folder, such as `fr`, its state or province, and its middle. */
+export type Where = { country: string; region?: string; lat: number; lon: number };
+/** Part of the world: some countries, and in them some states or provinces, between two latitudes, or only east of the Rocky Mountains. */
+type Area = { countries: readonly string[]; regions?: readonly string[]; /** From this latitude north. */ north?: number; /** Below this latitude. */ south?: number; eastOfRockies?: boolean };
+/** Birds that are here only from `from` to `to` in an area, and away the rest of the year. */
+export type Stay = Season & { birds: readonly string[]; area: Area; source: string; checked: string; note?: string };
+
+const EUROPE = ["ad", "al", "at", "ba", "be", "bg", "by", "ch", "cz", "de", "dk", "ee", "es", "fi", "fr", "gb", "gr", "hr", "hu", "ie", "is", "it", "li", "lt", "lu", "lv", "mc", "md", "me", "mk", "mt", "nl", "no", "pl", "pt", "ro", "rs", "se", "si", "sk", "sm", "ua", "va"];
+const NORTH_AMERICA = ["us", "ca"];
+const SOUTH = ["Alabama", "Arizona", "Arkansas", "Florida", "Georgia", "Kentucky", "Louisiana", "Mississippi", "New Mexico", "North Carolina", "Oklahoma", "South Carolina", "Tennessee", "Texas"];
+const MID_ATLANTIC = ["Delaware", "District of Columbia", "Maryland", "New Jersey", "New York", "Pennsylvania", "Virginia", "West Virginia"];
+const NORTH = ["Connecticut", "Maine", "Massachusetts", "New Hampshire", "Rhode Island", "Vermont", "Illinois", "Indiana", "Iowa", "Kansas", "Michigan", "Minnesota", "Missouri", "Nebraska", "North Dakota", "Ohio", "South Dakota", "Wisconsin", "Ontario", "Quebec", "New Brunswick", "Nova Scotia", "Prince Edward Island", "Newfoundland and Labrador"];
+const FWS = "https://www.fws.gov/media/table-chimney-swift-migration-timing", BTO_SWIFT = "https://bto.org/understanding-birds/birdfacts/swift";
+
+/** When birds that fly south for the winter are here. A bird without a row for its place stays all year, as house swifts and palm swifts do, and as swallows do where we know no dates. Never add dates without a page that gives them. */
+export const STAYS: readonly Stay[] = [
+  { birds: ["barn-swallow"], area: { countries: EUROPE, north: 45 }, from: "03-20", to: "10-31", source: "https://bto.org/understanding-birds/birdfacts/swallow", checked: "2026-12-31", note: "The first in March, stragglers into October." },
+  { birds: ["swift"], area: { countries: EUROPE, north: 45 }, from: "04-20", to: "09-15", source: BTO_SWIFT, checked: "2026-12-31", note: "Late April, most gone by the middle of September." },
+  { birds: ["house-martin"], area: { countries: EUROPE, north: 45 }, from: "04-01", to: "10-31", source: "https://www.bto.org/understanding-birds/birdfacts/house-martin", checked: "2026-12-31", note: "April and May until September or October." },
+  // Swallows and martins stay all year here, because the same page says some winter in the southwest and on the Mediterranean coast.
+  { birds: ["swift"], area: { countries: EUROPE, north: 36, south: 45 }, from: "03-15", to: "09-15", source: "https://elperiodicodeceuta.es/golondrinas-aviones-y-vencejos-regresan-ya-a-la-peninsula-iberica-tras-pasar-el-invierno-en-africa", checked: "2026-12-31", note: `SEO/BirdLife: from the second half of March in the south. The end is an estimate from ${BTO_SWIFT}.` },
+  { birds: ["chimney-swift"], area: { countries: ["us"], regions: SOUTH }, from: "03-25", to: "10-15", source: FWS, checked: "2026-12-31", note: "The Southeast and the Southwest, with Texas and Florida." },
+  { birds: ["chimney-swift"], area: { countries: ["us"], regions: MID_ATLANTIC }, from: "04-15", to: "10-15", source: FWS, checked: "2026-12-31", note: "The Mid-Atlantic." },
+  { birds: ["chimney-swift"], area: { countries: NORTH_AMERICA, regions: NORTH }, from: "04-25", to: "10-10", source: FWS, checked: "2026-12-31", note: "The Northeast, the Midwest and eastern Canada." },
+  { birds: ["chimney-swift"], area: { countries: ["us"], regions: ["Colorado"] }, from: "05-01", to: "09-15", source: FWS, checked: "2026-12-31", note: "Denver." },
+  { birds: ["barn-swallow"], area: { countries: NORTH_AMERICA, north: 36 }, from: "03-15", to: "10-31", source: "https://mdc.mo.gov/discover-nature/field-guide/barn-swallow", checked: "2026-12-31", note: "Missouri's dates, used for all of North America north of 36 degrees." },
+  { birds: ["tree-swallow"], area: { countries: NORTH_AMERICA, north: 36, eastOfRockies: true }, from: "02-25", to: "11-15", source: "https://mdc.mo.gov/discover-nature/field-guide/tree-swallow", checked: "2026-12-31", note: "Missouri's dates, used for North America east of the Rocky Mountains and north of 36 degrees." },
+];
+
+/** The eastern foot of the Rocky Mountains, roughly, as latitude and longitude from south to north: Denver and Calgary are east of it, and Banff, Utah and Idaho are west. */
+const FRONT: [lat: number, lon: number][] = [[36, -105.4], [41, -105.3], [45, -111], [49, -114], [51.2, -115], [56, -120]];
+export function eastOfRockies(lat: number, lon: number) {
+  const i = FRONT.findIndex(([a]) => a > lat);
+  if (i <= 0) return lon > FRONT[i < 0 ? FRONT.length - 1 : 0][1];
+  const [a0, o0] = FRONT[i - 1], [a1, o1] = FRONT[i];
+  return lon > o0 + ((lat - a0) / (a1 - a0)) * (o1 - o0);
+}
+const inArea = ({ countries, regions, north, south, eastOfRockies: east }: Area, w: Where) =>
+  countries.includes(w.country) && (!regions || (w.region !== undefined && regions.includes(w.region))) && (north === undefined || w.lat >= north) && (south === undefined || w.lat < south) && (!east || eastOfRockies(w.lat, w.lon));
+
+/** When each bird of a place is here, for the birds that leave it in winter. The first row that fits decides. */
+export function staysOf(where: Where | undefined): Map<string, Season> {
+  const found = new Map<string, Season>();
+  if (where) for (const row of STAYS) if (inArea(row.area, where)) for (const id of row.birds) if (!found.has(id)) found.set(id, { from: row.from, to: row.to });
+  return found;
+}
+/** The day that birds follow: the one the visitor chose, as "03-22", or else today. Null and "" are today, because "" only says that no flowers or lights are out. */
+export const birdDay = (chosen: string | null | undefined, now = new Date()) => chosen || dayOf(now);
+/** Whether a bird is away on a day, as "12-31". */
+export const away = (stays: ReadonlyMap<string, Season>, id: string, day: string) => { const s = stays.get(id); return Boolean(s) && !inSeason(s, day); };

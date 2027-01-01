@@ -1,0 +1,12 @@
+{
+  "about": "Hamilton: weatherboard and brick houses in white, cream and dull red under painted steel and concrete tiles, on level green lots. Pale plaster, concrete and gray-blue glass stand in the middle of town, and paddocks begin at the edge.",
+  "walls": ["#e4dfd3", "#d6cdbd", "#efece4", "#b9806a", "#c9bfae", "#a9a79f", "#ddd6c6"],
+  "roofs": ["#a3a29d", "#8b8c8b", "#bdbbb4"],
+  "ground": "#9c9b84",
+  "road": "#626467",
+  "green": "#5b7f3f",
+  "tiles": ["#5d6063", "#6d5e54", "#84503f", "#7b7d7e", "#66786a"],
+  "wild": "#5f7440",
+  "clear": 30000,
+  "glass": 0.4
+}

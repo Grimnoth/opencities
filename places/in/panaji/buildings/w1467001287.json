@@ -1,0 +1,163 @@
+{
+  "id": "w1467001287",
+  "name": "Convent of Saint Francis of Assisi",
+  "by": "gdilla",
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/1467001287",
+    "https://commons.wikimedia.org/wiki/File:Goa_vecchia,_cattedrale_della_s%C3%A9,_esterno_02.jpg"
+  ],
+  "notes": "The outline follows OpenStreetMap. The white walls and red tiled roofs, and the height of about 20 m to the ridge, are read by eye from the far background of a photo of Se Cathedral. How the roof is divided is estimated. A small belfry seen there is left out, because the photo doesn't show clearly which building it stands on. The lowest 4 m are left plain.",
+  "sections": [
+    {
+      "outline": [
+        [
+          15.5032382,
+          73.9110092
+        ],
+        [
+          15.5034125,
+          73.9117242
+        ],
+        [
+          15.5032921,
+          73.9117522
+        ],
+        [
+          15.5031322,
+          73.9110297
+        ]
+      ],
+      "top": 4,
+      "wall": "#eeebe3",
+      "roofColor": "#8d5442",
+      "windows": "none"
+    },
+    {
+      "outline": [
+        [
+          15.5032382,
+          73.9110092
+        ],
+        [
+          15.5034125,
+          73.9117242
+        ],
+        [
+          15.5032921,
+          73.9117522
+        ],
+        [
+          15.5031322,
+          73.9110297
+        ]
+      ],
+      "top": 20,
+      "roof": "gable",
+      "roofHeight": 5,
+      "wall": "#eeebe3",
+      "roofColor": "#8d5442",
+      "windows": "separate",
+      "base": 4
+    },
+    {
+      "outline": [
+        [
+          15.5031322,
+          73.9110297
+        ],
+        [
+          15.5032723,
+          73.911659
+        ],
+        [
+          15.503134,
+          73.9116935
+        ],
+        [
+          15.5030882,
+          73.911494
+        ],
+        [
+          15.503072,
+          73.9114986
+        ],
+        [
+          15.5029759,
+          73.9110819
+        ],
+        [
+          15.502992,
+          73.9110623
+        ]
+      ],
+      "top": 4,
+      "wall": "#eeebe3",
+      "roofColor": "#8d5442",
+      "windows": "none"
+    },
+    {
+      "outline": [
+        [
+          15.5031322,
+          73.9110297
+        ],
+        [
+          15.5032723,
+          73.911659
+        ],
+        [
+          15.503134,
+          73.9116935
+        ],
+        [
+          15.5030882,
+          73.911494
+        ],
+        [
+          15.503072,
+          73.9114986
+        ],
+        [
+          15.5029759,
+          73.9110819
+        ],
+        [
+          15.502992,
+          73.9110623
+        ]
+      ],
+      "top": 14,
+      "wall": "#eeebe3",
+      "roofColor": "#8d5442",
+      "windows": "separate",
+      "base": 4
+    },
+    {
+      "outline": [
+        [
+          15.5031304,
+          73.9110334
+        ],
+        [
+          15.5032678,
+          73.911658
+        ],
+        [
+          15.5031394,
+          73.9116897
+        ],
+        [
+          15.5029983,
+          73.9110651
+        ]
+      ],
+      "base": 14,
+      "top": 18,
+      "roof": "gable",
+      "roofHeight": 4,
+      "wall": "#eeebe3",
+      "roofColor": "#8d5442",
+      "windows": "none"
+    }
+  ]
+}

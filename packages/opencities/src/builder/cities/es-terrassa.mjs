@@ -59,6 +59,8 @@ async function heights(layer, center, half) {
 /** The last grids, because the ground, the roofs and the trees share them. */
 const kept = new Map();
 const once = (layer, center, half) => { const key = `${layer} ${center} ${half}`; if (!kept.has(key)) kept.set(key, heights(layer, center, half)); return kept.get(key); };
+/** The station and the square of Terrassa Est stand on a deck over the tracks. The laser has no ground there, and the institute filled the gap from the trench, so the station stood in it and closed the way for the trains. Its corners, and the height of the street beside its east and west end in decimeters. The layer of buildings lacks the station too, so its height is from the one that holds everything the laser met: the roof is flat, 6 m over the street. */
+const DECK = { station: 152038629, tall: "6", ring: [[41.5673744, 2.0392775], [41.5673349, 2.0396966], [41.5675685, 2.0397398], [41.5676080, 2.0393208]], east: 3023, west: 3040 };
 /** The bare ground, put right under large buildings. The scan took the wide, low roofs of many factories for ground, such as all of the Vapor Aymerich, which made hills of them and left the buildings flat. Under an outline of the Cadastre, ground that stands more than 2.5 m over the hand-drawn one is replaced by that. */
 async function bare(center, half) {
   const kx = METERS * Math.cos((center[0] * Math.PI) / 180), dy = half / METERS, dx = half / kx;
@@ -80,6 +82,8 @@ async function bare(center, half) {
     const least = high > under.length * 0.25 ? 3 : 25;
     for (const k of under) if (scan.up[k] - hand.up[k] > least) up[k] = hand.up[k];
   }
+  const deck = DECK.ring.map(([lat, lon]) => [(lon - center[1]) * kx + half, half - (lat - center[0]) * METERS]), on = insideOf(deck), [w, t, e, b] = boxOf(deck);
+  for (let r = Math.max(0, Math.floor(t)); r <= Math.min(n - 1, b); r++) for (let c = Math.max(0, Math.floor(w)); c <= Math.min(n - 1, e); c++) if (on([c + 0.5, r + 0.5])) { const k = r * n + c; up[k] = Math.max(up[k], Math.round(DECK.west + ((DECK.east - DECK.west) * (c + 0.5 - w)) / (e - w))); }
   return { up, n, half };
 }
 const leveled = new Map();
@@ -97,13 +101,56 @@ const SCANNED = 2021;
 /** The middles of outlines of the Cadastre where the aerial photo of 2025 shows no building, such as rows of parked cars and school yards. */
 const OPEN = [[41.547869, 2.026827], [41.546976, 2.026395], [41.552595, 2.014125], [41.552612, 2.014461], [41.581713, 2.015980], [41.581367, 2.015530], [41.536470, 2.034109], [41.536263, 2.030480], [41.552711, 2.014785], [41.552740, 2.014623], [41.552577, 2.014668], [41.536490, 2.032725], [41.553538, 2.032134], [41.536623, 2.034172], [41.536856, 2.032284], [41.550650, 2.025546], [41.536663, 2.034385], [41.550735, 2.032890], [41.536584, 2.033974]];
 const isOpen = (ring) => { const [w, s, e, n] = boxOf(ring); return OPEN.some(([lat, lon]) => Math.hypot((s + n) / 2 - lat, (w + e) / 2 - lon) < 2e-5); };
+/** A yard smaller than this many square meters is a shaft for light, which nobody sees from outside. */
+const YARD = 30, sized = (ring) => { const [lon, lat] = ring[0], kx = METERS * Math.cos((lat * Math.PI) / 180) * 2; return Math.abs(area(ring.map(([x, y]) => [(x - lon) * kx, (y - lat) * METERS * 2]))); };
 const isZip = (b) => b.length > 22 && b.readUInt32LE(0) === 0x04034b50 && b.lastIndexOf("PK\x05\x06") > 0;
-const ringsOf = (text) => [...text.matchAll(/<gml:exterior>[^]*?<gml:posList[^>]*>([^<]*)</g)].map(([, list]) => { const v = list.trim().split(/\s+/).map(Number), ring = []; for (let i = 0; i + 3 < v.length; i += 2) ring.push(fromMercator(v[i] - 500_000, v[i + 1], 3, 0.9996)); return ring; }).filter((r) => r.length > 2);
+const ringsOf = (text, side = "exterior") => [...text.matchAll(new RegExp(`<gml:${side}>[^]*?<gml:posList[^>]*>([^<]*)<`, "g"))].map(([, list]) => { const v = list.trim().split(/\s+/).map(Number), ring = []; for (let i = 0; i + 3 < v.length; i += 2) ring.push(fromMercator(v[i] - 500_000, v[i + 1], 3, 0.9996)); return ring; }).filter((r) => r.length > 2);
+
+/** How much of an outline lies on the outlines in a list, from 0 to 1. `unmapped` looks at a few spots around the middle. In a building that bends around a yard those are all in the yard, so it was drawn twice. An outline's own yards don't count. */
+export function shareOn(taken) {
+  const CELL = 0.001, grid = new Map(), key = (x, y) => `${Math.floor(x / CELL)},${Math.floor(y / CELL)}`, across = 24;
+  for (const ring of taken) { const b = boxOf(ring), on = insideOf(ring, 0.0001); for (let x = Math.floor(b[0] / CELL); x <= Math.floor(b[2] / CELL); x++) for (let y = Math.floor(b[1] / CELL); y <= Math.floor(b[3] / CELL); y++) { const k = `${x},${y}`; (grid.get(k) ?? grid.set(k, []).get(k)).push([b, on]); } }
+  return (ring, yards = []) => {
+    const [w, s, e, n] = boxOf(ring), own = insideOf(ring, 0.0001), free = yards.map((y) => insideOf(y, 0.0001)); let all = 0, on = 0;
+    for (let i = 0.5; i < across; i++) for (let j = 0.5; j < across; j++) {
+      const x = w + ((e - w) * i) / across, y = s + ((n - s) * j) / across; if (!own([x, y]) || free.some((f) => f([x, y]))) continue;
+      all++; if ((grid.get(key(x, y)) ?? []).some(([b, f]) => x >= b[0] && x <= b[2] && y >= b[1] && y <= b[3] && f([x, y]))) on++;
+    }
+    return all ? on / all : 0;
+  };
+}
+/** The yards of a building that are open to the sky. Some got a roof that the Cadastre doesn't know of: the laser sees it stand where the map has no building, at least two thirds as tall as the building around it. A lower one, such as shops in the yard of a block, stays a yard, because it would be filled up to the top of the block. */
+export function openYards({ ring, yards }, share, { up, n, half }, center) {
+  const kx = METERS * Math.cos((center[0] * Math.PI) / 180);
+  const cells = (outline) => {
+    const own = outline.map(([lon, lat]) => [(lon - center[1]) * kx + half, half - (lat - center[0]) * METERS]), on = insideOf(own), [w, t, e, b] = boxOf(own), found = [];
+    for (let r = Math.max(0, Math.floor(t)); r <= Math.min(n - 1, b); r++) for (let c = Math.max(0, Math.floor(w)); c <= Math.min(n - 1, e); c++) if (on([c + 0.5, r + 0.5])) found.push(r * n + c);
+    return found;
+  };
+  const inner = yards.map(cells), free = new Set(inner.flat()), walls = yards.length ? cells(ring).filter((k) => !free.has(k) && up[k] !== EMPTY).map((k) => up[k]).sort((p, q) => p - q) : [];
+  const least = Math.max(22, ((walls[walls.length >> 1] ?? 0) * 2) / 3);
+  return yards.filter((yard, i) => inner[i].filter((k) => up[k] >= least).length <= inner[i].length * 0.8 || share(yard) >= 0.25);
+}
+/** Whether two lines cross or touch, other than at an end they share. */
+const same = (p, q) => p[0] === q[0] && p[1] === q[1], turn = (a, b, c) => Math.sign((b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]));
+const meet = (p, q, a, b) => !same(p, a) && !same(p, b) && !same(q, a) && !same(q, b) && turn(p, q, a) * turn(p, q, b) <= 0 && turn(a, b, p) * turn(a, b, q) <= 0;
+/** One line around a building and its yards. It goes in to each yard and comes back the same way, because a house from a city's file has a single outline. The shortest way that meets no wall and no other yard goes first. */
+export function aroundYards(ring, yards) {
+  let line = area(ring) < 0 ? [...ring].reverse() : [...ring], left = yards.map((y) => (area(y) > 0 ? [...y].reverse() : y));
+  while (left.length) {
+    const walls = [line, ...left].flatMap((l) => l.map((p, i) => [p, l[(i + 1) % l.length]])), once = line.map((p) => line.filter((q) => same(p, q)).length === 1);
+    const ways = left.flatMap((hole) => line.flatMap((p, i) => hole.map((q, j) => ({ hole, i, j, p, q, d: (p[0] - q[0]) ** 2 + (p[1] - q[1]) ** 2 })))).sort((a, b) => once[b.i] - once[a.i] || a.d - b.d);
+    const { hole, i, j } = ways.find(({ p, q }) => !walls.some(([a, b]) => meet(p, q, a, b))) ?? ways[0];
+    line = [...line.slice(0, i + 1), ...hole.slice(j), ...hole.slice(0, j + 1), ...line.slice(i)];
+    left = left.filter((l) => l !== hole);
+  }
+  return line;
+}
 
 /** Every building of the Cadastre in a box that rises above the ground: the outline of each of its pieces, and its parts with their floors. Underground car parks, pools and ruins are left out. */
 async function readCadastre([s, w, n, e], say) {
   say("Reading the Spanish Cadastre's buildings...");
-  const out = [];
+  const out = [], yardsIn = (text, ring) => { const on = insideOf(ring, 0.0001); return ringsOf(text, "interior").filter((y) => sized(y) >= YARD && on(y[0])); };
   for (const town of TOWNS) {
     const files = filesIn(await getBytes(encodeURI(`https://www.catastro.hacienda.gob.es/INSPIRE/Buildings/08/${town}/A.ES.SDGC.BU.${town.slice(0, 5)}.zip`), { timeout: 180_000, whole: isZip }));
     const pieces = (end) => files.find((f) => f.name.endsWith(end)).read().toString("latin1").split("<gml:featureMember>").slice(1);
@@ -112,15 +159,15 @@ async function readCadastre([s, w, n, e], say) {
       const id = /<base:localId>([^<]+)/.exec(text)?.[1];
       if (!id || !text.includes("conditionOfConstruction>functional<")) continue;
       const rings = ringsOf(text).filter((r) => r.some(([x, y]) => x > w && x < e && y > s && y < n));
-      if (rings.length) all.set(id, { rings, year: Number(/<bu-core2d:end>(\d{4})/.exec(text)?.[1]) || 0, parts: [] });
+      if (rings.length) all.set(id, { rings, text, year: Number(/<bu-core2d:end>(\d{4})/.exec(text)?.[1]) || 0, parts: [] });
     }
     for (const text of pieces(".buildingpart.gml")) {
       const own = all.get(/<base:localId>([^<_]+)/.exec(text)?.[1]), floors = Number(/numberOfFloorsAboveGround>(\d+)/.exec(text)?.[1]) || 0;
-      if (own && floors) for (const ring of ringsOf(text)) own.parts.push({ ring, floors, year: own.year, main: true });
+      if (own && floors) for (const ring of ringsOf(text)) own.parts.push({ ring, floors, year: own.year, main: true, yards: yardsIn(text, ring) });
     }
-    for (const { rings, year, parts } of all.values()) for (const ring of rings) {
+    for (const { rings, text, year, parts } of all.values()) for (const ring of rings) {
       const on = insideOf(ring), mine = parts.filter((q) => on(middle(q.ring)) || on(q.ring[0]) || insideOf(q.ring)(middle(ring)));
-      if (mine.length) out.push({ ring, year, main: true, parts: mine, floors: Math.max(...mine.map((q) => q.floors)) });
+      if (mine.length) out.push({ ring, year, main: true, yards: yardsIn(text, ring), parts: mine, floors: Math.max(...mine.map((q) => q.floors)) });
     }
   }
   say(`The Cadastre has ${out.length} buildings around Terrassa.`);
@@ -209,14 +256,20 @@ async function bridges(box) {
 async function roofs(buildings, box, { center, drawn = [], say = () => {} } = {}) {
   say("Reading roofs from Catalonia's laser scan...");
   const west = METERS * Math.cos((center[0] * Math.PI) / 180), size = (ring) => Math.abs(area(ring.map(([lon, lat]) => [lon * west * 2, lat * METERS * 2])));
-  const taken = buildings.flatMap((b) => linesOf(b, "outer")).map((l) => l.filter(Boolean).map(({ lat, lon }) => [lon, lat])).filter((l) => l.length > 3);
-  // A building that the map has only in part gives the parts that the map lacks.
-  const all = await cadastre(box, say), whole = unmapped(all, taken), had = new Set(whole);
-  const lacked = [...whole, ...unmapped(all.filter((q) => !had.has(q)).flatMap((q) => (q.parts.length > 1 ? q.parts : [])), taken)].filter((q) => size(q.ring) >= 30 && !(q.year >= SCANNED && isOpen(q.ring)));
-  const houses = lacked.map(({ ring }, i) => ({ type: "way", id: i + 1, tags: { building: "house" }, geometry: [...ring, ring[0]].map(([lon, lat]) => ({ lat, lon })) }));
-  const fitted = lowered([...buildings, ...houses], fitRoofs([...buildings, ...houses], { ...(await above(center, around(box).half)), center, drawn, say, paint: () => "", whose: "laser scan", newer: true, stepped: true }));
+  const outer = (list) => list.flatMap((b) => linesOf(b, "outer")).map((l) => l.filter(Boolean).map(({ lat, lon }) => [lon, lat])).filter((l) => l.length > 3), taken = outer(buildings);
+  const station = buildings.find((b) => b.type === "way" && b.id === DECK.station);
+  if (station) station.tags = { height: DECK.tall, "roof:shape": "flat", ...station.tags };
+  // A building that the map has only in part gives the parts that the map lacks. The scene doesn't draw what OpenStreetMap calls a roof, so such an outline doesn't cover a hall.
+  const scan = await above(center, around(box).half), all = await cadastre(box, say), share = shareOn(outer(buildings.filter((b) => !/^(roof|carport)$/.test(b.tags?.building)))), whole = unmapped(all, taken).filter((q) => share(q.ring, q.yards) < (q.parts.length > 1 ? 0.25 : 0.5)), had = new Set(whole);
+  const lacked = [...whole, ...unmapped(all.filter((q) => !had.has(q)).flatMap((q) => (q.parts.length > 1 ? q.parts : [])), taken).filter((q) => share(q.ring, q.yards) < 0.5)].filter((q) => size(q.ring) >= 30 && !(q.year >= SCANNED && isOpen(q.ring))).map((q) => ({ ...q, yards: openYards(q, share, scan, center) }));
+  const closed = (ring) => [...ring, ring[0]].map(([lon, lat]) => ({ lat, lon }));
+  const houses = lacked.map(({ ring, yards }, i) => ({ id: i + 1, tags: { building: "house" }, ...(yards.length ? { type: "relation", members: [ring, ...yards].map((r, k) => ({ type: "way", role: k ? "inner" : "outer", geometry: closed(r) })) } : { type: "way", geometry: closed(ring) }) }));
+  const fitted = lowered([...buildings, ...houses], fitRoofs([...buildings, ...houses], { ...scan, center, drawn, say, paint: () => "", whose: "laser scan", newer: true, stepped: true }));
   // Where the laser saw nothing stand, there is no house, unless it is newer than the scan. Then its floors say how tall it is. A house that isn't on the map has no sections of its own.
-  const own = new Set(buildings.map((b) => b.id)), standing = houses.flatMap(({ tags, official }, i) => { const m = Number(tags.height) || undefined; return official?.rise || m >= 2.2 ? [{ ring: lacked[i].ring, m, official, own: true }] : lacked[i].year >= SCANNED ? [{ ring: lacked[i].ring, floors: lacked[i].floors, own: true }] : []; });
+  const own = new Set(buildings.map((b) => b.id)), standing = houses.flatMap(({ tags, official }, i) => { const m = Number(tags.height) || undefined, { yards } = lacked[i], ring = yards.length ? aroundYards(lacked[i].ring, yards) : lacked[i].ring;
+    // A ridge can't run around a yard, so such a house has a flat roof halfway up the slope.
+    if (yards.length && official?.rise) return [{ ring, m: official.eaves + official.rise / 2, own: true }];
+    return official?.rise || m >= 2.2 ? [{ ring, m, official, own: true }] : lacked[i].year >= SCANNED ? [{ ring, floors: lacked[i].floors, own: true }] : []; });
   say(`${standing.length} houses that the map lacks come from the Cadastre.`);
   return { ...fitted, added: fitted.added - standing.length, sections: fitted.sections.filter((s) => own.has(Math.floor(s.id / 100))), houses: standing, also: [CADASTRE] };
 }

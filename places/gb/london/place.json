@@ -117,5 +117,10 @@
       -0.1198
     ],
     "facing": 262
-  }
+  },
+  "famousTrees": [
+    {"species": "Platanus x hispanica", "walks": [{"line": [[51.50227, -0.13953], [51.50635, -0.12962]], "wide": 50}], "source": "https://historicengland.org.uk/listing/the-list/list-entry/1000483", "checked": "2026-12-30"},
+    {"species": "Platanus x hispanica", "parks": [[51.5095, -0.1457]], "source": "https://historicengland.org.uk/listing/the-list/list-entry/1000516", "checked": "2026-12-30"},
+    {"species": "Platanus x hispanica", "streets": ["Victoria Embankment", "Northumberland Avenue"], "rows": true, "apart": 14, "tall": 20, "source": "https://www.londonmuseum.org.uk/collections/london-stories/whats-london-plane-tree/", "checked": "2026-12-30"}
+  ]
 }

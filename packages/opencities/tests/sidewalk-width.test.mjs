@@ -58,3 +58,14 @@ test("nearby sidewalks do not shift cars, footpaths or bridge landings", () => {
   assert.deepEqual(near(4, undefined, path, sidewalk), near(4, undefined, path));
   assert.equal(near(4, undefined, path, sidewalk).y, 7);
 });
+
+test("grass can ask where a sidewalk lies, and only the side that has one says so", () => {
+  const streets = streetsOf(new THREE.Scene(), [east], [], () => 0, skin);
+  try {
+    streets.sidewalks(() => ({ left: false, right: true }));
+    streets.follow(0, 0, []);
+    // The road is 10 m wide, with 7 m of sidewalk on its right.
+    assert.deepEqual([-8, -5.5, 5.5, 8, 11.5, 12.5].map((z) => streets.paved(0, z)), [false, false, true, true, true, false]);
+    assert.deepEqual([12.2, 12.6].map((z) => streets.paved(0, z, 0.35)), [true, false]);
+  } finally { streets.dispose(); }
+});

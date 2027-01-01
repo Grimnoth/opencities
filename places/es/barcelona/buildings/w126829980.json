@@ -1,0 +1,14 @@
+{
+  "id": "w126829980",
+  "name": "Unitat Territorial de la Guàrdia Urbana del Districte de Sants-Montjuïc",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://api.openstreetmap.org/api/0.6/map?bbox=2.1485,41.36825,2.155,41.376",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz"
+  ],
+  "notes": "Three floors and brick facing on the map. The original 11 m height and the footprint stay. Colors and window layout are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3716254,2.1536367],[41.3716793,2.1537983],[41.3720566,2.1535409],[41.3719937,2.1533912]],"top":11,"wall":"#b47e65","windows":"separate","roofColor":"#ae9887"}
+  ]
+}

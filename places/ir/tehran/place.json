@@ -1,0 +1,150 @@
+{
+  "id": "ir/tehran",
+  "name": "Tehran",
+  "region": "Tehran Province",
+  "country": "Iran",
+  "names": {
+    "zh": {
+      "name": "德黑兰",
+      "region": "德黑兰"
+    },
+    "es": {
+      "name": "Teherán",
+      "region": "Teherán"
+    },
+    "fr": {
+      "name": "Téhéran",
+      "region": "Téhéran"
+    },
+    "ja": {
+      "name": "テヘラン",
+      "region": "テヘラン"
+    },
+    "de": {
+      "name": "Teheran",
+      "region": "Provinz Teheran"
+    },
+    "pt": {
+      "name": "Teerão",
+      "region": "Teerão"
+    },
+    "it": {
+      "name": "Teheran",
+      "region": "Teheran"
+    },
+    "ko": {
+      "name": "테헤란",
+      "region": "테헤란"
+    },
+    "hi": {
+      "name": "तेहरान",
+      "region": "तेहरान"
+    },
+    "pl": {
+      "name": "Teheran",
+      "region": "Teheran"
+    },
+    "ru": {
+      "name": "Тегеран",
+      "region": "Тегеран"
+    },
+    "he": {
+      "name": "טהרן",
+      "region": "טהראן"
+    },
+    "fi": {
+      "name": "Teheran",
+      "region": "Teheran"
+    },
+    "ar": {
+      "name": "طهران",
+      "region": "محافظة طهران"
+    },
+    "id": {
+      "name": "Teheran",
+      "region": "Teheran"
+    },
+    "tr": {
+      "name": "Tahran",
+      "region": "Tahran Eyaleti"
+    },
+    "vi": {
+      "name": "Tehran",
+      "region": "Tehran"
+    },
+    "ne": {
+      "name": "तेहरान"
+    },
+    "th": {
+      "name": "เตหะราน",
+      "region": "เตหะราน"
+    }
+  },
+  "kind": "city",
+  "center": [
+    35.692,
+    51.414
+  ],
+  "reach": 3500,
+  "population": 8000000,
+  "populationSource": "https://www.openstreetmap.org/relation/6663864",
+  "qualifies": "Tehran has about 8,000,000 people.",
+  "osm": "relation/6663864",
+  "wikidata": "Q3616",
+  "style": "tehran",
+  "maintainers": [
+    "amardan"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 12205,
+    "drawn": 12205,
+    "recorded": 409,
+    "floors": 329,
+    "guessed": 11467,
+    "sections": 301,
+    "bridges": 468,
+    "trees": 6724,
+    "mappedTrees": 155
+  },
+  "relief": 165,
+  "built": "2026-12-29",
+  "added": "2026-12-29",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "view": {
+    "at": [
+      35.67952,
+      51.42211
+    ],
+    "facing": 65,
+    "distance": 320,
+    "rise": 0.28
+  },
+  "walk": {
+    "at": [
+      35.67955,
+      51.4214
+    ],
+    "facing": 93
+  },
+  "landmarks": [
+    {"id":"w312398800","name":"Golestan Palace","wikidata":"Q210610","also":["w312398797","w312398798","w312398799"],"names":{"zh":"古列斯坦宫","es":"Palacio de Golestán","fr":"Palais du Golestan","ja":"ゴレスターン宮殿","de":"Golestanpalast","pt":"Palácio do Golestan","it":"Palazzo del Golestan","ko":"골레스탄 궁전","hi":"गुलिस्तान महल","pl":"Pałac Golestan","ru":"Дворец Голестан","he":"ארמון גולסתאן","fi":"Golestanin palatsi","ar":"قصر كلستان","id":"Istana Golestan","tr":"Gülistan Sarayı","vi":"Cung điện Golestan","ne":"गोलेस्तान दरबार","th":"พระราชวังโกเลสถาน"}},
+    {"id":"w118574379","name":"City Theater of Tehran","wikidata":"Q2276437","names":{"zh":"德黑蘭市劇院","fr":"Théâtre municipal de Téhéran","de":"Schahr-Theater","it":"Teatro civico di Teheran","ru":"Театр Шахр","ar":"مسرح مدينة طهران","id":"Teater Kota Teheran"}},
+    {"id":"r5581508","name":"National Museum of Iran","wikidata":"Q1631008","names":{"zh":"伊朗国家博物馆","es":"Museo Nacional de Irán","fr":"Musée national d'Iran","ja":"イラン国立博物館","de":"Iranisches Nationalmuseum","pt":"Museu Nacional do Irã","it":"Museo Nazionale dell'Iran","ko":"이란 국립박물관","pl":"Muzeum Narodowe Iranu","ru":"Иранский национальный музей","he":"המוזיאון הלאומי של איראן","ar":"متحف إيران الوطني","id":"Museum Nasional Iran","tr":"İran Ulusal Müzesi"}},
+    {"id":"w385256421","name":"University of Tehran Mosque","wikidata":"Q5937096","names":{}},
+    {"id":"w480654425","name":"Saint Sarkis Cathedral","wikidata":"Q2082848","names":{"zh":"聖薩爾基斯大教堂","es":"Catedral de San Sarkis","fr":"Cathédrale Saint-Sarkis de Téhéran","de":"Sankt Sarkis Kathedrale","pl":"Katedra św. Sarkisa w Teheranie","ru":"Кафедральный собор Святого Саркиса","ar":"كاتدرائية مقدس ساركيس","id":"Katedral Santo Sarkis, Tehran","tr":"Saint Sarkis Katedrali, Tahran","th":"อาสนวิหารนักบุญซาร์กิส"}}
+  ]
+}

@@ -1,0 +1,185 @@
+{
+  "id": "np/bhojpur",
+  "name": "Bhojpur",
+  "region": "Koshi Province",
+  "country": "Nepal",
+  "names": {
+    "hi": {
+      "name": "भोजपुर नगरपालिका",
+      "region": "कोशी प्रदेश"
+    },
+    "ne": {
+      "name": "भोजपुर नगरपालिका",
+      "region": "कोशी प्रदेश"
+    }
+  },
+  "kind": "city",
+  "center": [
+    27.169,
+    87.051
+  ],
+  "reach": 6000,
+  "population": 26007,
+  "populationSource": "https://www.citypopulation.de/en/nepal/mun/admin/10__bhojpur/",
+  "qualifies": "Bhojpur has about 26,007 people.",
+  "osm": "relation/12379690",
+  "wikidata": null,
+  "style": "city",
+  "maintainers": [
+    "meravi"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 9093,
+    "drawn": 9093,
+    "recorded": 0,
+    "floors": 0,
+    "guessed": 9093,
+    "sections": 0,
+    "bridges": 0,
+    "trees": 44244,
+    "mappedTrees": 0
+  },
+  "relief": 1646,
+  "built": "2026-12-31",
+  "added": "2026-12-31",
+  "private": [
+    "w540116542"
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "World Bank Climate Change Knowledge Portal, ERA5 0.25 degree (contains modified Copernicus Climate Change Service information)",
+      "license": "CC BY 4.0",
+      "url": "https://datacatalog.worldbank.org/search/dataset/0065626/climate-change-knowledge-portal-observed-climate-data-era5-0-25-degree",
+      "used": "Average rain and warmth, for how wild grass looks"
+    }
+  ],
+  "view": {
+    "at": [
+      27.1669,
+      87.0509
+    ],
+    "facing": 35,
+    "distance": 600,
+    "rise": 0.35
+  },
+  "landmarks": [
+    {
+      "id": "n5765697038",
+      "name": "Siddhakali Mandir",
+      "shape": [
+        {
+          "ends": [
+            [
+              27.17376,
+              87.0461
+            ],
+            [
+              27.1739,
+              87.0461
+            ]
+          ],
+          "width": 20,
+          "low": 1211,
+          "high": 1223
+        }
+      ]
+    },
+    {
+      "id": "w1380063762",
+      "name": "Bhojpur Rangashala",
+      "shape": [
+        {
+          "ends": [
+            [
+              27.16613,
+              87.04535
+            ],
+            [
+              27.16627,
+              87.04535
+            ]
+          ],
+          "width": 20,
+          "low": 1013,
+          "high": 1019
+        }
+      ]
+    },
+    {
+      "id": "w905791429",
+      "name": "Bhojpur Municipality",
+      "shape": [
+        {
+          "ends": [
+            [
+              27.17043,
+              87.04635
+            ],
+            [
+              27.17057,
+              87.04635
+            ]
+          ],
+          "width": 20,
+          "low": 1074,
+          "high": 1086
+        }
+      ]
+    },
+    {
+      "id": "w524657068",
+      "name": "Bhojpur Airport",
+      "shape": [
+        {
+          "ends": [
+            [
+              27.14727,
+              87.05115
+            ],
+            [
+              27.14741,
+              87.05115
+            ]
+          ],
+          "width": 20,
+          "low": 740,
+          "high": 746
+        }
+      ]
+    },
+    {
+      "id": "n2864061484",
+      "name": "Bhojpur Khukuri Udyog",
+      "shape": [
+        {
+          "ends": [
+            [
+              27.16787,
+              87.05034
+            ],
+            [
+              27.16801,
+              87.05034
+            ]
+          ],
+          "width": 20,
+          "low": 1119,
+          "high": 1127
+        }
+      ]
+    }
+  ]
+}

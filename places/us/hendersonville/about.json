@@ -1,0 +1,670 @@
+{
+  "source": "OpenStreetMap contributors and Wikidata",
+  "license": "ODbL",
+  "read": "2026-12-31",
+  "buildings": {
+    "r13245964": {
+      "address": "2510 Old Kanuga Road"
+    },
+    "r14335768": {
+      "address": "699 North Grove Street"
+    },
+    "w1009008940": {
+      "address": "1790 Greenville Highway"
+    },
+    "w1009008941": {
+      "address": "1895 Greenville Highway"
+    },
+    "w1016425976": {
+      "address": "601 Spartanburg Highway"
+    },
+    "w1016425977": {
+      "address": "522 South Main Street"
+    },
+    "w1041673791": {
+      "address": "212 North Church Street"
+    },
+    "w1064393063": {
+      "address": "2503 Old Spartanburg Road"
+    },
+    "w1077004474": {
+      "address": "228 6th Avenue East"
+    },
+    "w1077004480": {
+      "address": "601 North Main Street"
+    },
+    "w1077004481": {
+      "address": "120 7th Avenue West"
+    },
+    "w1077004487": {
+      "address": "204 6th Avenue West"
+    },
+    "w1077004491": {
+      "address": "312 5th Avenue West"
+    },
+    "w1077004495": {
+      "address": "301 North Washington Street",
+      "hours": "Mo-Th 09:00-19:00; Fr-Sa 09:00-17:00"
+    },
+    "w1077006908": {
+      "address": "500 7th Avenue East"
+    },
+    "w1077006923": {
+      "address": "227 7th Avenue East"
+    },
+    "w1077007629": {
+      "address": "100 North Grove Street"
+    },
+    "w1077007630": {
+      "address": "200 North Grove Street",
+      "record": "https://npgallery.nps.gov/AssetDetail/NRIS/79001723"
+    },
+    "w1077007631": {
+      "address": "375 1st Avenue East"
+    },
+    "w1081297039": {
+      "address": "1510 Greenville Highway"
+    },
+    "w1081297379": {
+      "address": "924 Greenville Highway"
+    },
+    "w1081297939": {
+      "address": "755 North Main Street"
+    },
+    "w1081298185": {
+      "address": "908 5th Avenue West"
+    },
+    "w1081298320": {
+      "address": "1230 5th Avenue West"
+    },
+    "w1081298429": {
+      "address": "2701 Kanuga Road"
+    },
+    "w1081299893": {
+      "address": "1003 Highland Avenue"
+    },
+    "w1081300272": {
+      "address": "528 5th Avenue West"
+    },
+    "w1085441746": {
+      "address": "2101 Kanuga Road"
+    },
+    "w1093067782": {
+      "address": "201 Mills St.",
+      "hours": "Mo-Fr 08:00-17:00"
+    },
+    "w1094132985": {
+      "address": "2724 Greenville Highway",
+      "hours": "Mo-Th 11:00-15:00; Fr-Su 11:00-19:00"
+    },
+    "w1190333859": {
+      "address": "101 East Allen Street"
+    },
+    "w1190350562": {
+      "address": "924 7th Avenue East"
+    },
+    "w1213853657": {
+      "address": "500 Duncan Hill Road"
+    },
+    "w1279439117": {
+      "address": "100 North King Street"
+    },
+    "w1285741122": {
+      "address": "2227 Spartanburg Highway"
+    },
+    "w1306408251": {
+      "address": "86 Lily Pad Lane"
+    },
+    "w1319840900": {
+      "address": "201 Mills Street"
+    },
+    "w1319840901": {
+      "address": "100 Old World Circuit"
+    },
+    "w1319840908": {
+      "address": "203 West King Street",
+      "hours": "Mo-Fr 08:00-17:00"
+    },
+    "w1319840909": {
+      "address": "305 West King Street"
+    },
+    "w1319862819": {
+      "address": "2511 Old Spartanburg Road"
+    },
+    "w1319862827": {
+      "address": "220 North Highland Lake Road"
+    },
+    "w1319862828": {
+      "address": "125 West Blue Ridge Road"
+    },
+    "w1319901396": {
+      "address": "2703 Spartanburg Highway"
+    },
+    "w1321728884": {
+      "address": "512 North Grove Street"
+    },
+    "w1321729023": {
+      "address": "512 Kanuga Road"
+    },
+    "w1321729024": {
+      "address": "516 Kanuga Road"
+    },
+    "w1321729025": {
+      "address": "522 Kanuga Road"
+    },
+    "w1321729026": {
+      "address": "503 Kanuga Road"
+    },
+    "w1321729028": {
+      "address": "419 Short Street"
+    },
+    "w1321729031": {
+      "address": "410 Short Street"
+    },
+    "w1321729032": {
+      "address": "605 Kanuga Road"
+    },
+    "w1321729033": {
+      "address": "607 Kanuga Road"
+    },
+    "w1321729034": {
+      "address": "611 Kanuga Road"
+    },
+    "w1321729047": {
+      "address": "237 Davis Street"
+    },
+    "w1321729049": {
+      "address": "622 Kanuga Road"
+    },
+    "w1321729052": {
+      "address": "311 White Street"
+    },
+    "w1321729053": {
+      "address": "309 White Street"
+    },
+    "w1321729059": {
+      "address": "610 Yarborough Street"
+    },
+    "w1321729061": {
+      "address": "306 White Street"
+    },
+    "w1321729071": {
+      "address": "806 Kanuga Road"
+    },
+    "w1321729072": {
+      "address": "306 Hebron Road"
+    },
+    "w1321729073": {
+      "address": "814 Kanuga Road"
+    },
+    "w1321843968": {
+      "address": "109 Florence Street"
+    },
+    "w1321843988": {
+      "address": "825 Spartanburg Highway"
+    },
+    "w1391579668": {
+      "address": "2180 Spartanburg Highway"
+    },
+    "w1396564581": {
+      "address": "432 Kanuga Road"
+    },
+    "w1413601135": {
+      "address": "873 Lenox Park Drive",
+      "hours": "Mo-Th 11:30-21:00; Fr-Sa 11:30-22:00; Su 11:30-20:00"
+    },
+    "w1413601136": {
+      "address": "877 Lennox Park Drive",
+      "hours": "Mo-Sa 08:00-20:00; Su 10:00-18:00"
+    },
+    "w1524945034": {
+      "address": "730 Willow Road"
+    },
+    "w1524945035": {
+      "address": "525 Kanuga Road"
+    },
+    "w1524945038": {
+      "address": "228 Davis Street"
+    },
+    "w1524945039": {
+      "address": "728 Willow Road"
+    },
+    "w1524945040": {
+      "address": "535 Greenville Highway"
+    },
+    "w1524945048": {
+      "address": "522 Israel Street"
+    },
+    "w1524945050": {
+      "address": "705 Kanuga Road"
+    },
+    "w198926443": {
+      "address": "102 Mitchelle Drive"
+    },
+    "w241212041": {
+      "address": "110 North Main Street"
+    },
+    "w241212042": {
+      "address": "114 North Main Street"
+    },
+    "w241212043": {
+      "address": "116 North Main Street"
+    },
+    "w241212044": {
+      "address": "122 North Main Street"
+    },
+    "w241212045": {
+      "address": "126 North Main Street"
+    },
+    "w241212046": {
+      "address": "210 North Main Street"
+    },
+    "w241212047": {
+      "address": "218 North Main Street"
+    },
+    "w241212048": {
+      "address": "222 North Main Street"
+    },
+    "w241212049": {
+      "address": "234 North Main Street"
+    },
+    "w241212050": {
+      "address": "236 North Main Street"
+    },
+    "w241212051": {
+      "address": "236 North Main Street"
+    },
+    "w241212052": {
+      "address": "238 North Main Street"
+    },
+    "w241212053": {
+      "address": "244 North Main Street"
+    },
+    "w241216119": {
+      "address": "245 North Main Street"
+    },
+    "w241216125": {
+      "address": "231 North Main Street"
+    },
+    "w241216126": {
+      "address": "211 North Main Street"
+    },
+    "w241216127": {
+      "address": "221 North Main Street"
+    },
+    "w241216129": {
+      "address": "201 North Main Street"
+    },
+    "w241216130": {
+      "address": "215 North Main Street"
+    },
+    "w241216131": {
+      "address": "100 South Main Street"
+    },
+    "w241216132": {
+      "address": "101 1st Avenue West"
+    },
+    "w241216134": {
+      "address": "104 South Main Street"
+    },
+    "w241216135": {
+      "address": "111 South Main Street"
+    },
+    "w241216136": {
+      "address": "112 South Main Street"
+    },
+    "w241216137": {
+      "address": "117 South Main Street"
+    },
+    "w241216138": {
+      "address": "119 South Main Street"
+    },
+    "w241216139": {
+      "address": "130 A South Main Street"
+    },
+    "w241216140": {
+      "address": "130 B South Main Street"
+    },
+    "w241216141": {
+      "address": "130 C South Main Street"
+    },
+    "w241216142": {
+      "address": "1 Historic Courthouse Square"
+    },
+    "w241227343": {
+      "address": "146 3rd Avenue West"
+    },
+    "w241227344": {
+      "address": "303 North Main Street"
+    },
+    "w241227345": {
+      "address": "305 North Main Street"
+    },
+    "w241227346": {
+      "address": "309 North Main Street"
+    },
+    "w241227347": {
+      "address": "315 North Main Street"
+    },
+    "w241227348": {
+      "address": "321 North Main Street"
+    },
+    "w241227350": {
+      "address": "329 North Main Street"
+    },
+    "w241227351": {
+      "address": "337, 339 North Main Street"
+    },
+    "w241227352": {
+      "address": "339 North Main Street"
+    },
+    "w241227353": {
+      "address": "343 North Main Street"
+    },
+    "w241301286": {
+      "address": "401 North Main Street"
+    },
+    "w241301287": {
+      "address": "411 North Main Street"
+    },
+    "w241301288": {
+      "address": "419 North Main Street"
+    },
+    "w241301289": {
+      "address": "421 North Main Street"
+    },
+    "w241301291": {
+      "address": "423 North Main Street"
+    },
+    "w241301292": {
+      "address": "425 North Main Street"
+    },
+    "w241301293": {
+      "address": "429 North Main Street"
+    },
+    "w241301294": {
+      "address": "437 North Main Street"
+    },
+    "w241301295": {
+      "address": "451 North Main Street"
+    },
+    "w241305221": {
+      "address": "539 North Main Street",
+      "hours": "Mo-Th 09:00-17:00; Fr 09:00-18:00"
+    },
+    "w241305222": {
+      "address": "118 5th Avenue West"
+    },
+    "w241305223": {
+      "address": "501 North Main Street"
+    },
+    "w241305224": {
+      "address": "513 North Main Street"
+    },
+    "w241305225": {
+      "address": "515 North Main Street"
+    },
+    "w241305226": {
+      "address": "527 North Main Street",
+      "hours": "Mo-Th 10:00-19:00; Sa 10:00-19:00; Su 11:00-18:00; Fr 10:00-20:00"
+    },
+    "w241327944": {
+      "address": "442, 444, 446 North Main Street"
+    },
+    "w241327947": {
+      "address": "416 North Main Street"
+    },
+    "w241327948": {
+      "address": "131 4th Avenue West"
+    },
+    "w241327952": {
+      "address": "133 4th Avenue West"
+    },
+    "w241327961": {
+      "address": "412 North Main Street"
+    },
+    "w241327962": {
+      "address": "424 North Main Street"
+    },
+    "w241327963": {
+      "address": "400 North Main Street"
+    },
+    "w241327964": {
+      "address": "414 North Main Street"
+    },
+    "w241327966": {
+      "address": "434 North Main Street"
+    },
+    "w241327967": {
+      "address": "418 North Main Street"
+    },
+    "w241327968": {
+      "address": "125 4th Avenue West"
+    },
+    "w241327969": {
+      "address": "118 5th Avenue West"
+    },
+    "w241327970": {
+      "address": "121 5th Avenue West"
+    },
+    "w241327971": {
+      "address": "125 5th Avenue West"
+    },
+    "w241327972": {
+      "address": "511 North Main Street"
+    },
+    "w241327973": {
+      "address": "506 North Main Street"
+    },
+    "w241327974": {
+      "address": "508 North Main Street"
+    },
+    "w241425494": {
+      "address": "430 North Main Street"
+    },
+    "w241425495": {
+      "address": "432 North Main Street"
+    },
+    "w241446953": {
+      "address": "102 3th Avenue West"
+    },
+    "w241446954": {
+      "address": "103 3th Avenue West"
+    },
+    "w241446956": {
+      "address": "128 3th Avenue West"
+    },
+    "w241446957": {
+      "address": "132 3th Avenue West"
+    },
+    "w241446958": {
+      "address": "140 3th Avenue West"
+    },
+    "w241446959": {
+      "address": "142 3th Avenue West"
+    },
+    "w241446960": {
+      "address": "144 3th Avenue West"
+    },
+    "w241446961": {
+      "address": "148 3th Avenue West"
+    },
+    "w241446962": {
+      "address": "300 North Main Street",
+      "hours": "Mo-Su 11:00-02:00"
+    },
+    "w241446963": {
+      "address": "314 North Main Street"
+    },
+    "w241446964": {
+      "address": "318 North Main Street"
+    },
+    "w241446965": {
+      "address": "330 North Main Street"
+    },
+    "w241446966": {
+      "address": "338 North Main Street"
+    },
+    "w241446967": {
+      "address": "342 North Main Street"
+    },
+    "w241446968": {
+      "address": "344 North Main Street"
+    },
+    "w326241117": {
+      "address": "81 Carl Sandburg Lane",
+      "hours": "Tu-Su 09:00-17:00"
+    },
+    "w448501002": {
+      "address": "2700 Greenville Highway"
+    },
+    "w448501006": {
+      "address": "2702 Greenville Highway"
+    },
+    "w448501007": {
+      "address": "2688 Greenville Highway"
+    },
+    "w666572071": {
+      "address": "401 Linda Vista Drive"
+    },
+    "w734260996": {
+      "address": "801 Glover Street"
+    },
+    "w738055126": {
+      "address": "200 Thompson Street",
+      "website": "http://www.epictheatres.com/"
+    },
+    "w742366019": {
+      "address": "110 Duncan Hill Road",
+      "hours": "Mo-Su 08:30-20:00"
+    },
+    "w742368303": {
+      "address": "1415 7th Avenue East",
+      "hours": "Mo-Sa 06:00-21:00, Su 08:00-19:00"
+    },
+    "w742369550": {
+      "address": "212 Thompson Street",
+      "hours": "Mo-Fr 08:00-19:00, Sa-Su 09:00-18:00"
+    },
+    "w746048546": {
+      "address": "1565 Four Seasons Boulevard"
+    },
+    "w746152445": {
+      "address": "60 South Charleston Lane",
+      "hours": "Mo-Sa 07:00-21:00; Su 08:00-20:00"
+    },
+    "w785422114": {
+      "address": "1870 Pisgah Drive"
+    },
+    "w863436231": {
+      "address": "1800 Four Seasons Boulevard"
+    },
+    "w863436232": {
+      "address": "1800 Four Seasons Boulevard"
+    },
+    "w863436233": {
+      "address": "1800 Four Seasons Boulevard"
+    },
+    "w863436252": {
+      "address": "1903 Four Seasons Boulevard"
+    },
+    "w863436256": {
+      "address": "103 Mitchelle Drive"
+    },
+    "w863436257": {
+      "address": "1901 Four Seasons Boulevard"
+    },
+    "w863436259": {
+      "address": "1911 Four Seasons Boulevard"
+    },
+    "w863436269": {
+      "address": "310 Freeman Street",
+      "hours": "Mo-Tu, Th 09:00-16:00; We, Fr 09:00-12:30"
+    },
+    "w863436275": {
+      "address": "1819 Four Seasons",
+      "hours": "08:00-02:00"
+    },
+    "w863436276": {
+      "address": "1815 Four Seasons Boulevard",
+      "hours": "07:00-21:00"
+    },
+    "w863436277": {
+      "address": "1809 Four Seasons Boulevard",
+      "hours": "10:00-22:00"
+    },
+    "w863436278": {
+      "address": "1807 Four Seasons Boulevard"
+    },
+    "w863443617": {
+      "address": "851 North Main Street"
+    },
+    "w92426614": {
+      "address": "240 Mitchelle Drive"
+    },
+    "w92426615": {
+      "address": "250 Mitchelle Drive"
+    },
+    "w92429812": {
+      "address": "155 Sugarloaf Road"
+    },
+    "w92433245": {
+      "address": "108 Henderson CRossing"
+    },
+    "w936595939": {
+      "address": "783 North Main Street"
+    },
+    "w936617514": {
+      "address": "201 Sugarloaf Road"
+    },
+    "w936653355": {
+      "address": "1201 Greenville Hwy"
+    },
+    "w937029892": {
+      "address": "206 Mitchelle Drive"
+    },
+    "w937300055": {
+      "address": "86 Lily Pad Lane"
+    },
+    "w938326897": {
+      "address": "1150 West Blue Ridge Road"
+    },
+    "w939138372": {
+      "address": "201 3rd Ave W"
+    },
+    "w952409720": {
+      "address": "2661 Greenville Highway"
+    },
+    "w957702909": {
+      "address": "2443 Spartanburg Highway"
+    },
+    "w957842150": {
+      "address": "340 7th Avenue East"
+    },
+    "w957842810": {
+      "address": "425 Kanuga Road",
+      "hours": "Mo-Th 15:00-22:00; Fr-Sa 12:00-00:00; Su 12:00-21:00"
+    },
+    "w973009804": {
+      "address": "1975 Haywood Road"
+    },
+    "w977918994": {
+      "address": "805 6th Avenue West"
+    },
+    "w977918998": {
+      "address": "709 North Justice Street"
+    },
+    "w977919005": {
+      "address": "735 North Justice Street"
+    },
+    "w977919012": {
+      "address": "705 6th Avenue West"
+    },
+    "w977919028": {
+      "address": "617 6th Avenue West"
+    },
+    "w977919031": {
+      "address": "800 North Justice Street"
+    }
+  }
+}

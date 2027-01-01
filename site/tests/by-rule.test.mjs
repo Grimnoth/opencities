@@ -191,7 +191,7 @@ const claude = (state) => ({ context: "claude-review", state, description: "Clau
 const mark = { context: "train", state: "SUCCESS", createdAt: day(20), creator: { login: "ann", __typename: "User" }, targetUrl: pullUrl(7), description: clearWords(7, "ann", "0123456789ab") };
 /** What `readPull` says about one that changes the building guide. */
 const reads = ({ rules = chose(["words"]), by = async () => ({ why: null, kinds: ["words"] }), says = claude("SUCCESS"), trains = true, cleared, changed = null, ...more } = {}) => readPull(7, { quick: true, trains, rules, by, changed, since: async () => null, table: async () => people, asks: async (q) => q.startsWith("pullRequests(") ? { pullRequests: { ...list({ number: 7, headRefOid: "a" }), pageInfo: {} } } : { pullRequest: {
-  number: 7, title: "Words", state: "OPEN", isDraft: false, mergeable: "MERGEABLE", baseRefName: "main", headRefName: "x", headRefOid: "a", author: { login: "cat" }, labels: list(), comments: list(), reviews: list(), files: list({ path: "BUILDING.md", changeType: "MODIFIED" }),
+  number: 7, title: "Words", state: "OPEN", isDraft: false, mergeable: "MERGEABLE", baseRefName: "main", headRefName: "x", headRefOid: "a", author: { login: "cat" }, labels: list(), released: list(), comments: list(), reviews: list(), files: list({ path: "BUILDING.md", changeType: "MODIFIED" }),
   commits: { nodes: [{ commit: { oid: "a", status: cleared && { context: mark }, statusCheckRollup: { contexts: list(...checks, says) } } }] }, ...more,
 } } });
 test("a rule only lifts the limits for small changes, and everything else still has to pass", async () => {

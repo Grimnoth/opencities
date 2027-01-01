@@ -1,0 +1,13 @@
+{
+  "source": "OpenStreetMap contributors and Wikidata",
+  "license": "ODbL",
+  "read": "2026-12-30",
+  "buildings": {
+    "w1078941102": {
+      "hours": "san-fri 10:00-04:00"
+    },
+    "w1325615925": {
+      "address": "4 Jumri"
+    }
+  }
+}

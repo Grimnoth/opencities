@@ -1,0 +1,11 @@
+{
+  "about": "Warm cream and buff travertine, pale baked brick and gray concrete under flat roofs, on dry stony foothills below the Alborz mountains with muted plane-tree green.",
+  "walls": ["#ddd3bf", "#cfc2aa", "#e4dcd0", "#c2b093", "#b8a993", "#d4c8b4"],
+  "roofs": ["#b5afa3", "#9b968d", "#c7c2b7"],
+  "ground": "#b0a695",
+  "road": "#646364",
+  "green": "#5d7846",
+  "wild": "#8e886e",
+  "glass": 0.3,
+  "clear": 35000
+}

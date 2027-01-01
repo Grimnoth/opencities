@@ -1,0 +1,45 @@
+{
+ "id": "w186248014",
+ "name": "340 Adelaide Street podium",
+ "by": "jernejk",
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/186248014",
+  "https://www.openstreetmap.org/way/26253030"
+ ],
+ "notes": "The base shares the mapped tower site. Its setback, height and colours are estimated from street photos.",
+ "sections": [
+  {
+   "outline": [
+    [-27.4645339, 153.0293829],
+    [-27.4646925, 153.0295334],
+    [-27.4646983, 153.0295661],
+    [-27.4645615, 153.0297541],
+    [-27.4645261, 153.0297903],
+    [-27.4643116, 153.0295799],
+    [-27.4644755, 153.0293645],
+    [-27.4645031, 153.0293878]
+   ],
+   "top": 4.5,
+   "wall": "#6b5e4a",
+   "roofColor": "#6b5e4a",
+   "windows": "bands"
+  },
+  {
+   "outline": [
+    [-27.464532, 153.0293903],
+    [-27.4646868, 153.0295373],
+    [-27.4646916, 153.0295642],
+    [-27.4645569, 153.0297492],
+    [-27.464526, 153.0297808],
+    [-27.4643205, 153.0295791],
+    [-27.4644764, 153.0293741],
+    [-27.4645014, 153.0293953]
+   ],
+   "base": 4.5,
+   "top": 9.5,
+   "wall": "#456467",
+   "roofColor": "#456467",
+   "windows": "glass"
+  }
+ ]
+}

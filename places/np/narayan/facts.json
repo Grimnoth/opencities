@@ -1,0 +1,71 @@
+{
+  "w765628840": {
+    "name": "SCHOOL"
+  },
+  "w765628841": {
+    "name": "SCHOOL"
+  },
+  "w766015366": {
+    "name": "Distric Court, Office Dailekh"
+  },
+  "w766023529": {
+    "name": "red cross",
+    "use": "school"
+  },
+  "w766023533": {
+    "name": "Redcross Mavi, Narayan-6, Bhurti Dailekh( Diploma in Geomatics Engineering)"
+  },
+  "w766025842": {
+    "name": "khanepali office"
+  },
+  "w767890374": {
+    "name": "Dailekh District Hospital",
+    "use": "hospital"
+  },
+  "w1056855824": {
+    "name": "temple area",
+    "use": "place_of_worship"
+  },
+  "w1058750505": {
+    "name": "rest building"
+  },
+  "w1058750514": {
+    "name": "schoollibrary"
+  },
+  "w1058750515": {
+    "name": "class room"
+  },
+  "w1058750519": {
+    "name": "medicine store"
+  },
+  "w1058750520": {
+    "name": "old age home"
+  },
+  "w1059347632": {
+    "name": "Labs and library room"
+  },
+  "w1059347633": {
+    "name": "Class room"
+  },
+  "w1059347634": {
+    "name": "Class room"
+  },
+  "w1059347635": {
+    "name": "Class room"
+  },
+  "w1059347636": {
+    "name": "School office room"
+  },
+  "w1532184896": {
+    "name": "district malpot office",
+    "use": "government"
+  },
+  "w1532189098": {
+    "name": "district post office",
+    "use": "government"
+  },
+  "w1532189719": {
+    "name": "Dailekh Forest office",
+    "use": "government"
+  }
+}

@@ -42,6 +42,8 @@ export function signStyle({ center, id, kind, contains }, at) {
     return at && contains && !contains(at) ? "generic" : own;
   }
   if (!own || (at && styleFor({ lat: at[0], lon: at[1], country }) !== own)) return "generic";
+  // The regional box also covers independent cities, including Culver City and West Hollywood.
+  if (own === "los-angeles" && (id !== "us/los-angeles" || (at && contains && !contains(at)))) return "generic";
   return own;
 }
 
@@ -392,15 +394,8 @@ export async function addSigns(folder, say, building = false, stationsOnly = fal
   const query = `[out:json][timeout:180];way["name"]["highway"~"^(${streets.join("|")})$"](${box});out body geom;`;
   const previous = stationsOnly && JSON.parse(readFileSync(join(folder, "signs.json"), "utf8"));
   if (stationsOnly && !systemsIn(place.id).length) throw new Error(`No station systems configured for ${place.name}.`);
-  let ways, stations;
-  try {
-    const options = { maxAge: RECENT, rounds: building ? 1 : 3 };
-    if (!stationsOnly) ways = style ? await overpass(query, options) : [];
-    if (systemsIn(place.id).length) stations = stationsFrom(await overpass(stationQuery(box), options), place);
-  } catch (e) {
-    if (!building) throw e;
-    return say(`Signs couldn't be read (${e.message}). To try again: npm run signs -- ${folder}`);
-  }
+  const options = { maxAge: RECENT, rounds: building ? 1 : 3 }, ways = stationsOnly || !style ? [] : await overpass(query, options);
+  const stations = systemsIn(place.id).length ? stationsFrom(await overpass(stationQuery(box), options), place) : undefined;
   if (stationsOnly) {
     save(folder, { ...previous, stations, stationsRead: new Date().toISOString().slice(0, 10) });
     return say(`${place.name}: ${stations.length} station signs, ${stations.filter((s) => s[5]).length} stairs.`);

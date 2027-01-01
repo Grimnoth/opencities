@@ -1,0 +1,153 @@
+{
+ "id": "w415281546",
+ "name": "Melovoy Lighthouse",
+ "by": "dickinsonre",
+ "facts": {},
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/415281546",
+  "https://www.openstreetmap.org/node/4173295682",
+  "https://commons.wikimedia.org/wiki/File:Aktau_lighthouse_on_top_of_a_building_in_Aktau,_Kazakhstan.jpg"
+ ],
+ "notes": "A working lighthouse on the roof of an apartment house. The outline and the 11 floors are from OpenStreetMap. I found no source for the height, so none is given: 33 m for the house and 6 m for the lantern are estimated from the floors and an open photo, as are the colors.",
+ "sections": [
+  {
+   "outline": [
+    [
+     43.629249,
+     51.164977
+    ],
+    [
+     43.629345,
+     51.164851
+    ],
+    [
+     43.629228,
+     51.164679
+    ],
+    [
+     43.629244,
+     51.164647
+    ],
+    [
+     43.629174,
+     51.16458
+    ],
+    [
+     43.629156,
+     51.164616
+    ],
+    [
+     43.628975,
+     51.164538
+    ],
+    [
+     43.628935,
+     51.164717
+    ],
+    [
+     43.629054,
+     51.164768
+    ],
+    [
+     43.629127,
+     51.1648
+    ]
+   ],
+   "top": 33,
+   "wall": "#d9cfb4",
+   "windows": "bands",
+   "roofColor": "#b9b3a4"
+  },
+  {
+   "outline": [
+    [
+     43.62918,
+     51.1646973
+    ],
+    [
+     43.6291916,
+     51.1646921
+    ],
+    [
+     43.6291988,
+     51.1646784
+    ],
+    [
+     43.6291988,
+     51.1646616
+    ],
+    [
+     43.6291916,
+     51.1646479
+    ],
+    [
+     43.62918,
+     51.1646427
+    ],
+    [
+     43.6291684,
+     51.1646479
+    ],
+    [
+     43.6291612,
+     51.1646616
+    ],
+    [
+     43.6291612,
+     51.1646784
+    ],
+    [
+     43.6291684,
+     51.1646921
+    ]
+   ],
+   "top": 36,
+   "wall": "#e6e2d6",
+   "windows": "none",
+   "base": 33
+  },
+  {
+   "outline": [
+    [
+     43.62918,
+     51.164711
+    ],
+    [
+     43.629201,
+     51.164699
+    ],
+    [
+     43.6292097,
+     51.16467
+    ],
+    [
+     43.629201,
+     51.164641
+    ],
+    [
+     43.62918,
+     51.164629
+    ],
+    [
+     43.629159,
+     51.164641
+    ],
+    [
+     43.6291503,
+     51.16467
+    ],
+    [
+     43.629159,
+     51.164699
+    ]
+   ],
+   "top": 39,
+   "wall": "#7b4440",
+   "windows": "glass",
+   "base": 36,
+   "roof": "pointed",
+   "roofHeight": 1,
+   "roofColor": "#6b3733"
+  }
+ ]
+}

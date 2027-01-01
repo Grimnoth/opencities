@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { withPeaks } from "../src/builder/backdrop.mjs";
 import { sentinelCredit, sentinelUrl, utm } from "../src/builder/sentinel.mjs";
-import { checkWoods, lieOf, pick } from "../src/builder/woods.mjs";
+import { onStairs, checkWoods, lieOf, pick } from "../src/builder/woods.mjs";
 import { shapeOf } from "../src/builder/plants.mjs";
 import { checkRock } from "../src/check.mjs";
 import { beyondFragment, STONES, terrainFragment } from "../src/engine/shaders.ts";
@@ -79,4 +79,12 @@ test("a satellite picture is found by its name, and a spot on its grid", () => {
   const [e, n] = utm(0, 129, 52);
   assert.ok(Math.abs(e - 500_000) < 0.01 && Math.abs(n) < 0.01);
   assert.ok(utm(-34, 129, 52)[1] > 6_000_000);
+});
+
+test("no bush is planted on outdoor stairs", () => {
+  // Coordinates in millionths of a degree, and spots in half meters: a flight 10 m to the east, 4 m wide.
+  const to = ({ lat, lon }) => [lon * 200000, lat * 200000], on = onStairs({ flights: [["w1", "steps", [0, 0, 0, 100], 4]] }, to);
+  assert.ok(on(10, 0) && on(10, 5) && on(-5, 0));
+  assert.ok(!on(10, 8) && !on(30, 0));
+  assert.ok(!onStairs(null, to)(0, 0));
 });

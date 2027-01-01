@@ -1,0 +1,22 @@
+{
+  "about": "Warm ochre and terracotta brick, cream and buff stone apartments, pale flat roofs, and reddish-ochre foothill ground around central Tabriz.",
+  "walls": [
+    "#d9cbb6",
+    "#cbb89f",
+    "#e3d9c8",
+    "#c29b7d",
+    "#b58465",
+    "#cfc4b2",
+    "#d8c3a8"
+  ],
+  "roofs": [
+    "#c9c1b2",
+    "#b5ad9e",
+    "#dad3c6"
+  ],
+  "ground": "#b89f85",
+  "road": "#64615e",
+  "green": "#5f7443",
+  "wild": "#9a7f63",
+  "glass": 0.25
+}

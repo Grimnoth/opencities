@@ -2,6 +2,22 @@
 
 Some shapes on this map are under other terms than the rest of the city data. See [DATA-LICENSE.md](../../../DATA-LICENSE.md).
 
+## Waikīkī, Kaimana Beach and Waiʻalae Avenue
+
+Checked December 31, 2026. The plans, roof levels and treetops come from NOAA's 2020 Oʻahu laser scan, [HI_NOAAMauiOahu_2_B20](https://s3-us-west-2.amazonaws.com/usgs-lidar-public/HI_NOAAMauiOahu_2_B20/ept.json) through USGS 3DEP (public domain). OpenStreetMap supplies the building lots, [beach](https://www.openstreetmap.org/way/117315648), [lifeguard station](https://www.openstreetmap.org/node/10172103224) and [restaurant](https://www.openstreetmap.org/node/6095283389). The map already had the sand. The new trees are estimates from the crowns, not a survey of species or trunks.
+
+The [Moana Hotel history](https://en.wikipedia.org/wiki/Moana_Hotel) identifies the wings and courtyard banyan. Kaimana Beach Hotel identifies the [hau grove](https://www.kaimana.com/our-story/history/) and describes [outdoor dining beneath it](https://www.kaimana.com/dine/hau-tree/). The positions of the tables and branches are illustrative.
+
+These Wikimedia Commons photos helped with colors, proportions and details. None is traced or used as a texture.
+
+- Moana entrance: [Joel Bradshaw](https://commons.wikimedia.org/wiki/File:Moana-Hotel-porte-cochere.JPG) and [Gerald Farinas](https://commons.wikimedia.org/wiki/File:Moanahotel_hawaii.jpg), public domain; [moore](https://commons.wikimedia.org/wiki/File:Moana_surfrider.JPG), CC BY-SA 3.0; [Prayitno](https://commons.wikimedia.org/wiki/File:Moana_Surfrider_Hotel_(15752514095).jpg), CC BY 2.0.
+- Moana courtyard galleries: [Jeremy](https://commons.wikimedia.org/wiki/File:Moana_Surfrider_Hotel_(15144186718).jpg), CC BY 2.0.
+- Waikīkī beachfront: [ito1117](https://commons.wikimedia.org/wiki/File:Waikiki_Beach_looking_northwest.jpg), CC BY-SA 3.0, and [Ajtnk](https://commons.wikimedia.org/wiki/File:Sheraton_Waikiki_Diamond_Head.jpg), public domain.
+- Kaimana balconies: [davidpinter](https://commons.wikimedia.org/wiki/File:Kaimana_Hotel,_Waikiki,_Oahu,_Hawaii_-_panoramio.jpg), CC BY 3.0. Typical Waikīkī lifeguard tower, not the exact stand: [Janine](https://commons.wikimedia.org/wiki/File:Lifeguard_station_at_Waikiki_Beach.jpg), CC BY 2.0.
+- Kaimukī rooflines and hillside setting: [Travis.Thurston](https://commons.wikimedia.org/wiki/File:Kaimuki,_Oahu.jpg), CC BY-SA 3.0. The view is too distant to identify individual shopfronts.
+
+For Kaimukī, the University of Hawaiʻi's [Waiʻalae Avenue field survey](https://3650waialae.com/wp-content/uploads/sites/13/2024/06/2017-07-16-Waialae-Field-Seminar-REPORT-FINAL.pdf) (pp. 18–19) describes in words the display windows, columns and cornices common to the street. The report names no license, so it is only a reference for those general features: no picture, drawing or text from it is in this map. The colors and spacing are estimates for each shop. Civil Beat describes the [Queen sign](https://www.civilbeat.org/2021/07/kaimuki-wants-to-return-the-queen-theater-to-its-former-glory/) and [yellow and gray marquee](https://www.civilbeat.org/2024/11/how-kaimukis-queen-theater-went-from-playhouse-to-porn-hub/). These are text references, not sources of open photos.
+
 ## Tradewinds School
 
 Its plan, roofs, fences and ground are measured in the [USGS 3D Elevation Program](https://www.usgs.gov/3d-elevation-program)'s 2020 laser scan, in the public domain. Its colors, doors, windows and yard follow the photos on [the school's own website](https://tradewinds.school/about/campus). Nobody copied or traced those photos, and no part of one is on the map.

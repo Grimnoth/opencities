@@ -1,0 +1,11 @@
+{
+  "about": "Warm terracotta and buff brick, Blue Ridge granite and pale Indiana limestone, under slate gray and clay tile roofs surrounded by deep forested mountain slopes.",
+  "walls": ["#9e5642", "#c8a47e", "#d6ccb8", "#8f8376", "#b87a5e", "#76716a"],
+  "roofs": ["#9e9a92", "#7c7e80", "#b8b4aa"],
+  "ground": "#9c9687",
+  "road": "#646669",
+  "green": "#5b7944",
+  "tiles": ["#626669", "#74787a", "#9c5944", "#555a5e"],
+  "wild": "#4e693b",
+  "glass": 0.25
+}

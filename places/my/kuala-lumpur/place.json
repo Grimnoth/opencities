@@ -148,5 +148,8 @@
     {"id":"w645604854","name":"Merdeka 118","names":{"zh":"默迪卡118","es":"Merdeka 118","fr":"Merdeka 118","ja":"PNB118","de":"Merdeka 118","pt":"Merdeka 118","it":"Merdeka 118","ko":"KL118","hi":"मर्देका ११८","pl":"Merdeka 118","ru":"Merdeka 118","he":"Merdeka 118","fi":"Merdeka 118","ar":"ميرديكا 118","id":"Merdeka 118","tr":"Merdeka 118","vi":"Merdeka 118","th":"เมอร์เดกา 118"}},
     {"id":"w801337963","name":"Sultan Abdul Samad Building","names":{"zh":"苏丹阿都沙末大厦","es":"Edificio del Sultán Abdul Samad","fr":"Édifice Sultan Abdul Samad","ja":"スルタン・アブドゥル・サマド・ビル","de":"Sultan-Abdul-Samad-Gebäude","ko":"술탄 압둘 사마드 빌딩","ru":"Здание султана Абдул-Самада","fi":"Sultan Abdul Samad Building","ar":"مبنى السلطان عبد الصمد","id":"Gedung Sultan Abdul Samad"},"facing":107},
     {"id":"w585264338","name":"National Mosque","names":{"zh":"国家清真寺","es":"Mezquita Nacional","fr":"Masjid Negara","ja":"マスジッド・ネガラ","de":"Masjid Negara","it":"Moschea Negara","ko":"마스지드 느가르","hi":"राष्ट्रीय मस्जिद","pl":"Masjid Negara","ru":"Национальная мечеть","fi":"Kansallismoskeija","ar":"مسجد نغارا","id":"Masjid Negara","tr":"Negara Camii"},"facing":248,"also":["w122007489"]}
+  ],
+  "famousTrees": [
+    {"species": "Samanea saman", "streets": ["Jalan Mahkamah Persekutuan"], "rows": true, "apart": 18, "tall": 18, "source": "https://www.thesundaily.my/local/dbkl-to-preserve-old-trees-as-natural-heritage-LY4346805", "checked": "2026-12-30"}
   ]
 }

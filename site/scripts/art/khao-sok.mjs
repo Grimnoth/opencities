@@ -59,7 +59,7 @@ function hut(m, [e, n], turn, long, wide, base, walls, wall, roof, rise = 1.5) {
   { const d = [at(long / 2 + 0.03, -0.45), at(long / 2 + 0.03, 0.45)]; m.face([[...d[0], base], [...d[1], base], [...d[1], base + 1.9], [...d[0], base + 1.9]], "#3a2a20"); }
 }
 
-// The Three Rocks: limestone towers in the gap between a cliff island and the shore, with a jagged fourth rock beside the island.
+// The Three Rocks: three limestone towers that stand free in the lake, in the gap between a cliff and the shore. The jagged rock to their left in the photos is the foot of that cliff, which the map lacks, so it isn't drawn.
 {
   const m = model([8.997, 98.7089]), r = chance(11);
   const rock = ([e, n], wide, high, { bare = 0.45, tip = 0.3, lean = 0, sides = 12, rows = 10 } = {}) => {
@@ -72,10 +72,9 @@ function hut(m, [e, n], turn, long, wide, base, walls, wall, roof, rise = 1.5) {
     for (let k = 0; k < 4; k++) bush(m, r, [e + lean + (r() - 0.5) * wide * tip, n + (r() - 0.5) * wide * tip], high + 0.6, 0.9 + r() * 0.8);
   };
   rock([0, 0], 10.5, 21, { bare: 0.5, tip: 0.16 }); rock([11.2, 6], 9, 16.5, { bare: 0.3, tip: 0.5 }); rock([20.6, 11.2], 12, 19.5, { bare: 0.45, tip: 0.45 });
-  rock([-13.5, -7.5], 11, 11, { bare: 0.75, tip: 0.45 }); rock([-14.5, -8], 4.2, 18.5, { bare: 0.95, tip: 0.2, sides: 8 }); rock([-10.6, -6], 3.2, 15.5, { bare: 0.95, tip: 0.2, sides: 7 });
   // A boat gives the size, as in the photo.
   boat(m, [16, -15], [7, -9]);
-  m.save("n6157946746", "Three Rocks", `Drawn in code by site/scripts/art/khao-sok.mjs. The place is from OpenStreetMap, which has no outlines of the rocks. Their shapes, spacing and height of about 20 m are estimated from the boat beside them in ${wiki("Three Friends Mountain2.jpg")}, with ${wiki("Three Friends Mountain.jpg")} and ${wiki("The Gates to Heaven.jpg")}.`);
+  m.save("n6157946746", "Three Rocks", `Drawn in code by site/scripts/art/khao-sok.mjs. The place is from OpenStreetMap, which has no outlines of the rocks. Their shapes, spacing and height of about 20 m are estimated from the boat beside them in ${wiki("Three Friends Mountain2.jpg")}, with the other photos in SOURCES.md. Three rocks stand free in the water. The jagged one to their left in that photo is the foot of a cliff that the map lacks, so it is not drawn.`);
 }
 
 // Rajjaprabha Dam: a bank of rock with a road along its crest.

@@ -1,0 +1,231 @@
+{
+ "id": "w820786108",
+ "name": "Tamura’s Fine Wines & Liquors",
+ "by": "andyszy",
+ "facts": {
+  "height": {
+   "value": 8.6,
+   "source": "https://www.usgs.gov/3d-elevation-program",
+   "checked": "2026-12-31"
+  }
+ },
+ "shapeSources": [
+  "https://www.usgs.gov/3d-elevation-program",
+  "https://www.openstreetmap.org/way/820786108",
+  "https://3650waialae.com/wp-content/uploads/sites/13/2024/06/2017-07-16-Waialae-Field-Seminar-REPORT-FINAL.pdf"
+ ],
+ "notes": "Mapped footprint and 2020 USGS roof heights. The painted piers, display glazing and cornice are estimates based on the Waiʻalae field survey (pp. 18–19), not individual shop fittings.",
+ "sections": [
+  {
+   "outline": [
+    [
+     21.2842319,
+     -157.8015118
+    ],
+    [
+     21.2841716,
+     -157.8013901
+    ],
+    [
+     21.284124,
+     -157.8014172
+    ],
+    [
+     21.2840818,
+     -157.8013321
+    ],
+    [
+     21.2843872,
+     -157.8011578
+    ],
+    [
+     21.2844252,
+     -157.8012345
+    ],
+    [
+     21.2844466,
+     -157.8012222
+    ],
+    [
+     21.2845111,
+     -157.8013525
+    ]
+   ],
+   "top": 8.6,
+   "wall": "#d9d0c0",
+   "windows": "separate",
+   "roofColor": "#a9a69e"
+  },
+  {
+   "outline": [
+    [
+     21.2841231,
+     -157.8014178
+    ],
+    [
+     21.2840809,
+     -157.8013327
+    ],
+    [
+     21.2840818,
+     -157.8013321
+    ],
+    [
+     21.284124,
+     -157.8014172
+    ]
+   ],
+   "top": 2,
+   "wall": "#718386",
+   "windows": "glass",
+   "roofColor": "#c9c6bd"
+  },
+  {
+   "outline": [
+    [
+     21.2841231,
+     -157.8014178
+    ],
+    [
+     21.2840809,
+     -157.8013327
+    ],
+    [
+     21.2840818,
+     -157.8013321
+    ],
+    [
+     21.284124,
+     -157.8014172
+    ]
+   ],
+   "base": 2,
+   "top": 2.9,
+   "wall": "#718386",
+   "windows": "glass",
+   "roofColor": "#c9c6bd"
+  },
+  {
+   "outline": [
+    [
+     21.2841197,
+     -157.8014197
+    ],
+    [
+     21.2840775,
+     -157.8013346
+    ],
+    [
+     21.2840818,
+     -157.8013321
+    ],
+    [
+     21.284124,
+     -157.8014172
+    ]
+   ],
+   "base": 2.9,
+   "top": 3.2,
+   "wall": "#e4ded2",
+   "windows": "none",
+   "roofColor": "#c9c6bd"
+  },
+  {
+   "outline": [
+    [
+     21.2841216,
+     -157.8014186
+    ],
+    [
+     21.2840795,
+     -157.8013335
+    ],
+    [
+     21.2840818,
+     -157.8013321
+    ],
+    [
+     21.284124,
+     -157.8014172
+    ]
+   ],
+   "base": 8.3,
+   "top": 8.6,
+   "wall": "#e4ded2",
+   "windows": "none",
+   "roofColor": "#c9c6bd"
+  },
+  {
+   "outline": [
+    [
+     21.2841216,
+     -157.8014186
+    ],
+    [
+     21.28412,
+     -157.8014154
+    ],
+    [
+     21.2841224,
+     -157.801414
+    ],
+    [
+     21.284124,
+     -157.8014172
+    ]
+   ],
+   "top": 2.9,
+   "wall": "#d9d0c0",
+   "windows": "none",
+   "roofColor": "#c9c6bd"
+  },
+  {
+   "outline": [
+    [
+     21.2841014,
+     -157.8013776
+    ],
+    [
+     21.2840998,
+     -157.8013744
+    ],
+    [
+     21.2841021,
+     -157.8013731
+    ],
+    [
+     21.2841037,
+     -157.8013763
+    ]
+   ],
+   "top": 2.9,
+   "wall": "#d9d0c0",
+   "windows": "none",
+   "roofColor": "#c9c6bd"
+  },
+  {
+   "outline": [
+    [
+     21.2840811,
+     -157.8013367
+    ],
+    [
+     21.2840795,
+     -157.8013335
+    ],
+    [
+     21.2840818,
+     -157.8013321
+    ],
+    [
+     21.2840834,
+     -157.8013353
+    ]
+   ],
+   "top": 2.9,
+   "wall": "#d9d0c0",
+   "windows": "none",
+   "roofColor": "#c9c6bd"
+  }
+ ]
+}

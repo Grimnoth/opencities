@@ -2,12 +2,13 @@
 // opencities new "Portland, Maine"       build a place
 // opencities measure [folder]             measure its heights with a public laser scan
 // opencities houses [folder]              add the houses that a finished map left out
+// opencities plainer [folder]            straighten tiny corners in a map that takes too much memory
 // opencities roads [folder]               read its roads again, with overpasses at their right heights
 // opencities road-facts [folder]         read what the map says about its streets again
 // opencities one-way [folder]            find which of its main roads are one-way, and change nothing else
 // opencities trains [folder]             lay its railways again, with their trains
 // opencities tracks [folder]             read only what kind of tracks they are again
-// opencities woods [folder]              give its mountain woods the plants that `woods` in place.json names
+// opencities woods [folder]              give its unnamed trees the plants that `woods` in place.json, or its region, names
 // opencities backdrop [folder]           draw the mountains behind a city whose map ends before them, where its file in builder/cities/ describes them
 // opencities viaducts [folder]           put its metro viaducts at the right height again
 // opencities beaches [folder]            read its sandy beaches again
@@ -32,10 +33,15 @@ const HELP = `OpenCities: build our cities in 3D, together.
       --extract city.osm.pbf              Read a downloaded map file instead of asking the free service
       --most 40000                        Draw up to this many buildings, for a dense city (at most 44200)
       --photo-year 2021                   Use an older aerial photo (France only)
-      --approved "issue link"             Skip the size rule once a maintainer has agreed
+      --approved "issue link"             Add something else than a city, a town, a village or a major park, once a maintainer has agreed
   opencities measure places/us/portland  Measure its heights, ground and trees with a public laser scan (US and Turku)
       --extract city.osm.pbf              Read its roads from a downloaded map file instead of asking the free service
+  opencities layers places/us/portland   Give places the layers they lack, such as stairs or solar panels. Name as many places as you like
+      --list                              Only say what they lack
+      --only stairs,solar                 Only these
+      --extract city.osm.pbf              Read a downloaded map file where a layer can, instead of asking the free service
   opencities houses places/us/portland   Add the houses that a finished map left out, joined into blocks ("new" already does this)
+  opencities plainer places/us/portland  Straighten tiny corners in a map that takes too much graphics memory
   opencities beaches places/us/honolulu  Read its sandy beaches again
       --extract city.osm.pbf              Read them from a downloaded map file instead of asking the free service
   opencities sites places/gb/london      Read construction sites again, optionally with --extract city.osm.pbf
@@ -47,8 +53,12 @@ const HELP = `OpenCities: build our cities in 3D, together.
   opencities one-way places/us/portland  Find which of its main roads are one-way, without drawing them again ("new" and "roads" already do this)
       --extract city.osm.pbf              Read a downloaded map file instead of asking the free service
   opencities trains places/us/portland   Lay its railways again, with their platforms, lines and trains ("new" already does this)
+  opencities airports places/us/boise    Read paved runways, taxiways and aprons again ("new" already does this)
+      --extract city.osm.pbf              Read the pavement from a downloaded map file instead of asking the free service
+  opencities airports all                Refresh every city, in batches
+  opencities airports coverage           List 500 scheduled airports by total paved runway length and the maps they need
   opencities tracks places/us/portland   Read only what kind each track is again, such as its gauge ("trains" already does this)
-  opencities woods places/kr/seoul       Give its mountain woods the plants that "woods" in place.json names
+  opencities woods places/kr/seoul       Give its unnamed trees the plants that "woods" in place.json, or its region, names
   opencities backdrop places/kr/seoul    Draw the mountains behind a city again, as its file in builder/cities/ describes them
   opencities lifts places/us/portland    Read its cable cars and gondolas again ("new" already does this)
   opencities viaducts places/fr/paris    Put its metro viaducts at the right height again after the ground changed ("trains" already does this)
@@ -64,6 +74,8 @@ const HELP = `OpenCities: build our cities in 3D, together.
   opencities pools places/us/portland    Read its splash pools and fountains ("new" already does this)
   opencities gardens places/us/portland  Read its hedges, shrubs, flower beds and tall grass ("new" already does this)
   opencities stairs places/us/portland   Read its outdoor stairs ("new" already does this)
+  opencities power places/ca/calgary     Read overhead lines and their supports again ("new" already does this)
+      --extract city.osm.pbf              Read a downloaded map file instead of asking the free service
   opencities fences places/us/portland   Read its fences and walls again ("new" already does this)
   opencities solar places/us/portland    Read its solar panels ("new" already does this)
       --extract city.osm.pbf              Read a downloaded map file instead of asking the free service
@@ -71,6 +83,9 @@ const HELP = `OpenCities: build our cities in 3D, together.
   opencities footpaths places/us/portland  Read its footpaths, bike paths and squares ("new" already does this)
   opencities piers places/us/portland    Read its piers, floating docks and marinas ("new" already does this)
       --extract city.osm.pbf              Read a downloaded map file instead of asking the free service
+  opencities ports places/us/oakland     Read the terminals and cranes of its container port ("new" already does this)
+      --extract city.osm.pbf              Read a downloaded map file instead of asking the free service
+  opencities years places/us/new-york    Read when its buildings were built, in cities that publish it ("new" already does this)
   opencities about places/us/portland    Read what the building panel says: address, hours, record, website ("new" already does this)
       --extract city.osm.pbf              Read a downloaded map file instead of asking the free service
   opencities areas places/jp/tokyo        Find the neighborhood of each named building, where streets have no names ("new" already does this)
@@ -92,18 +107,19 @@ const HELP = `OpenCities: build our cities in 3D, together.
       --replaces w1,w2  --partly          Other blocks it stands in for, or that it covers only one wing
       --houses                            Keep the name and page of every house it stands in for, as in a row
       --open                             People walk through it, such as a canopy over a street
+      --carries                          A station whose own columns hold up the tracks, so the map's posts under them go
       --hollow                            Other buildings stand inside its outline, so only the shape itself is clicked
       --gate "4, 4.5, lat, lon, lat, lon"   A way through it on foot: width and height in meters, then its two ends. Repeat it for more
       --credit "Project name"  --notes "What was estimated"
   opencities check [places/us/portland]   Check one place, or all of them
 `;
-const { values, positionals: [command, target, file, ...others] } = parseArgs({ allowPositionals: true, options: { at: { type: "string" }, reach: { type: "string" }, extract: { type: "string" }, approved: { type: "string" }, near: { type: "string" }, mid: { type: "string" }, most: { type: "string" }, "photo-year": { type: "string" }, name: { type: "string" }, within: { type: "string" }, ...Object.fromEntries(["building", "by", "source", "license", "turn", "scale", "replaces", "credit", "notes"].map((k) => [k, { type: "string" }])), partly: { type: "boolean" }, hollow: { type: "boolean" }, open: { type: "boolean" }, under: { type: "boolean" }, houses: { type: "boolean" }, areas: { type: "boolean" }, stations: { type: "boolean" }, gate: { type: "string", multiple: true }, help: { type: "boolean", short: "h" } } });
+const { values, positionals: [command, target, file, ...others] } = parseArgs({ allowPositionals: true, options: { at: { type: "string" }, reach: { type: "string" }, extract: { type: "string" }, approved: { type: "string" }, near: { type: "string" }, mid: { type: "string" }, most: { type: "string" }, "photo-year": { type: "string" }, name: { type: "string" }, within: { type: "string" }, only: { type: "string" }, list: { type: "boolean" }, ...Object.fromEntries(["building", "by", "source", "license", "turn", "scale", "replaces", "credit", "notes"].map((k) => [k, { type: "string" }])), partly: { type: "boolean" }, hollow: { type: "boolean" }, open: { type: "boolean" }, carries: { type: "boolean" }, under: { type: "boolean" }, houses: { type: "boolean" }, areas: { type: "boolean" }, stations: { type: "boolean" }, gate: { type: "string", multiple: true }, help: { type: "boolean", short: "h" } } });
 const say = (...m) => console.log(...m);
 
 async function create(query) {
   const { fameOf, FURTHEST, lookUp, namesOf, qualifies, reachOf, slug, spot } = await import("../src/builder/places.mjs");
   const { styleFor } = await import("../src/builder/starting-style.mjs");
-  const { buildScene, collegesIn, halfOf, hidePrivate, includeCompleted, leaveOut, mostFor, parksIn, readMap } = await import("../src/builder/scene.mjs");
+  const { buildScene, halfOf, hidePrivate, includeCompleted, keepShaped, leaveOut, mostFor, parksIn, readMap } = await import("../src/builder/scene.mjs");
   const { beyondFor, endsAtBorder, hillsFor, photoKey, photosAt, photosFor, stepFor } = await import("../src/builder/ground.mjs");
   const { elevationOf } = await import("../src/builder/elevation.mjs");
   const { islandsOf, tallSpots, wideWater } = await import("../src/builder/bare.mjs");
@@ -114,6 +130,7 @@ async function create(query) {
   const { isLevel, settles } = await import("../src/builder/records.mjs");
   const place = await lookUp(query, Boolean(values.approved));
   if (!place) throw new Error(`Nothing called "${query}" was found. Try adding the state or country.`);
+  if (place.whole) say(`The map's entry for ${place.name} (https://www.openstreetmap.org/${place.osm}) looks like a whole district, not a town, so its people and names would be the district's. Search for the town or municipality itself, such as "${place.name} Municipality".`);
   if (values.name) place.name = values.name;
   const id = `${place.code}/${slug(place.name)}`, folder = join("places", id);
   const old = existsSync(join(folder, "place.json")) ? JSON.parse(readFileSync(join(folder, "place.json"), "utf8")) : null;
@@ -131,10 +148,8 @@ async function create(query) {
   const spots = { ...old?.photoSpots };
   for (const k of ["near", "mid"]) if (values[k]) spots[k] = await spot(values[k]);
   const looked = Object.keys(spots).length ? [...Object.values(spots), ...[old?.view?.at, old?.walk?.at].filter(Boolean)] : [];
-  let rule = qualifies(place);
-  // A small town may still be a college town, which only the map can say.
-  const maybe = place.kind === "city" && !rule.ok;
-  if (!rule.ok && !maybe && !values.approved) throw new Error(rule.why);
+  const rule = qualifies(place);
+  if (!rule.ok && !values.approved) throw new Error(rule.why);
   say(`${place.name}, ${place.country}. Reading the map, which can take a few minutes for a big city...`);
   const near = halfOf(reach), dLat = near / 111320, dLon = dLat / Math.cos((center[0] * Math.PI) / 180);
   const box = [center[0] - dLat, center[1] - dLon, center[0] + dLat, center[1] + dLon], own = await cityTrees(center, box, false, say).catch((e) => (say(`The city's list of trees couldn't be read: ${e.message}`), null));
@@ -143,8 +158,6 @@ async function create(query) {
   if (old?.completed?.length) includeCompleted(map, old.completed.map((c) => c.id));
   // Towers the map draws before they are finished, listed by hand in place.json.
   if (old?.unfinished) leaveOut(map, old.unfinished.map((u) => u.id));
-  if (maybe) rule = qualifies({ ...place, colleges: collegesIn(map.ground) });
-  if (!rule.ok && !values.approved) throw new Error(rule.why);
   say(rule.ok ? rule.why : `Approved in ${values.approved}.`);
 
   mkdirSync(folder, { recursive: true });
@@ -169,9 +182,10 @@ async function create(query) {
   const { hills: usual, relief, survey, flat } = await hillsFor(center, halfOf(reach), stepFor(halfOf(reach), groundStep(center) ?? (mountains ? 20 : 32)), { keep: keepsHills(center), forceFlat: isFlat(center), level: isLevel(center), survey: park && place.code === "us", say, known, peaks, raise, settle: settles(center), tall: needsBare(center) ? tallSpots([...map.buildings, ...map.parts], needsBare(center) === true ? undefined : needsBare(center)) : null, lakes: needsBare(center) || needsCalm(center) || levelsLakes(center) ? wideWater(map.ground, center) : [], islands: levelsLakes(center) ? islandsOf(map.ground) : null });
   const { finerIn } = await import("../src/builder/records.mjs"), { finerGround, waterIn } = await import("../src/builder/finer.mjs"), { heightsAlong } = await import("../src/builder/models.mjs"), finer = usual && finerIn(center);
   const hills = finer ? await finerGround(usual, center, finer.spots, finer.read, { water: waterIn(map.ground), basins: finer.basins, roads: heightsAlong(models, project(center)), rough: finer.rough }) : usual;
+  const { farIn } = await import("../src/builder/records.mjs"), far = farIn(center);
   // Mountains don't stop at the map's edge, so the country around a park, or a city like Rio de Janeiro, is drawn too.
   const { backdropIn } = await import("../src/builder/records.mjs"), { backdropCredit, backdropFor } = await import("../src/builder/backdrop.mjs"), behind = hills && backdropIn(center);
-  const beyond = behind ? await backdropFor(center, hills, folder, behind, say) : hills && (hasMountains(center) || (park && relief > 250)) ? await beyondFor(center, hills).catch((e) => (say(`The country beyond the map couldn't be read: ${e.message}`), null)) : null;
+  const beyond = behind ? await backdropFor(center, hills, folder, behind, say) : hills && (hasMountains(center) || (park && relief > 250)) ? await beyondFor(center, hills, far && { reach: far, step: far / 95 }).catch((e) => (say(`The country beyond the map couldn't be read: ${e.message}`), null)) : null;
   // No photo reaches past the city that took it.
   if (beyond && endsAtBorder(aerial)) beyond.bare = true;
   const photo = { country: place.code, year: values["photo-year"] ?? old?.photoYear, at: spots };
@@ -190,6 +204,7 @@ async function create(query) {
   if (existsSync(join(folder, "scene.json"))) map.numbers = new Map((JSON.parse(readFileSync(join(folder, "scene.json"), "utf8")).parts ?? []).filter((r) => r[9]).map((r) => [r[9], r[8]]));
   // After the official records, which can add names of their own.
   if (old?.private) hidePrivate(map, old.private);
+  keepShaped(map, contributed("buildings").map((b) => b.id));
   const raised = await cityBridges(center, box, project(center), hills?.low ?? 0, say).catch((e) => (say(`The measured heights of bridges couldn't be read, so they are worked out: ${e.message}`), null));
   const { scene, half, facts, trees, counts, hung, unhung, windowless } = buildScene({ center, reach, kind: place.kind, map, hills, bridges, models, planted: own?.list, dryTrees: own?.whole, neatTrees: own?.neat, treeless: own?.treeless, measured: own?.measured, canopy, beyond, fame, most, looked, treeline: TREELINE[id], leafy: LOCAL[place.code]?.leafy, home: LOCAL[place.code]?.home, towers: LOCAL[place.code]?.towers, more: records?.houses, raised, own: old?.ownHouses });
   if (hills) {
@@ -232,7 +247,6 @@ async function create(query) {
   const save = (name, data) => writeFileSync(join(folder, name), data);
   save("place.json", JSON.stringify(about, null, 2) + "\n");
   save("scene.json", JSON.stringify(scene));
-  await (await import("../src/builder/sites.mjs")).refreshSites(folder, say, values.extract).catch((e) => say(`Construction sites couldn't be read (${e.message}). To try again: npm run sites -- ${folder}`));
   // A landmark that isn't a building, such as a bridge, isn't in the new map, so its facts are kept.
   const before = old?.landmarks && existsSync(join(folder, "facts.json")) ? JSON.parse(readFileSync(join(folder, "facts.json"), "utf8")) : {};
   for (const l of old?.landmarks ?? []) if (l.shape && before[l.id]) facts[l.id] = before[l.id];
@@ -242,40 +256,12 @@ async function create(query) {
   save("trees.bin", trees);
   (await import("../src/builder/windowless.mjs")).saveWindowless(folder, windowless);
   say(`Built ${folder}: ${counts.drawn} buildings (${counts.recorded} with a recorded height, ${counts.floors} from their floors, ${counts.guessed} estimated)${counts.blocks ? `, ${counts.joined} small houses joined into ${counts.blocks} blocks` : ""}, ${counts.trees} trees, ${Math.round(relief)} m from low to high ground.`);
-  await addBorder(folder).catch((e) => say(`Its border couldn't be read (${e.message}). To try again: npm run border -- ${folder}`));
-  await (await import("../src/builder/street.mjs")).addStreet(folder, say, { extract: values.extract });
-  await (await import("../src/builder/postboxes.mjs")).addPostboxes(folder, say, { extract: values.extract }).catch((e) => say(`Its postboxes couldn't be read (${e.message}). To try again: npm run postboxes -- ${folder}`));
-  await (await import("../src/builder/gardens.mjs")).addGardens(folder, say, { extract: values.extract }).catch((e) => say(`Its gardens couldn't be read (${e.message}). To try again: npm run gardens -- ${folder}`));
-  await (await import("../src/builder/pools.mjs")).addPools(folder, say, { extract: values.extract }).catch((e) => say(`Its splash pools couldn't be read (${e.message}). To try again: npm run pools -- ${folder}`));
-  await (await import("../src/builder/solar.mjs")).addSolar(folder, say, { extract: values.extract }).catch((e) => say(`Its solar panels couldn't be read (${e.message}). To try again: npm run solar -- ${folder}`));
-  await (await import("../src/builder/stairs.mjs")).addStairs(folder, say).catch((e) => say(`Its stairs couldn't be read (${e.message}). To try again: npm run stairs -- ${folder}`));
-  await (await import("../src/builder/fences.mjs")).addFences(folder, say, { extract: values.extract }).catch((e) => say(`Its fences couldn't be read (${e.message}). To try again: npm run fences -- ${folder}`));
-  await (await import("../src/builder/footpaths.mjs")).addFootpaths(folder, say).catch((e) => say(`Its footpaths couldn't be read (${e.message}). To try again: npm run footpaths -- ${folder}`));
-  await (await import("../src/builder/piers.mjs")).addPiers(folder, say, { extract: values.extract }).catch((e) => say(`Its piers couldn't be read (${e.message}). To try again: npm run piers -- ${folder}`));
   // The streets are still here from reading the map, so nothing is asked twice.
-  if (place.kind === "city") await (await import("../src/builder/road-facts.mjs")).addRoadFacts(folder, say, { ways: map.ground }).catch((e) => say(`The map is saved, but not what is known about its streets (${e.message}). To try again: npm run road-facts -- ${folder}`));
-  await (await import("../src/builder/lifts.mjs")).addLifts(folder, say, { extract: values.extract }).catch((e) => say(`Its aerial lifts couldn't be read (${e.message}). To try again: npm run lifts -- ${folder}`));
-  await (await import("../src/builder/trains.mjs")).addTrains(folder, say, { extract: values.extract }).catch((e) => say(`The map is saved, but not its trains (${e.message}). To try again: npm run trains -- ${folder}`));
-  if (place.kind === "city") await import("../src/builder/furniture.mjs").then((m) => m.addFurniture(folder, say, true)).catch((e) => say(`Street furniture couldn't be read (${String(e.message ?? e).replace(/\s+/g, " ")}). To try again: npm run furniture -- ${folder}`));
-  if (place.kind === "city") await (await import("../src/builder/signs.mjs")).addSigns(folder, say, true);
-  await (await import("../src/builder/famous.mjs")).addFamousTrees(folder, say).catch((e) => say(`The trees it is known for couldn't be named (${e.message}). To try again: npm run famous-trees -- ${folder}`));
-  await (await import("../src/builder/about.mjs")).addAbout(folder, say, { extract: values.extract }).catch((e) => say(`The building panel still works, with less to say (${e.message}). To try again: npm run about -- ${folder}`));
-  if (place.kind === "park") await (await import("../src/builder/sights.mjs")).addSights(folder, say).catch((e) => say(`Peaks and waterfalls have no page yet (${e.message}). To try again: npm run sights -- ${folder}`));
+  await (await import("../src/builder/layers.mjs")).layersOfNew(folder, say, { extract: values.extract, ways: map.ground });
   if (!old?.landmarks) say(`Next, list its top five landmarks for the tour, as "landmarks" in ${folder}/place.json. AGENTS.md says how, under "List its five landmarks".`);
   if (hung.length) say(`Drew the towers and cables of ${hung.map((b) => b.name || b.id).join(", ")}. Heights that the map doesn't have are estimated, so check them, and correct one by writing it in ${folder}/bridges.`);
   if (unhung.length) say(`These bridges hang from cables, but the map doesn't say where their towers stand, so they are still plain roads: ${unhung.map(([bridge, name]) => name || bridge).join(", ")}. Describe the well-known ones in ${folder}/bridges, then run: npm run bridges -- ${folder}`);
   say("See it with: npm run dev");
-}
-
-/** Keeps a city's real border beside its map. Parks have none, because nobody lives on their other side. */
-async function addBorder(folder) {
-  const place = JSON.parse(readFileSync(join(folder, "place.json"), "utf8"));
-  if (place.kind !== "city") return;
-  if (!place.osm) throw new Error(`${folder}/place.json needs "osm", such as "relation/170683"`);
-  const border = await (await import("../src/builder/places.mjs")).borderOf(place.osm, place);
-  if (!border) return say(`OpenStreetMap has no border for ${place.name}, so roaming changes cities halfway into the overlap.`);
-  writeFileSync(join(folder, "border.json"), JSON.stringify(border) + "\n");
-  say(`${place.name}: a border of ${border.rings.reduce((n, r) => n + r.length, 0)} points.`);
 }
 
 async function refresh(folder) {
@@ -284,6 +270,7 @@ async function refresh(folder) {
 }
 
 try {
+  const airportBatch = command === "airports" && (target === "all" || target === "coverage");
   if (values.help || !command) say(HELP);
   else if (command === "new" && target) await create(target);
   else if (command === "measure" && target) {
@@ -293,7 +280,7 @@ try {
     await refresh(target.replace(/\/$/, "")).catch((e) => say(`Roads kept their shape: ${e.message}`));
     // The tracks lay on the ground as it was before.
     if (existsSync(join(target, "rails.json"))) await (await import("../src/builder/trains.mjs")).addTrains(target.replace(/\/$/, ""), say, { extract: values.extract }).catch((e) => say(`Its tracks still lie on the old ground (${e.message}). To try again: npm run trains -- ${target}`));
-    say(`Measured ${counts.city + counts.scan + counts.sections} buildings (${counts.city} from city records and the scan, ${counts.scan} from the scan alone, ${counts.sections} that the map already drew in sections). ${counts.kept} kept their old height, and ${counts.split} are newly split into sections.`);
+    say(`Measured ${counts.city + counts.scan + counts.sections} buildings (${counts.city} from city records and the scan, ${counts.scan} from the scan alone, ${counts.sections} that the map already drew in sections). ${counts.kept} kept their old height, and ${counts.split} are newly split into sections. ${counts.facts} heights in facts.json changed with them.`);
     if (newer.length) say(`Probably built since the scan, so check these by hand: ${newer.map(([id, was, now]) => `${id} (map ${Math.round(was)} m, scan ${Math.round(now)} m)`).join(", ")}`);
     if (empty.length) say(`The scan shows open ground at these. Each was built since, torn down or is below the street, so look at its history on OpenStreetMap. If it isn't there, list it under "unfinished" in place.json: ${empty.join(", ")}`);
   } else if (command === "roads" && target) await refresh(target.replace(/\/$/, ""));
@@ -301,6 +288,11 @@ try {
   else if (command === "road-facts" && target) await (await import("../src/builder/road-facts.mjs")).addRoadFacts(target.replace(/\/$/, ""), say, { extract: values.extract });
   else if (command === "one-way" && target) await (await import("../src/builder/one-way.mjs")).addOneWay(target.replace(/\/$/, ""), say, { extract: values.extract });
   else if (command === "trains" && target) await (await import("../src/builder/trains.mjs")).addTrains(target.replace(/\/$/, ""), say, { extract: values.extract });
+  else if (command === "airports" && target) {
+    const { airports, allAirports } = await import("../src/builder/airports.mjs");
+    if (airportBatch) await allAirports((await import("../src/check.mjs")).placeFolders(), say, target === "coverage");
+    else await airports(target, say, { extract: values.extract });
+  }
   else if (command === "tracks" && target) await (await import("../src/builder/trains.mjs")).addTracks(target.replace(/\/$/, ""), say, { extract: values.extract });
   else if (command === "backdrop" && target) {
     const folder = target.replace(/\/$/, ""), { center } = JSON.parse(readFileSync(join(folder, "place.json"), "utf8")), options = (await import("../src/builder/records.mjs")).backdropIn(center);
@@ -315,22 +307,26 @@ try {
     const { beachesIn, refreshBeaches } = await import("../src/builder/refresh.mjs");
     await refreshBeaches(target.replace(/\/$/, ""), say, values.extract && beachesIn(values.extract));
   }
-  else if (command === "border" && target) await addBorder(target.replace(/\/$/, ""));
+  else if (command === "border" && target) await (await import("../src/builder/border.mjs")).addBorder(target.replace(/\/$/, ""), say);
   else if (command === "elevation" && target) await (await import("../src/builder/elevation.mjs")).addElevation(target.replace(/\/$/, ""), say);
   else if (command === "street" && target) await (await import("../src/builder/street.mjs")).addStreet(target.replace(/\/$/, ""), say, { extract: values.extract });
   else if (command === "pools" && target) await (await import("../src/builder/pools.mjs")).addPools(target.replace(/\/$/, ""), say, { extract: values.extract });
   else if (command === "houses" && target) await (await import("../src/builder/houses.mjs")).addHouses(target.replace(/\/$/, ""), say);
+  else if (command === "plainer" && target) await (await import("../src/builder/plainer.mjs")).makePlainer(target.replace(/\/$/, ""), say);
   else if (command === "gardens" && target) await (await import("../src/builder/gardens.mjs")).addGardens(target.replace(/\/$/, ""), say, { extract: values.extract });
   else if (command === "solar" && target) await (await import("../src/builder/solar.mjs")).addSolar(target.replace(/\/$/, ""), say, { extract: values.extract });
   else if (command === "stairs" && target) await (await import("../src/builder/stairs.mjs")).addStairs(target.replace(/\/$/, ""), say);
   else if (command === "fences" && target) await (await import("../src/builder/fences.mjs")).addFences(target.replace(/\/$/, ""), say, { extract: values.extract });
+  else if (command === "power" && target) await (await import("../src/builder/power.mjs")).addPower(target.replace(/\/$/, ""), say, { extract: values.extract });
   else if (command === "lifts" && target) await (await import("../src/builder/lifts.mjs")).addLifts(target.replace(/\/$/, ""), say, { extract: values.extract });
   else if (command === "footpaths" && target) await (await import("../src/builder/footpaths.mjs")).addFootpaths(target.replace(/\/$/, ""), say);
   else if (command === "piers" && target) await (await import("../src/builder/piers.mjs")).addPiers(target.replace(/\/$/, ""), say, { extract: values.extract });
+  else if (command === "ports" && target) await (await import("../src/builder/ports.mjs")).addPorts(target.replace(/\/$/, ""), say, { extract: values.extract });
   else if (command === "postboxes" && target) await (await import("../src/builder/postboxes.mjs")).addPostboxes(target.replace(/\/$/, ""), say, { extract: values.extract });
   else if (command === "furniture" && target) await (await import("../src/builder/furniture.mjs")).addFurniture(target.replace(/\/$/, ""), say);
   else if (command === "signs" && target && values.areas) (await import("../src/builder/signs.mjs")).restyleSigns(target.replace(/\/$/, ""), say);
   else if (command === "signs" && target) await (await import("../src/builder/signs.mjs")).addSigns(target.replace(/\/$/, ""), say, false, values.stations);
+  else if (command === "years" && target) await (await import("../src/builder/years.mjs")).addYears(target.replace(/\/$/, ""), say);
   else if (command === "about" && target) await (await import("../src/builder/about.mjs")).addAbout(target.replace(/\/$/, ""), say, { extract: values.extract });
   else if (command === "sights" && target) await (await import("../src/builder/sights.mjs")).addSights(target.replace(/\/$/, ""), say);
   else if (command === "areas" && target) await (await import("../src/builder/about.mjs")).addAreas(target.replace(/\/$/, ""), say);
@@ -349,7 +345,10 @@ try {
     const gates = values.gate?.map((g) => { const [width, height, a, b, c, d] = g.split(",").map(Number); return { width, height, ends: [[a, b], [c, d]] }; });
     await (await import("../src/builder/landmark.mjs")).addLandmark(target.replace(/\/$/, ""), file, { ...values, at, gates, turn: number("turn", 0), scale: number("scale", 1), replaces: values.replaces?.split(",").map((s) => s.trim()) }, say);
   } else if (command === "check") process.exitCode = (await (await import("../src/check.mjs")).check(target)) ? 0 : 1;
+  else if (command === "layers" && target) process.exitCode = (await (await import("../src/builder/layers.mjs")).fillLayers([target, file, ...others].filter(Boolean).map((f) => f.replace(/\/$/, "")), say, { only: values.only, list: values.list, extract: values.extract })) ? 0 : 1;
   else { say(HELP); process.exitCode = 1; }
+  // Only once it worked. These two read a part of the signs.
+  if (target && !values.help && !airportBatch && !values.areas && !values.stations) (await import("../src/builder/layers.mjs")).noteCommand(target.replace(/\/$/, ""), command);
 } catch (e) {
   console.error(`\n${e.message}`);
   process.exitCode = 1;

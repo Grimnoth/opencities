@@ -113,7 +113,7 @@ const survey = {
 
 // Valencia, flat land by the sea. `hilly` keeps the old bed of the Turia, a park some meters below the streets.
 export default {
-  box: [39.39, -0.45, 39.54, -0.28], ground: spainGround, groundSource: SPAIN, hilly: true, calm: true, roofs, typicalRoof, survey,
+  box: [39.39, -0.45, 39.487, -0.28], ground: spainGround, groundSource: SPAIN, hilly: true, calm: true, roofs, typicalRoof, survey,
   // May 21, 2026, in full leaf and without a cloud.
   greenery: { day: "S2A_MSIL2A_20260521T104651_R051_T30SYJ_20260521T192218", cover: "ESA_WorldCover_10m_2021_v200_N39W003", dry: true, source: { name: "Contains modified Copernicus Sentinel data 2026; ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium", license: "CC BY 4.0", url: "https://esa-worldcover.org/en/data-access", used: "Where the ground is green and trees stand, and where there is farmland" } },
   source: SPAIN_FLOORS,

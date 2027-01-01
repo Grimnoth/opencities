@@ -1,0 +1,15 @@
+{"source":"OpenStreetMap contributors","license":"ODbL","read":"2026-12-31","timeZone":"Asia/Kathmandu","raised":{},"buried":["w1388178239"],"shops":[
+{"id":"n13788962701","name":"Pahadi Laaligurans Paani Puri Chatpate Pasal","kind":"fast_food","at":[28.63271,82.45218],"address":"airpot way"},
+{"id":"n13807846501","name":"Hotel River Side","kind":"restaurant","at":[28.61996,82.4685]},
+{"id":"n8389293652","name":"Laxmi bank pvt.ltd","kind":"bank","at":[28.62898,82.45688]},
+{"id":"w432362783","name":"Nepal Bank Ltd.","kind":"bank","at":[28.62907,82.45419]},
+{"id":"w432362909","name":"Yeti Development Bank","kind":"bank","at":[28.62967,82.45371]},
+{"id":"w432363544","name":"Multi Complex","kind":"mall","at":[28.62895,82.45694]},
+{"id":"w432363996","name":"Agriculture Development Bank","kind":"bank","at":[28.62927,82.45681]},
+{"id":"w432369282","name":"Chandigard Cafe","kind":"restaurant","at":[28.62932,82.45655]},
+{"id":"w432369364","name":"Bajeko Sekuwa","kind":"restaurant","at":[28.62932,82.4555]},
+{"id":"w432369557","name":"Khadka Hotel","kind":"restaurant","at":[28.62896,82.45556]},
+{"id":"w432984788","name":"Kumari Bank Ltd.","kind":"bank","at":[28.62931,82.45504]},
+{"id":"w432985140","name":"Global IME Bank Limited","kind":"bank","at":[28.62897,82.45531]},
+{"id":"w432988478","name":"Everest Bank Limited","kind":"bank","at":[28.63066,82.45577]}
+]}

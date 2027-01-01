@@ -1,0 +1,166 @@
+{
+ "id": "w135843087",
+ "name": "Central Plaza 2",
+ "by": "jernejk",
+ "facts": {
+  "height": {
+   "value": 110,
+   "source": "https://www.skyscrapercenter.com/building/central-plaza-two/13316",
+   "checked": "2026-12-31"
+  }
+ },
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/135843087",
+  "https://commons.wikimedia.org/wiki/File:AMP_Place,_Riparian_Plaza,_One_One_One_Eagle_Street,_Riverside_Centre,_Central_Plaza_1,_Brisbane,_Queensland,_2023.jpg",
+  "https://commons.wikimedia.org/wiki/File:Brisbane_CBD_seen_from_Kangaroo_Point,_2024,_01.jpg"
+ ],
+ "notes": "The height is published and the outline follows OpenStreetMap. The setbacks, colours and roof details are estimated from photos.",
+ "sections": [
+  {
+   "outline": [
+    [-27.4675627, 153.029329],
+    [-27.4675672, 153.02941],
+    [-27.4673157, 153.0296986],
+    [-27.4671405, 153.0297543],
+    [-27.4670866, 153.0295214],
+    [-27.4673471, 153.0292177]
+   ],
+   "top": 99,
+   "wall": "#e4e2d7",
+   "roofColor": "#e4e2d7",
+   "windows": "bands"
+  },
+  {
+   "outline": [
+    [-27.4675627, 153.029329],
+    [-27.4675672, 153.02941],
+    [-27.4673157, 153.0296986],
+    [-27.4671405, 153.0297543],
+    [-27.4670866, 153.0295214],
+    [-27.4673471, 153.0292177]
+   ],
+   "base": 99,
+   "top": 110,
+   "wall": "#e4e2d9",
+   "roofColor": "#b8cad0",
+   "windows": "none",
+   "roof": "slope",
+   "roofHeight": 11,
+   "slopeToward": 222
+  },
+  {
+   "outline": [
+    [-27.4674506, 153.0295524],
+    [-27.4674399, 153.0295646],
+    [-27.4674335, 153.0295576],
+    [-27.4674442, 153.0295453]
+   ],
+   "base": 5,
+   "top": 99,
+   "wall": "#e4e2d9",
+   "roofColor": "#e4e2d9",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [-27.4672077, 153.0293716],
+    [-27.4672183, 153.0293592],
+    [-27.4672247, 153.0293662],
+    [-27.4672141, 153.0293785]
+   ],
+   "base": 5,
+   "top": 99,
+   "wall": "#e4e2d9",
+   "roofColor": "#e4e2d9",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [-27.4674502, 153.0292643],
+    [-27.4674641, 153.0292715],
+    [-27.4674603, 153.0292806],
+    [-27.4674465, 153.0292735]
+   ],
+   "base": 5,
+   "top": 99,
+   "wall": "#e4e2d9",
+   "roofColor": "#e4e2d9",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [-27.4675675, 153.0293287],
+    [-27.467572, 153.0294097],
+    [-27.4675636, 153.0294103],
+    [-27.4675591, 153.0293293]
+   ],
+   "top": 99,
+   "wall": "#e4e2d9",
+   "roofColor": "#e4e2d9",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [-27.4674908, 153.0291944],
+    [-27.4676022, 153.0293088],
+    [-27.4675358, 153.0293949],
+    [-27.46741, 153.0292734]
+   ],
+   "base": 4.4,
+   "top": 4.7,
+   "wall": "#34363a",
+   "roofColor": "#fffdf8",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [-27.4675845, 153.0293208],
+    [-27.4675826, 153.0293232],
+    [-27.4675804, 153.0293211],
+    [-27.4675823, 153.0293187]
+   ],
+   "top": 4.6,
+   "wall": "#262626",
+   "roofColor": "#262626",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [-27.4675845, 153.0293209],
+    [-27.4675391, 153.0293798],
+    [-27.4675368, 153.0293775],
+    [-27.4675822, 153.0293187]
+   ],
+   "base": 4.18,
+   "top": 4.48,
+   "wall": "#232322",
+   "roofColor": "#232322",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [-27.4674938, 153.0292185],
+    [-27.4674919, 153.029221],
+    [-27.4674897, 153.0292189],
+    [-27.4674916, 153.0292164]
+   ],
+   "top": 4.6,
+   "wall": "#262626",
+   "roofColor": "#262626",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [-27.4674938, 153.0292187],
+    [-27.4674484, 153.0292775],
+    [-27.4674461, 153.0292753],
+    [-27.4674915, 153.0292164]
+   ],
+   "base": 4.18,
+   "top": 4.48,
+   "wall": "#232322",
+   "roofColor": "#232322",
+   "windows": "none"
+  }
+ ]
+}

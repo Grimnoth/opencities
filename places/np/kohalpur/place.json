@@ -1,0 +1,83 @@
+{
+  "id": "np/kohalpur",
+  "name": "Kohalpur",
+  "region": "Lumbini Province",
+  "country": "Nepal",
+  "kind": "city",
+  "center": [
+    28.2044,
+    81.6889
+  ],
+  "reach": 6000,
+  "population": 101667,
+  "populationSource": "https://citypopulation.de/en/nepal/mun/admin/banke/5705__kohalpur/",
+  "qualifies": "Kohalpur has about 101,667 people.",
+  "osm": "node/296305204",
+  "style": "nepal",
+  "maintainers": [
+    "meravi"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 24535,
+    "drawn": 24535,
+    "recorded": 1,
+    "floors": 13,
+    "guessed": 24521,
+    "sections": 5,
+    "bridges": 7,
+    "trees": 45860,
+    "mappedTrees": 11
+  },
+  "relief": 62,
+  "built": "2027-01-01",
+  "added": "2027-01-01",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "private": [
+    "w1007904826"
+  ],
+  "view": {
+    "at": [
+      28.2044,
+      81.6889
+    ],
+    "facing": 35,
+    "distance": 600,
+    "rise": 0.35
+  },
+  "landmarks": [
+    {
+      "id": "w486280837",
+      "name": "RM Hospital"
+    },
+    {
+      "id": "w503300455",
+      "name": "Police sub-station"
+    },
+    {
+      "id": "w1436666022",
+      "name": "Kohalpur Buspark"
+    },
+    {
+      "id": "w497635338",
+      "name": "Metro Mart"
+    },
+    {
+      "id": "w555487565",
+      "name": "Kohalpur View Tower"
+    }
+  ]
+}

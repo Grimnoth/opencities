@@ -1,0 +1,46 @@
+{
+  "id": "w1061203213",
+  "name": "The Monarch at Chinatown",
+  "by": "fredericktommymartinez",
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/1061203213",
+    "https://www.transformfresno.com/projects/the-monarch-chinatown/",
+    "https://fresnohousing.org/properties/the-monarch-chinatown/",
+    "https://www.usgs.gov/3d-elevation-program"
+  ],
+  "notes": "Transform Fresno says this is a four-story building at 1101 F Street, and Fresno Housing says it was built in 2022 and is operating. The 2021 scan saw open ground, so the map drew 2.5 m. No published height in meters was found; 14.2 m is estimated from four stories. The outline is OpenStreetMap's.",
+  "sections": [
+    {
+      "outline": [
+        [
+          36.731701,
+          -119.7967684
+        ],
+        [
+          36.731472,
+          -119.7965218
+        ],
+        [
+          36.7313327,
+          -119.796718
+        ],
+        [
+          36.7312249,
+          -119.7966059
+        ],
+        [
+          36.731472,
+          -119.7962528
+        ],
+        [
+          36.7318088,
+          -119.7966115
+        ]
+      ],
+      "top": 14.2,
+      "wall": "#cfc6b8",
+      "roofColor": "#b7b1a6",
+      "windows": "separate"
+    }
+  ]
+}

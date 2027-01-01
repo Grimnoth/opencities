@@ -1,0 +1,185 @@
+{
+  "w370533092": {
+    "name": "atish"
+  },
+  "w370563428": {
+    "name": "Hotel Mount View",
+    "use": "restaurant"
+  },
+  "w370733529": {
+    "name": "Hostel Building Ideal School"
+  },
+  "w397910711": {
+    "name": "Tulsipur Post Office",
+    "use": "post_office"
+  },
+  "w578446836": {
+    "name": "Mid Point Restro",
+    "use": "hotel"
+  },
+  "w578446837": {
+    "name": "Bishnu Cinema Hall",
+    "use": "cinema"
+  },
+  "w598477493": {
+    "name": "Bhusal Kirana and Galla Pasal"
+  },
+  "w598490829": {
+    "name": "Rajan Kirana Pasal"
+  },
+  "w598958419": {
+    "name": "Canteen",
+    "use": "restaurant"
+  },
+  "w599397137": {
+    "name": "SEED Dang"
+  },
+  "w600272930": {
+    "name": "Shiva Mandir",
+    "use": "place_of_worship"
+  },
+  "w605299580": {
+    "name": "D Block",
+    "use": "school"
+  },
+  "w605895895": {
+    "name": "E Block",
+    "use": "school"
+  },
+  "w605997573": {
+    "name": "Laxmi Narayan Mandir",
+    "use": "place_of_worship"
+  },
+  "w606629528": {
+    "name": "Campus of Live Science",
+    "use": "educational_institution",
+    "website": "http://mari.edu.np/"
+  },
+  "w608198458": {
+    "name": "Backward Society Education - BASE",
+    "use": "ngo"
+  },
+  "w610518461": {
+    "name": "Rice Mill"
+  },
+  "w612022108": {
+    "name": "Farm",
+    "use": "farm"
+  },
+  "w612505981": {
+    "name": "Shrestha Drug Suppliers"
+  },
+  "w612505983": {
+    "name": "Sairam Mini Market"
+  },
+  "w612993581": {
+    "name": "Nepal Red Cross Society, Dang",
+    "use": "Humanitarian Organization"
+  },
+  "w612993600": {
+    "name": "Pashupati Dairy shop"
+  },
+  "w613176262": {
+    "name": "new sworgadwari suppliers"
+  },
+  "w613779320": {
+    "name": "बुटवल बस्त्रलय"
+  },
+  "w616912756": {
+    "name": "samriddi hardware"
+  },
+  "w617301695": {
+    "name": "Heart Beat Complex",
+    "use": "commercial"
+  },
+  "w617301700": {
+    "name": "Araniko Mini Mart",
+    "use": "commercial"
+  },
+  "w617376039": {
+    "name": "Conference/Party Hall"
+  },
+  "w617538194": {
+    "name": "Om Shanti Cinema Hall",
+    "use": "cinema"
+  },
+  "w617987752": {
+    "name": "chowmin factory"
+  },
+  "w622800831": {
+    "name": "Aiyalon A.G. Church",
+    "height": 4,
+    "use": "church"
+  },
+  "w627974115": {
+    "name": "Acharya Samaj",
+    "use": "place_of_worship"
+  },
+  "w657106316": {
+    "name": "Canteen n Shop",
+    "use": "fast_food"
+  },
+  "w691596026": {
+    "name": "Elaka prahari karyalaya"
+  },
+  "w729213809": {
+    "name": "Tulsipur Prison Office"
+  },
+  "w856864881": {
+    "name": "Halwar Police Chauki",
+    "use": "police"
+  },
+  "w863785633": {
+    "name": "Dang Poultry and Feed Industries Pvt. Ltd."
+  },
+  "w907989996": {
+    "name": "Highway Restro and Bar",
+    "height": 10.8
+  },
+  "w1033111208": {
+    "name": "Oli Masu Pasal"
+  },
+  "w1051977033": {
+    "name": "Kids Montesori",
+    "use": "educational_institution"
+  },
+  "w1076740922": {
+    "name": "Halwar Swasthya Chauki",
+    "use": "hospital"
+  },
+  "w1085126625": {
+    "name": "Tulsipur Sub-Metropolitan City Office",
+    "height": 13.3,
+    "use": "office"
+  },
+  "w1085377556": {
+    "name": "Guard Room",
+    "height": 3.8
+  },
+  "w1085397781": {
+    "name": "Inscription Pillar",
+    "height": 5
+  },
+  "w1117545210": {
+    "name": "Rapti bhuja warehouse",
+    "height": 4,
+    "use": "warehouse"
+  },
+  "w1131902672": {
+    "name": "अनिलको घर",
+    "height": 8.3
+  },
+  "w1158474833": {
+    "name": "Bulding"
+  },
+  "w1193533644": {
+    "name": "Tulsi Trade Tower",
+    "height": 21,
+    "architect": "yes",
+    "use": "commercial"
+  },
+  "w1193669868": {
+    "name": "Rapti Zonal Party Office UML",
+    "height": 7.4
+  }
+}

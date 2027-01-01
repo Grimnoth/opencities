@@ -1,0 +1,582 @@
+{
+  "id": "in/punalur",
+  "name": "Punalur",
+  "region": "Kerala",
+  "country": "India",
+  "names": {
+    "zh": {
+      "name": "Punalur",
+      "region": "喀拉拉邦"
+    },
+    "es": {
+      "name": "Punalur",
+      "region": "Kerala"
+    },
+    "fr": {
+      "name": "Punalur",
+      "region": "Kérala"
+    },
+    "ja": {
+      "name": "プナルアー",
+      "region": "ケーララ州"
+    },
+    "de": {
+      "name": "Punalur",
+      "region": "Kerala"
+    },
+    "pt": {
+      "name": "Punalur",
+      "region": "Querala"
+    },
+    "it": {
+      "name": "Punalur",
+      "region": "Kerala"
+    },
+    "ko": {
+      "name": "Punalur",
+      "region": "케랄라"
+    },
+    "hi": {
+      "name": "पुनलूर",
+      "region": "केरल"
+    },
+    "pl": {
+      "name": "Punalur",
+      "region": "Kerala"
+    },
+    "ru": {
+      "name": "Punalur",
+      "region": "Керала"
+    },
+    "he": {
+      "name": "Punalur",
+      "region": "קרלה"
+    },
+    "fi": {
+      "name": "Punalur",
+      "region": "Kerala"
+    },
+    "ar": {
+      "name": "Punalur",
+      "region": "كيرلا"
+    },
+    "id": {
+      "name": "Punalur",
+      "region": "Kerala"
+    },
+    "tr": {
+      "name": "Punalur",
+      "region": "Kerala"
+    },
+    "vi": {
+      "name": "Punalur",
+      "region": "Kerala"
+    },
+    "ne": {
+      "name": "Punalur",
+      "region": "Kerala"
+    },
+    "th": {
+      "name": "Punalur",
+      "region": "Kerala"
+    }
+  },
+  "kind": "city",
+  "center": [
+    8.982,
+    77.045
+  ],
+  "reach": 14300,
+  "population": 46702,
+  "populationSource": "https://www.census2011.co.in/data/town/803307-punalur-kerala.html",
+  "qualifies": "Punalur had 46,702 people in the 2011 census.",
+  "osm": "node/3390746721",
+  "wikidata": "Q742720",
+  "style": "punalur",
+  "maintainers": [
+    "rajivjc"
+  ],
+  "photos": [
+    2860,
+    6578,
+    15015
+  ],
+  "photoSpots": {
+    "near": [
+      9.018,
+      76.9276
+    ]
+  },
+  "counts": {
+    "mapped": 2280,
+    "drawn": 2269,
+    "recorded": 2,
+    "floors": 32,
+    "guessed": 2235,
+    "sections": 74,
+    "bridges": 17,
+    "trees": 106662,
+    "mappedTrees": 109971,
+    "joined": 84735,
+    "blocks": 57760
+  },
+  "relief": 761,
+  "built": "2026-12-29",
+  "added": "2026-12-29",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights along the water"
+    },
+    {
+      "name": "OpenGeoHub, GEDTM30 v1.2, edited by OpenCities",
+      "license": "CC BY 4.0",
+      "url": "https://zenodo.org/records/18887460",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Overture Maps Foundation, from Microsoft Global ML Building Footprints and Google Open Buildings",
+      "license": "ODbL-1.0 (Microsoft); CC BY 4.0, also offered under ODbL-1.0 (Google)",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Houses that OpenStreetMap doesn't have"
+    },
+    {
+      "name": "Meta and World Resources Institute, Canopy Height Maps v2 (2026), source imagery © 2016 Vantor",
+      "short": "Meta & WRI CHMv2, imagery © 2016 Vantor",
+      "license": "CC BY 4.0",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "used": "Where trees stand and how tall they are, estimated from canopy peaks"
+    },
+    {
+      "name": "Contains modified Copernicus Sentinel data 2022 and 2023, edited by OpenCities",
+      "license": "Copernicus Sentinel data terms (free, full and open)",
+      "url": "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice",
+      "used": "Aerial photos"
+    },
+    {
+      "name": "SreerajKTR",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Suspension_bridge_punalur.jpg",
+      "used": "Photo that Punalur Suspension Bridge is drawn after"
+    },
+    {
+      "name": "Sandeepkrishnantm",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Punalur_suspension_bridge_1877_top.jpg",
+      "used": "Photo that Punalur Suspension Bridge is drawn after"
+    },
+    {
+      "name": "Athul Shaji",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Punalur_Suspension_Bridge_Front_View.jpg",
+      "used": "Photo that Punalur Suspension Bridge is drawn after"
+    },
+    {
+      "name": "Shijualex",
+      "license": "CC BY 2.5",
+      "url": "https://commons.wikimedia.org/wiki/File:PunalurBridge5.jpg",
+      "used": "Photo that Punalur Suspension Bridge is drawn after"
+    },
+    {
+      "name": "Danielsdelhi",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Punalur_Bridge_300.jpg",
+      "used": "Photo that Punalur Suspension Bridge is drawn after"
+    },
+    {
+      "name": "Shijualex",
+      "license": "CC BY 2.5",
+      "url": "https://commons.wikimedia.org/wiki/File:PunalurBridge3.jpg",
+      "used": "Photo that Punalur Suspension Bridge is drawn after"
+    },
+    {
+      "name": "Danielsdelhi",
+      "license": "CC BY 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Suspension_bridge_Punalur_3.jpg",
+      "used": "Photo that Punalur Suspension Bridge is drawn after"
+    },
+    {
+      "name": "Sprouter13",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Punalur_Suspension_Bridge_Full_View.jpg",
+      "used": "Photo that Punalur Suspension Bridge is drawn after"
+    },
+    {
+      "name": "Raku2040",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Punalur_bridge.jpg",
+      "used": "Photo that Punalur Suspension Bridge is drawn after"
+    },
+    {
+      "name": "Sandeepkrishnantm",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Punalur_suspension_bridge_1877.jpg",
+      "used": "Photo that Punalur Suspension Bridge is drawn after"
+    },
+    {
+      "name": "Ramjchandran",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Punalur_bridge_a_view.jpg",
+      "used": "Photo that Punalur Suspension Bridge is drawn after"
+    },
+    {
+      "name": "Anubinualex",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Punalur_Suspension_Bridge.JPG",
+      "used": "Photo that Punalur Suspension Bridge is drawn after"
+    },
+    {
+      "name": "Danielsdelhi",
+      "license": "CC BY 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Suspension_bridge_Punalur_Kerala-2.jpg",
+      "used": "Photo that Punalur Suspension Bridge is drawn after"
+    },
+    {
+      "name": "Satheesan.vn",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Hanging_bridge_punalur.JPG",
+      "used": "Photo that Punalur Suspension Bridge is drawn after"
+    },
+    {
+      "name": "Sailesh",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Hanging_bridge_P1030495.JPG",
+      "used": "Photo that Punalur Suspension Bridge is drawn after"
+    },
+    {
+      "name": "Anubinualex",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Punalur_Grand_Suspension_Bridge.JPG",
+      "used": "Photo that Punalur Suspension Bridge is drawn after"
+    },
+    {
+      "name": "Ramjchandran",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Punalur_bridge_from_a_vehicle.jpg",
+      "used": "Photo that Punalur Suspension Bridge is drawn after"
+    },
+    {
+      "name": "Sandeep545",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Punalur-_early_morning.jpg",
+      "used": "Photo that Punalur Suspension Bridge is drawn after"
+    },
+    {
+      "name": "Jpaudit",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Suspension_Bridge,_Punalur.jpg",
+      "used": "Photo that Punalur Suspension Bridge is drawn after"
+    },
+    {
+      "name": "Shijualex",
+      "license": "CC BY 2.5",
+      "url": "https://commons.wikimedia.org/wiki/File:PunalurBridge2.jpg",
+      "used": "Photo that Punalur Suspension Bridge is drawn after"
+    },
+    {
+      "name": "Sandeep545",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Punalur_suspensionbridge1.jpg",
+      "used": "Photo that Punalur Suspension Bridge is drawn after"
+    },
+    {
+      "name": "Sandeepkrishnantm",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Punalur_suspension_bridge_1877_full.jpg",
+      "used": "Photo that Punalur Suspension Bridge is drawn after"
+    },
+    {
+      "name": "Sandeepkrishnantm",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Punalur_suspension_bridge_1877_side.jpg",
+      "used": "Photo that Punalur Suspension Bridge is drawn after"
+    },
+    {
+      "name": "Noblevmy",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Punalur_bridge_protected.JPG",
+      "used": "Photo that Punalur Suspension Bridge is drawn after"
+    },
+    {
+      "name": "Shijualex",
+      "license": "CC BY 2.5",
+      "url": "https://commons.wikimedia.org/wiki/File:PunalurBridge4.jpg",
+      "used": "Photo that Punalur Suspension Bridge is drawn after"
+    },
+    {
+      "name": "Sprouter13",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Punalur_bridge_1st_structure.jpg",
+      "used": "Photo that Punalur Suspension Bridge is drawn after"
+    },
+    {
+      "name": "Anubinualex",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Punalur_Suspension_Bridge_during_Punalur_Fest.JPG",
+      "used": "Photo that Punalur Suspension Bridge is drawn after"
+    },
+    {
+      "name": "Noon Plastic",
+      "license": "CC BY 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:13_Arch_Bridge,_June_2022_02.jpg",
+      "used": "Photo that Thirteen Arch Bridge is drawn after"
+    },
+    {
+      "name": "Noon Plastic",
+      "license": "CC BY 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:13_Arch_Bridge,_June_2022_03.jpg",
+      "used": "Photo that Thirteen Arch Bridge is drawn after"
+    },
+    {
+      "name": "Sujithmech",
+      "license": "CC0",
+      "url": "https://commons.wikimedia.org/wiki/File:Kannarabridge.JPG",
+      "used": "Photo that Thirteen Arch Bridge is drawn after"
+    },
+    {
+      "name": "Sktm14",
+      "license": "Public domain",
+      "url": "https://commons.wikimedia.org/wiki/File:13_Arch_bridge_Kazhuthurutty_Kerala.jpg",
+      "used": "Photo that Thirteen Arch Bridge is drawn after"
+    },
+    {
+      "name": "Kannanshanmugam",
+      "license": "CC BY 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Thenmala_dam.jpg",
+      "used": "Photo that Thenmala Dam is drawn after"
+    },
+    {
+      "name": "Akhilan",
+      "license": "CC BY-SA 2.5 IN",
+      "url": "https://commons.wikimedia.org/wiki/File:Thenmala_parappar.jpg",
+      "used": "Photo that Thenmala Dam is drawn after"
+    },
+    {
+      "name": "Midhunxxx51",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Thenmala_dam_topshot.jpg",
+      "used": "Photo that Thenmala Dam is drawn after"
+    },
+    {
+      "name": "Arunvrparavur",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:View_from_Thenmala_Dam,_March_2016.jpg",
+      "used": "Photo that Thenmala Dam is drawn after"
+    },
+    {
+      "name": "Akhilan",
+      "license": "CC BY-SA 2.5 IN",
+      "url": "https://commons.wikimedia.org/wiki/File:Top_of_Parappar_Dam.JPG",
+      "used": "Photo that Thenmala Dam is drawn after"
+    },
+    {
+      "name": "Akhilan",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Thenmala_Dam_Penstock_end.jpg",
+      "used": "Photo that Thenmala Dam is drawn after"
+    },
+    {
+      "name": "Jaseem Hamza",
+      "license": "CC BY 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Dam_@_Achankovil_Road_-_panoramio.jpg",
+      "used": "Photo that Thenmala Dam is drawn after"
+    },
+    {
+      "name": "Jaseem Hamza",
+      "license": "CC BY 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Palaruvi_Waterfalls,_thenmala_-_panoramio_(4).jpg",
+      "used": "Photo that Palaruvi Falls is drawn after"
+    },
+    {
+      "name": "Satheesan.vn",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Palaruvi_waterfalls.JPG",
+      "used": "Photo that Palaruvi Falls is drawn after"
+    },
+    {
+      "name": "Arun.cv17",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Palaruvi.jpg",
+      "used": "Photo that Palaruvi Falls is drawn after"
+    },
+    {
+      "name": "Akhilan",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Palaruvi_Waterfalls,_Kollam.jpg",
+      "used": "Photo that Palaruvi Falls is drawn after"
+    },
+    {
+      "name": "Jaseem Hamza",
+      "license": "CC BY 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Palaruvi_Waterfalls,_thenmala_-_panoramio_(3).jpg",
+      "used": "Photo that Palaruvi Falls is drawn after"
+    },
+    {
+      "name": "Jaseem Hamza",
+      "license": "CC BY 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Palaruvi_Waterfalls,_thenmala_-_panoramio_(5).jpg",
+      "used": "Photo that Palaruvi Falls is drawn after"
+    },
+    {
+      "name": "Jaseem Hamza",
+      "license": "CC BY 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Palaruvi_Waterfalls,_thenmala_-_panoramio.jpg",
+      "used": "Photo that Palaruvi Falls is drawn after"
+    },
+    {
+      "name": "Jaseem Hamza",
+      "license": "CC BY 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Palaruvi_Waterfalls,_thenmala_-_panoramio_(7).jpg",
+      "used": "Photo that Palaruvi Falls is drawn after"
+    },
+    {
+      "name": "Jaseem Hamza",
+      "license": "CC BY 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Palaruvi_Waterfalls,_thenmala_-_panoramio_(2).jpg",
+      "used": "Photo that Palaruvi Falls is drawn after"
+    },
+    {
+      "name": "Jaseem Hamza",
+      "license": "CC BY 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Palaruvi_Waterfalls,_thenmala_-_panoramio_(6).jpg",
+      "used": "Photo that Palaruvi Falls is drawn after"
+    },
+    {
+      "name": "Jaseem Hamza",
+      "license": "CC BY 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Palaruvi_Waterfalls,_thenmala_@_Monsoon_-_panoramio.jpg",
+      "used": "Photo that Palaruvi Falls is drawn after"
+    },
+    {
+      "name": "Sakthibalan",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Paal_aruvi.jpg",
+      "used": "Photo that Palaruvi Falls is drawn after"
+    },
+    {
+      "name": "Jaseem Hamza",
+      "license": "CC BY 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Palaruvi_Waterfalls,_thenmala_-_panoramio_(8).jpg",
+      "used": "Photo that Palaruvi Falls is drawn after"
+    },
+    {
+      "name": "Midhunxxx51",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Palaruvi_waterfalls2.jpg",
+      "used": "Photo that Palaruvi Falls is drawn after"
+    },
+    {
+      "name": "Sailesh",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Ottkkal_Weir-1.jpg",
+      "used": "Photo that Ottackal Weir is drawn after"
+    },
+    {
+      "name": "rajivjc",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/punalur.mjs",
+      "used": "Shape of Punalur Suspension Bridge"
+    }
+  ],
+  "private": [
+    "w736703179",
+    "w736703180",
+    "w743223897",
+    "w797463739",
+    "w797926504",
+    "w797926506",
+    "w797926548",
+    "w798022739",
+    "w798098252",
+    "w798098253",
+    "w798098254",
+    "w798098262",
+    "w798340191",
+    "w798368709",
+    "w798368718",
+    "w798368739",
+    "w798368740",
+    "w798368741",
+    "w798368742",
+    "w798464286",
+    "w798860528",
+    "w798860529",
+    "w798860530",
+    "w798860532",
+    "w799113777",
+    "w799561355",
+    "w799602644",
+    "w799613201",
+    "w897454608",
+    "w905283874",
+    "w906441385",
+    "w906724067",
+    "w906724078",
+    "w913517135",
+    "w913517136",
+    "w955313798",
+    "w955628817",
+    "w1026036578",
+    "w1103827453",
+    "w1240177679",
+    "w946039557",
+    "w946039559",
+    "w946039560",
+    "w946039562",
+    "w946039563",
+    "w798856459",
+    "w798001767"
+  ],
+  "view": {
+    "at": [
+      9.0184,
+      76.9272
+    ],
+    "facing": 128,
+    "distance": 190,
+    "rise": 0.3
+  },
+  "walk": {
+    "at": [
+      9.01834,
+      76.92824
+    ],
+    "facing": 246
+  },
+  "landmarks": [
+    {
+      "id": "w1053191293",
+      "name": "Punalur Suspension Bridge",
+      "wikidata": "Q29459462",
+      "facing": 128
+    },
+    {
+      "id": "w32359342",
+      "name": "Thirteen Arch Bridge",
+      "facing": 350
+    },
+    {
+      "id": "w240922948",
+      "name": "Thenmala Dam",
+      "facing": 105
+    },
+    {
+      "id": "n8223978767",
+      "name": "Palaruvi Falls",
+      "facing": 131
+    },
+    {
+      "id": "w252714744",
+      "name": "Ottackal Weir",
+      "facing": 128
+    }
+  ]
+}

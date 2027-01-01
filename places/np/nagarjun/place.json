@@ -1,0 +1,207 @@
+{
+  "id": "np/nagarjun",
+  "name": "Nagarjun",
+  "region": "Bagmati Province",
+  "country": "Nepal",
+  "kind": "city",
+  "center": [
+    27.7314,
+    85.265
+  ],
+  "reach": 4000,
+  "population": 115437,
+  "populationSource": "https://www.citypopulation.de/en/nepal/mun/admin/kathmandu/2708__nagarjun/",
+  "qualifies": "Nagarjun has about 115,437 people.",
+  "osm": "node/6646454831",
+  "within": {
+    "city": "Kathmandu",
+    "wikidata": "Q3037",
+    "source": "https://www.openstreetmap.org/node/6646454831",
+    "checked": "2027-01-01"
+  },
+  "style": "nepal",
+  "maintainers": [
+    "meravi"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 67147,
+    "drawn": 26000,
+    "recorded": 26,
+    "floors": 1100,
+    "guessed": 24874,
+    "sections": 891,
+    "bridges": 97,
+    "trees": 44301,
+    "mappedTrees": 10,
+    "joined": 41147,
+    "blocks": 24271
+  },
+  "relief": 675,
+  "built": "2027-01-01",
+  "added": "2027-01-01",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "World Bank Climate Change Knowledge Portal, ERA5 0.25 degree (contains modified Copernicus Climate Change Service information)",
+      "license": "CC BY 4.0",
+      "url": "https://datacatalog.worldbank.org/search/dataset/0065626/climate-change-knowledge-portal-observed-climate-data-era5-0-25-degree",
+      "used": "Average rain and warmth, for how wild grass looks"
+    }
+  ],
+  "private": [
+    "w202949129",
+    "w206579346",
+    "w207182378",
+    "w207465374",
+    "w208813407",
+    "w210579744",
+    "w226355289",
+    "w226429179",
+    "w226511007",
+    "w226672528",
+    "w245144769",
+    "w253573017",
+    "w285166434",
+    "w332266325",
+    "w332266326",
+    "w341074479",
+    "w341130031",
+    "w341666664",
+    "w341730176",
+    "w341868253",
+    "w342329307",
+    "w342625679",
+    "w377851233",
+    "w404096670",
+    "w427341952",
+    "w500571731",
+    "w501667188",
+    "w527826771",
+    "w547407014",
+    "w649026263",
+    "w649026266",
+    "w649026276",
+    "w649386767",
+    "w649401534",
+    "w663776948",
+    "w671965327",
+    "w877388979",
+    "w894191731",
+    "w894191734",
+    "w925548182",
+    "w1214761393",
+    "w1335368219",
+    "r2688997"
+  ],
+  "view": {
+    "at": [
+      27.7314,
+      85.265
+    ],
+    "facing": 35,
+    "distance": 600,
+    "rise": 0.35
+  },
+  "landmarks": [
+    {
+      "id": "w341747782",
+      "name": "Ichangu Narayan"
+    },
+    {
+      "id": "n14072964998",
+      "name": "Amitabha Monastery",
+      "shape": [
+        {
+          "ends": [
+            [
+              27.72469,
+              85.26186
+            ],
+            [
+              27.72469,
+              85.26214
+            ]
+          ],
+          "width": 28,
+          "low": 467,
+          "high": 479
+        }
+      ]
+    },
+    {
+      "id": "n14073012720",
+      "name": "Adeshwor Mahadev Temple",
+      "shape": [
+        {
+          "ends": [
+            [
+              27.72267,
+              85.27118
+            ],
+            [
+              27.72267,
+              85.27136
+            ]
+          ],
+          "width": 17,
+          "low": 308,
+          "high": 324
+        }
+      ]
+    },
+    {
+      "id": "n14073012714",
+      "name": "Batase Dada View Spot",
+      "shape": [
+        {
+          "ends": [
+            [
+              27.729,
+              85.25449
+            ],
+            [
+              27.729,
+              85.25471
+            ]
+          ],
+          "width": 21,
+          "low": 511,
+          "high": 522
+        }
+      ]
+    },
+    {
+      "id": "n4338251389",
+      "name": "Hasantar Gumba",
+      "shape": [
+        {
+          "ends": [
+            [
+              27.7132,
+              85.24889
+            ],
+            [
+              27.7132,
+              85.24911
+            ]
+          ],
+          "width": 21,
+          "low": 394,
+          "high": 414
+        }
+      ]
+    }
+  ]
+}

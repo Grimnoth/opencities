@@ -1,0 +1,21 @@
+{
+  "id": "santander-barrio-229",
+  "name": "Santander — Manzana 229",
+  "building": "w964874860",
+  "by": "minijbs07",
+  "at": [
+    43.490582,
+    -3.791226
+  ],
+  "source": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/santander-compact.mjs",
+  "license": "MIT",
+  "near": true,
+  "terrainFit": true,
+  "replaces": [],
+  "notes": "Consolidated neighborhood block (1 buildings) built from OpenStreetMap footprints and IGN PNOA/MDT05 roof & gallery data via Vuela Santander (ODbL / CC-BY 4.0 scne.es).",
+  "houses": [
+    {"building":"w964874860","outline":[[43.490492,-3.791195],[43.490582,-3.791096],[43.490672,-3.791257],[43.490582,-3.791356]]}
+  ],
+  "corners": [25,-35,-100,80,0,100,0,61,0,-80,0,-100,-50,-61,200,0,61,0,-80,-61,-100,0,61,0,210,16,0,-80,0,-100,-50,0,200,-80,0,-100],
+  "faces": [["#9d9384","plain",0,1,2,0,2,3,1,4,5,1,5,2,4,6,7,4,7,5,6,0,3,6,3,7],["#ede2ce","windows",3,2,8,3,8,9,2,5,10,2,10,8,5,7,11,5,11,10,7,3,9,7,9,11],["#ae6042","plain",10,11,9,9,8,10]]
+}

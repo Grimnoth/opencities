@@ -1,0 +1,167 @@
+{
+ "id": "w544237795",
+ "name": "Building at Städtischer Friedhof",
+ "by": "Soachkatzl",
+ "shapeSources": [
+  "https://download1.bayernwolke.de/a/lod2/citygml/692_5396.gml"
+ ],
+ "notes": "Walls, eaves and roofs follow the state's 3D model (LoD2). No open photo shows it from the street, so windows are estimated. The roof color is from the public aerial photo, the wall color is estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     48.6902342,
+     11.613302
+    ],
+    [
+     48.6902282,
+     11.6133582
+    ],
+    [
+     48.6903315,
+     11.6133826
+    ],
+    [
+     48.6903376,
+     11.6133261
+    ],
+    [
+     48.6903407,
+     11.6133269
+    ],
+    [
+     48.6903419,
+     11.6133164
+    ],
+    [
+     48.6902322,
+     11.6132905
+    ],
+    [
+     48.6902311,
+     11.6133012
+    ]
+   ],
+   "top": 9.55,
+   "roofColor": "#6a5b51",
+   "roof": "slope",
+   "roofHeight": 7.64,
+   "slopeToward": 279,
+   "wall": "#e6e3da",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     48.6902191,
+     11.6134136
+    ],
+    [
+     48.6902181,
+     11.6134245
+    ],
+    [
+     48.6903275,
+     11.6134502
+    ],
+    [
+     48.6903286,
+     11.6134396
+    ],
+    [
+     48.6903255,
+     11.6134387
+    ],
+    [
+     48.6903315,
+     11.6133826
+    ],
+    [
+     48.6902282,
+     11.6133582
+    ],
+    [
+     48.6902222,
+     11.6134145
+    ]
+   ],
+   "top": 9.55,
+   "roofColor": "#6a5b51",
+   "roof": "slope",
+   "roofHeight": 7.65,
+   "slopeToward": 99,
+   "wall": "#e6e3da",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     48.6902225,
+     11.6135755
+    ],
+    [
+     48.6902136,
+     11.6135733
+    ],
+    [
+     48.6902132,
+     11.6135765
+    ],
+    [
+     48.6902654,
+     11.6135888
+    ],
+    [
+     48.6902816,
+     11.6134394
+    ],
+    [
+     48.690238,
+     11.6134292
+    ]
+   ],
+   "top": 4.03,
+   "roofColor": "#6a5b51",
+   "roof": "slope",
+   "roofHeight": 0.75,
+   "slopeToward": 189,
+   "wall": "#e6e3da",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     48.6902654,
+     11.6135888
+    ],
+    [
+     48.690311,
+     11.6135995
+    ],
+    [
+     48.6903114,
+     11.6135963
+    ],
+    [
+     48.6903091,
+     11.6135957
+    ],
+    [
+     48.690325,
+     11.6134495
+    ],
+    [
+     48.6902816,
+     11.6134394
+    ]
+   ],
+   "top": 4.03,
+   "roofColor": "#6a5b51",
+   "roof": "slope",
+   "roofHeight": 0.65,
+   "slopeToward": 9,
+   "wall": "#e6e3da",
+   "windows": "separate"
+  }
+ ]
+}

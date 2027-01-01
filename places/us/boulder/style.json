@@ -1,0 +1,13 @@
+{
+  "about": "Lyons sandstone in warm buff and dusty rose, red brick, and cream or pale wood siding, under terracotta clay tiles and dark gray-brown shingles, against golden foothills, ponderosa pines and the red sandstone Flatirons.",
+  "walls": ["#d4be9b", "#c49c7e", "#a8614b", "#dfd8ca", "#b8967d", "#c7c0b3", "#a89d8b"],
+  "roofs": ["#9d9a93", "#82807b", "#b8b4ab"],
+  "ground": "#a59d88",
+  "road": "#66676a",
+  "green": "#637c47",
+  "tiles": ["#a65d45", "#5f6266", "#74695d", "#94523e", "#6d6f6b"],
+  "wild": "#5c6e46",
+  "rock": "#b0846a",
+  "glass": 0.25,
+  "clear": 30000
+}

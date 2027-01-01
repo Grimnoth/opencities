@@ -10,7 +10,7 @@
 "w49342641":{"name":"United States Post Office","height":4,"use":"public","website":"https://usps.com/"},
 "w49342743":{"name":"Hale Koa Parking Structure","height":8,"use":"garage"},
 "w49342862":{"name":"Tapa Tower","height":107,"use":"hotel"},
-"w49427658":{"name":"Moana Hotel","height":72,"use":"hotel"},
+"w49427658":{"name":"Moana Surfrider","height":72,"use":"hotel"},
 "w49427773":{"name":"OUTRIGGER Waikiki Beach Resort","height":49,"use":"hotel","website":"https://www.outrigger.com/hawaii/oahu/outrigger-waikiki-beach-resort"},
 "w49428572":{"name":"Honolulu Police Department","height":4,"use":"public","website":"https://honolulupd.org"},
 "w49428623":{"name":"Espacio","height":37,"use":"hotel","website":"https://www.espaciowaikiki.com/"},
@@ -1452,7 +1452,7 @@
 "w887037468":{"name":"Ānuenue Fisheries Research Center","use":"research","website":"https://dlnr.hawaii.gov/dar/publications/anuenue-fisheries-research-center/"},
 "w887041599":{"name":"Digested Sludge Storage #2"},
 "w887041600":{"name":"Digester #2"},
-"w889466823":{"use":"commercial","wikidata":"Q42369494"},
+"w889466823":{"use":"commercial","wikidata":"Q42369494","name":"Queen Theater"},
 "w891866573":{"name":"Lucoral Museum","use":"museum"},
 "w891866575":{"name":"Kuhio Garden","height":14.2,"use":"apartments","wikidata":"Q6442122"},
 "w891867574":{"name":"Ainahau Vista 2","height":31.2,"use":"apartments"},
@@ -2028,5 +2028,7 @@
 "w501177795":{"name":"Century Center"},
 "w804829894":{"name":"The Pacific Club"},
 "w1353247756":{"name":"Tradewinds School","use":"school"},
-"w1353247757":{"name":"Tradewinds School","use":"school"}
+"w1353247757":{"name":"Tradewinds School","use":"school"},
+"n10172103224":{"name":"Kaimana Beach Lifeguard Tower"},
+"n6095283389":{"name":"Hau Tree Lanai"}
 }

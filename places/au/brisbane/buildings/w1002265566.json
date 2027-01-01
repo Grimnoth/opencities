@@ -1,0 +1,25 @@
+{
+  "id": "w1002265566",
+  "name": "Boggo Road Gaol kitchen and laundry",
+  "by": "jernejk",
+  "notes": "The plan is from OpenStreetMap. The gables, bands of cream brick, colour and height are estimated from the heritage register and its photos.",
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/1002265566",
+    "https://qhr.detsi.qld.gov.au/asset/?slug=qld-601033-boggo-road-ga-b32c82"
+  ],
+  "sections": [
+    {"outline":[[-27.4950996,153.0287065],[-27.4951304,153.0288919],[-27.4949613,153.0289275],[-27.4949305,153.0287421]],"top":4.3,"wall":"#aa6549","windows":"separate","roofColor":"#aa6549"},
+    {"outline":[[-27.4951017,153.028703],[-27.4951334,153.0288942],[-27.4949592,153.028931],[-27.4949275,153.0287398]],"base":4.26,"top":6.77,"wall":"#a4aaac","windows":"none","roofColor":"#a4aaac","roof":"pointed","roofHeight":2.39},
+    {"outline":[[-27.4951291,153.0288918],[-27.4951389,153.0289508],[-27.4950836,153.0289625],[-27.4950738,153.0289035]],"top":4.3,"wall":"#aa6549","windows":"separate","roofColor":"#aa6549"},
+    {"outline":[[-27.4951312,153.0288884],[-27.4951419,153.0289532],[-27.4950815,153.0289659],[-27.4950708,153.0289011]],"base":4.26,"top":6.77,"wall":"#a4aaac","windows":"none","roofColor":"#a4aaac","roof":"pointed","roofHeight":2.39},
+    {"outline":[[-27.495022,153.0289142],[-27.4950322,153.0289756],[-27.49497,153.0289887],[-27.4949598,153.0289273]],"top":4.3,"wall":"#aa6549","windows":"separate","roofColor":"#aa6549"},
+    {"outline":[[-27.4950241,153.0289108],[-27.4950353,153.028978],[-27.4949679,153.0289922],[-27.4949567,153.028925]],"base":4.26,"top":6.77,"wall":"#a4aaac","windows":"none","roofColor":"#a4aaac","roof":"pointed","roofHeight":2.39},
+    {"outline":[[-27.4950959,153.028685],[-27.4950999,153.0287092],[-27.4949312,153.0287448],[-27.4949272,153.0287206]],"base":3.2,"top":4.17,"wall":"#a4aaac","windows":"none","roofColor":"#a4aaac","roof":"slope","roofHeight":0.89,"slopeToward":280.6},
+    {"outline":[[-27.4950951,153.028686],[-27.4950955,153.0286882],[-27.4950935,153.0286886],[-27.4950931,153.0286864]],"top":3.49,"wall":"#f1e6c9","windows":"none","roofColor":"#f1e6c9"},
+    {"outline":[[-27.4950622,153.0286929],[-27.4950626,153.0286951],[-27.4950606,153.0286955],[-27.4950602,153.0286933]],"top":3.49,"wall":"#f1e6c9","windows":"none","roofColor":"#f1e6c9"},
+    {"outline":[[-27.4950293,153.0286999],[-27.4950297,153.0287021],[-27.4950277,153.0287025],[-27.4950273,153.0287003]],"top":3.49,"wall":"#f1e6c9","windows":"none","roofColor":"#f1e6c9"},
+    {"outline":[[-27.4949964,153.0287068],[-27.4949968,153.028709],[-27.4949948,153.0287094],[-27.4949944,153.0287072]],"top":3.49,"wall":"#f1e6c9","windows":"none","roofColor":"#f1e6c9"},
+    {"outline":[[-27.4949635,153.0287138],[-27.4949639,153.0287159],[-27.4949619,153.0287164],[-27.4949615,153.0287142]],"top":3.49,"wall":"#f1e6c9","windows":"none","roofColor":"#f1e6c9"},
+    {"outline":[[-27.4949306,153.0287207],[-27.494931,153.0287229],[-27.494929,153.0287233],[-27.4949286,153.0287211]],"top":3.49,"wall":"#f1e6c9","windows":"none","roofColor":"#f1e6c9"}
+  ]
+}

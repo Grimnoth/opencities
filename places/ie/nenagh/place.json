@@ -1,0 +1,171 @@
+{
+  "id": "ie/nenagh",
+  "name": "Nenagh",
+  "region": "Munster",
+  "country": "Ireland",
+  "names": {
+    "zh": {
+      "name": "Nenagh",
+      "region": "芒斯特省"
+    },
+    "es": {
+      "name": "Nenagh",
+      "region": "Munster"
+    },
+    "fr": {
+      "name": "Nenagh",
+      "region": "Munster"
+    },
+    "ja": {
+      "name": "Nenagh",
+      "region": "Munster"
+    },
+    "de": {
+      "name": "Nenagh",
+      "region": "Munster"
+    },
+    "pt": {
+      "name": "Nenagh",
+      "region": "Munster"
+    },
+    "it": {
+      "name": "Nenagh",
+      "region": "Munster"
+    },
+    "ko": {
+      "name": "Nenagh",
+      "region": "Munster"
+    },
+    "hi": {
+      "name": "Nenagh",
+      "region": "Munster"
+    },
+    "pl": {
+      "name": "Nenagh",
+      "region": "Munster"
+    },
+    "ru": {
+      "name": "Нина",
+      "region": "Munster"
+    },
+    "he": {
+      "name": "Nenagh",
+      "region": "Munster"
+    },
+    "fi": {
+      "name": "Nenagh",
+      "region": "Munster"
+    },
+    "ar": {
+      "name": "Nenagh",
+      "region": "Munster"
+    },
+    "id": {
+      "name": "Nenagh",
+      "region": "Munster"
+    },
+    "tr": {
+      "name": "Nenagh",
+      "region": "Munster"
+    },
+    "vi": {
+      "name": "Nenagh",
+      "region": "Munster"
+    },
+    "ne": {
+      "name": "Nenagh",
+      "region": "Munster"
+    },
+    "th": {
+      "name": "นีนา",
+      "region": "Munster"
+    }
+  },
+  "kind": "city",
+  "center": [
+    52.8635,
+    -8.1975
+  ],
+  "reach": 3000,
+  "population": 9895,
+  "populationSource": "https://www.openstreetmap.org/relation/14574415",
+  "qualifies": "Nenagh has about 9,895 people.",
+  "osm": "relation/14574415",
+  "wikidata": "Q918372",
+  "style": "nenagh",
+  "maintainers": [
+    "MrBigleg"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 5901,
+    "drawn": 5901,
+    "recorded": 1,
+    "floors": 275,
+    "guessed": 5625,
+    "sections": 152,
+    "bridges": 33,
+    "trees": 60149,
+    "mappedTrees": 149,
+    "canopy": 222316
+  },
+  "relief": 49,
+  "built": "2026-12-30",
+  "added": "2026-12-30",
+  "view": {
+    "at": [
+      52.86515,
+      -8.19815
+    ],
+    "facing": 330,
+    "distance": 230,
+    "rise": 0.2
+  },
+  "walk": {
+    "at": [
+      52.86465,
+      -8.19775
+    ],
+    "facing": 327,
+    "rise": -0.2
+  },
+  "landmarks": [
+    {"id":"w229024294","name":"Nenagh Castle","wikidata":"Q32997007","names":{"de":"Nenagh Castle"}},
+    {"id":"w185543041","name":"St Mary of the Rosary Church","wikidata":"Q124097528","names":{}},
+    {"id":"w39012048","name":"Franciscan Friary","names":{}},
+    {"id":"w30634981","name":"Nenagh Railway Station","wikidata":"Q3970290","names":{"fr":"Nenagh","it":"Stazione di Nenagh","hi":"नेनाघ रेलवे स्टेशन"}},
+    {"id":"w916029642","name":"Tyone Abbey","wikidata":"Q15710943","names":{"de":"Kloster und Hospital Nenagh"}}
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights along the water"
+    },
+    {
+      "name": "OpenGeoHub, GEDTM30 v1.2, edited by OpenCities",
+      "license": "CC BY 4.0",
+      "url": "https://zenodo.org/records/18887460",
+      "used": "Ground heights"
+    },
+    {
+      "name": "ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.org/en/data-access",
+      "used": "Where there is farmland, and where wild trees stand"
+    },
+    {
+      "name": "Copernicus Sentinel-2",
+      "license": "Copernicus Sentinel data terms",
+      "url": "https://dataspace.copernicus.eu",
+      "used": "Where there are fields and trees. Contains modified Copernicus Sentinel data 2023"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "about": "Medieval Foix in the Pyrenees: warm lime plaster, weathered limestone, pale ochre, rose-tinted render, and dark timber-frame accents under Occitanie clay tiles and slate on historic buildings, with green slopes and grey limestone rock.",
+  "walls": ["#dfd5c2", "#cbbba0", "#e6dcc9", "#c8a98a", "#d9c2a3", "#b89f82", "#dfd0be", "#9e866d", "#d4b59e", "#c4bdb0"],
+  "roofs": ["#998f84", "#847e78", "#a89d90"],
+  "ground": "#9d9788",
+  "road": "#636260",
+  "green": "#5a7643",
+  "tiles": ["#b56b4c", "#a35d42", "#c17b58", "#8f553f", "#60666c"],
+  "wild": "#5c6d47",
+  "rock": "#9a958b",
+  "glass": 0.2,
+  "photo": 0.35
+}

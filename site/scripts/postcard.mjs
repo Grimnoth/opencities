@@ -102,7 +102,7 @@ async function take(browser, plan, { isStill, isBlank }) {
 const deployed = () => fetch(`${site}/api/version`, { cache: "no-store", signal: AbortSignal.timeout(10_000) }).then((r) => (r.ok ? r.json() : null)).then((v) => (/^[0-9a-f]{40}$/.test(v?.commit ?? "") ? v.commit : null), () => null);
 
 /** Files of a place that no picture shows: what the building panel says, notes and the card's own still. */
-const UNSEEN = ["facts.json", "about.json", "road-facts.json", "LESSONS.md", "SOURCES.md", "preview.jpg", "preview-small.webp"];
+const UNSEEN = ["facts.json", "about.json", "road-facts.json", "layers.json", "LESSONS.md", "SOURCES.md", "preview.jpg", "preview-small.webp"];
 /** The files whose change after the merge could put something else in the picture: the whole place's folder, except what no picture shows.
  * So a later change to the work itself, a model of it or beside it, its neighbours, the map, its ground, trees or aerial photos, all count. Nothing for a picture of no place.
  * This misses some postcards when a place changes soon after the merge, and never pictures a later change by mistake. */

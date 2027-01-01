@@ -1,0 +1,97 @@
+{
+  "id": "w185622350",
+  "name": "Uesugi Shrine",
+  "by": "pnch0023-lab",
+  "shapeSources": [
+    "https://commons.wikimedia.org/wiki/Category:Yonezawa_Castle",
+    "https://www.uesugi-jinja.or.jp/",
+    "https://www.openstreetmap.org/way/185622350"
+  ],
+  "notes": "The worship hall: dark wooden walls under a large gabled roof, from openly licensed photos. No source found gives the height, so the height, the split between walls and roof, and the colors are estimated from those photos. The outline is the map's.",
+  "sections": [
+    {
+      "outline": [
+        [
+          37.9093072,
+          140.104259
+        ],
+        [
+          37.9093342,
+          140.1041224
+        ],
+        [
+          37.9092039,
+          140.1040768
+        ],
+        [
+          37.9091725,
+          140.1042192
+        ],
+        [
+          37.9091994,
+          140.1042249
+        ],
+        [
+          37.9091949,
+          140.1042476
+        ],
+        [
+          37.9092713,
+          140.1042704
+        ],
+        [
+          37.9092758,
+          140.1042476
+        ]
+      ],
+      "top": 4.5,
+      "roof": "flat",
+      "wall": "#6b5546",
+      "roofColor": "#6a625a",
+      "windows": "none"
+    },
+    {
+      "outline": [
+        [
+          37.9093072,
+          140.104259
+        ],
+        [
+          37.9093342,
+          140.1041224
+        ],
+        [
+          37.9092039,
+          140.1040768
+        ],
+        [
+          37.9091725,
+          140.1042192
+        ],
+        [
+          37.9091994,
+          140.1042249
+        ],
+        [
+          37.9091949,
+          140.1042476
+        ],
+        [
+          37.9092713,
+          140.1042704
+        ],
+        [
+          37.9092758,
+          140.1042476
+        ]
+      ],
+      "base": 4.5,
+      "top": 9,
+      "roof": "gable",
+      "roofHeight": 4.5,
+      "wall": "#6b5546",
+      "roofColor": "#6a625a",
+      "windows": "none"
+    }
+  ]
+}

@@ -1,5 +1,5 @@
-// Ala Moana Center and the university's arena, as plain sections. The arena and the mall's newer wings are from after 1990, so they get simple shapes and no detailed models (see BUILDING.md).
-// Outlines and heights are from the 2020 laser scan (NOAA, through USGS 3DEP). Colors, and which walls are glass, are estimated from openly licensed photos.
+// Ala Moana Center, the university's arena and Waiʻalae Avenue, as plain sections. The arena and the mall's newer wings are from after 1990, so they get simple shapes and no detailed models (see BUILDING.md).
+// Outlines and heights are from the 2020 laser scan (NOAA, through USGS 3DEP). Colors and glazing are estimated from open photos or the Waiʻalae field survey.
 // It writes one file for each building. Run it again after the map's ground changes:
 // node --experimental-strip-types site/scripts/art/honolulu-sections.mjs places/us/honolulu
 import { readFileSync, writeFileSync } from "node:fs";
@@ -14,12 +14,12 @@ const plan = ([e, n], turn) => { const c = cos((turn * PI) / 180), s = sin((turn
 const rect = (u0, u1, v0, v1) => [[u0, v0], [u1, v0], [u1, v1], [u0, v1]];
 
 /** Each piece is [outline, from, to, wall, windows, more], with heights in meters above the sea. A piece from null stands on the ground. */
-function write(id, name, to, pieces, sources, notes) {
+function write(id, name, to, pieces, sources, notes, checked = CHECKED) {
   // Heights in the file count from the average ground under the pieces that stand on it.
   const under = pieces.filter((p) => p[1] === null).flatMap((p) => p[0].map((q) => ground(to(q).map((x) => x * 2)))), zero = under.reduce((a, b) => a + b, 0) / under.length, up = (z) => +(z - zero).toFixed(1);
   const sections = pieces.map(([ring, from, top, wall, windows, more]) => ({ outline: ring.map((q) => { const [e, n] = to(q); return [+(lat + n / K).toFixed(7), +(lon + e / KX).toFixed(7)]; }), ...(from === null ? {} : { base: up(from) }), top: up(top), wall, windows, ...more }));
   const height = Math.max(...sections.map((s) => s.top));
-  writeFileSync(join(folder, "buildings", `${id}.json`), `${JSON.stringify({ id, name, by: "andyszy", facts: { height: { value: height, source: SCAN, checked: CHECKED } }, shapeSources: [SCAN, `https://www.openstreetmap.org/${id[0] === "r" ? "relation" : "way"}/${id.slice(1)}`, ...sources], notes, sections }, null, 1)}\n`);
+  writeFileSync(join(folder, "buildings", `${id}.json`), `${JSON.stringify({ id, name, by: "andyszy", facts: { height: { value: height, source: SCAN, checked } }, shapeSources: [SCAN, `https://www.openstreetmap.org/${id[0] === "r" ? "relation" : "way"}/${id.slice(1)}`, ...sources], notes, sections }, null, 1)}\n`);
   console.log(id, name, `${height} m,`, sections.length, "sections, ground at", zero.toFixed(1));
 }
 
@@ -86,3 +86,36 @@ write("w61956430", "Stan Sheriff Center", plan([2189.5, -413.9], 32.1), [
   [disc(34), 28.6, 37, "#d6d3cb", "none", { roof: "dome", roofHeight: 6.6, ...WHITE }],
   [[...arc(56, -25, 38, 12), ...arc(50.5, 38, -25, 12)], 9.4, 14, STUCCO, "none", WHITE],
 ], [`${COMMONS}File:Stan_Sheriff_Center.jpg`], "The dome and the walls are from the 2020 laser scan. The band of glass around the entrances and the colors are estimated from the photo. A simple shape, because the arena was built after 1990.");
+
+// ---------- Waiʻalae Avenue ----------
+// The avenue climbs about 15 m through these blocks. Keep each shop's own street level and roof.
+const survey = "https://3650waialae.com/wp-content/uploads/sites/13/2024/06/2017-07-16-Waialae-Field-Seminar-REPORT-FINAL.pdf";
+const west = plan([4000, -1550], -28), east = plan([4283, -1700.2], -28);
+/** The viewer hangs a shop's name on the lowest wall that reaches 2.9 m, about 4 m above the street. So the painted wall runs from the ground to the roof, the beam ends below the name,
+ * and the glass in front of the wall is split at 2 m, so that neither half counts as a wall. */
+function shop(id, name, to, ring, [left, right, front, out], top, paint, upper = "none") {
+  const strip = (a, b, from, till) => rect(a, b, Math.min(front + out * from, front + out * till), Math.max(front + out * from, front + out * till));
+  const street = [0, 1, 2, 3, 4].map((i) => ground(to([left + ((right - left) * i) / 4, front + out]).map((x) => x * 2))).reduce((a, b) => a + b, 0) / 5, sill = street + 2, lintel = street + 2.85;
+  const pieces = [
+    [ring, null, top, paint, upper, DECK],
+    [strip(left, right, 0, 0.12), null, sill, "#718386", "glass", ROOF], [strip(left, right, 0, 0.12), sill, lintel, "#718386", "glass", ROOF],
+    box(strip(left, right, 0, 0.55), lintel, lintel + 0.35, PALE),
+    box(strip(left, right, 0, 0.3), top - 0.28, top, PALE),
+  ];
+  const bays = Math.ceil((right - left) / 5);
+  for (let i = 0; i <= bays; i++) {
+    const x = left + (right - left - 0.38) * i / bays;
+    pieces.push(box(strip(x, x + 0.38, 0, 0.3), null, lintel, paint));
+  }
+  write(id, name, to, pieces, [survey], "Mapped footprint and 2020 USGS roof heights. The painted piers, display glazing and cornice are estimates based on the Waiʻalae field survey (pp. 18–19), not individual shop fittings.", "2026-12-31");
+}
+shop("w1352259781", "Cemm Building", west, rect(-152.8, -138.9, -46.3, -18.4), [-152.8, -138.9, -18.4, 1], 49.8, "#d6cdc1", "separate");
+shop("w1080658963", "Y.F.ZANE Building", west, [[-93, -47.7], [-55.5, -47.7], [-55.5, -20.4], [-87, -20.4], [-87, -25], [-93, -25]], [-87, -55.5, -20.4, 1], 47.5, "#c0ccc4");
+shop("w1091405049", "Lafite Plaza", west, [[-55.4, -64], [-31, -64], [-31, -22.5], [-48, -22.5], [-48, -27.8], [-55.4, -27.8]], [-48, -31, -22.5, 1], 49, TAN, "bands");
+shop("w820786108", "Tamura’s Fine Wines & Liquors", west, [[-15.3, 11.5], [-1, 11.5], [-1, 5.5], [9, 5.5], [9, 44], [0, 44], [0, 46.7], [-15.3, 46.7]], [-1, 9, 5.5, -1], 51, CREAM, "separate");
+shop("w1353092587", "Lee & Lee Building", west, rect(75.6, 90.2, -0.1, 14.2), [75.6, 90.2, -0.1, -1], 55, "#e5d6bc", "bands");
+shop("w1353092588", "Lee & Lee Building", west, rect(90.2, 106, -0.1, 14.2), [90.2, 106, -0.1, -1], 55.6, "#e5d6bc", "bands");
+shop("w1191951793", "Maguro-ya", east, rect(-126, -111.9, -49, -22), [-126, -111.9, -22, 1], 57, "#c6b7a0");
+shop("w825126498", "Kim Chee II", east, rect(-99.6, -82.1, -49.1, -22.4), [-99.6, -82.1, -22.4, 1], 58.3, "#dbbda4");
+shop("w1354356515", "Bank of Hawaii", east, [[-41.6, 3.6], [-33.2, 3.6], [-33.2, 0.8], [-27.8, 0.8], [-27.8, 31.2], [-41.6, 31.2]], [-33.2, -27.8, 0.8, -1], 66.7, PALE, "bands");
+shop("w1354530014", "Talk Kaimuki", east, [[-2.7, -38.6], [12.3, -39.1], [12.8, -21.9], [4.3, -21.9], [0.7, -22.6], [-2.1, -25.8], [-2.7, -27.8]], [4.3, 12.8, -21.9, 1], 61.3, "#b8c6c4");

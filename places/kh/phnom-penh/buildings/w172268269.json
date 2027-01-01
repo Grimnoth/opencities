@@ -1,0 +1,39 @@
+{
+ "id": "w172268269",
+ "name": "Keong Preah Bath",
+ "by": "dickinsonre",
+ "facts": {},
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/172268269",
+  "https://commons.wikimedia.org/wiki/File:Throne_Hall_Royal_Palace_Cambodia_0546.jpg"
+ ],
+ "notes": "The outline is from OpenStreetMap. The height, the kind of roof and the colors are typical of the palace and estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     11.5622999,
+     104.9323071
+    ],
+    [
+     11.5622143,
+     104.9323575
+    ],
+    [
+     11.5622884,
+     104.9324887
+    ],
+    [
+     11.562374,
+     104.9324383
+    ]
+   ],
+   "top": 8,
+   "wall": "#efe9da",
+   "windows": "separate",
+   "roof": "gable",
+   "roofHeight": 3.6,
+   "roofColor": "#c08a45"
+  }
+ ]
+}

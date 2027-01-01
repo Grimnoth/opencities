@@ -1,0 +1,140 @@
+{
+  "id": "np/panauti",
+  "name": "Panauti",
+  "region": "Bagmati Province",
+  "country": "Nepal",
+  "kind": "city",
+  "center": [
+    27.585,
+    85.515
+  ],
+  "reach": 5000,
+  "population": 51504,
+  "populationSource": "https://citypopulation.de/en/nepal/mun/admin/kavrepalanchok/2410__panauti/",
+  "qualifies": "Panauti has about 51,504 people.",
+  "osm": "relation/12394203",
+  "style": "nepal",
+  "maintainers": [
+    "meravi"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 29129,
+    "drawn": 26000,
+    "recorded": 12,
+    "floors": 95,
+    "guessed": 25893,
+    "sections": 3994,
+    "bridges": 0,
+    "trees": 44456,
+    "mappedTrees": 661
+  },
+  "relief": 827,
+  "built": "2027-01-01",
+  "added": "2027-01-01",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "private": [
+    "w194902257",
+    "w206049826",
+    "w206055926",
+    "w206055933",
+    "w225372248",
+    "w246752596",
+    "w255389683",
+    "w270548549",
+    "w272529790",
+    "w277770586",
+    "w277780431",
+    "w277780446",
+    "w300278738",
+    "w313431723",
+    "w333046460",
+    "w337627808",
+    "w341470365",
+    "w341480554",
+    "w341516716",
+    "w341516726",
+    "w341516737",
+    "w341524415",
+    "w341539864",
+    "w341650220",
+    "w341662345",
+    "w341700348",
+    "w342163476",
+    "w342213267",
+    "w342353748",
+    "w342355851",
+    "w344278951",
+    "w344293341",
+    "w344866344",
+    "w344866346",
+    "w344866364",
+    "w344866365",
+    "w400912294",
+    "w431832553",
+    "w431832639",
+    "w431832810",
+    "w431838621",
+    "w431839554",
+    "w431839804",
+    "w431918441",
+    "w431918525",
+    "w431924824",
+    "w431924884",
+    "w432309660",
+    "w435492239",
+    "w694044190",
+    "w694048902",
+    "w694223298",
+    "w815248041",
+    "w846607383",
+    "w1087130024",
+    "w1234555719",
+    "w1377461374",
+    "w1553945143"
+  ],
+  "view": {
+    "at": [
+      27.585,
+      85.515
+    ],
+    "facing": 35,
+    "distance": 600,
+    "rise": 0.35
+  },
+  "landmarks": [
+    {
+      "id": "w1240484269",
+      "name": "Kathmandu University School of Law"
+    },
+    {
+      "id": "w225231736",
+      "name": "panauti party palace"
+    },
+    {
+      "id": "w340881195",
+      "name": "Panauti Municipality Office"
+    },
+    {
+      "id": "w506986630",
+      "name": "Exam Controller Office, KU"
+    },
+    {
+      "id": "w341769159",
+      "name": "Grand Summer Palace Resort"
+    }
+  ]
+}

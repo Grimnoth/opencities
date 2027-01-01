@@ -1,6 +1,8 @@
 {
-  "about": "Canal houses inside the ring of canals. Which kind of gable a house has isn't recorded here, so the mix of stepped, neck and bell gables and straight cornices is typical, and so are the colors.",
+  "about": "Canal houses inside the ring of canals, and houses anywhere that the map says were built by 1850. One built after 1900 keeps its own look. Which kind of gable a house has isn't recorded here, so the mix of stepped, neck and bell gables and straight cornices is typical, and so are the colors.",
   "rules": [
-    {"style": "canal-house", "height": [8, 20], "size": [35, 420], "share": 0.85, "area": [[52.3835, 4.8925], [52.3795, 4.8835], [52.3705, 4.88], [52.3625, 4.8835], [52.3605, 4.8925], [52.3625, 4.902], [52.369, 4.906], [52.3765, 4.903]], "source": "https://ocw.mit.edu/courses/4-175-case-studies-in-city-form-fall-2005/340260e888493017186e1dd9825b6041_chapter2.pdf", "checked": "2026-12-30"}
+    {"skip": true, "years": [1901, 2100]},
+    {"style": "canal-house", "height": [8, 20], "size": [35, 420], "share": 0.95, "area": [[52.3835, 4.8925], [52.3795, 4.8835], [52.3705, 4.88], [52.3625, 4.8835], [52.3605, 4.8925], [52.3625, 4.902], [52.369, 4.906], [52.3765, 4.903]], "source": "https://ocw.mit.edu/courses/4-175-case-studies-in-city-form-fall-2005/340260e888493017186e1dd9825b6041_chapter2.pdf", "checked": "2026-12-30"},
+    {"style": "canal-house", "years": [1300, 1850], "height": [5, 20], "size": [25, 420], "source": "https://ocw.mit.edu/courses/4-175-case-studies-in-city-form-fall-2005/340260e888493017186e1dd9825b6041_chapter2.pdf", "checked": "2026-12-30"}
   ]
 }

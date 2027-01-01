@@ -1,7 +1,8 @@
-import { clearedBy, clearWords, MARK, mayClear, mergersOf, objection, openHeads, pullUrl, same, twinsOf, UNLISTED, UNSURE } from "../../scripts/clearing.mjs";
+import { clearedBy, clearWords, heldBy, keepersOf, MARK, forPlaces, mayClear, mergersOf, objection, openHeads, pullUrl, RELEASED, REPO, same, twinsOf, UNLISTED, UNSURE } from "../../scripts/clearing.mjs";
 import { SITE } from "./brand.ts";
-import { cardKeyOf, claudeCardOf, newestCard, optionsOf, shaOf, type Choice, type Comment, type Item, type RawPull } from "./decisions.ts";
-import { MOVING, PROJECT, REQUIRED, standing, type Moving } from "./queue.ts";
+import { cardKeyOf, claudeCardOf, newestCard, optionsOf, recordOf, shaOf, type Choice, type Comment, type Item, type RawPull } from "./decisions.ts";
+import { lastHold, MOVING, PROJECT, REQUIRED, standing, type Moving } from "./queue.ts";
+const OWNER = REPO.split("/")[0];
 
 // What Submit on /dev/approvals-queue does with somebody's decisions. Everything is written on GitHub in that person's own name, and nothing is kept here.
 // A Go is the same `train` mark that `npm run finish -- 31 --train` writes, on the very commit that the person saw. The next merge train then asks everything again, and lands it. The site itself never merges.
@@ -38,12 +39,13 @@ type List<T> = { totalCount: number; nodes: T[] };
 type Status = { context: string; state: string; description: string | null; targetUrl: string | null; createdAt: string; creator: Who };
 type Word = Comment & { id: string; createdAt: string; lastEditedAt: string | null };
 type Judged = { author: Who; authorAssociation: string; state: string; submittedAt: string; lastEditedAt: string | null; body: string; url: string; commit: { oid: string } | null };
-type Pull = Moving & { state: string; baseRefName: string; headRefName: string; body: string | null; tags: List<{ name: string }>; said: List<Word>; judged: List<Judged>; changed: List<{ path: string; changeType: string }> | null; shut?: { nodes: { actor: Who }[] }; newest: { nodes: { commit: { oid: string; status: { mark: Status | null; claude: Status | null } | null; statusCheckRollup: { contexts: { totalCount: number } } | null } }[] } };
+type Pull = Moving & { state: string; baseRefName: string; headRefName: string; body: string | null; tags: List<{ name: string }>; said: List<Word>; judged: List<Judged>; changed: List<{ path: string; changeType: string }> | null; shut?: { nodes: { actor: Who }[] }; released: { nodes: { createdAt: string; label: { name: string } }[] }; newest: { nodes: { commit: { oid: string; status: { mark: Status | null; claude: Status | null } | null; statusCheckRollup: { contexts: { totalCount: number } } | null } }[] } };
 type Look = { pulls: Map<number, Pull>; main: string[]; people: Map<string, string>; /** The places on main, such as "us/boston". */ places: string[]; /** The account that has the person's name on GitHub now. */ id: number | null; heads: Awaited<ReturnType<typeof openHeads>> };
 
 const STATUS = "context state description targetUrl createdAt creator { __typename login }", WHO = "{ __typename login }";
 const FIELDS = `${MOVING} state baseRefName headRefName body tags: labels(first: 100) { totalCount nodes { name } } changed: files(first: 100) { totalCount nodes { path changeType } }
   shut: timelineItems(last: 1, itemTypes: CLOSED_EVENT) { nodes { ... on ClosedEvent { actor { login } } } }
+  ${RELEASED}
   said: comments(last: 100) { totalCount nodes { id body url createdAt updatedAt lastEditedAt authorAssociation author ${WHO} editor ${WHO} } }
   judged: reviews(last: 100) { totalCount nodes { author ${WHO} authorAssociation state submittedAt lastEditedAt body url commit { oid } } }
   newest: commits(last: 1) { nodes { commit { oid status { mark: context(name: "${MARK}") { ${STATUS} } claude: context(name: "claude-review") { ${STATUS} } } statusCheckRollup { contexts(first: 1) { totalCount } } } } }`;
@@ -54,7 +56,7 @@ export type Tools = {
   /** One page of the statuses that a commit ever had, 100 at a time and the newest first. */
   marks: (sha: string, page: number) => Promise<{ context: string; state: string; created_at: string; creator: { login: string } | null }[]>;
   /** Writes to GitHub as the person. */
-  write: (method: "POST" | "PATCH", path: string, body: Record<string, unknown>) => Promise<{ ok: boolean; status: number; url?: string }>;
+  write: (method: "POST" | "PATCH" | "DELETE", path: string, body: Record<string, unknown>) => Promise<{ ok: boolean; status: number; url?: string }>;
   /** Who is signed in: their name, and the number of their account, which stays the same when somebody else takes the name. */
   me: string; id: number; wait?: (ms: number) => Promise<unknown>; now?: () => number;
 };
@@ -103,6 +105,80 @@ async function look(numbers: number[], heads: boolean, { ask, me }: Tools): Prom
 }
 
 const commitOf = (p: Pull) => p.newest.nodes[0]?.commit, markOf = (p: Pull) => commitOf(p)?.status?.mark ?? null;
+
+/** This is deliberately not a choice: no batch, saved Go or swipe can remove a label. */
+export type Release = { event: string; record: string; decision: Said; approve: boolean; confirmed: boolean };
+export type Outcome = { released: boolean | null; blocked?: No | "marked"; approval?: Answer };
+export function releaseOf(body: unknown): Release | null {
+  const r = (body as { release?: Release } | null)?.release;
+  return r && typeof r.approve === "boolean" && typeof r.confirmed === "boolean" && typeof r.event === "string" && !!r.event && r.event.length <= 200
+    && typeof r.record === "string" && r.record.length <= 300 && batchOf({ dry: true, decisions: [r.decision] }) && r.decision.sha === r.decision.head
+    && doesOf(r.decision.choice) === "go" ? r : null;
+}
+
+async function paths(p: Pull, tools: Tools) {
+  const all = p.changed;
+  if (!all) return null;
+  if (all.totalCount === all.nodes.length && all.nodes.every((f) => f.changeType !== "RENAMED" && f.changeType !== "COPIED")) return all.nodes.map((f) => f.path);
+  const pages = await Promise.all(Array.from({ length: Math.min(30, Math.ceil(all.totalCount / 100)) }, (_, i) => tools.files(p.number, i + 1))), list = pages.flat();
+  return list.length === all.totalCount ? list.flatMap((f) => [f.filename, ...(f.previous_filename ? [f.previous_filename] : [])]) : null;
+}
+
+export async function release(r: Release, tools: Tools, canWrite: () => Promise<boolean>): Promise<Outcome> {
+  const { decision: d, approve } = r, { number } = d, { me, id, now = Date.now, wait = pause } = tools;
+  let released: boolean | null = false;
+  const stop = (why: Reason): Outcome => ({ released, blocked: { why } });
+  try {
+    if (!await canWrite()) return stop("role");
+    const first = await look([number], false, tools), initial = first.pulls.get(number);
+    if (!initial || initial.headRefOid !== d.head) return stop("moved");
+    if (first.id !== id || !first.people.has(me.toLowerCase())) return stop("role");
+    const files = await paths(initial, tools);
+    const [l, statuses] = await Promise.all([look([number], true, tools), tools.marks(d.sha, 1)]), p = l.pulls.get(number);
+    if (!p || p.state !== "OPEN" || p.baseRefName !== "main" || p.headRefOid !== d.head || commitOf(p)?.oid !== d.head) return stop("moved");
+    if (!files || !p.author || l.id !== id || !mayClear(l.people, me, p.author.login, files, l.places)) return stop("role");
+    const held = heldBy((p.assignees?.nodes ?? []).map((a) => a.login), me, forPlaces(files, l.places), keepersOf(p.said.nodes));
+    if (held.length) return { released, blocked: { why: "assigned", who: held.join(", ") } };
+    const hold = lastHold(p.holds);
+    if (!hold || hold.id !== r.event || (recordOf(hold, p.said.nodes.slice(-30))?.key ?? "") !== r.record || p.tags.totalCount !== p.tags.nodes.length || !p.tags.nodes.some((t) => t.name === "hold")) return stop("moved");
+    const status = commitOf(p)?.status;
+    if (status === undefined || (status && status.mark === undefined)) return stop("look");
+    const latest = statuses.find((s) => s.context === MARK);
+    if (markOf(p)?.state === "SUCCESS" || p.commits?.nodes?.[0]?.commit.status?.context?.state === "SUCCESS" || latest?.state === "success") return { released, blocked: "marked" };
+    if (twinsOf(l.heads, number, d.sha) || p.said.totalCount !== p.said.nodes.length || now() - Date.parse(d.read) > LASTS || Date.parse(d.read) > now()) return stop("look");
+    if (approve) {
+      const card = cardOf(p, l.people);
+      if (card && card.options.filter((o) => doesOf(o) === "go").length !== 1) return stop("option");
+      if (latest && Date.parse(latest.created_at) >= since(d.read, now())) return stop("old");
+      const tags = p.tags.nodes.filter((t) => t.name !== "hold");
+      const blocked = whyNot(d, { ...p, tags: { nodes: tags, totalCount: tags.length } }, l, files, { me, id, now: now() });
+      if (blocked) return { released, blocked };
+    } else {
+      const blocked = objections(p, me, since(d.read, now()));
+      if (blocked) return { released, blocked };
+    }
+    if (!r.confirmed) return { released };
+    // GitHub has no conditional label deletion. Never retry a lost response, or act on a later application.
+    released = null;
+    const result = await tools.write("DELETE", `issues/${number}/labels/hold`, {});
+    if (!result.ok) {
+      if (result.status >= 400 && result.status < 500) released = false;
+      return stop(failed(result.status));
+    }
+    // A mark in the same GitHub second as the removal doesn't count.
+    if (approve) await wait(SETTLED);
+    const after = (await look([number], false, tools)).pulls.get(number);
+    const events = after?.holds?.nodes.filter((e) => e?.label?.name === "hold"), off = events?.at(-1);
+    if (!after || events?.at(-2)?.id !== r.event || off?.__typename !== "UnlabeledEvent" || !same(off.actor?.login, me) || after.tags.nodes.some((t) => t.name === "hold")) return { released: null };
+    released = true;
+    if (markOf(after)?.state === "SUCCESS") return stop("still");
+    if (!approve) return { released };
+    if (!await canWrite()) return stop("role");
+    const outcome: Outcome = { released };
+    await submit({ dry: false, asked: d.read, decisions: [d] }, tools, (answer) => { outcome.approval = answer; });
+    return outcome;
+  } catch (e) { console.warn(`/api/decide: release #${number}: ${(e as Error).message}`); return stop("down"); }
+}
 /** The card that /dev/approvals-queue shows for it, by the same rules, as `address@time`. It reads the last 30 comments, so this does too. */
 function cardOf(p: Pull, people: Map<string, string>) {
   const last = p.said.nodes.slice(-30), commit = commitOf(p), raw = { number: p.number, isDraft: p.isDraft, baseRefName: p.baseRefName, headRefOid: p.headRefOid, body: null, commits: { nodes: commit ? [{ commit: { oid: commit.oid, status: commit.status && { context: commit.status.claude } } }] : [] }, comments: { nodes: last } } as RawPull;
@@ -136,18 +212,26 @@ export function whyNot(d: Said, p: Pull | undefined, l: Pick<Look, "main" | "peo
   if (p.tags.nodes.some((t) => t.name === "hold")) return { why: "hold" };
   if (REQUIRED.some((name) => stands.checks.find((c) => c.name === name)?.result !== "pass")) return { why: "checks" };
   if (stands.claude === "fail") return { why: "claude" };
-  if (stands.claude !== "pass" && !unsure(p)) return { why: "waiting" };
+  // As in auto-merge.mjs: William's own, cleared by himself, doesn't wait for Claude.
+  if (stands.claude !== "pass" && !unsure(p) && !(same(p.author.login, me) && same(me, OWNER))) return { why: "waiting" };
+  const blocked = objections(p, me, read);
+  if (blocked) return blocked;
+  const held = heldBy((p.assignees?.nodes ?? []).map((a) => a.login), me, forPlaces(files, l.places), keepersOf(p.said.nodes));
+  if (held.length) return { why: "assigned", who: held.join(", ") };
+  const twin = twinsOf(l.heads, p.number, d.sha);
+  return !twin ? null : twin.startsWith("#") ? { why: "twin", who: twin.split(" ")[0] } : { why: twin === UNLISTED ? "down" : "moved" };
+}
+
+function objections(p: Pull, me: string, read: number): No | null {
+  if (!p.author || p.judged.nodes.length !== p.judged.totalCount) return { why: "look" };
   // The person's own words are part of the decision. What anybody else said since that page was read may change it.
   // A train leaves aside what somebody without write access says. A person may not know of it yet, so it stops the Go here, and "See it" lets the next one through. So does a mark that takes an earlier Go back. What a bot says never does.
   const others = <T extends { author: Who }>(some: T[]) => some.filter((x) => !same(x.author?.login, me));
   const mark = markOf(p), late = (at: string | null) => at !== null && !(Date.parse(at) < read), speaker = [...others(p.said.nodes).filter((c) => late(c.createdAt) || late(c.lastEditedAt)), ...others(p.judged.nodes).filter((r) => late(r.submittedAt) || late(r.lastEditedAt)), ...others(mark && mark.state !== "SUCCESS" && late(mark.createdAt) ? [{ author: mark.creator }] : [])].find((x) => x.author?.__typename !== "Bot");
   if (speaker) return { why: "spoke", who: speaker.author?.login ?? "somebody" };
-  const word = objection({ author: p.author.login, comments: others(p.said.nodes), reviews: others(p.judged.nodes) }, { login: me, at: Infinity });
+  const word = objection({ author: p.author.login, comments: others(p.said.nodes), reviews: others(p.judged.nodes), released: p.released }, { login: me, at: Infinity });
   if (word) return { why: word.endsWith("asked for changes") ? "changes" : "spoke", who: word.split(" ")[0] };
-  const theirs = (p.assignees?.nodes ?? []).map((a) => a.login);
-  if (theirs.length && !theirs.some((a) => same(a, me))) return { why: "assigned", who: theirs.join(", ") };
-  const twin = twinsOf(l.heads, p.number, d.sha);
-  return !twin ? null : twin.startsWith("#") ? { why: "twin", who: twin.split(" ")[0] } : { why: twin === UNLISTED ? "down" : "moved" };
+  return null;
 }
 
 /** Sends a batch, and calls `tell` once for each decision as soon as it is known what became of it, and `wrote` when a Go is marked, which is only looked at again at the end. Sending the same again writes only what is missing. */
@@ -158,21 +242,15 @@ export async function submit(b: Batch, tools: Tools, tell: (a: Answer) => void, 
   const left = (some: Said[]) => some.filter((d) => !told.has(d.number)), isGo = (d: Said) => doesOf(d.choice) === "go";
   /** Every path that it changes, also the old name of a renamed file, or null when GitHub doesn't list them all. One version's files never change. */
   const files = (p: Pull) => {
-    const key = `${p.number}@${p.headRefOid}`, all = p.changed;
-    const read = async () => {
-      if (!all) return null;
-      if (all.totalCount === all.nodes.length && all.nodes.every((f) => f.changeType !== "RENAMED" && f.changeType !== "COPIED")) return all.nodes.map((f) => f.path);
-      const pages = await Promise.all(Array.from({ length: Math.min(30, Math.ceil(all.totalCount / 100)) }, (_, i) => tools.files(p.number, i + 1))), list = pages.flat();
-      return list.length === all.totalCount ? list.flatMap((f) => [f.filename, ...(f.previous_filename ? [f.previous_filename] : [])]) : null;
-    };
-    if (!known.has(key)) known.set(key, read().catch((e: Error) => { console.warn(`/api/decide: the files of #${p.number}: ${e.message}`); return null; }));
+    const key = `${p.number}@${p.headRefOid}`;
+    if (!known.has(key)) known.set(key, paths(p, tools).catch((e: Error) => { console.warn(`/api/decide: the files of #${p.number}: ${e.message}`); return null; }));
     return known.get(key)!;
   };
   const cleared = async (p: Pull, l: Look) => clearedBy(markOf(p), { number: p.number, author: p.author?.login, files: await files(p) }, l.people, l.places);
   /** Whether a mark is there that a train still takes, so that this Go adds nothing: nobody spoke since, and it is from the same main or a newer one. */
-  const stands = async (d: Said, p: Pull, l: Look) => { const c = await cleared(p, l), at = c ? l.main.findIndex((sha) => sha.startsWith(c.read)) : -1; return at >= 0 && at <= l.main.indexOf(d.main) && !objection({ author: p.author!.login, comments: p.said.nodes, reviews: p.judged.nodes }, c!); };
+  const stands = async (d: Said, p: Pull, l: Look) => { const c = await cleared(p, l), at = c ? l.main.findIndex((sha) => sha.startsWith(c.read)) : -1; return at >= 0 && at <= l.main.indexOf(d.main) && !objection({ author: p.author!.login, comments: p.said.nodes, reviews: p.judged.nodes, released: p.released }, c!); };
   /** Whether this person's Go from before is still on this commit and a train takes it, whatever stands in the way of a new one. */
-  const lands = async (d: Said, p: Pull, l: Look) => { const c = p.headRefOid === d.sha ? await cleared(p, l) : null; return !!c && same(c.login, me) && !objection({ author: p.author?.login, comments: p.said.nodes, reviews: p.judged.nodes }, c); };
+  const lands = async (d: Said, p: Pull, l: Look) => { const c = p.headRefOid === d.sha ? await cleared(p, l) : null; return !!c && same(c.login, me) && !objection({ author: p.author?.login, comments: p.said.nodes, reviews: p.judged.nodes, released: p.released }, c); };
   /** Looks at these, and tells those that can't be sent any more. With `heads` from a moment ago it is only a quick look. */
   const see = async (some: Said[], heads?: Look["heads"]) => {
     const all = await look(some.map((d) => d.number), heads === undefined && some.some(isGo), tools), l = heads === undefined ? all : { ...all, heads };

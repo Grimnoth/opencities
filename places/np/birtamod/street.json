@@ -1,0 +1,1078 @@
+{
+  "source": "OpenStreetMap contributors",
+  "license": "ODbL",
+  "read": "2026-12-30",
+  "timeZone": "Asia/Kathmandu",
+  "raised": {},
+  "buried": [
+    "w517491347",
+    "w916708284",
+    "w928761450",
+    "w928998443",
+    "w928998531",
+    "w930228499",
+    "w930228501",
+    "w930228506",
+    "w931918085",
+    "w931918107",
+    "w931918125",
+    "w931918126",
+    "w998948266",
+    "w1001868191",
+    "w1008761976",
+    "w1010997554",
+    "w1042726461"
+  ],
+  "shops": [
+    {
+      "id": "n10088383823",
+      "name": "Sewaro cafe",
+      "kind": "cafe",
+      "at": [
+        26.65061,
+        88.00394
+      ]
+    },
+    {
+      "id": "n11680177769",
+      "name": "Excel Development Bank Limited - Mahananda Chowk Branch",
+      "kind": "bank",
+      "at": [
+        26.65364,
+        87.99422
+      ],
+      "address": "Sanischare Road"
+    },
+    {
+      "id": "n11732879069",
+      "name": "Poudel Electric Shop",
+      "kind": "electronics",
+      "at": [
+        26.66749,
+        88
+      ]
+    },
+    {
+      "id": "n11732879270",
+      "name": "Dangal Market",
+      "kind": "supermarket",
+      "at": [
+        26.65603,
+        88.00312
+      ],
+      "address": "Shiva Mandir-Bus Park Road"
+    },
+    {
+      "id": "n11736161669",
+      "name": "Milk Selling Centre",
+      "kind": "dairy",
+      "at": [
+        26.65466,
+        87.99436
+      ],
+      "address": "Sanischare Road"
+    },
+    {
+      "id": "n11747077969",
+      "name": "Niraula Kirana Shop",
+      "kind": "confectionery",
+      "at": [
+        26.67158,
+        88.00259
+      ],
+      "address": "Territory road across Adhuwa Khola"
+    },
+    {
+      "id": "n11747078169",
+      "name": "Shilpakala Furniture Industry",
+      "kind": "furniture",
+      "at": [
+        26.66037,
+        88.00098
+      ],
+      "address": "Territory road across Adhuwa Khola"
+    },
+    {
+      "id": "n11765697870",
+      "name": "Tiwari Meat Shop",
+      "kind": "farm",
+      "at": [
+        26.65958,
+        88.00092
+      ],
+      "address": "Territory road across Adhuwa Khola"
+    },
+    {
+      "id": "n11929749169",
+      "name": "Ayurvedalaya",
+      "kind": "pharmacy",
+      "at": [
+        26.6668,
+        88.00292
+      ],
+      "address": "Territory road across Adhuwa Khola"
+    },
+    {
+      "id": "n11929749171",
+      "name": "Miruna Food House",
+      "kind": "fast_food",
+      "at": [
+        26.67323,
+        87.99183
+      ],
+      "address": "Sanischare - Puspalal Chowk Road"
+    },
+    {
+      "id": "n13103178501",
+      "name": "Paradise hospitality",
+      "kind": "restaurant",
+      "at": [
+        26.64346,
+        88.0015
+      ]
+    },
+    {
+      "id": "n13516974901",
+      "name": "Daraz collection point",
+      "kind": "department_store",
+      "at": [
+        26.6563,
+        87.98783
+      ]
+    },
+    {
+      "id": "n13637297901",
+      "name": "Daraz collection point",
+      "kind": "wholesale",
+      "at": [
+        26.65638,
+        87.98752
+      ],
+      "checked": "2026-03-11"
+    },
+    {
+      "id": "n2587490070",
+      "name": "Dakshinkali Cold Store",
+      "kind": "convenience",
+      "at": [
+        26.63988,
+        87.98261
+      ]
+    },
+    {
+      "id": "n3316604574",
+      "name": "Anita Traders",
+      "kind": "convenience",
+      "at": [
+        26.63864,
+        87.98261
+      ]
+    },
+    {
+      "id": "n3316604580",
+      "name": "Dahal Kirana Store",
+      "kind": "convenience",
+      "at": [
+        26.63932,
+        87.98267
+      ]
+    },
+    {
+      "id": "n3316604591",
+      "name": "Manasi Varieties",
+      "kind": "convenience",
+      "at": [
+        26.63882,
+        87.98398
+      ]
+    },
+    {
+      "id": "n3316604943",
+      "name": "दाहाल किराना पसल",
+      "kind": "convenience",
+      "at": [
+        26.64005,
+        87.9844
+      ]
+    },
+    {
+      "id": "n3579892169",
+      "name": "Garima Tailoring",
+      "kind": "tailor",
+      "at": [
+        26.6386,
+        87.98261
+      ]
+    },
+    {
+      "id": "n4141976589",
+      "name": "Birta electronic",
+      "kind": "electronics",
+      "at": [
+        26.64179,
+        87.98731
+      ],
+      "address": "महेन्द्र राज्मार्ग्",
+      "hours": "24/7"
+    },
+    {
+      "id": "n4150708889",
+      "name": "Tez electronic",
+      "kind": "electronics",
+      "at": [
+        26.6509,
+        88.00382
+      ]
+    },
+    {
+      "id": "n4303252891",
+      "name": "Kamal Highway Kitchen",
+      "kind": "fast_food",
+      "at": [
+        26.64219,
+        87.98739
+      ],
+      "address": "Birtamod — Chandragadhi"
+    },
+    {
+      "id": "n4319860836",
+      "name": "Pokhrel Pustak Pasal",
+      "kind": "stationery",
+      "at": [
+        26.6856,
+        87.99297
+      ]
+    },
+    {
+      "id": "n4319864178",
+      "name": "Nepal Jutta Pasal",
+      "kind": "shoes",
+      "at": [
+        26.68547,
+        87.99161
+      ]
+    },
+    {
+      "id": "n4579918195",
+      "name": "Global Infosys",
+      "kind": "electronics",
+      "at": [
+        26.64613,
+        87.99245
+      ],
+      "address": "Sanischare Road"
+    },
+    {
+      "id": "n6265884907",
+      "name": "Lalan Sweets & Bakery",
+      "kind": "cafe",
+      "at": [
+        26.63969,
+        87.96365
+      ]
+    },
+    {
+      "id": "n6273401185",
+      "name": "NIC Asia Bank Limited, Birtamod Branch",
+      "kind": "bank",
+      "at": [
+        26.64109,
+        87.99162
+      ],
+      "address": "Birtamod — Bhadrapur",
+      "website": "https://nicasiabank.com/"
+    },
+    {
+      "id": "n7076571668",
+      "name": "Hayasa Japanese Language Institute",
+      "kind": "bank",
+      "at": [
+        26.64176,
+        87.99161
+      ],
+      "address": "04 Birtamod — Bhadrapur"
+    },
+    {
+      "id": "n7076645724",
+      "name": "Global IME Bank",
+      "kind": "bank",
+      "at": [
+        26.64177,
+        87.99161
+      ],
+      "address": "04 Birtamod — Bhadrapur"
+    },
+    {
+      "id": "n7985209957",
+      "name": "NIC Asia Bank Limited",
+      "kind": "bank",
+      "at": [
+        26.63935,
+        87.96528
+      ],
+      "address": "महेन्द्र राज्मार्ग्",
+      "website": "https://nicasiabank.com/"
+    },
+    {
+      "id": "n7985232023",
+      "name": "Nanne Tire Repair Shop",
+      "kind": "tyres",
+      "at": [
+        26.63879,
+        87.96859
+      ],
+      "address": "महेन्द्र राज्मार्ग्"
+    },
+    {
+      "id": "n7985251504",
+      "name": "Peepal Shopping Mart",
+      "kind": "convenience",
+      "at": [
+        26.63914,
+        87.96374
+      ],
+      "address": "महेन्द्र राज्मार्ग्",
+      "hours": "07:00-20:00"
+    },
+    {
+      "id": "n7985453211",
+      "name": "Liquor World",
+      "kind": "alcohol",
+      "at": [
+        26.64275,
+        87.99253
+      ],
+      "address": "Mahendra Highway"
+    },
+    {
+      "id": "n7986461480",
+      "name": "Heaven Water Park Restaurant",
+      "kind": "restaurant",
+      "at": [
+        26.62591,
+        87.97124
+      ],
+      "cuisine": "multi"
+    },
+    {
+      "id": "n9721885092",
+      "name": "Ganapati Bakery",
+      "kind": "bakery",
+      "at": [
+        26.64683,
+        88.00361
+      ],
+      "address": "Ganapati Marg",
+      "website": "https://ganapatibakers.com.np/",
+      "hours": "24/7"
+    },
+    {
+      "id": "n9800889901",
+      "name": "Chhimek, Birtamod Branch Office",
+      "kind": "bank",
+      "at": [
+        26.65017,
+        87.99367
+      ]
+    },
+    {
+      "id": "n9800889902",
+      "name": "Swalamban, Area Birtamod",
+      "kind": "bank",
+      "at": [
+        26.64939,
+        87.99296
+      ]
+    },
+    {
+      "id": "n9800889903",
+      "name": "Global, BIRTAMOD BRANCH",
+      "kind": "bank",
+      "at": [
+        26.64717,
+        87.99282
+      ]
+    },
+    {
+      "id": "n9800889904",
+      "name": "Swalamban, Birtamod",
+      "kind": "bank",
+      "at": [
+        26.64674,
+        87.99592
+      ]
+    },
+    {
+      "id": "n9800889905",
+      "name": "Sanima, Birtamod",
+      "kind": "bank",
+      "at": [
+        26.64671,
+        87.97756
+      ]
+    },
+    {
+      "id": "n9800889906",
+      "name": "Sanakisan, Area Office Birtamod",
+      "kind": "bank",
+      "at": [
+        26.64587,
+        87.99314
+      ]
+    },
+    {
+      "id": "n9800889907",
+      "name": "HBL, Birtamode",
+      "kind": "bank",
+      "at": [
+        26.64513,
+        87.99228
+      ]
+    },
+    {
+      "id": "n9800889908",
+      "name": "NBL, Birtamod",
+      "kind": "bank",
+      "at": [
+        26.6447,
+        87.99069
+      ]
+    },
+    {
+      "id": "n9800889909",
+      "name": "EBL, BIRTAMOD BRANCH",
+      "kind": "bank",
+      "at": [
+        26.64456,
+        87.99239
+      ]
+    },
+    {
+      "id": "n9800889910",
+      "name": "Citizen, Birtamod Branch",
+      "kind": "bank",
+      "at": [
+        26.64416,
+        87.99402
+      ]
+    },
+    {
+      "id": "n9800889911",
+      "name": "NCC, BIRTAMOD BRANCH",
+      "kind": "bank",
+      "at": [
+        26.64395,
+        87.99412
+      ]
+    },
+    {
+      "id": "n9800889912",
+      "name": "GURKHAFC, Birtamod",
+      "kind": "bank",
+      "at": [
+        26.64378,
+        87.99198
+      ]
+    },
+    {
+      "id": "n9800889913",
+      "name": "NIBL, BIRTAMOD II BRANCH",
+      "kind": "bank",
+      "at": [
+        26.64326,
+        87.99129
+      ]
+    },
+    {
+      "id": "n9800889914",
+      "name": "CBL, Birtamode",
+      "kind": "bank",
+      "at": [
+        26.64326,
+        87.99248
+      ]
+    },
+    {
+      "id": "n9800889915",
+      "name": "Prabhu, Birtamode",
+      "kind": "bank",
+      "at": [
+        26.64323,
+        87.99375
+      ]
+    },
+    {
+      "id": "n9800889916",
+      "name": "Reliance, Birtamod Branch",
+      "kind": "bank",
+      "at": [
+        26.64318,
+        87.99315
+      ]
+    },
+    {
+      "id": "n9800898817",
+      "name": "Kumari, Birtamode",
+      "kind": "bank",
+      "at": [
+        26.64312,
+        87.99337
+      ]
+    },
+    {
+      "id": "n9800898818",
+      "name": "NSBI, Birtamod",
+      "kind": "bank",
+      "at": [
+        26.64296,
+        87.9928
+      ]
+    },
+    {
+      "id": "n9800898819",
+      "name": "Century, Birtamode",
+      "kind": "bank",
+      "at": [
+        26.64293,
+        87.99062
+      ]
+    },
+    {
+      "id": "n9800898820",
+      "name": "NIBL, BIRTAMOD BRANCH",
+      "kind": "bank",
+      "at": [
+        26.64288,
+        87.99257
+      ]
+    },
+    {
+      "id": "n9800898821",
+      "name": "Laxmi, Birtamod",
+      "kind": "bank",
+      "at": [
+        26.64283,
+        87.99244
+      ]
+    },
+    {
+      "id": "n9800898822",
+      "name": "Goodwill, Birtamod",
+      "kind": "bank",
+      "at": [
+        26.64278,
+        87.98975
+      ]
+    },
+    {
+      "id": "n9800898823",
+      "name": "Excel, Birtamod Branch",
+      "kind": "bank",
+      "at": [
+        26.64271,
+        87.99191
+      ]
+    },
+    {
+      "id": "n9800898824",
+      "name": "Prime, BIRTAMOD BRANCH",
+      "kind": "bank",
+      "at": [
+        26.64264,
+        87.99092
+      ]
+    },
+    {
+      "id": "n9800898825",
+      "name": "RBB, Birtamode",
+      "kind": "bank",
+      "at": [
+        26.64231,
+        87.99003
+      ]
+    },
+    {
+      "id": "n9800898826",
+      "name": "Sunrise, Birtamod Branch",
+      "kind": "bank",
+      "at": [
+        26.64249,
+        87.99197
+      ]
+    },
+    {
+      "id": "n9800898827",
+      "name": "Kamana, Britamod Branch",
+      "kind": "bank",
+      "at": [
+        26.64203,
+        87.99148
+      ]
+    },
+    {
+      "id": "n9800898828",
+      "name": "saptakoshi, Birtamod",
+      "kind": "bank",
+      "at": [
+        26.64186,
+        87.99147
+      ]
+    },
+    {
+      "id": "n9800898829",
+      "name": "Mega, Birtamod Branch",
+      "kind": "bank",
+      "at": [
+        26.64204,
+        87.99179
+      ]
+    },
+    {
+      "id": "n9800898830",
+      "name": "ICFC, Birtamod",
+      "kind": "bank",
+      "at": [
+        26.64193,
+        87.99182
+      ]
+    },
+    {
+      "id": "n9800898831",
+      "name": "BOK, Birtamode Branch",
+      "kind": "bank",
+      "at": [
+        26.64179,
+        87.99173
+      ]
+    },
+    {
+      "id": "n9800898832",
+      "name": "Summit, Birtamode Branch",
+      "kind": "bank",
+      "at": [
+        26.64151,
+        87.99028
+      ]
+    },
+    {
+      "id": "n9800898833",
+      "name": "Garima, Birtamod Branch",
+      "kind": "bank",
+      "at": [
+        26.64091,
+        87.99151
+      ]
+    },
+    {
+      "id": "n9800898834",
+      "name": "MBL, Birtamod",
+      "kind": "bank",
+      "at": [
+        26.64081,
+        87.99146
+      ]
+    },
+    {
+      "id": "n9800898835",
+      "name": "SBL, BIRTAMOD",
+      "kind": "bank",
+      "at": [
+        26.64059,
+        87.99119
+      ]
+    },
+    {
+      "id": "n9800898836",
+      "name": "Excel, Central Office",
+      "kind": "bank",
+      "at": [
+        26.64013,
+        87.99122
+      ]
+    },
+    {
+      "id": "n9800898837",
+      "name": "Central, Birtamod",
+      "kind": "bank",
+      "at": [
+        26.63969,
+        87.99091
+      ]
+    },
+    {
+      "id": "n9800898838",
+      "name": "NIC, Charpane",
+      "kind": "bank",
+      "at": [
+        26.63956,
+        87.96332
+      ]
+    },
+    {
+      "id": "n9800898839",
+      "name": "Excel, Charpane Branch",
+      "kind": "bank",
+      "at": [
+        26.63884,
+        87.96398
+      ]
+    },
+    {
+      "id": "n9800898840",
+      "name": "NADEP, Birtamod branch, Jhapa",
+      "kind": "bank",
+      "at": [
+        26.63824,
+        87.99087
+      ]
+    },
+    {
+      "id": "n9800898841",
+      "name": "Nirdhan, Regional Office Birtamod",
+      "kind": "bank",
+      "at": [
+        26.6369,
+        88.00196
+      ]
+    },
+    {
+      "id": "n9800898842",
+      "name": "NABIL, Birtamod Branch",
+      "kind": "bank",
+      "at": [
+        26.63519,
+        87.99067
+      ]
+    },
+    {
+      "id": "n9800898843",
+      "name": "NADEP, Area Office Birtamod, Jhapa",
+      "kind": "bank",
+      "at": [
+        26.63485,
+        87.99001
+      ]
+    },
+    {
+      "id": "n9800898844",
+      "name": "NMB, Birtamod",
+      "kind": "bank",
+      "at": [
+        26.63473,
+        87.99108
+      ]
+    },
+    {
+      "id": "n9800898845",
+      "name": "ForwardMF, Birtabazar",
+      "kind": "bank",
+      "at": [
+        26.63374,
+        87.98864
+      ]
+    },
+    {
+      "id": "n9800898846",
+      "name": "Prabhu, Purwanchal Cancer Hospital Extension Counter",
+      "kind": "bank",
+      "at": [
+        26.63301,
+        87.98143
+      ]
+    },
+    {
+      "id": "n9800898847",
+      "name": "Jyoti, Birtamod",
+      "kind": "bank",
+      "at": [
+        26.63212,
+        87.98047
+      ]
+    },
+    {
+      "id": "n9800898848",
+      "name": "Mirmire, Birtamod Jhapa",
+      "kind": "bank",
+      "at": [
+        26.63044,
+        87.98062
+      ]
+    },
+    {
+      "id": "n9800898849",
+      "name": "Kisan(NRN), Garamuni Jhapa Branch",
+      "kind": "bank",
+      "at": [
+        26.62998,
+        87.98212
+      ]
+    },
+    {
+      "id": "n9800898850",
+      "name": "NEPALGBB, Branch Office Birtamod",
+      "kind": "bank",
+      "at": [
+        26.62937,
+        87.99607
+      ]
+    },
+    {
+      "id": "n9800898851",
+      "name": "Shangrila, Birtamod Branch",
+      "kind": "bank",
+      "at": [
+        26.62962,
+        87.98193
+      ]
+    },
+    {
+      "id": "n9800898852",
+      "name": "Mukti, Birtamod Branch",
+      "kind": "bank",
+      "at": [
+        26.62908,
+        87.98265
+      ]
+    },
+    {
+      "id": "n9800898853",
+      "name": "Jeevan, Birtabazar",
+      "kind": "bank",
+      "at": [
+        26.62924,
+        87.99129
+      ]
+    },
+    {
+      "id": "n9800898854",
+      "name": "NMBMF, Birtamod",
+      "kind": "bank",
+      "at": [
+        26.62874,
+        87.98252
+      ]
+    },
+    {
+      "id": "n9800898855",
+      "name": "Mahalaxmi, Birtamod-057",
+      "kind": "bank",
+      "at": [
+        26.6276,
+        87.98745
+      ]
+    },
+    {
+      "id": "n9800898856",
+      "name": "LumbiniDB, Birtamod",
+      "kind": "bank",
+      "at": [
+        26.62691,
+        87.98337
+      ]
+    },
+    {
+      "id": "n9800898857",
+      "name": "ADBNL, Branch Office, Birtamod",
+      "kind": "bank",
+      "at": [
+        26.62685,
+        87.98539
+      ]
+    },
+    {
+      "id": "n9800898858",
+      "name": "NIC, Birta Bazar",
+      "kind": "bank",
+      "at": [
+        26.62539,
+        87.98902
+      ]
+    },
+    {
+      "id": "n9800898859",
+      "name": "NIBL, BIRTAMOD EXTENSION COUNTER (REVENUE COLLECTION(DOTM))",
+      "kind": "bank",
+      "at": [
+        26.62247,
+        87.96697
+      ]
+    },
+    {
+      "id": "n9800898860",
+      "name": "GMBFL, Birtamod Branch",
+      "kind": "bank",
+      "at": [
+        26.60911,
+        87.98697
+      ]
+    },
+    {
+      "id": "n9800898867",
+      "name": "Excel, Shanischare Branch",
+      "kind": "bank",
+      "at": [
+        26.68551,
+        87.99142
+      ]
+    },
+    {
+      "id": "n9800898868",
+      "name": "CBL, Arjundhara Branch",
+      "kind": "bank",
+      "at": [
+        26.68431,
+        87.99123
+      ]
+    },
+    {
+      "id": "n9800898869",
+      "name": "Miteri, Shanishchare",
+      "kind": "bank",
+      "at": [
+        26.68414,
+        87.99116
+      ]
+    },
+    {
+      "id": "n9800898870",
+      "name": "Kisan(NRN), Arjundhara",
+      "kind": "bank",
+      "at": [
+        26.67826,
+        87.99245
+      ]
+    },
+    {
+      "id": "n9800898871",
+      "name": "NICMF, Khudunabari",
+      "kind": "bank",
+      "at": [
+        26.67397,
+        87.99245
+      ]
+    },
+    {
+      "id": "n9800898872",
+      "name": "GMBFL, Charali",
+      "kind": "bank",
+      "at": [
+        26.67112,
+        88.02201
+      ]
+    },
+    {
+      "id": "n9800898873",
+      "name": "Excel, Mahananda Chowk Branch",
+      "kind": "bank",
+      "at": [
+        26.65527,
+        87.99392
+      ]
+    },
+    {
+      "id": "n9800898874",
+      "name": "Aviyan, Aviyan Laghubitta Bittiya Sanstha Ltd.-Mahananda chok",
+      "kind": "bank",
+      "at": [
+        26.65364,
+        87.99443
+      ]
+    },
+    {
+      "id": "n9865172203",
+      "name": "QFX Birtamode",
+      "kind": "cinema",
+      "at": [
+        26.6432,
+        87.99083
+      ],
+      "address": "महेन्द्र राज्मार्ग्"
+    },
+    {
+      "id": "w1319602417",
+      "name": "Shree Trading",
+      "kind": "hardware",
+      "at": [
+        26.64707,
+        88.00337
+      ],
+      "address": "Opposite of Ganapati Bakery Ganapati Road",
+      "hours": "Tu-Su 09:00-18:00"
+    },
+    {
+      "id": "w277988133",
+      "name": "Hanuman central shopping mall",
+      "kind": "supermarket",
+      "at": [
+        26.64262,
+        87.99249
+      ],
+      "address": "Mukti chowk"
+    },
+    {
+      "id": "w306357434",
+      "name": "krishna cinema hall",
+      "kind": "cinema",
+      "at": [
+        26.64394,
+        87.9902
+      ]
+    },
+    {
+      "id": "w308831811",
+      "name": "Annapurna CInema Hall",
+      "kind": "cinema",
+      "at": [
+        26.63969,
+        87.9896
+      ]
+    },
+    {
+      "id": "w308832253",
+      "name": "road kill cafe",
+      "kind": "cafe",
+      "at": [
+        26.63071,
+        87.98858
+      ]
+    },
+    {
+      "id": "w309006282",
+      "name": "gaule restaurant",
+      "kind": "restaurant",
+      "at": [
+        26.64438,
+        87.99591
+      ],
+      "cuisine": "regional"
+    },
+    {
+      "id": "w309007217",
+      "name": "kuldeep bar",
+      "kind": "bar",
+      "at": [
+        26.62212,
+        87.98862
+      ]
+    },
+    {
+      "id": "w433066751",
+      "name": "Shanischare Vegetable Line",
+      "kind": "greengrocer",
+      "at": [
+        26.68681,
+        87.99281
+      ]
+    },
+    {
+      "id": "w856573523",
+      "name": "One Stop Mall",
+      "kind": "mall",
+      "at": [
+        26.64316,
+        87.99092
+      ],
+      "address": "Mahendra Highway"
+    }
+  ]
+}

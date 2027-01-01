@@ -1,0 +1,23 @@
+{
+  "id": "lao-nippon-bridge",
+  "name": "Lao-Nippon Bridge",
+  "by": "dickinsonre",
+  "type": "stayed",
+  "facts": {},
+  "deck": 40,
+  "width": 12,
+  "color": "#d8d2c4",
+  "towerColor": "#c4b9a3",
+  "stays": 10,
+  "backStays": "sides",
+  "crossbars": [36, 53.5],
+  "legThickness": 0.9,
+  "towerWidth": 13,
+  "towers": [
+    { "at": [15.101537, 105.812502], "top": 55 },
+    { "at": [15.100326, 105.812052], "top": 55 }
+  ],
+  "ends": [[15.102578, 105.812888], [15.099552, 105.811727]],
+  "shapeSources": ["https://structurae.net/structures/20001744", "https://commons.wikimedia.org/wiki/File:Pakse_Bridge_2.jpg"],
+  "notes": "The spans of 143 m, 123 m, 91.5 m and 34.5 m, which place the two pylons, are from Structurae. The heights of the road and the pylons, the number of cables and the colors are estimated from open photos. Heights count from the lowest ground of the map, which is about 27 m under the river here."
+}

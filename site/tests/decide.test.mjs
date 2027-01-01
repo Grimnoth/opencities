@@ -3,6 +3,9 @@ import test from "node:test";
 import { alone, ask, decide } from "../src/lib/ask.ts";
 import { aged, BATCH, batchOf, closedSince, doesOf, isSent, LATEST, saidOf, SPARE, submit, undo, undoOf, withoutGo } from "../src/lib/decide.ts";
 import { leave } from "../src/lib/one.ts";
+import { release, releaseOf } from "../src/lib/decide.ts";
+import { lastHold } from "../src/lib/queue.ts";
+import { recordOf } from "../src/lib/decisions.ts";
 import { clearedBy, mergersOf, objection } from "../scripts/auto-merge.mjs";
 import { answers, keptOf, MARKER, restore } from "../src/lib/decisions.ts";
 
@@ -14,14 +17,14 @@ const claude = (n, state, description) => ({ __typename: "StatusContext", contex
 
 /** A GitHub with these pull requests. It answers every question with all that it has, carries out what is written, and its clock goes on by itself. */
 function hub(pulls, { me = "andyszy", main = [MAIN], before = () => {}, refuse = () => 0 } = {}) {
-  const at = { now: START + 60_000 }, wrote = [], state = new Map(pulls.map((p) => [p.number, { state: "OPEN", author: "ana", files: ["site/src/lib/a.ts"], labels: [], comments: [], reviews: [], assigned: [], checks: checks(), claude: ["SUCCESS", "Nothing found"], mark: null, head: headOf(p.number), body: "", branch: "work", mergeable: "MERGEABLE", ...p }]));
+  const at = { now: START + 60_000 }, wrote = [], state = new Map(pulls.map((p) => [p.number, { state: "OPEN", author: "ana", files: ["site/src/lib/a.ts"], labels: [], released: [], comments: [], reviews: [], assigned: [], checks: checks(), claude: ["SUCCESS", "Nothing found"], mark: null, head: headOf(p.number), body: "", branch: "work", mergeable: "MERGEABLE", ...p }]));
   const word = (login, more) => ({ author: { __typename: "User", login }, editor: null, authorAssociation: PEOPLE.has(login) ? "MEMBER" : "NONE", lastEditedAt: null, ...more });
   const say = (n, login, body) => { const at0 = iso(at.now), c = word(login, { id: `c${wrote.length}`, body, url: `${PR}/${n}#issuecomment-${wrote.length}`, createdAt: at0, updatedAt: at0 }); state.get(n).comments.push(c); return c; };
   const shape = (s) => {
     const c = claude(s.number, ...s.claude), status = { mark: s.mark, claude: c, context: s.mark };
     return { number: s.number, headRefOid: s.head, isDraft: !!s.draft, mergeable: s.mergeable, author: { login: s.author }, labels: all(s.labels.map((name) => ({ name }))), assignees: all(s.assigned.map((login) => ({ login }))), reviewRequests: all([]), reviews: all(s.reviews), comments: all(s.comments),
-      commits: { nodes: [{ commit: { committedDate: iso(START - 1e7), status, statusCheckRollup: { contexts: { nodes: [...s.checks, c] } } } }] }, state: s.state, baseRefName: s.base ?? "main", headRefName: s.branch, body: s.body, tags: all(s.labels.map((name) => ({ name }))), said: { ...all(s.comments), ...s.said }, judged: { ...all(s.reviews), ...s.judged }, shut: { nodes: s.shut ? [{ actor: { login: s.shut } }] : [] },
-      changed: s.changed ?? all(s.files.map((path) => ({ path, changeType: "MODIFIED" }))), newest: { nodes: [{ commit: { oid: s.head, status, statusCheckRollup: { contexts: { totalCount: 4 } } } }] } };
+      commits: { nodes: [{ commit: { committedDate: iso(START - 1e7), status, statusCheckRollup: { contexts: { nodes: [...s.checks, c] } } } }] }, state: s.state, baseRefName: s.base ?? "main", headRefName: s.branch, body: s.body, tags: all(s.labels.map((name) => ({ name }))), said: { ...all(s.comments), ...s.said }, judged: { ...all(s.reviews), ...s.judged }, released: all(s.released), shut: { nodes: s.shut ? [{ actor: { login: s.shut } }] : [] },
+      holds: s.holds, changed: s.changed ?? all(s.files.map((path) => ({ path, changeType: "MODIFIED" }))), newest: { nodes: [{ commit: { oid: s.head, status, statusCheckRollup: { contexts: { totalCount: 4 } } } }] } };
   };
   /** A mark on a commit, as a train and this page write it. The commit keeps all of them. */
   const history = [], put = (sha, body, login, from = at.now) => { const m = { context: body.context ?? "train", state: body.state, description: body.description, createdAt: iso(from), creator: { __typename: "User", login } }; history.unshift({ sha, context: m.context, state: m.state, created_at: m.createdAt, creator: { login } }); for (const p of state.values()) if (p.head === sha) p.mark = { ...m, state: m.state.toUpperCase(), targetUrl: body.target_url }; };
@@ -42,7 +45,10 @@ function hub(pulls, { me = "andyszy", main = [MAIN], before = () => {}, refuse =
       wrote.push(`${method} ${path} ${body.body ?? body.state}`);
       const n = +/(?:issues|pulls)\/(\d+)/.exec(path)?.[1], s = state.get(n);
       let url;
-      if (path.endsWith("/comments")) url = say(n, me, body.body).url;
+      if (method === "DELETE" && path.endsWith("/labels/hold")) {
+        s.labels = s.labels.filter((l) => l !== "hold");
+        s.holds.nodes.push({ __typename: "UnlabeledEvent", id: "off", label: { name: "hold" }, createdAt: iso(at.now), actor: { login: me } });
+      } else if (path.endsWith("/comments")) url = say(n, me, body.body).url;
       else if (path.endsWith("/reviews")) { url = `${PR}/${n}#pullrequestreview-1`; s.reviews.push(word(me, { state: "CHANGES_REQUESTED", body: body.body, url, submittedAt: iso(at.now), commit: { oid: body.commit_id } })); }
       else if (path.startsWith("statuses/")) put(path.slice(9), body, me);
       else { s.state = body.state.toUpperCase(); if (s.state === "CLOSED") s.shut = me; }
@@ -51,7 +57,7 @@ function hub(pulls, { me = "andyszy", main = [MAIN], before = () => {}, refuse =
     },
   };
   /** What a train would say about a mark on this pull request now. */
-  const train = (n) => { const s = state.get(n), by = clearedBy(s.mark, { number: n, author: s.author, files: s.files }, PEOPLE); return by ? objection({ author: s.author, comments: s.comments, reviews: s.reviews }, by) ?? "takes it" : "no mark"; };
+  const train = (n) => { const s = state.get(n), by = clearedBy(s.mark, { number: n, author: s.author, files: s.files }, PEOPLE); return by ? objection({ author: s.author, comments: s.comments, reviews: s.reviews, released: all(s.released) }, by) ?? "takes it" : "no mark"; };
   return { tools, state, wrote, at, train, put, say };
 }
 const said = (number, choice = "Go", more = {}) => ({ number, sha: headOf(number), head: headOf(number), read: iso(START), main: MAIN, card: "", choice, note: "", ...more });
@@ -63,6 +69,92 @@ async function send(h, decisions, more = {}) {
 }
 const card = (number, more = {}) => ({ author: { __typename: "User", login: "william-wei-zhu" }, editor: null, authorAssociation: "OWNER", lastEditedAt: null, id: "k", url: `${PR}/${number}#issuecomment-9`, createdAt: iso(START - 5e6), updatedAt: iso(START - 5e6), body: `${MARKER}\n**OpenCities decision card** for /dev/queue\n\n\`\`\`json\n${JSON.stringify({ sha: headOf(number), kind: "engine", summary: "Remembers roofs.", evidence: [], risk: "Memory.", recommendation: "Go", options: ["Go", "Not yet", "No"], ...more })}\n\`\`\`\n` });
 const cardKey = (number) => `${PR}/${number}#issuecomment-9@${iso(START - 5e6)}`;
+
+const held = () => ({ number: 1, labels: ["hold", "other"], holds: all([{ __typename: "LabeledEvent", id: "event", label: { name: "hold" }, createdAt: iso(START - 5000), actor: { login: "ana" } }]) });
+const lift = (h, more = {}, permission = true) => release({ decision: said(1), event: "event", record: "", confirmed: true, approve: false, ...more }, h.tools, async () => permission);
+test("a hold belongs to its latest label event and only the applying actor's own note", () => {
+  const events = held().holds, hold = lastHold(events);
+  const note = { createdAt: iso(START), author: { login: "ana" }, body: "Hold: Verify source\nOwner: @ana\nRelease when: confirmed", url: "url", updatedAt: "date" };
+  assert.deepEqual(recordOf(hold, [note]), { event: "event", key: "url@date", reason: "Verify source", owner: "@ana", condition: "confirmed" });
+  assert.equal(recordOf(hold, [{ ...note, createdAt: iso(START - 6000) }, { ...note, editor: { login: "other" } }, { ...note, author: { login: "other" } }]), undefined);
+  events.nodes.push({ ...events.nodes[0], __typename: "UnlabeledEvent" });
+  assert.equal(lastHold(events), null);
+});
+test("release compares the same 30 comments as the queue, while still checking all assignments", async () => {
+  const note = { author: { login: "ana" }, createdAt: iso(START - 1000), lastEditedAt: null, body: "Hold: Verify source", url: "url", updatedAt: iso(START - 1000) };
+  const comments = [note, ...Array(30).fill({ ...note, body: "Update" })];
+  assert.deepEqual(await lift(hub([{ ...held(), comments }])), { released: true });
+  assert.equal((await lift(hub([{ ...held(), comments: comments.slice(0, 30) }]))).blocked.why, "moved");
+});
+test("only explicit confirmed release removes the one label, with no approval", async () => {
+  const h = hub([held()]);
+  assert.equal(releaseOf({ release: { decision: said(1), event: "", confirmed: true, approve: false, record: "" } }), null);
+  assert.equal((await send(h, [said(1)]))[1].why, "hold");
+  assert.deepEqual(await lift(h, { confirmed: false }), { released: false });
+  assert.deepEqual(h.wrote, []);
+  assert.deepEqual(await lift(h), { released: true });
+  assert.deepEqual(h.state.get(1).labels, ["other"]);
+  assert.equal(h.wrote.length, 1);
+});
+test("plain release rechecks comments at confirmation and respects outstanding change requests", async () => {
+  const h = hub([held()]);
+  assert.deepEqual(await lift(h, { confirmed: false }), { released: false });
+  h.say(1, "mia", "Still blocked, don't release.");
+  assert.deepEqual(await lift(h), { released: false, blocked: { why: "spoke", who: "mia" } });
+  assert.deepEqual(h.wrote, []);
+  const asked = hub([{ ...held(), reviews: [{ author: { __typename: "User", login: "mia" }, authorAssociation: "MEMBER", state: "CHANGES_REQUESTED", submittedAt: iso(START - 1000), lastEditedAt: null }] }]);
+  assert.deepEqual(await lift(asked), { released: false, blocked: { why: "changes", who: "mia" } });
+  assert.deepEqual(asked.wrote, []);
+});
+test("release refuses stale evidence, permissions, assignments, changed heads and existing clearances", async () => {
+  for (const change of [{ head: MAIN }, { holds: all([]) }, { assigned: ["other"] }, { mark: { state: "SUCCESS" } }, { labels: [] }]) {
+    const h = hub([held()], { before: (n, s) => { if (n === 2) Object.assign(s.get(1), change); } });
+    assert.ok((await lift(h)).blocked);
+    assert.deepEqual(h.wrote, []);
+  }
+  const h = hub([held()]);
+  assert.ok((await lift(h, {}, false)).blocked);
+  assert.ok((await lift(h, { event: "previous" })).blocked);
+  assert.ok((await lift(h, { record: "edited" })).blocked);
+  assert.equal((await lift(hub([held()], { me: "mia" }))).blocked.why, "role");
+  assert.deepEqual(h.wrote, []);
+});
+test("release and approve checks Go before deleting, then runs a fresh Go after removal", async () => {
+  const approve = { approve: true };
+  for (const change of [{ draft: true }, { checks: checks("FAILURE") }, { claude: ["FAILURE", "No"] }, { files: [".github/workflows/check.yml"] }]) {
+    const h = hub([{ ...held(), ...change }]);
+    assert.ok((await lift(h, approve)).blocked);
+    assert.deepEqual(h.wrote, []);
+  }
+  const h = hub([held()]);
+  assert.deepEqual(await lift(h, approve), { released: true, approval: { number: 1, ok: "train" } });
+  assert.equal(h.train(1), "takes it");
+  assert.ok(h.state.get(1).mark.createdAt > h.state.get(1).holds.nodes.at(-1).createdAt);
+  const changed = hub([held()], { before: (n, s) => { if (n === 3) s.get(1).head = MAIN; } });
+  assert.deepEqual(await lift(changed, approve), { released: true, approval: { number: 1, why: "moved" } });
+  assert.equal(changed.wrote.length, 1);
+  const lost = hub([held()], { refuse: () => "lost" });
+  assert.equal((await lift(lost, approve)).released, null);
+  assert.equal(lost.wrote.length, 1);
+});
+
+test("a returning hold, a lost permission or refused approval is never reported as a successful Go", async () => {
+  const h = hub([held()], { before: (n, s) => {
+    if (n === 3) {
+      const p = s.get(1);
+      p.labels.push("hold");
+      p.holds.nodes.push({ ...p.holds.nodes[0], id: "replacement" });
+    }
+  } });
+  assert.deepEqual(await lift(h, { approve: true }), { released: null });
+  assert.equal(h.wrote.length, 1);
+  const refused = hub([held()], { refuse: (method) => method === "POST" ? 403 : 0 });
+  assert.deepEqual(await lift(refused, { approve: true }), { released: true, approval: { number: 1, why: "look" } });
+  const dropped = hub([held()]);
+  let calls = 0;
+  assert.deepEqual(await release({ decision: said(1), event: "event", record: "", confirmed: true, approve: true }, dropped.tools, async () => ++calls === 1), { released: true, blocked: { why: "role" } });
+  assert.equal(dropped.wrote.length, 1);
+});
 
 test("each choice is carried out on GitHub in the person's own name, and a merge train takes the Go", async () => {
   const h = hub([{ number: 1 }, { number: 2 }, { number: 3 }, { number: 4 }]);
@@ -103,6 +195,17 @@ test("a dry run says what can't be sent, and writes nothing", async () => {
   const twins = hub([{ number: 1 }, { number: 2, head: headOf(1) }]);
   assert.deepEqual((await send(twins, [said(1)], { dry: true }))[1], { why: "twin", who: "#2" });
   for (const main of ["e".repeat(40), ""]) assert.equal((await send(hub([{ number: 1 }]), [said(1, "Go", { main })], { dry: true }))[1].why, "old", "a choice beside a main of long ago, or of nobody knows when, has to be made again");
+});
+
+test("a city or a building that is assigned to somebody else can be approved, unless they are keeping it", async () => {
+  const files = ["places/us/bath/scene.json"], assigned = ["andyszy"], keeping = (login) => [{ id: "k", author: { __typename: "User", login }, editor: null, authorAssociation: "MEMBER", lastEditedAt: null, body: "Keeping this", url: `${PR}/1#issuecomment-1`, createdAt: iso(START - 1e6), updatedAt: iso(START - 1e6) }];
+  const mia = async (more) => { const got = (await send(hub([{ number: 1, files, assigned, ...more }], { me: "mia" }), [said(1)], { dry: true }))[1]; return got.why ?? got.ok; };
+  assert.equal(await mia({}), "ready");
+  assert.equal(await mia({ comments: keeping("andyszy") }), "assigned");
+  assert.equal(await mia({ comments: keeping("william-wei-zhu") }), "ready", "only for whom it is assigned to");
+  assert.equal(await mia({ files: [...files, "site/src/lib/a.ts"] }), "role", "app-level");
+  assert.equal(await mia({ author: "mia" }), "role", "their own");
+  assert.equal(await mia({ reviews: [{ author: { __typename: "User", login: "andyszy" }, authorAssociation: "MEMBER", state: "CHANGES_REQUESTED", body: "", submittedAt: iso(START - 1e6), lastEditedAt: null, commit: { oid: headOf(1) } }] }), "changes");
 });
 
 test("a choice counts only for the card that was on the page", async () => {
@@ -488,6 +591,15 @@ test("an answer is only about the very choice that was sent", () => {
   for (const newer of [{ head: headOf(2) }, { sha: headOf(2) }, { card: "x@y" }, { choice: "No" }, { note: "Two pictures." }]) assert.equal(isSent({ ...kept, ...newer }, sent), false, JSON.stringify(newer));
 });
 
+test("a Go from before the label hold came off lands nothing, and a new one does", async () => {
+  const h = hub([{ number: 1 }]);
+  h.put(headOf(1), { state: "success", target_url: `${PR}/1`, description: `#1 cleared by andyszy for the next merge train, on main ${MAIN.slice(0, 12)}` }, "andyszy", START - 1000);
+  assert.equal(h.train(1), "takes it");
+  h.state.get(1).released.push({ createdAt: iso(START - 500), label: { name: "hold" } });
+  assert.match(h.train(1), /hold came off/);
+  await send(h, [said(1)]);
+  assert.equal(h.wrote.filter((w) => w.endsWith("success")).length, 1); assert.equal(h.train(1), "takes it");
+});
 test("a Go from before that still lands is told as such, whatever goes wrong with a new one", async () => {
   const E = "e".repeat(40), old = (more = {}, pull = {}) => { const h = hub([{ number: 1, ...pull }], { main: [MAIN, E], ...more }); h.put(headOf(1), { state: "success", description: `#1 cleared by andyszy for the next merge train, on main ${E.slice(0, 12)}` }, "andyszy", START - 1000); h.state.get(1).mark.targetUrl = `${PR}/1`; assert.equal(h.train(1), "takes it"); return h; };
   const refused = old({ refuse: () => 403 }); assert.deepEqual((await send(refused, [said(1)]))[1], { why: "still" }); assert.equal(refused.train(1), "takes it");
@@ -536,6 +648,14 @@ test("reading many marks never uses up the time for the last look", async () => 
   assert.equal((await send(slow, numbers.map((n) => said(n))))[1].ok, "train"); assert.equal(after, 1);
 });
 
+test("William's Go on his own pull request needs no review by Claude, and nobody else's Go on it, nor his on another, does without", async () => {
+  const unread = { claude: ["PENDING", "William's own, so Claude doesn't read it and a person decides"] }, go = async (author, me, more = {}) => (await send(hub([{ number: 1, author, ...unread, ...more }], { me }), [said(1)]))[1];
+  assert.equal((await go("william-wei-zhu", "william-wei-zhu")).ok, "train");
+  assert.equal((await go("william-wei-zhu", "andyszy")).why, "waiting");
+  assert.equal((await go("andyszy", "andyszy")).why, "waiting");
+  assert.equal((await go("ana", "william-wei-zhu")).why, "waiting");
+  assert.equal((await go("william-wei-zhu", "william-wei-zhu", { checks: checks("FAILURE") })).why, "checks");
+});
 test("a pull request that changed since is never closed, and Claude's new answer never makes a note go out twice", async () => {
   const h = hub([{ number: 1 }], { refuse: (_, path) => { if (path.endsWith("/comments")) h.state.get(1).head = "b".repeat(40); return 0; } });
   assert.equal((await send(h, [said(1, "No", { note: "We have one." })]))[1].why, "moved"); assert.equal(h.state.get(1).state, "OPEN");

@@ -1,0 +1,6 @@
+# South Jordan
+
+- **OpenStreetMap has nearly every house here now,** so no other outlines are needed. At a reach of 5,200 m whole streets at the north and south edges lost their houses. 4,850 m leaves out only the smallest, mostly sheds.
+- **The mountains need `mountains: true`.** Without the file in `builder/cities/`, the land past the edge is flat. Its box holds the south of the valley. No other place stands in it today, and maps that are there already don't change. A new map of Draper or Taylorsville would get them when it is built. The style needs `"clear": 30000`, or they fade into the haze.
+- **The heights come from the laser scan of 2013.** A scan of 2023 is shared as plain files, 9 GB for this map. Its server refused often on the day this was built, so run `npm run measure` again to get it. About 8,600 buildings, most of them in Daybreak, are newer than that and came out 2.5 m tall. They now have the usual height of measured buildings of the same size nearby, or their floors on the map, which is an estimate.
+- **The fountain plaza of the Jordan River temple is newer than the scan.** It is level with the entrance, with six steps down to the drive. `site/scripts/art/south-jordan-floors.mjs` lets people walk on it, and on the terrace of the Oquirrh Mountain temple. Run it after placing the models.

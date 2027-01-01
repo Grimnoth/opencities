@@ -1,0 +1,39 @@
+{
+ "id": "w172268267",
+ "name": "Dhammasala",
+ "by": "dickinsonre",
+ "facts": {},
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/172268267",
+  "https://commons.wikimedia.org/wiki/File:Throne_Hall_Royal_Palace_Cambodia_0546.jpg"
+ ],
+ "notes": "The outline is from OpenStreetMap. The height, the kind of roof and the colors are typical of the palace and estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     11.5618243,
+     104.9315286
+    ],
+    [
+     11.5617324,
+     104.9315844
+    ],
+    [
+     11.5618472,
+     104.9317818
+    ],
+    [
+     11.5619391,
+     104.9317261
+    ]
+   ],
+   "top": 8,
+   "wall": "#efe9da",
+   "windows": "separate",
+   "roof": "gable",
+   "roofHeight": 3.6,
+   "roofColor": "#c08a45"
+  }
+ ]
+}

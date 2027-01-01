@@ -1,0 +1,148 @@
+{
+  "id": "ir/tabriz",
+  "name": "Tabriz",
+  "region": "East Azerbaijan Province",
+  "country": "Iran",
+  "names": {
+    "zh": {
+      "name": "大不里士",
+      "region": "东阿塞拜疆省"
+    },
+    "es": {
+      "name": "Tabriz",
+      "region": "Azerbaiyán Oriental"
+    },
+    "fr": {
+      "name": "Tabriz",
+      "region": "Azerbaïdjan oriental"
+    },
+    "ja": {
+      "name": "タブリーズ",
+      "region": "東アーザルバーイジャーン"
+    },
+    "de": {
+      "name": "Tabriz",
+      "region": "Ost-Aserbaidschan"
+    },
+    "pt": {
+      "name": "Tabriz",
+      "region": "Azerbaijão Oriental"
+    },
+    "it": {
+      "name": "Tabriz",
+      "region": "Azerbaigian Orientale"
+    },
+    "ko": {
+      "name": "타브리즈",
+      "region": "동아제르바이잔주"
+    },
+    "hi": {
+      "name": "तबरीज़",
+      "region": "पूर्व अज़रबैजान प्रांत"
+    },
+    "pl": {
+      "name": "Tebriz",
+      "region": "Azerbejdżan Wschodni"
+    },
+    "ru": {
+      "name": "Тебриз",
+      "region": "Восточный Азербайджан"
+    },
+    "he": {
+      "name": "תבריז",
+      "region": "מזרח אזרבייג'ן"
+    },
+    "fi": {
+      "name": "Tabriz",
+      "region": "Āzārbāyjān-e Sharqī"
+    },
+    "ar": {
+      "name": "تبريز",
+      "region": "أذربيجان الشرقية"
+    },
+    "id": {
+      "name": "Tabriz",
+      "region": "Provinsi Azarbaijan Timur"
+    },
+    "tr": {
+      "name": "Tebriz",
+      "region": "Doğu Azerbaycan Eyaleti"
+    },
+    "vi": {
+      "name": "Tabriz",
+      "region": "Đông Azerbaijan (tỉnh)"
+    },
+    "th": {
+      "name": "แทบรีซ",
+      "region": "จังหวัดอาเซอร์ไบจานตะวันออก"
+    }
+  },
+  "kind": "city",
+  "center": [
+    38.076,
+    46.296
+  ],
+  "reach": 3500,
+  "population": 1558693,
+  "populationSource": "https://www.openstreetmap.org/relation/6564175",
+  "qualifies": "Tabriz has about 1,558,693 people.",
+  "osm": "relation/6564175",
+  "wikidata": "Q80053",
+  "style": "tabriz",
+  "maintainers": [
+    "amardan"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 2082,
+    "drawn": 2082,
+    "recorded": 56,
+    "floors": 189,
+    "guessed": 1837,
+    "sections": 226,
+    "bridges": 349,
+    "trees": 31317,
+    "mappedTrees": 155
+  },
+  "relief": 374,
+  "built": "2026-12-29",
+  "added": "2026-12-29",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "view": {
+    "at": [
+      38.073629,
+      46.295514
+    ],
+    "facing": 25,
+    "distance": 700,
+    "rise": 0.28
+  },
+  "walk": {
+    "at": [
+      38.07398,
+      46.29612
+    ],
+    "facing": 230
+  },
+  "landmarks": [
+    {"id":"w493140193","name":"Tabriz Municipality Palace","wikidata":"Q6564652","names":{"zh":"大不里市市府","it":"Torre Sa'at","ru":"Часовая башня Тебриза","ar":"برج ساعات","id":"Menara Sa'at","tr":"Tebriz Belediye Sarayı"}},
+    {"id":"w384145857","name":"Arg of Tabriz","wikidata":"Q1968966","names":{"zh":"大不里士拱門","fr":"Arg e Tabriz","de":"Arg-e-Täbris","pt":"Arco de Tabriz","it":"Cittadella di Tabriz","he":"מצודת תבריז","ar":"قلعة تبريز","tr":"Tebriz Kalesi"}},
+    {"id":"w495122358","name":"Blue Mosque","wikidata":"Q1519733","names":{"zh":"藍色清真寺","es":"Mezquita Azul de Tabriz","fr":"Mosquée bleue de Tabriz","ja":"タブリーズの青のモスク","de":"Kabud-Moschee","pt":"Mesquita Azul","it":"Moschea Blu","ru":"Голубая мечеть","he":"המסגד הכחול","ar":"مسجد كبود","id":"Masjid Biru, Tabriz","tr":"Gökmescid"}},
+    {"id":"w244213002","name":"Jameh Mosque of Tabriz","wikidata":"Q4819526","names":{"zh":"星期五清真寺","es":"Gran Mezquita","fr":"Grande mosquée de Tabriz","ja":"ジャメー・モスク","it":"Moschea del venerdì","he":"מסגד ג'אמע של תבריז","ar":"جامع تبريز","tr":"Cuma Mescidi"}},
+    {"id":"w497400371","name":"Constitution Museum","wikidata":"Q4810130","names":{"ru":"Дом Конституции","ar":"منزل مشروطة","id":"Gedung Konstitusi Tabriz","tr":"Tebriz Meşrutiyet Binası"}}
+  ],
+  "private": ["n6173447087", "n8423540928"]
+}

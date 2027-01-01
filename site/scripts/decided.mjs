@@ -8,7 +8,7 @@ import { pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
 import { claudeCardOf, clean, newestCard, trustedOf } from "../src/lib/decisions.ts";
 import { MARK, ask, clearWords, mayClear, mergersOf, placesAt, pullUrl, ranOn, readPull, still } from "./auto-merge.mjs";
-import { UNSURE } from "./clearing.mjs";
+import { UNSURE, forPlaces, heldBy, keepersOf } from "./clearing.mjs";
 import { REPO, handedOver, mainRemote, must, run } from "./pull-request.mjs";
 import { changes, sinceRead } from "./train.mjs";
 
@@ -106,9 +106,10 @@ export async function look({ number, sha, card: decided }, { read, me, main, pag
   const real = await train(asks);
   if (marked && real.why) return leave(real.why);
   if (!marked && !real.why) return as("done", real.cleared ? "it is cleared already, and the next train takes it" : "it needs no clearing: the next train takes it by itself");
-  if (!mayClear(people, me, pr.author?.login, changed.map((c) => c.path), await placesAt(main, cwd))) return leave(`${me} can't clear it: see "Who can merge" in docs/reviewing.md`);
-  const others = pr.assignees.nodes.map((a) => a.login);
-  if (others.length && !others.some((o) => same(o, me))) return leave(`it is assigned to ${others.join(" and ")}. Ask them first`);
+  const paths = changed.map((c) => c.path), places = await placesAt(main, cwd);
+  if (!mayClear(people, me, pr.author?.login, paths, places)) return leave(`${me} can't clear it: see "Who can merge" in docs/reviewing.md`);
+  const held = heldBy(pr.assignees.nodes.map((a) => a.login), me, forPlaces(paths, places), keepersOf(pr.comments.nodes));
+  if (held.length) return leave(`it is assigned to ${held.join(" and ")}. Ask them first`);
   // The card can have changed after the board was read, and the copied text doesn't hold what the card says has to happen first.
   const comments = pr.comments.nodes, card = newestCard(comments, trustedOf(page), number);
   // A card by Claude is nobody's word, so a Go on it isn't a Go on a maintainer's card. GitHub says whose it is, not the file.
@@ -127,7 +128,7 @@ export async function look({ number, sha, card: decided }, { read, me, main, pag
   // Dated when the board was read: whatever anybody said after that stops it, as it does after a real clearing.
   const mark = { context: MARK, state: "SUCCESS", createdAt: new Date(read).toISOString(), creator: { __typename: "User", login: me }, targetUrl: pullUrl(number), description: clearWords(number, me, main.slice(0, 12)) };
   const { why } = await train(asIf(asks, mark, known));
-  if (why) return leave(`${why.replace("after it was cleared", "after the board was read")}${/label hold$/.test(why) ? ". If your Go means that it may go now, take the label off yourself, then run this again" : ""}`);
+  if (why) return leave(`${why.replace("after it was cleared", "after the board was read")}${/label hold$/.test(why) ? ". If your Go means that it may go now, take the label off yourself, then choose Go again in the queue" : ""}`);
   if (unsure && !whys.length) return leave(`Claude isn't sure. Say why it may go in, in a comment of your own that starts with "Clearing ${sha}: ", then run this again`);
   const failed = await ran(number, sha);
   if (failed) return leave(failed);

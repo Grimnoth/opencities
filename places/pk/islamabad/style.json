@@ -8,5 +8,6 @@
   "wild": "#4d6d3c",
   "rock": "#8f8a7d",
   "glass": 0.4,
-  "clear": 30000
+  "clear": 30000,
+  "front": { "bay": 3.85, "inset": 0.215, "sill": 0.31, "frame": 0.13, "brick": 1.65 }
 }

@@ -1,0 +1,10 @@
+{"source":"OpenStreetMap contributors","license":"ODbL","read":"2026-12-31","timeZone":"America/Punta_Arenas","raised":{},"buried":[],"shops":[
+{"id":"n10558387664","name":"Checkin office for Frances Campsite","kind":"bed","at":[-51.02594,-73.02736],"hours":"Mo-Su 08:00-21:30"},
+{"id":"n13377182701","name":"Hostería Pehoé","kind":"restaurant","at":[-51.09391,-72.98603]},
+{"id":"n1754416960","name":"El Chileno","kind":"convenience","at":[-50.95721,-72.91072]},
+{"id":"n5154393223","name":"Big Foot Adventure","kind":"travel_agency","at":[-51.00713,-73.18012]},
+{"id":"n5227184721","name":"Bigfoot adventures","kind":"travel_agency","at":[-51.00658,-73.18057]},
+{"id":"n6107331185","name":"Francés Restaurant","kind":"restaurant","at":[-51.02722,-73.02558]},
+{"id":"w129928191","name":"Lago Pehoé Camping","kind":"restaurant","at":[-51.10701,-72.98735]},
+{"id":"w537212283","name":"Cafetería Pudeto","kind":"cafe","at":[-51.06142,-72.9898]}
+]}

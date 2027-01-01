@@ -1,0 +1,166 @@
+{
+ "id": "w456006702",
+ "name": "Building in Geisenfeld",
+ "by": "Soachkatzl",
+ "shapeSources": [
+  "https://download1.bayernwolke.de/a/lod2/citygml/692_5396.gml"
+ ],
+ "notes": "Walls, eaves and roofs follow the state's 3D model (LoD2). No open photo shows it from the street, so windows are estimated. The roof color is from the public aerial photo, the wall color is estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     48.689932,
+     11.6150053
+    ],
+    [
+     48.6899253,
+     11.6150736
+    ],
+    [
+     48.6899221,
+     11.615073
+    ],
+    [
+     48.6899277,
+     11.6150043
+    ]
+   ],
+   "top": 3.88,
+   "roofColor": "#7e7563",
+   "wall": "#efe9d6",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     48.689975,
+     11.615015
+    ],
+    [
+     48.6900144,
+     11.6150238
+    ],
+    [
+     48.6899994,
+     11.6151974
+    ],
+    [
+     48.6899579,
+     11.6151873
+    ]
+   ],
+   "top": 5.93,
+   "roofColor": "#7e7563",
+   "roof": "slope",
+   "roofHeight": 1.98,
+   "slopeToward": 9,
+   "wall": "#efe9d6",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     48.689932,
+     11.6150053
+    ],
+    [
+     48.689975,
+     11.615015
+    ],
+    [
+     48.6899579,
+     11.6151873
+    ],
+    [
+     48.6899151,
+     11.615177
+    ]
+   ],
+   "top": 5.93,
+   "roofColor": "#7e7563",
+   "roof": "slope",
+   "roofHeight": 2.05,
+   "slopeToward": 189,
+   "wall": "#efe9d6",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     48.6899132,
+     11.6151983
+    ],
+    [
+     48.68997,
+     11.6152107
+    ],
+    [
+     48.6899712,
+     11.6151904
+    ],
+    [
+     48.6899151,
+     11.615177
+    ]
+   ],
+   "top": 2.24,
+   "roofColor": "#7e7563",
+   "roof": "slope",
+   "roofHeight": 0.39,
+   "slopeToward": 98,
+   "wall": "#efe9d6",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     48.6899602,
+     11.6151016
+    ],
+    [
+     48.6899602,
+     11.6151125
+    ],
+    [
+     48.6899656,
+     11.6151125
+    ],
+    [
+     48.6899656,
+     11.6151016
+    ]
+   ],
+   "base": 4.99,
+   "top": 6.83,
+   "wall": "#9a5f45",
+   "roofColor": "#9a5f45",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     48.6899596,
+     11.6151006
+    ],
+    [
+     48.6899596,
+     11.6151135
+    ],
+    [
+     48.6899663,
+     11.6151135
+    ],
+    [
+     48.6899663,
+     11.6151006
+    ]
+   ],
+   "base": 6.83,
+   "top": 6.93,
+   "wall": "#4a4440",
+   "roofColor": "#4a4440",
+   "windows": "none"
+  }
+ ]
+}

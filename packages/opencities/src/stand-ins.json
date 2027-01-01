@@ -8,7 +8,7 @@
   "arbutus": ["Arctostaphylos"],
   "gleditsia": ["Azadirachta", "Carya", "Cassia", "Cedrela", "Cladrastis", "Juglans", "Koelreuteria", "Leucaena", "Maackia", "Melia", "Moringa", "Parkinsonia", "Phellodendron", "Pistacia", "Pterocarya", "Rhus", "Schinopsis", "Senna", "Sorbus aucuparia", "Tamarindus", "Toona"],
   "delonix": ["Alstonia", "Caesalpinia", "Dalbergia", "Faidherbia", "Falcataria", "Libidibia", "Paraserianthes", "Peltophorum", "Pterocarpus", "Schizolobium", "Senegalia", "Terminalia", "Vachellia"],
-  "tipuana": ["Handroanthus", "Lonchocarpus", "Tabebuia"],
+  "tipuana": ["Lonchocarpus", "Tabebuia"],
   "platanus": ["Bombax", "Ceiba", "Chorisia"],
   "tilia": ["Alnus", "Castanea", "Cercidiphyllum", "Davidia", "Halesia", "Styrax"],
   "salix-babylonica": ["Salix alba Chrysocoma", "Salix alba Tristis", "Salix alba Vitellina Pendula", "Salix chrysocoma", "Salix sepulcralis"],

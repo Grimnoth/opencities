@@ -1,0 +1,217 @@
+{
+  "id": "kz/semey",
+  "name": "Semey",
+  "region": "Abay Region",
+  "country": "Kazakhstan",
+  "names": {
+    "zh": {
+      "name": "塞梅伊",
+      "region": "阿拜州"
+    },
+    "es": {
+      "name": "Semey"
+    },
+    "fr": {
+      "name": "Semeï",
+      "region": "Oblys d'Abay"
+    },
+    "ja": {
+      "name": "セメイ"
+    },
+    "de": {
+      "name": "Semei",
+      "region": "Gebiet Abai"
+    },
+    "pt": {
+      "name": "Semei"
+    },
+    "it": {
+      "name": "Semej"
+    },
+    "ko": {
+      "name": "세메이"
+    },
+    "hi": {
+      "name": "सेमेई"
+    },
+    "pl": {
+      "name": "Semej"
+    },
+    "ru": {
+      "name": "Семей",
+      "region": "Абайская область"
+    },
+    "he": {
+      "name": "סמיי"
+    },
+    "fi": {
+      "name": "Semey"
+    },
+    "ar": {
+      "name": "سيماي",
+      "region": "مقاطعة أباي"
+    },
+    "id": {
+      "name": "Semey"
+    },
+    "tr": {
+      "name": "Semey",
+      "region": "Abay Eyaleti"
+    }
+  },
+  "kind": "city",
+  "center": [
+    50.409,
+    80.245
+  ],
+  "reach": 5500,
+  "population": 310456,
+  "populationSource": "https://www.openstreetmap.org/relation/17351528",
+  "qualifies": "Semey has about 310,456 people.",
+  "osm": "relation/17351528",
+  "wikidata": "Q61944",
+  "within": null,
+  "alone": {
+    "source": "https://www.openstreetmap.org/relation/17351528",
+    "checked": "2026-12-31"
+  },
+  "style": "semey",
+  "maintainers": [
+    "dickinsonre"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 36904,
+    "drawn": 26000,
+    "recorded": 5,
+    "floors": 2296,
+    "guessed": 23699,
+    "sections": 27,
+    "bridges": 43,
+    "trees": 36930,
+    "mappedTrees": 11,
+    "joined": 10904,
+    "blocks": 9955
+  },
+  "relief": 47,
+  "built": "2026-12-31",
+  "added": "2026-12-31",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "w44080309",
+      "name": "Semey Bridge",
+      "shape": [
+        {
+          "ends": [
+            [
+              50.406736,
+              80.222724
+            ],
+            [
+              50.413052,
+              80.226378
+            ]
+          ],
+          "width": 35,
+          "low": 22,
+          "high": 32
+        },
+        {
+          "ends": [
+            [
+              50.406702,
+              80.222704
+            ],
+            [
+              50.40677,
+              80.222744
+            ]
+          ],
+          "width": 36,
+          "low": 0,
+          "high": 91
+        },
+        {
+          "ends": [
+            [
+              50.413086,
+              80.226398
+            ],
+            [
+              50.413018,
+              80.226358
+            ]
+          ],
+          "width": 36,
+          "low": 0,
+          "high": 91
+        }
+      ]
+    },
+    {
+      "id": "w46760119",
+      "name": "Resurrection Cathedral",
+      "wikidata": "Q759599",
+      "names": {
+        "de": "Auferstehungs-Kathedrale",
+        "ru": "Воскресенский собор"
+      }
+    },
+    {
+      "id": "w44123037",
+      "name": "Abai Museum",
+      "wikidata": "Q304797",
+      "names": {
+        "de": "Abai-Qunanbajuly-Literaturmuseum",
+        "ru": "Литературно-мемориальный музей Абая"
+      }
+    },
+    {
+      "id": "w426769920",
+      "name": "Akhmet Riza Mosque",
+      "wikidata": "Q12531105",
+      "names": {
+        "ru": "Медресе Ахмета-Ризы"
+      }
+    },
+    {
+      "id": "w44081532",
+      "name": "Abai Theater"
+    }
+  ],
+  "view": {
+    "at": [
+      50.4099,
+      80.2245
+    ],
+    "facing": 330,
+    "distance": 1200,
+    "rise": 0.2
+  },
+  "walk": {
+    "at": [
+      50.4066,
+      80.2262
+    ],
+    "facing": 330,
+    "rise": 0.05
+  },
+  "private": [
+    "n4478296290",
+    "n4677775991"
+  ]
+}

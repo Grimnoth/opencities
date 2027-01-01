@@ -1,0 +1,147 @@
+{
+ "id": "w452764124",
+ "name": "Building in Geisenfeldwinden",
+ "by": "Soachkatzl",
+ "shapeSources": [
+  "https://download1.bayernwolke.de/a/lod2/citygml/690_5394.gml"
+ ],
+ "notes": "Walls, eaves and roofs follow the state's 3D model (LoD2). No open photo shows it from the street, so windows are estimated. The roof color is from the public aerial photo, the wall color is estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     48.6836554,
+     11.599628
+    ],
+    [
+     48.6836583,
+     11.5997974
+    ],
+    [
+     48.6837041,
+     11.5997963
+    ],
+    [
+     48.6837012,
+     11.5996263
+    ]
+   ],
+   "top": 8.09,
+   "roofColor": "#797050",
+   "roof": "slope",
+   "roofHeight": 3.89,
+   "slopeToward": 359,
+   "wall": "#d9d3c6",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     48.6836001,
+     11.5997225
+    ],
+    [
+     48.6836005,
+     11.5997489
+    ],
+    [
+     48.6836331,
+     11.5997486
+    ],
+    [
+     48.6836489,
+     11.5997208
+    ]
+   ],
+   "top": 7.39,
+   "roofColor": "#797050",
+   "roof": "slope",
+   "roofHeight": 1.42,
+   "slopeToward": 89,
+   "wall": "#d9d3c6",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     48.6836159,
+     11.5996948
+    ],
+    [
+     48.6836159,
+     11.5996958
+    ],
+    [
+     48.6835997,
+     11.5996965
+    ],
+    [
+     48.6836001,
+     11.5997225
+    ],
+    [
+     48.6836489,
+     11.5997208
+    ],
+    [
+     48.6836322,
+     11.5996942
+    ]
+   ],
+   "top": 7.39,
+   "roofColor": "#797050",
+   "roof": "slope",
+   "roofHeight": 1.42,
+   "slopeToward": 269,
+   "wall": "#d9d3c6",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     48.6836148,
+     11.5996295
+    ],
+    [
+     48.6836159,
+     11.5996948
+    ],
+    [
+     48.6836322,
+     11.5996942
+    ],
+    [
+     48.6836489,
+     11.5997208
+    ],
+    [
+     48.6836331,
+     11.5997486
+    ],
+    [
+     48.683609,
+     11.5997494
+    ],
+    [
+     48.6836098,
+     11.5997995
+    ],
+    [
+     48.6836583,
+     11.5997974
+    ],
+    [
+     48.6836554,
+     11.599628
+    ]
+   ],
+   "top": 8.09,
+   "roofColor": "#797050",
+   "roof": "slope",
+   "roofHeight": 4.21,
+   "slopeToward": 179,
+   "wall": "#d9d3c6",
+   "windows": "separate"
+  }
+ ]
+}

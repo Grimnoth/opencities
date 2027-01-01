@@ -1,0 +1,90 @@
+{
+  "id": "np/narayan",
+  "name": "Narayan",
+  "region": "Karnali Province",
+  "country": "Nepal",
+  "names": {
+    "ne": {
+      "name": "नारायण",
+      "region": "कर्णाली प्रदेश"
+    }
+  },
+  "kind": "city",
+  "center": [
+    28.8483,
+    81.7162
+  ],
+  "reach": 6000,
+  "population": 26111,
+  "populationSource": "https://www.citypopulation.de/en/nepal/mun/admin/dailekh/6009__narayan/",
+  "qualifies": "Narayan has about 26,111 people.",
+  "osm": "relation/5884302",
+  "style": "city",
+  "maintainers": [
+    "meravi"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 11330,
+    "drawn": 11330,
+    "recorded": 0,
+    "floors": 0,
+    "guessed": 11330,
+    "sections": 3,
+    "bridges": 0,
+    "trees": 45199,
+    "mappedTrees": 28
+  },
+  "relief": 857,
+  "built": "2026-12-31",
+  "added": "2026-12-31",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "private": [
+    "w767310611",
+    "w1532178543"
+  ],
+  "view": {
+    "at": [
+      28.8483,
+      81.7162
+    ],
+    "facing": 35,
+    "distance": 600,
+    "rise": 0.35
+  },
+  "landmarks": [
+    {
+      "id": "w767890374",
+      "name": "Dailekh District Hospital"
+    },
+    {
+      "id": "w1532189719",
+      "name": "Dailekh Forest office"
+    },
+    {
+      "id": "w1532184896",
+      "name": "district malpot office"
+    },
+    {
+      "id": "w1532189098",
+      "name": "district post office"
+    },
+    {
+      "id": "w766015366",
+      "name": "Distric Court, Office Dailekh"
+    }
+  ]
+}

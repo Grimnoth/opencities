@@ -3,7 +3,99 @@
   "name": "Urbannet Sapporo Link Tower",
   "by": "gdilla",
   "facts": {
-    "height": { "value": 111, "source": "https://www.city.sapporo.jp/toshi/saikaihatsu/redevelopment/jirei/link_tower.html", "checked": "2026-12-28" }
+    "height": {
+      "value": 111,
+      "source": "https://www.city.sapporo.jp/s361/213760.html",
+      "checked": "2026-12-29"
+    }
   },
-  "notes": "The city says about 111 m. The tower is newer than the aerial survey and stands as a plain block."
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/1156840602",
+    "https://www.city.sapporo.jp/s361/213760.html"
+  ],
+  "notes": "The city says about 111 m and 26 floors above the ground. The outline is OpenStreetMap's. The size of the tower is estimated from the city's floor area of about 60,900 square meters, and where it stands, the height of the lower parts and the colors are estimated too.",
+  "sections": [
+    {
+      "outline": [
+        [
+          43.0618944,
+          141.3493455
+        ],
+        [
+          43.061863,
+          141.3491152
+        ],
+        [
+          43.0622723,
+          141.3490017
+        ],
+        [
+          43.0624019,
+          141.3489658
+        ],
+        [
+          43.0623574,
+          141.3494784
+        ],
+        [
+          43.0623217,
+          141.3492409
+        ],
+        [
+          43.0623022,
+          141.3492457
+        ]
+      ],
+      "top": 9,
+      "wall": "#a89a86",
+      "windows": "auto"
+    },
+    {
+      "outline": [
+        [
+          43.0623425,
+          141.3485277
+        ],
+        [
+          43.0623574,
+          141.3494784
+        ],
+        [
+          43.0628105,
+          141.3493595
+        ],
+        [
+          43.0626833,
+          141.3484373
+        ]
+      ],
+      "top": 18,
+      "wall": "#b9b4aa",
+      "windows": "glass"
+    },
+    {
+      "outline": [
+        [
+          43.0623857,
+          141.3485926
+        ],
+        [
+          43.0624095,
+          141.3493883
+        ],
+        [
+          43.0627648,
+          141.3492951
+        ],
+        [
+          43.0626655,
+          141.3485185
+        ]
+      ],
+      "base": 18,
+      "top": 111,
+      "wall": "#c3c7ca",
+      "windows": "bands"
+    }
+  ]
 }

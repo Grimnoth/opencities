@@ -1,0 +1,202 @@
+{
+  "id": "us/temple-terrace",
+  "name": "Temple Terrace",
+  "region": "Florida",
+  "country": "United States",
+  "names": {
+    "zh": {
+      "name": "Temple Terrace",
+      "region": "佛罗里达州"
+    },
+    "es": {
+      "name": "Temple Terrace",
+      "region": "Florida"
+    },
+    "fr": {
+      "name": "Temple Terrace",
+      "region": "Floride"
+    },
+    "ja": {
+      "name": "Temple Terrace",
+      "region": "フロリダ州"
+    },
+    "de": {
+      "name": "Temple Terrace",
+      "region": "Florida"
+    },
+    "pt": {
+      "name": "Temple Terrace",
+      "region": "Flórida"
+    },
+    "it": {
+      "name": "Temple Terrace",
+      "region": "Florida"
+    },
+    "ko": {
+      "name": "Temple Terrace",
+      "region": "플로리다"
+    },
+    "hi": {
+      "name": "Temple Terrace",
+      "region": "फ़्लोरिडा"
+    },
+    "pl": {
+      "name": "Temple Terrace",
+      "region": "Floryda"
+    },
+    "ru": {
+      "name": "Temple Terrace",
+      "region": "Флорида"
+    },
+    "he": {
+      "name": "Temple Terrace",
+      "region": "פלורידה"
+    },
+    "fi": {
+      "name": "Temple Terrace",
+      "region": "Florida"
+    },
+    "ar": {
+      "name": "Temple Terrace",
+      "region": "فلوريدا"
+    },
+    "id": {
+      "name": "Temple Terrace",
+      "region": "Florida"
+    },
+    "tr": {
+      "name": "Temple Terrace",
+      "region": "Florida"
+    },
+    "vi": {
+      "name": "Temple Terrace",
+      "region": "Florida"
+    },
+    "ne": {
+      "name": "Temple Terrace",
+      "region": "फ्लोरिडा"
+    },
+    "th": {
+      "name": "Temple Terrace",
+      "region": "รัฐฟลอริดา"
+    }
+  },
+  "kind": "city",
+  "center": [
+    28.04,
+    -82.398
+  ],
+  "reach": 3500,
+  "population": 22415,
+  "populationSource": "https://www.openstreetmap.org/relation/117707",
+  "qualifies": "Temple Terrace has about 22,415 people.",
+  "osm": "relation/117707",
+  "wikidata": "Q2152032",
+  "within": null,
+  "alone": {
+    "source": "https://www.openstreetmap.org/relation/117707",
+    "checked": "2027-01-01"
+  },
+  "style": "florida",
+  "maintainers": [
+    "dickinsonre"
+  ],
+  "photos": [
+    700,
+    1610,
+    3675
+  ],
+  "counts": {
+    "mapped": 18830,
+    "drawn": 18830,
+    "recorded": 18119,
+    "floors": 24,
+    "guessed": 687,
+    "sections": 268,
+    "bridges": 15,
+    "trees": 44959,
+    "mappedTrees": 588,
+    "canopy": 57206,
+    "measured": 14978,
+    "notMeasured": 3847
+  },
+  "relief": 18,
+  "built": "2027-01-01",
+  "added": "2026-12-31",
+  "view": {
+    "at": [
+      28.035,
+      -82.4205
+    ],
+    "facing": 290,
+    "distance": 480,
+    "rise": 0.25
+  },
+  "walk": {
+    "at": [
+      28.0334,
+      -82.3905
+    ],
+    "facing": 290,
+    "rise": 0.05
+  },
+  "landmarks": [
+    {
+      "id": "w524038840",
+      "name": "Iron Gwazi"
+    },
+    {
+      "id": "w421715357",
+      "name": "Falcon's Fury",
+      "wikidata": "Q16992989",
+      "names": {
+        "es": "Falcon's Fury",
+        "fr": "Falcon's Fury",
+        "de": "Falcon’s Fury"
+      }
+    },
+    {
+      "id": "w145246720",
+      "name": "USF Library"
+    },
+    {
+      "id": "w43097398",
+      "name": "USF Contemporary Art Museum"
+    },
+    {
+      "id": "w523939871",
+      "name": "Temple Terrace Public Library"
+    }
+  ],
+  "private": [
+    "w524290689"
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "USDA NAIP through USGS",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+      "used": "Aerial photos, and where trees stand in parks"
+    },
+    {
+      "name": "US Geological Survey 3DEP",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "used": "Building heights, ground heights and trees from the 2011 laser scan"
+    }
+  ],
+  "measured": "2027-01-01",
+  "heights": "Measured by the 2011 laser scan where possible, otherwise from OpenStreetMap or estimated"
+}

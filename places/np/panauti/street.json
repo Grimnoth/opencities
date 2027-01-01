@@ -1,0 +1,3832 @@
+{
+  "source": "OpenStreetMap contributors",
+  "license": "ODbL",
+  "read": "2027-01-01",
+  "timeZone": "Asia/Kathmandu",
+  "raised": {
+    "w341738308": 3.4,
+    "w341738310": 3.4,
+    "w341738311": 3.4,
+    "w341762584": 3.4,
+    "w341762586": 3.4
+  },
+  "buried": [
+    "w341883610",
+    "w911588106",
+    "w911588115",
+    "w911588116",
+    "w911588134",
+    "w911588149",
+    "w911588150",
+    "w912515565",
+    "w916604307"
+  ],
+  "shops": [
+    {
+      "id": "n10111321418",
+      "name": "किराना पसल",
+      "kind": "convenience",
+      "at": [
+        27.59186,
+        85.51614
+      ]
+    },
+    {
+      "id": "n10220038288",
+      "name": "Aayushma Khaja Ghar",
+      "kind": "cafe",
+      "at": [
+        27.62868,
+        85.53055
+      ],
+      "address": "Budol"
+    },
+    {
+      "id": "n10220038290",
+      "name": "Prakriti Hotel",
+      "kind": "cafe",
+      "at": [
+        27.62921,
+        85.53364
+      ],
+      "address": "Budol"
+    },
+    {
+      "id": "n10220038291",
+      "name": "Subharambha Khaja Ghar",
+      "kind": "cafe",
+      "at": [
+        27.6255,
+        85.54098
+      ],
+      "address": "28 kilo"
+    },
+    {
+      "id": "n10220038299",
+      "name": "Musa Halal Food Restaurant",
+      "kind": "cafe",
+      "at": [
+        27.62422,
+        85.52342
+      ],
+      "address": "Dhaneshwor"
+    },
+    {
+      "id": "n10220038316",
+      "name": "The Airport Sekuwa Corner",
+      "kind": "cafe",
+      "at": [
+        27.62778,
+        85.53253
+      ],
+      "address": "Budol,Banepa",
+      "hours": "Mo-Su 10:00-21:00"
+    },
+    {
+      "id": "n10220062522",
+      "name": "Hexa Restaurant",
+      "kind": "cafe",
+      "at": [
+        27.62825,
+        85.53108
+      ],
+      "address": "Budol",
+      "hours": "Mo-Su 08:00-20:00"
+    },
+    {
+      "id": "n10220062525",
+      "name": "Newari Chulo",
+      "kind": "cafe",
+      "at": [
+        27.62783,
+        85.53326
+      ],
+      "address": "Budol",
+      "hours": "Mo-Su 08:00-19:00"
+    },
+    {
+      "id": "n10220062526",
+      "name": "Dapchali Bhojanalaya And Khaja Ghar",
+      "kind": "cafe",
+      "at": [
+        27.62776,
+        85.53342
+      ],
+      "address": "Budol",
+      "hours": "Mo-Su 07:00-22:00"
+    },
+    {
+      "id": "n10220062527",
+      "name": "Maila Khaja Ghar",
+      "kind": "cafe",
+      "at": [
+        27.62808,
+        85.5323
+      ],
+      "address": "Budol",
+      "hours": "Mo-Su 07:00-20:00"
+    },
+    {
+      "id": "n10220062528",
+      "name": "Staff Bhojnalaya",
+      "kind": "cafe",
+      "at": [
+        27.62799,
+        85.5325
+      ],
+      "address": "Budol,banepa",
+      "hours": "Mo-Su 07:00-20:00"
+    },
+    {
+      "id": "n10220062529",
+      "name": "Budol Khaja Ghar",
+      "kind": "cafe",
+      "at": [
+        27.62808,
+        85.53216
+      ],
+      "address": "Budol,banepa",
+      "hours": "Mo-Su 07:00-20:00"
+    },
+    {
+      "id": "n10220062530",
+      "name": "Kafle Sweet",
+      "kind": "cafe",
+      "at": [
+        27.62464,
+        85.54111
+      ],
+      "address": "28 kilo",
+      "hours": "Mo-Su 07:00-20:00"
+    },
+    {
+      "id": "n10220062531",
+      "name": "Chandeshowri Rampure Bhojanalaya",
+      "kind": "cafe",
+      "at": [
+        27.62776,
+        85.53395
+      ],
+      "address": "Budol",
+      "hours": "Mo-Su 07:00-19:00"
+    },
+    {
+      "id": "n10230034903",
+      "name": "Mediserve Health Care",
+      "kind": "pharmacy",
+      "at": [
+        27.62743,
+        85.52097
+      ],
+      "address": "Godamchok"
+    },
+    {
+      "id": "n10230034904",
+      "name": "Xeno Banepa Pharmacy",
+      "kind": "pharmacy",
+      "at": [
+        27.62917,
+        85.52714
+      ],
+      "address": "Tarkaribazar"
+    },
+    {
+      "id": "n10230034908",
+      "name": "Niko Medical Hall",
+      "kind": "pharmacy",
+      "at": [
+        27.62788,
+        85.52272
+      ],
+      "address": "Godam Chowk"
+    },
+    {
+      "id": "n10230034920",
+      "name": "Door'S Care Pharmacy",
+      "kind": "pharmacy",
+      "at": [
+        27.62757,
+        85.52353
+      ],
+      "address": "Godamchok",
+      "hours": "Mo-Su 10:00-17:01"
+    },
+    {
+      "id": "n10230035003",
+      "name": "Shree Bandebi Mahila Krisi Sahakari Sanstha",
+      "kind": "bank",
+      "at": [
+        27.61588,
+        85.4931
+      ],
+      "address": "Bashdol"
+    },
+    {
+      "id": "n10230035050",
+      "name": "Aadarsha Saving And Credit Co-Ooerative Ltd.",
+      "kind": "bank",
+      "at": [
+        27.62954,
+        85.52188
+      ]
+    },
+    {
+      "id": "n10230035051",
+      "name": "Machapuchre Multipurpose Co-Coperative Sanstha Ltd.",
+      "kind": "bank",
+      "at": [
+        27.6272,
+        85.52285
+      ],
+      "address": "Dhaneshwor Road"
+    },
+    {
+      "id": "n10230035054",
+      "name": "Shree Dapcha Janmukhi Bachat Tatha Rin Sahakari Sanstha Limited",
+      "kind": "bank",
+      "at": [
+        27.62939,
+        85.52373
+      ]
+    },
+    {
+      "id": "n10230035055",
+      "name": "Lalima Bachat Tatha Rin Sahakari Sanstha Ltd.",
+      "kind": "bank",
+      "at": [
+        27.62968,
+        85.5243
+      ]
+    },
+    {
+      "id": "n10230035061",
+      "name": "Gramin Bikash Laghubitta Bitiya Sanstha Ltd.",
+      "kind": "bank",
+      "at": [
+        27.62912,
+        85.52748
+      ]
+    },
+    {
+      "id": "n10230035063",
+      "name": "Ideal Bachat Tatha Rin Sahakari Sanstha Ltd.",
+      "kind": "bank",
+      "at": [
+        27.62917,
+        85.52814
+      ]
+    },
+    {
+      "id": "n10230035064",
+      "name": "Aashapuri Bachat Tatha Rin Sahakari Sanstha Ltd.",
+      "kind": "bank",
+      "at": [
+        27.62932,
+        85.52697
+      ]
+    },
+    {
+      "id": "n10230035065",
+      "name": "Radhakrishna Bachat Tatha Rin Sahakari Sanstha Ltd.",
+      "kind": "bank",
+      "at": [
+        27.62959,
+        85.52574
+      ]
+    },
+    {
+      "id": "n10230035088",
+      "name": "Samridda Kavre Krishi Sahakari Sanstha Ltd",
+      "kind": "bank",
+      "at": [
+        27.62888,
+        85.53011
+      ]
+    },
+    {
+      "id": "n10230035123",
+      "name": "Adarsha Laghubitta Bittiya Sanstha Ltd.",
+      "kind": "bank",
+      "at": [
+        27.62783,
+        85.52237
+      ],
+      "address": "Godam Chowk"
+    },
+    {
+      "id": "n10230035129",
+      "name": "Upakar Bachat Tatha Sahakari Sanstha",
+      "kind": "bank",
+      "at": [
+        27.62935,
+        85.52853
+      ],
+      "address": "Tarkari bazzar"
+    },
+    {
+      "id": "n10230035130",
+      "name": "Mega Bank",
+      "kind": "bank",
+      "at": [
+        27.62948,
+        85.52376
+      ],
+      "address": "Chardobato",
+      "hours": "Su-Fr 09:00-17:00"
+    },
+    {
+      "id": "n10230035142",
+      "name": "Samudayak Bachat Tatha Rin Sahakari Sanstha Ltd",
+      "kind": "bank",
+      "at": [
+        27.61359,
+        85.49301
+      ],
+      "address": "Basdol",
+      "hours": "Su-Fr 10:00-17:00"
+    },
+    {
+      "id": "n10230035174",
+      "name": "Jyoti Bikash Bank",
+      "kind": "bank",
+      "at": [
+        27.62973,
+        85.52492
+      ],
+      "hours": "Su-Fr 10:00-17:00"
+    },
+    {
+      "id": "n10230035175",
+      "name": "Nepal Credit And Commerce Bank Ltd",
+      "kind": "bank",
+      "at": [
+        27.62964,
+        85.52506
+      ],
+      "hours": "Su-Fr 10:00-17:00"
+    },
+    {
+      "id": "n10235121939",
+      "name": "Samata Gharelu Laghubitta Bitiyya Sanstha",
+      "kind": "bank",
+      "at": [
+        27.6278,
+        85.52908
+      ],
+      "address": "Sangam tole",
+      "website": "https://www.samata.org.np/"
+    },
+    {
+      "id": "n10239809582",
+      "name": "Royal Suppliers",
+      "kind": "workshop materials",
+      "at": [
+        27.6278,
+        85.53327
+      ],
+      "address": "Budol",
+      "hours": "Mo-Su 10:00-18:00"
+    },
+    {
+      "id": "n10239809583",
+      "name": "Banepa Glass House",
+      "kind": "workshop",
+      "at": [
+        27.62791,
+        85.52901
+      ],
+      "address": "Sangamtole"
+    },
+    {
+      "id": "n10239809605",
+      "name": "Shree Setidevi Metal Workshop",
+      "kind": "workshop",
+      "at": [
+        27.62313,
+        85.52157
+      ],
+      "address": "Dhaneshwor"
+    },
+    {
+      "id": "n10239809606",
+      "name": "Shaan Engineering Works",
+      "kind": "workshop",
+      "at": [
+        27.62312,
+        85.52371
+      ],
+      "address": "Dhaneshwor"
+    },
+    {
+      "id": "n10239809607",
+      "name": "Chandika Tyre Reselling And Auto Workshop",
+      "kind": "workshop",
+      "at": [
+        27.62402,
+        85.52346
+      ],
+      "address": "Dhaneshwor"
+    },
+    {
+      "id": "n10239830722",
+      "name": "Motorcycle Workshop And Washing Center",
+      "kind": "workshop",
+      "at": [
+        27.62358,
+        85.52366
+      ],
+      "address": "Dhaneswor"
+    },
+    {
+      "id": "n10239830723",
+      "name": "Chandeshwori Auto Parts & Decor",
+      "kind": "workshop",
+      "at": [
+        27.62402,
+        85.52348
+      ],
+      "address": "Dhaneswor"
+    },
+    {
+      "id": "n10239830741",
+      "name": "Poter Brother'S And Son'S",
+      "kind": "workshop",
+      "at": [
+        27.62829,
+        85.53548
+      ],
+      "address": "Budol",
+      "hours": "Mo-Su 09:00-17:00"
+    },
+    {
+      "id": "n10239830742",
+      "name": "Budol Auto Wash",
+      "kind": "workshop",
+      "at": [
+        27.6281,
+        85.53342
+      ],
+      "address": "Budol",
+      "hours": "Mo-Su 09:00-18:00"
+    },
+    {
+      "id": "n10239830743",
+      "name": "Gulab Electric Workshop",
+      "kind": "workshop",
+      "at": [
+        27.62878,
+        85.53685
+      ],
+      "address": "Budol",
+      "hours": "Mo-Su 08:00-19:00"
+    },
+    {
+      "id": "n10239830744",
+      "name": "Jay Mata Di Auto Electician",
+      "kind": "workshop",
+      "at": [
+        27.62831,
+        85.53259
+      ],
+      "address": "Budol",
+      "hours": "Mo-Su 08:00-18:00"
+    },
+    {
+      "id": "n10239830745",
+      "name": "Mahesh Motorcycle Workshop",
+      "kind": "workshop",
+      "at": [
+        27.62808,
+        85.53214
+      ],
+      "address": "Budol",
+      "hours": "Mo-Su 07:00-18:00"
+    },
+    {
+      "id": "n10239830747",
+      "name": "Shrijan Motorcycle Workshop",
+      "kind": "workshop",
+      "at": [
+        27.62865,
+        85.53094
+      ],
+      "address": "Budol",
+      "hours": "Mo-Su 07:00-20:00"
+    },
+    {
+      "id": "n10239830748",
+      "name": "Ambika Shree Autocare",
+      "kind": "workshop",
+      "at": [
+        27.62857,
+        85.53141
+      ],
+      "address": "Budol",
+      "hours": "Mo-Su 07:00-20:00"
+    },
+    {
+      "id": "n10239830750",
+      "name": "Sheet Metal Workshop",
+      "kind": "workshop",
+      "at": [
+        27.62856,
+        85.5312
+      ],
+      "address": "Budol,Banepa",
+      "hours": "Mo-Su 06:00-20:00"
+    },
+    {
+      "id": "n10239830751",
+      "name": "Abash Ansari Motorcycle Workshop",
+      "kind": "workshop",
+      "at": [
+        27.62848,
+        85.5316
+      ]
+    },
+    {
+      "id": "n10239830752",
+      "name": "Ansari Workshop",
+      "kind": "workshop",
+      "at": [
+        27.62868,
+        85.53671
+      ],
+      "address": "Budol",
+      "hours": "Mo-Su 10:00-18:00"
+    },
+    {
+      "id": "n10239830753",
+      "name": "Nabin Motorcycle Workshop",
+      "kind": "workshop",
+      "at": [
+        27.62772,
+        85.53337
+      ],
+      "address": "Budol",
+      "hours": "Mo-Su 10:00-18:00"
+    },
+    {
+      "id": "n10239830757",
+      "name": "Bhagawati Workshop",
+      "kind": "workshop",
+      "at": [
+        27.62836,
+        85.53571
+      ],
+      "address": "Budol",
+      "hours": "Mo-Su 10:00-18:00"
+    },
+    {
+      "id": "n10239830758",
+      "name": "Babucha Worshop",
+      "kind": "workshop",
+      "at": [
+        27.6285,
+        85.53616
+      ],
+      "address": "Budol",
+      "hours": "Mo-Su 10:00-17:00"
+    },
+    {
+      "id": "n10239830759",
+      "name": "Aashish Seat Wood Center",
+      "kind": "wood shop",
+      "at": [
+        27.62831,
+        85.53562
+      ],
+      "address": "Budol",
+      "hours": "Mo-Su 10:00-18:00"
+    },
+    {
+      "id": "n10239830762",
+      "name": "Panas Auto Servicing And Washing Centre",
+      "kind": "vehicle washing centre",
+      "at": [
+        27.62476,
+        85.52333
+      ],
+      "address": "Dhaneshwor Marga"
+    },
+    {
+      "id": "n10239830765",
+      "name": "Ap Travel And Tours",
+      "kind": "travel_agency",
+      "at": [
+        27.62834,
+        85.53122
+      ],
+      "address": "Budol",
+      "hours": "Mo-Su 10:00-17:00"
+    },
+    {
+      "id": "n10239830766",
+      "name": "Bikash Trade And Suppliers",
+      "kind": "trade stores",
+      "at": [
+        27.62851,
+        85.53621
+      ],
+      "address": "Budol",
+      "hours": "Mo-Su 09:00-17:00"
+    },
+    {
+      "id": "n10239830767",
+      "name": "Tap",
+      "kind": "tap",
+      "at": [
+        27.62046,
+        85.52408
+      ],
+      "address": "Dhaneswor"
+    },
+    {
+      "id": "n10239830774",
+      "name": "Kripal Books And Stationery",
+      "kind": "stationery",
+      "at": [
+        27.62294,
+        85.52392
+      ],
+      "address": "Dhaneswor"
+    },
+    {
+      "id": "n10239830780",
+      "name": "Rabin Thakur Hair Cutting Salon",
+      "kind": "hairdresser",
+      "at": [
+        27.61306,
+        85.4932
+      ],
+      "address": "Bashdol"
+    },
+    {
+      "id": "n10239830784",
+      "name": "Krishna Hair Dresser Silon",
+      "kind": "salon",
+      "at": [
+        27.62307,
+        85.52392
+      ],
+      "address": "Dhaneswormarga"
+    },
+    {
+      "id": "n10239830790",
+      "name": "Om Hair Cutting Salon",
+      "kind": "salon",
+      "at": [
+        27.62849,
+        85.5317
+      ],
+      "address": "Budol",
+      "hours": "Mo-Su 09:00-17:00"
+    },
+    {
+      "id": "n10239830791",
+      "name": "Birendra Hair Cutting",
+      "kind": "salon",
+      "at": [
+        27.628,
+        85.53253
+      ],
+      "address": "Budol",
+      "hours": "Mo-Su 08:00-18:00"
+    },
+    {
+      "id": "n10239830794",
+      "name": "Riders Hub Restro",
+      "kind": "rider's hub",
+      "at": [
+        27.62266,
+        85.52401
+      ],
+      "address": "Dhaneshwor"
+    },
+    {
+      "id": "n10239830802",
+      "name": "Pranshansa Genuine Spares",
+      "kind": "paint",
+      "at": [
+        27.62874,
+        85.5369
+      ],
+      "address": "Budol"
+    },
+    {
+      "id": "n10239830805",
+      "name": "Rabin Sticker",
+      "kind": "mobile shop",
+      "at": [
+        27.62869,
+        85.53053
+      ]
+    },
+    {
+      "id": "n10239830810",
+      "name": "Shree Ram Mobile Tv Pasal",
+      "kind": "mobile_phone",
+      "at": [
+        27.6299,
+        85.52376
+      ],
+      "address": "Chardobato",
+      "hours": "Mo-Su 07:00-20:00"
+    },
+    {
+      "id": "n10239830813",
+      "name": "Samjhana Meat Shot",
+      "kind": "butcher",
+      "at": [
+        27.60807,
+        85.49516
+      ],
+      "address": "Basdol"
+    },
+    {
+      "id": "n10239830816",
+      "name": "Dipesh Meat Shop",
+      "kind": "butcher",
+      "at": [
+        27.62321,
+        85.52384
+      ],
+      "address": "Dhaneshwor"
+    },
+    {
+      "id": "n10239830818",
+      "name": "Roshan Meat Shop",
+      "kind": "butcher",
+      "at": [
+        27.62961,
+        85.52026
+      ]
+    },
+    {
+      "id": "n10239830819",
+      "name": "Dhaneswor Meat Shop",
+      "kind": "butcher",
+      "at": [
+        27.62228,
+        85.52398
+      ],
+      "address": "Dhaneswor"
+    },
+    {
+      "id": "n10239830848",
+      "name": "Shrijansheel Khadhya",
+      "kind": "hardware",
+      "at": [
+        27.61316,
+        85.49315
+      ],
+      "address": "Bashdol"
+    },
+    {
+      "id": "n10239830849",
+      "name": "Prashansha Genuine Motor Parts",
+      "kind": "hardware",
+      "at": [
+        27.62792,
+        85.52897
+      ],
+      "address": "Sangamtole"
+    },
+    {
+      "id": "n10239830850",
+      "name": "Kalinchowk Machinery Pri. Ltd",
+      "kind": "hardware",
+      "at": [
+        27.62839,
+        85.53075
+      ]
+    },
+    {
+      "id": "n10239830855",
+      "name": "Ganga Hardware",
+      "kind": "hardware",
+      "at": [
+        27.62319,
+        85.52382
+      ],
+      "address": "Dhaneshwor"
+    },
+    {
+      "id": "n10239830860",
+      "name": "Ganga Hardware",
+      "kind": "hardware",
+      "at": [
+        27.62292,
+        85.52353
+      ],
+      "address": "Dhaneshwor"
+    },
+    {
+      "id": "n10239830861",
+      "name": "Tender Hardware Pvt. Ltd.",
+      "kind": "hardware",
+      "at": [
+        27.62366,
+        85.52368
+      ],
+      "address": "Dhaneshwor"
+    },
+    {
+      "id": "n10239830867",
+      "name": "Panchakanya",
+      "kind": "hardware",
+      "at": [
+        27.62327,
+        85.52439
+      ],
+      "address": "Dhaneswormarga"
+    },
+    {
+      "id": "n10239830880",
+      "name": "R And B Hardware And Sanitary Stores",
+      "kind": "hardware",
+      "at": [
+        27.62809,
+        85.53339
+      ],
+      "address": "Budol",
+      "hours": "Mo-Su 08:00-20:00"
+    },
+    {
+      "id": "n10239830881",
+      "name": "Manakamana Hardware And Suppliers",
+      "kind": "hardware",
+      "at": [
+        27.62847,
+        85.53612
+      ],
+      "address": "Budol",
+      "hours": "Mo-Su 08:00-19:00"
+    },
+    {
+      "id": "n10239830882",
+      "name": "Shree Khanikhola Interprises",
+      "kind": "hardware",
+      "at": [
+        27.62839,
+        85.53213
+      ],
+      "address": "Budol",
+      "hours": "Mo-Su 08:00-18:00"
+    },
+    {
+      "id": "n10239830886",
+      "name": "Bikki Hardware House Pvt.Ltd",
+      "kind": "hardware",
+      "at": [
+        27.62846,
+        85.53026
+      ],
+      "address": "Budol",
+      "hours": "Mo-Su 07:00-20:00"
+    },
+    {
+      "id": "n10239830887",
+      "name": "Ganapati Sanitary And Suppliers",
+      "kind": "hardware",
+      "at": [
+        27.62808,
+        85.53496
+      ],
+      "address": "Budol",
+      "hours": "Mo-Su 07:00-20:00"
+    },
+    {
+      "id": "n10239830889",
+      "name": "Chandeshowri",
+      "kind": "hardware",
+      "at": [
+        27.62909,
+        85.53051
+      ],
+      "address": "Budol"
+    },
+    {
+      "id": "n10239830891",
+      "name": "Ranjeet Traders",
+      "kind": "hardware",
+      "at": [
+        27.62842,
+        85.53165
+      ],
+      "address": "Budol",
+      "hours": "Mo-Su 07:00-19:00"
+    },
+    {
+      "id": "n10239830892",
+      "name": "A. Aes Hardware Private Limited",
+      "kind": "hardware",
+      "at": [
+        27.62838,
+        85.53185
+      ],
+      "address": "Budol",
+      "hours": "Mo-Su 07:00-18:00"
+    },
+    {
+      "id": "n10239830895",
+      "name": "Sanskar Supplier",
+      "kind": "hardware",
+      "at": [
+        27.62866,
+        85.53095
+      ],
+      "address": "Budol",
+      "hours": "Mo-Su 07:00-18:00"
+    },
+    {
+      "id": "n10239830897",
+      "name": "Ranjit Traders",
+      "kind": "hardware",
+      "at": [
+        27.62825,
+        85.5317
+      ],
+      "address": "Budol",
+      "hours": "Mo-Su 10:00-18:00"
+    },
+    {
+      "id": "n10239830898",
+      "name": "Sanvi Store",
+      "kind": "convenience",
+      "at": [
+        27.62854,
+        85.53141
+      ],
+      "address": "Budol,Banepa",
+      "hours": "Mo-Su 07:00-21:00"
+    },
+    {
+      "id": "n10239830920",
+      "name": "Shree Laxmi Dairy Udhyog",
+      "kind": "dairy",
+      "at": [
+        27.61896,
+        85.49241
+      ],
+      "address": "Basdol"
+    },
+    {
+      "id": "n10239830922",
+      "name": "Roland Bakery",
+      "kind": "dairy",
+      "at": [
+        27.61766,
+        85.49279
+      ],
+      "address": "Bashdol"
+    },
+    {
+      "id": "n10239830926",
+      "name": "Shreebhyani Milk Dairy",
+      "kind": "dairy",
+      "at": [
+        27.62212,
+        85.52414
+      ],
+      "address": "Dhaneswormarga"
+    },
+    {
+      "id": "n10239830927",
+      "name": "Sankalpa Milk Curd Shop",
+      "kind": "dairy",
+      "at": [
+        27.61951,
+        85.52389
+      ],
+      "address": "Dhaneswor"
+    },
+    {
+      "id": "n10239830933",
+      "name": "Dhumbarahi Dairy Pvt Ltd",
+      "kind": "dairy",
+      "at": [
+        27.62233,
+        85.49202
+      ],
+      "address": "Basdol",
+      "hours": "Mo-Su 08:00-20:00"
+    },
+    {
+      "id": "n10239830937",
+      "name": "Shanta Ladies Tailor",
+      "kind": "cosmetics",
+      "at": [
+        27.61329,
+        85.49322
+      ],
+      "address": "Bashdol"
+    },
+    {
+      "id": "n10239830938",
+      "name": "U And D Beauty Parlor And Cosmetics",
+      "kind": "cosmetics",
+      "at": [
+        27.60917,
+        85.49504
+      ],
+      "address": "Bashdol"
+    },
+    {
+      "id": "n10239830942",
+      "name": "Deurali Basdol Kirana And Cosmetics",
+      "kind": "cosmetics",
+      "at": [
+        27.62234,
+        85.49204
+      ],
+      "address": "Basdol",
+      "hours": "Mo-Su 07:00-20:00"
+    },
+    {
+      "id": "n10239830943",
+      "name": "Abril Store",
+      "kind": "convenience",
+      "at": [
+        27.62824,
+        85.53535
+      ],
+      "address": "Budol"
+    },
+    {
+      "id": "n10239830944",
+      "name": "Newa Lahanai8",
+      "kind": "convenience",
+      "at": [
+        27.62857,
+        85.53135
+      ],
+      "address": "Budol"
+    },
+    {
+      "id": "n10239830945",
+      "name": "Budol Bhojanalaya",
+      "kind": "convenience",
+      "at": [
+        27.62847,
+        85.5318
+      ],
+      "address": "Budol"
+    },
+    {
+      "id": "n10239830946",
+      "name": "New Banepa Tyre Resoling Centre",
+      "kind": "convenience",
+      "at": [
+        27.62887,
+        85.53051
+      ],
+      "address": "Budol"
+    },
+    {
+      "id": "n10239830956",
+      "name": "Kirana Store",
+      "kind": "convenience",
+      "at": [
+        27.61319,
+        85.49313
+      ],
+      "address": "Bashdol"
+    },
+    {
+      "id": "n10239830957",
+      "name": "Ram Kirana Pasal",
+      "kind": "convenience",
+      "at": [
+        27.60949,
+        85.49492
+      ],
+      "address": "Bashdol"
+    },
+    {
+      "id": "n10239830958",
+      "name": "Jay Guru Ganesh Kirana Store",
+      "kind": "convenience",
+      "at": [
+        27.60835,
+        85.49507
+      ],
+      "address": "Basdol Ganesthan"
+    },
+    {
+      "id": "n10239830959",
+      "name": "Sushil Khadka Kirana Pasal",
+      "kind": "convenience",
+      "at": [
+        27.61749,
+        85.49276
+      ],
+      "address": "Bashdol"
+    },
+    {
+      "id": "n10239830960",
+      "name": "Sakti Satya Store",
+      "kind": "convenience",
+      "at": [
+        27.61321,
+        85.49347
+      ],
+      "address": "Bashdol"
+    },
+    {
+      "id": "n10239830961",
+      "name": "Aruna Khaja Ghar",
+      "kind": "convenience",
+      "at": [
+        27.61181,
+        85.4939
+      ],
+      "address": "Bashdol"
+    },
+    {
+      "id": "n10239830962",
+      "name": "Bashdol Kirana Pasal",
+      "kind": "convenience",
+      "at": [
+        27.60843,
+        85.49514
+      ],
+      "address": "Bashdol"
+    },
+    {
+      "id": "n10239830963",
+      "name": "S Kumar Shop",
+      "kind": "convenience",
+      "at": [
+        27.62224,
+        85.49196
+      ],
+      "address": "Deurali basdol"
+    },
+    {
+      "id": "n10239830964",
+      "name": "Balkumari Kirana Pasal",
+      "kind": "convenience",
+      "at": [
+        27.62199,
+        85.49199
+      ],
+      "address": "Deurali"
+    },
+    {
+      "id": "n10239830965",
+      "name": "Ganesh Than Kirana Pasal",
+      "kind": "convenience",
+      "at": [
+        27.60802,
+        85.49533
+      ],
+      "address": "Bashdol"
+    },
+    {
+      "id": "n10239830988",
+      "name": "Lotus Feed And Agro Suppliers",
+      "kind": "convenience",
+      "at": [
+        27.62831,
+        85.53098
+      ],
+      "address": "Budol, Banepa",
+      "hours": "Mo-Su 09:00-18:00"
+    },
+    {
+      "id": "n10239830989",
+      "name": "Kalpana Khadya Store",
+      "kind": "convenience",
+      "at": [
+        27.62865,
+        85.53055
+      ],
+      "address": "Budol,Banepa",
+      "hours": "Mo-Su 09:00-18:00"
+    },
+    {
+      "id": "n10239830990",
+      "name": "Budol Mini Mart",
+      "kind": "convenience",
+      "at": [
+        27.62838,
+        85.53207
+      ],
+      "address": "Budol",
+      "hours": "Mo-Su 08:00-21:00"
+    },
+    {
+      "id": "n10239830991",
+      "name": "Aariya Meat Shop",
+      "kind": "convenience",
+      "at": [
+        27.62857,
+        85.53135
+      ],
+      "address": "Budol",
+      "hours": "Mo-Su 08:00-20:00"
+    },
+    {
+      "id": "n10239830992",
+      "name": "False Ceiling And Carnes House",
+      "kind": "convenience",
+      "at": [
+        27.62852,
+        85.53157
+      ],
+      "address": "Budol",
+      "hours": "Mo-Su 08:00-19:00"
+    },
+    {
+      "id": "n10239830993",
+      "name": "Rojina Kirana Stores",
+      "kind": "convenience",
+      "at": [
+        27.62862,
+        85.53104
+      ],
+      "address": "Budol"
+    },
+    {
+      "id": "n10239830998",
+      "name": "Poultry Mart Private Limited",
+      "kind": "convenience",
+      "at": [
+        27.62842,
+        85.53134
+      ],
+      "address": "Budol",
+      "hours": "Mo-Su 08:00-18:00"
+    },
+    {
+      "id": "n10239831001",
+      "name": "Sk Kirana Store",
+      "kind": "convenience",
+      "at": [
+        27.61689,
+        85.4928
+      ],
+      "address": "Basdol",
+      "hours": "Mo-Su 07:00-20:00"
+    },
+    {
+      "id": "n10239831002",
+      "name": "Lochan Store",
+      "kind": "convenience",
+      "at": [
+        27.61283,
+        85.49342
+      ],
+      "address": "Bashdol",
+      "hours": "Mo-Su 07:00-20:00"
+    },
+    {
+      "id": "n10239831003",
+      "name": "Hari Khadka Kirana Store",
+      "kind": "convenience",
+      "at": [
+        27.61283,
+        85.49341
+      ],
+      "address": "Bashdol",
+      "hours": "Mo-Su 07:00-20:00"
+    },
+    {
+      "id": "n10239831004",
+      "name": "Humagain Kirana Stores",
+      "kind": "convenience",
+      "at": [
+        27.62971,
+        85.5312
+      ],
+      "address": "Budol"
+    },
+    {
+      "id": "n10239831006",
+      "name": "Motilal Bansidhar Kirana Pasal",
+      "kind": "convenience",
+      "at": [
+        27.62836,
+        85.5317
+      ],
+      "address": "Budol",
+      "hours": "Mo-Su 07:00-20:00"
+    },
+    {
+      "id": "n10239831007",
+      "name": "Jay Ganesh Auto",
+      "kind": "convenience",
+      "at": [
+        27.62852,
+        85.53141
+      ],
+      "address": "Budol",
+      "hours": "Mo-Su 07:00-18:00"
+    },
+    {
+      "id": "n10239831011",
+      "name": "Upakar",
+      "kind": "convenience",
+      "at": [
+        27.62309,
+        85.52392
+      ],
+      "address": "Dhaneswormarga",
+      "hours": "Mo-Su 07:00-20:00"
+    },
+    {
+      "id": "n10239831013",
+      "name": "Kunwar Kirana Pasal",
+      "kind": "convenience",
+      "at": [
+        27.60779,
+        85.49508
+      ],
+      "address": "Basdol",
+      "hours": "Mo-Su 06:00-18:00"
+    },
+    {
+      "id": "n10239831014",
+      "name": "Dadhagaun Kirana Tatha Stationery",
+      "kind": "convenience",
+      "at": [
+        27.62482,
+        85.54105
+      ],
+      "address": "Budol",
+      "hours": "Mo-Su 06:30-19:00"
+    },
+    {
+      "id": "n10239831015",
+      "name": "Khanal Stationery And Gift Shop",
+      "kind": "convenience",
+      "at": [
+        27.62885,
+        85.53286
+      ],
+      "address": "Budol",
+      "hours": "Mo-Su 06:00-20:00"
+    },
+    {
+      "id": "n10239831017",
+      "name": "Sala Bhena Suppliers",
+      "kind": "convenience",
+      "at": [
+        27.62808,
+        85.5319
+      ],
+      "address": "Budol,Banepa",
+      "hours": "Mo-Su 10:00-18:00"
+    },
+    {
+      "id": "n10239831018",
+      "name": "Bolt Lubricants",
+      "kind": "convenience",
+      "at": [
+        27.62846,
+        85.53217
+      ],
+      "address": "Budol",
+      "hours": "Mo-Su 10:00-18:00"
+    },
+    {
+      "id": "n10239831021",
+      "name": "Kumari Ladies Tailor",
+      "kind": "tailor",
+      "at": [
+        27.62532,
+        85.54085
+      ],
+      "address": "28 kilo"
+    },
+    {
+      "id": "n10239831025",
+      "name": "H&M Clothing Store",
+      "kind": "clothes",
+      "at": [
+        27.61287,
+        85.49352
+      ],
+      "address": "Bashdol"
+    },
+    {
+      "id": "n10239831026",
+      "name": "Ishwor Tailoring",
+      "kind": "tailor",
+      "at": [
+        27.61284,
+        85.49356
+      ],
+      "address": "Bashdol"
+    },
+    {
+      "id": "n10239831044",
+      "name": "North Face House",
+      "kind": "clothes",
+      "at": [
+        27.62818,
+        85.53114
+      ],
+      "address": "Budol,Banepa",
+      "hours": "Mo-Su 10:00-19:00"
+    },
+    {
+      "id": "n10239831050",
+      "name": "Khagar Agro Farm",
+      "kind": "agrarian",
+      "at": [
+        27.6295,
+        85.51976
+      ],
+      "address": "Buspark"
+    },
+    {
+      "id": "n10239831052",
+      "name": "Sarbabyapi Agricultural Service Pvt.Ltd Corporate Office",
+      "kind": "agrarian",
+      "at": [
+        27.628,
+        85.53499
+      ],
+      "address": "Budol",
+      "hours": "Mo-Su 10:00-18:00"
+    },
+    {
+      "id": "n10239831054",
+      "name": "Shrestha Meat Shop",
+      "kind": "butcher",
+      "at": [
+        27.62322,
+        85.52168
+      ],
+      "address": "Dhaneswormarga"
+    },
+    {
+      "id": "n10538798209",
+      "name": "PANTI COMMUNITY KAULA CHEN",
+      "kind": "restaurant",
+      "at": [
+        27.58459,
+        85.5146
+      ],
+      "cuisine": "breakfast;cake;chicken;chinese;coffee_shop;curry;diner",
+      "address": "MALPI ROAD",
+      "hours": "Mo-Su 09:00-22:00"
+    },
+    {
+      "id": "n10884181706",
+      "name": "Pawan sweets",
+      "kind": "confectionery",
+      "at": [
+        27.62191,
+        85.53859
+      ],
+      "hours": "Mo-Su 07:00-21:00"
+    },
+    {
+      "id": "n10889516205",
+      "name": "Fire n Wood Pizza",
+      "kind": "restaurant",
+      "at": [
+        27.62035,
+        85.55341
+      ]
+    },
+    {
+      "id": "n10943772558",
+      "name": "Anisha bhansa ghar",
+      "kind": "restaurant",
+      "at": [
+        27.61748,
+        85.53829
+      ],
+      "hours": "Mo-Su 09:00-21:00"
+    },
+    {
+      "id": "n11178659438",
+      "name": "Canteen",
+      "kind": "cafe",
+      "at": [
+        27.61993,
+        85.54141
+      ]
+    },
+    {
+      "id": "n11285173476",
+      "name": "R.K Pharmacy",
+      "kind": "pharmacy",
+      "at": [
+        27.61736,
+        85.54839
+      ],
+      "checked": "2023-10-24"
+    },
+    {
+      "id": "n11285173477",
+      "name": "Achutan Pharmacy",
+      "kind": "pharmacy",
+      "at": [
+        27.6172,
+        85.54852
+      ],
+      "checked": "2023-10-24"
+    },
+    {
+      "id": "n11369083478",
+      "name": "Munu Bhojanalaya",
+      "kind": "restaurant",
+      "at": [
+        27.62071,
+        85.53827
+      ]
+    },
+    {
+      "id": "n11369083479",
+      "name": "Matka Fast food and restaurant",
+      "kind": "restaurant",
+      "at": [
+        27.62122,
+        85.53845
+      ],
+      "cuisine": "pizza;burger"
+    },
+    {
+      "id": "n11382067618",
+      "name": "Janata Khaja Ghar",
+      "kind": "restaurant",
+      "at": [
+        27.62129,
+        85.53822
+      ],
+      "cuisine": "chicken;asian"
+    },
+    {
+      "id": "n11382067619",
+      "name": "RT bhojanalaya",
+      "kind": "restaurant",
+      "at": [
+        27.62155,
+        85.53814
+      ]
+    },
+    {
+      "id": "n11382067620",
+      "name": "Opening Soon",
+      "kind": "restaurant",
+      "at": [
+        27.62059,
+        85.53843
+      ]
+    },
+    {
+      "id": "n11382067621",
+      "name": "Thul dai ko khaja Ghar",
+      "kind": "restaurant",
+      "at": [
+        27.62178,
+        85.53808
+      ]
+    },
+    {
+      "id": "n11394298465",
+      "name": "Everfresh bakery",
+      "kind": "bakery",
+      "at": [
+        27.62757,
+        85.52501
+      ]
+    },
+    {
+      "id": "n11394298466",
+      "name": "Subhakamana Movie hall",
+      "kind": "cinema",
+      "at": [
+        27.62878,
+        85.52337
+      ]
+    },
+    {
+      "id": "n11420520540",
+      "name": "Tridev Bhojanalaya",
+      "kind": "restaurant",
+      "at": [
+        27.62146,
+        85.53818
+      ],
+      "hours": "Mo-Su,PH 07:00-22:00"
+    },
+    {
+      "id": "n11420520541",
+      "name": "Mainali khaja Ghar",
+      "kind": "restaurant",
+      "at": [
+        27.62196,
+        85.53869
+      ]
+    },
+    {
+      "id": "n11420520542",
+      "name": "Sitoshna khaja Ghar",
+      "kind": "restaurant",
+      "at": [
+        27.62131,
+        85.53844
+      ]
+    },
+    {
+      "id": "n11429465763",
+      "name": "Moonlight Beauty Parlour",
+      "kind": "beauty",
+      "at": [
+        27.62151,
+        85.53988
+      ]
+    },
+    {
+      "id": "n11432679118",
+      "name": "metro cafe",
+      "kind": "restaurant",
+      "at": [
+        27.62111,
+        85.53831
+      ]
+    },
+    {
+      "id": "n11463044946",
+      "name": "Jhigu Suwal Kirana Stores",
+      "kind": "convenience",
+      "at": [
+        27.61573,
+        85.53781
+      ],
+      "hours": "Mo-Su 06:00-20:00"
+    },
+    {
+      "id": "n11463044948",
+      "name": "Aunty ko bhojanalaya",
+      "kind": "restaurant",
+      "at": [
+        27.61699,
+        85.53951
+      ]
+    },
+    {
+      "id": "n11466212759",
+      "name": "Woolen House",
+      "kind": "clothes",
+      "at": [
+        27.61504,
+        85.53442
+      ]
+    },
+    {
+      "id": "n11936775085",
+      "name": "JP Store",
+      "kind": "convenience",
+      "at": [
+        27.62878,
+        85.52361
+      ]
+    },
+    {
+      "id": "n11936783469",
+      "name": "Saroj Printing Press",
+      "kind": "copyshop",
+      "at": [
+        27.62924,
+        85.52375
+      ]
+    },
+    {
+      "id": "n11936783769",
+      "name": "Fashion Plus",
+      "kind": "clothes",
+      "at": [
+        27.62918,
+        85.52373
+      ]
+    },
+    {
+      "id": "n11936798720",
+      "name": "Jay Buddha Furniture",
+      "kind": "furniture",
+      "at": [
+        27.62627,
+        85.523
+      ]
+    },
+    {
+      "id": "n11936813173",
+      "name": "Lama Dai ko Bhojanalaya",
+      "kind": "fast_food",
+      "at": [
+        27.61901,
+        85.52685
+      ]
+    },
+    {
+      "id": "n11936818075",
+      "name": "Sunlight",
+      "kind": "greengrocer",
+      "at": [
+        27.61382,
+        85.53042
+      ]
+    },
+    {
+      "id": "n11936818784",
+      "name": "Shreekhandapur dairy and coffee shop",
+      "kind": "dairy",
+      "at": [
+        27.61376,
+        85.53035
+      ]
+    },
+    {
+      "id": "n11936825069",
+      "name": "Staff Vojanalaya",
+      "kind": "fast_food",
+      "at": [
+        27.61836,
+        85.52722
+      ]
+    },
+    {
+      "id": "n11936834053",
+      "name": "Gita devi ozone mart",
+      "kind": "pharmacy",
+      "at": [
+        27.58317,
+        85.51658
+      ]
+    },
+    {
+      "id": "n11936843506",
+      "name": "Dinesh Kirana Pasal",
+      "kind": "convenience",
+      "at": [
+        27.58434,
+        85.51383
+      ]
+    },
+    {
+      "id": "n11946870352",
+      "name": "Shree Gaurishankar Band Baja",
+      "kind": "music",
+      "at": [
+        27.62668,
+        85.52298
+      ]
+    },
+    {
+      "id": "n11946892221",
+      "name": "G and G Furniture Industry",
+      "kind": "furniture",
+      "at": [
+        27.62765,
+        85.52278
+      ]
+    },
+    {
+      "id": "n11946911075",
+      "name": "Bishwonath Kirana Store",
+      "kind": "convenience",
+      "at": [
+        27.62718,
+        85.52297
+      ]
+    },
+    {
+      "id": "n11946911262",
+      "name": "Pravin Furniture Udhyog",
+      "kind": "furniture",
+      "at": [
+        27.62759,
+        85.52296
+      ]
+    },
+    {
+      "id": "n11946919778",
+      "name": "Chiya Time",
+      "kind": "cafe",
+      "at": [
+        27.62723,
+        85.52297
+      ]
+    },
+    {
+      "id": "n11946923961",
+      "name": "S B Aamis Furniture Showroom",
+      "kind": "furniture",
+      "at": [
+        27.62751,
+        85.52295
+      ]
+    },
+    {
+      "id": "n11946927885",
+      "name": "Health and Hygiene International Pvt. Ltd.",
+      "kind": "pharmacy",
+      "at": [
+        27.62579,
+        85.52291
+      ]
+    },
+    {
+      "id": "n11946929178",
+      "name": "M.D. Meat Shop",
+      "kind": "butcher",
+      "at": [
+        27.62762,
+        85.52278
+      ]
+    },
+    {
+      "id": "n11946932649",
+      "name": "D R Sofa House",
+      "kind": "furniture",
+      "at": [
+        27.62628,
+        85.52277
+      ]
+    },
+    {
+      "id": "n11946962363",
+      "name": "Thapa electricals",
+      "kind": "electronics",
+      "at": [
+        27.62736,
+        85.5228
+      ]
+    },
+    {
+      "id": "n11946980890",
+      "name": "S S meat Shop",
+      "kind": "butcher",
+      "at": [
+        27.62744,
+        85.52295
+      ]
+    },
+    {
+      "id": "n11946990187",
+      "name": "Sanjal Enterprises",
+      "kind": "electronics",
+      "at": [
+        27.62738,
+        85.52296
+      ]
+    },
+    {
+      "id": "n11946991244",
+      "name": "Dhaneshwor Mahadev Bhujiya Store",
+      "kind": "convenience",
+      "at": [
+        27.62616,
+        85.52281
+      ]
+    },
+    {
+      "id": "n11947000254",
+      "name": "Dhaneshwor Mahadev Store",
+      "kind": "convenience",
+      "at": [
+        27.62731,
+        85.52279
+      ]
+    },
+    {
+      "id": "n11947009235",
+      "name": "Lamam Khaja Ghar",
+      "kind": "fast_food",
+      "at": [
+        27.62619,
+        85.5228
+      ]
+    },
+    {
+      "id": "n11947015184",
+      "name": "PG Auto Mobiles",
+      "kind": "car_repair",
+      "at": [
+        27.62631,
+        85.523
+      ]
+    },
+    {
+      "id": "n11947040752",
+      "name": "Fancy Beauty Parlour",
+      "kind": "beauty",
+      "at": [
+        27.62709,
+        85.52297
+      ]
+    },
+    {
+      "id": "n11947040855",
+      "name": "Marsi Seat Hood and Sofa Repair",
+      "kind": "furniture",
+      "at": [
+        27.62605,
+        85.52301
+      ]
+    },
+    {
+      "id": "n11947044931",
+      "name": "Niru Store",
+      "kind": "convenience",
+      "at": [
+        27.62591,
+        85.52307
+      ]
+    },
+    {
+      "id": "n11947051809",
+      "name": "Gurung Khaja Ghar",
+      "kind": "fast_food",
+      "at": [
+        27.62575,
+        85.52311
+      ]
+    },
+    {
+      "id": "n11947051812",
+      "name": "Mahesh Auto Workshop",
+      "kind": "car_repair",
+      "at": [
+        27.62443,
+        85.52327
+      ]
+    },
+    {
+      "id": "n11947051813",
+      "name": "M.S. readymade Suppliers",
+      "kind": "clothes",
+      "at": [
+        27.62791,
+        85.52278
+      ]
+    },
+    {
+      "id": "n11947060429",
+      "name": "Sushil Khaja Ghar",
+      "kind": "fast_food",
+      "at": [
+        27.62599,
+        85.52303
+      ]
+    },
+    {
+      "id": "n11947062480",
+      "name": "Bhuwan Motorcycle Workshop",
+      "kind": "car_repair",
+      "at": [
+        27.62565,
+        85.52294
+      ]
+    },
+    {
+      "id": "n11947068232",
+      "name": "Maa Chandeshwori Sweet Shop",
+      "kind": "confectionery",
+      "at": [
+        27.62535,
+        85.52306
+      ]
+    },
+    {
+      "id": "n11947084426",
+      "name": "Everest taj Hardware",
+      "kind": "hardware",
+      "at": [
+        27.62558,
+        85.52298
+      ]
+    },
+    {
+      "id": "n11947085473",
+      "name": "Ugreshwor Pharma",
+      "kind": "pharmacy",
+      "at": [
+        27.62587,
+        85.52288
+      ]
+    },
+    {
+      "id": "n11947086715",
+      "name": "Quality Printing Presss",
+      "kind": "copyshop",
+      "at": [
+        27.62793,
+        85.52278
+      ]
+    },
+    {
+      "id": "n11947087813",
+      "name": "unique Motorcycle Workshop",
+      "kind": "car_repair",
+      "at": [
+        27.62415,
+        85.52342
+      ]
+    },
+    {
+      "id": "n11947090374",
+      "name": "Saino trade Concern pvt. ltd.",
+      "kind": "trade",
+      "at": [
+        27.62474,
+        85.52348
+      ]
+    },
+    {
+      "id": "n11947096005",
+      "name": "pawan motorcycle workshop",
+      "kind": "car_repair",
+      "at": [
+        27.62541,
+        85.52322
+      ]
+    },
+    {
+      "id": "n11947096019",
+      "name": "Umesh Hair Dressing Center",
+      "kind": "hairdresser",
+      "at": [
+        27.62812,
+        85.52293
+      ]
+    },
+    {
+      "id": "n11947096050",
+      "name": "Hariharpur Furniture Industry",
+      "kind": "furniture",
+      "at": [
+        27.62848,
+        85.52268
+      ]
+    },
+    {
+      "id": "n11947096594",
+      "name": "Bhomi Cold Store",
+      "kind": "butcher",
+      "at": [
+        27.62551,
+        85.52297
+      ]
+    },
+    {
+      "id": "n11947101396",
+      "name": "Saino Khaja and Khana Char",
+      "kind": "fast_food",
+      "at": [
+        27.62467,
+        85.52351
+      ]
+    },
+    {
+      "id": "n11947101927",
+      "name": "Saya Book and Statrionery",
+      "kind": "stationery",
+      "at": [
+        27.62795,
+        85.52279
+      ]
+    },
+    {
+      "id": "n11947104640",
+      "name": "Diya enterprises",
+      "kind": "hardware",
+      "at": [
+        27.62801,
+        85.52279
+      ]
+    },
+    {
+      "id": "n11947112461",
+      "name": "Shree Pashupatinath Furniture Industry",
+      "kind": "furniture",
+      "at": [
+        27.62823,
+        85.52277
+      ]
+    },
+    {
+      "id": "n11947120122",
+      "name": "Hyangla Ladies Tailores",
+      "kind": "tailor",
+      "at": [
+        27.62832,
+        85.52287
+      ]
+    },
+    {
+      "id": "n11947121705",
+      "name": "Bagmati Furniture factory",
+      "kind": "furniture",
+      "at": [
+        27.6284,
+        85.52284
+      ]
+    },
+    {
+      "id": "n11947121808",
+      "name": "AJ Unique Seat Makers",
+      "kind": "tailor",
+      "at": [
+        27.62854,
+        85.52238
+      ]
+    },
+    {
+      "id": "n11947128381",
+      "name": "Kavre Sports and Music",
+      "kind": "sports",
+      "at": [
+        27.62845,
+        85.52278
+      ]
+    },
+    {
+      "id": "n11947133818",
+      "name": "Damphu Hotel and Dhido Ghar",
+      "kind": "fast_food",
+      "at": [
+        27.62836,
+        85.52285
+      ]
+    },
+    {
+      "id": "n11947134695",
+      "name": "grihalaxmi Furniture And Furnishing Showroom",
+      "kind": "furniture",
+      "at": [
+        27.62818,
+        85.52292
+      ]
+    },
+    {
+      "id": "n11947134696",
+      "name": "Timalsina Furniture and Furnishing Showroom",
+      "kind": "furniture",
+      "at": [
+        27.62826,
+        85.52291
+      ]
+    },
+    {
+      "id": "n11947134697",
+      "name": "Faiyaj meat shop",
+      "kind": "butcher",
+      "at": [
+        27.62834,
+        85.52273
+      ]
+    },
+    {
+      "id": "n11947138881",
+      "name": "Beauty Queen Makeup Studio",
+      "kind": "beauty",
+      "at": [
+        27.62847,
+        85.52273
+      ]
+    },
+    {
+      "id": "n11947138890",
+      "name": "Kunsang Choisang Hotel",
+      "kind": "fast_food",
+      "at": [
+        27.62854,
+        85.52259
+      ]
+    },
+    {
+      "id": "n11947141345",
+      "name": "Ma Chandeshwori Tatooes Center Sticker House",
+      "kind": "copyshop",
+      "at": [
+        27.62857,
+        85.52254
+      ]
+    },
+    {
+      "id": "n11947141369",
+      "name": "Gautam Suppliers and Cold Store",
+      "kind": "butcher",
+      "at": [
+        27.62845,
+        85.52282
+      ]
+    },
+    {
+      "id": "n11947251768",
+      "name": "Healthy Living Nepal Pvt. Ltd.",
+      "kind": "pharmacy",
+      "at": [
+        27.62896,
+        85.52216
+      ]
+    },
+    {
+      "id": "n11947257120",
+      "name": "Nirjala Cosmetic",
+      "kind": "cosmetics",
+      "at": [
+        27.62981,
+        85.52176
+      ]
+    },
+    {
+      "id": "n11947261152",
+      "name": "New Aliz Store",
+      "kind": "convenience",
+      "at": [
+        27.62979,
+        85.52175
+      ]
+    },
+    {
+      "id": "n11947267648",
+      "name": "Pragati Makeup Studio and Cosmetics",
+      "kind": "beauty",
+      "at": [
+        27.62911,
+        85.52174
+      ]
+    },
+    {
+      "id": "n11947273347",
+      "name": "Swatik Dairy and Convenience Store",
+      "kind": "convenience",
+      "at": [
+        27.6296,
+        85.52176
+      ]
+    },
+    {
+      "id": "n11947275427",
+      "name": "Om Furniture Suppliers",
+      "kind": "furniture",
+      "at": [
+        27.62883,
+        85.52229
+      ]
+    },
+    {
+      "id": "n11947283236",
+      "name": "Grishma Store",
+      "kind": "convenience",
+      "at": [
+        27.62902,
+        85.52208
+      ]
+    },
+    {
+      "id": "n11947284405",
+      "name": "Hamro furniture and sofa showroom",
+      "kind": "furniture",
+      "at": [
+        27.62897,
+        85.52213
+      ]
+    },
+    {
+      "id": "n11947288808",
+      "name": "Sarswoti Motorcycle Workshop",
+      "kind": "car_repair",
+      "at": [
+        27.62899,
+        85.52211
+      ]
+    },
+    {
+      "id": "n11947288809",
+      "name": "Karmacharya Khaja Ghar",
+      "kind": "fast_food",
+      "at": [
+        27.62941,
+        85.52162
+      ]
+    },
+    {
+      "id": "n11947291128",
+      "name": "Gautam furniture Showroom",
+      "kind": "furniture",
+      "at": [
+        27.62892,
+        85.522
+      ]
+    },
+    {
+      "id": "n11947291264",
+      "name": "Segi samyog suppliers",
+      "kind": "convenience",
+      "at": [
+        27.62942,
+        85.52147
+      ]
+    },
+    {
+      "id": "n11947297068",
+      "name": "Sunita Silai tailor",
+      "kind": "tailor",
+      "at": [
+        27.62898,
+        85.52192
+      ]
+    },
+    {
+      "id": "n11947297212",
+      "name": "Healthy Meat Mart",
+      "kind": "butcher",
+      "at": [
+        27.62904,
+        85.52206
+      ]
+    },
+    {
+      "id": "n11947301724",
+      "name": "Hello Nepal Computer",
+      "kind": "computer",
+      "at": [
+        27.62929,
+        85.52149
+      ]
+    },
+    {
+      "id": "n11947307515",
+      "name": "She Shop",
+      "kind": "clothes",
+      "at": [
+        27.62909,
+        85.52178
+      ]
+    },
+    {
+      "id": "n11947308637",
+      "name": "Sudip Hair Cutting and Manakamana Parlour Center",
+      "kind": "hairdresser",
+      "at": [
+        27.62951,
+        85.52155
+      ]
+    },
+    {
+      "id": "n11947308638",
+      "name": "surya Chandra Furniture Industry",
+      "kind": "furniture",
+      "at": [
+        27.62952,
+        85.52171
+      ]
+    },
+    {
+      "id": "n11947310014",
+      "name": "sanjay meat shop",
+      "kind": "butcher",
+      "at": [
+        27.62937,
+        85.5216
+      ]
+    },
+    {
+      "id": "n11947310312",
+      "name": "S.K. Hardware and Suppliers",
+      "kind": "hardware",
+      "at": [
+        27.62927,
+        85.52169
+      ]
+    },
+    {
+      "id": "n11947310490",
+      "name": "Banepa C.T. tailoring Center",
+      "kind": "tailor",
+      "at": [
+        27.6296,
+        85.52161
+      ]
+    },
+    {
+      "id": "n11947311347",
+      "name": "A.M. Store",
+      "kind": "convenience",
+      "at": [
+        27.62958,
+        85.5216
+      ]
+    },
+    {
+      "id": "n11947312376",
+      "name": "The Best to Best S House",
+      "kind": "fast_food",
+      "at": [
+        27.62918,
+        85.52186
+      ]
+    },
+    {
+      "id": "n11947313744",
+      "name": "Jambuling Lama Shop",
+      "kind": "gift",
+      "at": [
+        27.62963,
+        85.52179
+      ]
+    },
+    {
+      "id": "n11947316669",
+      "name": "Mata Manakamana dairy Industry Pvt. Ltd.",
+      "kind": "dairy",
+      "at": [
+        27.62929,
+        85.52151
+      ]
+    },
+    {
+      "id": "n11947317005",
+      "name": "B & B desktop Service",
+      "kind": "computer",
+      "at": [
+        27.62959,
+        85.5216
+      ]
+    },
+    {
+      "id": "n11947318105",
+      "name": "Aadarsha Flex Print",
+      "kind": "copyshop",
+      "at": [
+        27.62963,
+        85.52163
+      ]
+    },
+    {
+      "id": "n11947319119",
+      "name": "Welfare Electronic and Mobile Center",
+      "kind": "mobile_phone",
+      "at": [
+        27.62967,
+        85.52181
+      ]
+    },
+    {
+      "id": "n11947322492",
+      "name": "Banepa Mo Mo King",
+      "kind": "fast_food",
+      "at": [
+        27.62945,
+        85.52165
+      ]
+    },
+    {
+      "id": "n11947324895",
+      "name": "Sindhuli Kavre Hotel",
+      "kind": "fast_food",
+      "at": [
+        27.62978,
+        85.52174
+      ]
+    },
+    {
+      "id": "n11947336581",
+      "name": "Manandhar Khaja Ghar",
+      "kind": "fast_food",
+      "at": [
+        27.62969,
+        85.52168
+      ]
+    },
+    {
+      "id": "n11947988730",
+      "name": "Cafe Express",
+      "kind": "cafe",
+      "at": [
+        27.62989,
+        85.52183
+      ]
+    },
+    {
+      "id": "n11947997604",
+      "name": "Aarshu Beauty Parlur and Training Center",
+      "kind": "beauty",
+      "at": [
+        27.62983,
+        85.52179
+      ]
+    },
+    {
+      "id": "n11948015473",
+      "name": "New kailash Hardware",
+      "kind": "hardware",
+      "at": [
+        27.62988,
+        85.52198
+      ]
+    },
+    {
+      "id": "n11948015697",
+      "name": "Pragati Griha",
+      "kind": "books",
+      "at": [
+        27.62985,
+        85.5218
+      ]
+    },
+    {
+      "id": "n11953016991",
+      "name": "Siddhartha Bank",
+      "kind": "bank",
+      "at": [
+        27.62989,
+        85.52373
+      ]
+    },
+    {
+      "id": "n11953024255",
+      "name": "Harisiddhi Cosmtic Shop",
+      "kind": "cosmetics",
+      "at": [
+        27.62156,
+        85.55343
+      ]
+    },
+    {
+      "id": "n11953102142",
+      "name": "Samdhiko Thakali Restaurant",
+      "kind": "restaurant",
+      "at": [
+        27.62101,
+        85.55355
+      ]
+    },
+    {
+      "id": "n11953134506",
+      "name": "Mahadevi Wine Shop",
+      "kind": "wine",
+      "at": [
+        27.62148,
+        85.55348
+      ]
+    },
+    {
+      "id": "n11953225194",
+      "name": "Buddha Bhojanalaya",
+      "kind": "fast_food",
+      "at": [
+        27.61954,
+        85.55329
+      ]
+    },
+    {
+      "id": "n11953234788",
+      "name": "Prabhu Bank",
+      "kind": "bank",
+      "at": [
+        27.62027,
+        85.55341
+      ]
+    },
+    {
+      "id": "n11953236415",
+      "name": "The Burger House & Crunchy Fried Chicken",
+      "kind": "restaurant",
+      "at": [
+        27.62086,
+        85.55352
+      ]
+    },
+    {
+      "id": "n11953254289",
+      "name": "Yummy De' Restro",
+      "kind": "restaurant",
+      "at": [
+        27.62009,
+        85.55336
+      ]
+    },
+    {
+      "id": "n11953262410",
+      "name": "Triple Crown Restaurant and coffee bar",
+      "kind": "restaurant",
+      "at": [
+        27.62048,
+        85.55345
+      ]
+    },
+    {
+      "id": "n12785411501",
+      "name": "Devi HD",
+      "kind": "restaurant",
+      "at": [
+        27.62114,
+        85.53862
+      ]
+    },
+    {
+      "id": "n12844141790",
+      "name": "Niru bakery",
+      "kind": "bakery",
+      "at": [
+        27.62118,
+        85.5384
+      ]
+    },
+    {
+      "id": "n13572781101",
+      "name": "Tamang Cold Store",
+      "kind": "grocery",
+      "at": [
+        27.59253,
+        85.51694
+      ]
+    },
+    {
+      "id": "n13572781301",
+      "name": "Namobuddha Station Cafe",
+      "kind": "cafe",
+      "at": [
+        27.57498,
+        85.54768
+      ]
+    },
+    {
+      "id": "n13728145101",
+      "name": "Chitranya Hardware",
+      "kind": "hardware",
+      "at": [
+        27.59135,
+        85.51669
+      ]
+    },
+    {
+      "id": "n1399487321",
+      "name": "Teahouse",
+      "kind": "cafe",
+      "at": [
+        27.57353,
+        85.56089
+      ],
+      "cuisine": "teahouse"
+    },
+    {
+      "id": "n1399501739",
+      "name": "Teahouse",
+      "kind": "cafe",
+      "at": [
+        27.5747,
+        85.54841
+      ],
+      "cuisine": "teahouse"
+    },
+    {
+      "id": "n1417956634",
+      "name": "Saraswoti Temple",
+      "kind": "stationery",
+      "at": [
+        27.5861,
+        85.51328
+      ]
+    },
+    {
+      "id": "n1418080904",
+      "name": "Sorhakhutte Stupa View Restaurant",
+      "kind": "cafe",
+      "at": [
+        27.58468,
+        85.51503
+      ],
+      "cuisine": "newari"
+    },
+    {
+      "id": "n14246322701",
+      "name": "Colorful Beauty Parlour",
+      "kind": "beauty",
+      "at": [
+        27.59299,
+        85.51705
+      ]
+    },
+    {
+      "id": "n14246322702",
+      "name": "Masu Pasal",
+      "kind": "butcher",
+      "at": [
+        27.59297,
+        85.51701
+      ]
+    },
+    {
+      "id": "n14246322801",
+      "name": "Madani Dairy",
+      "kind": "dairy",
+      "at": [
+        27.59295,
+        85.51706
+      ]
+    },
+    {
+      "id": "n14292592601",
+      "name": "Madiralaya",
+      "kind": "alcohol",
+      "at": [
+        27.59296,
+        85.51729
+      ],
+      "address": "Thado Bato"
+    },
+    {
+      "id": "n14497771970",
+      "name": "Thelawalaa",
+      "kind": "restaurant",
+      "at": [
+        27.62924,
+        85.52146
+      ],
+      "cuisine": "nepali",
+      "address": "Thunla Marga",
+      "website": "https://www.thelawalaa.com/",
+      "hours": "Mo-Su 07:00-19:00"
+    },
+    {
+      "id": "n1819665900",
+      "name": "KU Cafe",
+      "kind": "cafe",
+      "at": [
+        27.61844,
+        85.53834
+      ],
+      "hours": "Su-Fr 09:00-16:00"
+    },
+    {
+      "id": "n1833834650",
+      "name": "Nic Asia Bank",
+      "kind": "bank",
+      "at": [
+        27.62972,
+        85.52191
+      ]
+    },
+    {
+      "id": "n1833834671",
+      "name": "Country Development Bank",
+      "kind": "bank",
+      "at": [
+        27.62973,
+        85.52638
+      ]
+    },
+    {
+      "id": "n1833834932",
+      "name": "Newa Kitchen",
+      "kind": "restaurant",
+      "at": [
+        27.62873,
+        85.52361
+      ]
+    },
+    {
+      "id": "n1833834947",
+      "name": "Rastriya Banijiya Bank",
+      "kind": "bank",
+      "at": [
+        27.62935,
+        85.52357
+      ]
+    },
+    {
+      "id": "n1833834971",
+      "name": "Tarkari Bazar",
+      "kind": "supermarket",
+      "at": [
+        27.62913,
+        85.52667
+      ]
+    },
+    {
+      "id": "n1833834987",
+      "name": "Welcome",
+      "kind": "restaurant",
+      "at": [
+        27.62902,
+        85.52751
+      ]
+    },
+    {
+      "id": "n2001324157",
+      "name": "machhe pharmacy",
+      "kind": "pharmacy",
+      "at": [
+        27.58683,
+        85.51392
+      ]
+    },
+    {
+      "id": "n2153306140",
+      "name": "panauti tarkari tatha falful bazar",
+      "kind": "greengrocer",
+      "at": [
+        27.58613,
+        85.51375
+      ]
+    },
+    {
+      "id": "n2153306926",
+      "name": "Shantaraj Jewellary Shop",
+      "kind": "jewelry",
+      "at": [
+        27.5858,
+        85.51346
+      ]
+    },
+    {
+      "id": "n2609135712",
+      "name": "kokas resturant and guest house",
+      "kind": "restaurant",
+      "at": [
+        27.61857,
+        85.5502
+      ]
+    },
+    {
+      "id": "n2901774179",
+      "name": "Balthali Village Resort",
+      "kind": "restaurant",
+      "at": [
+        27.55146,
+        85.54334
+      ]
+    },
+    {
+      "id": "n3043772755",
+      "name": "Perfect Motorcycle Workshop",
+      "kind": "motorcycle_repair",
+      "at": [
+        27.62675,
+        85.52299
+      ]
+    },
+    {
+      "id": "n3043772839",
+      "name": "Acharya Stationery",
+      "kind": "stationery",
+      "at": [
+        27.6285,
+        85.52349
+      ],
+      "address": "Dhaneshwor Marga"
+    },
+    {
+      "id": "n3043772854",
+      "name": "Ezee Shop",
+      "kind": "department_store",
+      "at": [
+        27.62887,
+        85.52341
+      ],
+      "address": "Dhaneshwor Marga"
+    },
+    {
+      "id": "n3079591727",
+      "name": "Agriculture Development Bank",
+      "kind": "bank",
+      "at": [
+        27.62932,
+        85.52357
+      ]
+    },
+    {
+      "id": "n3079591729",
+      "name": "LAXMI STEEL AND SURYA CHANDRA FURNITURE UDHYOG",
+      "kind": "furniture",
+      "at": [
+        27.6294,
+        85.52161
+      ],
+      "address": "123 Prabesh M.",
+      "hours": "Su-Fr 07:00-19:00; Sa 07:00-12:00"
+    },
+    {
+      "id": "n3079591730",
+      "name": "Himalayan Bank",
+      "kind": "bank",
+      "at": [
+        27.62928,
+        85.52356
+      ]
+    },
+    {
+      "id": "n3079591732",
+      "name": "Manakamana Hardwares",
+      "kind": "hardware",
+      "at": [
+        27.62932,
+        85.52159
+      ]
+    },
+    {
+      "id": "n3079592533",
+      "name": "SHAAN FURNITURE",
+      "kind": "furniture",
+      "at": [
+        27.6292,
+        85.52356
+      ],
+      "address": "Dhaneshwor Marga"
+    },
+    {
+      "id": "n3156329577",
+      "name": "Hotel Ugrachandi And Restaurant",
+      "kind": "restaurant",
+      "at": [
+        27.62872,
+        85.52936
+      ]
+    },
+    {
+      "id": "n3156329578",
+      "name": "Black and White Hotel",
+      "kind": "restaurant",
+      "at": [
+        27.6286,
+        85.53145
+      ]
+    },
+    {
+      "id": "n3156329580",
+      "name": "Family Food Cafe",
+      "kind": "restaurant",
+      "at": [
+        27.62927,
+        85.5283
+      ]
+    },
+    {
+      "id": "n3156329582",
+      "name": "Patanjali Chikitsataya Sewa Kendra",
+      "kind": "pharmacy",
+      "at": [
+        27.6289,
+        85.52783
+      ]
+    },
+    {
+      "id": "n3156329583",
+      "name": "Salt Trading Corporation Limited",
+      "kind": "yes",
+      "at": [
+        27.6289,
+        85.52792
+      ]
+    },
+    {
+      "id": "n3156329585",
+      "name": "TNC Restaurant",
+      "kind": "restaurant",
+      "at": [
+        27.62893,
+        85.52779
+      ]
+    },
+    {
+      "id": "n3156329606",
+      "name": "Puspanjali Cosmetic",
+      "kind": "cosmetics",
+      "at": [
+        27.6292,
+        85.52671
+      ]
+    },
+    {
+      "id": "n3560543993",
+      "name": "Rastraiya Banijya Bank",
+      "kind": "bank",
+      "at": [
+        27.62249,
+        85.55201
+      ]
+    },
+    {
+      "id": "n4254543992",
+      "name": "Aasha n sons' gift and home shopping center",
+      "kind": "gift",
+      "at": [
+        27.58617,
+        85.51402
+      ],
+      "address": "Namobuddha Road",
+      "hours": "Su-Fr 10:00-22:00"
+    },
+    {
+      "id": "n4278519393",
+      "name": "Dhurba & sons' gold and silver shop",
+      "kind": "jewelry",
+      "at": [
+        27.58651,
+        85.51548
+      ],
+      "address": "Namobuddha Road",
+      "hours": "Su-Fr 10:00-22:00"
+    },
+    {
+      "id": "n4327779391",
+      "name": "Durga cafe",
+      "kind": "cafe",
+      "at": [
+        27.6219,
+        85.53858
+      ],
+      "hours": "PH,Mo-Su 06:30-20:30"
+    },
+    {
+      "id": "n4327821992",
+      "name": "Junction cafe",
+      "kind": "cafe",
+      "at": [
+        27.62174,
+        85.53821
+      ],
+      "address": "KU road"
+    },
+    {
+      "id": "n4333788693",
+      "name": "Mainali kirana stores",
+      "kind": "convenience",
+      "at": [
+        27.62271,
+        85.5378
+      ],
+      "hours": "PH,Mo-Su 07:00-22:00"
+    },
+    {
+      "id": "n4343916494",
+      "name": "Downtown Cafe",
+      "kind": "cafe",
+      "at": [
+        27.61715,
+        85.53723
+      ],
+      "address": "KUBH Road"
+    },
+    {
+      "id": "n4521111605",
+      "name": "EZEE SHOP BANEPA",
+      "kind": "department_store",
+      "at": [
+        27.62784,
+        85.52309
+      ],
+      "hours": "PH,Mo-Su 07:00-19:00"
+    },
+    {
+      "id": "n4566825990",
+      "name": "Ezee Shop",
+      "kind": "department_store",
+      "at": [
+        27.62784,
+        85.52311
+      ]
+    },
+    {
+      "id": "n4792585021",
+      "name": "Sunrise Bank",
+      "kind": "bank",
+      "at": [
+        27.58661,
+        85.5128
+      ],
+      "address": "Panauti-kushadevi Road",
+      "website": "http://wwww.sunrisebank.com.np/",
+      "hours": "Su-Fr 10:00-16:00"
+    },
+    {
+      "id": "n4906941921",
+      "name": "Nepal Investment Mega Bank Limited",
+      "kind": "bank",
+      "at": [
+        27.61745,
+        85.539
+      ],
+      "address": "Staff quarter track",
+      "hours": "Su-Fr 10:30-14:00"
+    },
+    {
+      "id": "n5144870113",
+      "name": "The Rising Books and General Supplier",
+      "kind": "books;stationery",
+      "at": [
+        27.61694,
+        85.55665
+      ]
+    },
+    {
+      "id": "n5594972342",
+      "name": "Banepa Sports Center",
+      "kind": "sports",
+      "at": [
+        27.62678,
+        85.5277
+      ],
+      "address": "Jagannath Marga"
+    },
+    {
+      "id": "n6518238788",
+      "name": "Junu Bhojanalaya",
+      "kind": "fast_food",
+      "at": [
+        27.6208,
+        85.53813
+      ]
+    },
+    {
+      "id": "n8267360500",
+      "name": "Newa Jewellers",
+      "kind": "jewelry",
+      "at": [
+        27.62935,
+        85.52779
+      ],
+      "address": "Araniko Highway",
+      "website": "https://newajewellers.business.site/",
+      "hours": "Su-Fr 09:00-18:00"
+    },
+    {
+      "id": "n9372207694",
+      "name": "Raju Hair Cutting and Gents Parlour",
+      "kind": "hairdresser",
+      "at": [
+        27.62195,
+        85.53867
+      ]
+    },
+    {
+      "id": "n9372208872",
+      "name": "Paleti",
+      "kind": "restaurant",
+      "at": [
+        27.62192,
+        85.53922
+      ]
+    },
+    {
+      "id": "n9372256625",
+      "name": "Bishal Cafe",
+      "kind": "restaurant",
+      "at": [
+        27.62192,
+        85.53861
+      ]
+    },
+    {
+      "id": "n9502426354",
+      "name": "Chinde Chiya Pasal",
+      "kind": "cafe",
+      "at": [
+        27.54942,
+        85.56295
+      ],
+      "hours": "Mo-Su 06:00-17:00"
+    },
+    {
+      "id": "n9502426507",
+      "name": "Kumar Lama Dairy Shop",
+      "kind": "dairy",
+      "at": [
+        27.5462,
+        85.56538
+      ],
+      "hours": "Mo-Su 06:00-08:00"
+    },
+    {
+      "id": "n9502426633",
+      "name": "Sagar Kirana Pasal",
+      "kind": "convenience",
+      "at": [
+        27.54881,
+        85.56289
+      ],
+      "hours": "Mo-Su 08:00-17:00"
+    },
+    {
+      "id": "n9502426635",
+      "name": "Prabin Lama Kirana Pasal",
+      "kind": "convenience",
+      "at": [
+        27.54966,
+        85.56541
+      ],
+      "hours": "Mo-Su 06:00-19:00"
+    },
+    {
+      "id": "n9523293014",
+      "name": "Shrestha Khaja Ghar",
+      "kind": "fast_food",
+      "at": [
+        27.58614,
+        85.51343
+      ],
+      "address": "Banepa Panauti Khopasi Road"
+    },
+    {
+      "id": "n9523293015",
+      "name": "Hygnic MoMo and Stic Food",
+      "kind": "fast_food",
+      "at": [
+        27.59285,
+        85.51742
+      ],
+      "address": "Banepa Panauti Khopasi Road"
+    },
+    {
+      "id": "n9523316218",
+      "name": "Century Bank",
+      "kind": "bank",
+      "at": [
+        27.58676,
+        85.51469
+      ],
+      "website": "https://centurybank.com.np/"
+    },
+    {
+      "id": "n9523316222",
+      "name": "Busy Bakery",
+      "kind": "bakery",
+      "at": [
+        27.58656,
+        85.51534
+      ]
+    },
+    {
+      "id": "n9523316224",
+      "name": "M.K Stationary",
+      "kind": "stationery",
+      "at": [
+        27.5868,
+        85.51403
+      ]
+    },
+    {
+      "id": "n9523316225",
+      "name": "Bank of Kathmandu & Samudaik Jyoti Life Insurance",
+      "kind": "bank",
+      "at": [
+        27.5869,
+        85.51402
+      ],
+      "website": "https://www.bok.com.np/"
+    },
+    {
+      "id": "n9523316230",
+      "name": "Nepal Bank Ltd.",
+      "kind": "bank",
+      "at": [
+        27.5667,
+        85.5338
+      ],
+      "website": "https://www.nepalbank.com.np/"
+    },
+    {
+      "id": "n9523316240",
+      "name": "Jageshwori Furniture House",
+      "kind": "furniture",
+      "at": [
+        27.57989,
+        85.54945
+      ]
+    },
+    {
+      "id": "n9523316256",
+      "name": "Bamboo Cottage",
+      "kind": "cafe",
+      "at": [
+        27.57666,
+        85.54431
+      ]
+    },
+    {
+      "id": "n9523779533",
+      "name": "Nabil Bank",
+      "kind": "bank",
+      "at": [
+        27.58657,
+        85.51566
+      ]
+    },
+    {
+      "id": "n9530414895",
+      "name": "Shawarma Station",
+      "kind": "restaurant",
+      "at": [
+        27.62441,
+        85.54115
+      ]
+    },
+    {
+      "id": "n9557616819",
+      "name": "Mandro Restro & Thakali Restaurant",
+      "kind": "restaurant",
+      "at": [
+        27.62807,
+        85.53339
+      ]
+    },
+    {
+      "id": "n9557617019",
+      "name": "Kumari Bank Limited",
+      "kind": "bank",
+      "at": [
+        27.61987,
+        85.55337
+      ]
+    },
+    {
+      "id": "n9557617217",
+      "name": "Prime Bank",
+      "kind": "bank",
+      "at": [
+        27.62967,
+        85.52659
+      ]
+    },
+    {
+      "id": "n9597192206",
+      "name": "chiya pasal",
+      "kind": "tea",
+      "at": [
+        27.61515,
+        85.53238
+      ]
+    },
+    {
+      "id": "n9597192207",
+      "name": "thomba pasal",
+      "kind": "restaurant",
+      "at": [
+        27.61712,
+        85.53435
+      ]
+    },
+    {
+      "id": "n9597192729",
+      "name": "chamena griha",
+      "kind": "restaurant",
+      "at": [
+        27.61607,
+        85.53972
+      ],
+      "hours": "PH,Mo-Su 07:00-21:00"
+    },
+    {
+      "id": "n9597204691",
+      "name": "liquor shop",
+      "kind": "alcohol",
+      "at": [
+        27.62156,
+        85.54069
+      ]
+    },
+    {
+      "id": "n9597204698",
+      "name": "kritan dairy",
+      "kind": "dairy",
+      "at": [
+        27.62378,
+        85.54128
+      ]
+    },
+    {
+      "id": "n9597209766",
+      "name": "laphing center",
+      "kind": "beverages",
+      "at": [
+        27.62436,
+        85.54135
+      ]
+    },
+    {
+      "id": "n9597209767",
+      "name": "mithai pasal",
+      "kind": "restaurant",
+      "at": [
+        27.62446,
+        85.54117
+      ]
+    },
+    {
+      "id": "n9615164956",
+      "name": "AAA Automatic Repair Center",
+      "kind": "motorcycle_repair",
+      "at": [
+        27.62715,
+        85.53879
+      ],
+      "address": "Araniko Highway"
+    },
+    {
+      "id": "n9615164957",
+      "name": "Trienetra Medical",
+      "kind": "pharmacy",
+      "at": [
+        27.62832,
+        85.5323
+      ],
+      "hours": "Su-Sa 7AM-8PM"
+    },
+    {
+      "id": "n9689639314",
+      "name": "Sarita",
+      "kind": "food_court",
+      "at": [
+        27.62139,
+        85.53844
+      ],
+      "hours": "PH,Mo-Su 09:00-21:00"
+    },
+    {
+      "id": "n9689666323",
+      "name": "Hunger Kills",
+      "kind": "food_court",
+      "at": [
+        27.62127,
+        85.53846
+      ]
+    },
+    {
+      "id": "n9689666326",
+      "name": "station",
+      "kind": "food_court",
+      "at": [
+        27.62074,
+        85.5385
+      ]
+    },
+    {
+      "id": "n9689666329",
+      "name": "Manjil",
+      "kind": "fast_food",
+      "at": [
+        27.62098,
+        85.53833
+      ]
+    },
+    {
+      "id": "n9689666330",
+      "name": "Shrestha Store",
+      "kind": "greengrocer",
+      "at": [
+        27.62081,
+        85.53833
+      ],
+      "hours": "Mo-Su,PH 06:00-21:30"
+    },
+    {
+      "id": "n9689666332",
+      "name": "Manakamana",
+      "kind": "cafe",
+      "at": [
+        27.62092,
+        85.53833
+      ],
+      "hours": "7:00-8:00"
+    },
+    {
+      "id": "n9692969830",
+      "name": "Dadagaun",
+      "kind": "clothes",
+      "at": [
+        27.62466,
+        85.54104
+      ]
+    },
+    {
+      "id": "n9704453916",
+      "name": "Hamro daiko cafe",
+      "kind": "food_court",
+      "at": [
+        27.62057,
+        85.53868
+      ]
+    },
+    {
+      "id": "n9960917444",
+      "name": "Nepal Commercial Creadit",
+      "kind": "bank",
+      "at": [
+        27.62954,
+        85.52497
+      ]
+    },
+    {
+      "id": "n9960926869",
+      "name": "ncc bank",
+      "kind": "bank",
+      "at": [
+        27.62966,
+        85.52509
+      ]
+    },
+    {
+      "id": "w1041586868",
+      "name": "BFC",
+      "kind": "restaurant",
+      "at": [
+        27.62148,
+        85.53871
+      ]
+    },
+    {
+      "id": "w1041586869",
+      "name": "janata khaja ghar",
+      "kind": "restaurant",
+      "at": [
+        27.62129,
+        85.53811
+      ]
+    },
+    {
+      "id": "w1042611828",
+      "name": "kanxi dd pasal",
+      "kind": "restaurant",
+      "at": [
+        27.61746,
+        85.53808
+      ]
+    },
+    {
+      "id": "w1042614586",
+      "name": "poudel meat shop",
+      "kind": "butcher",
+      "at": [
+        27.61568,
+        85.53587
+      ]
+    },
+    {
+      "id": "w1042621653",
+      "name": "sk",
+      "kind": "furniture",
+      "at": [
+        27.62338,
+        85.54147
+      ]
+    },
+    {
+      "id": "w1085252284",
+      "name": "Tenden Hardware",
+      "kind": "hardware",
+      "at": [
+        27.62376,
+        85.52411
+      ]
+    },
+    {
+      "id": "w1094764772",
+      "name": "Everfresh bakery",
+      "kind": "cafe",
+      "at": [
+        27.62691,
+        85.52499
+      ],
+      "cuisine": "cake"
+    },
+    {
+      "id": "w172476042",
+      "name": "KU Mesh",
+      "kind": "food_court",
+      "at": [
+        27.618,
+        85.53787
+      ],
+      "hours": "Mo-Su 08:00-20:00",
+      "level": "1"
+    },
+    {
+      "id": "w206055912",
+      "name": "Manakamana Bakery and Cafe",
+      "kind": "cafe",
+      "at": [
+        27.62099,
+        85.53829
+      ],
+      "cuisine": "coffee_shop",
+      "address": "KU road"
+    },
+    {
+      "id": "w216479906",
+      "name": "Samudayik Sacos",
+      "kind": "bank",
+      "at": [
+        27.58865,
+        85.50732
+      ]
+    },
+    {
+      "id": "w224215188",
+      "name": "bank of kathmandu",
+      "kind": "bank",
+      "at": [
+        27.58687,
+        85.5141
+      ],
+      "address": "Namobuddha Road"
+    },
+    {
+      "id": "w224215428",
+      "name": "brighter development bank",
+      "kind": "bank",
+      "at": [
+        27.58665,
+        85.51299
+      ],
+      "address": "Panauti-kushadevi Road"
+    },
+    {
+      "id": "w224216123",
+      "name": "NSM",
+      "kind": "bank",
+      "at": [
+        27.5866,
+        85.51281
+      ],
+      "address": "Panauti-kushadevi Road"
+    },
+    {
+      "id": "w224216220",
+      "name": "prime bank",
+      "kind": "bank",
+      "at": [
+        27.58761,
+        85.51345
+      ],
+      "address": "Panauti Road"
+    },
+    {
+      "id": "w230299092",
+      "name": "SOS Herman Village School's Canteen",
+      "kind": "food_court",
+      "at": [
+        27.61475,
+        85.52692
+      ]
+    },
+    {
+      "id": "w255389681",
+      "name": "chaproma",
+      "kind": "restaurant",
+      "at": [
+        27.62083,
+        85.55307
+      ]
+    },
+    {
+      "id": "w258727183",
+      "name": "Banepa Fast Food",
+      "kind": "restaurant",
+      "at": [
+        27.62141,
+        85.53846
+      ]
+    },
+    {
+      "id": "w300592055",
+      "name": "HNK heaven resturant",
+      "kind": "restaurant",
+      "at": [
+        27.62886,
+        85.52241
+      ]
+    },
+    {
+      "id": "w342163223",
+      "name": "Ananda Nirman Godown",
+      "kind": "hardware",
+      "at": [
+        27.62925,
+        85.52221
+      ]
+    },
+    {
+      "id": "w342316084",
+      "name": "Lotus",
+      "kind": "restaurant",
+      "at": [
+        27.62045,
+        85.53837
+      ]
+    },
+    {
+      "id": "w342316086",
+      "name": "Brew & Bite",
+      "kind": "cafe",
+      "at": [
+        27.62062,
+        85.53849
+      ],
+      "cuisine": "Bakery and Kitchen items"
+    },
+    {
+      "id": "w343712605",
+      "name": "S Queen Boutique",
+      "kind": "boutique",
+      "at": [
+        27.5866,
+        85.51487
+      ],
+      "address": "Namobuddha Road",
+      "hours": "su-sa 09:00-19:00"
+    },
+    {
+      "id": "w343712625",
+      "name": "Nasnani Kids Zone and Fancy SHop",
+      "kind": "gift",
+      "at": [
+        27.58659,
+        85.51498
+      ],
+      "address": "Namobuddha Road",
+      "hours": "sunrise-sunset"
+    },
+    {
+      "id": "w391847150",
+      "name": "KU Canteen",
+      "kind": "fast_food",
+      "at": [
+        27.61926,
+        85.53887
+      ],
+      "cuisine": "nepali",
+      "hours": "Su-Fr 08:30-16:00"
+    },
+    {
+      "id": "w435441195",
+      "name": "Cafeteria",
+      "kind": "cafe",
+      "at": [
+        27.622,
+        85.5373
+      ],
+      "hours": "Mo-Su 08:00-21:00"
+    },
+    {
+      "id": "w435582759",
+      "name": "Nirp kiranan pasal",
+      "kind": "yes",
+      "at": [
+        27.62153,
+        85.5403
+      ]
+    },
+    {
+      "id": "w507755788",
+      "name": "P.P Wine House",
+      "kind": "alcohol",
+      "at": [
+        27.62481,
+        85.54134
+      ],
+      "address": "KU road",
+      "hours": "Mo-Su 10:00-21:00"
+    },
+    {
+      "id": "w856224581",
+      "name": "Asha Cosmetics",
+      "kind": "cosmetics",
+      "at": [
+        27.62861,
+        85.56492
+      ]
+    },
+    {
+      "id": "w929997293",
+      "name": "Timberland",
+      "kind": "clothes",
+      "at": [
+        27.62238,
+        85.54711
+      ]
+    },
+    {
+      "id": "w955010344",
+      "name": "Sherpa Hotel",
+      "kind": "restaurant",
+      "at": [
+        27.62077,
+        85.53802
+      ],
+      "cuisine": "regional",
+      "address": "KU Road"
+    },
+    {
+      "id": "w976056539",
+      "name": "The Brew House",
+      "kind": "cafe",
+      "at": [
+        27.62172,
+        85.53966
+      ],
+      "hours": "su-sa 09:00-18:00"
+    }
+  ]
+}

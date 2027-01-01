@@ -1,0 +1,12 @@
+{
+  "about": "Grey limestone landmarks among plastered houses in white, cream, pink and grey, under dark slate roofs, with green fields and hedges around the town.",
+  "front": { "bay": 2.8, "inset": 0.24, "sill": 0.22, "frame": 0.34, "brick": 1 },
+  "walls": ["#e8e4da", "#dccfb4", "#b4b1a8", "#d3aea6", "#c4ccc8", "#efece4", "#a8a49a"],
+  "roofs": ["#808486", "#94979a", "#6a6e72"],
+  "ground": "#a2a198",
+  "road": "#606164",
+  "green": "#5f8a46",
+  "tiles": ["#4f5358", "#5b5f64", "#474b50", "#67625c"],
+  "wild": "#56754b",
+  "glass": 0.3
+}

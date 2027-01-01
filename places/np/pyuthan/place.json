@@ -1,0 +1,101 @@
+{
+  "id": "np/pyuthan",
+  "name": "Pyuthan",
+  "region": "Lumbini Province",
+  "country": "Nepal",
+  "names": {
+    "ne": {
+      "name": "प्यूठान",
+      "region": "लुम्बिनी प्रदेश"
+    }
+  },
+  "kind": "city",
+  "center": [
+    28.08577,
+    82.88391
+  ],
+  "reach": 4000,
+  "population": 42130,
+  "populationSource": "https://www.citypopulation.de/en/nepal/mun/admin/pyuthan/5207__pyuthan/",
+  "qualifies": "Pyuthan Municipality has about 42,130 people.",
+  "wikidata": "Q1827294",
+  "style": "city",
+  "maintainers": [
+    "meravi"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 6726,
+    "drawn": 6726,
+    "recorded": 1,
+    "floors": 1,
+    "guessed": 6724,
+    "sections": 3,
+    "bridges": 0,
+    "trees": 44657,
+    "mappedTrees": 0
+  },
+  "relief": 855,
+  "built": "2026-12-30",
+  "added": "2026-12-30",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "private": [
+    "w1096496483",
+    "w1388687758",
+    "w1325600935",
+    "w1325615905",
+    "w1325615906",
+    "w757798563"
+  ],
+  "view": {
+    "at": [
+      28.0973,
+      82.85796
+    ],
+    "facing": 0,
+    "distance": 350,
+    "rise": 0.3
+  },
+  "walk": {
+    "at": [
+      28.0971,
+      82.85796
+    ],
+    "facing": 0
+  },
+  "landmarks": [
+    {
+      "id": "w989352772",
+      "name": "Pyuthan Municipality Office"
+    },
+    {
+      "id": "w758048987",
+      "name": "Pyuthan Hospital"
+    },
+    {
+      "id": "w837351321",
+      "name": "Kalika Development Center"
+    },
+    {
+      "id": "w768256959",
+      "name": "Narendra Gayatri Eye Hospital"
+    },
+    {
+      "id": "w1078941102",
+      "name": "Pyuthan Valley Academy"
+    }
+  ]
+}

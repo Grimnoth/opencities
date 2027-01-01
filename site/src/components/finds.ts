@@ -4,12 +4,13 @@ import type { Facts, Sight } from "opencities/engine";
 import { fullName, type Listed, plain } from "@/lib/brand";
 import type { Look } from "./search-icons";
 import { closest, type Entry, entry, find, metersTo, type ShopRow, shopRows } from "@/lib/find";
+import { streetIn } from "@/lib/address";
 import type { Key } from "@/lib/language";
 import { useText } from "./text";
 import { KINDS, kindOf } from "@/lib/kind";
 
 /** Somewhere to go: a page by its map id, or a spot with a name. */
-export type Target = { place: string; name: string } & ({ kind: "page"; id: string } | { kind: "shop" | "street"; at: [lat: number, lon: number] });
+export type Target = { place: string; name: string } & ({ kind: "page"; id: string } | { kind: "shop" | "street" | "address"; at: [lat: number, lon: number] });
 /** The city on the screen, as far as the search needs it. */
 export type Here = { /** Named buildings. */ buildings: () => Record<string, Facts>; /** Peaks and waterfalls of a park. */ sights: () => Record<string, Sight>; /** Streets with names, or nothing while the map isn't there. */ streets: () => Promise<Street[]> | null; /** Where someone is or looks, for how far away everything is. */ spot: () => [lat: number, lon: number] | null; /** Where a building or a sight stands. */ at: (id: string) => [lat: number, lon: number] | null };
 type Street = { name: string; also?: string; spots: [lat: number, lon: number][] };
@@ -34,7 +35,7 @@ const buildingsIn = (facts: Record<string, Facts>) => {
   return list;
 };
 
-/** What fits besides places: landmarks everywhere, and the buildings, streets and shops of the city on the screen. Each list is downloaded only once someone opens the search or types, and what they type never leaves the browser. */
+/** What fits besides places: landmarks everywhere, and the buildings, streets and shops of the city on the screen. Each list is downloaded only once someone opens the search or types, and nothing here sends what they type anywhere. */
 export function useFinds(query: string, open: boolean, places: Listed[], place: Listed, here: Here): { /** The landmarks of the city on the screen, closest first, for before anyone types. */ first: Find[]; /** Fits as typed. */ sure: Find[]; /** Fits apart from typing mistakes. */ maybe: Find[]; /** The shops are still on their way, so more may fit. */ busy: boolean } {
   const text = useText(), { t, language } = text, q = plain(query), typing = q.length > 1, longer = q.length > 2;
   const [stops, setStops] = useState<Record<string, [id: string, name: string, own?: string][]>>({}), [shops, setShops] = useState<{ of: string; list: Entry<ShopRow>[] } | null>(null), [streets, setStreets] = useState<{ of: string; list: Entry<Street>[] } | null>(null);
@@ -55,12 +56,14 @@ export function useFinds(query: string, open: boolean, places: Listed[], place: 
     const own = new Set((stops[place.id] ?? []).map(([id]) => id));
     const wild = Object.entries(here.sights()).filter(([id]) => !own.has(id)).map((x) => entry(x, [x[1].name, x[1].names?.[language]]));
     const look = (forgive: boolean) => {
-      const groups: Find[][] = [], add = <T,>(list: Entry<T>[], most: number, row: (it: T) => Find, { skip = () => false, far }: { skip?: (it: T) => boolean; far?: (it: T) => number } = {}) => { groups.push(find(list, q, forgive, far).found.filter((x) => !skip(x)).slice(0, most).map(row)); };
+      const groups: Find[][] = [], add = <T,>(list: Entry<T>[], most: number, row: (it: T) => Find, { skip = () => false, far, words = q }: { skip?: (it: T) => boolean; far?: (it: T) => number; words?: string } = {}) => { groups.push(find(list, words, forgive, far).found.filter((x) => !skip(x)).slice(0, most).map(row)); };
       const near = (s: { spots: [number, number][] }) => metersTo(closest(s.spots, at), at);
       add(landmarks.filter((e) => e.it.place.id === place.id), 4, landmark);
       add(landmarks.filter((e) => e.it.place.id !== place.id), 4, landmark);
       add(wild, 3, ([id, s]) => ({ key: id, name: s.name, note: t(`sight.${s.kind}`), look: "sight", far: away(s.at), target: { place: place.id, kind: "page", id, name: s.name } }));
-      if (streets?.of === place.id) add(streets.list, 3, (s) => ({ key: `street ${s.name}`, name: s.name, note: [t("search.street"), s.also].filter(Boolean).join(", "), look: "street", whole: [s.name, s.also ?? ""].some((n) => plain(n) === q), far: near(s), target: { place: place.id, kind: "street", name: s.name, at: closest(s.spots, at) } }), { far: near });
+      // "223 kaalawai pl" finds Kaalawai Place, when no street is called what was typed.
+      const road = streetIn(query), named = streets?.of === place.id ? streets.list : [], written = road && !find(named, q, false).found.length ? road : q;
+      add(named, 3, (s) => ({ key: `street ${s.name}`, name: s.name, note: [t("search.street"), s.also].filter(Boolean).join(", "), look: "street", whole: [s.name, s.also ?? ""].some((n) => plain(n) === q), far: near(s), target: { place: place.id, kind: "street", name: s.name, at: closest(s.spots, at) } }), { far: near, words: written });
       add(buildingsIn(here.buildings()), 4, ([id, f]) => ({ key: id, name: f.name!, note: kindOf(f.use, text) ?? t("search.building"), look: "building", far: away(here.at(id)), target: { place: place.id, kind: "page", id, name: f.name! } }), { skip: ([id]) => own.has(id) });
       // A shop that has its own building is already in the list.
       const shown = new Set(groups.flatMap((g) => g.map((r) => plain(r.name))));
@@ -71,7 +74,7 @@ export function useFinds(query: string, open: boolean, places: Listed[], place: 
     const whole = (f: Find) => Number(plain(f.name) !== q && !f.whole && !(f.look === "landmark" && f.target.place === place.id)), sure = look(false).sort((a, b) => whole(a) - whole(b));
     if (sure.length) { const { found, exact } = find(landmarks, q); return { first, sure, maybe: exact ? [] : found.slice(0, 2).map(landmark), busy }; }
     return { first, sure, maybe: look(true).slice(0, 6), busy };
-  }, [q, open, here, place, stops, landmarks, streets, shops, text, t, language, busy, tries]);
+  }, [q, query, open, here, place, stops, landmarks, streets, shops, text, t, language, busy, tries]);
   const short = all.first.some((f) => f.far === undefined) && tries < 10;
   useEffect(() => { if (!open) return setTries(0); if (!short) return; const again = setTimeout(() => setTries((n) => n + 1), 1000); return () => clearTimeout(again); }, [open, short, tries]);
   return all;

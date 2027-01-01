@@ -103,6 +103,7 @@ test("the size of a map counts its ground too, and uses the limit every place ha
   const place = withLook((await import("node:url")).fileURLToPath(folder), await read("place.json")), { center } = place, scene = await read("scene.json"), look = lookOf(place);
   const all = await sizeOf(scene, center, look), standing = weightOf(scene, center, look) / 1e6;
   assert.ok(all > standing && all < standing + 30, `${all} MB with the ground, ${standing} without`);
+  assert.ok((await sizeOf(scene, center, look, false, undefined, undefined, [await read("rails.json"), null])) > all, "tracks and trains count too");
   assert.equal("innerWidth" in globalThis, false, "leaves nothing behind");
 });
 
@@ -228,6 +229,8 @@ test("the blocks of a large neighbor change as someone moves along it, and never
   assert.equal(changes, 0);
   // Where everything fits, everything is there.
   assert.equal(refit(all, all, [], 170, 170, far(0)).add.length, 20);
+  // Tenths of a megabyte don't add up exactly, and the last square must not stay out for that.
+  for (let n = 1; n < 60; n++) { const some = all.map((s, i) => ({ ...s, mb: ((i * 7 + n) % 23) / 10 })); assert.equal(refit(some, some, [], 66, 66, far(0)).add.length, 20); }
 });
 
 test("a tree on the border is left out or drawn whole, while the ground is cut along the line", async () => {

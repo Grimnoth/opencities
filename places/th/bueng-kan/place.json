@@ -1,0 +1,114 @@
+{
+  "id": "th/bueng-kan",
+  "name": "Bueng Kan",
+  "region": "Bueng Kan Province",
+  "country": "Thailand",
+  "names": {
+    "fr": {
+      "name": "Bueng Kan",
+      "region": "Bueng Kan"
+    },
+    "ja": {
+      "name": "ブンカーン",
+      "region": "ブンカーン県"
+    },
+    "th": {
+      "name": "บึงกาฬ",
+      "region": "จังหวัดบึงกาฬ"
+    }
+  },
+  "kind": "city",
+  "center": [
+    18.3725,
+    103.632
+  ],
+  "reach": 7500,
+  "population": null,
+  "populationSource": null,
+  "qualifies": "Bueng Kan is a city, a town or a village.",
+  "osm": "node/493885055",
+  "wikidata": "Q4985499",
+  "within": null,
+  "alone": {
+    "source": "https://www.openstreetmap.org/node/493885055",
+    "checked": "2027-01-01"
+  },
+  "style": "isan",
+  "maintainers": [
+    "MrBigleg"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 5709,
+    "drawn": 30000,
+    "recorded": 0,
+    "floors": 3,
+    "guessed": 29997,
+    "sections": 41,
+    "bridges": 23,
+    "trees": 60033,
+    "mappedTrees": 33,
+    "canopy": 1905867
+  },
+  "relief": 44,
+  "built": "2027-01-01",
+  "added": "2027-01-01",
+  "view": {
+    "at": [
+      18.406393,
+      103.568044
+    ],
+    "facing": 115,
+    "distance": 620,
+    "rise": 0.25
+  },
+  "walk": {
+    "at": [
+      18.3683,
+      103.6544
+    ],
+    "facing": 45,
+    "rise": 0
+  },
+  "landmarks": [
+    {"id":"w1560872253","name":"Fifth Thai–Lao Friendship Bridge","wikidata":"Q22123584","names":{"ja":"第5タイ＝ラオス友好橋","de":"Fünfte Thailändisch-Laotische Freundschaftsbrücke","th":"สะพานมิตรภาพไทย–ลาว แห่งที่ 5"},"shape":[{"ends":[[18.403852,103.566962],[18.408934,103.569126]],"width":18,"low":24,"high":30},{"ends":[[18.39882,103.56482],[18.403852,103.566962]],"width":18,"low":11,"high":27},{"ends":[[18.408934,103.569126],[18.41155,103.57024]],"width":18,"low":15,"high":27},{"ends":[[18.404494,103.567236],[18.404544,103.567257]],"width":20,"low":8,"high":46},{"ends":[[18.405743,103.567768],[18.405793,103.567789]],"width":20,"low":8,"high":46},{"ends":[[18.406993,103.5683],[18.407043,103.568321]],"width":20,"low":8,"high":46},{"ends":[[18.408243,103.568832],[18.408293,103.568853]],"width":20,"low":8,"high":46}]},
+    {"id":"n912503746","name":"Wat Photharam","names":{"th":"วัดโพธาราม"}},
+    {"id":"n11415718110","name":"Wat Bupphapharat Samoson","names":{"th":"วัดบุพพราชสโมสร"}},
+    {"id":"w1528963987","name":"Bueng Kan Fresh Market","names":{"th":"ตลาดสดบึงกาฬ"}},
+    {"id":"n13934931474","name":"Chao Mae Song Nang Shrine","names":{"th":"ศาลเจ้าแม่สองนาง"}}
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights along the water"
+    },
+    {
+      "name": "OpenGeoHub, GEDTM30 v1.2, edited by OpenCities",
+      "license": "CC BY 4.0",
+      "url": "https://zenodo.org/records/18887460",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Overture Maps Foundation, from Microsoft Global ML Building Footprints and Google Open Buildings",
+      "license": "ODbL-1.0 (Microsoft); CC BY 4.0, also offered under ODbL-1.0 (Google)",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Houses that OpenStreetMap doesn't have"
+    },
+    {
+      "name": "ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.org/en/data-access",
+      "used": "Where there is farmland, and where wild trees stand"
+    },
+    {"name":"ESA WorldCover project / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium, edited by OpenCities","license":"CC BY 4.0","url":"https://esa-worldcover.org/en/data-access","used":"Where wild grass grows on the hills"},
+    {"name":"World Bank Climate Change Knowledge Portal, ERA5 0.25 degree (contains modified Copernicus Climate Change Service information)","license":"CC BY 4.0","url":"https://datacatalog.worldbank.org/search/dataset/0065626/climate-change-knowledge-portal-observed-climate-data-era5-0-25-degree","used":"Average rain and warmth, for how wild grass looks"}
+  ]
+}

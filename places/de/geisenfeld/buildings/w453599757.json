@@ -1,0 +1,131 @@
+{
+ "id": "w453599757",
+ "name": "Regensburger Straße 23 1/2",
+ "by": "Soachkatzl",
+ "shapeSources": [
+  "https://download1.bayernwolke.de/a/lod2/citygml/692_5394.gml"
+ ],
+ "notes": "Walls, eaves and roofs follow the state's 3D model (LoD2). No open photo shows it from the street, so windows are estimated. The roof color is from the public aerial photo, the wall color is estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     48.6865944,
+     11.6166855
+    ],
+    [
+     48.6865947,
+     11.6166866
+    ],
+    [
+     48.6865936,
+     11.6166874
+    ],
+    [
+     48.6866669,
+     11.6168999
+    ],
+    [
+     48.6867175,
+     11.6168597
+    ],
+    [
+     48.6866439,
+     11.6166462
+    ]
+   ],
+   "top": 7.88,
+   "roofColor": "#6a5b51",
+   "roof": "slope",
+   "roofHeight": 2.72,
+   "slopeToward": 332,
+   "wall": "#e3ddcc",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     48.6865462,
+     11.6167251
+    ],
+    [
+     48.6865946,
+     11.6168643
+    ],
+    [
+     48.6865645,
+     11.6168882
+    ],
+    [
+     48.6865898,
+     11.616961
+    ],
+    [
+     48.6866669,
+     11.6168999
+    ],
+    [
+     48.6865936,
+     11.6166874
+    ]
+   ],
+   "top": 7.88,
+   "roofColor": "#6a5b51",
+   "roof": "slope",
+   "roofHeight": 2.72,
+   "slopeToward": 152,
+   "wall": "#e3ddcc",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     48.6866254,
+     11.616798
+    ],
+    [
+     48.6866254,
+     11.6168089
+    ],
+    [
+     48.6866308,
+     11.6168089
+    ],
+    [
+     48.6866308,
+     11.616798
+    ]
+   ],
+   "base": 6.93,
+   "top": 8.78,
+   "wall": "#9a5f45",
+   "roofColor": "#9a5f45",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     48.6866248,
+     11.616797
+    ],
+    [
+     48.6866248,
+     11.6168099
+    ],
+    [
+     48.6866315,
+     11.6168099
+    ],
+    [
+     48.6866315,
+     11.616797
+    ]
+   ],
+   "base": 8.78,
+   "top": 8.88,
+   "wall": "#4a4440",
+   "roofColor": "#4a4440",
+   "windows": "none"
+  }
+ ]
+}

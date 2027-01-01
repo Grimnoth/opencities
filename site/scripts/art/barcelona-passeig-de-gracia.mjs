@@ -43,14 +43,14 @@ function lay({ far, pictures, put }, way, from, end, u0, n) {
 
 // Each block: from where to where, how far from the middle the inner strips end, and where the outer ones begin.
 const NEAR = 5.4, wide = 7, slim = 4, all = [
-  { line: along(lower), building: "w338491784", parts: [[24, 62, slim, 18.6], [89, 164, slim, 18.6]] },
-  { line: along(upper), building: "w679024127", parts: [[16, 87, wide, 21.3], [116, 222, wide, 21.3]] },
-  { line: along(upper), building: "w249407036", parts: [[251, 308, wide, 21.3], [308, 357, slim, 18.6], [386, 426, slim, 18.6], [426, 489, wide, 21.3]] },
-  { line: along(upper), building: "w648710797", parts: [[518, 624, wide, 21.3], [654, 758, wide, 21.3], [788, 892, wide, 21.3]] },
+  { line: along(lower), parts: [[24, 62, slim, 18.6], [89, 164, slim, 18.6]] },
+  { line: along(upper), parts: [[16, 87, wide, 21.3], [116, 222, wide, 21.3]] },
+  { line: along(upper), parts: [[251, 308, wide, 21.3], [308, 357, slim, 18.6], [386, 426, slim, 18.6], [426, 489, wide, 21.3]] },
+  { line: along(upper), parts: [[518, 624, wide, 21.3], [654, 758, wide, 21.3], [788, 892, wide, 21.3]] },
 ];
-for (const [k, { line: way, building, parts }] of all.entries()) {
+for (const [k, { line: way, parts }] of all.entries()) {
   await place.model({
-    at: way.at((parts[0][0] + parts.at(-1)[1]) / 2, 0), id: `passeig-de-gracia-${k + 1}`, name: "Passeig de Gràcia", building,
+    at: way.at((parts[0][0] + parts.at(-1)[1]) / 2, 0), id: `passeig-de-gracia-${k + 1}`, name: "Passeig de Gràcia", building: "w126301387",
     notes: `Part ${k + 1} of 4 of the hexagonal tiles that Antoni Gaudí designed in 1904, on both sidewalks and the strips between the lanes. Each is 25 cm wide, as its maker says. Three tiles meet in a shell, a starfish or a sea plant, drawn here in a simpler form. The gray and the granite curbs are from openly licensed photos. That the tiles reach from curb to wall everywhere is estimated. Left out: benches, lamps, tree pits and the entrances of the metro.`,
   }, (to) => {
     for (const [from, last, inner, outer] of parts) for (const side of [1, -1]) for (const [a, n] of [[NEAR, inner], [outer, Math.ceil((31 - outer) / WIDE)]]) {

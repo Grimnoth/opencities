@@ -1,0 +1,57 @@
+{
+  "source": "OpenStreetMap contributors and Wikidata",
+  "license": "ODbL",
+  "read": "2026-12-31",
+  "buildings": {
+    "w1001617311": {
+      "address": "3 Dhading Besi Marga"
+    },
+    "w1001617312": {
+      "address": "3 Dhading Besi Marga"
+    },
+    "w1001667274": {
+      "address": "3 Dhading Besi Marga"
+    },
+    "w1001673674": {
+      "address": "03 Dhading Besi Marga"
+    },
+    "w1001766558": {
+      "address": "o3 Dhading Besi Marga",
+      "hours": "sunrise-sunset"
+    },
+    "w1001966257": {
+      "address": "O3 Dhading Besi Marga"
+    },
+    "w1002491584": {
+      "address": "3 Dhading Besi Marga"
+    },
+    "w1002493325": {
+      "address": "3 Dhading Besi Marga"
+    },
+    "w361656700": {
+      "address": "3 Dhading Besi Marga",
+      "hours": "24/7"
+    },
+    "w504176602": {
+      "hours": "24/7"
+    },
+    "w512433353": {
+      "hours": "Sa-Su 12:15-21:00"
+    },
+    "w516281371": {
+      "hours": "06:00-20:00"
+    },
+    "w520202385": {
+      "hours": "Su - fr 10:00 - 01:00"
+    },
+    "w532895183": {
+      "hours": "Mo-Fr 10:00-05:00"
+    },
+    "w543468971": {
+      "address": "427 Sangkosh Tipling Sadak"
+    },
+    "w543473704": {
+      "address": "160 Guru Marga"
+    }
+  }
+}

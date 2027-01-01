@@ -4,7 +4,7 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
-import { answerIn, answerOnce, askClaude, askSecond, cardIn, filesOf, inParts, inTurns, PART, kindOf, MODELS, openQuery, orderOf, peopleSaid, plain, readGitHub, resultOf, rulesFor, schemaFor, SECOND, SECOND_CONTEXT, secondFor, secondRead, secondRules, secondWaiting, setLabel, shorter, textOf, together, TWICE, waiting, WITH_CARD, withMapLinks } from "../scripts/claude-review.mjs";
+import { answerIn, answerOnce, leavesAlone, OWN, askClaude, askSecond, cardIn, filesOf, inParts, inTurns, PART, kindOf, MODELS, openQuery, orderOf, peopleSaid, plain, readGitHub, resultOf, rulesFor, schemaFor, SECOND, SECOND_CONTEXT, secondFor, secondRead, secondRules, secondWaiting, setLabel, shorter, textOf, together, TWICE, waiting, WITH_CARD, withMapLinks } from "../scripts/claude-review.mjs";
 import { REPO } from "../scripts/clearing.mjs";
 import { RULES_AT, RULES_URL } from "../scripts/kinds.mjs";
 
@@ -258,6 +258,17 @@ test("a version that two reviews answered at once is read again in the next roun
   assert.deepEqual(said.at(-1), ["pending", TWICE]);
   assert.deepEqual([waiting([pull(TWICE)], now), waiting([pull("Claude is reading it")], now)], [[1], []]);
   assert.doesNotMatch(TWICE, /a person decides$/); // site/src/lib/queue.ts shows only those as a person's
+});
+test("a round leaves William's own unread, says so once, and never as a pass", async () => {
+  const said = [], status = async (...s) => { said.push(s); };
+  assert.equal(await leavesAlone({ user: { login: "William-Wei-Zhu" } }, status), true);
+  assert.deepEqual(said, [["pending", OWN]]);
+  for (const user of [{ login: "andyszy" }, { login: "william-wei-zhu-2" }, null]) assert.equal(await leavesAlone({ user }, status), false);
+  assert.equal(said.length, 1);
+  assert.match(OWN, /a person decides$/); // site/src/lib/queue.ts shows only those as a person's
+  assert.ok(OWN.length <= 140); // GitHub cuts off the rest
+  const own = { number: 1, isDraft: false, createdAt: "2026-12-20T00:00:00Z", timelineItems: { nodes: [] }, commits: { nodes: [{ commit: { status: { contexts: [{ context: "claude-review", state: "PENDING", description: OWN, createdAt: "2026-12-28T10:00:00Z" }] }, checkSuites: { nodes: [] } } }] } };
+  assert.deepEqual(waiting([own], Date.parse("2026-12-29T10:00:00Z")), []);
 });
 test("a version that waits for a person isn't read again", () => {
   const as = ({ state, says }) => ({ context: "claude-review", state: state.toUpperCase(), description: says, createdAt: "2026-12-28T10:00:00Z" });

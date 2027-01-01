@@ -1,0 +1,223 @@
+{
+ "id": "w1354356515",
+ "name": "Bank of Hawaii",
+ "by": "andyszy",
+ "facts": {
+  "height": {
+   "value": 10.9,
+   "source": "https://www.usgs.gov/3d-elevation-program",
+   "checked": "2026-12-31"
+  }
+ },
+ "shapeSources": [
+  "https://www.usgs.gov/3d-elevation-program",
+  "https://www.openstreetmap.org/way/1354356515",
+  "https://3650waialae.com/wp-content/uploads/sites/13/2024/06/2017-07-16-Waialae-Field-Seminar-REPORT-FINAL.pdf"
+ ],
+ "notes": "Mapped footprint and 2020 USGS roof heights. The painted piers, display glazing and cornice are estimates based on the Waiʻalae field survey (pp. 18–19), not individual shop fittings.",
+ "sections": [
+  {
+   "outline": [
+    [
+     21.2829309,
+     -157.7990429
+    ],
+    [
+     21.2828955,
+     -157.7989714
+    ],
+    [
+     21.2828733,
+     -157.7989841
+    ],
+    [
+     21.2828505,
+     -157.7989381
+    ],
+    [
+     21.2830916,
+     -157.7988005
+    ],
+    [
+     21.2831498,
+     -157.798918
+    ]
+   ],
+   "top": 10.9,
+   "wall": "#e4ded2",
+   "windows": "bands",
+   "roofColor": "#a9a69e"
+  },
+  {
+   "outline": [
+    [
+     21.2828723,
+     -157.7989846
+    ],
+    [
+     21.2828495,
+     -157.7989386
+    ],
+    [
+     21.2828505,
+     -157.7989381
+    ],
+    [
+     21.2828733,
+     -157.7989841
+    ]
+   ],
+   "top": 1.8,
+   "wall": "#718386",
+   "windows": "glass",
+   "roofColor": "#c9c6bd"
+  },
+  {
+   "outline": [
+    [
+     21.2828723,
+     -157.7989846
+    ],
+    [
+     21.2828495,
+     -157.7989386
+    ],
+    [
+     21.2828505,
+     -157.7989381
+    ],
+    [
+     21.2828733,
+     -157.7989841
+    ]
+   ],
+   "base": 1.8,
+   "top": 2.6,
+   "wall": "#718386",
+   "windows": "glass",
+   "roofColor": "#c9c6bd"
+  },
+  {
+   "outline": [
+    [
+     21.2828689,
+     -157.7989865
+    ],
+    [
+     21.2828461,
+     -157.7989406
+    ],
+    [
+     21.2828505,
+     -157.7989381
+    ],
+    [
+     21.2828733,
+     -157.7989841
+    ]
+   ],
+   "base": 2.6,
+   "top": 3,
+   "wall": "#e4ded2",
+   "windows": "none",
+   "roofColor": "#c9c6bd"
+  },
+  {
+   "outline": [
+    [
+     21.2828709,
+     -157.7989854
+    ],
+    [
+     21.2828481,
+     -157.7989394
+    ],
+    [
+     21.2828505,
+     -157.7989381
+    ],
+    [
+     21.2828733,
+     -157.7989841
+    ]
+   ],
+   "base": 10.6,
+   "top": 10.9,
+   "wall": "#e4ded2",
+   "windows": "none",
+   "roofColor": "#c9c6bd"
+  },
+  {
+   "outline": [
+    [
+     21.2828709,
+     -157.7989854
+    ],
+    [
+     21.2828693,
+     -157.7989822
+    ],
+    [
+     21.2828717,
+     -157.7989808
+    ],
+    [
+     21.2828733,
+     -157.7989841
+    ]
+   ],
+   "top": 2.6,
+   "wall": "#e4ded2",
+   "windows": "none",
+   "roofColor": "#c9c6bd"
+  },
+  {
+   "outline": [
+    [
+     21.2828603,
+     -157.798964
+    ],
+    [
+     21.2828587,
+     -157.7989608
+    ],
+    [
+     21.2828611,
+     -157.7989595
+    ],
+    [
+     21.2828627,
+     -157.7989627
+    ]
+   ],
+   "top": 2.6,
+   "wall": "#e4ded2",
+   "windows": "none",
+   "roofColor": "#c9c6bd"
+  },
+  {
+   "outline": [
+    [
+     21.2828497,
+     -157.7989427
+    ],
+    [
+     21.2828481,
+     -157.7989394
+    ],
+    [
+     21.2828505,
+     -157.7989381
+    ],
+    [
+     21.2828521,
+     -157.7989413
+    ]
+   ],
+   "top": 2.6,
+   "wall": "#e4ded2",
+   "windows": "none",
+   "roofColor": "#c9c6bd"
+  }
+ ]
+}

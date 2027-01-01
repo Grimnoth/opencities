@@ -1,0 +1,17 @@
+{"source":"OpenStreetMap contributors","license":"ODbL","read":"2026-12-31","style":"generic",
+"names":[
+["Hari Bahadur Khadka Road"],
+["Madan Marg"],
+["Ayshoraya Path"],
+["Hospital Road"]
+],
+"nodes":[
+1043713570,
+1345861452,
+4692412216
+],
+"corners":[
+[28.269243,83.600747,0,64.1,1,151],
+[28.266590,83.601052,2,77.5,3,173],
+[28.269085,83.600082,0,75.9,3,161.3]
+]}

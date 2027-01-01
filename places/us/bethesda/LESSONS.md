@@ -1,0 +1,7 @@
+# What we learned in Bethesda, Maryland
+
+- **Bethesda has no border of its own.** OpenStreetMap has none for it, and the map also holds upper Northwest Washington, Friendship Heights, Chevy Chase and Glen Echo. Washington National Cathedral stands in Washington, DC, so never call it Bethesda's. It is on this map because no other map reaches it.
+- **Three laser scans meet here.** `npm run measure` reads the newest scan that covers the middle of the map. `site/scripts/art/bethesda-measure.mjs` reads Montgomery County's of 2018 first, then Virginia's of 2022 and Washington's of 2014 for the rest.
+- **Maryland has a newer scan, of December 2023, that we couldn't read.** The server of the US Geological Survey answered 429 to the usual number of requests, and gave 124 KB a second to one file at a time. That is more than a day for 12.6 GB. Try it again once the store that `builder/scan.mjs` reads has it. Until then, buildings finished after 2018 keep the height from the map.
+- **The map's private homes were read by hand.** `private` in `place.json` lists the houses whose names were taken out. Keep it when you build the map again.
+- **Look at the whole map after measuring.** The county's scan has a band of echoes 450 m up, over Chevy Chase. About 250 houses there became towers taller than any in the country, and every check passed. The script now leaves out the pieces of the scan that start above 340 m.

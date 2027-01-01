@@ -1,0 +1,23 @@
+{
+"w512111735":{"name":"Hotel Bijaya","use":"hotel"},
+"w512113556":{"name":"Rastiya Banijya Bank","use":"bank"},
+"w519367490":{"name":"Kailash Seondary School","use":"school"},
+"w541393243":{"name":"Gumba","use":"place_of_worship"},
+"w541394095":{"name":"Gwalekhor Ghumti Primary School","use":"school"},
+"w541396662":{"name":"Paninaula Hotel and Grocery Store","use":"hotel"},
+"w552168816":{"name":"Mahakal Prathamik Bidhyalaya","use":"school"},
+"w552401306":{"name":"UKALI Simkot Office"},
+"w553811097":{"name":"Shree Janajyoti Primary School","use":"school"},
+"w558471705":{"name":"bara mandir","use":"place_of_worship"},
+"w560295445":{"name":"grinding_mill"},
+"w560297127":{"name":"Shree Indra Primary School","use":"school"},
+"w562152868":{"name":"Maandu","use":"place_of_worship"},
+"w565541767":{"name":"Baal Bikas","use":"kindergarten"},
+"w565868360":{"name":"Kharpunath Mandir","use":"place_of_worship"},
+"w606764794":{"name":"Baragaun mill"},
+"w606764808":{"name":"Himali Danta Hotel","use":"hotel"},
+"w712260421":{"name":"Balabhadra Primary School","use":"school"},
+"w715519780":{"name":"Sarkideu Primary School","use":"school"},
+"w737233437":{"name":"Manilang","use":"place_of_worship"},
+"w737766808":{"name":"Kailash Higher Secondary School","use":"school"}
+}

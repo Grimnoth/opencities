@@ -1,0 +1,137 @@
+{
+  "id": "w326241117",
+  "name": "Carl Sandburg Home",
+  "by": "groundscoreapp2",
+  "shapeSources": [
+    "https://apps.nationalmap.gov/downloader/",
+    "https://commons.wikimedia.org/wiki/File:Carl_Sandburg_Home_National_Historic_Site_(7fea4485-5fbf-4db9-b9d7-c0a961b72380).jpg"
+  ],
+  "notes": "White clapboard main farmhouse gable roof (13.6 m peak on scan), lower west rear wing, and two-story Classical front portico measured from 2017 USGS 3DEP 1m LiDAR and Wikimedia Commons photos.",
+  "sections": [
+    {
+      "outline": [
+        [
+          35.2715178,
+          -82.4473092
+        ],
+        [
+          35.2714659,
+          -82.4473287
+        ],
+        [
+          35.2714242,
+          -82.4473444
+        ],
+        [
+          35.2713828,
+          -82.44736
+        ],
+        [
+          35.2713662,
+          -82.4473662
+        ],
+        [
+          35.2713087,
+          -82.447137
+        ],
+        [
+          35.2713774,
+          -82.4471111
+        ],
+        [
+          35.2713703,
+          -82.447083
+        ],
+        [
+          35.2714438,
+          -82.4470554
+        ],
+        [
+          35.2714518,
+          -82.4470873
+        ],
+        [
+          35.271466,
+          -82.4470819
+        ],
+        [
+          35.2714809,
+          -82.4471415
+        ],
+        [
+          35.2715097,
+          -82.4471306
+        ],
+        [
+          35.2715214,
+          -82.4471771
+        ],
+        [
+          35.2715341,
+          -82.447228
+        ],
+        [
+          35.2715006,
+          -82.4472407
+        ]
+      ],
+      "top": 6.5,
+      "windows": "separate",
+      "wall": "#edece6",
+      "roofColor": "#765848"
+    },
+    {
+      "outline": [
+        [
+          35.2714127,
+          -82.447332
+        ],
+        [
+          35.2713612,
+          -82.4471268
+        ],
+        [
+          35.2714643,
+          -82.447088
+        ],
+        [
+          35.2715157,
+          -82.4472932
+        ]
+      ],
+      "top": 13.5,
+      "roof": "gable",
+      "roofHeight": 5,
+      "windows": "separate",
+      "wall": "#edece6",
+      "roofColor": "#765848"
+    },
+    {
+      "outline": [
+        [
+          35.2714913,
+          -82.4472333
+        ],
+        [
+          35.2714702,
+          -82.4471491
+        ],
+        [
+          35.2715131,
+          -82.447133
+        ],
+        [
+          35.2715343,
+          -82.4472171
+        ]
+      ],
+      "top": 10.5,
+      "roof": "gable",
+      "roofHeight": 3,
+      "ridge": "short",
+      "windows": "separate",
+      "wall": "#edece6",
+      "roofColor": "#765848"
+    }
+  ]
+}

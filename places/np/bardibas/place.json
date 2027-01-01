@@ -1,0 +1,86 @@
+{
+  "id": "np/bardibas",
+  "name": "Bardibas",
+  "region": "Madhesh Province",
+  "country": "Nepal",
+  "kind": "city",
+  "center": [
+    26.9936,
+    85.8936
+  ],
+  "reach": 5000,
+  "population": 74361,
+  "populationSource": "https://www.citypopulation.de/en/nepal/mun/admin/mahottari/1803__bardibas/",
+  "qualifies": "Bardibas has about 74,361 people.",
+  "osm": "node/5672065541",
+  "style": "nepal",
+  "maintainers": [
+    "meravi"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 13325,
+    "drawn": 13325,
+    "recorded": 0,
+    "floors": 0,
+    "guessed": 13325,
+    "sections": 2,
+    "bridges": 3,
+    "trees": 47232,
+    "mappedTrees": 4
+  },
+  "relief": 193,
+  "built": "2027-01-01",
+  "added": "2027-01-01",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "World Bank Climate Change Knowledge Portal, ERA5 0.25 degree (contains modified Copernicus Climate Change Service information)",
+      "license": "CC BY 4.0",
+      "url": "https://datacatalog.worldbank.org/search/dataset/0065626/climate-change-knowledge-portal-observed-climate-data-era5-0-25-degree",
+      "used": "Average rain and warmth, for how wild grass looks"
+    }
+  ],
+  "view": {
+    "at": [
+      26.9936,
+      85.8936
+    ],
+    "facing": 35,
+    "distance": 600,
+    "rise": 0.35
+  },
+  "landmarks": [
+    {
+      "id": "w910049630",
+      "name": "Bardibas Municipal Office"
+    },
+    {
+      "id": "w1032639858",
+      "name": "hotel yes pvt.ltd."
+    },
+    {
+      "id": "w950290778",
+      "name": "Ritu Medical Hall"
+    },
+    {
+      "id": "w949721799",
+      "name": "CIAA Bardibas"
+    },
+    {
+      "id": "w951419561",
+      "name": "HK veterinary Center"
+    }
+  ]
+}

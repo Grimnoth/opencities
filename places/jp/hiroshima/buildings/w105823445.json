@@ -9,5 +9,50 @@
       "checked": "2026-12-28"
     }
   },
-  "notes": "The building’s own page gives this height."
+  "notes": "The building's own page gives 51.5 m. The outline is OpenStreetMap's. A plain shape: the windows and the color are typical, and the open deck at the top isn't drawn.",
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/105823445",
+    "https://www.orizurutower.jp/en/about/facility/"
+  ],
+  "sections": [
+    {
+      "outline": [
+        [
+          34.3958261,
+          132.4545346
+        ],
+        [
+          34.3957355,
+          132.4549243
+        ],
+        [
+          34.395706,
+          132.4549456
+        ],
+        [
+          34.395508,
+          132.454875
+        ],
+        [
+          34.3954909,
+          132.454837
+        ],
+        [
+          34.3955959,
+          132.4544539
+        ],
+        [
+          34.3956346,
+          132.4544259
+        ],
+        [
+          34.3958059,
+          132.4544859
+        ]
+      ],
+      "top": 51.5,
+      "wall": "#b9b7b0",
+      "windows": "bands"
+    }
+  ]
 }

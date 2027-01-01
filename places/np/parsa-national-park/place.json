@@ -1,0 +1,186 @@
+{
+  "id": "np/parsa-national-park",
+  "name": "Parsa National Park",
+  "region": "Madhesh Province",
+  "country": "Nepal",
+  "names": {
+    "zh": {
+      "name": "帕萨国家公园",
+      "region": "摩提舍省"
+    },
+    "hi": {
+      "name": "पर्सा राष्ट्रिय निकुञ्‍ज",
+      "region": "मधेश प्रदेश"
+    },
+    "ne": {
+      "name": "पर्सा राष्ट्रिय निकुञ्‍ज",
+      "region": "मधेश प्रदेश"
+    }
+  },
+  "kind": "park",
+  "center": [
+    27.285,
+    84.955
+  ],
+  "reach": 6000,
+  "population": null,
+  "populationSource": null,
+  "qualifies": "Parsa National Park is a protected national or major park.",
+  "osm": "relation/4815272",
+  "wikidata": "Q4351857",
+  "style": "park",
+  "maintainers": [
+    "meravi"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 1897,
+    "drawn": 1897,
+    "recorded": 0,
+    "floors": 0,
+    "guessed": 1897,
+    "sections": 0,
+    "bridges": 3,
+    "trees": 44643,
+    "mappedTrees": 0
+  },
+  "relief": 362,
+  "built": "2027-01-01",
+  "added": "2027-01-01",
+  "view": {
+    "at": [
+      27.2835,
+      84.984
+    ],
+    "facing": 330,
+    "distance": 1400,
+    "rise": 0.3
+  },
+  "landmarks": [
+    {
+      "id": "n9784752660",
+      "name": "Sangechhyoiling Buddhist Monastery",
+      "shape": [
+        {
+          "ends": [
+            [
+              27.28094,
+              84.9909
+            ],
+            [
+              27.28106,
+              84.9909
+            ]
+          ],
+          "width": 14,
+          "low": 139,
+          "high": 149
+        }
+      ]
+    },
+    {
+      "id": "w343243502",
+      "name": "Paradise Cottage And Restaurant",
+      "shape": [
+        {
+          "ends": [
+            [
+              27.28134,
+              84.9842
+            ],
+            [
+              27.28146,
+              84.9842
+            ]
+          ],
+          "width": 14,
+          "low": 141,
+          "high": 151
+        }
+      ]
+    },
+    {
+      "id": "n9784752654",
+      "name": "Jame Masjid",
+      "shape": [
+        {
+          "ends": [
+            [
+              27.27904,
+              84.9895
+            ],
+            [
+              27.27916,
+              84.9895
+            ]
+          ],
+          "width": 14,
+          "low": 135,
+          "high": 145
+        }
+      ]
+    },
+    {
+      "id": "w209791002",
+      "name": "Nepal Oil Corporation",
+      "shape": [
+        {
+          "ends": [
+            [
+              27.27624,
+              84.9873
+            ],
+            [
+              27.27636,
+              84.9873
+            ]
+          ],
+          "width": 14,
+          "low": 129,
+          "high": 139
+        }
+      ]
+    },
+    {
+      "id": "n9784752636",
+      "name": "Shree Thani Devi School",
+      "shape": [
+        {
+          "ends": [
+            [
+              27.29984,
+              84.9963
+            ],
+            [
+              27.29996,
+              84.9963
+            ]
+          ],
+          "width": 14,
+          "low": 181,
+          "high": 191
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "World Bank Climate Change Knowledge Portal, ERA5 0.25 degree (contains modified Copernicus Climate Change Service information)",
+      "license": "CC BY 4.0",
+      "url": "https://datacatalog.worldbank.org/search/dataset/0065626/climate-change-knowledge-portal-observed-climate-data-era5-0-25-degree",
+      "used": "Average rain and warmth, for how wild grass looks"
+    }
+  ]
+}

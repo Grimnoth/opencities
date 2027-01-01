@@ -303,5 +303,10 @@
       "url": "https://github.com/william-wei-zhu/opencities/blob/main/places/ch/bern/SOURCES.md",
       "used": "Photos that the Zytglogge is drawn after, and the colors of the walls and paving at the Bern Temple"
     }
+  ],
+  "blossoms": {"from": "03-25", "to": "04-15", "source": "https://bern.com/en/news/stories-and-recommendations/cherry-blossoms-at-the-rose-garden", "checked": "2026-12-31"},
+  "famousTrees": [
+    {"species": "Prunus x yedoensis", "parks": [[46.9517, 7.4606]], "share": 0.3, "only": true, "source": "https://bern.com/en/news/stories-and-recommendations/cherry-blossoms-at-the-rose-garden", "checked": "2026-12-31"},
+    {"species": "Prunus x yedoensis", "streets": ["Aargauerstalden"], "count": 36, "rows": true, "apart": 10, "tall": 7, "between": [[46.94838, 7.46001], [46.9504, 7.4612]], "source": "https://www.bern.ch/mediencenter/medienmitteilungen/aktuell_ptk/neue-japanische-zierkirschen-fuer-den-aargauerstalden/dokumente/press-release-new-somei-yoshino-trees-for.pdf", "checked": "2026-12-31"}
   ]
 }

@@ -1,0 +1,49 @@
+{
+  "w219072007": {
+    "name": "Pashupati high school ground",
+    "use": "school"
+  },
+  "w223823089": {
+    "name": "GyanJyoti Primary School",
+    "use": "school"
+  },
+  "w223823090": {
+    "name": "GyanJyoti Primary School",
+    "use": "house"
+  },
+  "w223823091": {
+    "name": "GyanJyoti Primary School",
+    "use": "school"
+  },
+  "w223823092": {
+    "name": "Lahan Traffic Office"
+  },
+  "w526742476": {
+    "name": "Surunga Municipality"
+  },
+  "w537897606": {
+    "name": "Surunga Municipality",
+    "use": "government",
+    "website": "https://www.surungamun.gov.np/"
+  },
+  "w787891299": {
+    "name": "Lifeline Care Hospital And Research Centre Pvt. Ltd.",
+    "height": 7.4,
+    "use": "hospital"
+  },
+  "w916711483": {
+    "name": "Lahan Municipality",
+    "use": "government",
+    "website": "https://www.lahanmun.gov.np/"
+  },
+  "w1223669572": {
+    "name": "Siddhartha Bank Limited",
+    "height": 10.7,
+    "architect": "Chaudhary's Complex",
+    "use": "commercial"
+  },
+  "n6270819093": {
+    "name": "Sagarmatha Choudhary Eye Hospital",
+    "use": "hospital"
+  }
+}

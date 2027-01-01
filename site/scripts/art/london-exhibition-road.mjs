@@ -24,7 +24,7 @@ function color(s, v) {
 const look = await picture({ long: PITCH, wide: 2 * HALF, pixels: [1024, 2016], color }), wide = place.scene.roads.filter(([w]) => w >= 13), pieces = between(crossings(wide, line, HALF, 0.5), 0, line.long), models = groups(pieces.flatMap(([a, b]) => { const n = Math.ceil((b - a) / 260); return Array.from({ length: n }, (_, i) => [a + ((b - a) * i) / n, a + ((b - a) * (i + 1)) / n]); }), 420);
 console.log(pieces.map(([a, b]) => `${Math.round(a)} to ${Math.round(b)} m`).join(", "));
 for (const [k, parts] of models.entries()) await place.model({
-  at: line.at((parts[0][0] + parts.at(-1)[1]) / 2, 0), id: `exhibition-road-${k + 1}`, name: "Exhibition Road", building: "w641757059",
+  at: line.at((parts[0][0] + parts.at(-1)[1]) / 2, 0), id: `exhibition-road-${k + 1}`, name: "Exhibition Road", building: "w2693172",
   notes: `Part ${k + 1} of ${models.length} of Exhibition Road's granite. The architects give the stones, 15 cm cubes of pink and gray, and the bands, 1.75 m wide and 12 m apart. That the bands cross and run at 45 degrees is judged from photos. So are the colors, and where the drains and ridged stones along the roadway lie. Left out: the masts, bollards, benches, bus stops and the round spots of asphalt at some corners.`,
 }, (to) => { for (const [from, end] of parts) ribbon(to, line, look, { from, to: end, u0: -HALF, u1: HALF, up: UP, across: 8, edge: "stone #8f8c88", plain: "stone #918d89" }); });
 for (const [a, b] of pieces) for (const u of [-10, -6.6, -3.3, 0, 3.3, 6.6, 10]) place.hold(line, a + 1.8, b - 1.8, u, 1.8, UP - 0.01);

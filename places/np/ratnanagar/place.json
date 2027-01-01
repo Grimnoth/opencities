@@ -1,0 +1,96 @@
+{
+  "id": "np/ratnanagar",
+  "name": "Ratnanagar",
+  "region": "Bagmati Province",
+  "country": "Nepal",
+  "kind": "city",
+  "center": [
+    27.6247,
+    84.5131
+  ],
+  "reach": 5000,
+  "population": 89905,
+  "populationSource": "https://citypopulation.de/en/nepal/mun/admin/chitwan/3507__ratnanagar/",
+  "qualifies": "Ratnanagar has about 89,905 people.",
+  "osm": "relation/12393262",
+  "style": "nepal",
+  "maintainers": [
+    "meravi"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 36920,
+    "drawn": 26000,
+    "recorded": 1,
+    "floors": 10,
+    "guessed": 25989,
+    "sections": 5,
+    "bridges": 5,
+    "trees": 50813,
+    "mappedTrees": 52,
+    "joined": 10920,
+    "blocks": 5667
+  },
+  "relief": 47,
+  "built": "2027-01-01",
+  "added": "2027-01-01",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "World Bank Climate Change Knowledge Portal, ERA5 0.25 degree (contains modified Copernicus Climate Change Service information)",
+      "license": "CC BY 4.0",
+      "url": "https://datacatalog.worldbank.org/search/dataset/0065626/climate-change-knowledge-portal-observed-climate-data-era5-0-25-degree",
+      "used": "Average rain and warmth, for how wild grass looks"
+    }
+  ],
+  "private": [
+    "w206964798",
+    "w207264525",
+    "w344389688",
+    "w519487751",
+    "w1174585626",
+    "w1313046897"
+  ],
+  "view": {
+    "at": [
+      27.6247,
+      84.5131
+    ],
+    "facing": 35,
+    "distance": 600,
+    "rise": 0.35
+  },
+  "landmarks": [
+    {
+      "id": "w344385185",
+      "name": "Gunjaman Singh Hospital"
+    },
+    {
+      "id": "w1148265683",
+      "name": "Ratnanagar-12 Ward Office"
+    },
+    {
+      "id": "w1096508795",
+      "name": "Chitwan Nationa Park Safari Booking"
+    },
+    {
+      "id": "w207269847",
+      "name": "NEW CAPITAL HIGHER SECONDARY SCHOOL/ COLLEGE"
+    },
+    {
+      "id": "w520209690",
+      "name": "Riverside Hotel and Lodge"
+    }
+  ]
+}

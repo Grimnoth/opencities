@@ -1,0 +1,159 @@
+{
+  "id": "np/changunarayan",
+  "name": "Changunarayan",
+  "region": "Bagmati Province",
+  "country": "Nepal",
+  "names": {
+    "hi": {
+      "name": "चाँगुनारायण",
+      "region": "बागमती प्रदेश"
+    },
+    "ne": {
+      "name": "चाँगुनारायण",
+      "region": "बागमती प्रदेश"
+    }
+  },
+  "kind": "city",
+  "center": [
+    27.7125,
+    85.4155
+  ],
+  "reach": 2500,
+  "population": null,
+  "populationSource": null,
+  "qualifies": "Changunarayan is a city, a town or a village.",
+  "osm": "node/6652889772",
+  "wikidata": null,
+  "within": {
+    "city": "Bhaktapur",
+    "wikidata": "Q843138",
+    "source": "https://www.openstreetmap.org/node/6652889772",
+    "checked": "2027-01-01"
+  },
+  "style": "nepal",
+  "maintainers": [
+    "meravi"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 13559,
+    "drawn": 13559,
+    "recorded": 32,
+    "floors": 262,
+    "guessed": 13265,
+    "sections": 222,
+    "bridges": 1,
+    "trees": 43897,
+    "mappedTrees": 11
+  },
+  "relief": 170,
+  "built": "2027-01-01",
+  "added": "2027-01-01",
+  "view": {
+    "at": [
+      27.7155,
+      85.4275
+    ],
+    "facing": 60,
+    "distance": 700,
+    "rise": 0.35
+  },
+  "landmarks": [
+    {
+      "id": "w697671096",
+      "name": "Changu Museum"
+    },
+    {
+      "id": "w1166099374",
+      "name": "Kalika Gufa",
+      "shape": [
+        {
+          "ends": [
+            [
+              27.71333,
+              85.42498
+            ],
+            [
+              27.71345,
+              85.42498
+            ]
+          ],
+          "width": 14,
+          "low": 119,
+          "high": 129
+        }
+      ]
+    },
+    {
+      "id": "w244008936",
+      "name": "Gram Mukteshwar Mahadev Temple"
+    },
+    {
+      "id": "w346252954",
+      "name": "Hrisheshwar Mahadev Mandir"
+    },
+    {
+      "id": "w186266672",
+      "name": "Nepal Engineering College"
+    }
+  ],
+  "private": [
+    "w1036214148",
+    "w1036214369",
+    "w1036215047",
+    "w1036215247",
+    "w1036215344",
+    "w1036215389",
+    "w1036215406",
+    "w1036217463",
+    "w1036217465",
+    "w1036217466",
+    "w1164503375",
+    "w1175017138",
+    "w1374035792",
+    "w1380908450",
+    "w1380908451",
+    "w1380908452",
+    "w1554688791",
+    "w207186017",
+    "w209639019",
+    "w211891579",
+    "w214788055",
+    "w214788590",
+    "w216737932",
+    "w238547333",
+    "w238547406",
+    "w238547457",
+    "w238547472",
+    "w239845709",
+    "w239859568",
+    "w240117057",
+    "w302985285",
+    "w340774659",
+    "w569601958",
+    "w669472471",
+    "w677031318",
+    "w699324343",
+    "w899436275"
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "World Bank Climate Change Knowledge Portal, ERA5 0.25 degree (contains modified Copernicus Climate Change Service information)",
+      "license": "CC BY 4.0",
+      "url": "https://datacatalog.worldbank.org/search/dataset/0065626/climate-change-knowledge-portal-observed-climate-data-era5-0-25-degree",
+      "used": "Average rain and warmth, for how wild grass looks"
+    }
+  ]
+}

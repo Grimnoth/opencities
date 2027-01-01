@@ -99,7 +99,7 @@
   ],
   "counts": {
     "mapped": 125470,
-    "drawn": 37844,
+    "drawn": 37838,
     "recorded": 11702,
     "floors": 331,
     "guessed": 13967,
@@ -111,8 +111,8 @@
     "measured": 24609,
     "notMeasured": 1341,
     "joined": 79816,
-    "blocks": 42497,
-    "ownHouses": 11844
+    "blocks": 42491,
+    "ownHouses": 11838
   },
   "relief": 5,
   "built": "2026-12-26",

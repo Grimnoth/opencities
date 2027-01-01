@@ -1,7 +1,7 @@
 // Puts the drawings of osaka-umeda.mjs on the real outlines of the map, which are in osaka-umeda.json (© OpenStreetMap contributors, ODbL).
-import { readFileSync } from "node:fs";
+import { readFileSync } from "node:fs"; import { pathToFileURL } from "node:url";
 import { shape } from "./tools.mjs"; import { block } from "./osaka-umeda-parts.mjs";
-import { oneDojima } from "./osaka-umeda-dojima.mjs"; import { owners, towerA, towerB, towerC } from "./osaka-umeda-grandfront.mjs"; import { sky } from "./osaka-umeda-sky.mjs"; import { northGate, roof, southGate } from "./osaka-umeda-station.mjs";
+import { oneDojima } from "./osaka-umeda-dojima.mjs"; import { owners, towerA, towerB, towerC } from "./osaka-umeda-grandfront.mjs"; import { sky } from "./osaka-umeda-sky.mjs"; import { northGate, roof, southGate } from "./osaka-umeda-station.mjs"; import { groundAt, hall, slabOver, street } from "./osaka-umeda-hall.mjs"; import { PLACE } from "./osaka-ground.mjs";
 const MAIN = { "umeda-sky-building": sky, "north-gate-building": northGate, "south-gate-building": southGate, "grand-front-tower-a": towerA, "grand-front-tower-b": towerB, "grand-front-tower-c": towerC, "grand-front-owners-tower": owners, "one-dojima": oneDojima };
 export const REAL = JSON.parse(readFileSync(new URL("./osaka-umeda.json", import.meta.url))).buildings;
 /** Straight lines between [drawn, real] pairs, going on at the same slope past both ends. */
@@ -18,11 +18,14 @@ const outside = (x, z, r) => { let inn = false, d = 1e9; r.forEach(([ax, az], i)
 function tidy(s, own) { for (const [m, p] of s.sets) { const keep = []; for (let i = 0; i < p.length; i += 9) { const x = (p[i] + p[i + 3] + p[i + 6]) / 3, z = (p[i + 2] + p[i + 5] + p[i + 8]) / 3, top = Math.max(p[i + 1], p[i + 4], p[i + 7]); if (top < (m.startsWith("leaf") ? 14 : 3) && own.every((o) => outside(x, z, o.ring) > 2.5)) continue; for (let k = 0; k < 9; k++) keep.push(p[i + k]); } if (keep.length) s.sets.set(m, keep); else s.sets.delete(m); } }
 /** Joins the most alike colors of one surface until there are at most 17. */
 function fewer(s, most = 17) { const rgb = (m) => [1, 3, 5].map((k) => parseInt(m.split(" ")[1].slice(k, k + 2), 16)); while (s.sets.size > most) { let best = null; const l = [...s.sets.keys()]; for (const a of l) for (const b of l) if (a < b && a.split(" ")[0] === b.split(" ")[0]) { const d = Math.hypot(...rgb(a).map((v, i) => v - rgb(b)[i])); if (!best || d < best[0]) best = [d, a, b]; } const [, a, b] = best, [to, from] = s.sets.get(a).length >= s.sets.get(b).length ? [a, b] : [b, a]; const list = s.sets.get(to); for (const v of s.sets.get(from)) list.push(v); s.sets.delete(from); } }
+/** The street under Osaka Station, in its own frame. */
+export const stationStreet = () => street(groundAt(REAL["osaka-station"], pathToFileURL(PLACE)));
 /** turn: clockwise degrees. at: [lat, lon]. from: parts, each with the way it moves into the turned frame, in meters east and south of `at`. */
 export const PLACES = {
-  "osaka-station": { real: "osaka-station", from: [[() => roof({ tracks: false }), shift(-16.5, 2)]], more(s, r) { block(s, "concrete #a9a69e", r[0].ring, 0, 6.2); } },
+  "osaka-station": { real: "osaka-station", from: [[() => roof({ tracks: false }), shift(-16.5, 2)]], more: (s) => slabOver(s) },
+  "osaka-station-street": { real: "osaka-station", from: [], more: (s) => hall(s, stationStreet()) },
   "umeda-sky-building": { real: "umeda-sky", from: [["umeda-sky-building", plan([[-54, -54.4], [-27, -27.2], [27, 27.2], [54, 54.4]], [[-27, -27.7], [27, 27.7]])]] },
-  "north-gate-building": { real: "north-gate", from: [["north-gate-building", (x, z) => [ngX(x), x < 37 ? ngWest(z) : ngEast(z)]]], more(s, r) { for (const p of r) if (p.height < 10) block(s, "concrete #b7b3aa", p.ring, 0, p.height); } },
+  "north-gate-building": { real: "north-gate", from: [["north-gate-building", (x, z) => [ngX(x), x < 37 ? ngWest(z) : ngEast(z)]]], more(s, r) { block(s, "concrete #b7b3aa", r[2].ring, 0, r[2].height); } }, // the other low shape is the station's own passage, in osaka-umeda-hall.mjs
   "south-gate-building": { real: "south-gate", from: [["south-gate-building", plan([[-50, -61.8], [50, 61.6]], [[-26, -30], [18, 4.6], [41, 31.5]])]] },
   "grand-front-osaka-north": { real: "grand-front-north", from: [
     ["grand-front-tower-b", plan([[-41, -40.7], [-12.2, -20], [38.2, 35.5], [41, 40.8]], [[-48, -1.5], [-21.2, 31.4], [41.2, 86.8], [48, 96]])],

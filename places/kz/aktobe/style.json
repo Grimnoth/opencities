@@ -1,0 +1,10 @@
+{
+  "about": "Cream and white panels, ochre plaster, red brick and blue glass, with gray, blue and rust metal roofs on dry steppe ground.",
+  "walls": ["#e4dac3", "#d4b98c", "#c9c6bf", "#a9604a", "#eeeae0", "#8fa5b3", "#b8a386"],
+  "roofs": ["#9a9994", "#7f8a92", "#bbb8b0"],
+  "ground": "#aba184",
+  "road": "#636568",
+  "green": "#6a7d4a",
+  "tiles": ["#8a4d40", "#4f6f86", "#6b756f", "#965f4c"],
+  "glass": 0.4
+}

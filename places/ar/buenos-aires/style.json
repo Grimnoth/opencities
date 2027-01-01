@@ -1,0 +1,10 @@
+{
+  "about": "Gray and cream render that imitates stone, painted concrete apartment blocks and some red brick, under flat roofs of tile and gravel, with slate gray mansards along the avenues.",
+  "walls": ["#d6cebf", "#c4baa8", "#e2dccf", "#b5aca0", "#cbb79a", "#a8a49c", "#b07f66"],
+  "roofs": ["#a8988a", "#96938d", "#b98e78", "#bdb8ae"],
+  "ground": "#a29d92",
+  "road": "#626367",
+  "green": "#5c7c45",
+  "tiles": ["#5a6066", "#6b6e70", "#9a5f4a"],
+  "glass": 0.35
+}

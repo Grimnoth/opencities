@@ -3,8 +3,8 @@ import { lean, pick, steps } from "./parts.ts";
 
 const CREAM = rgb("#f0e8d6"), SHADE = rgb("#4b463f");
 
-/** A low gable over a porch, with a wide overhang, boards in its triangle and beams that show. */
-function porchGable(k: Kit, u0: number, u1: number, h: number, rise: number, deep: number, wall: Color, roof: Color, trim: Color, fine: boolean) {
+/** A low gable over a porch, with a wide overhang, boards in its triangle and beams that show. Queenslanders share it. */
+export function porchGable(k: Kit, u0: number, u1: number, h: number, rise: number, deep: number, wall: Color, roof: Color, trim: Color, fine: boolean) {
   const mid = (u0 + u1) / 2, out = 0.45, half = (u1 - u0) / 2 + out, l = Math.hypot(half, rise), tip = h + rise;
   for (const s of [-1, 1] as const) {
     const edge = mid + s * half, a = [edge, h, 0] as const, b = [edge, h, deep + out] as const, c = [mid, tip, deep + out] as const, d = [mid, tip, 0] as const;

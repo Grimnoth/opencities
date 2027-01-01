@@ -1,0 +1,116 @@
+{
+  "id": "np/malangwa",
+  "name": "Malangwa",
+  "region": "Madhesh Province",
+  "country": "Nepal",
+  "kind": "city",
+  "center": [
+    26.85395,
+    85.56143
+  ],
+  "reach": 6000,
+  "elevation": 84.3,
+  "population": 54550,
+  "populationSource": "https://citypopulation.de/en/nepal/mun/admin/sarlahi/1918__malangwa/",
+  "qualifies": "Malangwa has about 54,550 people.",
+  "osm": "relation/10532299",
+  "style": "city",
+  "maintainers": [
+    "meravi"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 28536,
+    "drawn": 26000,
+    "recorded": 0,
+    "floors": 0,
+    "guessed": 26000,
+    "sections": 0,
+    "bridges": 3,
+    "trees": 43552,
+    "mappedTrees": 0
+  },
+  "relief": 18,
+  "built": "2026-12-31",
+  "added": "2026-12-31",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "view": {
+    "at": [
+      26.85395,
+      85.56143
+    ],
+    "facing": 35,
+    "distance": 600,
+    "rise": 0.35
+  },
+  "landmarks": [
+    {
+      "id": "n9791697830",
+      "name": "Sarlahi Campus",
+      "shape": [
+        {
+          "ends": [
+            [
+              26.86476,
+              85.55751
+            ],
+            [
+              26.8649,
+              85.55751
+            ]
+          ],
+          "width": 20,
+          "low": 0,
+          "high": 12
+        }
+      ]
+    },
+    {
+      "id": "n13176447447",
+      "name": "Ram Janaki Math",
+      "shape": [
+        {
+          "ends": [
+            [
+              26.86473,
+              85.51128
+            ],
+            [
+              26.86487,
+              85.51128
+            ]
+          ],
+          "width": 20,
+          "low": 0,
+          "high": 12
+        }
+      ]
+    },
+    {
+      "id": "w835425581",
+      "name": "Malangawa Municipality"
+    },
+    {
+      "id": "w787158475",
+      "name": "Malangwa Hospital"
+    },
+    {
+      "id": "w1044721795",
+      "name": "Ward No 3 Office"
+    }
+  ],
+  "wikidata": "Q1923693"
+}

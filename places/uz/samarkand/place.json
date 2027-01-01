@@ -1,0 +1,167 @@
+{
+  "id": "uz/samarkand",
+  "name": "Samarkand",
+  "region": "Samarqand Region",
+  "country": "Uzbekistan",
+  "names": {
+    "zh": {
+      "name": "撒马尔罕",
+      "region": "撒马尔罕州"
+    },
+    "es": {
+      "name": "Samarcanda",
+      "region": "Provincia de Samarcanda"
+    },
+    "fr": {
+      "name": "Ville de Samarcande",
+      "region": "Province de Samarcande"
+    },
+    "ja": {
+      "name": "サマルカンド",
+      "region": "サマルカンド州"
+    },
+    "de": {
+      "name": "Samarkand",
+      "region": "Provinz Samarkand"
+    },
+    "pt": {
+      "name": "Samarcanda",
+      "region": "Samarcanda"
+    },
+    "it": {
+      "name": "Samarcanda",
+      "region": "Regione di Samarcanda"
+    },
+    "ko": {
+      "name": "사마르칸트",
+      "region": "사마르칸트주"
+    },
+    "hi": {
+      "name": "समरक़ंद",
+      "region": "समरक़न्द प्रान्त"
+    },
+    "pl": {
+      "name": "Samarkanda",
+      "region": "Wilajet samarkandzki"
+    },
+    "ru": {
+      "name": "Самарканд",
+      "region": "Самаркандская область"
+    },
+    "he": {
+      "name": "עיר סמרקנד",
+      "region": "Samarqand Viloyati"
+    },
+    "fi": {
+      "name": "Samarkand",
+      "region": "Samarkandin alue"
+    },
+    "ar": {
+      "name": "مدينة سمرقند",
+      "region": "ولاية سمرقند"
+    },
+    "id": {
+      "name": "Samarqand shahri",
+      "region": "Provinsi Samarqand"
+    },
+    "tr": {
+      "name": "Semerkant Şehri",
+      "region": "Semerkant ili"
+    },
+    "vi": {
+      "name": "Samarkand",
+      "region": "Samarqand"
+    },
+    "ne": {
+      "name": "Samarqand shahri",
+      "region": "Samarqand Viloyati"
+    },
+    "th": {
+      "name": "ซามาร์กันต์",
+      "region": "Samarqand Viloyati"
+    }
+  },
+  "kind": "city",
+  "center": [
+    39.66,
+    66.982
+  ],
+  "reach": 4000,
+  "population": 573200,
+  "populationSource": "https://www.openstreetmap.org/relation/15589846",
+  "qualifies": "Samarkand has about 573,200 people.",
+  "osm": "relation/15589846",
+  "wikidata": "Q5753",
+  "style": "samarkand",
+  "maintainers": [
+    "Nuruddinjr"
+  ],
+  "photos": null,
+  "most": 44200,
+  "counts": {
+    "mapped": 50162,
+    "drawn": 44200,
+    "recorded": 18,
+    "floors": 1411,
+    "guessed": 42771,
+    "sections": 72,
+    "bridges": 43,
+    "trees": 11903,
+    "mappedTrees": 39
+  },
+  "relief": 78,
+  "built": "2026-12-30",
+  "added": "2026-12-30",
+  "view": {
+    "at": [
+      39.6551,
+      66.9757
+    ],
+    "facing": 350,
+    "distance": 250,
+    "rise": 0.2
+  },
+  "walk": {
+    "at": [
+      39.6541,
+      66.97585
+    ],
+    "facing": 350
+  },
+  "landmarks": [
+    {"id":"r2437664","name":"Registan","wikidata":"Q1373583","also":["r2437665","r2437666"],"names":{"zh":"雷吉斯坦廣場","es":"Registán","fr":"Régistan","ja":"レギスタン広場","de":"Registan","pt":"Registan","it":"Registan","ko":"레기스탄","pl":"Registan","ru":"Регистан","he":"רגיסטן","fi":"Registan","ar":"ريجستان","id":"Registan","tr":"Registan","vi":"Quảng trường Registan","th":"รีจิสถาน"}},
+    {"id":"r17849587","name":"Gur-e-Amir","wikidata":"Q1256223","names":{"zh":"帖木儿陵","es":"Gur-e Amir","fr":"Gour Emir","ja":"グーリ・アミール廟","de":"Gur-Emir-Mausoleum","pt":"Mausoléu de Gur-Emir","it":"Mausoleo di Tamerlano","hi":"गोर-ए-अमीर","pl":"Gur-i Mir","ru":"Гур Эмир","he":"גור-י אמיר","fi":"Gur-Emir","ar":"كور أمير","id":"Gur-e Amir","tr":"Gur-i Emir","vi":"Gur-e Amir","th":"เกอรืออามีร์"}},
+    {"id":"r17797143","name":"Bibi-Khanym Mosque","wikidata":"Q679218","names":{"zh":"撒马尔罕比比哈努姆清真寺","es":"Mezquita de Bibi Janum","fr":"Mosquée Bibi-Khanym","ja":"ビービー・ハーヌム・モスク","de":"Bibi-Chanum-Moschee","pt":"Mesquita de Bibi Hanim","it":"Moschea di Bibi-Khanym","ko":"비비하눔 사원","hi":"बीबी-खानम मस्जिद","ru":"Биби Ханум","fi":"Bibi Khanumin moskeija","ar":"مسجد بيبي خانم","id":"Masjid Bibi Khanim","tr":"Bibi Hanım Camii"}},
+    {"id":"w167462759","name":"Shah-i-Zinda","wikidata":"Q671935","names":{"es":"Shah-i-Zinda","fr":"Chah-e-Zindeh","ja":"シャーヒ・ズィンダ廟群","de":"Shohizinda","pt":"Shakhi-Zinda","it":"Shah-i-Zinda","hi":"शाह-ए-ज़िंदा","ru":"Шахи Зинда","fi":"Shahi Zinda","ar":"ضريح قثم بن العباس","tr":"Şah-ı Zinde","vi":"Shah-i-Zinda","th":"ชอฮีซินดา"}},
+    {"id":"w235763689","name":"Ulugh Beg Observatory","wikidata":"Q608580","names":{"zh":"兀鲁伯天文台","es":"Observatorio de Ulugh Beg","fr":"Observatoire astronomique d'Ulugh Beg","ja":"ウルグ・ベク天文台","de":"Ulug Begs Observatorium","pt":"Observatório de Ulugh Beg","it":"Osservatorio di Ulugh Beg","ko":"울루그벡 천문대","hi":"उलूग बेग वेधशाला","ru":"Обсерватория Улугбека","he":"מצפה הכוכבים אולוג בג","ar":"مرصد ألغ بك","tr":"Uluğ Bey Rasathanesi","th":"หอดูดาวอูลุฆ เบก"}}
+  ],
+  "private": [
+    "n11983453704",
+    "n11985783065",
+    "n11999132635",
+    "n13679629001",
+    "n14055928301",
+    "n14057714001",
+    "w972509314"
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights along the water"
+    },
+    {
+      "name": "OpenGeoHub, GEDTM30 v1.2, edited by OpenCities",
+      "license": "CC BY 4.0",
+      "url": "https://zenodo.org/records/18887460",
+      "used": "Ground heights"
+    }
+  ]
+}

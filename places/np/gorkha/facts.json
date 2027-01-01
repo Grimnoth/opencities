@@ -1,0 +1,47 @@
+{
+  "w340429950": {
+    "name": "Gorkha District Hospital",
+    "use": "hospital"
+  },
+  "w340872547": {
+    "name": "Gorkha Municipality",
+    "use": "government"
+  },
+  "w340888208": {
+    "name": "Shree Mahendra Jyoti Higher Secondary School",
+    "use": "school"
+  },
+  "w340892694": {
+    "name": "Gorkha Post Office",
+    "use": "post_office"
+  },
+  "w341100934": {
+    "name": "Gorkha Municipality Canteen"
+  },
+  "w341128785": {
+    "name": "Multipurpose Community Centre/Evacuation Centre",
+    "use": "public_building"
+  },
+  "w341172888": {
+    "name": "Siranchowk Gaunpalika",
+    "website": "https://www.siranchowkmun.gov.np/"
+  },
+  "w343343832": {
+    "name": "builing"
+  },
+  "w444721524": {
+    "name": "Annapurna Temple",
+    "use": "place_of_worship"
+  },
+  "w966471806": {
+    "name": "Gorkha Musuem"
+  },
+  "w1351996153": {
+    "name": "Shree Suryamukhi English Boarding School",
+    "height": 10.8
+  },
+  "r4839941": {
+    "name": "Tallo Durbar Prithivi Museum",
+    "use": "museum"
+  }
+}

@@ -289,6 +289,14 @@ test("numbered streets stay, but not unsigned alley numbers or labels too wide f
   assert.deepEqual(crossing(la, avenue, { ...long, short_name: "Kosciuszko Way" }).names, [["Avenue 26"], ["Kosciuszko Way"]]);
 });
 
+test("Los Angeles blades stop at the city line, not the regional bounding box", () => {
+  const la = signPlace(new URL("../../../places/us/los-angeles/", import.meta.url).pathname, { id: "us/los-angeles", center: [34.09, -118.285] });
+  assert.equal(signStyle(la, [34.1016, -118.3267]), "los-angeles");
+  assert.equal(signStyle(la, [34.090697, -118.344075]), "generic");
+  assert.equal(signStyle({ id: "us/culver-city", center: [34.02112, -118.39647] }), "generic");
+  assert.equal(signStyle({ id: "us/beverly-hills", center: [34.06965, -118.39631] }), "beverly-hills");
+});
+
 test("a district's lettering stops at its boundary even if the map center is outside", () => {
   for (const [id, name, style, center, inside] of [
     ["us/honolulu", "Honolulu", "waikiki", [21.298, -157.84], [21.278, -157.828]],

@@ -1,0 +1,114 @@
+{
+  "id": "np/khalanga",
+  "name": "Khalanga",
+  "region": "Sudurpashchim Province",
+  "country": "Nepal",
+  "kind": "city",
+  "center": [
+    29.845,
+    80.5428
+  ],
+  "reach": 6000,
+  "population": 24081,
+  "populationSource": "https://www.citypopulation.de/en/nepal/mun/admin/darchula/7505__mahakali/",
+  "qualifies": "Khalanga is in Mahakali Municipality, which has about 24,081 people.",
+  "osm": "relation/10468415",
+  "style": "city",
+  "maintainers": [
+    "meravi"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 5154,
+    "drawn": 5154,
+    "recorded": 0,
+    "floors": 0,
+    "guessed": 5154,
+    "sections": 0,
+    "bridges": 0,
+    "trees": 44941,
+    "mappedTrees": 0
+  },
+  "relief": 2047,
+  "built": "2026-12-31",
+  "added": "2026-12-31",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "view": {
+    "at": [
+      29.845,
+      80.5428
+    ],
+    "facing": 35,
+    "distance": 600,
+    "rise": 0.35
+  },
+  "landmarks": [
+    {
+      "id": "w922059001",
+      "name": "Mahakali Municipality office"
+    },
+    {
+      "id": "w568942406",
+      "name": "Mahendra Model Higher Secondary school, Khalanga Darchula"
+    },
+    {
+      "id": "w568938784",
+      "name": "Oxford international school"
+    },
+    {
+      "id": "n9697671513",
+      "name": "Sunrise Bank Ltd.",
+      "shape": [
+        {
+          "ends": [
+            [
+              29.84317,
+              80.54142
+            ],
+            [
+              29.84331,
+              80.54142
+            ]
+          ],
+          "width": 16,
+          "low": 161,
+          "high": 181
+        }
+      ]
+    },
+    {
+      "id": "n9697671514",
+      "name": "Shangrila Bank",
+      "shape": [
+        {
+          "ends": [
+            [
+              29.8437,
+              80.53863
+            ],
+            [
+              29.84384,
+              80.53863
+            ]
+          ],
+          "width": 16,
+          "low": 141,
+          "high": 161
+        }
+      ]
+    }
+  ]
+}

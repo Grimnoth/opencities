@@ -1,0 +1,65 @@
+{
+ "id": "w807765063",
+ "name": "Münchener Straße 86a",
+ "by": "Soachkatzl",
+ "shapeSources": [
+  "https://download1.bayernwolke.de/a/lod2/citygml/692_5394.gml"
+ ],
+ "notes": "Walls, eaves and roofs follow the state's 3D model (LoD2). No open photo shows it from the street, so windows are estimated. The roof color is from the public aerial photo, the wall color is estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     48.6729953,
+     11.6211851
+    ],
+    [
+     48.6730217,
+     11.6212883
+    ],
+    [
+     48.6730583,
+     11.6212668
+    ],
+    [
+     48.6730326,
+     11.6211636
+    ]
+   ],
+   "top": 9.5,
+   "roofColor": "#94685a",
+   "roof": "slope",
+   "roofHeight": 2.75,
+   "slopeToward": 339,
+   "wall": "#e3ded2",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     48.6729585,
+     11.6212065
+    ],
+    [
+     48.6729849,
+     11.6213099
+    ],
+    [
+     48.6730217,
+     11.6212883
+    ],
+    [
+     48.6729953,
+     11.6211851
+    ]
+   ],
+   "top": 9.5,
+   "roofColor": "#94685a",
+   "roof": "slope",
+   "roofHeight": 2.72,
+   "slopeToward": 159,
+   "wall": "#e3ded2",
+   "windows": "separate"
+  }
+ ]
+}

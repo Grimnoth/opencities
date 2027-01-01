@@ -1,0 +1,202 @@
+{
+  "id": "us/citrus-park",
+  "name": "Citrus Park",
+  "region": "Florida",
+  "country": "United States",
+  "names": {
+    "zh": {
+      "name": "Citrus Park",
+      "region": "佛罗里达州"
+    },
+    "es": {
+      "name": "Citrus Park",
+      "region": "Florida"
+    },
+    "fr": {
+      "name": "Citrus Park",
+      "region": "Floride"
+    },
+    "ja": {
+      "name": "Citrus Park",
+      "region": "フロリダ州"
+    },
+    "de": {
+      "name": "Citrus Park",
+      "region": "Florida"
+    },
+    "pt": {
+      "name": "Citrus Park",
+      "region": "Flórida"
+    },
+    "it": {
+      "name": "Citrus Park",
+      "region": "Florida"
+    },
+    "ko": {
+      "name": "Citrus Park",
+      "region": "플로리다"
+    },
+    "hi": {
+      "name": "Citrus Park",
+      "region": "फ़्लोरिडा"
+    },
+    "pl": {
+      "name": "Citrus Park",
+      "region": "Floryda"
+    },
+    "ru": {
+      "name": "Citrus Park",
+      "region": "Флорида"
+    },
+    "he": {
+      "name": "Citrus Park",
+      "region": "פלורידה"
+    },
+    "fi": {
+      "name": "Citrus Park",
+      "region": "Florida"
+    },
+    "ar": {
+      "name": "Citrus Park",
+      "region": "فلوريدا"
+    },
+    "id": {
+      "name": "Citrus Park",
+      "region": "Florida"
+    },
+    "tr": {
+      "name": "Citrus Park",
+      "region": "Florida"
+    },
+    "vi": {
+      "name": "Citrus Park",
+      "region": "Florida"
+    },
+    "ne": {
+      "name": "Citrus Park",
+      "region": "फ्लोरिडा"
+    },
+    "th": {
+      "name": "Citrus Park",
+      "region": "รัฐฟลอริดา"
+    }
+  },
+  "kind": "city",
+  "center": [
+    28.0785,
+    -82.565
+  ],
+  "reach": 3000,
+  "population": 28178,
+  "populationSource": "https://www.wikidata.org/wiki/Q2464107",
+  "qualifies": "Citrus Park has about 28,178 people.",
+  "osm": "node/154131062",
+  "wikidata": "Q2464107",
+  "within": null,
+  "alone": {
+    "source": "https://www.openstreetmap.org/node/154131062",
+    "checked": "2026-12-31"
+  },
+  "style": "florida",
+  "maintainers": [
+    "dickinsonre"
+  ],
+  "photos": [
+    600,
+    1380,
+    3150
+  ],
+  "counts": {
+    "mapped": 13419,
+    "drawn": 13419,
+    "recorded": 6053,
+    "floors": 8,
+    "guessed": 7358,
+    "sections": 15,
+    "bridges": 73,
+    "trees": 42734,
+    "mappedTrees": 315,
+    "canopy": 60916,
+    "measured": 11426,
+    "notMeasured": 1990
+  },
+  "relief": 10,
+  "built": "2026-12-31",
+  "added": "2026-12-31",
+  "view": {
+    "at": [
+      28.0675,
+      -82.5772
+    ],
+    "facing": 30,
+    "distance": 820,
+    "rise": 0.36
+  },
+  "walk": {
+    "at": [
+      28.067999999999998,
+      -82.57715
+    ],
+    "facing": 30,
+    "rise": 0.05
+  },
+  "landmarks": [
+    {
+      "id": "w98962762",
+      "name": "Westfield Citrus Park"
+    },
+    {
+      "id": "w523449967",
+      "name": "Big Cat Rescue",
+      "wikidata": "Q4905427",
+      "names": {
+        "zh": "大猫救援",
+        "es": "Big Cat Rescue",
+        "fr": "Big Cat Rescue",
+        "de": "Big Cat Rescue"
+      }
+    },
+    {
+      "id": "w738258630",
+      "name": "Regal Citrus Park",
+      "wikidata": "Q78836267",
+      "names": {}
+    },
+    {
+      "id": "w524296202",
+      "name": "Saint Mark's Episcopal Church"
+    },
+    {
+      "id": "w522993921",
+      "name": "Sergeant Paul R. Smith Middle School"
+    }
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "USDA NAIP through USGS",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+      "used": "Aerial photos, and where trees stand in parks"
+    },
+    {
+      "name": "US Geological Survey 3DEP",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "used": "Building heights, ground heights and trees from the 2011 laser scan"
+    }
+  ],
+  "measured": "2026-12-31",
+  "heights": "Measured by the 2011 laser scan where possible, otherwise from OpenStreetMap or estimated"
+}

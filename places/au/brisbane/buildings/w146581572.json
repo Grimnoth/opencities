@@ -1,0 +1,117 @@
+{
+ "id": "w146581572",
+ "name": "Student One Wharf Street",
+ "by": "jernejk",
+ "facts": {
+  "height": {
+   "value": 126.3,
+   "source": "https://www.skyscrapercenter.com/building/student-one-wharf-street/23176",
+   "checked": "2026-12-31"
+  }
+ },
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/146581572",
+  "https://commons.wikimedia.org/wiki/File:360_Queen_Street,_Aurora_Tower,_Brisbane,_2026.jpg",
+  "https://commons.wikimedia.org/wiki/File:Brisbane_CBD_seen_from_Mount_Coot-tha_Lookout,_2026,_02.jpg"
+ ],
+ "notes": "The height is published and the outline follows OpenStreetMap. The setbacks, colours and roof details are estimated from photos.",
+ "sections": [
+  {
+   "outline": [
+    [-27.4652451, 153.0296682],
+    [-27.4652271, 153.0296885],
+    [-27.4651148, 153.0295771],
+    [-27.4653484, 153.0292784],
+    [-27.4654607, 153.0293949]
+   ],
+   "top": 10,
+   "wall": "#57626b",
+   "roofColor": "#57626b",
+   "windows": "glass"
+  },
+  {
+   "outline": [
+    [-27.4652451, 153.0296682],
+    [-27.4652271, 153.0296885],
+    [-27.4651148, 153.0295771],
+    [-27.4653484, 153.0292784],
+    [-27.4654607, 153.0293949]
+   ],
+   "base": 10,
+   "top": 121,
+   "wall": "#645f5d",
+   "roofColor": "#645f5d",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [-27.4652478, 153.0296711],
+    [-27.4652273, 153.0296943],
+    [-27.4651095, 153.0295775],
+    [-27.4653481, 153.0292724],
+    [-27.4654659, 153.0293946]
+   ],
+   "base": 30.27,
+   "top": 31,
+   "wall": "#b17955",
+   "roofColor": "#b17955",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [-27.4652478, 153.0296711],
+    [-27.4652273, 153.0296943],
+    [-27.4651095, 153.0295775],
+    [-27.4653481, 153.0292724],
+    [-27.4654659, 153.0293946]
+   ],
+   "base": 57.27,
+   "top": 58,
+   "wall": "#b17955",
+   "roofColor": "#b17955",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [-27.4652478, 153.0296711],
+    [-27.4652273, 153.0296943],
+    [-27.4651095, 153.0295775],
+    [-27.4653481, 153.0292724],
+    [-27.4654659, 153.0293946]
+   ],
+   "base": 84.27,
+   "top": 85,
+   "wall": "#b17955",
+   "roofColor": "#b17955",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [-27.4652478, 153.0296711],
+    [-27.4652273, 153.0296943],
+    [-27.4651095, 153.0295775],
+    [-27.4653481, 153.0292724],
+    [-27.4654659, 153.0293946]
+   ],
+   "base": 110.27,
+   "top": 111,
+   "wall": "#b17955",
+   "roofColor": "#b17955",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [-27.4652533, 153.029633],
+    [-27.4652396, 153.0296484],
+    [-27.4651543, 153.0295637],
+    [-27.4653318, 153.0293367],
+    [-27.4654171, 153.0294252]
+   ],
+   "base": 121,
+   "top": 126.3,
+   "wall": "#868383",
+   "roofColor": "#868383",
+   "windows": "none"
+  }
+ ]
+}

@@ -1,0 +1,45 @@
+{
+  "id": "goodwill-bridge",
+  "name": "Goodwill Bridge",
+  "by": "jernejk",
+  "type": "arch",
+  "deck": 18.4,
+  "width": 6.5,
+  "color": "#dedfdc",
+  "towerColor": "#e4e2dc",
+  "towerWidth": 8,
+  "legThickness": 0.72,
+  "arch": {
+    "top": 32.4,
+    "foot": 17.5,
+    "thick": 0.52,
+    "endThick": 0.62,
+    "apart": 7.4,
+    "panels": 12
+  },
+  "towers": [
+    {
+      "at": [-27.4811272, 153.0266714],
+      "top": 18.6
+    },
+    {
+      "at": [-27.4803457, 153.0272029],
+      "top": 18.6
+    }
+  ],
+  "ends": [
+    [-27.4811272, 153.0266714],
+    [-27.4803457, 153.0272029]
+  ],
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/483377636",
+    "https://www.openstreetmap.org/way/48165482",
+    "https://www.openstreetmap.org/way/1552255308",
+    "https://www.parliament.qld.gov.au/Work-of-the-Assembly/Tabled-Papers/docs/5001t1348/5001t1348.pdf#page=1",
+    "https://commons.wikimedia.org/wiki/File:GoodwillBridge.jpg",
+    "https://commons.wikimedia.org/wiki/File:Bridge_Support_(30963365102).jpg",
+    "https://commons.wikimedia.org/wiki/File:Captain_Cook_Bridge_and_Goodwill_Bridge,_June_2019.jpg",
+    "https://commons.wikimedia.org/wiki/File:CityCat_Mianjin_II_KittyCat_Taylor_and_Goodwill_Bridge_South_Brisbane_Reach_Brisbane_River_P1090572.jpg"
+  ],
+  "notes": "The two arches span 102 m and rise 14 m above the deck. Their lean, the deck height and the colors are estimates from open photos. It is kept to plain bars, because the design may still be protected."
+}

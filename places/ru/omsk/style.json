@@ -1,0 +1,10 @@
+{
+  "about": "White and cream plaster, red and tan brick and gray panel blocks with gray metal roofs, on dry, light ground with green parks.",
+  "walls": ["#e3dccb", "#d2b98d", "#c5c2ba", "#a3644c", "#ebe7dc", "#9c7a5b", "#b3a996"],
+  "roofs": ["#94938f", "#7f8587", "#b1aea6"],
+  "ground": "#a99f85",
+  "road": "#626467",
+  "green": "#66794a",
+  "tiles": ["#81473c", "#5d7466", "#69737a", "#8d5a48"],
+  "glass": 0.3
+}

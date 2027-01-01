@@ -1,8 +1,14 @@
 {
-  "about": "Row houses in three historic districts. Which house has brownstone and which has brick isn't recorded, so the colors, steps and cornices are typical of the district. Heights and outlines are the city's.",
+  "about": "In the city's historic districts, the Landmarks Preservation Commission lists which buildings are row houses and whether their fronts are brownstone, brick or limestone. Elsewhere, a small house built between 1840 and 1910 gets the style: in the districts, 9 of 10 such buildings are row houses. Steps and cornices are typical, not recorded.",
   "rules": [
-    { "style": "brownstone", "height": [8, 19], "size": [35, 260], "area": [[40.7311, -74.008], [40.7348, -74.0085], [40.7388, -74.0081], [40.7397, -74.0025], [40.7386, -73.9997], [40.7355, -73.9945], [40.7339, -73.9928], [40.7307, -73.9956], [40.731, -73.9996], [40.7328, -74.0021], [40.7303, -74.0047]], "source": "https://a860-gpp.nyc.gov/downloads/kh04dq309?locale=en", "checked": "2026-12-30" },
-    { "style": "brownstone", "height": [8, 19], "size": [35, 260], "area": [[40.7698, -73.982], [40.7715, -73.9862], [40.7754, -73.9839], [40.7941, -73.9704], [40.7917, -73.9647], [40.773, -73.9783]], "source": "https://architecturaltrust.org/?p=1536", "checked": "2026-12-30" },
-    { "style": "brownstone", "height": [8, 19], "size": [35, 260], "area": [[40.8046, -73.9516], [40.8083, -73.9487], [40.8064, -73.9443], [40.8039, -73.9462], [40.802, -73.9455]], "source": "https://en.wikipedia.org/wiki/Mount_Morris_Park_Historic_District", "checked": "2026-12-30" }
+    { "skip": true, "front": "other" },
+    { "skip": true, "front": "wood" },
+    { "style": "brownstone", "front": "brownstone", "source": "https://data.cityofnewyork.us/d/gpmc-yuvp", "checked": "2026-12-31" },
+    { "style": "brownstone", "front": "brick", "walls": ["#8f4f3e", "#9a5a46", "#84483a", "#a5634c", "#7a4438", "#955444"], "source": "https://data.cityofnewyork.us/d/gpmc-yuvp", "checked": "2026-12-31" },
+    { "style": "brownstone", "front": "pale-brick", "walls": ["#c2a98a", "#b89b78", "#cbb698", "#ad9070", "#d0bd9f"], "source": "https://data.cityofnewyork.us/d/gpmc-yuvp", "checked": "2026-12-31" },
+    { "style": "brownstone", "front": "limestone", "walls": ["#d3c8b2", "#c9bda6", "#ddd4c1", "#c0b39c", "#d8ccb8"], "source": "https://data.cityofnewyork.us/d/gpmc-yuvp", "checked": "2026-12-31" },
+    { "style": "brownstone", "front": "row", "source": "https://data.cityofnewyork.us/d/gpmc-yuvp", "checked": "2026-12-31" },
+    { "style": "brownstone", "years": [1840, 1910], "height": [8, 18], "size": [45, 130], "area": [[40.7425, -74.0095], [40.7722, -73.9945], [40.8, -73.973], [40.832, -73.951], [40.832, -73.9345], [40.802, -73.929], [40.775, -73.942], [40.757, -73.9585], [40.735, -73.974], [40.7285, -73.9715]], "source": "https://data.cityofnewyork.us/d/gpmc-yuvp", "checked": "2026-12-31" },
+    { "style": "brownstone", "years": [1840, 1910], "height": [8, 18], "size": [45, 130], "area": [[40.686, -74.003], [40.7035, -73.997], [40.697, -73.98], [40.6975, -73.955], [40.694, -73.935], [40.686, -73.935]], "source": "https://data.cityofnewyork.us/d/gpmc-yuvp", "checked": "2026-12-31" }
   ]
 }

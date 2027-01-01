@@ -1,0 +1,64 @@
+{
+  "w353268294": {
+    "name": "Chandragadi Tea Estate"
+  },
+  "w354054004": {
+    "name": "Krishi Bikash Bank",
+    "use": "bank"
+  },
+  "w354074783": {
+    "name": "Nepal Electricity  नेपाल बिद्युत प्राधिकरण",
+    "use": "yes"
+  },
+  "w354245022": {
+    "name": "Excel Development Bank",
+    "use": "bank"
+  },
+  "w354245025": {
+    "name": "Rastriya Samachar Samiti (RSS)",
+    "use": "government"
+  },
+  "w354245035": {
+    "name": "Survey Office Chandragadi",
+    "use": "government"
+  },
+  "w354245043": {
+    "name": "Land Reform Office Jhapa",
+    "use": "government"
+  },
+  "w435490248": {
+    "name": "एकल महिला भवन",
+    "use": "house"
+  },
+  "w435490269": {
+    "name": "Samudayek bhawan",
+    "use": "house"
+  },
+  "w518021678": {
+    "name": "Bhadrapur Municipal Office",
+    "use": "house",
+    "website": "https://www.bhadrapurmun.gov.np/"
+  },
+  "w519655788": {
+    "name": "Dayglow Restaurant, Cafe & Bar",
+    "use": "restaurant",
+    "website": "https://food.gharbasi.com"
+  },
+  "w519865981": {
+    "name": "36.6",
+    "use": "pharmacy"
+  },
+  "w519898532": {
+    "name": "Mechi Zonal Hospital",
+    "use": "hospital"
+  },
+  "w519931475": {
+    "name": "Himal Thakali Kitchen And Ludge",
+    "height": 10.8,
+    "use": "hotel"
+  },
+  "w519962075": {
+    "name": "Jiwan Jyoti School",
+    "use": "school"
+  }
+}

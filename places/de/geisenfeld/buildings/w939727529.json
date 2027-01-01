@@ -1,0 +1,139 @@
+{
+ "id": "w939727529",
+ "name": "Mühlstraße 30 b",
+ "by": "Soachkatzl",
+ "shapeSources": [
+  "https://download1.bayernwolke.de/a/lod2/citygml/692_5396.gml"
+ ],
+ "notes": "Walls, eaves and roofs follow the state's 3D model (LoD2). No open photo shows it from the street, so windows are estimated. The roof color is from the public aerial photo, the wall color is estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     48.6904052,
+     11.6151948
+    ],
+    [
+     48.6904529,
+     11.6152042
+    ],
+    [
+     48.6904622,
+     11.6150953
+    ],
+    [
+     48.6904145,
+     11.6150858
+    ]
+   ],
+   "top": 10.69,
+   "roofColor": "#6a5b51",
+   "roof": "slope",
+   "roofHeight": 4.2,
+   "slopeToward": 7,
+   "wall": "#e6e3da",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     48.6903574,
+     11.6151854
+    ],
+    [
+     48.6904052,
+     11.6151948
+    ],
+    [
+     48.6904145,
+     11.6150858
+    ],
+    [
+     48.6903668,
+     11.6150764
+    ]
+   ],
+   "top": 10.69,
+   "roofColor": "#6a5b51",
+   "roof": "slope",
+   "roofHeight": 4.21,
+   "slopeToward": 187,
+   "wall": "#e6e3da",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     48.6903987,
+     11.6151935
+    ],
+    [
+     48.6903969,
+     11.6152137
+    ],
+    [
+     48.6904297,
+     11.6152202
+    ],
+    [
+     48.6904316,
+     11.6152
+    ]
+   ],
+   "top": 3.05,
+   "roofColor": "#6a5b51",
+   "wall": "#e6e3da",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     48.6904074,
+     11.6151389
+    ],
+    [
+     48.6904074,
+     11.6151498
+    ],
+    [
+     48.6904128,
+     11.6151498
+    ],
+    [
+     48.6904128,
+     11.6151389
+    ]
+   ],
+   "base": 9.84,
+   "top": 11.59,
+   "wall": "#9a5f45",
+   "roofColor": "#9a5f45",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     48.6904067,
+     11.6151379
+    ],
+    [
+     48.6904067,
+     11.6151508
+    ],
+    [
+     48.6904134,
+     11.6151508
+    ],
+    [
+     48.6904134,
+     11.6151379
+    ]
+   ],
+   "base": 11.59,
+   "top": 11.69,
+   "wall": "#4a4440",
+   "roofColor": "#4a4440",
+   "windows": "none"
+  }
+ ]
+}

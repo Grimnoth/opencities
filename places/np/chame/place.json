@@ -1,0 +1,120 @@
+{
+  "id": "np/chame",
+  "name": "Chame",
+  "region": "Gandaki Province",
+  "country": "Nepal",
+  "names": {
+    "ne": {
+      "name": "चामे",
+      "region": "गण्डकी प्रदेश"
+    }
+  },
+  "kind": "city",
+  "center": [
+    28.55073,
+    84.24235
+  ],
+  "reach": 1500,
+  "population": 1276,
+  "populationSource": "https://www.citypopulation.de/en/nepal/mun/admin/manang/4101__chame/",
+  "qualifies": "Chame Rural Municipality has about 1,276 people.",
+  "osm": "relation/10516305",
+  "style": "city",
+  "maintainers": [
+    "meravi"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 519,
+    "drawn": 519,
+    "recorded": 0,
+    "floors": 0,
+    "guessed": 519,
+    "sections": 0,
+    "bridges": 0,
+    "trees": 44983,
+    "mappedTrees": 0
+  },
+  "relief": 1154,
+  "built": "2026-12-31",
+  "added": "2026-12-31",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "view": {
+    "at": [
+      28.55073,
+      84.24235
+    ],
+    "facing": 35,
+    "distance": 600,
+    "rise": 0.35
+  },
+  "landmarks": [
+    {
+      "id": "w497637567",
+      "name": "Manang District Hospital"
+    },
+    {
+      "id": "w618570934",
+      "name": "Hotel Marshyangdi Mandala"
+    },
+    {
+      "id": "w618570829",
+      "name": "ACAP Check point"
+    },
+    {
+      "id": "n12842083449",
+      "name": "Rastriya Banijya Bank Ltd",
+      "shape": [
+        {
+          "ends": [
+            [
+              28.54975,
+              84.24483
+            ],
+            [
+              28.54989,
+              84.24483
+            ]
+          ],
+          "width": 16,
+          "low": 97,
+          "high": 115
+        }
+      ]
+    },
+    {
+      "id": "n12842142547",
+      "name": "Nepal Bank Limited",
+      "shape": [
+        {
+          "ends": [
+            [
+              28.5497,
+              84.2451
+            ],
+            [
+              28.54984,
+              84.2451
+            ]
+          ],
+          "width": 16,
+          "low": 97,
+          "high": 115
+        }
+      ]
+    }
+  ]
+}

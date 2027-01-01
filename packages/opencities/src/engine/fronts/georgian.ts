@@ -15,7 +15,7 @@ export function georgian(house: House) {
     const floors = Math.max(2, Math.round((eaves - base - cap) / 3.3)), all = eaves - base - cap, share = [1.05, 1.18, 0.95, 0.72, 0.62].slice(0, floors), sum = share.reduce((a, b) => a + b, 0), bays = wide < 7 ? 2 : 3, step = (wide - 0.7) / bays, at = (i: number) => from + 0.35 + step * (i + 0.5), door = left ? 0 : bays - 1;
     k.panel(from, to, 0, eaves, 0.05, wall);
     let h = base;
-    for (let f = 0; f < floors; f++) {
+    for (let f = 0; f < share.length; f++) {
       const storey = (all * share[f]) / sum, sill = h + (f ? (f === 1 ? 0.35 : 0.65) : 0.75), head = h + storey - (f ? 0.42 : 0.5), w = Math.min(1.12, step * 0.5);
       if (f || !shop) for (let i = 0; i < bays; i++) {
         if (!f && i === door) continue;

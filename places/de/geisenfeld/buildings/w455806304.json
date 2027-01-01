@@ -1,0 +1,103 @@
+{
+ "id": "w455806304",
+ "name": "Building in Geisenfeld",
+ "by": "Soachkatzl",
+ "shapeSources": [
+  "https://download1.bayernwolke.de/a/lod2/citygml/692_5394.gml"
+ ],
+ "notes": "Walls, eaves and roofs follow the state's 3D model (LoD2). No open photo shows it from the street, so windows are estimated. The roof color is from the public aerial photo, the wall color is estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     48.6861804,
+     11.6181804
+    ],
+    [
+     48.6862136,
+     11.618221
+    ],
+    [
+     48.6862125,
+     11.6181718
+    ]
+   ],
+   "top": 7.06,
+   "roofColor": "#6a5b51",
+   "roof": "slope",
+   "roofHeight": 3.88,
+   "slopeToward": 129,
+   "wall": "#d9d3c6",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     48.6862125,
+     11.6181718
+    ],
+    [
+     48.6862443,
+     11.6181633
+    ],
+    [
+     48.6862115,
+     11.6181224
+    ]
+   ],
+   "top": 7.06,
+   "roofColor": "#6a5b51",
+   "roof": "slope",
+   "roofHeight": 3.9,
+   "slopeToward": 309,
+   "wall": "#d9d3c6",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     48.6862125,
+     11.6181718
+    ],
+    [
+     48.6862137,
+     11.6182211
+    ],
+    [
+     48.6862443,
+     11.6181633
+    ]
+   ],
+   "top": 7.06,
+   "roofColor": "#6a5b51",
+   "roof": "slope",
+   "roofHeight": 3.91,
+   "slopeToward": 39,
+   "wall": "#d9d3c6",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     48.6861804,
+     11.6181804
+    ],
+    [
+     48.6862125,
+     11.6181718
+    ],
+    [
+     48.6862114,
+     11.6181227
+    ]
+   ],
+   "top": 7.06,
+   "roofColor": "#6a5b51",
+   "roof": "slope",
+   "roofHeight": 3.87,
+   "slopeToward": 219,
+   "wall": "#d9d3c6",
+   "windows": "none"
+  }
+ ]
+}

@@ -93,6 +93,7 @@
   "osm": "relation/71525",
   "wikidata": "Q90",
   "style": "paris",
+  "cobbles": {},
   "maintainers": [
     "william-wei-zhu"
   ],
@@ -111,9 +112,11 @@
     "guessed": 472,
     "sections": 39058,
     "bridges": 335,
-    "trees": 59262,
-    "mappedTrees": 90198,
-    "canopy": 19262
+    "trees": 59204,
+    "mappedTrees": 59204,
+    "canopy": 19262,
+    "joined": 11882,
+    "blocks": 7754
   },
   "relief": 42,
   "built": "2026-12-24",

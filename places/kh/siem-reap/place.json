@@ -1,0 +1,133 @@
+{
+  "id": "kh/siem-reap",
+  "name": "Siem Reap",
+  "region": "Siem Reap Province",
+  "country": "Cambodia",
+  "names": {
+    "zh": {
+      "name": "暹粒市",
+      "region": "暹粒省"
+    },
+    "es": {
+      "name": "Ciudad de Siem Riep"
+    },
+    "fr": {
+      "name": "Siem Reap",
+      "region": "Siem Reap"
+    },
+    "ja": {
+      "name": "シェムリアップ",
+      "region": "シェムリアップ"
+    },
+    "ko": {
+      "name": "시엠레아프",
+      "region": "시엠리"
+    },
+    "hi": {
+      "name": "सीम रीप"
+    },
+    "ru": {
+      "name": "Сиемреап",
+      "region": "Сиемреап"
+    },
+    "fi": {
+      "name": "Siĕm Réab"
+    },
+    "ar": {
+      "name": "سيام ريب"
+    },
+    "vi": {
+      "name": "Xiêm Riệp"
+    },
+    "th": {
+      "name": "เสียมราฐ"
+    }
+  },
+  "kind": "city",
+  "center": [
+    13.395,
+    103.862
+  ],
+  "reach": 6000,
+  "population": 171800,
+  "populationSource": "https://www.openstreetmap.org/node/257838557",
+  "qualifies": "Siem Reap has about 171,800 people.",
+  "osm": "node/257838557",
+  "wikidata": "Q11711",
+  "within": null,
+  "alone": {
+    "source": "https://www.openstreetmap.org/node/257838557",
+    "checked": "2026-12-31"
+  },
+  "style": "siem-reap",
+  "maintainers": [
+    "dickinsonre"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 48727,
+    "drawn": 26000,
+    "recorded": 16,
+    "floors": 127,
+    "guessed": 25857,
+    "sections": 133,
+    "bridges": 32,
+    "trees": 46797,
+    "mappedTrees": 189,
+    "joined": 22727,
+    "blocks": 15146
+  },
+  "relief": 32,
+  "built": "2026-12-31",
+  "added": "2026-12-31",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "dickinsonre",
+      "license": "CC0-1.0",
+      "url": "https://github.com/dickinsonre/opencities",
+      "used": "Shape of Angkor Wat"
+    }
+  ],
+  "landmarks": [
+    {"id":"r1648455","name":"Angkor Wat","wikidata":"Q43473","names":{"zh":"吴哥窟","es":"Angkor Wat","fr":"Angkor Vat","ja":"アンコール・ワット","de":"Angkor Wat","pt":"Angkor Wat","it":"Angkor Wat","ko":"앙코르 와트","hi":"अंकोर वाट","pl":"Angkor Wat","ru":"Ангкор-Ват","he":"אנגקור ואט","fi":"Angkor Wat","ar":"أنغكور وات","id":"Angkor Wat","tr":"Angkor Vat","vi":"Angkor Wat","ne":"अंकोरवाट","th":"นครวัด"}},
+    {"id":"r6990223","name":"Bayon","wikidata":"Q654024","names":{"zh":"拜翁","es":"Bayón","fr":"Bayon","ja":"バイヨン","de":"Bayon","pt":"Bayon","it":"Bayon","ko":"바이욘","hi":"बायों मन्दिर","pl":"Bajon","ru":"Байон","he":"מקדש באיון","fi":"Bayon","id":"Bayon","tr":"Bayon","vi":"Bayon","th":"ปราสาทบายน"}},
+    {"id":"w240141751","name":"Baphuon","wikidata":"Q790118","names":{"zh":"巴普昂寺","es":"Baphuon","fr":"Baphûon","ja":"バプーオン","de":"Baphuon","pt":"Baphuon","it":"Baphuon","ko":"바푸욘","pl":"Baphuon","ru":"Бапуон","id":"Baphuon","tr":"Baphuon","vi":"Baphuon","th":"ปราสาทบาปวน"}},
+    {"id":"r10928315","name":"Terrace of the Elephants","wikidata":"Q767080","names":{"zh":"群象台","es":"Terraza de los Elefantes","fr":"Terrasse des éléphants","ja":"象のテラス","de":"Terrasse der Elefanten","it":"Terrazza degli elefanti","pl":"Taras Słoni","ru":"Слоновая терраса","id":"Teras Gajah","vi":"Sân Voi","th":"พระลานจญดำรี"}},
+    {"id":"w471873115","name":"Angkor Thom South Gate"}
+  ],
+  "view": {
+    "at": [
+      13.4124,
+      103.8662
+    ],
+    "facing": 75,
+    "distance": 360,
+    "rise": 0.24
+  },
+  "walk": {
+    "at": [
+      13.4125,
+      103.864
+    ],
+    "facing": 90,
+    "rise": 0.08
+  },
+  "private": [
+    "w504094279",
+    "w516510413",
+    "w324952654",
+    "w505039414"
+  ]
+}

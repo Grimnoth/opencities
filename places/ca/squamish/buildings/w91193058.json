@@ -1,0 +1,214 @@
+{
+ "id": "w91193058",
+ "name": "CN Roundhouse",
+ "by": "gdilla",
+ "shapeSources": [
+  "https://open.canada.ca/data/en/dataset/0fe65119-e96e-4a57-8bfe-9d9245fba06b",
+  "https://www.openstreetmap.org/way/91193058"
+ ],
+ "notes": "Heights and roof slopes are read from Natural Resources Canada's laser scan at 1 m. Its one roof falls from the turntable side to the back wall, and is drawn in wedges. Doors, windows and colors are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     49.727746,
+     -123.1606396
+    ],
+    [
+     49.7277536,
+     -123.1606641
+    ],
+    [
+     49.7277667,
+     -123.1606943
+    ],
+    [
+     49.7275387,
+     -123.1609471
+    ],
+    [
+     49.72749,
+     -123.1608241
+    ]
+   ],
+   "top": 11.0,
+   "roof": "slope",
+   "roofHeight": 3.8,
+   "slopeToward": 212,
+   "wall": "#b5aea0",
+   "windows": "bands",
+   "roofColor": "#74787a"
+  },
+  {
+   "outline": [
+    [
+     49.72749,
+     -123.1608241
+    ],
+    [
+     49.7274573,
+     -123.160698
+    ],
+    [
+     49.7274456,
+     -123.160618
+    ],
+    [
+     49.7277197,
+     -123.1605279
+    ],
+    [
+     49.7277333,
+     -123.1605989
+    ],
+    [
+     49.727746,
+     -123.1606396
+    ]
+   ],
+   "top": 11.0,
+   "roof": "slope",
+   "roofHeight": 3.7,
+   "slopeToward": 197,
+   "wall": "#b5aea0",
+   "windows": "bands",
+   "roofColor": "#74787a"
+  },
+  {
+   "outline": [
+    [
+     49.7274456,
+     -123.160618
+    ],
+    [
+     49.7274356,
+     -123.1605502
+    ],
+    [
+     49.7274301,
+     -123.1604185
+    ],
+    [
+     49.727713,
+     -123.1604185
+    ],
+    [
+     49.7277128,
+     -123.1604609
+    ],
+    [
+     49.7277197,
+     -123.1605279
+    ]
+   ],
+   "top": 11.0,
+   "roof": "slope",
+   "roofHeight": 3.8,
+   "slopeToward": 182,
+   "wall": "#b5aea0",
+   "windows": "bands",
+   "roofColor": "#74787a"
+  },
+  {
+   "outline": [
+    [
+     49.7274301,
+     -123.1604185
+    ],
+    [
+     49.7274376,
+     -123.1602719
+    ],
+    [
+     49.7274466,
+     -123.1602193
+    ],
+    [
+     49.7277224,
+     -123.16031
+    ],
+    [
+     49.7277131,
+     -123.1603891
+    ],
+    [
+     49.727713,
+     -123.1604185
+    ]
+   ],
+   "top": 11.2,
+   "roof": "slope",
+   "roofHeight": 4.3,
+   "slopeToward": 170,
+   "wall": "#b5aea0",
+   "windows": "bands",
+   "roofColor": "#74787a"
+  },
+  {
+   "outline": [
+    [
+     49.7274466,
+     -123.1602193
+    ],
+    [
+     49.7274613,
+     -123.1601337
+    ],
+    [
+     49.7274961,
+     -123.1600173
+    ],
+    [
+     49.72775,
+     -123.1602003
+    ],
+    [
+     49.7277352,
+     -123.1602452
+    ],
+    [
+     49.7277224,
+     -123.16031
+    ]
+   ],
+   "top": 11.1,
+   "roof": "slope",
+   "roofHeight": 4.2,
+   "slopeToward": 157,
+   "wall": "#b5aea0",
+   "windows": "bands",
+   "roofColor": "#74787a"
+  },
+  {
+   "outline": [
+    [
+     49.7274961,
+     -123.1600173
+    ],
+    [
+     49.7275018,
+     -123.1599982
+    ],
+    [
+     49.7275495,
+     -123.1598787
+    ],
+    [
+     49.7277736,
+     -123.1601377
+    ],
+    [
+     49.72775,
+     -123.1602003
+    ]
+   ],
+   "top": 11.0,
+   "roof": "slope",
+   "roofHeight": 4.1,
+   "slopeToward": 149,
+   "wall": "#b5aea0",
+   "windows": "bands",
+   "roofColor": "#74787a"
+  }
+ ]
+}

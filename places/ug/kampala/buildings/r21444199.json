@@ -1,0 +1,85 @@
+{
+ "id": "r21444199",
+ "name": "Parliament of Uganda",
+ "by": "gdilla",
+ "shapeSources": [
+  "https://www.openstreetmap.org/relation/21444199",
+  "https://www.parliament.go.ug/node/5615",
+  "https://sites.research.google/gr/open-buildings/temporal/"
+ ],
+ "notes": "A simple shape on purpose, because the design may still be protected. Parliament says that its tower rises 180 feet, 54.9 m, above the road. No page that was opened says where it stands, so it is not drawn. The wings are 28 m, estimated from Google's satellite heights of 2023, which read a third too high for tall buildings here, and from about 4 m for each floor. The block with the chamber, southwest of the wings, is a building of its own here. No photo was compared, so the colors and windows are guesses.",
+ "sections": [
+  {
+   "outline": [
+    [
+     0.3155062,
+     32.5881831
+    ],
+    [
+     0.315855,
+     32.5883392
+    ],
+    [
+     0.3159044,
+     32.5882287
+    ],
+    [
+     0.3158482,
+     32.5882035
+    ],
+    [
+     0.3161055,
+     32.5876286
+    ],
+    [
+     0.3161644,
+     32.587655
+    ],
+    [
+     0.3162155,
+     32.5875408
+    ],
+    [
+     0.3158695,
+     32.587386
+    ],
+    [
+     0.3158161,
+     32.5875053
+    ],
+    [
+     0.3160239,
+     32.5875983
+    ],
+    [
+     0.3160163,
+     32.5876151
+    ],
+    [
+     0.315987,
+     32.587602
+    ],
+    [
+     0.3157496,
+     32.5881324
+    ],
+    [
+     0.3157751,
+     32.5881439
+    ],
+    [
+     0.3157644,
+     32.5881677
+    ],
+    [
+     0.315555,
+     32.588074
+    ]
+   ],
+   "top": 28,
+   "wall": "#cfcdc6",
+   "roofColor": "#b5b2aa",
+   "windows": "separate"
+  }
+ ]
+}

@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import * as THREE from "three";
 import { blocksOf } from "../src/engine/pick.ts";
-import { carShape, carTop } from "../src/engine/rails.ts";
+import { buildRails, carShape, carTop } from "../src/engine/rails.ts";
 import { followTrain, pickTrain, trainInView } from "../src/engine/train-follow.ts";
 import { wallCache } from "../src/engine/view.ts";
 
@@ -36,6 +36,17 @@ test("a coach still drawn at a tunnel mouth can only be tapped above the ground"
   const visible = (y) => trainInView(down, pickTrain(down, [car({ y })]).distance, [], () => 0, group);
   assert.equal(visible(-5), false);
   assert.equal(visible(-3), true);
+});
+
+test("a tap reaches a coach below street level only in an open cutting", async (t) => {
+  const ground = () => 0;
+  const data = { tracks: [[1, -400, 0, -60, 400, 0, 0], [9, 0, 0, -60, 400, 0, 0]], platforms: [], cars: {}, trains: {}, trips: [], routes: [], period: 120 };
+  const rails = await buildRails(data, ground, { defines: {}, uniforms: {} }, async () => {}, "", { flat: true, color: "#aaaaaa" });
+  t.after(() => rails.dispose());
+  const visible = (x, y) => trainInView(ray([x, 30, 0], [0, -1, 0]), 30 - y, [], ground, rails.group, rails.footing.cut);
+  assert.equal(visible(-20, -2), true);
+  assert.equal(visible(-20, -7), false);
+  assert.equal(visible(20, -2), false);
 });
 
 test("taps don't pass through buildings or platform roofs", () => {

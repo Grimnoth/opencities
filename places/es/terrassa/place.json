@@ -103,18 +103,18 @@
   ],
   "most": 44200,
   "counts": {
-    "mapped": 14235,
-    "drawn": 31413,
-    "recorded": 30970,
+    "mapped": 14234,
+    "drawn": 31378,
+    "recorded": 30933,
     "floors": 27,
-    "guessed": 416,
-    "sections": 10557,
+    "guessed": 418,
+    "sections": 10514,
     "bridges": 439,
-    "trees": 57683,
-    "mappedTrees": 57683
+    "trees": 57702,
+    "mappedTrees": 57702
   },
   "relief": 303,
-  "built": "2026-12-29",
+  "built": "2026-12-31",
   "added": "2026-12-29",
   "view": {
     "at": [
@@ -290,6 +290,9 @@
       "checked": "2026-12-29"
     }
   ],
+  "private": [
+    "w1509707478"
+  ],
   "sources": [
     {
       "name": "OpenStreetMap contributors",
@@ -447,6 +450,5 @@
       "url": "https://www.icgc.cat/en/Geoinformation-and-Maps/Online-services-Geoservices/WMS-Orthoimages/WMS-Territorial-Orthophoto",
       "used": "Aerial photos"
     }
-  ],
-  "private": ["w1509707478"]
+  ]
 }

@@ -1,0 +1,104 @@
+{
+  "id": "np/bardiya-national-park",
+  "name": "Bardiya National Park",
+  "region": "Lumbini Province",
+  "country": "Nepal",
+  "names": {
+    "zh": {
+      "name": "巴尔迪亚皇家野生动植物保护区",
+      "region": "蓝毗尼省"
+    },
+    "hi": {
+      "name": "बर्दिया राष्ट्रिय निकुञ्‍ज",
+      "region": "लुम्बिनी प्रदेश"
+    },
+    "ne": {
+      "name": "बर्दिया राष्ट्रिय निकुञ्‍ज",
+      "region": "लुम्बिनी प्रदेश"
+    }
+  },
+  "kind": "park",
+  "center": [
+    28.4573,
+    81.24
+  ],
+  "reach": 5000,
+  "population": null,
+  "populationSource": null,
+  "qualifies": "Bardiya National Park is a protected national or major park.",
+  "osm": "relation/21916672",
+  "wikidata": null,
+  "style": "park",
+  "maintainers": [
+    "meravi"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 10911,
+    "drawn": 10911,
+    "recorded": 0,
+    "floors": 9,
+    "guessed": 10902,
+    "sections": 1,
+    "bridges": 0,
+    "trees": 42563,
+    "mappedTrees": 0
+  },
+  "relief": 41,
+  "built": "2027-01-01",
+  "added": "2027-01-01",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "World Bank Climate Change Knowledge Portal, ERA5 0.25 degree (contains modified Copernicus Climate Change Service information)",
+      "license": "CC BY 4.0",
+      "url": "https://datacatalog.worldbank.org/search/dataset/0065626/climate-change-knowledge-portal-observed-climate-data-era5-0-25-degree",
+      "used": "Average rain and warmth, for how wild grass looks"
+    }
+  ],
+  "view": {
+    "at": [
+      28.4573,
+      81.24
+    ],
+    "facing": 35,
+    "distance": 900,
+    "rise": 0.35
+  },
+  "landmarks": [
+    {
+      "id": "w971875075",
+      "name": "Madhuwan municiaplity ward no. 1 office"
+    },
+    {
+      "id": "w478708150",
+      "name": "Community Safe Shelter"
+    },
+    {
+      "id": "w1458492668",
+      "name": "Elephant Stable"
+    },
+    {
+      "id": "w655290813",
+      "name": "Geruwa Rural Municiality"
+    },
+    {
+      "id": "w655289078",
+      "name": "Pashupati Ma Vi Pasupatinagar- Open Space"
+    }
+  ],
+  "private": [
+    "w531911299"
+  ]
+}

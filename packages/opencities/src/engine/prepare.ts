@@ -80,6 +80,19 @@ export async function caughtUp(gl: WebGL2RenderingContext, most = 1500, still = 
   if (still) queue.set(gl, queue.get(gl)! - 1);
 }
 
+/**
+ * Waits for the next picture, and then until the graphics chip is done with it. `wake` asks the map for one.
+ * The map skips a picture while the chip is busy, so one frame of the page isn't always a picture.
+ * It stops waiting after `most` milliseconds, or once `idle` says that the map draws none now.
+ */
+export async function shown(gl: WebGL2RenderingContext, wake: () => void, idle: () => boolean, most = 500, frame = streetFrame) {
+  const before = pictures.get(gl), since = performance.now();
+  wake();
+  do await frame();
+  while (pictures.get(gl) === before && !idle() && performance.now() - since < most);
+  if (!idle()) await caughtUp(gl, 1500, false);
+}
+
 /** A scheduler yield can run the next task before the browser draws. Leave the
  * frame callback itself short, and don't wait indefinitely in a hidden tab. */
 export function streetFrame(frame = requestAnimationFrame, cancel = cancelAnimationFrame) {

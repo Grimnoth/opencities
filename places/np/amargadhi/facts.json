@@ -1,0 +1,94 @@
+{
+  "w373749636": {
+    "name": "district sports centre"
+  },
+  "w414233187": {
+    "name": "Chamada Police Post",
+    "use": "police"
+  },
+  "w414691634": {
+    "name": "Dadeldhura District Court",
+    "use": "public"
+  },
+  "w414691656": {
+    "name": "Chiranjeevi Hospital",
+    "use": "hospital"
+  },
+  "w562753513": {
+    "name": "Geta Eye Hospital, Dadeldhura",
+    "use": "doctors"
+  },
+  "w616305714": {
+    "name": "Amaragadhi Muncipality",
+    "use": "government"
+  },
+  "w644264635": {
+    "name": "Biddhut pradhikaran dadeldhura",
+    "use": "energy_supplier"
+  },
+  "w644267012": {
+    "name": "District Police Office Dadeldhura",
+    "use": "police"
+  },
+  "w842535461": {
+    "name": "Dadeldhura District library"
+  },
+  "w842535508": {
+    "name": "Khaddyanna Bhawan"
+  },
+  "w842555265": {
+    "name": "New Maheshwori Hotel and Lodge"
+  },
+  "w842555297": {
+    "name": "Api Cafe",
+    "use": "cafe"
+  },
+  "w842704543": {
+    "name": "Krishna mandir",
+    "use": "place_of_worship"
+  },
+  "w842704571": {
+    "name": "Pant steels",
+    "use": "commercial"
+  },
+  "w842704618": {
+    "name": "Hotel Rhino",
+    "use": "hotel"
+  },
+  "w842704635": {
+    "name": "Rastriya Banijya Bank",
+    "use": "bank"
+  },
+  "w842712043": {
+    "name": "Ugratara Mandir",
+    "use": "place_of_worship"
+  },
+  "w844508562": {
+    "name": "DDL Pokhara"
+  },
+  "w844508570": {
+    "name": "New India Church of God, Dadeldhura, Nepal",
+    "use": "place_of_worship"
+  },
+  "w844508573": {
+    "name": "Paramedical college",
+    "use": "college"
+  },
+  "w845263015": {
+    "name": "Shree Sarswati Basic School",
+    "use": "public"
+  },
+  "w899452915": {
+    "name": "Bhimdutta Multiple Campus",
+    "use": "college"
+  },
+  "w922050877": {
+    "name": "Amargadhi Municipality office",
+    "website": "https://www.amargadhimun.gov.np/"
+  },
+  "w1270585662": {
+    "name": "Brahma Samaijee",
+    "height": 3,
+    "use": "temple"
+  }
+}

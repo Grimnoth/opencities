@@ -1,0 +1,178 @@
+{
+  "id": "it/trapani",
+  "name": "Trapani",
+  "region": "Sicily",
+  "country": "Italy",
+  "names": {
+    "zh": {
+      "name": "特拉帕尼",
+      "region": "西西里岛"
+    },
+    "es": {
+      "name": "Trapani",
+      "region": "Sicilia"
+    },
+    "fr": {
+      "name": "Trapani",
+      "region": "Sicile"
+    },
+    "ja": {
+      "name": "トラーパニ",
+      "region": "シチリア州"
+    },
+    "de": {
+      "name": "Trapani",
+      "region": "Sizilien"
+    },
+    "pt": {
+      "name": "Trápani",
+      "region": "Sicília"
+    },
+    "it": {
+      "name": "Trapani",
+      "region": "Sicilia"
+    },
+    "ko": {
+      "name": "트라파니",
+      "region": "시칠리아"
+    },
+    "hi": {
+      "name": "तरापानी",
+      "region": "Sicilia"
+    },
+    "pl": {
+      "name": "Trapani",
+      "region": "Sycylia"
+    },
+    "ru": {
+      "name": "Трапани",
+      "region": "Сицилия"
+    },
+    "he": {
+      "name": "טרפאני",
+      "region": "סיציליה"
+    },
+    "fi": {
+      "name": "Trapani",
+      "region": "Sisilia"
+    },
+    "ar": {
+      "name": "طرابنش",
+      "region": "صقلية"
+    },
+    "id": {
+      "name": "Trapani",
+      "region": "Sicilia"
+    },
+    "tr": {
+      "name": "Trapani",
+      "region": "Sicilya"
+    },
+    "vi": {
+      "name": "Trapani",
+      "region": "Sicilia"
+    },
+    "ne": {
+      "name": "Trapani",
+      "region": "Sicilia"
+    },
+    "th": {
+      "name": "ตราปานี",
+      "region": "แคว้นซิซิลี"
+    }
+  },
+  "kind": "city",
+  "center": [
+    38.027,
+    12.548
+  ],
+  "reach": 6000,
+  "population": 55209,
+  "populationSource": "https://www.openstreetmap.org/relation/39404",
+  "qualifies": "Trapani has about 55,209 people.",
+  "osm": "relation/39404",
+  "wikidata": "Q13664",
+  "style": "trapani",
+  "maintainers": [
+    "gdilla"
+  ],
+  "photos": null,
+  "most": 32000,
+  "counts": {
+    "mapped": 5976,
+    "drawn": 27400,
+    "recorded": 26724,
+    "floors": 12,
+    "guessed": 664,
+    "sections": 2491,
+    "bridges": 35,
+    "trees": 60578,
+    "mappedTrees": 578,
+    "canopy": 265436
+  },
+  "relief": 507,
+  "built": "2026-12-29",
+  "added": "2026-12-28",
+  "private": ["w105354014", "w105586794", "w105587162", "w105608808", "w105608941", "w153214180", "w211674887", "w572104149"],
+  "view": {
+    "at": [
+      38.03528,
+      12.59203
+    ],
+    "facing": 250,
+    "distance": 225,
+    "rise": 0.2
+  },
+  "walk": {
+    "at": [
+      38.03656,
+      12.58336
+    ],
+    "facing": 62
+  },
+  "landmarks": [
+    {"id":"w721674795","name":"Castello di Venere","wikidata":"Q21551902","names":{"zh":"维纳斯城堡","it":"Castello di Venere","tr":"Venere Kalesi"}},
+    {"id":"w153424773","name":"Real Duomo of Erice","wikidata":"Q14549937","names":{"zh":"埃里切圣母堂","de":"Chiesa Madre","it":"Chiesa di Maria Santissima Assunta","hi":"एरिचे का मदर चर्च"}},
+    {"id":"w560977864","name":"Torre di Ligny","wikidata":"Q972079","names":{"de":"Torre di Ligny","it":"Torre di Ligny","pl":"Torre di Ligny"}},
+    {"id":"r1541399","name":"Castello della Colombaia","wikidata":"Q15055364","names":{"it":"Castello della Colombaia"}},
+    {"id":"w105440790","name":"Santuario dell'Annunziata","wikidata":"Q429832","names":{"zh":"特拉帕尼圣母领报圣殿","de":"Santissima Annunziata","it":"Basilica-santuario di Maria Santissima Annunziata","id":"Basilika Santa Maria Diangkat ke Surga, Trapani"}}
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights along the water"
+    },
+    {
+      "name": "Regione Siciliana, SITR: Carta Tecnica Regionale 1:10.000 (2012-2013), edited by OpenCities",
+      "license": "CC BY 4.0",
+      "url": "https://www.sitr.regione.sicilia.it/download/download-carta-tecnica-regionale-10000/ata1213-shape/",
+      "used": "Ground heights between the towns' own, and heights of the buildings in Trapani's old town"
+    },
+    {
+      "name": "Regione Siciliana, SITR: Carta Tecnica 1:2.000 (CART 2000), edited by OpenCities",
+      "license": "CC BY 4.0",
+      "url": "https://www.sitr.regione.sicilia.it/download/download-carta-tecnica-2000/cart2000-shape/",
+      "used": "Ground heights, buildings that OpenStreetMap leaves out, and heights of buildings that the map has no height for, up to the gutter"
+    },
+    {
+      "name": "Agenzia delle Entrate and ISTAT, republished by onData APS, edited by OpenCities",
+      "license": "CC BY 4.0",
+      "url": "https://source.coop/ondata/cadastral-italy-geospatial-data",
+      "used": "Where one house ends and the next begins"
+    },
+    {
+      "name": "Contains modified Copernicus Sentinel data 2026; ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.org/en/data-access",
+      "used": "Where there is farmland and where wild trees stand, and the colors of the country around the map"
+    }
+  ]
+}

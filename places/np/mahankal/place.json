@@ -1,0 +1,135 @@
+{
+  "id": "np/mahankal",
+  "name": "Mahankal",
+  "region": "Bagmati Province",
+  "country": "Nepal",
+  "names": {
+    "hi": {
+      "name": "महाङ्काल",
+      "region": "बागमती प्रदेश"
+    },
+    "ne": {
+      "name": "महाङ्काल",
+      "region": "बागमती प्रदेश"
+    }
+  },
+  "kind": "city",
+  "center": [
+    27.485,
+    85.392
+  ],
+  "reach": 4000,
+  "population": null,
+  "populationSource": null,
+  "qualifies": "Mahankal is a city, a town or a village.",
+  "osm": "node/2313807881",
+  "wikidata": "Q3423272",
+  "within": {
+    "city": "Lalitpur",
+    "wikidata": "Q6647",
+    "source": "https://en.wikipedia.org/wiki/Manikhel",
+    "checked": "2027-01-01"
+  },
+  "style": "nepal",
+  "maintainers": [
+    "meravi"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 3279,
+    "drawn": 3279,
+    "recorded": 0,
+    "floors": 4,
+    "guessed": 3275,
+    "sections": 1,
+    "bridges": 0,
+    "trees": 44251,
+    "mappedTrees": 0
+  },
+  "relief": 1438,
+  "built": "2027-01-01",
+  "added": "2027-01-01",
+  "view": {
+    "at": [
+      27.4951,
+      85.3887
+    ],
+    "facing": 35,
+    "distance": 700,
+    "rise": 0.35
+  },
+  "landmarks": [
+    {
+      "id": "w342723784",
+      "name": "Mahankal Gaunpalika Office"
+    },
+    {
+      "id": "w342134866",
+      "name": "Manikhel Hospital"
+    },
+    {
+      "id": "n14385726074",
+      "name": "Kaleshwor Mahadev Temple",
+      "shape": [
+        {
+          "ends": [
+            [
+              27.46944,
+              85.3834
+            ],
+            [
+              27.46956,
+              85.3834
+            ]
+          ],
+          "width": 14,
+          "low": 1473,
+          "high": 1483
+        }
+      ]
+    },
+    {
+      "id": "w1066289839",
+      "name": "Manikhel Ward Office"
+    },
+    {
+      "id": "w511441498",
+      "name": "Shree Bhairab Secondary School",
+      "shape": [
+        {
+          "ends": [
+            [
+              27.45344,
+              85.4216
+            ],
+            [
+              27.45356,
+              85.4216
+            ]
+          ],
+          "width": 14,
+          "low": 476,
+          "high": 486
+        }
+      ]
+    }
+  ],
+  "private": [
+    "w1066289838",
+    "w1120951226"
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ]
+}

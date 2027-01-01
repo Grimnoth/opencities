@@ -106,8 +106,10 @@
     "guessed": 1927,
     "sections": 10742,
     "bridges": 721,
-    "trees": 89250,
-    "mappedTrees": 115288
+    "trees": 89096,
+    "mappedTrees": 89096,
+    "joined": 16234,
+    "blocks": 13385
   },
   "relief": 106,
   "built": "2026-12-25",
@@ -160,5 +162,10 @@
       "url": "https://dati.lazio.it/en/dataset/2014-carta-tecnica-regionale-numerica-scala-1-5-000-provincia-di-roma",
       "used": "Positions of trees. Their heights are typical, not recorded"
     }
+  ],
+  "famousTrees": [
+    {"species": "Pinus pinea", "walks": [{"line": [[41.895, 12.4838], [41.8909, 12.4906]], "wide": 70}], "count": 50, "source": "https://www.ilpost.it/2026/02/04/roma-pini-fori-imperiali/", "checked": "2026-12-30"},
+    {"species": "Pinus pinea", "walks": [{"line": [[41.9148, 12.4844], [41.9138, 12.4862]], "wide": 200}], "share": 0.7, "source": "https://romeartlover.it/Respighi.html", "checked": "2026-12-30"},
+    {"species": "Pinus pinea", "streets": ["Via Appia Antica"], "share": 0.5, "source": "https://romeartlover.it/Respighi.html", "checked": "2026-12-30"}
   ]
 }

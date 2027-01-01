@@ -1,0 +1,95 @@
+{
+ "id": "w122590838",
+ "name": "Estadio Alfredo Ramos",
+ "by": "gonzalolebron",
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/122590838"
+ ],
+ "notes": "Plain stands, drawn the same way for every football ground in Buenos Aires. Their height is estimated from how deep a stand is. The steps are estimated too.",
+ "sections": [
+  {
+   "outline": [
+    [
+     -34.594325,
+     -58.489013
+    ],
+    [
+     -34.594257,
+     -58.489062
+    ],
+    [
+     -34.59336,
+     -58.489104
+    ],
+    [
+     -34.593288,
+     -58.489061
+    ]
+   ],
+   "top": 1.9,
+   "wall": "#c9c7c0",
+   "roofColor": "#b3b1aa",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     -34.59336,
+     -58.489104
+    ],
+    [
+     -34.594257,
+     -58.489062
+    ],
+    [
+     -34.594325,
+     -58.489013
+    ],
+    [
+     -34.594293,
+     -58.489106
+    ],
+    [
+     -34.593326,
+     -58.489151
+    ]
+   ],
+   "top": 3.8,
+   "wall": "#c9c7c0",
+   "roofColor": "#b3b1aa",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     -34.593288,
+     -58.489061
+    ],
+    [
+     -34.593326,
+     -58.489151
+    ],
+    [
+     -34.594293,
+     -58.489106
+    ],
+    [
+     -34.594325,
+     -58.489013
+    ],
+    [
+     -34.594329,
+     -58.48915
+    ],
+    [
+     -34.593292,
+     -58.489199
+    ]
+   ],
+   "top": 5.7,
+   "wall": "#c9c7c0",
+   "roofColor": "#b3b1aa",
+   "windows": "none"
+  }
+ ]
+}

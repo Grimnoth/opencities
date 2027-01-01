@@ -1,0 +1,39 @@
+{
+ "id": "w172268274",
+ "name": "Phochani Pavillion",
+ "by": "dickinsonre",
+ "facts": {},
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/172268274",
+  "https://commons.wikimedia.org/wiki/File:Throne_Hall_Royal_Palace_Cambodia_0546.jpg"
+ ],
+ "notes": "The outline is from OpenStreetMap. The height, the kind of roof and the colors are typical of the palace and estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     11.5633345,
+     104.9315184
+    ],
+    [
+     11.5631804,
+     104.9316174
+    ],
+    [
+     11.5633561,
+     104.9319024
+    ],
+    [
+     11.5635103,
+     104.9318034
+    ]
+   ],
+   "top": 11,
+   "wall": "#efe9da",
+   "windows": "separate",
+   "roof": "gable",
+   "roofHeight": 5.0,
+   "roofColor": "#c08a45"
+  }
+ ]
+}

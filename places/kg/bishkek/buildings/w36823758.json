@@ -1,0 +1,231 @@
+{
+ "id": "w36823758",
+ "name": "National Historical Museum",
+ "by": "dickinsonre",
+ "facts": {},
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/36823758",
+  "https://commons.wikimedia.org/wiki/File:Kyrgyz_State_Historical_Museum,_Ala_Too_Square,_Bishkek,_Kyrgyzstan.jpg"
+ ],
+ "notes": "The outline is from OpenStreetMap, whose 10 floors don't fit an open photo of the building. I found no source for its height, so none is given: 21 m is estimated from the width of its front in that photo, as are the deep front, the four corners and the colors. The photo is named in SOURCES.md.",
+ "sections": [
+  {
+   "outline": [
+    [
+     42.8775073,
+     74.6040846
+    ],
+    [
+     42.8779561,
+     74.6041274
+    ],
+    [
+     42.8779843,
+     74.6035771
+    ],
+    [
+     42.8775355,
+     74.6035343
+    ]
+   ],
+   "top": 17,
+   "wall": "#d6d2c7",
+   "windows": "none",
+   "roofColor": "#b7b5ae"
+  },
+  {
+   "outline": [
+    [
+     42.8774985,
+     74.6039916
+    ],
+    [
+     42.877512,
+     74.6039929
+    ],
+    [
+     42.8775308,
+     74.603626
+    ],
+    [
+     42.8775174,
+     74.6036248
+    ]
+   ],
+   "top": 14,
+   "wall": "#5a4a35",
+   "windows": "glass",
+   "roofColor": "#b7b5ae"
+  },
+  {
+   "outline": [
+    [
+     42.8774596,
+     74.6041354
+    ],
+    [
+     42.8779533,
+     74.6041824
+    ],
+    [
+     42.8779872,
+     74.603522
+    ],
+    [
+     42.8774935,
+     74.603475
+    ]
+   ],
+   "top": 21,
+   "wall": "#e6e3da",
+   "windows": "none",
+   "base": 16.5,
+   "roofColor": "#b9b7b0"
+  },
+  {
+   "outline": [
+    [
+     42.8775934,
+     74.6039884
+    ],
+    [
+     42.8778627,
+     74.604014
+    ],
+    [
+     42.8778803,
+     74.6036716
+    ],
+    [
+     42.877611,
+     74.603646
+    ]
+   ],
+   "top": 23.5,
+   "wall": "#d6d2c7",
+   "windows": "none",
+   "base": 21,
+   "roofColor": "#a9a7a0"
+  },
+  {
+   "outline": [
+    [
+     42.8774596,
+     74.6041354
+    ],
+    [
+     42.8775493,
+     74.6041439
+    ],
+    [
+     42.877555,
+     74.6040339
+    ],
+    [
+     42.8774652,
+     74.6040253
+    ]
+   ],
+   "top": 16.5,
+   "wall": "#e6e3da",
+   "windows": "none",
+   "roofColor": "#e6e3da"
+  },
+  {
+   "outline": [
+    [
+     42.8774878,
+     74.6035851
+    ],
+    [
+     42.8775776,
+     74.6035936
+    ],
+    [
+     42.8775832,
+     74.6034836
+    ],
+    [
+     42.8774935,
+     74.603475
+    ]
+   ],
+   "top": 16.5,
+   "wall": "#e6e3da",
+   "windows": "none",
+   "roofColor": "#e6e3da"
+  },
+  {
+   "outline": [
+    [
+     42.8778635,
+     74.6041738
+    ],
+    [
+     42.8779533,
+     74.6041824
+    ],
+    [
+     42.8779589,
+     74.6040723
+    ],
+    [
+     42.8778692,
+     74.6040638
+    ]
+   ],
+   "top": 16.5,
+   "wall": "#e6e3da",
+   "windows": "none",
+   "roofColor": "#e6e3da"
+  },
+  {
+   "outline": [
+    [
+     42.8778918,
+     74.6036236
+    ],
+    [
+     42.8779815,
+     74.6036321
+    ],
+    [
+     42.8779872,
+     74.603522
+    ],
+    [
+     42.8778974,
+     74.6035135
+    ]
+   ],
+   "top": 16.5,
+   "wall": "#e6e3da",
+   "windows": "none",
+   "roofColor": "#e6e3da"
+  },
+  {
+   "outline": [
+    [
+     42.8774646,
+     74.6040375
+    ],
+    [
+     42.8775095,
+     74.6040418
+    ],
+    [
+     42.8775333,
+     74.6035771
+    ],
+    [
+     42.8774884,
+     74.6035728
+    ]
+   ],
+   "top": 1,
+   "wall": "#d6d2c7",
+   "windows": "none",
+   "roofColor": "#d6d2c7"
+  }
+ ]
+}

@@ -1,0 +1,139 @@
+{
+ "id": "w456006781",
+ "name": "Mühlstraße 34",
+ "by": "Soachkatzl",
+ "shapeSources": [
+  "https://download1.bayernwolke.de/a/lod2/citygml/692_5396.gml"
+ ],
+ "notes": "Walls, eaves and roofs follow the state's 3D model (LoD2). No open photo shows it from the street, so windows are estimated. The roof color is from the public aerial photo, the wall color is estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     48.6913275,
+     11.6150884
+    ],
+    [
+     48.6913544,
+     11.6152265
+    ],
+    [
+     48.6914537,
+     11.6151824
+    ],
+    [
+     48.6914325,
+     11.6150731
+    ],
+    [
+     48.6914299,
+     11.6150742
+    ],
+    [
+     48.6914243,
+     11.6150455
+    ]
+   ],
+   "top": 8.0,
+   "roofColor": "#6a5b51",
+   "roof": "slope",
+   "roofHeight": 4.33,
+   "slopeToward": 74,
+   "wall": "#e6e3da",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     48.6913749,
+     11.6149797
+    ],
+    [
+     48.6913739,
+     11.6149744
+    ],
+    [
+     48.6913621,
+     11.6149797
+    ],
+    [
+     48.6913646,
+     11.6149924
+    ],
+    [
+     48.6913132,
+     11.6150151
+    ],
+    [
+     48.6913275,
+     11.6150884
+    ],
+    [
+     48.6914243,
+     11.6150455
+    ],
+    [
+     48.6914085,
+     11.6149648
+    ]
+   ],
+   "top": 8.0,
+   "roofColor": "#6a5b51",
+   "roof": "slope",
+   "roofHeight": 4.55,
+   "slopeToward": 254,
+   "wall": "#e6e3da",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     48.6913803,
+     11.615092
+    ],
+    [
+     48.6913803,
+     11.6151029
+    ],
+    [
+     48.6913857,
+     11.6151029
+    ],
+    [
+     48.6913857,
+     11.615092
+    ]
+   ],
+   "base": 6.23,
+   "top": 8.9,
+   "wall": "#9a5f45",
+   "roofColor": "#9a5f45",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     48.6913796,
+     11.615091
+    ],
+    [
+     48.6913796,
+     11.6151039
+    ],
+    [
+     48.6913864,
+     11.6151039
+    ],
+    [
+     48.6913864,
+     11.615091
+    ]
+   ],
+   "base": 8.9,
+   "top": 9.0,
+   "wall": "#4a4440",
+   "roofColor": "#4a4440",
+   "windows": "none"
+  }
+ ]
+}

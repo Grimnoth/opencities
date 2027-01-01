@@ -110,8 +110,10 @@
     "guessed": 450,
     "sections": 30383,
     "bridges": 582,
-    "trees": 110000,
-    "mappedTrees": 117943
+    "trees": 109809,
+    "mappedTrees": 109809,
+    "joined": 8375,
+    "blocks": 5378
   },
   "relief": 310,
   "built": "2026-12-29",
@@ -208,5 +210,8 @@
       "url": "https://www.swisstopo.admin.ch/en/orthoimage-swissimage-10",
       "used": "Aerial photos"
     }
+  ],
+  "famousTrees": [
+    {"species": "Aesculus hippocastanum", "streets": ["Utoquai"], "only": true, "source": "https://www.stadt-zuerich.ch/content/dam/web/de/stadtleben/sport-und-erholung/dokumente/parkanlagen/gartendenkmal-rechtes-zuerichseeufer.pdf", "checked": "2026-12-31"}
   ]
 }

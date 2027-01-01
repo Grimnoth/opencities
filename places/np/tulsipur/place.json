@@ -1,0 +1,109 @@
+{
+  "id": "np/tulsipur",
+  "name": "Tulsipur",
+  "region": "Lumbini Province",
+  "country": "Nepal",
+  "kind": "city",
+  "center": [
+    28.131,
+    82.2973
+  ],
+  "reach": 6000,
+  "population": 179755,
+  "populationSource": "https://www.citypopulation.de/en/nepal/mun/admin/dang_deukhuri/5610__tulsipur/",
+  "qualifies": "Tulsipur has about 179,755 people.",
+  "osm": "node/5874653695",
+  "style": "nepal",
+  "maintainers": [
+    "meravi"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 41298,
+    "drawn": 26000,
+    "recorded": 33,
+    "floors": 31,
+    "guessed": 25936,
+    "sections": 75,
+    "bridges": 4,
+    "trees": 47080,
+    "mappedTrees": 368,
+    "joined": 15298,
+    "blocks": 9763
+  },
+  "relief": 362,
+  "built": "2026-12-31",
+  "added": "2026-12-31",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "private": [
+    "w577975765",
+    "w578019824",
+    "w578439920",
+    "w578439922",
+    "w605895896",
+    "w608026391",
+    "w608112150",
+    "w608188210",
+    "w610518480",
+    "w610518497",
+    "w610518498",
+    "w626551495",
+    "w654637419",
+    "w665790669",
+    "w737332499",
+    "w752894447",
+    "w752894473",
+    "w752894478",
+    "w752894479",
+    "w756905482",
+    "w756905488",
+    "w756905489",
+    "w863220893",
+    "w863455317",
+    "w1140708226"
+  ],
+  "view": {
+    "at": [
+      28.131,
+      82.2973
+    ],
+    "facing": 35,
+    "distance": 600,
+    "rise": 0.35
+  },
+  "landmarks": [
+    {
+      "id": "w397910711",
+      "name": "Tulsipur Post Office"
+    },
+    {
+      "id": "w1193533644",
+      "name": "Tulsi Trade Tower"
+    },
+    {
+      "id": "w370563428",
+      "name": "Hotel Mount View"
+    },
+    {
+      "id": "w1076740922",
+      "name": "Halwar Swasthya Chauki"
+    },
+    {
+      "id": "w606629528",
+      "name": "Campus of Live Science"
+    }
+  ]
+}

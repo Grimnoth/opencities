@@ -1,0 +1,42 @@
+{
+  "w521651585": {
+    "name": "Madan Bhandari Museum",
+    "use": "museum"
+  },
+  "w521651587": {
+    "name": "School Of Engineering - Madan Bhandari Memorial Academy Nepal",
+    "height": 10.8,
+    "use": "college"
+  },
+  "w521733031": {
+    "name": "Guru Gorkhchanath Akhanda Dhuni",
+    "use": "place_of_worship"
+  },
+  "w527352764": {
+    "name": "Pathari Shanishchare Municipal Office",
+    "use": "government",
+    "website": "https://www.patharishanishcharemun.gov.np/"
+  },
+  "w556310357": {
+    "name": "Watertoren"
+  },
+  "w1181285476": {
+    "name": "Shivam Stationery & Computer Repairing"
+  },
+  "n2824226530": {
+    "name": "Narbadeshwar Temple",
+    "use": "place_of_worship"
+  },
+  "n9802044230": {
+    "name": "Bhulke Mandir",
+    "use": "place_of_worship"
+  },
+  "w456714043": {
+    "name": "Kanchan Calachitra Mandir",
+    "use": "cinema"
+  },
+  "w698072443": {
+    "name": "Pathari Multiple College",
+    "use": "college"
+  }
+}

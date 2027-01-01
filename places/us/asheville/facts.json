@@ -1,0 +1,3670 @@
+{
+  "w202054790": {
+    "name": "RIverview Station",
+    "height": 7.4
+  },
+  "w202105396": {
+    "name": "Harrah's Cherokee Center Garage",
+    "use": "parking"
+  },
+  "w202105397": {
+    "name": "Rankin Avenue Garage",
+    "use": "parking"
+  },
+  "w202110619": {
+    "name": "Wall Street Garage",
+    "use": "parking"
+  },
+  "w202110622": {
+    "name": "Grove Arcade",
+    "height": 7.4,
+    "wikidata": "Q17985580"
+  },
+  "w202110624": {
+    "name": "AT&T",
+    "height": 17.6,
+    "use": "telecommunication"
+  },
+  "w213772741": {
+    "name": "Lowe's",
+    "year": "1952-10-31",
+    "website": "https://www.lowes.com/store/nc-asheville/0617"
+  },
+  "w213772742": {
+    "name": "Target",
+    "website": "https://www.target.com/sl/asheville/1807"
+  },
+  "w213772749": {
+    "name": "Walmart Supercenter",
+    "website": "https://www.walmart.com/store/1317-asheville-nc"
+  },
+  "w213772752": {
+    "name": "Asheville Mall",
+    "wikidata": "Q14707865"
+  },
+  "w213772756": {
+    "name": "Chili's",
+    "use": "restaurant"
+  },
+  "w213772758": {
+    "name": "Walgreens",
+    "use": "pharmacy",
+    "website": "https://www.walgreens.com/locator/walgreens-3+s+tunnel+rd-asheville-nc-28805/id=10212"
+  },
+  "w213772760": {
+    "name": "Michaels",
+    "website": "https://locations.michaels.com/nc/asheville/9612"
+  },
+  "w213772762": {
+    "name": "David's Bridal"
+  },
+  "w213772770": {
+    "name": "Kohl's",
+    "website": "https://www.kohls.com/stores/nc/asheville-494.shtml"
+  },
+  "w213772776": {
+    "name": "Pet Supermarket"
+  },
+  "w213772778": {
+    "name": "Rooms To Go",
+    "website": "https://www.roomstogo.com/stores/north-carolina/asheville-kids-furniture-store-1608"
+  },
+  "w213772781": {
+    "name": "Goodwill"
+  },
+  "w213790329": {
+    "name": "Oakley Elementary School",
+    "use": "school"
+  },
+  "w225453264": {
+    "name": "Biltmore House",
+    "height": 10.8
+  },
+  "w225453281": {
+    "name": "Conservatory",
+    "use": "greenhouse"
+  },
+  "w237310442": {
+    "name": "Don C. Locke Library",
+    "height": 7.4,
+    "use": "library",
+    "website": "https://www.abtech.edu/holly-library"
+  },
+  "w237312229": {
+    "name": "Ferguson Building",
+    "height": 4,
+    "use": "college"
+  },
+  "w237313063": {
+    "name": "J. Herbert Coman Student Activity Center",
+    "height": 4,
+    "use": "college"
+  },
+  "w237313177": {
+    "name": "Elm Building",
+    "height": 10.8,
+    "use": "college"
+  },
+  "w237313350": {
+    "name": "Sycamore Building",
+    "use": "college"
+  },
+  "w237320003": {
+    "name": "Magnolia Building",
+    "height": 7.4,
+    "use": "college"
+  },
+  "w237321267": {
+    "name": "Fernihurst",
+    "height": 7.4,
+    "use": "college"
+  },
+  "w237558387": {
+    "name": "Balsam Building",
+    "height": 10.8,
+    "use": "college"
+  },
+  "w237754278": {
+    "name": "Maple Building",
+    "use": "college"
+  },
+  "w237754322": {
+    "name": "Chestnut Building",
+    "use": "college",
+    "website": "https://www.abtech.edu/content/Administrative-Services/Campus-Police-and-Security/-Police/Security-Overview"
+  },
+  "w237754736": {
+    "name": "Roberson Building"
+  },
+  "w237754927": {
+    "name": "Ivy Building"
+  },
+  "w237755193": {
+    "name": "Poplar Building"
+  },
+  "w237755258": {
+    "name": "Hemlock Building"
+  },
+  "w237755420": {
+    "name": "Asheville Museum of History",
+    "website": "https://www.ashevillehistory.org/",
+    "wikidata": "Q7544924"
+  },
+  "w237755585": {
+    "name": "Sunnicrest HR Building",
+    "use": "college"
+  },
+  "w237755636": {
+    "name": "K. Ray Bailey Student Services Center",
+    "height": 4,
+    "use": "college"
+  },
+  "w237755686": {
+    "name": "Dogwood Building",
+    "use": "college"
+  },
+  "w237756202": {
+    "name": "Simpson Administration Building",
+    "use": "college"
+  },
+  "w237756543": {
+    "name": "Thirsty Monk Pub - North",
+    "height": 7.4,
+    "use": "pub",
+    "website": "https://www.monkpub.com/"
+  },
+  "w237756696": {
+    "name": "Asheville Pizza & Brewing",
+    "use": "restaurant",
+    "website": "https://www.ashevillebrewing.com/"
+  },
+  "w237757090": {
+    "name": "Pack Memorial Library",
+    "use": "library",
+    "website": "https://www.buncombenc.gov/283/Pack-Memorial",
+    "wikidata": "Q69856901"
+  },
+  "w237757126": {
+    "name": "The Vanderbilt Apartments",
+    "height": 31.2,
+    "use": "apartments"
+  },
+  "w237757140": {
+    "name": "Harrah's Cherokee Center - Asheville",
+    "use": "theatre",
+    "wikidata": "Q7863110"
+  },
+  "w237757423": {
+    "name": "Suwanna's Thai Orchid",
+    "use": "restaurant",
+    "website": "https://www.suwanasthaiorchid.com/"
+  },
+  "w237757592": {
+    "name": "The Orange Peel",
+    "use": "theatre",
+    "website": "https://theorangepeel.net/",
+    "wikidata": "Q7099691"
+  },
+  "w237758061": {
+    "name": "Auto Safe Towing",
+    "height": 4,
+    "website": "http://autosafetowing.com/"
+  },
+  "w237758959": {
+    "name": "The Odd",
+    "use": "bar"
+  },
+  "w239019135": {
+    "name": "Four Points by Sheraton Asheville Downtown",
+    "use": "hotel"
+  },
+  "w239019219": {
+    "name": "Renaissance Asheville Hotel",
+    "use": "hotel",
+    "website": "https://www.renaissanceasheville.com/"
+  },
+  "w239045233": {
+    "name": "Asheville City Schools",
+    "use": "yes",
+    "website": "https://www.ashevillecityschools.net/"
+  },
+  "w241257477": {
+    "name": "Ben's Tune Up",
+    "use": "restaurant",
+    "website": "https://www.benstuneup.com/"
+  },
+  "w241258904": {
+    "name": "The Whale",
+    "use": "bar",
+    "website": "https://thewhalecollective.com/"
+  },
+  "w255485067": {
+    "name": "Jazmin",
+    "use": "restaurant"
+  },
+  "w255486910": {
+    "name": "Urban Outfitters",
+    "height": 7.4
+  },
+  "w261447889": {
+    "name": "The Flat Iron Hotel",
+    "height": 31.2,
+    "architect": "Albert C. Wirth",
+    "use": "commercial",
+    "website": "https://www.ashevilleflatiron.com/",
+    "wikidata": "Q60748464"
+  },
+  "w263043234": {
+    "name": "Static Age Records",
+    "height": 4
+  },
+  "w265785269": {
+    "name": "Fire Station 8",
+    "use": "fire_station"
+  },
+  "w265965173": {
+    "name": "Rotary Centennial Pavilion",
+    "use": "shelter"
+  },
+  "w267100602": {
+    "name": "Aston Park Tennis Center",
+    "use": "government"
+  },
+  "w268629446": {
+    "name": "McDonald's",
+    "use": "fast_food"
+  },
+  "w268629447": {
+    "name": "Pizza Hut",
+    "use": "restaurant"
+  },
+  "w268629478": {
+    "name": "Ingles Gas Express",
+    "use": "fuel"
+  },
+  "w268648253": {
+    "name": "Sonic",
+    "use": "fast_food",
+    "website": "https://locations.sonicdrivein.com/nc/asheville/1001-tunnel-road.html"
+  },
+  "w268654507": {
+    "name": "Filo & Post 70"
+  },
+  "w268654511": {
+    "name": "East Village Grille",
+    "use": "restaurant"
+  },
+  "w268715981": {
+    "name": "McDonald's",
+    "use": "fast_food",
+    "website": "https://www.mcdonalds.com/us/en-us/location/7114.html"
+  },
+  "w268715983": {
+    "name": "KFC",
+    "use": "fast_food",
+    "website": "https://locations.kfc.com/nc/asheville/800-fairview-road-river-ridge-market-place"
+  },
+  "w268720784": {
+    "name": "J&S Cafeteria",
+    "use": "restaurant"
+  },
+  "w268720798": {
+    "name": "CVS Pharmacy",
+    "use": "pharmacy",
+    "website": "https://www.cvs.com/store-locator/asheville-nc-pharmacies/11-river-ridge-dr-asheville-nc-28803/storeid=4176"
+  },
+  "w268732897": {
+    "name": "PetSmart",
+    "website": "https://www.petsmart.com/stores/us/nc/asheville-store1208.html"
+  },
+  "w268748633": {
+    "name": "Discount Tire"
+  },
+  "w268932276": {
+    "name": "Carmike Cinemas",
+    "use": "cinema",
+    "wikidata": "Q43091463"
+  },
+  "w268935272": {
+    "name": "AutoZone",
+    "website": "https://www.autozone.com/locations/nc/asheville/1195-tunnel-rd.html"
+  },
+  "w268935273": {
+    "name": "First Citizens Bank",
+    "use": "bank"
+  },
+  "w268938418": {
+    "name": "Oteen Baptist Church",
+    "use": "church"
+  },
+  "w268938420": {
+    "name": "Groce Methodist Church",
+    "use": "church"
+  },
+  "w268938421": {
+    "name": "East Asheville Medical Center",
+    "use": "retail"
+  },
+  "w268938423": {
+    "name": "Swannanoa Cleaners"
+  },
+  "w268938425": {
+    "name": "Wells Fargo",
+    "use": "bank"
+  },
+  "w268976957": {
+    "name": "Blue Ridge Parkway Visitor Center",
+    "use": "information",
+    "wikidata": "Q36178367"
+  },
+  "w273398300": {
+    "name": "IHOP",
+    "use": "restaurant",
+    "website": "https://restaurants.ihop.com/en-us/nc/asheville/breakfast-245-tunnel-rd-3124"
+  },
+  "w273398306": {
+    "name": "Country Inn & Suites",
+    "use": "hotel",
+    "website": "https://www.radissonhotels.com/en-us/hotels/country-inn-asheville-downtown-nc"
+  },
+  "w273398309": {
+    "name": "Waffle House",
+    "use": "restaurant",
+    "website": "https://locations.wafflehouse.com/asheville-nc-359/"
+  },
+  "w273398803": {
+    "name": "Hampton",
+    "use": "hotel",
+    "website": "https://www.hilton.com/en/hotels/avltuhx-hampton-asheville-tunnel-rd/"
+  },
+  "w273398804": {
+    "name": "Carrabba's Italian Grill",
+    "use": "restaurant"
+  },
+  "w273398805": {
+    "name": "Courtyard",
+    "use": "hotel",
+    "website": "https://www.marriott.com/avlcy"
+  },
+  "w273399649": {
+    "name": "AMF Star Lanes"
+  },
+  "w273399650": {
+    "name": "Midas"
+  },
+  "w273399651": {
+    "name": "Mack Kell's Pub & Grill",
+    "use": "pub"
+  },
+  "w273399652": {
+    "name": "Econo Lodge Biltmore",
+    "use": "motel",
+    "website": "https://www.choicehotels.com/north-carolina/mars-hill/comfort-inn-hotels"
+  },
+  "w273399653": {
+    "name": "Brakes 4 Less"
+  },
+  "w273399654": {
+    "name": "Citi Stop"
+  },
+  "w273399655": {
+    "name": "Dancing Bear Toys"
+  },
+  "w273399656": {
+    "name": "ABC Liquor Store"
+  },
+  "w273485974": {
+    "name": "U-Haul"
+  },
+  "w273485977": {
+    "name": "Chick-fil-A",
+    "use": "fast_food",
+    "website": "https://www.chick-fil-a.com/locations/nc/tunnel-road"
+  },
+  "w273492796": {
+    "name": "Asheville Savings Bank",
+    "use": "bank"
+  },
+  "w273492799": {
+    "name": "AT&T"
+  },
+  "w273492800": {
+    "name": "Asheville Terrace Apartments",
+    "use": "apartments"
+  },
+  "w273492801": {
+    "name": "Quality Inn",
+    "use": "hotel"
+  },
+  "w273492804": {
+    "name": "Beaucatcher House Condominiums",
+    "use": "apartments"
+  },
+  "w273492805": {
+    "name": "O'Charley's",
+    "use": "restaurant"
+  },
+  "w273492806": {
+    "name": "Black Dome Mountain Sports",
+    "website": "https://blackdome.com"
+  },
+  "w273492807": {
+    "name": "Red Lobster",
+    "use": "restaurant"
+  },
+  "w273495017": {
+    "name": "The Home Depot",
+    "website": "https://www.homedepot.com/l/asheville/nc/asheville/28803/3625"
+  },
+  "w273511338": {
+    "name": "Asheville High School",
+    "use": "school"
+  },
+  "w287712158": {
+    "name": "Hilton Garden Inn",
+    "height": 17.6,
+    "use": "hotel"
+  },
+  "w287712159": {
+    "name": "Asheville Fire Station",
+    "use": "fire_station"
+  },
+  "w287712160": {
+    "name": "Fairfield Inn & Suites",
+    "use": "hotel",
+    "website": "https://www.marriott.com/avlbs"
+  },
+  "w287712161": {
+    "name": "Holiday Inn Express & Suites",
+    "use": "hotel"
+  },
+  "w287712162": {
+    "name": "Rodeway Inn & Suites Near Outlet Mall - Asheville",
+    "use": "motel",
+    "website": "https://www.choicehotels.com/north-carolina/waynesville/econo-lodge-hotels"
+  },
+  "w287713962": {
+    "name": "Country Inn & Suites",
+    "use": "hotel",
+    "website": "https://www.radissonhotels.com/en-us/hotels/country-inn-asheville-outlet-mall-nc"
+  },
+  "w287713964": {
+    "name": "Ingles"
+  },
+  "w287713966": {
+    "name": "Waffle House",
+    "use": "restaurant",
+    "website": "https://locations.wafflehouse.com/asheville-nc-1153/"
+  },
+  "w287713967": {
+    "name": "McDonald's",
+    "use": "fast_food",
+    "website": "https://www.mcdonalds.com/us/en-us/location/11400.html"
+  },
+  "w287713970": {
+    "name": "Taco Bell",
+    "use": "fast_food",
+    "website": "https://locations.tacobell.com/nc/asheville/872-brevard-rd.html"
+  },
+  "w287713972": {
+    "name": "Long John Silver's",
+    "use": "fast_food"
+  },
+  "w287713974": {
+    "name": "Motion Makers Bicycle Shop",
+    "website": "https://motionmakers.com/"
+  },
+  "w287713978": {
+    "name": "Caliber Collision"
+  },
+  "w287713980": {
+    "name": "Harbor Inn Seafood",
+    "use": "restaurant"
+  },
+  "w287713982": {
+    "name": "Comfort Suites",
+    "use": "hotel",
+    "website": "https://www.choicehotels.com/north-carolina/waynesville/econo-lodge-hotels"
+  },
+  "w287713985": {
+    "name": "At Home"
+  },
+  "w287713989": {
+    "name": "Stone Ridge Tavern",
+    "use": "restaurant",
+    "website": "https://thestoneridgetavern.com/"
+  },
+  "w287713995": {
+    "name": "4x4 Country & Cub Cadet",
+    "use": "retail"
+  },
+  "w287713997": {
+    "name": "Sardis United Methodist Church",
+    "use": "place_of_worship"
+  },
+  "w287715342": {
+    "name": "Paramount Kia Asheville",
+    "use": "commercial"
+  },
+  "w287716060": {
+    "name": "Tractor Supply Company"
+  },
+  "w287880808": {
+    "name": "Fred Anderson Toyota of Asheville Service"
+  },
+  "w287880810": {
+    "name": "Fred Anderson Toyota of Asheville",
+    "website": "https://www.ashevilletoyota.com/"
+  },
+  "w288607332": {
+    "name": "Founders Hall",
+    "height": 24.4,
+    "use": "university"
+  },
+  "w288607334": {
+    "name": "Humanities Lecture Hall",
+    "use": "university"
+  },
+  "w288607335": {
+    "name": "Zageir Hall",
+    "height": 14.2,
+    "use": "university"
+  },
+  "w288607336": {
+    "name": "Whitesides Hall",
+    "height": 14.2,
+    "use": "university"
+  },
+  "w288607337": {
+    "name": "Ramsey Library",
+    "use": "university"
+  },
+  "w288607338": {
+    "name": "Governor's Hall",
+    "height": 14.2,
+    "use": "university"
+  },
+  "w288607339": {
+    "name": "Highsmith Student Union",
+    "height": 14.2,
+    "use": "university"
+  },
+  "w288607340": {
+    "name": "Owen Hall",
+    "use": "university"
+  },
+  "w288607341": {
+    "name": "Sherrill Center/Kimmel Arena",
+    "use": "university"
+  },
+  "w288607342": {
+    "name": "Recreation Center",
+    "use": "university"
+  },
+  "w288607343": {
+    "name": "Karpen Hall",
+    "use": "university"
+  },
+  "w288607344": {
+    "name": "Carmichael Hall",
+    "height": 7.4,
+    "use": "university"
+  },
+  "w288607346": {
+    "name": "Ray Hall",
+    "height": 10.8,
+    "use": "university"
+  },
+  "w288607348": {
+    "name": "Gardner Hall",
+    "height": 10.8,
+    "use": "university"
+  },
+  "w288607352": {
+    "name": "Scott Hall",
+    "height": 14.2,
+    "use": "university"
+  },
+  "w288607360": {
+    "name": "Vance Hall",
+    "height": 14.2,
+    "use": "university"
+  },
+  "w288607362": {
+    "name": "Bird Hall",
+    "height": 10.8,
+    "use": "university"
+  },
+  "w288607363": {
+    "name": "Moore Hall",
+    "height": 14.2,
+    "use": "university"
+  },
+  "w288607364": {
+    "name": "Brown Hall",
+    "use": "university"
+  },
+  "w288607365": {
+    "name": "Belk Theatre",
+    "use": "university"
+  },
+  "w288607367": {
+    "name": "Philips Hall",
+    "height": 10.8,
+    "use": "university"
+  },
+  "w288607368": {
+    "name": "Lipinsky Hall",
+    "use": "university"
+  },
+  "w292023569": {
+    "name": "Fairview Tavern",
+    "use": "pub"
+  },
+  "w292023570": {
+    "name": "Parkway Medical Group",
+    "use": "commercial"
+  },
+  "w297212252": {
+    "name": "Staples",
+    "website": "https://stores.staples.com/nc/asheville/65-merrimon-avenue"
+  },
+  "w297212253": {
+    "name": "Plant",
+    "use": "restaurant",
+    "website": "https://www.plantisfood.com/",
+    "wikidata": "Q65120549"
+  },
+  "w309107308": {
+    "name": "Buncombe County Transfer Station",
+    "use": "recycling;waste_disposa"
+  },
+  "w311361797": {
+    "name": "Arthur R. Edington Education and Career Center",
+    "use": "school",
+    "website": "https://haca.org/arthur-r-edington-education-and-career-center/"
+  },
+  "w311363592": {
+    "name": "Dr. Wesley Grant Sr. Southside Center",
+    "use": "community_centre",
+    "website": "https://www.ashevillenc.gov/locations/dr-wesley-grant-sr-southside-community-center/"
+  },
+  "w311563518": {
+    "name": "Whole Foods Market",
+    "website": "https://www.wholefoodsmarket.com/stores/asheville"
+  },
+  "w311570304": {
+    "name": "Phil Mechanic Studios"
+  },
+  "w311570541": {
+    "name": "The Hatchery",
+    "use": "commercial"
+  },
+  "w315672481": {
+    "name": "Haw Creek Mews Apartment Homes - Office, Laundry, Gym",
+    "use": "office"
+  },
+  "w320764658": {
+    "name": "Planned Parenthood - Asheville Health Center",
+    "use": "clinic",
+    "website": "https://www.plannedparenthood.org/health-center/north-carolina/asheville/28801/asheville-health-center-4134-90860"
+  },
+  "w321364639": {
+    "name": "Extended Stay America",
+    "use": "hotel"
+  },
+  "w328379314": {
+    "name": "Johnson Controls",
+    "use": "commercial"
+  },
+  "w328379316": {
+    "name": "Beer City Bicycles",
+    "website": "https://www.beercitybicycles.com/"
+  },
+  "w328388337": {
+    "name": "Riverside Church",
+    "use": "place_of_worship"
+  },
+  "w328388340": {
+    "name": "Young Transportation & Tours",
+    "use": "commercial"
+  },
+  "w328388341": {
+    "name": "Asheville Tire & Wheel Center"
+  },
+  "w328388342": {
+    "name": "Blue Ridge Group Homes",
+    "use": "commercial"
+  },
+  "w328388343": {
+    "name": "Easy Street Auto and Tire Service"
+  },
+  "w328485010": {
+    "name": "Cellular Additives",
+    "use": "commercial"
+  },
+  "w328485012": {
+    "name": "Silver-Line Plastics",
+    "use": "commercial"
+  },
+  "w328485013": {
+    "name": "Hot Tub Rejuvenation Center",
+    "use": "commercial"
+  },
+  "w328485019": {
+    "name": "Triangle Contractors",
+    "use": "commercial"
+  },
+  "w331407813": {
+    "name": "Zeis Hall",
+    "height": 17.6,
+    "use": "university"
+  },
+  "w331407816": {
+    "name": "Rhodes-Robinson Hall",
+    "height": 14.2,
+    "use": "university"
+  },
+  "w332092804": {
+    "name": "Asheville Post Office",
+    "use": "post_office"
+  },
+  "w334889785": {
+    "name": "Wicked Weed",
+    "use": "brewery"
+  },
+  "w339939138": {
+    "name": "Hotel Indigo Asheville Downtown",
+    "height": 41.4,
+    "use": "hotel",
+    "wikidata": "Q111394548"
+  },
+  "w339939140": {
+    "name": "First Church of Christ, Scientist",
+    "use": "church"
+  },
+  "w339939142": {
+    "name": "New Mountain AVL"
+  },
+  "w341710400": {
+    "name": "Asheville Terrace Apartments",
+    "use": "apartments"
+  },
+  "w345148455": {
+    "name": "Goodwill"
+  },
+  "w364222421": {
+    "name": "Trader Joe's",
+    "use": "commercial",
+    "website": "https://locations.traderjoes.com/nc/asheville/740/"
+  },
+  "w364222422": {
+    "name": "Harris Teeter",
+    "use": "retail",
+    "website": "https://www.harristeeter.com/stores/grocery/nc/asheville/village-at-chestnut-street/097/00348"
+  },
+  "w366870778": {
+    "name": "Asheville Visitor Center",
+    "height": 7.4,
+    "use": "information"
+  },
+  "w377616194": {
+    "name": "French Broad Chocolate Lounge",
+    "height": 17.6,
+    "use": "commercial"
+  },
+  "w377617038": {
+    "name": "Taco Billy",
+    "use": "restaurant"
+  },
+  "w377617995": {
+    "name": "All Day Darling",
+    "height": 7,
+    "use": "restaurant",
+    "website": "https://www.alldaydarlingavl.com/"
+  },
+  "w377641225": {
+    "name": "Estate Sales & Services Thrift Store",
+    "use": "warehouse"
+  },
+  "w377641983": {
+    "name": "French Broad Brewery",
+    "website": "https://frenchbroadbrewery.com/"
+  },
+  "w377641984": {
+    "name": "Mix Vintage",
+    "use": "commercial"
+  },
+  "w377683204": {
+    "name": "RAD Indoor Skatepark",
+    "website": "https://www.radskateparkavl.com/"
+  },
+  "w377683209": {
+    "name": "Pleb Urban Winery"
+  },
+  "w377683210": {
+    "name": "VJ's Auto Services"
+  },
+  "w377683211": {
+    "name": "GIRLS French Broad Academy",
+    "use": "commercial"
+  },
+  "w377683676": {
+    "name": "Asheville Waste Paper",
+    "use": "industrial"
+  },
+  "w377683678": {
+    "name": "River Link Inc"
+  },
+  "w377684353": {
+    "name": "CURVE studios & garden",
+    "use": "gallery",
+    "website": "https://www.curvestudios.org/"
+  },
+  "w377684358": {
+    "name": "Ultra Coffeebar",
+    "use": "cafe"
+  },
+  "w377684360": {
+    "name": "Odyssey Gallery",
+    "use": "gallery"
+  },
+  "w377684361": {
+    "name": "Odyssey Center For the Ceramic",
+    "use": "school"
+  },
+  "w377684362": {
+    "name": "Ferguson",
+    "use": "industrial"
+  },
+  "w377687894": {
+    "name": "The Grey Eagle",
+    "use": "theatre"
+  },
+  "w377687896": {
+    "name": "All Soul's Pizza",
+    "use": "restaurant",
+    "website": "http://www.allsoulspizza.com/"
+  },
+  "w377687897": {
+    "name": "New Belgium Brewing Company",
+    "use": "industrial"
+  },
+  "w377691895": {
+    "name": "United States Army Reserve - Walter Hatch Lee Center"
+  },
+  "w377691896": {
+    "name": "Asheville ABC Store"
+  },
+  "w377691897": {
+    "name": "Sunny Point Cafe",
+    "use": "restaurant",
+    "website": "https://sunnypointcafe.com/"
+  },
+  "w377691898": {
+    "name": "Rabbit Hole",
+    "use": "cafe",
+    "website": "https://www.rabbitholeasheville.com/"
+  },
+  "w378464942": {
+    "name": "United States Post Office",
+    "use": "post_office"
+  },
+  "w378466720": {
+    "name": "Veach Baley Federal Building"
+  },
+  "w378466721": {
+    "name": "The Wyvern's Tale",
+    "website": "https://www.thewyvernstaleavl.com/"
+  },
+  "w378497845": {
+    "name": "Downtown Inn and Suites",
+    "use": "hotel"
+  },
+  "w378497848": {
+    "name": "FRS Asheville",
+    "use": "commercial"
+  },
+  "w378540370": {
+    "name": "Battery Park Apartments",
+    "height": 44.8,
+    "use": "apartments"
+  },
+  "w378540371": {
+    "name": "PNC Bank",
+    "use": "bank"
+  },
+  "w378540372": {
+    "name": "US District Courthouse",
+    "use": "courthouse"
+  },
+  "w379470262": {
+    "name": "Citizen Vinyl"
+  },
+  "w379470274": {
+    "name": "Wick and Greene Jewelers"
+  },
+  "w379470279": {
+    "name": "Jack of the Wood",
+    "use": "pub",
+    "website": "https://jackofthewood.com/"
+  },
+  "w379470289": {
+    "name": "Tupelo Honey",
+    "use": "restaurant",
+    "wikidata": "Q7853517"
+  },
+  "w379472903": {
+    "name": "White Duck Taco",
+    "use": "restaurant"
+  },
+  "w379472904": {
+    "name": "Asheville Art Museum",
+    "use": "museum",
+    "website": "https://www.ashevilleart.org/",
+    "wikidata": "Q4804909"
+  },
+  "w379472905": {
+    "name": "Diana Wortham Theatre",
+    "use": "theatre",
+    "wikidata": "Q85816292"
+  },
+  "w379485741": {
+    "name": "The Lobster Trap",
+    "use": "restaurant"
+  },
+  "w379485742": {
+    "name": "Spa Theology",
+    "height": 10.8
+  },
+  "w379485744": {
+    "name": "The Med",
+    "use": "restaurant",
+    "website": "https://www.themedavl.com/"
+  },
+  "w380022424": {
+    "name": "Haywood Park Hotel and Atrium",
+    "height": 14.2,
+    "use": "hotel"
+  },
+  "w380236112": {
+    "name": "Buncombe County Courthouse",
+    "use": "courthouse",
+    "wikidata": "Q17986157"
+  },
+  "w380236113": {
+    "name": "Asheville City Hall",
+    "use": "townhall",
+    "wikidata": "Q4804910"
+  },
+  "w380248567": {
+    "name": "Hearn's Cycling & Fitness",
+    "website": "https://hearnscycling.com/"
+  },
+  "w380248568": {
+    "name": "First Citizens Bank",
+    "use": "bank"
+  },
+  "w381111256": {
+    "name": "Cleggs Termite and Pest Control",
+    "use": "commercial"
+  },
+  "w381111257": {
+    "name": "East West Vintage Rentals",
+    "use": "commercial"
+  },
+  "w381111258": {
+    "name": "Villagers"
+  },
+  "w381111259": {
+    "name": "Bari Salon",
+    "use": "commercial"
+  },
+  "w381114929": {
+    "name": "GasUp"
+  },
+  "w381114931": {
+    "name": "Mason Muffler Service",
+    "use": "garage"
+  },
+  "w381114934": {
+    "name": "Mountain Valley Spring Water",
+    "use": "commercial"
+  },
+  "w381114951": {
+    "name": "Wishbone Tiny Homes",
+    "use": "commercial"
+  },
+  "w381114954": {
+    "name": "Find Your Line Bicycles",
+    "use": "commercial",
+    "website": "https://www.findyourline.bike/"
+  },
+  "w381114964": {
+    "name": "Battle Cat Coffee Bar",
+    "use": "cafe"
+  },
+  "w381114971": {
+    "name": "The Double Crown",
+    "use": "bar"
+  },
+  "w381122841": {
+    "name": "Cellarest Beer Project",
+    "website": "htttps://cellarestbeer.com"
+  },
+  "w381122842": {
+    "name": "West Asheville Lounge & Kitchen",
+    "use": "restaurant"
+  },
+  "w381122843": {
+    "name": "The Admiral",
+    "use": "restaurant"
+  },
+  "w381122844": {
+    "name": "BJ's Food Mart",
+    "use": "fuel"
+  },
+  "w381122846": {
+    "name": "Appalachia School of Holistic Medicine",
+    "use": "school"
+  },
+  "w381122848": {
+    "name": "Harvest Records"
+  },
+  "w381122851": {
+    "name": "Wholesale Glass & Mirror",
+    "use": "commercial"
+  },
+  "w381122852": {
+    "name": "A Touch of Glass",
+    "use": "commercial"
+  },
+  "w381123189": {
+    "name": "Ingles",
+    "use": "retail"
+  },
+  "w381235788": {
+    "name": "Basilica of Saint Lawrence",
+    "use": "church",
+    "website": "https://www.saintlawrencebasilica.org",
+    "wikidata": "Q4867387"
+  },
+  "w381826065": {
+    "name": "Drhumor Building",
+    "height": 14.2
+  },
+  "w395870458": {
+    "name": "Jan Davis Tire Store",
+    "website": "https://www.jandavistire.com/"
+  },
+  "w403093656": {
+    "name": "Chai Pani",
+    "use": "restaurant",
+    "website": "https://chaipani.com/",
+    "wikidata": "Q112762365"
+  },
+  "w403093763": {
+    "name": "Burial Beer Company South Slope",
+    "use": "brewery",
+    "website": "https://burialbeer.com/"
+  },
+  "w403103707": {
+    "name": "Harvest House"
+  },
+  "w403106352": {
+    "name": "Cornerstone",
+    "use": "restaurant"
+  },
+  "w403106740": {
+    "name": "Barley's Taproom & Pizzeria",
+    "use": "restaurant"
+  },
+  "w404534046": {
+    "name": "SpringHill Suites",
+    "use": "hotel",
+    "website": "https://www.marriott.com/avlsh"
+  },
+  "w405197521": {
+    "name": "DoubleTree",
+    "use": "hotel",
+    "website": "https://www.hilton.com/en/hotels/avlbmdt-doubletree-asheville-biltmore/"
+  },
+  "w405197533": {
+    "name": "Baymont Asheville/Biltmore",
+    "use": "hotel",
+    "website": "https://www.wyndhamhotels.com/baymont/asheville-north-carolina/baymont-asheville-biltmore/overview"
+  },
+  "w405197557": {
+    "name": "Arby's",
+    "use": "fast_food",
+    "website": "https://www.arbys.com/locations/us/nc/asheville/180-hendersonville-rd/store-791/"
+  },
+  "w414704256": {
+    "name": "North Louisiana Plaza",
+    "height": 4,
+    "use": "commercial"
+  },
+  "w414704257": {
+    "name": "Ice Service Store"
+  },
+  "w415378402": {
+    "name": "The Residences at Biltmore",
+    "use": "hotel",
+    "website": "https://www.residencesatbiltmore.com/"
+  },
+  "w422041790": {
+    "name": "Thomas Wolfe House",
+    "website": "https://wolfememorial.com/",
+    "wikidata": "Q7795278"
+  },
+  "w422827168": {
+    "name": "Telco Community Credit Union",
+    "use": "bank"
+  },
+  "w422827169": {
+    "name": "Ingles"
+  },
+  "w422827171": {
+    "name": "Mr. Tire"
+  },
+  "w422827172": {
+    "name": "HieThai Thai Sushi & Vegan",
+    "use": "restaurant"
+  },
+  "w428606004": {
+    "name": "Aloft Asheville Downtown",
+    "use": "hotel",
+    "website": "https://www.marriott.com/hotels/travel/avlal-aloft-asheville-downtown/"
+  },
+  "w431054474": {
+    "name": "Industry Nine Componentry"
+  },
+  "w435580898": {
+    "name": "Lioncrest",
+    "use": "restaurant"
+  },
+  "w435580899": {
+    "name": "The Inn on Biltmore Estate",
+    "use": "hotel",
+    "wikidata": "Q111395319"
+  },
+  "w435580900": {
+    "name": "Biltmore Winery at Antler Hill Village"
+  },
+  "w446473135": {
+    "name": "Ponder Hall",
+    "height": 14.2,
+    "use": "university"
+  },
+  "w446473138": {
+    "name": "West Ridge Hall",
+    "height": 14.2,
+    "use": "university"
+  },
+  "w446473139": {
+    "name": "South Ridge Hall",
+    "height": 10.8,
+    "use": "university"
+  },
+  "w446473141": {
+    "name": "Botany Center"
+  },
+  "w446477361": {
+    "name": "Reuter Center",
+    "height": 10.8,
+    "use": "university"
+  },
+  "w446516503": {
+    "name": "Weizenblatt Hall",
+    "height": 7.4,
+    "use": "university"
+  },
+  "w446561943": {
+    "name": "State Employees Credit Union",
+    "use": "bank",
+    "website": "https://www.ncsecu.org"
+  },
+  "w446562433": {
+    "name": "Appalachian Trail Conservancy, Southern Region Office",
+    "use": "forestry"
+  },
+  "w446568046": {
+    "name": "Odyssey School",
+    "use": "school",
+    "website": "https://www.odysseycommunity.org/"
+  },
+  "w446568059": {
+    "name": "Janice W. Brumit Pisgah House"
+  },
+  "w446568060": {
+    "name": "USDA Southern Research Station",
+    "website": "https://srs.fs.usda.gov/"
+  },
+  "w446617079": {
+    "name": "Mills Hall",
+    "use": "university"
+  },
+  "w450432310": {
+    "name": "Chick-fil-A",
+    "use": "commercial",
+    "website": "https://www.chick-fil-a.com/locations/nc/merrimon-avenue"
+  },
+  "w453093147": {
+    "name": "UNCA Health and Counseling Center"
+  },
+  "w456113421": {
+    "name": "The Omni Grove Park Inn",
+    "use": "hotel",
+    "website": "https://www.omnihotels.com/hotels/asheville-grove-park",
+    "wikidata": "Q5611436"
+  },
+  "w468606983": {
+    "name": "Gray Rock Inn",
+    "height": 10.8,
+    "use": "apartments"
+  },
+  "w468615488": {
+    "name": "French Broad Food Co-op",
+    "website": "https://frenchbroadfood.coop/"
+  },
+  "w468615489": {
+    "name": "French Broad Food Co-op Warehouse",
+    "use": "warehouse"
+  },
+  "w468621250": {
+    "name": "Asheville Fire Station #1",
+    "use": "fire_station"
+  },
+  "w468621251": {
+    "name": "Asheville Police Department",
+    "use": "police"
+  },
+  "w468621252": {
+    "name": "American Folk",
+    "use": "gallery"
+  },
+  "w468621254": {
+    "name": "Lola Salon & Gallery"
+  },
+  "w468621255": {
+    "name": "The Haen Gallery",
+    "use": "gallery"
+  },
+  "w468621256": {
+    "name": "Chestnut",
+    "use": "restaurant",
+    "website": "http://://www.chestnutasheville.com"
+  },
+  "w468661989": {
+    "name": "LaZoom Room Bar",
+    "use": "bar",
+    "website": "https://www.lazoomtours.com/"
+  },
+  "w468661991": {
+    "name": "Blue Spiral",
+    "use": "gallery"
+  },
+  "w468661992": {
+    "name": "Fine Arts Theatre",
+    "use": "cinema",
+    "wikidata": "Q43091530"
+  },
+  "w468661993": {
+    "name": "Olive & Kickin'"
+  },
+  "w468661994": {
+    "name": "Avaloo"
+  },
+  "w468666885": {
+    "name": "Bartaco",
+    "use": "restaurant"
+  },
+  "w468666887": {
+    "name": "Double D's Coffee & Desserts",
+    "use": "cafe",
+    "website": "https://www.doubledscoffee.com/"
+  },
+  "w468666888": {
+    "name": "Pura Vida",
+    "use": "gallery"
+  },
+  "w468666889": {
+    "name": "Doc Chey's",
+    "use": "restaurant"
+  },
+  "w469231395": {
+    "name": "Karmasonics"
+  },
+  "w469231396": {
+    "name": "Mast General Store",
+    "height": 7.4,
+    "website": "https://www.mastgeneralstore.com/asheville"
+  },
+  "w469231397": {
+    "name": "Cúrate",
+    "use": "restaurant"
+  },
+  "w469408845": {
+    "name": "North Asheville Recreation Center",
+    "use": "community_centre"
+  },
+  "w473919770": {
+    "name": "ABC Store",
+    "use": "commercial"
+  },
+  "w473919772": {
+    "name": "Underground Fitness"
+  },
+  "w473919774": {
+    "name": "Wild Wing Cafe",
+    "use": "restaurant"
+  },
+  "w481695762": {
+    "name": "CrossFit",
+    "height": 4
+  },
+  "w486273042": {
+    "name": "Cathedral of All Souls",
+    "use": "place_of_worship",
+    "wikidata": "Q5052305"
+  },
+  "w490234016": {
+    "name": "HomeTrust Bank",
+    "use": "bank"
+  },
+  "w490234025": {
+    "name": "Mela Indian Restaurant",
+    "use": "restaurant",
+    "website": "https://www.melaasheville.com/"
+  },
+  "w490234026": {
+    "name": "Urban Exhale Massage"
+  },
+  "w490234050": {
+    "name": "Center for Craft"
+  },
+  "w490234056": {
+    "name": "Cambria Hotel Downtown Asheville",
+    "use": "hotel"
+  },
+  "w490235604": {
+    "name": "North Carolina Stage Company",
+    "height": 10.8
+  },
+  "w490235608": {
+    "name": "Ben & Jerry's",
+    "use": "ice_cream",
+    "website": "https://www.benjerry.com/asheville"
+  },
+  "w490235617": {
+    "name": "The Windsor Boutique Hotel",
+    "use": "hotel",
+    "wikidata": "Q111394551"
+  },
+  "w490235632": {
+    "name": "Momentum Gallery",
+    "height": 11.8,
+    "use": "gallery"
+  },
+  "w490235634": {
+    "name": "Mellow Mushroom",
+    "use": "restaurant"
+  },
+  "w490236788": {
+    "name": "Central United Methodist Church of Asheville",
+    "use": "place_of_worship"
+  },
+  "w490236791": {
+    "name": "Foggy Mountain Brew Pub",
+    "use": "pub"
+  },
+  "w490238711": {
+    "name": "Meineke"
+  },
+  "w490238721": {
+    "name": "Hi-Wire Brewing",
+    "website": "https://hiwirebrewing.com/home/"
+  },
+  "w490442411": {
+    "name": "Sly Grog Lounge"
+  },
+  "w490442416": {
+    "name": "Sow True Seed"
+  },
+  "w490442423": {
+    "name": "DoubleTree by Hilton Asheville Downtown",
+    "height": 27.8,
+    "use": "hotel",
+    "website": "https://www.hilton.com/en/hotels/avlildt-doubletree-asheville-downtown/"
+  },
+  "w490442433": {
+    "name": "Firestone"
+  },
+  "w490442438": {
+    "name": "27 Club",
+    "use": "bar",
+    "website": "https://27clubasheville.business.site/"
+  },
+  "w490442439": {
+    "name": "Summit Church",
+    "use": "place_of_worship"
+  },
+  "w490442474": {
+    "name": "Graybar",
+    "use": "warehouse"
+  },
+  "w490442475": {
+    "name": "Level 256 Classic Arcade Bar",
+    "use": "bar"
+  },
+  "w490442481": {
+    "name": "Asheville Yards",
+    "use": "events_venue",
+    "website": "https://www.ashevilleyards.com/"
+  },
+  "w490442498": {
+    "name": "Asheville Room Rentals",
+    "height": 10.8
+  },
+  "w490442500": {
+    "name": "Lexington Glassworks"
+  },
+  "w490446943": {
+    "name": "Black Mountain College Museum + Arts Center",
+    "use": "museum"
+  },
+  "w490446946": {
+    "name": "Appalachian Craft Center"
+  },
+  "w490446949": {
+    "name": "Off The Wagon Dueling Piano Bar Asheville",
+    "use": "bar"
+  },
+  "w490446975": {
+    "name": "Morgan Stanley",
+    "use": "financial"
+  },
+  "w490448509": {
+    "name": "First Baptist Church",
+    "use": "church",
+    "wikidata": "Q18150091"
+  },
+  "w490448521": {
+    "name": "Asheville Community Theatre",
+    "use": "theatre"
+  },
+  "w490448522": {
+    "name": "Thomas Wolfe Memorial Visitors' Center",
+    "use": "museum",
+    "website": "https://wolfememorial.com/"
+  },
+  "w490448529": {
+    "name": "YMCA"
+  },
+  "w490448530": {
+    "name": "Pack's Tavern",
+    "use": "restaurant"
+  },
+  "w490448531": {
+    "name": "First Presbyterian Church",
+    "use": "place_of_worship"
+  },
+  "w490448535": {
+    "name": "Trinity Episcopal Church",
+    "use": "place_of_worship"
+  },
+  "w490614741": {
+    "name": "Noble Cider Downtown",
+    "use": "restaurant"
+  },
+  "w490614743": {
+    "name": "Heiwa Shokudo",
+    "use": "restaurant"
+  },
+  "w490614747": {
+    "name": "YMI Cultural Center"
+  },
+  "w490614752": {
+    "name": "Leaf Global Arts Center"
+  },
+  "w490614757": {
+    "name": "Stephens-Lee Community Center",
+    "year": "1923",
+    "use": "community_centre",
+    "website": "https://www.ashevillenc.gov/locations/stephens-lee-community-center/"
+  },
+  "w492901632": {
+    "name": "Johnstone Supply Asheville",
+    "use": "commercial"
+  },
+  "w493768332": {
+    "name": "New Belgium Liquid Center",
+    "use": "commercial"
+  },
+  "w493923677": {
+    "name": "Hall Fletcher Elementary",
+    "height": 7.4,
+    "use": "school"
+  },
+  "w493923720": {
+    "name": "CrossFit Asheville"
+  },
+  "w493928826": {
+    "name": "Desoto Lounge",
+    "use": "bar"
+  },
+  "w493928836": {
+    "name": "Dobrá Tea West",
+    "website": "http://dobrateanc.com"
+  },
+  "w493928837": {
+    "name": "Jargon",
+    "use": "restaurant"
+  },
+  "w493928839": {
+    "name": "The Hop West",
+    "use": "ice_cream",
+    "website": "https://hopicecreamnc.com/"
+  },
+  "w493928840": {
+    "name": "Instant Karma"
+  },
+  "w493928842": {
+    "name": "Provisions Mercantile"
+  },
+  "w493928845": {
+    "name": "Biscuit Head",
+    "use": "restaurant"
+  },
+  "w493928847": {
+    "name": "Isis Music Hall"
+  },
+  "w493928849": {
+    "name": "Kava Lounge"
+  },
+  "w493928854": {
+    "name": "The West End Bakery"
+  },
+  "w493928857": {
+    "name": "Citi Stop",
+    "use": "fuel"
+  },
+  "w498615165": {
+    "name": "Buncombe County Schools Central Office",
+    "use": "government"
+  },
+  "w509686298": {
+    "name": "Grove Park Club House"
+  },
+  "w511167366": {
+    "name": "Grove Park Inn Sports Building"
+  },
+  "w548423414": {
+    "name": "Moxy Asheville",
+    "use": "hotel",
+    "website": "https://www.marriott.com/en-us/hotels/avlox-moxy-asheville/overview/?scid=f2ae0541-1279-4f24-b197-a979c79310b0"
+  },
+  "w548423415": {
+    "name": "Wicked Weed Funkatorium",
+    "use": "house",
+    "website": "https://wickedweedbrewing.com/"
+  },
+  "w548423418": {
+    "name": "Twin Leaf Brewery",
+    "use": "brewery",
+    "website": "https://www.twinleafbrewery.com/"
+  },
+  "w548423420": {
+    "name": "The Prospect",
+    "use": "bar"
+  },
+  "w548423421": {
+    "name": "Green Man Brewery",
+    "use": "brewery"
+  },
+  "w548423425": {
+    "name": "Green Man Brewery",
+    "use": "brewery"
+  },
+  "w551364178": {
+    "name": "Kingdom Hall of Jehovah’s Witnesses",
+    "use": "place_of_worship",
+    "website": "https://www.jw.org/"
+  },
+  "w552188625": {
+    "name": "Kenilworth Presbyterian Church",
+    "use": "church"
+  },
+  "w564162222": {
+    "name": "MAHEC Family Health Center and Dental Health Center",
+    "use": "doctors"
+  },
+  "w564162223": {
+    "name": "MAHEC Education building",
+    "height": 10.8,
+    "use": "university"
+  },
+  "w564162224": {
+    "name": "MAHEC OB/GYN Specialists",
+    "use": "doctors"
+  },
+  "w596644666": {
+    "name": "Clarion Pointe Biltmore Village",
+    "use": "hotel",
+    "website": "https://www.choicehotels.com/north-carolina/asheville/clarion-hotels/nc598"
+  },
+  "w596963659": {
+    "name": "Ash Pantry",
+    "use": "retail"
+  },
+  "w596963660": {
+    "name": "Moe's Southwest Grill",
+    "use": "fast_food",
+    "website": "https://www.moesoriginalbbq.com/lo/asheville/"
+  },
+  "w596978795": {
+    "name": "Hardee's",
+    "use": "fast_food",
+    "website": "https://locations.hardees.com/nc/asheville/71-hendersonville-rd"
+  },
+  "w596978796": {
+    "name": "McDonald's",
+    "use": "fast_food",
+    "website": "https://www.mcdonalds.com/us/en-us/location/1661.html"
+  },
+  "w596985071": {
+    "name": "Village Wayside Bar & Grille",
+    "use": "restaurant",
+    "website": "https://villagewayside.com/"
+  },
+  "w597031616": {
+    "name": "Porter & Prince",
+    "height": 4,
+    "website": "https://www.porterandprince.com/"
+  },
+  "w597397051": {
+    "name": "Juicy Lucy's Burger Bar and Grill",
+    "use": "restaurant",
+    "website": "https://www.juicylucysburgerbarandgrill.com/"
+  },
+  "w597407762": {
+    "name": "Grand Bohemian Lodge Asheville, Autograph Collection",
+    "use": "hotel",
+    "wikidata": "Q111394556"
+  },
+  "w599034248": {
+    "name": "Historic Biltmore Village"
+  },
+  "w599044315": {
+    "name": "Dogwood Darlings",
+    "website": "https://dogwooddarlings.com/"
+  },
+  "w599045306": {
+    "name": "Well Bred"
+  },
+  "w599422912": {
+    "name": "Village Hotel on Biltmore Estate",
+    "use": "hotel"
+  },
+  "w599499013": {
+    "name": "Haw Creek Park Gazebo",
+    "use": "shelter"
+  },
+  "w599502653": {
+    "name": "Groce Funeral Home"
+  },
+  "w599502654": {
+    "name": "Beverly Hills Baptist church",
+    "use": "place_of_worship"
+  },
+  "w599676497": {
+    "name": "Enmarket"
+  },
+  "w600862791": {
+    "name": "Kia"
+  },
+  "w600862796": {
+    "name": "Hyundai"
+  },
+  "w600862805": {
+    "name": "Thunderbird Motel",
+    "use": "motel"
+  },
+  "w600865747": {
+    "name": "Jared"
+  },
+  "w600865752": {
+    "name": "Tunnel Vision"
+  },
+  "w600869297": {
+    "name": "Trinity Presbyterian Church",
+    "use": "place_of_worship",
+    "website": "https://trinityasheville.com"
+  },
+  "w600869308": {
+    "name": "GLō Hotel Asheville-Blue Ridge Parkway",
+    "height": 10.8,
+    "use": "hotel",
+    "website": "https://www.bestwestern.com/en_US/book/hotel-rooms.34183.html"
+  },
+  "w600869309": {
+    "name": "Enterprise",
+    "use": "car_rental"
+  },
+  "w600869310": {
+    "name": "Mostly Import Auto Repair"
+  },
+  "w602884521": {
+    "name": "Land of Sky UCC",
+    "use": "place_of_worship"
+  },
+  "w603518708": {
+    "name": "ALDI",
+    "use": "retail",
+    "website": "https://stores.aldi.us/nc/asheville/480-swannanoa-river-road"
+  },
+  "w603522076": {
+    "name": "Wells Fargo",
+    "use": "bank"
+  },
+  "w604111548": {
+    "name": "RendezVous",
+    "use": "restaurant",
+    "website": "https://www.ashevillerendezvous.com/"
+  },
+  "w604166084": {
+    "name": "Saint Johns Church",
+    "use": "place_of_worship"
+  },
+  "w604173898": {
+    "name": "Asheville Gospel Chapel",
+    "use": "place_of_worship"
+  },
+  "w604390769": {
+    "name": "East Asheville Recreation Club Pool",
+    "website": "https://www.earcpool.com/"
+  },
+  "w604395396": {
+    "name": "The Church at Asheville",
+    "use": "place_of_worship"
+  },
+  "w604395403": {
+    "name": "Meat Commodities",
+    "use": "commercial"
+  },
+  "w604395405": {
+    "name": "Mountain Area Pediatric",
+    "use": "commercial",
+    "website": "https://mountainareapeds.com/"
+  },
+  "w604395407": {
+    "name": "Social Security Administration",
+    "use": "public",
+    "website": "https://www.ssa.gov/"
+  },
+  "w604395408": {
+    "name": "The Episcopal Diocese of Western North Carolina",
+    "use": "commercial",
+    "website": "https://www.diocesewnc.org/"
+  },
+  "w604395415": {
+    "name": "Midway Family Church",
+    "use": "church"
+  },
+  "w604395418": {
+    "name": "Saint Lukes Church",
+    "use": "church",
+    "website": "https://www.stlukesavl.org/",
+    "wikidata": "Q7589774"
+  },
+  "w604398398": {
+    "name": "Sigma Alpha Iota"
+  },
+  "w604398399": {
+    "name": "Mount Vue",
+    "use": "motel"
+  },
+  "w604398400": {
+    "name": "Papa's and Beer",
+    "use": "restaurant",
+    "website": "https://papasandbeerdowntown.com/"
+  },
+  "w604398402": {
+    "name": "Buffalo Wild Wings",
+    "use": "restaurant"
+  },
+  "w604398403": {
+    "name": "Asheville Bus Station",
+    "use": "bus_station"
+  },
+  "w604398404": {
+    "name": "Cracker Barrel",
+    "use": "restaurant"
+  },
+  "w604398405": {
+    "name": "Outback Steakhouse",
+    "use": "restaurant"
+  },
+  "w604398406": {
+    "name": "Holiday Inn Express",
+    "use": "hotel"
+  },
+  "w604398408": {
+    "name": "DXL Men's Apparel"
+  },
+  "w604398412": {
+    "name": "Firestone"
+  },
+  "w604398413": {
+    "name": "Burger King",
+    "use": "fast_food",
+    "website": "https://www.bk.com/store-locator/store/restaurant_88"
+  },
+  "w604398414": {
+    "name": "Innsbruck Mall"
+  },
+  "w604398415": {
+    "name": "North Carolina Revenue Department",
+    "use": "government"
+  },
+  "w604398416": {
+    "name": "Brunk Auctions",
+    "use": "commercial"
+  },
+  "w604398420": {
+    "name": "Homewood Suites",
+    "use": "hotel"
+  },
+  "w604398422": {
+    "name": "Olive Garden",
+    "use": "restaurant"
+  },
+  "w604398423": {
+    "name": "Zips Car Wash",
+    "use": "car_wash"
+  },
+  "w604398424": {
+    "name": "LongHorn Steakhouse",
+    "use": "restaurant"
+  },
+  "w604398429": {
+    "name": "Homeside Financial",
+    "use": "bank"
+  },
+  "w604398430": {
+    "name": "The Vitamin Shoppe"
+  },
+  "w604406425": {
+    "name": "Sunrise Community for Recovery and Wellness",
+    "website": "https://www.sunriseinasheville.org/"
+  },
+  "w604406426": {
+    "name": "Cook Out",
+    "use": "fast_food"
+  },
+  "w604492549": {
+    "name": "Antique Tobacco Barn",
+    "use": "commercial"
+  },
+  "w604492572": {
+    "name": "Home2 Suites by Hilton Asheville Biltmore Village",
+    "use": "commercial",
+    "website": "https://www.hilton.com/en/hotels/avlvlht-home2-suites-asheville-biltmore-village/"
+  },
+  "w604492580": {
+    "name": "Moe's Southwest Grill",
+    "use": "fast_food",
+    "website": "https://locations.moes.com/nc/asheville/one-hendersonville-rd"
+  },
+  "w604492583": {
+    "name": "Asaka",
+    "use": "restaurant"
+  },
+  "w604492584": {
+    "name": "Long John Silver's",
+    "use": "fast_food"
+  },
+  "w604492596": {
+    "name": "FedEx Office"
+  },
+  "w604492598": {
+    "name": "CAVA",
+    "use": "restaurant"
+  },
+  "w604501817": {
+    "name": "Precision Tune Auto Care"
+  },
+  "w604525189": {
+    "name": "Cheddar's",
+    "use": "restaurant"
+  },
+  "w604525243": {
+    "name": "Highland Brewing Company"
+  },
+  "w604810304": {
+    "name": "Residence Inn Asheville Biltmore",
+    "use": "hotel",
+    "website": "https://www.marriott.com/avlri"
+  },
+  "w604810311": {
+    "name": "Little Pigs BBQ",
+    "use": "restaurant"
+  },
+  "w604810313": {
+    "name": "Mission Health"
+  },
+  "w604810339": {
+    "name": "Cedar Crest Inn",
+    "use": "house",
+    "website": "https://www.cedarcrestinn.com/",
+    "wikidata": "Q17986063"
+  },
+  "w604880414": {
+    "name": "White Labs Brewing Co - Asheville Kitchen & Tap",
+    "use": "commercial",
+    "website": "https://whitelabsbrewingco.com/asheville-nc/"
+  },
+  "w604894023": {
+    "name": "Hope Church",
+    "use": "place_of_worship"
+  },
+  "w605077844": {
+    "name": "Nazareth First Baptist Church",
+    "use": "place_of_worship"
+  },
+  "w605081401": {
+    "name": "Advantage Automotive",
+    "use": "commercial"
+  },
+  "w605081402": {
+    "name": "Blue Ridge Foot Center",
+    "use": "commercial"
+  },
+  "w605081405": {
+    "name": "Sovereign Kava Bar",
+    "use": "cafe",
+    "website": "http://www.noblekava.com/"
+  },
+  "w605081407": {
+    "name": "Minnie Jones Health Center"
+  },
+  "w605081428": {
+    "name": "Dalton Distillery",
+    "website": "https://dalton-distillery.com/"
+  },
+  "w605081429": {
+    "name": "Mostly Import Auto Repair",
+    "use": "commercial",
+    "website": "https://www.mostlyimportautorepair.com/"
+  },
+  "w605081430": {
+    "name": "Smile Starters",
+    "use": "commercial"
+  },
+  "w605081434": {
+    "name": "Urban Orchard Cider Company",
+    "website": "https://www.urbanorchardcider.com/"
+  },
+  "w605081436": {
+    "name": "Minerals Research Laboratory",
+    "use": "commercial"
+  },
+  "w605081437": {
+    "name": "Minerals Research Laboratory",
+    "use": "commercial"
+  },
+  "w605085521": {
+    "name": "Chemist Spirits",
+    "height": 4,
+    "website": "https://www.chemistspirits.com/"
+  },
+  "w605085523": {
+    "name": "Swannanoa Cleaners",
+    "height": 4
+  },
+  "w605085535": {
+    "name": "Cypress Creek Renewables",
+    "use": "commercial"
+  },
+  "w605085539": {
+    "name": "Wells Fargo Advisors",
+    "use": "financial_advisor"
+  },
+  "w605085540": {
+    "name": "Novant Health South Slope ASC",
+    "use": "commercial"
+  },
+  "w605085542": {
+    "name": "Franny's Farmacy",
+    "use": "commercial"
+  },
+  "w605942121": {
+    "name": "TreeRock Social Cider House",
+    "use": "restaurant"
+  },
+  "w606158985": {
+    "name": "NTB"
+  },
+  "w606215110": {
+    "name": "YWCA"
+  },
+  "w606215111": {
+    "name": "Housing Authority",
+    "use": "yes"
+  },
+  "w606553374": {
+    "name": "Brookstone Baptist Church",
+    "use": "church"
+  },
+  "w606553377": {
+    "name": "Moe's Southwest Grill",
+    "use": "fast_food",
+    "website": "https://locations.moes.com/nc/asheville/360-merrimon-avenue"
+  },
+  "w606560156": {
+    "name": "BlackBird Frame & Art"
+  },
+  "w606560162": {
+    "name": "Frazier's Tavern",
+    "use": "restaurant"
+  },
+  "w606560171": {
+    "name": "Points of Light",
+    "website": "https://pointsoflight.net"
+  },
+  "w606560174": {
+    "name": "Citi Stop"
+  },
+  "w606560179": {
+    "name": "Whit's Frozen Custard",
+    "use": "ice_cream"
+  },
+  "w606560182": {
+    "name": "Wendy's",
+    "use": "fast_food",
+    "website": "https://locations.wendys.com/united-states/nc/asheville/585-merrimon-ave"
+  },
+  "w606560185": {
+    "name": "Sherwin-Williams"
+  },
+  "w606560187": {
+    "name": "First Citizens Bank",
+    "use": "bank"
+  },
+  "w606828830": {
+    "name": "CVS Pharmacy",
+    "website": "https://www.cvs.com/store-locator/asheville-nc-pharmacies/612-merrimon-ave-asheville-nc-28804/storeid=7588"
+  },
+  "w606828831": {
+    "name": "Merrimon Square",
+    "height": 7.4,
+    "use": "retail"
+  },
+  "w606828832": {
+    "name": "Vinnie's",
+    "use": "restaurant",
+    "website": "https://vinniesitalian.com/"
+  },
+  "w606828834": {
+    "name": "Valvoline",
+    "website": "https://store.vioc.com/nc/asheville/oil-change-go0002.html"
+  },
+  "w606828835": {
+    "name": "Autobell Car Wash",
+    "use": "car_wash"
+  },
+  "w606828836": {
+    "name": "Asheville Pizza and Brewing Company",
+    "use": "restaurant"
+  },
+  "w606828838": {
+    "name": "Bruegger's Bagel Bakery",
+    "use": "restaurant"
+  },
+  "w606828839": {
+    "name": "Jeremiah’s Italian Ice",
+    "use": "ice_cream",
+    "website": "https://jeremiahsice.com/locations/asheville-nc/"
+  },
+  "w606828841": {
+    "name": "SunTrust",
+    "use": "bank"
+  },
+  "w606833169": {
+    "name": "McDonald's",
+    "use": "fast_food",
+    "website": "https://www.mcdonalds.com/us/en-us/location/4977.html"
+  },
+  "w606833170": {
+    "name": "L A Nails"
+  },
+  "w606833171": {
+    "name": "Subway",
+    "use": "fast_food"
+  },
+  "w606833172": {
+    "name": "Asheville Compounding Pharmacy",
+    "use": "pharmacy"
+  },
+  "w606833173": {
+    "name": "First Bank",
+    "use": "bank"
+  },
+  "w607762188": {
+    "name": "Ace Hardware",
+    "website": "https://www.acehardware.com/mystore/index.jsp"
+  },
+  "w607762189": {
+    "name": "Beverly-Hanks & Associates",
+    "use": "estate_agent"
+  },
+  "w607762190": {
+    "name": "Geraldine's Fresh Baked Goods"
+  },
+  "w607762192": {
+    "name": "Truist",
+    "use": "bank"
+  },
+  "w607762193": {
+    "name": "Bank of America",
+    "use": "bank",
+    "website": "https://locators.bankofamerica.com/nc/asheville/financial-centers-asheville-8708.html"
+  },
+  "w607762194": {
+    "name": "First Horizon Bank",
+    "use": "bank"
+  },
+  "w607762197": {
+    "name": "Mountain Madre",
+    "height": 4,
+    "use": "restaurant",
+    "website": "https://north.mountainmadre.com/"
+  },
+  "w607762199": {
+    "name": "ABC"
+  },
+  "w607762200": {
+    "name": "Larry's Performance Werks",
+    "website": "http://www.larrysperformancewerks.com/"
+  },
+  "w607762202": {
+    "name": "Walgreens",
+    "use": "pharmacy"
+  },
+  "w607762204": {
+    "name": "Ay Caramba Mexican Grill & Bar",
+    "use": "restaurant",
+    "website": "https://www.facebook.com/AyCarambaNorthAVL/"
+  },
+  "w607762206": {
+    "name": "Mod Pizza",
+    "use": "restaurant"
+  },
+  "w607762207": {
+    "name": "Ingles"
+  },
+  "w607825941": {
+    "name": "Savmor Foods"
+  },
+  "w607825942": {
+    "name": "Rite Aid",
+    "use": "pharmacy"
+  },
+  "w613500652": {
+    "name": "Corner Kitchen",
+    "use": "restaurant"
+  },
+  "w615007006": {
+    "name": "Ingles"
+  },
+  "w617411867": {
+    "name": "Interchange Building",
+    "height": 10.8
+  },
+  "w639110888": {
+    "name": "Family Dollar",
+    "use": "commercial",
+    "website": "https://locations.familydollar.com/nc/asheville/26110/"
+  },
+  "w652063137": {
+    "name": "Habitat Brewing Company Tavern and Commons"
+  },
+  "w652063138": {
+    "name": "Beth Ha-Tephila Congregation",
+    "use": "temple"
+  },
+  "w652063139": {
+    "name": "Jettie Rae's Oyster House",
+    "use": "restaurant"
+  },
+  "w652063140": {
+    "name": "Urban Orchard Cider Company - West",
+    "website": "https://www.urbanorchardcider.com/"
+  },
+  "w652063141": {
+    "name": "The Hop Ice Creamery",
+    "use": "commercial"
+  },
+  "w684487524": {
+    "name": "Unite States Post Office - Grace Station",
+    "use": "post_office"
+  },
+  "w684487525": {
+    "name": "Wells Fargo",
+    "use": "bank"
+  },
+  "w684487526": {
+    "name": "CitiStop Store 109"
+  },
+  "w684487530": {
+    "name": "Grace Episcopal Church of Asheville",
+    "use": "place_of_worship"
+  },
+  "w684487531": {
+    "name": "Animal Hospital of North Asheville",
+    "use": "veterinary"
+  },
+  "w684487533": {
+    "name": "Ira B Jones Elementary School",
+    "use": "school"
+  },
+  "w684487535": {
+    "name": "Grace Convenant Presbyterian Church",
+    "use": "place_of_worship"
+  },
+  "w684487536": {
+    "name": "Yolo Frozen Yogurt",
+    "use": "ice_cream"
+  },
+  "w684487537": {
+    "name": "Luella's BBQ",
+    "use": "restaurant",
+    "website": "https://www.luellasbbq.com/"
+  },
+  "w684487538": {
+    "name": "Shell",
+    "use": "fuel"
+  },
+  "w684573779": {
+    "name": "HomeGrown",
+    "use": "restaurant"
+  },
+  "w684573784": {
+    "name": "Asheville Alignment Services"
+  },
+  "w684689954": {
+    "name": "Brooks-Howell Home",
+    "use": "social_facility"
+  },
+  "w684689955": {
+    "name": "Claxton Elementary School",
+    "use": "school",
+    "wikidata": "Q17986531"
+  },
+  "w684689956": {
+    "name": "AAA Car Care Center"
+  },
+  "w684689957": {
+    "name": "J D Jackson Associates",
+    "use": "estate_agent"
+  },
+  "w684689958": {
+    "name": "Enmark",
+    "use": "fuel"
+  },
+  "w684826269": {
+    "name": "Richland Baptist Church",
+    "use": "place_of_worship"
+  },
+  "w684834324": {
+    "name": "Eblin Intermediate School",
+    "use": "school"
+  },
+  "w684994146": {
+    "name": "Victory Church",
+    "use": "place_of_worship"
+  },
+  "w684994147": {
+    "name": "New Hope Church",
+    "use": "place_of_worship"
+  },
+  "w685006892": {
+    "name": "Harmony Hill Church",
+    "use": "place_of_worship"
+  },
+  "w685006894": {
+    "name": "Walgreens",
+    "use": "pharmacy"
+  },
+  "w685006895": {
+    "name": "Alan's Jewelry and Pawn"
+  },
+  "w685006900": {
+    "name": "Ingles"
+  },
+  "w685006901": {
+    "name": "Asheville Furniture and Matress Outlet"
+  },
+  "w685006902": {
+    "name": "Temple Church",
+    "use": "place_of_worship"
+  },
+  "w685006903": {
+    "name": "Turnamics Inc"
+  },
+  "w685020670": {
+    "name": "Sam's Club",
+    "website": "https://www.samsclub.com/club/asheville-nc-sams-club/6452"
+  },
+  "w685020674": {
+    "name": "Country Inn & Suites",
+    "use": "hotel",
+    "website": "https://www.radissonhotels.com/en-us/hotels/country-inn-asheville-westgate-nc"
+  },
+  "w685020675": {
+    "name": "Auto Star of Asheville"
+  },
+  "w685020687": {
+    "name": "Town and Country Shopping Centre",
+    "use": "commercial"
+  },
+  "w685020688": {
+    "name": "Harry's on the Hill"
+  },
+  "w685020689": {
+    "name": "Advance Auto Parts",
+    "website": "https://stores.advanceautoparts.com/nc/asheville/905-patton-ave"
+  },
+  "w685020690": {
+    "name": "Gold's Gym"
+  },
+  "w685020691": {
+    "name": "Bank of America",
+    "use": "bank",
+    "website": "https://locators.bankofamerica.com/nc/asheville/financial-centers-asheville-11528.html"
+  },
+  "w685020692": {
+    "name": "Taco Bell",
+    "use": "fast_food",
+    "website": "https://locations.tacobell.com/nc/asheville/985-patton-ave.html"
+  },
+  "w685020694": {
+    "name": "Wells Fargo",
+    "use": "bank"
+  },
+  "w685020695": {
+    "name": "U.S. Cellular"
+  },
+  "w685020696": {
+    "name": "Asheville First Church of the Nazarene",
+    "use": "place_of_worship"
+  },
+  "w685020697": {
+    "name": "Moss Body Shop"
+  },
+  "w685020698": {
+    "name": "Emma Elementary School",
+    "use": "school"
+  },
+  "w685086919": {
+    "name": "Happy Jacks Biscuits and Gravy",
+    "use": "restaurant"
+  },
+  "w685086920": {
+    "name": "Divitia Reality",
+    "use": "estate_agent"
+  },
+  "w685086923": {
+    "name": "Verizon Wireless"
+  },
+  "w685151930": {
+    "name": "South Asheville Branch Library",
+    "use": "library",
+    "website": "https://www.ashevillenc.gov/parks"
+  },
+  "w685151931": {
+    "name": "Oakley Police Resource Centre",
+    "use": "police"
+  },
+  "w685992718": {
+    "name": "Asheville Middle School",
+    "use": "school"
+  },
+  "w685996519": {
+    "name": "Hill Street Baptist Church",
+    "use": "place_of_worship"
+  },
+  "w686217745": {
+    "name": "Tempie Avery Montford Community Center",
+    "website": "https://www.ashevillenc.gov/locations/tempie-avery-montford-community-center/"
+  },
+  "w687878134": {
+    "name": "Riverside Rhapsody Beer Company",
+    "height": 4,
+    "website": "https://riversiderhapsody.com/"
+  },
+  "w687878135": {
+    "name": "Roger & Sons Welding"
+  },
+  "w687878140": {
+    "name": "Episcopal Church of the Redeemer",
+    "use": "place_of_worship"
+  },
+  "w687878141": {
+    "name": "Roadside Environmental Facility",
+    "use": "government"
+  },
+  "w687878142": {
+    "name": "Division of Highways Bridge Inspections",
+    "use": "government"
+  },
+  "w687878143": {
+    "name": "New Life Community Church",
+    "use": "place_of_worship"
+  },
+  "w687974281": {
+    "name": "Republic Services",
+    "use": "commercial"
+  },
+  "w687974282": {
+    "name": "Zillicoah Beer"
+  },
+  "w687974283": {
+    "name": "Home Discount Warehouse",
+    "use": "warehouse"
+  },
+  "w687974285": {
+    "name": "Wesco Distribution",
+    "use": "commercial"
+  },
+  "w687974290": {
+    "name": "Grainger",
+    "use": "commercial",
+    "website": "https://www.grainger.com/branch/Asheville-Branch-045"
+  },
+  "w687974293": {
+    "name": "Asheville Community Movement",
+    "use": "commercial"
+  },
+  "w687974294": {
+    "name": "Go Store It"
+  },
+  "w687974295": {
+    "name": "Sprinkle Creek Landscaping",
+    "use": "commercial"
+  },
+  "w687974298": {
+    "name": "French Broad Outfitters",
+    "use": "boat_rental"
+  },
+  "w687974299": {
+    "name": "Alternative Funeral and Cremation Services"
+  },
+  "w687974300": {
+    "name": "Consolidated Waste Services",
+    "use": "commercial"
+  },
+  "w687974301": {
+    "name": "Riverside Stump Dump",
+    "use": "commercial"
+  },
+  "w687974302": {
+    "name": "Zen Tubing",
+    "use": "commercial"
+  },
+  "w687974305": {
+    "name": "Shop Smart Mattress Mart",
+    "use": "commercial"
+  },
+  "w687974308": {
+    "name": "Asheville Rubber & Gasket",
+    "use": "commercial"
+  },
+  "w687974312": {
+    "name": "Highwater Clays"
+  },
+  "w688063542": {
+    "name": "Southern States"
+  },
+  "w688066435": {
+    "name": "Salvage Station",
+    "use": "commercial"
+  },
+  "w688066440": {
+    "name": "O'Reilly Auto Parts",
+    "website": "https://locations.oreillyauto.com/nc/asheville/autoparts-1273.html"
+  },
+  "w688268851": {
+    "name": "Waldrop's Grocery"
+  },
+  "w688268853": {
+    "name": "Craggy Motors"
+  },
+  "w688268854": {
+    "name": "UNCA Riverside Warehouse",
+    "use": "warehouse"
+  },
+  "w688268865": {
+    "name": "Preferred Flooring",
+    "use": "commercial"
+  },
+  "w689368009": {
+    "name": "Mission Health / A-B Tech Conference Center",
+    "use": "college"
+  },
+  "w689368010": {
+    "name": "A-B Tech/Mission Health Conference Center Parking Deck",
+    "use": "parking"
+  },
+  "w689399672": {
+    "name": "Asheville Fire Department Station 2",
+    "use": "fire_station"
+  },
+  "w689399675": {
+    "name": "Self-Help Credit Union",
+    "use": "bank"
+  },
+  "w689399676": {
+    "name": "Green's"
+  },
+  "w692097251": {
+    "name": "Gashes Creek Baptist Church",
+    "use": "place_of_worship"
+  },
+  "w694054777": {
+    "name": "Bethesda United Methodist Church",
+    "use": "place_of_worship"
+  },
+  "w694072353": {
+    "name": "Riverview Church",
+    "use": "place_of_worship"
+  },
+  "w694274520": {
+    "name": "Inanda Church",
+    "use": "place_of_worship"
+  },
+  "w694274521": {
+    "name": "Moose Cafe",
+    "use": "restaurant"
+  },
+  "w694581818": {
+    "name": "St Johns A Baptist Church",
+    "use": "place_of_worship"
+  },
+  "w696377537": {
+    "name": "Abernethy United Methodist Church",
+    "use": "place_of_worship"
+  },
+  "w696377541": {
+    "name": "Biltmore Church of God",
+    "use": "place_of_worship"
+  },
+  "w696377545": {
+    "name": "Unitarian Universalist Congregation of Asheville",
+    "use": "church",
+    "website": "https://uuasheville.org"
+  },
+  "w696673999": {
+    "name": "Saint Marys Episcopal Church",
+    "use": "church",
+    "wikidata": "Q7590276"
+  },
+  "w696674003": {
+    "name": "Shiloh AME Zion Church",
+    "use": "place_of_worship"
+  },
+  "w696787320": {
+    "name": "Emmanuel Lutheran Church",
+    "use": "place_of_worship"
+  },
+  "w726025419": {
+    "name": "Bank of America",
+    "use": "bank",
+    "website": "https://locators.bankofamerica.com/nc/asheville/financial-centers-asheville-7567.html"
+  },
+  "w735345045": {
+    "name": "Moog Music Inc.",
+    "website": "https://www.moogmusic.com/"
+  },
+  "w743329681": {
+    "name": "City of Asheville Water Resources",
+    "use": "government"
+  },
+  "w743329682": {
+    "name": "Deltec Homes",
+    "use": "commercial"
+  },
+  "w743338372": {
+    "name": "Emma United Methodist Church",
+    "use": "place_of_worship"
+  },
+  "w756021058": {
+    "name": "Vaughn & Melton",
+    "use": "company"
+  },
+  "w759002430": {
+    "name": "Hunter Banks Fly Fishing",
+    "height": 7.4
+  },
+  "w764140987": {
+    "name": "Bear's Smokehouse",
+    "use": "restaurant",
+    "website": "https://bearsbbq.com/asheville"
+  },
+  "w764140989": {
+    "name": "Ashville Sports Club",
+    "use": "bar",
+    "website": "https://www.ashevillesportsclub.com/"
+  },
+  "w819547669": {
+    "name": "Hillcrest Apartments"
+  },
+  "w819551149": {
+    "name": "Tall John's",
+    "use": "restaurant"
+  },
+  "w827501075": {
+    "name": "The Lofts at South Slope",
+    "height": 21,
+    "use": "apartments"
+  },
+  "w827504557": {
+    "name": "Sears Alley Public Parking Deck",
+    "use": "parking"
+  },
+  "w827504561": {
+    "name": "Buncombe County Health and Human Services",
+    "use": "government"
+  },
+  "w830182888": {
+    "name": "Brooder House",
+    "use": "house"
+  },
+  "w831922188": {
+    "name": "Antidote at Chemist Spirits",
+    "height": 7.4,
+    "use": "bar",
+    "website": "https://www.antidote.bar/"
+  },
+  "w832243176": {
+    "name": "Wehrloom Meadery Asheville",
+    "website": "https://www.wehrloom.com/asheville-meadery"
+  },
+  "w832243178": {
+    "name": "Dirty Jack's",
+    "use": "bar",
+    "website": "https://www.greenmanbrewery.com/dirty-jacks/"
+  },
+  "w832248105": {
+    "name": "Farewell",
+    "use": "cafe",
+    "website": "https://www.farewellavl.com/"
+  },
+  "w832248106": {
+    "name": "South Slope Cheese Company",
+    "website": "https://www.southslopecheeseco.com/"
+  },
+  "w832256030": {
+    "name": "Eulogy",
+    "use": "music_venue",
+    "website": "https://burialbeer.com/pages/eulogy"
+  },
+  "w832279451": {
+    "name": "The Flying Bike- Ebike Tours",
+    "use": "bicycle_rental",
+    "website": "https://flyingbiketours.com/"
+  },
+  "w832279452": {
+    "name": "Steel Root Builders",
+    "use": "office",
+    "website": "https://steelrootbuilders.com/"
+  },
+  "w832286770": {
+    "name": "Mission Imaging Services",
+    "use": "clinic"
+  },
+  "w835602562": {
+    "name": "Courtyard Asheville Biltmore Village",
+    "height": 17.6,
+    "use": "hotel",
+    "website": "https://www.marriott.com/avlcb"
+  },
+  "w835602564": {
+    "name": "Element Asheville Downtown",
+    "use": "hotel"
+  },
+  "w867149578": {
+    "name": "Gospel Tabernacle Church",
+    "use": "place_of_worship"
+  },
+  "w867149579": {
+    "name": "Emanuel Moldavian Church",
+    "use": "place_of_worship"
+  },
+  "w872288915": {
+    "name": "Dermatology of North Asheville"
+  },
+  "w872288916": {
+    "name": "Red Maple Dental",
+    "use": "dentist"
+  },
+  "w872288917": {
+    "name": "St Marks Evangelical Lutheran Church",
+    "use": "church"
+  },
+  "w872288918": {
+    "name": "Church of Christ",
+    "use": "church"
+  },
+  "w882032204": {
+    "name": "Fellowship Asheville Church",
+    "use": "place_of_worship"
+  },
+  "w882032205": {
+    "name": "Oakley Baptist Church",
+    "use": "place_of_worship"
+  },
+  "w893822383": {
+    "name": "AC Hotel by Marriott Asheville Downtown",
+    "use": "hotel",
+    "website": "https://www.marriott.com/hotels/travel/avlac-ac-hotel-asheville-downtown/"
+  },
+  "w893822394": {
+    "name": "One23 Haywood",
+    "use": "apartments"
+  },
+  "w897229096": {
+    "name": "Iconic",
+    "use": "restaurant",
+    "website": "https://iconickitchenanddrinks.com/"
+  },
+  "w907042521": {
+    "name": "ALDI",
+    "use": "retail",
+    "website": "https://stores.aldi.us/nc/asheville/1344-patton-avenue"
+  },
+  "w912999408": {
+    "name": "Prime Storage",
+    "website": "https://primestorage.com/locations/NC/asheville/NC05"
+  },
+  "w913637488": {
+    "name": "Dollar Tree",
+    "website": "https://www.dollartree.com/locations/nc/asheville/62/"
+  },
+  "w936616567": {
+    "name": "Brookstone Lodge Near Biltmore Village, Ascend Hotel Collection",
+    "use": "hotel"
+  },
+  "w937003158": {
+    "name": "Crowne Plaza Hotels & Resorts Asheville",
+    "use": "hotel"
+  },
+  "w937004805": {
+    "name": "The Foundry Hotel Asheville, Curio Collection by Hilton",
+    "use": "hotel"
+  },
+  "w937056170": {
+    "name": "Fairfield Inn & Suites Asheville Tunnel Road",
+    "use": "hotel",
+    "website": "https://www.marriott.com/avlfa"
+  },
+  "w937309944": {
+    "name": "Hilton Garden Inn Asheville Downtown",
+    "use": "hotel",
+    "website": "https://www.hilton.com/en/hotels/avladgi-hilton-garden-inn-asheville-downtown/"
+  },
+  "w938254045": {
+    "name": "Scenic Hotel",
+    "use": "hotel"
+  },
+  "w938745204": {
+    "name": "Rock Haven Terrace Motel",
+    "use": "motel"
+  },
+  "w943676272": {
+    "name": "Buncombe County Animal Shelter",
+    "use": "animal_shelter"
+  },
+  "w943676273": {
+    "name": "Asheville Humane Society",
+    "website": "ashevillehumane.org"
+  },
+  "w943676274": {
+    "name": "Fred Anderson Nissan of Asheville",
+    "website": "https://andersonnissan.com/"
+  },
+  "w945608996": {
+    "name": "Oakley Food Center"
+  },
+  "w945609002": {
+    "name": "Islamic Center Of Asheville",
+    "use": "place_of_worship"
+  },
+  "w945609003": {
+    "name": "Buncombe County Democratic Party",
+    "use": "government"
+  },
+  "w945670261": {
+    "name": "Oakley Free Will Baptist Church",
+    "use": "place_of_worship"
+  },
+  "w947146869": {
+    "name": "Black Walnut Bed & Breakfast",
+    "use": "guest_house",
+    "website": "https://blackwalnut.com"
+  },
+  "w947147397": {
+    "name": "The Lion and the Rose Bed and Breakfast",
+    "use": "guest_house",
+    "website": "https://www.lion-rose.com"
+  },
+  "w947563873": {
+    "name": "Adventure Center of Asheville"
+  },
+  "w948022405": {
+    "name": "The Salt Spa of Asheville and Himalayan Salt Cave Sanctuary"
+  },
+  "w948023088": {
+    "name": "Sauna House"
+  },
+  "w948023523": {
+    "name": "Still Point Wellness Massage and Float Spa"
+  },
+  "w948026724": {
+    "name": "Wedge"
+  },
+  "w952341434": {
+    "name": "The Magnetic Theatre",
+    "use": "theatre"
+  },
+  "w952347622": {
+    "name": "Bob Moog Foundation",
+    "height": 7.4,
+    "use": "museum",
+    "website": "https://moogfoundation.org/projects/the-moogseum/"
+  },
+  "w952348416": {
+    "name": "North Carolina Glass Center",
+    "use": "gallery"
+  },
+  "w952366943": {
+    "name": "Shoji Spa & Retreat"
+  },
+  "w952367908": {
+    "name": "Smoky Mountain Adventure Center"
+  },
+  "w955565293": {
+    "name": "Asheville Museum of Science",
+    "use": "museum",
+    "website": "https://ashevillescience.org/"
+  },
+  "w957431684": {
+    "name": "One World Brewing West"
+  },
+  "w963805569": {
+    "name": "Dillard's",
+    "height": 7.4,
+    "website": "https://www.dillards.com/stores/north-carolina/asheville-outlets-asheville/0518"
+  },
+  "w963805570": {
+    "name": "Restoration Hardware"
+  },
+  "w963805574": {
+    "name": "Sportsman's Warehouse"
+  },
+  "w964092991": {
+    "name": "Verizon"
+  },
+  "w964092995": {
+    "name": "Shell"
+  },
+  "w967471240": {
+    "name": "Ferguson Center for Allied Health and Workforce Development",
+    "use": "college"
+  },
+  "w987463585": {
+    "name": "Burial Beer Forestry Camp Taproom",
+    "use": "pub"
+  },
+  "w987511922": {
+    "name": "Cotton Mill Studios",
+    "use": "gallery"
+  },
+  "w987512878": {
+    "name": "Pink Dog Creative"
+  },
+  "w987513970": {
+    "name": "Wedge Brewing Company"
+  },
+  "w987517753": {
+    "name": "Archetype Brewing"
+  },
+  "w987519553": {
+    "name": "Leo's House Of Thirst",
+    "use": "bar"
+  },
+  "w987520013": {
+    "name": "Old World Levain Bakery"
+  },
+  "w987520606": {
+    "name": "Oyster House Brewing Company",
+    "use": "restaurant"
+  },
+  "w987521352": {
+    "name": "Haywood Common",
+    "use": "restaurant",
+    "website": "https://haywoodcommon.com/"
+  },
+  "w992370894": {
+    "name": "White Duck Taco Shop",
+    "use": "restaurant",
+    "website": "https://www.whiteducktacoshop.com/"
+  },
+  "w992379524": {
+    "name": "Malvern Hills Presbyterian Church",
+    "use": "place_of_worship",
+    "website": "https://mhpcasheville.org"
+  },
+  "w993622734": {
+    "name": "Kenilworth Inn Apartments",
+    "height": 17.6,
+    "use": "apartments"
+  },
+  "w1035155922": {
+    "name": "RiverSide studios",
+    "use": "gallery"
+  },
+  "w1074986373": {
+    "name": "Axeville Axe Throwing Club",
+    "website": "https://throwaxeville.com/"
+  },
+  "w1074987394": {
+    "name": "Crest Center & Pavilion",
+    "use": "events_venue",
+    "website": "https://www.thecrestcenter.com/"
+  },
+  "w1074988238": {
+    "name": "Hi-Wire Brewing RAD Beer Garden & Distribution Center",
+    "website": "https://hiwirebrewing.com/rad-beer-garden-asheville/"
+  },
+  "w1074988456": {
+    "name": "Hillman Beer",
+    "website": "https://www.hillmanbeer.com/"
+  },
+  "w1074992778": {
+    "name": "Finest",
+    "use": "fast_food",
+    "website": "https://finestavl.com/"
+  },
+  "w1074998358": {
+    "name": "Vivian",
+    "use": "restaurant",
+    "website": "https://vivianavl.com/"
+  },
+  "w1075001519": {
+    "name": "Universal Joint",
+    "use": "restaurant",
+    "website": "https://www.ujasheville.com/"
+  },
+  "w1075009392": {
+    "name": "The Bull and Beggar",
+    "use": "restaurant",
+    "website": "http://www.thebullandbeggar.com/"
+  },
+  "w1075009927": {
+    "name": "The Chop Shop Butchery",
+    "website": "https://www.chopshopbutchery.com/"
+  },
+  "w1075014910": {
+    "name": "Bottle Riot",
+    "use": "bar",
+    "website": "https://www.bottleriot.com/"
+  },
+  "w1075015685": {
+    "name": "Charlotte Street Grill & Pub",
+    "use": "bar",
+    "website": "http://www.charlottestreetpub.com/"
+  },
+  "w1075017717": {
+    "name": "Standard Pizza Co.",
+    "use": "restaurant",
+    "website": "http://www.standardpizzacoasheville.com/"
+  },
+  "w1075019734": {
+    "name": "Grata Pizzeria",
+    "use": "restaurant"
+  },
+  "w1075020691": {
+    "name": "Sugar and Snow Gelato",
+    "use": "commercial",
+    "website": "https://sugarandsnowgelato.com/"
+  },
+  "w1075020828": {
+    "name": "The Green Sage Coffeehouse & Cafe",
+    "website": "http://thegreensage.net"
+  },
+  "w1075021860": {
+    "name": "Green Tea Sushi Japanese Restaurant",
+    "use": "restaurant",
+    "website": "https://www.greenteajapanese.com/"
+  },
+  "w1075022016": {
+    "name": "Round Earth Roasters",
+    "use": "cafe",
+    "website": "https://www.roundearthroasters.com/"
+  },
+  "w1075029520": {
+    "name": "Izzy's Coffee House",
+    "use": "cafe"
+  },
+  "w1075046466": {
+    "name": "Rocky's Hot Chicken Shack",
+    "use": "restaurant",
+    "website": "https://www.rockyshotchickenshack.com/"
+  },
+  "w1082335146": {
+    "name": "Beulah Chapel",
+    "use": "place_of_worship"
+  },
+  "w1082512106": {
+    "name": "Panera Bread",
+    "use": "fast_food",
+    "website": "https://locations.panerabread.com/nc/asheville/40-peaks-center-lane.html"
+  },
+  "w1082709472": {
+    "name": "Evolve Skin Studio"
+  },
+  "w1082709473": {
+    "name": "Asheville Massage & Bodywork"
+  },
+  "w1082709509": {
+    "name": "Asheville Salt Cave",
+    "website": "https://ashevillesaltcave.com/"
+  },
+  "w1082709523": {
+    "name": "Sachi Spa | Asheville"
+  },
+  "w1082709526": {
+    "name": "St. Paul's United Methodist Church",
+    "use": "place_of_worship"
+  },
+  "w1082711680": {
+    "name": "Illusions Day Spa"
+  },
+  "w1082715470": {
+    "name": "Advance Auto Parts"
+  },
+  "w1082722171": {
+    "name": "5 Points Restaurant",
+    "use": "restaurant"
+  },
+  "w1082722186": {
+    "name": "Ballet Conservatory of Asheville",
+    "website": "https://balletconservatoryofasheville.com/"
+  },
+  "w1082722223": {
+    "name": "Davis Wrecker"
+  },
+  "w1082723857": {
+    "name": "Asheville North Seventh-day Adventist Church",
+    "use": "church",
+    "website": "https://asheville-sda.org/"
+  },
+  "w1082724879": {
+    "name": "Holy Trinity Greek Orthodox Church",
+    "use": "place_of_worship",
+    "website": "https://htavl.org/"
+  },
+  "w1082729095": {
+    "name": "Asheville Buncombe Community Christian Ministry",
+    "website": "https://www.abccm.org/ministry-services/crisis/"
+  },
+  "w1082729106": {
+    "name": "TownePlace Suites Asheville Downtown",
+    "height": 17.6,
+    "use": "hotel",
+    "website": "https://www.marriott.com/avlts"
+  },
+  "w1082735805": {
+    "name": "Boost Mobile"
+  },
+  "w1082735833": {
+    "name": "Jackson's Western Store"
+  },
+  "w1082735837": {
+    "name": "Regent Park Center",
+    "use": "retail"
+  },
+  "w1082735844": {
+    "name": "T-Mobile",
+    "use": "retail"
+  },
+  "w1082744121": {
+    "name": "Asheville Pool and Patio",
+    "website": "https://ashevillepoolandpatio.com/"
+  },
+  "w1082744125": {
+    "name": "Import Concepts 2"
+  },
+  "w1082744193": {
+    "name": "Patton Ave Post Office",
+    "use": "post_office"
+  },
+  "w1082744195": {
+    "name": "Burger King",
+    "use": "fast_food",
+    "website": "https://www.bk.com/store-locator/store/restaurant_273"
+  },
+  "w1082747387": {
+    "name": "Ace Hardware"
+  },
+  "w1082747400": {
+    "name": "Ebb & Flow Massage Therapy Center"
+  },
+  "w1082747406": {
+    "name": "Regina’s",
+    "use": "restaurant",
+    "website": "https://reginaswestside.com"
+  },
+  "w1082747421": {
+    "name": "The Malvern",
+    "use": "bar"
+  },
+  "w1082756582": {
+    "name": "Taco Boy West Asheville",
+    "use": "restaurant"
+  },
+  "w1082756613": {
+    "name": "Burton Street Community Center",
+    "year": "1928",
+    "use": "community_centre",
+    "website": "https://www.ashevillenc.gov/locations/burton-street-community-center/"
+  },
+  "w1082756617": {
+    "name": "Community Baptist",
+    "use": "place_of_worship"
+  },
+  "w1082974586": {
+    "name": "Small Batch Glass",
+    "use": "gallery"
+  },
+  "w1084063204": {
+    "name": "Sweeten Creek Antiques",
+    "height": 4,
+    "use": "retail"
+  },
+  "w1084067374": {
+    "name": "Ferguson Plumbing Supplies"
+  },
+  "w1084067376": {
+    "name": "London Road Annex Post Office",
+    "use": "post_office"
+  },
+  "w1084067379": {
+    "name": "7 Clans Brewing"
+  },
+  "w1084067391": {
+    "name": "Citi Stop"
+  },
+  "w1084449297": {
+    "name": "Organic Mechanic",
+    "website": "https://www.organic-mechanic.com/"
+  },
+  "w1084449300": {
+    "name": "West Asheville Family Vet",
+    "use": "veterinary",
+    "website": "https://westashevillefamilyvet.com/"
+  },
+  "w1084449308": {
+    "name": "Calvary Baptist Church",
+    "use": "place_of_worship"
+  },
+  "w1084450604": {
+    "name": "Itto Ramen Bar & Tapas",
+    "use": "retail",
+    "website": "https://www.ittoramen.com/"
+  },
+  "w1084450608": {
+    "name": "Wings",
+    "use": "restaurant"
+  },
+  "w1084508760": {
+    "name": "10 Ridgelawn Road",
+    "height": 7.4,
+    "use": "commercial"
+  },
+  "w1085455450": {
+    "name": "Simple Cafe & Juice Bar",
+    "use": "cafe"
+  },
+  "w1085455451": {
+    "name": "Potential New Boyfriend",
+    "use": "bar",
+    "website": "https://www.potentialnewbf.com/"
+  },
+  "w1085455453": {
+    "name": "West Asheville Family Dentistry",
+    "use": "dentist"
+  },
+  "w1085455454": {
+    "name": "Shao-Lin Kung-Fu of Asheville",
+    "use": "dojo"
+  },
+  "w1085455455": {
+    "name": "Urban Dharma",
+    "use": "retail"
+  },
+  "w1086470530": {
+    "name": "Covenant Reformed Presbyterian Church",
+    "use": "place_of_worship",
+    "website": "https://www.covenantreformed.net/"
+  },
+  "w1086493856": {
+    "name": "Dollar Tree",
+    "website": "https://www.dollartree.com/locations/nc/asheville/90/"
+  },
+  "w1086493858": {
+    "name": "NC Farm Bureau Insurance",
+    "use": "insurance"
+  },
+  "w1086495383": {
+    "name": "Messino Cancer Center",
+    "use": "doctors"
+  },
+  "w1086760211": {
+    "name": "Marquee",
+    "use": "gallery"
+  },
+  "w1086760223": {
+    "name": "Grind",
+    "use": "gallery"
+  },
+  "w1086760224": {
+    "name": "Pink Dog",
+    "use": "gallery"
+  },
+  "w1088889602": {
+    "name": "Carolina Powertrain"
+  },
+  "w1093694544": {
+    "name": "Jeffrey Burroughs"
+  },
+  "w1093694545": {
+    "name": "Mother"
+  },
+  "w1093696418": {
+    "name": "360 Hilliard Apartments",
+    "use": "apartments"
+  },
+  "w1134139478": {
+    "name": "Eldr",
+    "use": "restaurant"
+  },
+  "w1134139481": {
+    "name": "Grovewood Gallery",
+    "use": "gallery"
+  },
+  "w1156292352": {
+    "name": "Batton Clayworks"
+  },
+  "w1157620132": {
+    "name": "Little Chango",
+    "use": "restaurant"
+  },
+  "w1157622526": {
+    "name": "Moo Cookie Company"
+  },
+  "w1157627740": {
+    "name": "Smokey Park Supper Club",
+    "use": "restaurant"
+  },
+  "w1157642813": {
+    "name": "Flow Bodyworks Massage & Yoga"
+  },
+  "w1157665218": {
+    "name": "Wild Rose Healing House"
+  },
+  "w1158215020": {
+    "name": "Overlook Apartments",
+    "use": "apartments"
+  },
+  "w1160238867": {
+    "name": "River Row Flats",
+    "height": 10.8,
+    "use": "apartments"
+  },
+  "w1160242964": {
+    "name": "Beacham West",
+    "height": 7.4,
+    "use": "retail"
+  },
+  "w1160244776": {
+    "name": "POiNT Health Collective",
+    "height": 7.4,
+    "use": "commercial"
+  },
+  "w1160247429": {
+    "name": "The Hands of Sean Perry Co.",
+    "height": 4,
+    "use": "commercial"
+  },
+  "w1160685128": {
+    "name": "Oak Ridge Villas",
+    "height": 4,
+    "use": "apartments"
+  },
+  "w1160685129": {
+    "name": "Oak Ridge Villas",
+    "use": "apartments"
+  },
+  "w1160685130": {
+    "name": "Oak Ridge Villas",
+    "use": "apartments"
+  },
+  "w1173561319": {
+    "name": "Hole Doughnuts",
+    "use": "restaurant",
+    "website": "https://www.hole-doughnuts.com/"
+  },
+  "w1184056766": {
+    "name": "Back in Balance",
+    "use": "commercial",
+    "website": "https://backinbalancewnc.com/"
+  },
+  "w1195617751": {
+    "name": "Trinity Baptist Church",
+    "use": "church",
+    "website": "https://www.tbcasheville.org/"
+  },
+  "w1205460492": {
+    "name": "Athenian Bistro",
+    "use": "restaurant"
+  },
+  "w1215496047": {
+    "name": "Sweeten Creek Brewing",
+    "website": "https://sweetencreekbrewing.com/"
+  },
+  "w1215496128": {
+    "name": "First Citizens Bank",
+    "use": "bank"
+  },
+  "w1215496182": {
+    "name": "Ruff Life Dog Training Services",
+    "use": "animal_boarding",
+    "website": "https://www.rufflifeavl.com/"
+  },
+  "w1215653700": {
+    "name": "South Asheville Baptist Church",
+    "use": "place_of_worship"
+  },
+  "w1215662592": {
+    "name": "Asheville City Real Estate",
+    "use": "estate_agent"
+  },
+  "w1215662595": {
+    "name": "Fox Dental Associates",
+    "use": "dentist"
+  },
+  "w1215662648": {
+    "name": "Texas Roadhouse",
+    "use": "restaurant"
+  },
+  "w1215662683": {
+    "name": "UNC Health Sciences at MAHEC",
+    "height": 10.8,
+    "use": "university"
+  },
+  "w1215664481": {
+    "name": "Expo Center"
+  },
+  "w1219591016": {
+    "name": "Olde London Road English Pub",
+    "use": "pub"
+  },
+  "w1223904742": {
+    "name": "RAD Brewing"
+  },
+  "w1223936361": {
+    "name": "Level 42 Gallery & Studio",
+    "use": "gallery"
+  },
+  "w1228877147": {
+    "name": "Carolina Bed & Breakfast",
+    "use": "hotel"
+  },
+  "w1234718341": {
+    "name": "Clover CBD"
+  },
+  "w1235238507": {
+    "name": "Artful Creations Studio"
+  },
+  "w1235238508": {
+    "name": "Barnette and Coates",
+    "use": "insurance"
+  },
+  "w1235238509": {
+    "name": "Media Group",
+    "use": "advertising_agency;accountant"
+  },
+  "w1235238511": {
+    "name": "Dutch Girl Coin Laundry"
+  },
+  "w1235238512": {
+    "name": "Heartsick Tattoo"
+  },
+  "w1235238514": {
+    "name": "Clad",
+    "use": "bar"
+  },
+  "w1235238515": {
+    "name": "La Catrachita"
+  },
+  "w1239932594": {
+    "name": "Shell",
+    "use": "car_wash"
+  },
+  "w1239932595": {
+    "name": "Popeyes",
+    "use": "fast_food",
+    "website": "https://www.popeyes.com/store-locator/store/restaurant_878567"
+  },
+  "w1239932596": {
+    "name": "Chipotle",
+    "use": "fast_food",
+    "website": "https://locations.chipotle.com/nc/asheville/879-brevard-rd"
+  },
+  "w1239932606": {
+    "name": "CarMax",
+    "website": "https://www.carmax.com/stores/7226"
+  },
+  "w1240038764": {
+    "name": "Hampton Inn & Suites Asheville Biltmore Area",
+    "use": "hotel",
+    "website": "https://www.hilton.com/en/hotels/avlbahx-hampton-suites-asheville-biltmore-area/"
+  },
+  "w1240071766": {
+    "name": "TownePlace Suites Asheville West",
+    "use": "hotel",
+    "website": "https://www.marriott.com/en-us/hotels/avlta-towneplace-suites-asheville-west/overview/"
+  },
+  "w1240336840": {
+    "name": "Hot Spot"
+  },
+  "w1240342326": {
+    "name": "Biltmore Vision Center"
+  },
+  "w1240354147": {
+    "name": "Studio 121"
+  },
+  "w1245144392": {
+    "name": "Overlook Castle",
+    "use": "house"
+  },
+  "w1258399745": {
+    "name": "Ironwood Parking Garage",
+    "use": "parking"
+  },
+  "w1258400688": {
+    "name": "The Avery",
+    "use": "apartments"
+  },
+  "w1258402304": {
+    "name": "Embassy Suites by Hilton Asheville Downtown",
+    "height": 24.4,
+    "use": "hotel",
+    "website": "https://www.hilton.com/en/hotels/avleses-embassy-suites-asheville-downtown/?SEO_id=GMB-AMER-ES-AVLESES"
+  },
+  "w1278185176": {
+    "name": "East Asheville Library",
+    "use": "library",
+    "wikidata": "Q69856905"
+  },
+  "w1292664720": {
+    "name": "American Red Cross",
+    "website": "https://www.redcross.org/local/north-carolina/greater-carolinas/about-us/locations/western-north-carolina.html?CID=organic_gmb_listings"
+  },
+  "w1292665785": {
+    "name": "Ambrose West",
+    "website": "https://ambrosewest.com"
+  },
+  "w1293696737": {
+    "name": "West Asheville Library",
+    "use": "library"
+  },
+  "w1293697035": {
+    "name": "Speedy Lube USA",
+    "use": "retail"
+  },
+  "w1298545897": {
+    "name": "Asheville Fire Station 13",
+    "use": "fire_station"
+  },
+  "w1298545898": {
+    "name": "Asheville Police Department",
+    "use": "police"
+  },
+  "w1299415225": {
+    "name": "Lookout Observatory"
+  },
+  "w1303299104": {
+    "name": "Zipline Tower"
+  },
+  "w1321543979": {
+    "name": "Asheville JCC Member Pool",
+    "website": "https://www.jcc-asheville.org/pool-aquatics/"
+  },
+  "w1323964973": {
+    "name": "Courtyard Rehab & Nursing Center"
+  },
+  "w1326531750": {
+    "name": "PennyCup Coffee",
+    "height": 4,
+    "use": "retail",
+    "website": "https://www.pennycupcoffeeco.com/"
+  },
+  "w1328241109": {
+    "name": "Ole Shakey's Getaway",
+    "use": "abandoned"
+  },
+  "w1328241110": {
+    "name": "The Bywater",
+    "use": "abandoned"
+  },
+  "w1333109161": {
+    "name": "Carquest"
+  },
+  "w1346893070": {
+    "name": "Tony's Starter and Alternator"
+  },
+  "w1350302026": {
+    "name": "Governors Western Residence",
+    "wikidata": "Q7054484"
+  },
+  "w1368410384": {
+    "name": "Silver Line Station"
+  },
+  "w1382859533": {
+    "name": "Laurels of GreenTree Ridge",
+    "use": "social_facility"
+  },
+  "w1390546170": {
+    "name": "The Avery",
+    "use": "apartments"
+  },
+  "w1390547953": {
+    "name": "Biltmore Avenue Parking Garage",
+    "use": "parking"
+  },
+  "w1390548817": {
+    "name": "The Wyre River Arts",
+    "use": "apartments"
+  },
+  "w1436300276": {
+    "name": "Fred Anderson Subaru Service Center"
+  },
+  "w1443688384": {
+    "name": "Haynes Auto Sales"
+  },
+  "w1443688385": {
+    "name": "Stoner's Connection"
+  },
+  "w1467657543": {
+    "name": "Artful Way",
+    "height": 21,
+    "use": "residential"
+  },
+  "w1469562295": {
+    "name": "Reed Creek Greenway Apartments",
+    "use": "apartments"
+  },
+  "w1483800275": {
+    "name": "Sparky's Toys and Gifts"
+  },
+  "w1526077062": {
+    "name": "Shell",
+    "use": "fuel"
+  },
+  "w1560310360": {
+    "name": "Best Western Asheville -Blue Ridge Parkway",
+    "use": "motel",
+    "website": "https://www.bestwestern.com/en_US/book/hotel-rooms.34035.html"
+  },
+  "w1570912720": {
+    "name": "Hellbender by The Orange Peel"
+  },
+  "r3203271": {
+    "name": "Birch Building",
+    "use": "college"
+  },
+  "r6636299": {
+    "name": "The Verge",
+    "use": "apartments",
+    "website": "https://thevergeasheville.com/"
+  },
+  "r9506139": {
+    "name": "Town House Motel",
+    "use": "motel"
+  },
+  "r9506143": {
+    "name": "Compass Point Village",
+    "website": "https://homewardboundwnc.org/"
+  },
+  "r9510914": {
+    "name": "The Beaucatcher",
+    "use": "motel"
+  },
+  "r14466985": {
+    "name": "Bartlett Arms Apartments",
+    "height": 14.2,
+    "use": "apartments"
+  },
+  "r17043379": {
+    "name": "Aston Park Health Care Center, Inc.",
+    "use": "social_facility",
+    "website": "https://astonparkhcc.org/"
+  },
+  "r18238400": {
+    "name": "Charles C Bell School",
+    "use": "school"
+  }
+}

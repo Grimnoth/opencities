@@ -1,0 +1,101 @@
+{
+  "id": "np/diktel",
+  "name": "Diktel",
+  "region": "Koshi Province",
+  "country": "Nepal",
+  "kind": "city",
+  "center": [
+    27.21328,
+    86.79318
+  ],
+  "reach": 6000,
+  "population": 43008,
+  "populationSource": "https://www.citypopulation.de/en/nepal/mun/admin/13__khotang/",
+  "qualifies": "Diktel has about 43,008 people.",
+  "osm": "relation/10432871",
+  "wikidata": null,
+  "style": "city",
+  "maintainers": [
+    "meravi"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 11270,
+    "drawn": 11270,
+    "recorded": 0,
+    "floors": 1,
+    "guessed": 11269,
+    "sections": 0,
+    "bridges": 0,
+    "trees": 44170,
+    "mappedTrees": 2
+  },
+  "relief": 1707,
+  "built": "2026-12-31",
+  "added": "2026-12-31",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "view": {
+    "at": [
+      27.21328,
+      86.79318
+    ],
+    "facing": 35,
+    "distance": 600,
+    "rise": 0.35
+  },
+  "landmarks": [
+    {
+      "id": "w1086031542",
+      "name": "Shubam foundation Learning center"
+    },
+    {
+      "id": "w1086031541",
+      "name": "Shree Janajagriti Secondary School"
+    },
+    {
+      "id": "w906085933",
+      "name": "Diktal Rupakot Majhuwagadhi Municipal Office"
+    },
+    {
+      "id": "w787081514",
+      "name": "Khotang District Hospital",
+      "shape": [
+        {
+          "ends": [
+            [
+              27.21332,
+              86.79491
+            ],
+            [
+              27.21346,
+              86.79491
+            ]
+          ],
+          "width": 20,
+          "low": 1063,
+          "high": 1075
+        }
+      ]
+    },
+    {
+      "id": "w540124324",
+      "name": "Devisthan Ekata Samaj"
+    }
+  ],
+  "private": [
+    "w540123754"
+  ]
+}

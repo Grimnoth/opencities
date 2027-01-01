@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import * as THREE from "three";
 import test from "node:test";
-import { paintTall, tallFrom, wildFrom } from "../src/builder/gardens.mjs";
+import { climateOf, placeOf } from "../src/builder/climate.mjs";
+import { credit, paintTall, tallFrom, wildFrom, wildOf } from "../src/builder/gardens.mjs";
 import { checkGardens, checkTallGrass, checkWildGrass } from "../src/check.mjs";
 import { plantsOf } from "../src/engine/explore/garden.ts";
 import { flatGeometry } from "../src/engine/build.ts";
@@ -9,7 +10,7 @@ import { pairs } from "../src/engine/facades.ts";
 import { golden, wildColor } from "../src/engine/garden-kinds.mjs";
 import { choosing, DESKTOP, fromEdge, meadowOf, meadowsOf, PHONE, roomFor, share, sidesOf, within } from "../src/engine/explore/meadow.ts";
 import { roadsOf } from "../src/engine/explore/roads.ts";
-import { drySummer, unpack } from "../src/engine/garden-kinds.mjs";
+import { drySummer, unpack, wildIn } from "../src/engine/garden-kinds.mjs";
 
 const place = { center: [48.86, 2.33], reach: 1000 }, KX = 111320 * Math.cos((48.86 * Math.PI) / 180);
 const at = ([east, north]) => ({ lat: 48.86 + north / 111320, lon: 2.33 + east / KX }), spot = ([lat, lon]) => [(lon - 2.33) * KX, -(lat - 48.86) * 111320];
@@ -65,6 +66,14 @@ test("the grass is made near a meadow and put away again", () => {
   meadow.dispose();
   assert.equal(scene.children.length, 0);
 });
+test("no grass grows through a sidewalk", () => {
+  const scene = new THREE.Scene(), world = { ground: () => 0, near: () => [], decksBy: () => [], push: () => false }, meadow = meadowOf(scene, roadsOf([]), world, { defines: {}, uniforms: {} }, file, spot, true, (x) => x > 0);
+  for (let i = 0; i < 3000 && !scene.children.some((m) => m.visible); i++) meadow.follow(new THREE.Vector3(0, 0, 0), 0.016);
+  const { geometry } = scene.children.find((m) => m.visible), roots = geometry.getAttribute("aRoot");
+  assert.ok(geometry.instanceCount > 100);
+  for (let i = 0; i < geometry.instanceCount; i++) assert.ok(roots.getX(i) <= 0);
+  meadow.dispose();
+});
 test("the ground under tall grass has its color, once, and farmland stays", () => {
   const farm = [1, 0, 0, 10, 0, 10, 10], old = [3, 0, 0, 1, 0, 1, 1], painted = paintTall({ green: [], fields: [farm, old] }, file.plants, place.center);
   assert.deepEqual(painted.fields[0], farm);
@@ -80,6 +89,10 @@ test("the ground under tall grass has its color, once, and farmland stays", () =
   assert.ok(hill.rain === 583 && hill.fields.length > 1 && hill.fields.slice(1).every(([shade]) => shade === 4));
   assert.deepEqual(paintTall(hill, [], place.center), { green: [], fields: [farm] });
   assert.notEqual(wildColor(300), wildColor(1300));
+  // The tropics have a shade of their own, which is greener than elsewhere with as little rain, and never straw.
+  const shore = paintTall({ green: [] }, file.plants.map(([id, , ...r]) => [id, "tropic", ...r]), place.center, 361);
+  assert.ok(shore.rain === 361 && shore.fields.every(([shade]) => shade === 5));
+  for (const rain of [100, 361, 900, 2000]) { const [r, g] = wildColor(rain, true).match(/[\da-f]{2}/g).map((v) => parseInt(v, 16)); assert.ok(g >= r, `${rain} mm`); }
 });
 test("the check compares the list with what was planted", () => {
   assert.deepEqual(checkGardens({ source: "OpenStreetMap contributors", read: "2026-12-30", ...file }, place), []);
@@ -113,16 +126,41 @@ test("only a dry summer counts, on both sides of the equator", () => {
   const turned = [...dry.rain.slice(6), ...dry.rain.slice(0, 6)];
   assert.ok(drySummer(dry.rain, 37.8) && drySummer(turned, -33.9));
   assert.ok(!drySummer(dry.rain, -33.9) && !drySummer(Array(12).fill(50), 51.5));
-  const planted = { rain: 583, plants: [] };
-  assert.deepEqual(checkWildGrass(dry, 37.8, planted), []);
-  assert.equal(checkWildGrass(dry, -37.8, planted).length, 1);
-  assert.equal(checkWildGrass(dry, 37.8, null).length, 1);
-  assert.equal(checkWildGrass({}, 37.8, planted).length, 4);
+});
+test("the climate chooses the grass: thin in a dry summer, broad and higher in the wet tropics, and only mapped grassland elsewhere", async () => {
+  const mild = Array(12).fill(14), hot = Array(12).fill(25), wet = Array(12).fill(180);
+  assert.deepEqual(wildIn({ rain: dry.rain, warm: mild }, 37.8), { kind: "wild", high: 0.5, hills: true });
+  assert.deepEqual(wildIn({ rain: wet, warm: hot }, 1.3), { kind: "tropic", high: 1.4, hills: true });
+  assert.deepEqual(wildIn({ rain: Array(12).fill(30), warm: hot }, 21.3), { kind: "tropic", high: 0.6, hills: true });
+  assert.equal(wildIn({ rain: Array(12).fill(60), warm: mild }, 51.5).hills, false);
+  const climate = async () => ({ rain: wet, warm: hot }), up = ([x]) => x * 0.1, found = [{ type: "way", id: 9, tags: { natural: "grassland" }, geometry: square(0, 0, 100) }];
+  const all = await wildFrom(found, { ...place, wildGrass: await wildOf(place, climate) }, { up, cover: () => 30 });
+  assert.ok(all.length > 1 && all.every(([, kind, , high]) => kind === "tropic" && high === 1.4));
+  assert.deepEqual((await wildFrom(found, { ...place, wildGrass: await wildOf(place, async () => ({ rain: Array(12).fill(60), warm: mild })) }, { up, cover: () => 30 })).map(([id]) => id), ["w9"]);
+  assert.equal(await wildOf({ ...place, wildGrass: false }, climate), null);
+  assert.equal((await wildOf({ ...place, wildGrass: { high: 0.9 } }, climate)).high, 0.9);
+});
+test("wild grass credits its sources, and place.json only says what its climate can't", () => {
+  const some = { rain: 583, plants: [["s1", "wild", [], 0.5]] }, none = { rain: 583, plants: [] }, both = [{ name: "ESA WorldCover" }, { name: "ERA5" }];
+  assert.deepEqual([checkWildGrass(undefined, null), checkWildGrass(undefined, some, both), checkWildGrass(dry, none), checkWildGrass(false, none)], [[], [], [], []]);
+  assert.equal(checkWildGrass(undefined, some).length, 2);
+  assert.equal(checkWildGrass(false, some, both).length, 1);
+  assert.equal(checkWildGrass(dry, null).length, 1);
+  assert.equal(checkWildGrass({ high: 9 }, none).length, 3);
+  const text = '{\n  "name": "A [b]",\n  "sources": [\n    { "name": "One [1]" }\n  ],\n  "reach": 5\n}\n', more = credit(text, both);
+  assert.deepEqual(JSON.parse(more).sources.map((s) => s.name), ["One [1]", "ESA WorldCover", "ERA5"]);
+  assert.ok(more.endsWith('],\n  "reach": 5\n}\n') && credit(more, both) === more);
+});
+test("the climate of a spot is read from the right place in the file", async () => {
+  const head = Buffer.alloc(8192); head.write("CDF\x01", 0, "latin1"); head.writeUInt32BE(721 * 1440 * 4, 100); head.writeUInt32BE(9000, 104);
+  const asked = [], got = await climateOf([-90, -180], async (url, [from, long]) => { if (!from) return head; asked.push(from); const b = Buffer.alloc(long); b.writeFloatBE(url.includes("/pr/") ? 41.6 : 12.34); return b; });
+  assert.deepEqual([got.rain[0], got.warm[11], asked[0], asked[1] - asked[0]], [42, 12.3, 9000, 721 * 1440 * 4 + 8]);
+  assert.equal(placeOf(0, 90, 180), 720 * 1440 * 4);
 });
 test("less rain makes wild grass more golden, and other tall grass keeps its own mark", () => {
   assert.ok(golden(300) === 1 && golden(583) > 0.8 && golden(900) < golden(583) && golden(1300) === 0);
   const marks = (kind) => new Set(chosen(meadowsOf({ plants: [["w1", kind, file.plants[0][2], 0.6]] }, spot)).look.filter((_, i) => i % 4 === 3).slice(0, 3000));
-  for (const [kind, mark] of [["meadow", 0], ["prairie", 255], ["wild", 128]]) assert.deepEqual([...marks(kind)], [mark]);
+  for (const [kind, mark] of [["meadow", 0], ["prairie", 255], ["wild", 128], ["tropic", 170]]) assert.deepEqual([...marks(kind)], [mark]);
 });
 
 test("the edge of distant wild grass is 8 to 16 meters soft on a map of any size", async () => {
@@ -145,4 +183,17 @@ test("a trail that is mixed with wild grass in the painted ground still counts a
     assert.ok(pavedOn(wild, mix(wild, road, 0.4)) > 0.9, `${rain}: a trail`);
     for (const beside of [land, lawn]) for (const t of [0, 0.25, 0.5, 0.75, 1]) assert.ok(pavedOn(wild, mix(wild, beside, t)) < 0.05, `${rain}: no trail along the edge`);
   }
+});
+
+test("a hill that is cut into parts shows no line of low grass where they meet", () => {
+  const part = (x0, x1) => { const sides = sidesOf([[x0, -50], [x1, -50], [x1, 50], [x0, 50]]); return { prairie: false, sides, high: 1, box: [x0, -50, x1, 50] }; };
+  const whole = chosen([part(-50, 50)]).spots, cut = chosen([part(-50, 5), part(-5, 50)]).spots;
+  assert.ok(whole.length > 100);
+  assert.deepEqual(cut, whole);
+});
+test("grassland with thousands of corners keeps its shape with fewer", async () => {
+  const jagged = Array.from({ length: 6000 }, (_, i) => { const turn = (i / 6000) * 2 * Math.PI, far = i % 2 ? 900 : 895; return [far * Math.cos(turn), far * Math.sin(turn)]; });
+  const [[, , line]] = await wildFrom([{ type: "way", id: 3, tags: { natural: "grassland" }, geometry: [...jagged, jagged[0]].map(at) }], { ...place, wildGrass: { hills: false } });
+  assert.ok(unpack(line).length <= 2000);
+  assert.ok(within(meadowsOf({ plants: [["w3", "wild", line]] }, spot)[0], 0, 880));
 });

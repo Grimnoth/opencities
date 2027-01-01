@@ -1,0 +1,181 @@
+{
+  "id": "ca/squamish",
+  "name": "Squamish",
+  "region": "British Columbia",
+  "country": "Canada",
+  "names": {
+    "zh": {
+      "name": "Squamish",
+      "region": "不列颠哥伦比亚省"
+    },
+    "es": {
+      "name": "Squamish",
+      "region": "Columbia Británica"
+    },
+    "fr": {
+      "name": "Squamish",
+      "region": "Colombie-Britannique"
+    },
+    "ja": {
+      "name": "Squamish",
+      "region": "ブリティッシュコロンビア州"
+    },
+    "de": {
+      "name": "Squamish",
+      "region": "Britisch-Kolumbien"
+    },
+    "pt": {
+      "name": "Squamish",
+      "region": "Colúmbia Britânica"
+    },
+    "it": {
+      "name": "Squamish",
+      "region": "Columbia Britannica"
+    },
+    "ko": {
+      "name": "Squamish",
+      "region": "브리티시컬럼비아주"
+    },
+    "hi": {
+      "name": "Squamish",
+      "region": "ब्रिटिश कोलम्बिया"
+    },
+    "pl": {
+      "name": "Squamish",
+      "region": "Kolumbia Brytyjska"
+    },
+    "ru": {
+      "name": "Squamish",
+      "region": "Британская Колумбия"
+    },
+    "he": {
+      "name": "Squamish",
+      "region": "קולומביה הבריטית"
+    },
+    "fi": {
+      "name": "Squamish",
+      "region": "Brittiläinen Kolumbia"
+    },
+    "ar": {
+      "name": "Squamish",
+      "region": "كولومبيا البريطانية"
+    },
+    "id": {
+      "name": "Squamish",
+      "region": "British Columbia"
+    },
+    "tr": {
+      "name": "Squamish",
+      "region": "Britanya Kolumbiyası"
+    },
+    "vi": {
+      "name": "Squamish",
+      "region": "British Columbia"
+    },
+    "ne": {
+      "name": "Squamish",
+      "region": "British Columbia"
+    },
+    "th": {
+      "name": "Squamish",
+      "region": "รัฐบริติชโคลัมเบีย"
+    }
+  },
+  "kind": "city",
+  "center": [
+    49.715,
+    -123.145
+  ],
+  "reach": 6000,
+  "population": 23819,
+  "populationSource": "https://www.openstreetmap.org/relation/2238688",
+  "qualifies": "Squamish has about 23,819 people.",
+  "osm": "relation/2238688",
+  "wikidata": "Q1342280",
+  "style": "squamish",
+  "maintainers": [
+    "gdilla"
+  ],
+  "photos": [
+    1200,
+    2760,
+    6300
+  ],
+  "counts": {
+    "mapped": 6850,
+    "drawn": 6874,
+    "recorded": 4381,
+    "floors": 11,
+    "guessed": 2482,
+    "sections": 1159,
+    "bridges": 48,
+    "trees": 81313,
+    "mappedTrees": 86894
+  },
+  "relief": 1442,
+  "built": "2026-12-28",
+  "added": "2026-12-28",
+  "view": {
+    "at": [
+      49.6985,
+      -123.1535
+    ],
+    "facing": 145,
+    "distance": 1500,
+    "rise": 0.2
+  },
+  "walk": { "at": [49.69692, -123.15372], "facing": 148 },
+  "landmarks": [
+    {"id":"n1232834834","name":"Stawamus Chief","wikidata":"Q1277588","shape":[{"ends":[[49.68279,-123.1446],[49.6834,-123.143]],"width":130,"low":335,"high":617},{"ends":[[49.6838,-123.1425],[49.6852,-123.1392]],"width":130,"low":405,"high":662},{"ends":[[49.6853,-123.1372],[49.6861,-123.134]],"width":130,"low":455,"high":709}],"names":{"fr":"Parc provincial Stawamus Chief","ja":"スタワマス州立公園","de":"Stawamus Chief Provincial Park"}},
+    {"id":"n857978426","name":"Shannon Falls","wikidata":"Q38481","shape":[{"ends":[[49.6695,-123.1562],[49.6683,-123.1549]],"width":50,"low":65,"high":405}],"names":{"zh":"海天纜車","fr":"Parc provincial de Shannon Falls","ja":"シャノン・フォールズ州立公園","de":"Shannon Falls Provincial Park"}},
+    {"id":"w320586204","name":"Sea to Sky Gondola"},
+    {"id":"w91193058","name":"Railway Museum of BC","wikidata":"Q7984827","names":{"fr":"West Coast Railway Association"}},
+    {"id":"w90163479","name":"Squamish Adventure Centre"}
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights along the water"
+    },
+    {
+      "name": "Natural Resources Canada, High Resolution Digital Elevation Model Mosaic, edited by OpenCities",
+      "license": "OGL-Canada-2.0",
+      "url": "https://open.canada.ca/data/en/dataset/0fe65119-e96e-4a57-8bfe-9d9245fba06b",
+      "notice": "Contains information licensed under the Open Government Licence – Canada",
+      "used": "Bare ground, and heights and shapes of roofs, from surveys of 2016 to 2020"
+    },
+    {
+      "name": "Overture Maps Foundation, from Microsoft Global ML Building Footprints",
+      "license": "ODbL-1.0",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Buildings that OpenStreetMap doesn't have"
+    },
+    {
+      "name": "Natural Resources Canada, High Resolution Digital Elevation Model Mosaic, edited by OpenCities",
+      "license": "OGL-Canada-2.0",
+      "url": "https://open.canada.ca/data/en/dataset/0fe65119-e96e-4a57-8bfe-9d9245fba06b",
+      "notice": "Contains information licensed under the Open Government Licence – Canada",
+      "used": "Positions and heights of trees"
+    },
+    {
+      "name": "Contains modified Copernicus Sentinel data 2025",
+      "license": "Copernicus Sentinel data terms (free, full and open)",
+      "url": "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice",
+      "used": "Where trees stand beyond the laser scan"
+    },
+    {
+      "name": "Contains modified Copernicus Sentinel data 2025",
+      "license": "Copernicus Sentinel data terms (free, full and open)",
+      "url": "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice",
+      "used": "Aerial photos"
+    }
+  ]
+}

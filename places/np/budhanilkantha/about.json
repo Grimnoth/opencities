@@ -1,0 +1,151 @@
+{
+  "source": "OpenStreetMap contributors and Wikidata",
+  "license": "ODbL",
+  "read": "2027-01-01",
+  "buildings": {
+    "w1117545999": {
+      "hours": "24/7"
+    },
+    "w1135839533": {
+      "hours": "Mo-Su,PH 08:00-21:30"
+    },
+    "w1235135987": {
+      "hours": "sunrise-sunset"
+    },
+    "w180233271": {
+      "entry": "ticket"
+    },
+    "w190883503": {
+      "hours": "06:00-18:00"
+    },
+    "w191701742": {
+      "address": "24 Ishwor Marg"
+    },
+    "w194286930": {
+      "hours": "06:00-21:00"
+    },
+    "w196060397": {
+      "hours": "5:00-2:00"
+    },
+    "w197753617": {
+      "hours": "24/7"
+    },
+    "w197772195": {
+      "address": "Basundhara Samanantar Marg"
+    },
+    "w198110242": {
+      "address": "1431 Lamtangin Marg"
+    },
+    "w203446483": {
+      "address": "3 Do-Cha Marga",
+      "hours": "Mo-Fr 09:00-18:00"
+    },
+    "w203448190": {
+      "address": "24/26 kusum galli"
+    },
+    "w203695045": {
+      "address": "1474 Lamtangin Marga"
+    },
+    "w203695123": {
+      "address": "1608 Lamtangin Marg"
+    },
+    "w208511829": {
+      "address": "252,matrichhaya jalpadevi marg"
+    },
+    "w208844019": {
+      "address": "30 Jana Marg"
+    },
+    "w208938409": {
+      "address": "1221 Dhapasi Marg"
+    },
+    "w211889684": {
+      "address": "3A Veena's Residency"
+    },
+    "w213485638": {
+      "hours": "Mo-Fr 09:00-17:30"
+    },
+    "w236513027": {
+      "hours": "Mo-Su 08:00-22:00"
+    },
+    "w237208097": {
+      "address": "194 Lamtangin Marga"
+    },
+    "w237208110": {
+      "address": "1428 Lamtangin Marga"
+    },
+    "w237209603": {
+      "address": "1340 Lamtangin Marg"
+    },
+    "w237325453": {
+      "address": "4 Chun Devi Marga"
+    },
+    "w237476908": {
+      "address": "202/25 Milijuli Marg"
+    },
+    "w237476910": {
+      "address": "303 Milijuli Marg"
+    },
+    "w237476915": {
+      "address": "267 Milijuli Marg"
+    },
+    "w237477712": {
+      "address": "124/18 Ring Road"
+    },
+    "w238171742": {
+      "address": "96 Jana Marg"
+    },
+    "w238172377": {
+      "address": "301 Jana Marg"
+    },
+    "w238270197": {
+      "address": "30 Jana Marg"
+    },
+    "w244357472": {
+      "address": "1 Golfutar Main Road"
+    },
+    "w291182051": {
+      "address": "1 Ram Krishna Marga",
+      "hours": "Mo-Su 04:00-22:00"
+    },
+    "w316004501": {
+      "hours": "8:00 -18:00"
+    },
+    "w342062263": {
+      "hours": "Su-Fr 10:00-17:00"
+    },
+    "w342420076": {
+      "address": "205 Pragati Marg"
+    },
+    "w429703772": {
+      "hours": "Mo-Su 09:00-21:00"
+    },
+    "w501640947": {
+      "hours": "8:30 - 17:00"
+    },
+    "w501873471": {
+      "hours": "24/7"
+    },
+    "w647620179": {
+      "hours": "24/7"
+    },
+    "w668429504": {
+      "hours": "Mo-Fr 09:00-17:00"
+    },
+    "w705922418": {
+      "address": "Classic view resort, Shivapuri Dadagaun 5"
+    },
+    "w920937501": {
+      "hours": "Sun-Sat 11:00-19:00"
+    },
+    "w924161851": {
+      "address": "03 Basundhara",
+      "hours": "Su-Fr 08:00-17:00"
+    },
+    "w924405051": {
+      "hours": "Mo-Fr 08:00-17:00"
+    },
+    "w948015288": {
+      "hours": "Mo-Su 08:00-21:00"
+    }
+  }
+}

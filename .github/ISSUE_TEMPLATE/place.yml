@@ -1,6 +1,12 @@
 name: Suggest or claim a place
-description: A city or park to add, one you are building now, or a small place that needs approval
+description: Anybody can build any real place, and improve any place that is already on the map
 body:
+  - type: markdown
+    attributes:
+      value: |
+        **Any real place is welcome:** a city, a village, a park, an island, a mountain. Nobody has to approve it.
+
+        **Is it already on [the map](https://opencities.dev)?** Then you can make it better, without this form. Click a building there and choose "Refine this building", or tell your coding agent what you want to improve.
   - type: input
     id: name
     attributes: { label: "Place, with its state or province", description: "Such as Portland, Maine. For a part of a city, name the city, such as Flatbush, New York. Leave out the country" }
@@ -12,6 +18,3 @@ body:
       description: Claiming a place keeps two people from building the same one. If no pull request follows within a week, someone else may take it, and so may they when a pull request waits a week for your answer.
       options: [I am building it now, I'd like someone else to build it]
     validations: { required: true }
-  - type: textarea
-    id: why
-    attributes: { label: Why does it belong on the map?, description: Only needed for a place with fewer than 5,000 people }

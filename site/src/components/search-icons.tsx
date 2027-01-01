@@ -1,5 +1,5 @@
 /** What a row of the search leads to, which decides its picture. */
-export type Look = "landmark" | "sight" | "building" | "street" | "shop" | "city" | "park" | "near" | "globe" | "add";
+export type Look = "landmark" | "sight" | "building" | "street" | "shop" | "city" | "park" | "near" | "globe" | "add" | "address";
 const GRAY = "bg-[#f0f0f0] text-[#0a0a0a]", GOLD = "bg-[#fdefcf] text-[#8a5a00]", BLUE = "bg-[#e1eefc] text-[#0b4f94]", GREEN = "bg-[#e0f2e8] text-[#1d6b4c]";
 const LOOKS: Record<Look, [tint: string, d: string]> = {
   landmark: [GOLD, "M12 3l2.700 5.900 6.300.700-4.700 4.300 1.300 6.300L12 17l-5.600 3.200 1.300-6.300L3 9.600l6.300-.700Z"],
@@ -11,6 +11,7 @@ const LOOKS: Record<Look, [tint: string, d: string]> = {
   park: [GREEN, "M12 21v-5M12 3 6.500 10h3L5 16h14l-4.500-6h3Z"],
   near: [BLUE, "M12 5.500a6.500 6.500 0 1 0 0 13 6.500 6.500 0 0 0 0-13ZM12 2.500v3M12 18.500v3M2.500 12h3M18.500 12h3M12 12v.010"],
   globe: [BLUE, "M12 2.500a9.500 9.500 0 1 0 0 19 9.500 9.500 0 0 0 0-19ZM2.500 12h19M12 2.500c2.800 2.600 4.200 5.800 4.200 9.500s-1.400 6.900-4.200 9.500c-2.800-2.600-4.200-5.800-4.200-9.500s1.400-6.900 4.200-9.500Z"],
+  address: [BLUE, "M12 21.500s7-6.200 7-11.700a7 7 0 0 0-14 0c0 5.500 7 11.700 7 11.700ZM12 7.300a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5Z"],
   add: [GOLD, "M12 5v14M5 12h14"],
 };
 export const Picture = ({ look, busy }: { look: Look; busy?: boolean }) => (

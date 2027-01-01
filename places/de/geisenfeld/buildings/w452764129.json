@@ -1,0 +1,131 @@
+{
+ "id": "w452764129",
+ "name": "Augsburger Straße 90a",
+ "by": "Soachkatzl",
+ "shapeSources": [
+  "https://download1.bayernwolke.de/a/lod2/citygml/690_5394.gml"
+ ],
+ "notes": "Walls, eaves and roofs follow the state's 3D model (LoD2). No open photo shows it from the street, so windows are estimated. The roof color is from the public aerial photo, the wall color is estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     48.6836599,
+     11.5991033
+    ],
+    [
+     48.6836602,
+     11.5991066
+    ],
+    [
+     48.6836711,
+     11.599104
+    ],
+    [
+     48.6836774,
+     11.5991662
+    ],
+    [
+     48.683784,
+     11.5991416
+    ],
+    [
+     48.6837773,
+     11.599076
+    ]
+   ],
+   "top": 9.71,
+   "roofColor": "#887d68",
+   "roof": "slope",
+   "roofHeight": 4.82,
+   "slopeToward": 261,
+   "wall": "#e6e3da",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     48.6836774,
+     11.5991662
+    ],
+    [
+     48.6836837,
+     11.5992286
+    ],
+    [
+     48.6836729,
+     11.599231
+    ],
+    [
+     48.6836732,
+     11.5992343
+    ],
+    [
+     48.6837906,
+     11.5992071
+    ],
+    [
+     48.683784,
+     11.5991416
+    ]
+   ],
+   "top": 9.71,
+   "roofColor": "#887d68",
+   "roof": "slope",
+   "roofHeight": 4.82,
+   "slopeToward": 81,
+   "wall": "#e6e3da",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     48.6837277,
+     11.5991486
+    ],
+    [
+     48.6837277,
+     11.5991595
+    ],
+    [
+     48.6837331,
+     11.5991595
+    ],
+    [
+     48.6837331,
+     11.5991486
+    ]
+   ],
+   "base": 8.91,
+   "top": 10.61,
+   "wall": "#9a5f45",
+   "roofColor": "#9a5f45",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     48.683727,
+     11.5991476
+    ],
+    [
+     48.683727,
+     11.5991605
+    ],
+    [
+     48.6837337,
+     11.5991605
+    ],
+    [
+     48.6837337,
+     11.5991476
+    ]
+   ],
+   "base": 10.61,
+   "top": 10.71,
+   "wall": "#4a4440",
+   "roofColor": "#4a4440",
+   "windows": "none"
+  }
+ ]
+}

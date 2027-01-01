@@ -1,0 +1,55 @@
+{
+ "id": "semey-bridge",
+ "name": "Semey Bridge",
+ "by": "dickinsonre",
+ "type": "suspension",
+ "facts": {
+  "height": {
+   "value": 90.5,
+   "source": "https://structurae.net/en/structures/semipalatinsk-irtysh-river-bridge",
+   "checked": "2026-12-31"
+  }
+ },
+ "deck": 27,
+ "width": 28.8,
+ "color": "#e9e9e4",
+ "towerColor": "#e4e2da",
+ "legs": 2,
+ "legThickness": 3,
+ "crossbars": [
+  88,
+  45
+ ],
+ "towers": [
+  {
+   "at": [
+    50.406736,
+    80.222724
+   ],
+   "top": 90.5
+  },
+  {
+   "at": [
+    50.413052,
+    80.226378
+   ],
+   "top": 90.5
+  }
+ ],
+ "ends": [
+  [
+   50.405318,
+   80.221904
+  ],
+  [
+   50.41447,
+   80.227198
+  ]
+ ],
+ "shapeSources": [
+  "https://structurae.net/en/structures/semipalatinsk-irtysh-river-bridge",
+  "https://www.openstreetmap.org/way/44080309",
+  "https://commons.wikimedia.org/wiki/File:Semipalatinsk_Bridge.jpg"
+ ],
+ "notes": "The towers stand 750 m apart, as recorded. The road height is the 24 m clearance plus an estimated deck of 3 m. Leg sizes, crossbars and colors are estimated from an open photo. Between the towers and the anchorages the real cables carry no ropes, and here they do."
+}

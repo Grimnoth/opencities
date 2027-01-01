@@ -1,0 +1,39 @@
+{
+ "id": "w172268264",
+ "name": "Moonlight Pavilion",
+ "by": "dickinsonre",
+ "facts": {},
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/172268264",
+  "https://commons.wikimedia.org/wiki/File:Throne_Hall_Royal_Palace_Cambodia_0546.jpg"
+ ],
+ "notes": "The outline is from OpenStreetMap. The height, the kind of roof and the colors are typical of the palace and estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     11.5650014,
+     104.9312381
+    ],
+    [
+     11.5646214,
+     104.9314457
+    ],
+    [
+     11.5647091,
+     104.9316129
+    ],
+    [
+     11.565089,
+     104.9314053
+    ]
+   ],
+   "top": 16,
+   "wall": "#efe9da",
+   "windows": "separate",
+   "roof": "gable",
+   "roofHeight": 7.2,
+   "roofColor": "#c08a45"
+  }
+ ]
+}

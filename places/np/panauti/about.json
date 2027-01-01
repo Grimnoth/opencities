@@ -1,0 +1,98 @@
+{
+  "source": "OpenStreetMap contributors and Wikidata",
+  "license": "ODbL",
+  "read": "2027-01-01",
+  "buildings": {
+    "w1339229750": {
+      "hours": "su-sa 09:00-18:00"
+    },
+    "w1349560620": {
+      "entry": "free"
+    },
+    "w172107400": {
+      "hours": "06:00-9:30,16:00-19:30"
+    },
+    "w172476042": {
+      "hours": "Mo-Su 08:00-20:00"
+    },
+    "w194899356": {
+      "address": "02 KU ring road"
+    },
+    "w194899357": {
+      "address": "3 KU road",
+      "hours": "Su-Fr 07:00-20:00"
+    },
+    "w194900836": {
+      "address": "08 KU road"
+    },
+    "w209177220": {
+      "address": "hut khulla marga"
+    },
+    "w209511609": {
+      "address": "HOTEL MT. VIEW ARANOKO SADAK"
+    },
+    "w210573286": {
+      "hours": "10:00-17:00"
+    },
+    "w210573295": {
+      "address": "3 Kushadevi"
+    },
+    "w211108674": {
+      "hours": "Su- Fr 09:30-16:00"
+    },
+    "w258727186": {
+      "hours": "su-sa 09:00-18:00"
+    },
+    "w270542235": {
+      "hours": "Sun- Fr 09:30-16:00"
+    },
+    "w272528575": {
+      "address": "Banepa-6 Buddhi M."
+    },
+    "w275867833": {
+      "hours": "Mo-Fr 08:30-20:00"
+    },
+    "w337562791": {
+      "address": "Old Darbar 1 Shreekhandapur marga"
+    },
+    "w341470388": {
+      "address": "kushadevi dehe gaun"
+    },
+    "w341952296": {
+      "address": "111 roselin marg"
+    },
+    "w342213288": {
+      "address": "#155 Setipakha"
+    },
+    "w342312153": {
+      "entry": "free"
+    },
+    "w343712605": {
+      "hours": "su-sa 09:00-19:00"
+    },
+    "w343712625": {
+      "hours": "sunrise-sunset"
+    },
+    "w345405333": {
+      "address": "3 Bhakteshwor Marg"
+    },
+    "w391847150": {
+      "hours": "Su-Fr 08:30-16:00"
+    },
+    "w435441195": {
+      "hours": "Mo-Su 08:00-21:00"
+    },
+    "w507755788": {
+      "hours": "Mo-Su 10:00-21:00"
+    },
+    "w955010340": {
+      "hours": "su-sa 09:00-18:00"
+    },
+    "w976056539": {
+      "hours": "su-sa 09:00-18:00"
+    },
+    "w976056540": {
+      "hours": "su-sa 09:00-18:00"
+    }
+  }
+}

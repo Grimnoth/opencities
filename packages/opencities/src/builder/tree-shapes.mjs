@@ -4,10 +4,12 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { shapeIn, tallOf, SHAPES, withShape } from "../engine/tree-shapes.mjs";
 import { addFamousTrees } from "./famous.mjs";
+import { plantWoods } from "./woods.mjs";
 import { project } from "./geo.mjs";
 import { overpass, RECENT } from "./net.mjs";
 import { shapeFrom } from "./plants.mjs";
 import { cityTrees, treeSurveyIn } from "./records.mjs";
+import { applyUsTreeShapes } from "./us-trees.mjs";
 
 /** How far a tree on the map may stand from the same one in the list, in half meters. A laser scan finds the top of a crown, not the trunk. */
 const APART = 6;
@@ -51,10 +53,11 @@ export async function addTreeShapes(folder, say = () => {}) {
   const own = await cityTrees(place.center, box, true), survey = treeSurveyIn(place.center);
   const list = own?.list ?? (await overpass(`[out:json][timeout:180];(${["species", "taxon", "genus", "leaf_type"].map((k) => `node["natural"="tree"]["${k}"](${box.join(",")});`).join("")});out body;`, { maxAge: RECENT })).map(({ lat, lon, tags }) => ({ lat, lon, shape: shapeFrom(tags) }));
   const mapped = shapeTrees(rows, list.map((t) => [...p.to(t), t.shape ?? 0])), counts = {};
-  const named = survey ? shapeTrees(mapped, (await survey.read()).map((t) => [...p.exact(t), t.shape, t.tall]), true) : mapped;
+  const surveyed = survey ? shapeTrees(mapped, (await survey.read()).map((t) => [...p.exact(t), t.shape, t.tall]), true) : mapped;
+  const dryad = await applyUsTreeShapes(place, surveyed, say), named = dryad?.rows ?? surveyed;
   for (let i = 2; i < named.length; i += 3) { const k = SHAPES[shapeIn(named[i])]; counts[k] = (counts[k] ?? 0) + 1; }
   writeFileSync(join(folder, "trees.bin"), Buffer.from(named.buffer));
-  const source = survey?.source ?? own?.source, credit = source && place.sources.find((s) => s.url === source.url);
+  const source = survey?.source ?? own?.source ?? (dryad?.changed ? dryad.source : null), credit = source && place.sources.find((s) => s.url === source.url);
   if (source && !credit) {
     const sources = (list) => JSON.stringify(list, null, 2).replaceAll("\n", "\n  ");
     const more = [...place.sources, own?.shapeSource ? { ...source, used: own.shapeSource } : source];
@@ -64,5 +67,7 @@ export async function addTreeShapes(folder, say = () => {}) {
   const total = rows.length / 3;
   say(`Shapes of trees: ${total - (counts.usual ?? 0)} of ${total} named. ${Object.entries(counts).sort((x, y) => y[1] - x[1]).map(([k, n]) => `${n} ${k}`).join(", ")}.`);
   await addFamousTrees(folder, say, own?.list ?? []);
+  // What no list names gets the usual trees of its woods or its region, last, so every list and survey comes first.
+  await plantWoods(folder, say, { needed: false });
   return counts;
 }

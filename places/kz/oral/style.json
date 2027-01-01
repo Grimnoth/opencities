@@ -1,0 +1,10 @@
+{
+  "about": "Merchants' houses in red and pale brick, mint and cream plaster and gray panels, with green and gray metal roofs between the Ural and the Chagan.",
+  "walls": ["#b66e55", "#dcd8cb", "#b9d3c2", "#d3b98f", "#eae6db", "#b6ad9c", "#c7c5bd"],
+  "roofs": ["#8f908c", "#7b898a", "#aca9a1"],
+  "ground": "#a5a27e",
+  "road": "#626467",
+  "green": "#61794a",
+  "tiles": ["#83503f", "#4c7663", "#6a757a", "#8e5d4a"],
+  "glass": 0.3
+}

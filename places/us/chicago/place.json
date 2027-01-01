@@ -57,9 +57,14 @@
     "facing": 320
   },
   "heights": "Measured by the 2017 laser scan where possible, otherwise from OpenStreetMap or estimated",
+  "ownHouses": [{ "at": [41.923, -87.662], "reach": 2000 }],
   "counts": {
-    "drawn": 8094,
-    "named": 2411
+    "drawn": 28722,
+    "named": 2411,
+    "joined": 57638,
+    "blocks": 29763,
+    "ownHouses": 20628,
+    "trees": 28538
   },
   "landmarks": [
     {"id":"w380868216","name":"Willis Tower","names":{"zh":"威利斯大厦","es":"Willis Tower","fr":"Willis Tower","ja":"ウィリス・タワー","de":"Willis Tower","pt":"Willis Tower","it":"Willis Tower","ko":"윌리스 타워","hi":"विलिस टावर","pl":"Willis Tower","ru":"Уиллис-тауэр","he":"מגדל ויליס","fi":"Willis Tower","ar":"برج ويليس","id":"Menara Willis","tr":"Willis Kulesi","vi":"Willis Tower","th":"วิลลิสทาวเวอร์"}},

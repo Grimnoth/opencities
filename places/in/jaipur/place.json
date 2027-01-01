@@ -1,0 +1,211 @@
+{
+  "id": "in/jaipur",
+  "name": "Jaipur",
+  "region": "Rajasthan",
+  "country": "India",
+  "names": {
+    "zh": {
+      "name": "斋浦尔",
+      "region": "拉贾斯坦邦"
+    },
+    "es": {
+      "name": "Jaipur",
+      "region": "Rajastán"
+    },
+    "fr": {
+      "name": "Jaipur",
+      "region": "Rajasthan"
+    },
+    "ja": {
+      "name": "ジャイプル",
+      "region": "ラージャスターン州"
+    },
+    "de": {
+      "name": "Jaipur",
+      "region": "Rajasthan"
+    },
+    "pt": {
+      "name": "Jaipur",
+      "region": "Rajastão"
+    },
+    "it": {
+      "name": "Jaipur",
+      "region": "Rajasthan"
+    },
+    "ko": {
+      "name": "자이푸르",
+      "region": "라자스탄"
+    },
+    "hi": {
+      "name": "जयपुर",
+      "region": "राजस्थान"
+    },
+    "pl": {
+      "name": "Jaipur",
+      "region": "Radżastan"
+    },
+    "ru": {
+      "name": "Джайпур",
+      "region": "Раджастхан"
+    },
+    "he": {
+      "name": "ג'איפור",
+      "region": "רג'סטאן"
+    },
+    "fi": {
+      "name": "Jaipur",
+      "region": "Rajasthan"
+    },
+    "ar": {
+      "name": "جايبور",
+      "region": "راجستان"
+    },
+    "id": {
+      "name": "Jaipur",
+      "region": "Rajasthan"
+    },
+    "tr": {
+      "name": "Jaipur",
+      "region": "Racasthan"
+    },
+    "vi": {
+      "name": "Jaipur",
+      "region": "Rajasthan"
+    },
+    "ne": {
+      "name": "जयपुर",
+      "region": "राजस्थान"
+    },
+    "th": {
+      "name": "ชัยปุระ",
+      "region": "รัฐราชสถาน"
+    }
+  },
+  "kind": "city",
+  "center": [
+    26.944,
+    75.835
+  ],
+  "reach": 6000,
+  "population": 3073400,
+  "populationSource": "https://www.openstreetmap.org/node/315734346",
+  "qualifies": "Jaipur has about 3,073,400 people.",
+  "osm": "node/315734346",
+  "wikidata": "Q66485",
+  "style": "jaipur",
+  "maintainers": [
+    "gdilla"
+  ],
+  "photos": null,
+  "most": 44200,
+  "counts": {
+    "mapped": 10029,
+    "drawn": 10029,
+    "recorded": 9437,
+    "floors": 31,
+    "guessed": 561,
+    "sections": 46,
+    "bridges": 204,
+    "trees": 60078,
+    "mappedTrees": 78,
+    "joined": 150721,
+    "blocks": 75124,
+    "canopy": 687186
+  },
+  "relief": 219,
+  "built": "2026-12-28",
+  "added": "2026-12-28",
+  "view": {
+    "at": [
+      26.92378,
+      75.82745
+    ],
+    "facing": 284,
+    "distance": 165,
+    "rise": 0.36
+  },
+  "private": ["n11693101009", "n11693101010", "n11693127863", "n11693127864", "n11693229298", "w1277728632", "w133276631", "w1380737613", "w1380737614", "w1545336803", "w263196022", "w263196051", "w263766738", "w263766745", "w263767614", "w263767625", "w263767643", "w263767644", "w331540541", "w331543457", "w375734752", "w375734757", "w375734788", "w375734964", "w632413858", "w903018784"],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights along the water and under Amber Fort"
+    },
+    {
+      "name": "OpenGeoHub, GEDTM30 v1.2, edited by OpenCities",
+      "license": "CC BY 4.0",
+      "url": "https://zenodo.org/records/18887460",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Overture Maps Foundation, from Microsoft Global ML Building Footprints and Google Open Buildings, with heights from Google Open Buildings 2.5D Temporal (2023)",
+      "license": "ODbL-1.0 (Microsoft); CC BY 4.0, also offered under ODbL-1.0 (Google)",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Houses that OpenStreetMap doesn't have, and heights that nobody recorded"
+    },
+    {
+      "name": "Contains modified Copernicus Sentinel data 2026; ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.org/en/data-access",
+      "used": "Where the ground is green and trees stand, and where there is farmland"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/relation/1460207",
+      "used": "Shape of Hawa Mahal"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/relation/2591473",
+      "used": "Shape of Amber Fort"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/521002319",
+      "used": "Shape of Chandra Mahal"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/229590208",
+      "used": "Shape of Albert Hall Museum"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/134990320",
+      "used": "Shape of Jal Mahal"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/102878289",
+      "used": "Shape of Samrat Yantra"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/relation/2181610",
+      "used": "Shape of Nahargarh Fort"
+    }
+  ],
+  "heights": "Satellite estimates from 2023 for nearly every building, not measured. The Hawa Mahal, the great sundial, Isarlat and the state assembly follow published heights. The other monuments are estimates",
+  "landmarks": [
+    {"id":"r1460207","name":"Hawa Mahal","wikidata":"Q836531","names":{"zh":"风之宫","es":"Hawa Mahal","fr":"Palais des vents","ja":"ハワー・マハル","de":"Hawa Mahal","pt":"Palácio dos Ventos","it":"Hawa Mahal","ko":"하와마할","hi":"हवामहल","pl":"Pałac Wiatrów","ru":"Хава-Махал","he":"ארמון הרוחות","fi":"Hawa Mahal","ar":"قصر الرياح","id":"Hawa Mahal","tr":"Rüzgâr Sarayı","vi":"Hawa Mahal","th":"ฮาวามาฮาล"}},
+    {"id":"r2591473","name":"Amber Fort","wikidata":"Q456817","names":{"zh":"琥珀堡","es":"Fuerte Amber","fr":"Fort d'Amber","ja":"アンベール城","de":"Fort Amber","pt":"Amber Fort","it":"Forte Amber","ko":"암베르","hi":"आमेर दुर्ग","pl":"Amber","ru":"Амбер","he":"מבצר אמבר","ar":"حصن عامر","id":"Benteng Amber","tr":"Amer Kalesi","vi":"Pháo đài Amer","th":"ป้อมอาเมร์"}},
+    {"id":"w521002319","name":"City Palace","wikidata":"Q2723395","names":{"zh":"斋浦尔城市皇宫","es":"Palacio de Jaipur","fr":"City Palace","ja":"シティ・パレス","de":"Stadtpalast Jaipur","it":"Palazzo di Jaipur","hi":"सिटी पैलेस","pl":"Pałac Miejski"}},
+    {"id":"w229590208","name":"Albert Hall Museum","wikidata":"Q4710411","names":{"fr":"Musée Albert Hall","ja":"アルバート・ホール博物館","de":"Albert Hall Museum","hi":"अल्बर्ट हॉल संग्रहालय","th":"พิพิธภัณฑ์แอลเบิร์ท ฮอลล์"}},
+    {"id":"w134990320","name":"Jal Mahal","wikidata":"Q2757538","names":{"zh":"水之宫殿","es":"Jal Mahal","fr":"Jal Mahal","ja":"ジャール・マハル","de":"Jal Mahal","ko":"잘 마할","hi":"जल महल","ru":"Джал-Махал","he":"ג'אל מהאל","id":"Jal Mahal","tr":"Su Sarayı","vi":"Jal Mahal","th":"ชัล มหัล"}}
+  ],
+  "walk": { "at": [26.923852, 75.827269], "facing": 276 }
+}

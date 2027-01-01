@@ -362,6 +362,12 @@ test("a card says up front why a Go can't be sent", () => {
   assert.equal(why({ owners: ["szewong", "AndySzy"] }), null, "assigned to them too, in any case");
   assert.equal(why({ assigned: ["szewong"] }), null, "somebody who was only asked for a review holds nothing");
   assert.equal(why({ owners: ["szewong"] }, null), null, "nobody is signed in, so it is nobody else's");
+  const city = { reach: "places", owners: ["szewong"] }, keeping = (author, more) => barred(boardOf([raw(1, [comment("Keeping this, I am halfway.", { author: { login: author } })])], [queued(1, { ...city, ...more })], TRUSTED, "").items[0], "grimnoth", FULL);
+  assert.deepEqual([why(city), why(city, "grimnoth")], [null, null], "a city or a building that is assigned to somebody else");
+  assert.deepEqual(why({ ...city, author: "Grimnoth" }, "grimnoth"), { why: "role" }, "but never their own");
+  assert.deepEqual(why({ ...city, state: "author", why: [{ k: "changes", who: "szewong" }] }, "grimnoth"), { why: "changes", who: "szewong" }, "nor one with changes requested");
+  assert.deepEqual(keeping("szewong"), { why: "assigned", who: "szewong" }, "nor one that somebody is keeping");
+  assert.deepEqual([keeping("andyszy"), keeping("szewong", { owners: ["andyszy"] })], [null, null], "only for whom it is assigned to");
   assert.deepEqual([why({}, "grimnoth"), why({ reach: "places" }, "grimnoth"), why({ reach: "places", author: "Grimnoth" }, "grimnoth")], [{ why: "role" }, null, { why: "role" }], "people trusted with cities clear only those, and never their own");
   const asked = { state: "author", why: [{ k: "changes", who: "andyszy" }] };
   assert.deepEqual([why(asked), why(asked, "william-wei-zhu")], [null, { why: "changes", who: "andyszy" }], "whoever asked for the changes may say Go");

@@ -112,19 +112,23 @@
     ]
   },
   "most": 44200,
+  "ownHouses": [{ "at": [34.035, -118.315], "reach": 1200 }],
   "counts": {
     "mapped": 207413,
-    "drawn": 44200,
+    "drawn": 50241,
     "recorded": 40443,
     "floors": 603,
     "guessed": 3154,
     "sections": 12903,
     "bridges": 2921,
-    "trees": 63699,
-    "mappedTrees": 3699,
+    "trees": 64085,
+    "mappedTrees": 3682,
     "canopy": 82870,
     "measured": 42728,
-    "notMeasured": 1493
+    "notMeasured": 1493,
+    "joined": 150144,
+    "blocks": 30710,
+    "ownHouses": 6041
   },
   "relief": 313,
   "built": "2026-12-26",

@@ -1,9 +1,10 @@
 "use client";
+import type { Life } from "./scene";
 import { useHere } from "./here";
 import { type RefObject, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { isGear, isRide, type Landmark, type PaintName, PAINTS, type View, type Way, WAYS } from "opencities/engine";
-import { type CityView, type Options, neighborsOf, type Region, regions, type ShopCard, type Shown } from "opencities/engine";
+import { type CityView, type Drop, type Options, neighborsOf, type Region, regions, type ShopCard, type Shown } from "opencities/engine";
 import { fullName, type Listed } from "@/lib/brand";
 import { KINDS } from "@/lib/kind";
 import { type Key, localeOf, unitsOf } from "@/lib/language";
@@ -17,10 +18,16 @@ import { CAMERA, PhotoTools } from "./photo";
 import { BAR, Down, ICON, Named } from "./bar";
 import { Back, useText } from "./text";
 
-const KEY = "opencities-avatar", NAME = "opencities-name-number", NAMELESS = "none", HIDDEN = "opencities-show-names", FOLDER = "/avatars", CAR = "/drive/car.bin", STREET_LIFE = "opencities-street-life", PEDESTRIANS = "/drive/people.bin";
+const KEY = "opencities-avatar", NAME = "opencities-name-number", NAMELESS = "none", HIDDEN = "opencities-show-names", FOLDER = "/avatars", CAR = "/drive/car.bin", PEDESTRIANS = "/drive/people.bin";
 type Outfit = (typeof OUTFITS)[number];
 /** People come in the hoodie, so only the other outfits are named. */
 const nameOf = (person: string, outfit: Outfit) => (outfit === "hoodie" ? person : `${person}+${outfit}`);
+/** The avatar that someone chose on this device, or null before they have. */
+const chosen = (): { person: string; outfit: Outfit } | null => {
+  try { const [p, o] = (localStorage.getItem(KEY) ?? "").split("+"); return PEOPLE.includes(p) ? { person: p, outfit: OUTFITS.find((x) => x === o) ?? "hoodie" } : null; } catch { return null; /* storage is blocked */ }
+};
+/** Who a first-time visitor starts as, in the button and in the choice of an avatar. */
+const FIRST = { person: PEOPLE[0], outfit: "hero" as Outfit };
 const look = (person: string, outfit: Outfit) => `${FOLDER}/looks/${nameOf(person, outfit).replace("+", "-")}.webp`;
 type Walker = Awaited<ReturnType<CityView["explore"]>>;
 const KEYS: Record<string, string> = { KeyW: "up", ArrowUp: "up", KeyS: "down", ArrowDown: "down", KeyA: "left", ArrowLeft: "left", KeyD: "right", ArrowRight: "right", ShiftLeft: "fast", ShiftRight: "fast" };
@@ -84,12 +91,73 @@ export const MapButton = ({ onClick }: { onClick: () => void }) => {
   );
 };
 
-/** The way in, on the map itself, so it shows whatever the panel does. It is as tall as the buttons beside it. A phone gets a shorter name for it. */
-export const WalkButton = ({ id, place, onClick }: { id: string; place: string; onClick: () => void }) => {
+/** How far the figure hangs above a finger, so the spot under it stays in sight. */
+const LIFT = 44;
+/** The way in, on the map itself, so it shows whatever the panel does. It is as tall as the buttons beside it. A phone gets a shorter name for it. The figure in it can be dragged onto the map, to land right there. A click lands where a ring shows while the mouse is on the button. */
+export const WalkButton = ({ id, place, city, ready, onClick, onDrop, onDrag }: { id: string; place: string; city: RefObject<CityView | null>; ready: boolean; onClick: () => void; onDrop: (to: Drop) => void; onDrag: () => void }) => {
   const { t, count } = useText(), people = useHere().places[id] ?? 0, others = people > 0 ? count("walk.with", people) : "";
+  const [who, setWho] = useState<string | null>(null), button = useRef<HTMLButtonElement>(null);
+  // The picture waits for the city, so it never slows one down.
+  useEffect(() => { if (ready) { const a = chosen() ?? FIRST; setWho(look(a.person, a.outfit)); } }, [ready]);
+  /** Where the figure hangs while someone drags it. `lands` is off where nobody can land, and `home` is on while it goes back to the button. */
+  const [held, setHeld] = useState<{ x: number; y: number; lands: boolean; home?: boolean } | null>(null);
+  const press = useRef<{ x: number; y: number; id: number; lift: number; on: boolean } | null>(null), dragged = useRef(false), turn = useRef(0), frame = useRef(0);
+  const ring = (to?: "middle") => { void city.current?.landing(to).catch(() => {}); };
+  /** Shows the spot under the figure, once for each picture at most. */
+  const follow = (x: number, y: number) => {
+    setHeld((h) => ({ x, y, lands: h?.lands ?? true }));
+    cancelAnimationFrame(frame.current);
+    frame.current = requestAnimationFrame(async () => {
+      const now = ++turn.current, spot = await city.current?.landing({ x, y }).catch(() => null);
+      if (now === turn.current && press.current?.on) setHeld((h) => h && { ...h, lands: Boolean(spot) });
+    });
+  };
+  const stop = () => {
+    const was = press.current?.on;
+    press.current = null; turn.current++; cancelAnimationFrame(frame.current);
+    if (!was) return;
+    ring();
+    const r = button.current?.getBoundingClientRect();
+    if (!r || matchMedia("(prefers-reduced-motion: reduce)").matches) return setHeld(null);
+    setHeld({ x: r.left + 26, y: r.bottom - 4, lands: false, home: true });
+    setTimeout(() => setHeld((h) => (h?.home ? null : h)), 260);
+  };
+  const stopNow = useRef(stop);
+  stopNow.current = stop;
+  useEffect(() => {
+    const key = (e: KeyboardEvent) => { if (e.key === "Escape" && press.current?.on) { e.preventDefault(); e.stopPropagation(); stopNow.current(); } };
+    addEventListener("keydown", key, true);
+    return () => { removeEventListener("keydown", key, true); cancelAnimationFrame(frame.current); turn.current++; };
+  }, []);
+  const over = (e: React.PointerEvent) => { const r = button.current!.getBoundingClientRect(); return e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom; };
+  const drop = async (e: React.PointerEvent) => {
+    const p = press.current;
+    if (!p?.on) { press.current = null; return; }
+    if (over(e)) return stop();
+    cancelAnimationFrame(frame.current);
+    const now = ++turn.current, spot = await city.current?.landing({ x: e.clientX, y: e.clientY - p.lift }).catch(() => null);
+    if (now !== turn.current) return;
+    if (!spot) return stop();
+    press.current = null;
+    setHeld(null);
+    onDrop(spot);
+  };
   return (
-    <button onClick={onClick} onMouseDown={(e) => e.preventDefault()} aria-label={`${t("walk.in", { place })}${others && `, ${others}`}`} className={SWITCH}>
-      <Named icon={<svg className={ICON} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d={DRAWN.walk} /></svg>}><span className="truncate lg:hidden">{t("walk.short")}</span><span className="truncate max-lg:hidden">{t("walk")}</span></Named>
+    <button ref={button} onMouseDown={(e) => e.preventDefault()} aria-label={`${t("walk.in", { place })}${others && `, ${others}`}`} className={`${SWITCH} group/roam relative touch-none [-webkit-touch-callout:none] ${ready ? "cursor-grab" : ""}`}
+      // A drag ends with a click too, which isn't one. The keyboard's clicks count 0.
+      onClick={(e) => { if (dragged.current && e.detail) { dragged.current = false; return; } dragged.current = false; ring(); onClick(); }}
+      onPointerDown={(e) => { dragged.current = false; if (!ready || e.button || press.current) return; press.current = { x: e.clientX, y: e.clientY, id: e.pointerId, lift: e.pointerType === "mouse" ? 0 : LIFT, on: false }; e.currentTarget.setPointerCapture(e.pointerId); }}
+      onPointerMove={(e) => {
+        const p = press.current;
+        if (!p || p.id !== e.pointerId) return;
+        if (!p.on) { if (Math.hypot(e.clientX - p.x, e.clientY - p.y) < 8) return; p.on = dragged.current = true; onDrag(); }
+        follow(e.clientX, e.clientY - p.lift);
+      }}
+      onPointerUp={(e) => { if (press.current?.id === e.pointerId) void drop(e); }} onPointerCancel={stop}
+      onPointerEnter={(e) => { if (ready && e.pointerType === "mouse" && !e.buttons) ring("middle"); }} onPointerLeave={() => { if (!press.current) ring(); }}
+      onFocus={(e) => { if (ready && e.currentTarget.matches(":focus-visible")) ring("middle"); }} onBlur={() => { if (!press.current?.on) ring(); }}>
+      {held && who && createPortal(<img src={who} alt="" width={480} height={800} draggable={false} className={`pointer-events-none fixed z-60 h-24 w-auto max-w-none origin-bottom -translate-x-1/2 -translate-y-[97%] drop-shadow-lg ${held.home ? "scale-50 transition-all duration-250" : ""} ${held.lands || held.home ? "" : "opacity-50 grayscale"}`} style={{ left: held.x, top: held.y }} />, document.body)}
+      <Named icon={who ? <span className={ICON}><img src={who} alt="" width={480} height={800} draggable={false} className={`absolute -bottom-0.5 -ms-1 h-12 w-auto max-w-none transition-transform group-hover/roam:scale-110 motion-reduce:transition-none sm:-ms-1 ${held ? "opacity-20" : ""}`} /></span> : <svg className={ICON} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d={DRAWN.walk} /></svg>}><span className="truncate lg:hidden">{t("walk.short")}</span><span className="truncate max-lg:hidden">{t("walk")}</span></Named>
       {others && <span className="truncate text-[13px] font-medium text-black/65 max-xl:hidden">{others}</span>}
     </button>
   );
@@ -101,10 +169,10 @@ export type Ridden = { way: Way; coat: PaintName };
 export type Voyage = { ready: () => boolean; go: (id: string) => Promise<boolean>; /** To a spot on another map. */ to: (at: [lat: number, lon: number]) => Promise<boolean>; stay: () => void };
 
 /** Choosing a person and an outfit, then walking around the city as them. */
-export function Walk({ onPhoto, places, found, area: areaId, box, layer, listen, dress, onCross, city, ready, step, reading, guided, stop, headset, vrSlot, barSlot, onAir, onWorn, onJump, onClose, onStep, onSwap, arrive, again, intoVr, mingles, ridden, voyage, paused, full: filled, onFull, snowy }: { /** The weather is set to snow. */ snowy: boolean; /** The camera circles them to take a picture, so the page puts everything else away. */ onPhoto: (on: boolean) => void; /** A shop someone searched for, whose page opens when they get there. */ found: ShopCard | null; /** What they rode in the last city. */ ridden: RefObject<Ridden | null>; /** How the page takes them to another city. */ voyage: RefObject<Voyage | null>; /** The list of cities or the globe covers the city. */ paused: boolean; /** Whether the city fills the screen, and how to end that. */ full: boolean; onFull: () => void; /** They pressed the headset button on the map: no avatar to choose, and VR as soon as the city is ready. */ intoVr: boolean; /** They were roaming already, and go on in another city as they are. */ again: boolean; /** Whether they are in Public, for the next city. */ mingles: RefObject<boolean | null>; /** Someone opened an invitation, and starts where it leads, right away. */ arrive?: Invited | null; /** Which of the first hints is showing, so the usual one stays away. */ guided?: Step | null; /** Someone jumped. */ onJump?: () => void; /** Whether a headset can show the city, and the keys of the pretend one. */ headset: { ready: boolean; keys: string | null }; /** Where the view and VR buttons go among the small buttons. */ vrSlot: HTMLElement | null; /** The end of the row over the map. */ barSlot: HTMLElement | null; /** Whether someone wears a headset. */ onWorn: (on: boolean) => void; /** The tour starts here, right away, with the avatar someone had last. */ stop?: Landmark | null; /** Goes back to choose another avatar. */ onSwap: () => void; /** Whether someone is in the air: hovering, flying or high up. */ onAir: (up: boolean) => void; places: Listed[]; /** The map someone is in now. */ area: string; /** What the maps are stacked in, and the one on the screen. */ box: RefObject<HTMLDivElement | null>; layer: RefObject<{ node: HTMLElement; remove: () => void } | null>; listen: (node: HTMLElement) => Partial<Options>; dress: (view: CityView) => void; onCross: (to: Region, shown: Shown) => void; city: RefObject<CityView | null>; ready: boolean; step: "pick" | "walk"; /** A building is chosen, so Escape closes it first. */ reading: boolean; onClose: () => void; onStep: (to: "walk" | null) => void }) {
+export function Walk({ onPhoto, places, found, area: areaId, box, layer, listen, dress, onCross, city, ready, step, reading, guided, stop, headset, vrSlot, barSlot, life, onArriving, onAir, onWorn, onJump, onClose, onStep, onSwap, arrive, drop, again, intoVr, mingles, ridden, voyage, paused, full: filled, onFull, snowy }: { /** What fills the streets, and how the simulated people are doing. */ life: Pick<Life, "people" | "animals">; onArriving: (state: Life["arriving"]) => void; /** The weather is set to snow. */ snowy: boolean; /** The camera circles them to take a picture, so the page puts everything else away. */ onPhoto: (on: boolean) => void; /** A shop someone searched for, whose page opens when they get there. */ found: ShopCard | null; /** What they rode in the last city. */ ridden: RefObject<Ridden | null>; /** How the page takes them to another city. */ voyage: RefObject<Voyage | null>; /** The list of cities or the globe covers the city. */ paused: boolean; /** Whether the city fills the screen, and how to end that. */ full: boolean; onFull: () => void; /** They pressed the headset button on the map: no avatar to choose, and VR as soon as the city is ready. */ intoVr: boolean; /** They were roaming already, and go on in another city as they are. */ again: boolean; /** Whether they are in Public, for the next city. */ mingles: RefObject<boolean | null>; /** Someone opened an invitation, and starts where it leads, right away. */ arrive?: Invited | null; /** The spot on the map where the figure was dropped. */ drop?: Drop | null; /** Which of the first hints is showing, so the usual one stays away. */ guided?: Step | null; /** Someone jumped. */ onJump?: () => void; /** Whether a headset can show the city, and the keys of the pretend one. */ headset: { ready: boolean; keys: string | null }; /** Where the view and VR buttons go among the small buttons. */ vrSlot: HTMLElement | null; /** The end of the row over the map. */ barSlot: HTMLElement | null; /** Whether someone wears a headset. */ onWorn: (on: boolean) => void; /** The tour starts here, right away, with the avatar someone had last. */ stop?: Landmark | null; /** Goes back to choose another avatar. */ onSwap: () => void; /** Whether someone is in the air: hovering, flying or high up. */ onAir: (up: boolean) => void; places: Listed[]; /** The map someone is in now. */ area: string; /** What the maps are stacked in, and the one on the screen. */ box: RefObject<HTMLDivElement | null>; layer: RefObject<{ node: HTMLElement; remove: () => void } | null>; listen: (node: HTMLElement) => Partial<Options>; dress: (view: CityView) => void; onCross: (to: Region, shown: Shown) => void; city: RefObject<CityView | null>; ready: boolean; step: "pick" | "walk"; /** A building is chosen, so Escape closes it first. */ reading: boolean; onClose: () => void; onStep: (to: "walk" | null) => void }) {
   /** The city they are in. Between two cities there is none. */
   const at = places.find((p) => p.id === areaId);
-  const { t, count } = useText(), [person, setPerson] = useState("a"), [outfit, setOutfit] = useState<Outfit>("hoodie"), [state, setState] = useState<"idle" | "loading" | "failed">("idle"), [help, setHelp] = useState(true), [known, setKnown] = useState(false);
+  const { t, count } = useText(), [person, setPerson] = useState(FIRST.person), [outfit, setOutfit] = useState<Outfit>(FIRST.outfit), /** Someone who chose an avatar before goes straight in as that one. */ [returning] = useState(() => chosen() !== null), [state, setState] = useState<"idle" | "loading" | "failed">("idle"), [help, setHelp] = useState(true), [known, setKnown] = useState(false);
   const [way, setWay] = useState<Way>("walk"), [coat, setCoat] = useState<PaintName>("red"), latest = useRef(0), wish = useRef({ way, coat });
   wish.current = { way, coat };
   const [driving, setDriving] = useState(false), [hovering, setHovering] = useState(false), [high, setHigh] = useState(false), [diving, setDiving] = useState(false), [car, setCar] = useState<"idle" | "loading" | "failed">("idle");
@@ -147,16 +215,19 @@ export function Walk({ onPhoto, places, found, area: areaId, box, layer, listen,
   const [named, setNamed] = useState(true), naming = useRef(true);
   naming.current = named;
   const showNames = (on: boolean) => { setNamed(on); me.current?.names(on); try { if (on) localStorage.removeItem(HIDDEN); else localStorage.setItem(HIDDEN, "off"); } catch { /* storage is blocked */ } };
-  /** Simulated people on the streets. Nobody gets them, or loads them, without turning them on. */
-  const [bustling, setBustling] = useState(false), [arriving, setArriving] = useState<"idle" | "loading" | "failed">("idle"), bustle = useRef(false);
+  /** Simulated people on the streets. Nobody gets them, or loads them, without turning them on. The switches for them and for the animals are in the panel for the view. */
+  const bustle = useRef(life.people), wild = useRef(life.animals), arriving = useRef(onArriving);
+  arriving.current = onArriving;
   const populate = async (walker: Walker) => {
     if (!walker) return;
-    setArriving(bustle.current ? "loading" : "idle");
+    arriving.current(bustle.current ? "loading" : "idle");
     let now: "idle" | "failed" = "idle";
     try { await walker.people(bustle.current ? PEDESTRIANS : null); } catch (error) { console.error(error); now = "failed"; }
-    if (me.current === walker) setArriving(now);
+    if (me.current === walker) arriving.current(now);
   };
-  const showLife = (on: boolean) => { bustle.current = on; setBustling(on); void populate(me.current); try { if (on) localStorage.setItem(STREET_LIFE, "on"); else localStorage.removeItem(STREET_LIFE); } catch { /* storage is blocked */ } };
+  useEffect(() => { bustle.current = life.people; void populate(me.current); }, [life.people]);
+  useEffect(() => () => arriving.current("idle"), []);
+  useEffect(() => { wild.current = life.animals; me.current?.animals(life.animals); }, [life.animals]);
   /** Other people here: the connection, whether someone wants it, how many are here, and the list of emoji. */
   const live = useRef<Live | null>(null), [social, setSocial] = useState(true), [here, setHere] = useState<number | null>(null), [full, setFull] = useState(false), [emoji, setEmoji] = useState(false), [crowd, setCrowd] = useState(false), standing = useRef(areaId);
   if (step === "walk") { mingles.current = social; ridden.current = { way, coat }; }
@@ -164,7 +235,7 @@ export function Walk({ onPhoto, places, found, area: areaId, box, layer, listen,
   const [dressing, setDressing] = useState<{ person: string; outfit: Outfit; title: number | null } | null>(null), pausedNow = useRef(paused);
   pausedNow.current = paused || dressing !== null;
   const undress = () => { if (dressing) { setPerson(dressing.person); setOutfit(dressing.outfit); setTitle(dressing.title); } setDressing(null); };
-  const keepAvatar = () => { try { localStorage.setItem(KEY, nameOf(person, outfit)); localStorage.setItem(NAME, title === null ? NAMELESS : String(title)); } catch { /* storage is blocked */ } };
+  const keepAvatar = (picked = true) => { try { if (picked) localStorage.setItem(KEY, nameOf(person, outfit)); localStorage.setItem(NAME, title === null ? NAMELESS : String(title)); } catch { /* storage is blocked */ } };
   /** Rides with other people: what is going on, and who is close enough to ask. */
   const [ride, setRide] = useState<Rides>({ aboard: null, riders: 0, asked: null, waiting: null }), [close, setClose] = useState<Close | null>(null), follow = useRef<(map: string) => void>(() => {});
   /** Public is the room that everybody shares. Private is a room of one's own, for whoever has its link. */
@@ -251,13 +322,13 @@ export function Walk({ onPhoto, places, found, area: areaId, box, layer, listen,
   /** Jumps, and says so only if it worked: nobody can while the map flies them somewhere. */
   const jump = () => { if (me.current?.jump()) jumped.current?.(); };
   useEffect(() => {
-    try { const [p, o] = (localStorage.getItem(KEY) ?? "").split("+"); if (PEOPLE.includes(p)) setPerson(p); setOutfit(OUTFITS.find((x) => x === o) ?? "hoodie"); } catch { /* storage is blocked */ }
+    const mine = chosen() ?? FIRST;
+    setPerson(mine.person); setOutfit(mine.outfit);
     // A name from the list to begin with, unless they chose one, or chose none.
     let given: number | null = Math.floor(Math.random() * names.length);
     try { const n = localStorage.getItem(NAME); if (n === NAMELESS) given = null; else if (n !== null && names[Number(n)]) given = Number(n); /* Names were typed at first. */ localStorage.removeItem("opencities-name"); } catch { /* storage is blocked */ }
     setTitle(given);
     try { setNamed(localStorage.getItem(HIDDEN) !== "off"); } catch { /* storage is blocked */ }
-    try { bustle.current = localStorage.getItem(STREET_LIFE) === "on"; setBustling(bustle.current); } catch { /* storage is blocked */ }
     // An invitation says which room, for this visit only.
     setSocial(again && mingles.current !== null ? mingles.current : arrive ? !arrive.room : wantsLive());
     setKnown(true);
@@ -274,11 +345,12 @@ export function Walk({ onPhoto, places, found, area: areaId, box, layer, listen,
     listing.current?.abort();
     listing.current = request;
     setState("loading");
-    keepAvatar();
+    // Whoever skipped the choice, as with an invitation, hasn't made one yet, so the button still offers it.
+    keepAvatar(!quick || returning);
     // Reading it now, because walking starts on foot.
     const rode = again && !wearing ? ridden.current : null;
     try {
-      const walker = await city.current?.explore(FOLDER, a, arrive?.at, 0, arrive ? undefined : stop ?? undefined, arrive ?? undefined);
+      const walker = await city.current?.explore(FOLDER, a, arrive?.at, 0, arrive ? undefined : stop ?? undefined, arrive ?? undefined, arrive || stop ? undefined : drop ?? undefined);
       if (request.signal.aborted) return;
       if (!walker) return setState("failed");
       me.current = walker;
@@ -290,6 +362,7 @@ export function Walk({ onPhoto, places, found, area: areaId, box, layer, listen,
       watch(walker);
       walker.name(called.current); walker.names(naming.current);
       if (bustle.current) void populate(walker);
+      walker.animals(wild.current);
       standing.current = areaId;
       void meet();
       findRegions(request.signal, (areas) => {
@@ -300,7 +373,7 @@ export function Walk({ onPhoto, places, found, area: areaId, box, layer, listen,
         next.current = regions({
           areas, first: { id: areaId, node: here.node, view, walker, remove: here.remove }, holder: box.current!, base: "/places", folder: FOLDER, avatar: a, car: CAR,
           options: (_, node) => listen(node), prepare: dress,
-          onCross: (to, shown) => { left.current(shown.view); const before = me.current; me.current = shown.walker; if (before !== shown.walker) void before?.people(null); if (bustle.current) void populate(shown.walker); watch(shown.walker); setShop(null); onCross(to, shown);
+          onCross: (to, shown) => { left.current(shown.view); const before = me.current; me.current = shown.walker; if (before !== shown.walker) void before?.people(null); if (bustle.current) void populate(shown.walker); shown.walker.animals(wild.current); watch(shown.walker); setShop(null); onCross(to, shown);
             shown.walker.setView(viewNow.current);
             shown.walker.name(called.current); shown.walker.names(naming.current);
             standing.current = to.id;
@@ -317,7 +390,7 @@ export function Walk({ onPhoto, places, found, area: areaId, box, layer, listen,
     } catch { if (!request.signal.aborted) setState("failed"); }
   };
 
-  const quick = Boolean(stop || arrive || again || intoVr) && state !== "failed", startNow = useRef(start);
+  const quick = Boolean(stop || arrive || again || intoVr || returning) && state !== "failed", startNow = useRef(start);
   startNow.current = start;
   useEffect(() => { if (quick && ready && known && step === "pick" && state === "idle") void startNow.current(intoVr); }, [quick, ready, known, step, state]);
 
@@ -640,8 +713,6 @@ export function Walk({ onPhoto, places, found, area: areaId, box, layer, listen,
           {(Object.keys(PAINTS) as PaintName[]).map((c) => <button key={c} onMouseDown={(e) => e.preventDefault()} onClick={() => void use("coupe", c)} aria-pressed={c === coat} aria-label={t(`walk.paint.${c}`)} title={t(`walk.paint.${c}`)} className={`h-11 flex-1 rounded-lg border border-black/25 ${c === coat ? "outline-3 outline-offset-2 outline-black" : "hover:outline-2 hover:outline-offset-2 hover:outline-black/40"}`} style={{ background: PAINTS[c] }} />)}
         </div>}
         <button onClick={() => { setTray(false); setDressing({ person, outfit, title }); }} className="mt-3 min-h-11 w-full rounded-lg bg-black/6 font-semibold hover:bg-black/12">{t("walk.pick")}</button>
-        <Switch on={bustling} onChange={showLife} name={t("walk.life")} />
-        <p role={arriving === "failed" ? "alert" : undefined} className="mt-1.5 text-[13px] leading-snug">{t(arriving === "failed" ? "walk.failed" : arriving === "loading" ? "walk.loading" : "walk.life.note")}</p>
       </section>}
       {lapsed && <p role="status" className="pointer-events-none absolute inset-x-6 top-1/3 z-30 mx-auto w-fit glass rounded-lg px-4 py-2 text-center text-[15px]">{t("invite.ended")}</p>}
       {going && <p role="status" className="pointer-events-none absolute inset-x-6 top-1/3 z-30 mx-auto w-fit glass rounded-lg px-4 py-2 text-[15px]">{t("walk.loading")}</p>}
@@ -688,7 +759,7 @@ export function Shop({ shop, over = false, onClose }: { shop: ShopCard; /** Over
   const state = now && open(now, shop.day);
   const link = "font-medium text-link underline", place = shop.address ?? shop.at.join(",");
   return (
-    <section aria-label={shop.name} className={`absolute top-3 right-18.5 z-30 max-h-[calc(100%-8rem)] w-80 max-w-[calc(100%-5rem)] max-lg:top-17 ${over ? "max-sm:max-h-[40%]" : "max-sm:max-h-[calc(100%-20rem)]"} overflow-y-auto glass rounded-lg p-4 text-[15px]`}>
+    <section aria-label={shop.name} className={`absolute top-17 right-18.5 z-30 max-h-[calc(100%-11.5rem)] w-80 max-w-[calc(100%-5rem)] ${over ? "max-sm:max-h-[40%]" : "max-sm:max-h-[calc(100%-20rem)]"} overflow-y-auto glass rounded-lg p-4 text-[15px]`}>
       <div className="flex items-start justify-between gap-2"><h2 className="text-xl leading-tight font-semibold wrap-anywhere">{shop.name}</h2>
         <button onClick={onClose} aria-label={t("walk.close")} className="-mt-2.5 -me-2.5 grid size-11 shrink-0 place-items-center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden><path d="M6 6l12 12M18 6 6 18" /></svg></button></div>
       <p>{t(KINDS.includes(shop.kind) ? (`shop.kind.${shop.kind}` as Key) : "shop.kind.other")}</p>

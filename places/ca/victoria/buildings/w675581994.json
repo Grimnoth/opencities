@@ -1,0 +1,76 @@
+{
+  "id": "w675581994",
+  "name": "Parking deck",
+  "by": "gdilla",
+  "shapeSources": [
+    "https://lidar.gov.bc.ca/",
+    "https://www.openstreetmap.org/way/675581994"
+  ],
+  "notes": "The top of this parking deck slopes between about 14.3 and 16.6 m above the sea in the province's laser scan of November 2023, close to the streets around it. It is drawn level at the higher end, and its height is given from the average ground around it. Colors are estimated.",
+  "sections": [
+    {
+      "outline": [
+        [
+          48.416792,
+          -123.376064
+        ],
+        [
+          48.416694,
+          -123.375861
+        ],
+        [
+          48.416918,
+          -123.37561
+        ],
+        [
+          48.41664,
+          -123.375042
+        ],
+        [
+          48.416545,
+          -123.375143
+        ],
+        [
+          48.416518,
+          -123.375082
+        ],
+        [
+          48.416464,
+          -123.37513
+        ],
+        [
+          48.416131,
+          -123.374405
+        ],
+        [
+          48.415943,
+          -123.374602
+        ],
+        [
+          48.41588,
+          -123.374473
+        ],
+        [
+          48.416208,
+          -123.374135
+        ],
+        [
+          48.416298,
+          -123.374324
+        ],
+        [
+          48.416433,
+          -123.374175
+        ],
+        [
+          48.417148,
+          -123.375664
+        ]
+      ],
+      "top": 2.2,
+      "windows": "none",
+      "wall": "#b9b7b0",
+      "roofColor": "#a3a29c"
+    }
+  ]
+}

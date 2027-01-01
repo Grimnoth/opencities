@@ -28,6 +28,19 @@ export function cornersOf(layout: Record<string, number>, back = 4) {
   return {
     /** How many corners the triangles have so far. */
     used: () => used,
+    /** Check only positions, discarding a bad shape without losing its neighbors in the batch. */
+    checkpoint() {
+      const first = corners, start = used;
+      return function keepIfFinite() {
+        for (let i = first * wide; i < corners * wide; i += wide) {
+          if (Number.isFinite(list[i]) && Number.isFinite(list[i + 1]) && Number.isFinite(list[i + 2])) continue;
+          corners = first;
+          used = start;
+          return false;
+        }
+        return true;
+      };
+    },
     start() {
       room();
       to = corners * wide;

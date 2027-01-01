@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { betweenStreets, grain, mergeHouses, outlineOf } from "../src/builder/blocks.mjs";
+import { betweenStreets, grain, lighter, mergeHouses, outlineOf, squared } from "../src/builder/blocks.mjs";
 import { area, inside } from "../src/builder/geo.mjs";
 import { ashore, buildScene } from "../src/builder/scene.mjs";
 import { PerspectiveCamera, Vector3, Vector4 } from "three";
@@ -157,4 +157,15 @@ test("a small block keeps four corners where a place asks for it, and is as befo
   assert.ok(outlineOf(rings).every((r) => r.length < 4), "the plain rule cuts it to a triangle or nothing");
   assert.ok(outlineOf(thin, undefined, true)[0].length >= 4);
   assert.deepEqual(outlineOf(big, undefined, true), outlineOf(big));
+});
+
+test("an outline that nearly fills a rectangle becomes one of the same size, and a ragged one doesn't", () => {
+  const nearly = [[0, 0], [40, 0], [40, 20], [30, 20], [30, 18], [0, 18]], ragged = [[0, 0], [40, 0], [40, 4], [4, 4], [4, 40], [0, 40]];
+  const box = squared(nearly, 0.8);
+  assert.equal(box.length, 4);
+  assert.ok(Math.abs(area(box) - area(nearly)) < 1e-6);
+  assert.equal(squared(ragged, 0.6), undefined);
+  assert.ok(Math.abs(area(squared([...nearly].reverse(), 0.8)) + area(nearly)) < 1e-6, "it keeps the direction of its walls");
+  const [b] = lighter([{ ring: nearly, height: 5 }], { stray: 2, least: 10, box: 0.8 });
+  assert.ok(b.ring.length === 4 && b.ring.flat().every((v) => v % 2 === 0));
 });

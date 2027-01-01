@@ -1,0 +1,75 @@
+{
+ "id": "w58693409",
+ "name": "Apartments beside Howard Smith Wharves",
+ "by": "jernejk",
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/58693409",
+  "https://commons.wikimedia.org/wiki/File:Howard_Smith_Wharves_seen_from_the_river,_November_2019,_01.jpg"
+ ],
+ "notes": "The plan follows OpenStreetMap. The heights, roofs and colors are estimated from a photo from the river.",
+ "sections": [
+  {
+   "outline": [
+    [-27.4619581, 153.0347747],
+    [-27.4618129, 153.0348272],
+    [-27.4617734, 153.034776],
+    [-27.4618134, 153.0346952],
+    [-27.4617956, 153.0346335],
+    [-27.4621773, 153.0342394],
+    [-27.4622038, 153.0342645],
+    [-27.4622134, 153.0343248],
+    [-27.4622227, 153.0343908],
+    [-27.4622221, 153.0345028],
+    [-27.4621394, 153.0345838]
+   ],
+   "top": 11,
+   "wall": "#e9e7e1",
+   "roofColor": "#d3d4d1",
+   "windows": "bands"
+  },
+  {
+   "outline": [
+    [-27.4622524, 153.034465],
+    [-27.4618457, 153.0348635],
+    [-27.4617266, 153.0347091],
+    [-27.4621334, 153.0343106]
+   ],
+   "base": 11,
+   "top": 13.4,
+   "wall": "#e9e7e1",
+   "roofColor": "#d3d4d1",
+   "windows": "none",
+   "roof": "gable",
+   "roofHeight": 1.9
+  },
+  {
+   "outline": [
+    [-27.462056, 153.0349016],
+    [-27.4619414, 153.0350138],
+    [-27.4618053, 153.0348373],
+    [-27.4619198, 153.0347251]
+   ],
+   "top": 15,
+   "wall": "#e9e7e1",
+   "roofColor": "#d3d4d1",
+   "windows": "bands",
+   "roof": "gable",
+   "roofHeight": 1.5
+  },
+  {
+   "outline": [
+    [-27.4620603, 153.0349041],
+    [-27.461943, 153.035019],
+    [-27.4619395, 153.0350144],
+    [-27.4620567, 153.0348995]
+   ],
+   "top": 15.4,
+   "wall": "#e9e7e1",
+   "roofColor": "#d3d4d1",
+   "windows": "none",
+   "roof": "gable",
+   "roofHeight": 1.6,
+   "ridge": "short"
+  }
+ ]
+}

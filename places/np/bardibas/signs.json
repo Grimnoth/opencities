@@ -1,0 +1,16 @@
+{"source":"OpenStreetMap contributors","license":"ODbL","read":"2027-01-01","style":"generic",
+"names":[
+["BP Highway"],
+["महेन्द्र राज्मार्ग्","Mahendra Highway"],
+["Bardibas Jaleshwar Highway"]
+],
+"nodes":[
+660942439,
+2572748005,
+6507182523
+],
+"corners":[
+[26.990074,85.893734,0,56.4,1,112.8],
+[26.990617,85.892327,2,75.4,1,111],
+[26.990741,85.891998,2,7.5,1,113.6]
+]}

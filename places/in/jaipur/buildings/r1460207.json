@@ -1,0 +1,13 @@
+{
+  "id": "r1460207",
+  "name": "Hawa Mahal",
+  "by": "gdilla",
+  "facts": {
+    "height": {
+      "value": 15,
+      "source": "https://en.wikipedia.org/wiki/Hawa_Mahal",
+      "checked": "2026-12-28"
+    }
+  },
+  "notes": "OpenStreetMap draws the Hawa Mahal and the houses beside it as one block, and calls it Saraogi Mansion. These facts are only about the Hawa Mahal. The 15 m are given from its high base, so they leave out the ground storey, and it stands about 20 m above the street. Its street front is a model of its own."
+}

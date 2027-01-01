@@ -1,0 +1,21 @@
+{
+  "w1066289839": {
+    "name": "Manikhel Ward office"
+  },
+  "w342723784": {
+    "name": "Mahankal Gaunpalika Office",
+    "use": "government"
+  },
+  "w342134866": {
+    "name": "Manikhel Hospital",
+    "use": "hospital"
+  },
+  "n14385726074": {
+    "name": "Kaleshwor Mahadev Temple",
+    "use": "place_of_worship"
+  },
+  "w511441498": {
+    "name": "Shree Bhairab Secondary School",
+    "use": "school"
+  }
+}

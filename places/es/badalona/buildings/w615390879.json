@@ -1,0 +1,306 @@
+{
+ "id": "w615390879",
+ "name": "Museu de Badalona",
+ "by": "xaviviro",
+ "facts": {
+  "height": {
+   "value": 32.3,
+   "source": "https://www.icgc.cat/ca/Geoinformacio-i-mapes/Dades-i-productes/Elevacions/Elevacions-territorial/LiDAR-Territorial",
+   "checked": "2026-12-28"
+  }
+ },
+ "shapeSources": [
+  "https://www.icgc.cat/ca/Geoinformacio-i-mapes/Dades-i-productes/Elevacions/Elevacions-territorial/LiDAR-Territorial",
+  "https://commons.wikimedia.org/wiki/File:Badalona_-_Edifici_del_Museu_de_Badalona_(Dalt_de_la_Vila).jpg",
+  "https://www.openstreetmap.org/way/615390879"
+ ],
+ "notes": "The round front, the canopy and the blocks on the roof are measured in the laser scan, and the height is that of the tallest block. Plain shapes, because the front is a recent design. Colors, windows and the two glass floors are estimated from openly licensed photos.",
+ "sections": [
+  {
+   "outline": [
+    [
+     41.452269,
+     2.2476994
+    ],
+    [
+     41.452257,
+     2.2477163
+    ],
+    [
+     41.4522306,
+     2.2477433
+    ],
+    [
+     41.4522043,
+     2.2477638
+    ],
+    [
+     41.4521703,
+     2.24777
+    ],
+    [
+     41.4521382,
+     2.2477738
+    ],
+    [
+     41.4520972,
+     2.2477551
+    ],
+    [
+     41.4520536,
+     2.2477157
+    ],
+    [
+     41.4520296,
+     2.2476853
+    ],
+    [
+     41.4521604,
+     2.2475197
+    ],
+    [
+     41.4522817,
+     2.2476851
+    ]
+   ],
+   "top": 4,
+   "wall": "#5f7078",
+   "roofColor": "#b9b2a5",
+   "windows": "glass"
+  },
+  {
+   "outline": [
+    [
+     41.4522724,
+     2.247705
+    ],
+    [
+     41.45226,
+     2.2477224
+    ],
+    [
+     41.4522328,
+     2.2477502
+    ],
+    [
+     41.4522057,
+     2.2477713
+    ],
+    [
+     41.4521706,
+     2.2477777
+    ],
+    [
+     41.4521375,
+     2.2477817
+    ],
+    [
+     41.4520953,
+     2.2477624
+    ],
+    [
+     41.4520503,
+     2.2477218
+    ],
+    [
+     41.4520255,
+     2.2476904
+    ],
+    [
+     41.4521604,
+     2.2475197
+    ],
+    [
+     41.4522854,
+     2.2476902
+    ]
+   ],
+   "top": 23,
+   "wall": "#d9d4c8",
+   "roofColor": "#b9b2a5",
+   "windows": "separate",
+   "base": 4
+  },
+  {
+   "outline": [
+    [
+     41.4522679,
+     2.2476976
+    ],
+    [
+     41.452256,
+     2.2477142
+    ],
+    [
+     41.4522299,
+     2.247741
+    ],
+    [
+     41.4522038,
+     2.2477613
+    ],
+    [
+     41.4521702,
+     2.2477674
+    ],
+    [
+     41.4521384,
+     2.2477712
+    ],
+    [
+     41.4520979,
+     2.2477527
+    ],
+    [
+     41.4520547,
+     2.2477137
+    ],
+    [
+     41.4520309,
+     2.2476836
+    ],
+    [
+     41.4521604,
+     2.2475197
+    ],
+    [
+     41.4522804,
+     2.2476834
+    ]
+   ],
+   "top": 26.4,
+   "wall": "#5f7078",
+   "roofColor": "#b9b2a5",
+   "windows": "glass",
+   "base": 23
+  },
+  {
+   "outline": [
+    [
+     41.4522724,
+     2.247705
+    ],
+    [
+     41.45226,
+     2.2477224
+    ],
+    [
+     41.4522328,
+     2.2477502
+    ],
+    [
+     41.4522057,
+     2.2477713
+    ],
+    [
+     41.4521706,
+     2.2477777
+    ],
+    [
+     41.4521375,
+     2.2477817
+    ],
+    [
+     41.4520953,
+     2.2477624
+    ],
+    [
+     41.4520503,
+     2.2477218
+    ],
+    [
+     41.4520255,
+     2.2476904
+    ],
+    [
+     41.4521604,
+     2.2475197
+    ],
+    [
+     41.4522854,
+     2.2476902
+    ]
+   ],
+   "top": 27.4,
+   "wall": "#d9d4c8",
+   "roofColor": "#b9b2a5",
+   "windows": "none",
+   "base": 26.4
+  },
+  {
+   "outline": [
+    [
+     41.4522237,
+     2.2477584
+    ],
+    [
+     41.4520852,
+     2.2477552
+    ],
+    [
+     41.4520709,
+     2.2477734
+    ],
+    [
+     41.4521556,
+     2.2478925
+    ]
+   ],
+   "top": 5.2,
+   "wall": "#8b8579",
+   "roofColor": "#8b8579",
+   "windows": "none",
+   "base": 4
+  },
+  {
+   "outline": [
+    [
+     41.4521151,
+     2.2475918
+    ],
+    [
+     41.4521362,
+     2.2476214
+    ],
+    [
+     41.4521844,
+     2.2475603
+    ],
+    [
+     41.4521634,
+     2.2475308
+    ]
+   ],
+   "top": 29.7,
+   "wall": "#d9d4c8",
+   "roofColor": "#b9b2a5",
+   "windows": "none",
+   "base": 27.4
+  },
+  {
+   "outline": [
+    [
+     41.4521362,
+     2.2476214
+    ],
+    [
+     41.4521646,
+     2.2476614
+    ],
+    [
+     41.4522128,
+     2.2476003
+    ],
+    [
+     41.4521844,
+     2.2475603
+    ]
+   ],
+   "top": 32.3,
+   "wall": "#d9d4c8",
+   "roofColor": "#b9b2a5",
+   "windows": "none",
+   "base": 27.4
+  }
+ ]
+}

@@ -1,0 +1,244 @@
+{
+  "id": "in/mysuru",
+  "name": "Mysuru",
+  "region": "Karnataka",
+  "country": "India",
+  "names": {
+    "zh": {
+      "name": "迈索尔",
+      "region": "卡纳塔克邦"
+    },
+    "es": {
+      "name": "Mysuru",
+      "region": "Karnataka"
+    },
+    "fr": {
+      "name": "Mysore",
+      "region": "Karnataka"
+    },
+    "ja": {
+      "name": "マイソール",
+      "region": "カルナータカ州"
+    },
+    "de": {
+      "name": "Mysuru",
+      "region": "Karnataka"
+    },
+    "pt": {
+      "name": "Mysuru",
+      "region": "Karnataka"
+    },
+    "it": {
+      "name": "Mysuru",
+      "region": "Karnataka"
+    },
+    "ko": {
+      "name": "마이소르",
+      "region": "카르나타카"
+    },
+    "hi": {
+      "name": "मैसुरु",
+      "region": "कर्नाटक"
+    },
+    "pl": {
+      "name": "Mysuru",
+      "region": "Karnataka"
+    },
+    "ru": {
+      "name": "Майсур",
+      "region": "Карнатака"
+    },
+    "he": {
+      "name": "מיסור",
+      "region": "קרנטקה"
+    },
+    "fi": {
+      "name": "Mysuru",
+      "region": "Karnataka"
+    },
+    "ar": {
+      "name": "ميسور",
+      "region": "كارناتاكا"
+    },
+    "id": {
+      "name": "Mysuru",
+      "region": "Karnataka"
+    },
+    "tr": {
+      "name": "Mysuru",
+      "region": "Karnataka"
+    },
+    "vi": {
+      "name": "Mysuru",
+      "region": "Karnataka"
+    },
+    "ne": {
+      "name": "मैसुरु",
+      "region": "Karnataka"
+    },
+    "th": {
+      "name": "Mysuru",
+      "region": "Karnataka"
+    }
+  },
+  "kind": "city",
+  "center": [
+    12.30526,
+    76.65607
+  ],
+  "reach": 3000,
+  "population": 887446,
+  "populationSource": "https://www.openstreetmap.org/node/2068274800",
+  "qualifies": "Mysuru has about 887,446 people.",
+  "osm": "node/2068274800",
+  "wikidata": "Q10086",
+  "style": "city",
+  "maintainers": [
+    "vaibhavchiware26-pixel"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 4518,
+    "drawn": 4518,
+    "recorded": 6,
+    "floors": 23,
+    "guessed": 4489,
+    "sections": 184,
+    "bridges": 6,
+    "trees": 18086,
+    "mappedTrees": 155
+  },
+  "relief": 200,
+  "built": "2026-12-31",
+  "added": "2026-12-31",
+  "view": {
+    "at": [
+      12.30518,
+      76.65573
+    ],
+    "facing": 307,
+    "distance": 810,
+    "rise": 0.71,
+    "lookUp": 7
+  },
+  "private": [
+    "w1375728779",
+    "w1419410594"
+  ],
+  "landmarks": [
+    {
+      "id": "r5367659",
+      "name": "Mysuru Palace",
+      "names": {
+        "zh": "邁索爾宮",
+        "es": "Palacio Real de Mysore",
+        "fr": "Palais de Mysore",
+        "ja": "マイソール宮殿",
+        "de": "Amba Vilas",
+        "pt": "Palácio de Mysore",
+        "hi": "अम्बा विलास महल",
+        "ru": "Майсурский дворец",
+        "ar": "ميسور بالاس"
+      }
+    },
+    {
+      "id": "w28275837",
+      "name": "St. Philomena's Cathedral",
+      "names": {
+        "zh": "迈索尔圣女斐肋米纳主教座堂",
+        "es": "Catedral de Santa Filomena",
+        "fr": "Cathédrale Sainte-Philomène de Mysore",
+        "de": "St. Philomena’s Cathedral",
+        "it": "Cattedrale di Santa Filomena",
+        "hi": "St. Philomena's Church, Mysore",
+        "pl": "Kościół św. Filomeny w Mysore",
+        "id": "Katedral Mysore"
+      }
+    },
+    {
+      "id": "w316324348",
+      "name": "Jaganmohan Palace",
+      "wikidata": "Q6122134",
+      "names": {
+        "hi": "जगन्मोहन महल",
+        "he": "ארמון ג'אגאמוהאן"
+      }
+    },
+    {
+      "id": "w753432524",
+      "name": "Regional Museum of Natural History",
+      "wikidata": "Q7309109",
+      "names": {}
+    },
+    {
+      "id": "w316355220",
+      "name": "Oriental Research Institute",
+      "names": {
+        "de": "Oriental Research Institute",
+        "hi": "प्राच्य अनुसन्धान संस्थान मैसूर"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Dr. MCR HRD Institute of Telangana",
+      "license": "Published height measurement",
+      "url": "https://www.mcrhrdi.gov.in/2024/aso2024/Bharath%20Darshan%20Reports/A05.pdf#page=22",
+      "used": "Height of Mysuru Palace's central tower"
+    },
+    {
+      "name": "vaibhavchiware26-pixel",
+      "license": "MIT",
+      "url": "https://commons.wikimedia.org/wiki/File:Entrance_gate,_the_Mysuru_Palace.jpg",
+      "used": "Shape of Jayamarthanda Gate"
+    },
+    {
+      "name": "vaibhavchiware26-pixel",
+      "license": "MIT",
+      "url": "https://commons.wikimedia.org/wiki/File:Mysuru_Palace_-_North_Gates_-_2.jpg",
+      "used": "Shape of Jayarama and Balarama Gates"
+    },
+    {
+      "name": "vaibhavchiware26-pixel",
+      "license": "MIT",
+      "url": "https://commons.wikimedia.org/wiki/File:Entry_Gate_of_Mysore_Palace.jpg",
+      "used": "Shape of Varaha Gate"
+    },
+    {
+      "name": "vaibhavchiware26-pixel",
+      "license": "MIT",
+      "url": "https://starofmysore.com/palace-board-takes-up-repair-works-of-brahmapuri-gate/",
+      "used": "Shape of Brahmapuri Gate"
+    },
+    {
+      "name": "vaibhavchiware26-pixel",
+      "license": "MIT",
+      "url": "https://visitmysuru.in/grandeur-of-palace-gateways/",
+      "used": "Shape of Amba Vilas Gate"
+    },
+    {
+      "name": "vaibhavchiware26-pixel",
+      "license": "MIT",
+      "url": "https://starofmysore.com/eyesore-near-palace/",
+      "used": "Shape of Karikallu Thotti Gate"
+    },
+    {
+      "name": "vaibhavchiware26-pixel",
+      "license": "MIT",
+      "url": "https://commons.wikimedia.org/wiki/File:Prasanna_Krsihnaswami_Temple_in_the_Mysore_Palace_grounds.JPG",
+      "used": "Shape of Prasanna Krishnaswamy Temple"
+    }
+  ]
+}

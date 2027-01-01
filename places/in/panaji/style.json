@@ -1,0 +1,11 @@
+{
+  "about": "White, ochre and pale pastel plaster under red clay tiles in the old town and villages, cream and gray flats with flat roofs in the newer parts, on red laterite ground among coconut palms and deep green hills. Estimated, not measured.",
+  "walls": ["#f0ebdf", "#e4d3ae", "#e8dfcc", "#dcc7a0", "#d7cdc0", "#c8d0cc", "#e2cdbb"],
+  "roofs": ["#aaa49a", "#918c84", "#bdb6aa"],
+  "ground": "#a08c72",
+  "road": "#646468",
+  "green": "#567c40",
+  "tiles": ["#a8553c", "#96493a", "#b4664b", "#8a5040", "#a39d93", "#8c867e"],
+  "wild": "#54753d",
+  "glass": 0.22
+}
