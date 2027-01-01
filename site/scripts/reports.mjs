@@ -5,6 +5,7 @@ import { pathToFileURL } from "node:url";
 import { SITE } from "../src/lib/brand.ts";
 import { firestore } from "../src/lib/firestore.ts";
 import { pathOf } from "../src/lib/language.ts";
+import { spotIn } from "../src/lib/report.ts";
 import { newest } from "../src/lib/reports.ts";
 
 /** One line for each building: how many reports, what they say, when the last one came, and its page. Under it is what people wrote. `reports` come newest first. */
@@ -17,7 +18,7 @@ export function linesOf(reports, site = SITE) {
     if (r.note) one.notes.push(r.note);
     all.set(key, one);
   }
-  return [...all.values()].sort((a, b) => b.n - a.n || b.at - a.at).map(({ r, at, n, tags, notes }) => [`${n}  ${[...tags].sort((a, b) => b[1] - a[1]).map(([t, k]) => (k > 1 ? `${t} x${k}` : t)).join(", ")}  ${new Date(at).toISOString().slice(0, 10)}  ${site}${pathOf(r.place)}?building=${r.on}`, ...notes.map((x) => `     "${x}"`)].join("\n"));
+  return [...all.values()].sort((a, b) => b.n - a.n || b.at - a.at).map(({ r, at, n, tags, notes }) => [`${n}  ${[...tags].sort((a, b) => b[1] - a[1]).map(([t, k]) => (k > 1 ? `${t} x${k}` : t)).join(", ")}  ${new Date(at).toISOString().slice(0, 10)}  ${spotIn(r.on) ? `${spotIn(r.on).kind}  ${site}${pathOf(r.place)}?at=${spotIn(r.on).at.join(",")},0,0` : `${site}${pathOf(r.place)}?building=${r.on}`}`, ...notes.map((x) => `     "${x}"`)].join("\n"));
 }
 
 async function main(asked) {
