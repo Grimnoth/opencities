@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="color-scheme" content="dark" />
+  <title>After the rain · Chicago · OpenCities</title>
+  <link rel="icon" href="data:," />
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #101317;
+      color: #f8f6ee;
+      font: 15px/1.45 system-ui;
+    }
+    main {
+      max-width: 1540px;
+      padding: 16px 3vw;
+      margin: auto;
+    }
+    header,
+    nav,
+    fieldset,
+    label {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    header {
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    h1 {
+      font-size: clamp(22px, 2.4vw, 32px);
+      letter-spacing: -0.045em;
+      line-height: 1.16;
+      margin: 3px 0;
+    }
+    small {
+      color: #f4c579;
+      letter-spacing: 0.14em;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    button,
+    select {
+      color: inherit;
+      border-radius: 8px;
+      border: 1px solid #424850;
+      font: inherit;
+      padding: 8px 13px;
+      background: #1b222a;
+      cursor: pointer;
+    }
+    button:hover,
+    select:hover {
+      border-color: #f4c579;
+    }
+    button:disabled {
+      opacity: 0.48;
+      cursor: default;
+    }
+    button[aria-pressed="true"] {
+      background: #ffcf88;
+      border-color: transparent;
+      color: #241804;
+    }
+    #stage {
+      position: relative;
+      width: 100%;
+      height: clamp(330px, calc(100dvh - 270px), 70vw);
+      overflow: hidden;
+      border-radius: 12px;
+      background: #1b222a;
+    }
+    #plate,
+    #scene {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    #plate {
+      background: white;
+    }
+    #plate > * {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: fill;
+    }
+    #scene {
+      touch-action: none;
+      cursor: grab;
+    }
+    #scene:active {
+      cursor: grabbing;
+    }
+    #hud {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      background: #101317d9;
+      padding: 6px 12px;
+      border-radius: 6px;
+      color: #fff;
+      font:
+        13px/1.5 ui-monospace,
+        monospace;
+      pointer-events: none;
+    }
+    fieldset {
+      border: 0;
+      padding: 0;
+      margin: 12px 0;
+      gap: 10px 20px;
+      justify-content: space-between;
+    }
+    input {
+      accent-color: #ffcf88;
+    }
+    input[type="range"] {
+      width: 110px;
+    }
+    p {
+      margin: 6px 0;
+      color: #bac3cc;
+    }
+    #status {
+      color: #ffcf88;
+      white-space: pre-wrap;
+    }
+    footer {
+      font-size: 12px;
+      margin: 12px 0;
+      color: #a2acb9;
+    }
+    a {
+      color: #ced6e2;
+    }
+    @media (max-width: 700px) {
+      main {
+        padding: 10px;
+      }
+      button,
+      select {
+        padding: 7px 9px;
+        font-size: 13px;
+      }
+      body {
+        font-size: 13px;
+      }
+      fieldset {
+        gap: 10px;
+      }
+      nav {
+        gap: 6px;
+      }
+    }
+  </style>
+  <main>
+    <header>
+      <div>
+        <small>OPENCITIES / CHICAGO</small>
+        <h1>After the rain</h1>
+      </div>
+      <nav>
+        <button id="base" disabled>No glints</button><button id="cap" disabled aria-pressed="true">Capped SDR</button
+        ><button id="hdr" disabled>Try HDR</button><button id="check" disabled aria-pressed="false">Display check</button>
+      </nav>
+    </header>
+    <div id="stage">
+      <div id="plate"></div>
+      <canvas id="scene" aria-label="Chicago traffic. Drag to orbit the car, scroll to zoom."></canvas>
+      <div id="hud">Loading Chicago…</div>
+    </div>
+    <fieldset id="controls" disabled>
+      <nav>
+        <button id="pause">Pause</button><button id="next">Next car</button><button id="front">Front view</button
+        ><button id="camera">On foot</button><button id="reset">Reset view</button>
+      </nav>
+      <nav>
+        <select id="weather" aria-label="Weather">
+          <option value="wet">After rain</option>
+          <option value="dry">Dry streets</option>
+          <option value="night">Rain at night</option>
+        </select>
+        <label>Sun <input type="range" id="sun" min="-70" max="70" value="0" step=".5" aria-label="Sun angle" /></label>
+      </nav>
+      <nav>
+        <label><input type="checkbox" id="cars" checked />Cars</label><label><input type="checkbox" id="roads" checked />Puddles</label
+        ><label><input type="checkbox" id="glass" checked />Glass</label>
+      </nav>
+    </fieldset>
+    <p id="status" role="status">Preparing the streets and traffic…</p>
+    <p id="guide">
+      W / S accelerate and brake on a fixed route · A / D or drag to orbit · Scroll to zoom · Space pauses · C switches cars
+    </p>
+    <footer>
+      Map: <a href="https://opencities.dev">OpenCities</a> · ©
+      <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> ·
+      <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a> · USGS 3DEP · USDA NAIP · Chicago Open World (Connor Evans) ·
+      <a href="./DATA-LICENSE.md">Notices</a> · <a href="./LICENSE">Code</a> · <a href="./three-license">Three.js</a>
+    </footer>
+  </main>
+  <script type="module">
+    const fail = (e) => {
+      document.getElementById("status").textContent = e.message;
+      document.getElementById("hud").textContent = "Preview stopped";
+      console.error(e);
+    };
+    window.addEventListener("error", (e) => fail(e.error || e));
+    window.addEventListener("unhandledrejection", (e) => fail(e.reason));
+    import("./ride.mjs").catch(fail);
+  </script>
+</html>
