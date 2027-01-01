@@ -1,0 +1,230 @@
+{
+  "id": "us/bethesda",
+  "name": "Bethesda",
+  "region": "Maryland",
+  "country": "United States",
+  "names": {
+    "zh": {
+      "name": "Bethesda",
+      "region": "马里兰州"
+    },
+    "es": {
+      "name": "Bethesda",
+      "region": "Maryland"
+    },
+    "fr": {
+      "name": "Bethesda",
+      "region": "Maryland"
+    },
+    "ja": {
+      "name": "Bethesda",
+      "region": "メリーランド州"
+    },
+    "de": {
+      "name": "Bethesda",
+      "region": "Maryland"
+    },
+    "pt": {
+      "name": "Bethesda",
+      "region": "Maryland"
+    },
+    "it": {
+      "name": "Bethesda",
+      "region": "Maryland"
+    },
+    "ko": {
+      "name": "Bethesda",
+      "region": "메릴랜드"
+    },
+    "hi": {
+      "name": "Bethesda",
+      "region": "मैरीलैंड"
+    },
+    "pl": {
+      "name": "Bethesda",
+      "region": "Maryland"
+    },
+    "ru": {
+      "name": "Бетесда",
+      "region": "Мэриленд"
+    },
+    "he": {
+      "name": "Bethesda",
+      "region": "מרילנד"
+    },
+    "fi": {
+      "name": "Bethesda",
+      "region": "Maryland"
+    },
+    "ar": {
+      "name": "Bethesda",
+      "region": "ماريلاند"
+    },
+    "id": {
+      "name": "Bethesda",
+      "region": "Maryland"
+    },
+    "tr": {
+      "name": "Bethesda",
+      "region": "Maryland"
+    },
+    "vi": {
+      "name": "Bethesda",
+      "region": "Maryland"
+    },
+    "ne": {
+      "name": "Bethesda",
+      "region": "मेरिल्याण्ड"
+    },
+    "th": {
+      "name": "Bethesda",
+      "region": "รัฐแมริแลนด์"
+    }
+  },
+  "kind": "city",
+  "center": [
+    38.968,
+    -77.095
+  ],
+  "reach": 6000,
+  "population": 68056,
+  "populationSource": "https://www.openstreetmap.org/node/158248181",
+  "qualifies": "Bethesda has about 68,056 people.",
+  "osm": "node/158248181",
+  "wikidata": "Q584451",
+  "within": null,
+  "alone": {
+    "source": "https://en.wikipedia.org/wiki/Bethesda,_Maryland",
+    "checked": "2027-01-01"
+  },
+  "style": "bethesda",
+  "maintainers": [
+    "william-wei-zhu"
+  ],
+  "photos": [
+    1200,
+    2760,
+    6300
+  ],
+  "most": 44200,
+  "counts": {
+    "mapped": 96005,
+    "drawn": 44200,
+    "recorded": 183,
+    "floors": 1384,
+    "guessed": 42633,
+    "sections": 4329,
+    "bridges": 359,
+    "trees": 86265,
+    "mappedTrees": 2976,
+    "joined": 51805,
+    "blocks": 32809,
+    "canopy": 326098,
+    "measured": 74580,
+    "notMeasured": 2343
+  },
+  "relief": 100,
+  "built": "2027-01-01",
+  "added": "2027-01-01",
+  "view": {
+    "at": [
+      38.9835,
+      -77.0945
+    ],
+    "facing": 345,
+    "distance": 1500,
+    "rise": 0.3
+  },
+  "landmarks": [
+    {"id":"w1011330679","name":"Walter Reed National Military Medical Center"},
+    {"id":"r20689875","name":"NIH Clinical Center","names":{"zh":"国家卫生研究院临床中心","es":"National Institutes of Health Clinical Center","fr":"National Institutes of Health Clinical Center","ja":"アメリカ国立衛生研究所臨床センター","de":"National Institutes of Health Clinical Center","it":"National Institutes of Health Clinical Center"}},
+    {"id":"w87324809","name":"Washington D.C. Temple","names":{"zh":"華盛頓特區聖殿","es":"Templo de Washington D. C.","fr":"Temple mormon de Washington","de":"Washington-D.C.-Tempel","pt":"Templo de Washington D.C.","ru":"Вашингтонский храм","fi":"Washington D.C. Temple"}},
+    {"id":"r2682714","name":"Washington National Cathedral","names":{"zh":"华盛顿国家座堂","es":"Catedral Nacional de Washington","fr":"Cathédrale nationale de Washington","ja":"ワシントン大聖堂","de":"Washington National Cathedral","pt":"Catedral Nacional de Washington","it":"Cattedrale dei Santi Pietro e Paolo","ko":"워싱턴 국립 대성당","pl":"Katedra Narodowa w Waszyngtonie","ru":"Вашингтонский кафедральный собор","he":"הקתדרלה הלאומית של וושינגטון","fi":"Washington National Cathedral","ar":"كاتدرائية واشنطن الوطنية","id":"Katedral Nasional Washington","tr":"Washington Ulusal Katedrali","vi":"Nhà thờ chính tòa Quốc gia Washington"}},
+    {"id":"w150868822","name":"Glen Echo Park Carousel","names":{}}
+  ],
+  "private": [
+    "w785652580",
+    "w751951620",
+    "w751733586",
+    "w91738077",
+    "w558319781",
+    "w55327373",
+    "w751951934",
+    "w66981819",
+    "w73905047",
+    "w68034219",
+    "w55327341",
+    "w319445801",
+    "w73905324",
+    "w70143144",
+    "w318760219",
+    "r1342264",
+    "w751954768",
+    "w73905240",
+    "w91804522",
+    "w70070642",
+    "w70183594",
+    "w70181738",
+    "w80794172",
+    "w66869745",
+    "w91603969",
+    "w66790380",
+    "w756296668"
+  ],
+  "ownHouses": [
+    {
+      "at": [
+        38.985,
+        -77.1
+      ],
+      "reach": 2000
+    },
+    {
+      "at": [
+        38.968,
+        -77.078
+      ],
+      "reach": 1500
+    }
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "USDA NAIP through USGS",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+      "used": "Aerial photos, and where trees stand in parks"
+    },
+    {
+      "name": "World Bank Climate Change Knowledge Portal, ERA5 0.25 degree (contains modified Copernicus Climate Change Service information)",
+      "license": "CC BY 4.0",
+      "url": "https://datacatalog.worldbank.org/search/dataset/0065626/climate-change-knowledge-portal-observed-climate-data-era5-0-25-degree",
+      "used": "Average rain and warmth, for how wild grass looks"
+    },
+    {
+      "name": "Maryland-National Capital Park and Planning Commission, by NOAA",
+      "license": "No restrictions",
+      "url": "https://www.fisheries.noaa.gov/inport/item/64278",
+      "used": "Building heights, ground heights and trees from the 2018 laser scan"
+    },
+    {
+      "name": "US Geological Survey 3DEP",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "used": "Building heights, ground heights and trees from the 2022 and 2014 laser scans, for Virginia and Washington, DC"
+    }
+  ],
+  "measured": "2027-01-01",
+  "heights": "Measured by the 2022 and 2018 and 2014 laser scans where possible, otherwise from OpenStreetMap or estimated"
+}
