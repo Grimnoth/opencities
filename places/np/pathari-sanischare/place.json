@@ -63,24 +63,58 @@
   },
   "landmarks": [
     {
-      "id": "w521651585",
-      "name": "Madan Bhandari Museum"
-    },
-    {
       "id": "w527352764",
       "name": "Pathari Shanishchare Municipal Office"
     },
     {
-      "id": "w521651587",
-      "name": "School Of Engineering - Madan Bhandari Memorial Academy N..."
+      "id": "n2824226530",
+      "name": "Narbadeshwar Temple",
+      "shape": [
+        {
+          "ends": [
+            [
+              26.66011,
+              87.56338
+            ],
+            [
+              26.66023,
+              87.56338
+            ]
+          ],
+          "width": 14,
+          "low": 34,
+          "high": 44
+        }
+      ]
     },
     {
-      "id": "w1181285476",
-      "name": "Shivam Stationery & Computer Repairing"
+      "id": "n9802044230",
+      "name": "Bhulke Mandir",
+      "shape": [
+        {
+          "ends": [
+            [
+              26.66525,
+              87.56219
+            ],
+            [
+              26.66537,
+              87.56219
+            ]
+          ],
+          "width": 14,
+          "low": 38,
+          "high": 48
+        }
+      ]
     },
     {
-      "id": "w556310357",
-      "name": "Watertoren"
+      "id": "w456714043",
+      "name": "Kanchan Calachitra Mandir"
+    },
+    {
+      "id": "w698072443",
+      "name": "Pathari Multiple College"
     }
   ]
 }
