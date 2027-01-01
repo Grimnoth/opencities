@@ -43,7 +43,7 @@ export function cuttings(ground: Ground, solid: (p: Point) => Corners) {
   /** The spots where the ground is open, as triangles just over it that face up. From below nothing of the ground is drawn, so there is no need to open it. */
   const lids: number[] = [], beds = new Map<number, Bed[]>(), walls: (() => void)[] = [];
   /** The highest bed of another track over a spot, or -Infinity where the ground is. */
-  const bedAt = (x: number, z: number, own: Point[]) => {
+  const bedAt = (x: number, z: number, own?: Point[]) => {
     let top = -Infinity;
     for (const { of, box, sides, y } of beds.get(cell(x, z)) ?? []) {
       if (y <= top || x < box[0] || x > box[1] || z < box[2] || z > box[3] || of === own) continue;
@@ -86,6 +86,21 @@ export function cuttings(ground: Ground, solid: (p: Point) => Corners) {
   let platformAt: Ground | undefined;
   return {
     lids, platform,
+    /** Close the exposed earth behind a lowered platform, never its boarding edge. */
+    platformWall(a: Point, b: Point, out: [number, number, number], covered: (x: number, y: number, z: number) => boolean) {
+      const steps = Math.ceil(Math.hypot(b.x - a.x, b.z - a.z) / 2);
+      const point = (t: number) => ({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t, z: a.z + (b.z - a.z) * t });
+      let p = a, start = ground(a.x, a.z);
+      for (let i = 1; i <= steps; i++) {
+        const q = point(i / steps), end = ground(q.x, q.z), mid = point((i - 0.5) / steps);
+        if ((start > p.y || end > q.y) && !covered(mid.x, mid.y, mid.z) &&
+          bedAt(mid.x, mid.z) === -Infinity && bedAt(mid.x + out[0] * THICK, mid.z + out[2] * THICK) === -Infinity) {
+          const top = [Math.max(p.y, start), Math.max(q.y, end)];
+          solid(p).quad(p, q, { ...q, y: top[1] }, { ...p, y: top[0] }, [-out[0], 0, -out[2]], [0, 0, 0, 0], [p.y, q.y, top[1], top[0]], WALL);
+        }
+        p = q; start = end;
+      }
+    },
     /** Builds the walls beside open tracks. It comes last, when the beds of all tracks are known, because no wall stands where another track lies. */
     async finish(rest: () => Promise<void>, stands?: Ground) { platformAt = stands; for (const [i, wall] of walls.entries()) { if (i % 400 === 399) await rest(); wall(); } walls.length = 0; beds.clear(); },
     add({ line, edges, sides, mouths, dark, gravel }: Piece) {

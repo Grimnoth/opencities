@@ -90,7 +90,7 @@ export function worldOf(solids: Solid[], earth: Ground, decks: Deck[], roof: Roo
   /** What someone at this height walks on beside or in a railway's cutting: its floor, or the top of the roof over it. Anywhere else it is the ground. */
   const below = (x: number, y: number, z: number) => {
     const cut = railway()?.cut(x, z), up = walking(x, z);
-    return !cut ? up : cut.roofed && y > cut.y + 3 ? Math.max(up, cut.roof) : cut.y;
+    return !cut ? up : cut.roofed && y > cut.y + Math.min(3, cut.deep / 2) ? Math.max(up, cut.roof) : cut.y;
   };
   /** Someone on the street stops at the wall around a cutting, and slides along it. */
   const stop = (p: { x: number; y: number; z: number }, radius: number) => {

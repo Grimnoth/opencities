@@ -73,6 +73,16 @@ test("a wide sunken platform opens the ground and supports walking to its outer 
   }
 });
 
+test("a lowered platform closes the exposed earth at the back but not the boarding edge", () => {
+  const walls = [], dig = cuttings(flat, () => ({ quad: (...points) => walls.push(points) }));
+  const edge = { wide: 2.3, up: 0, shared: false };
+  const line = [0, 10].map((x) => ({ x, y: -6, z: 0 }));
+  dig.add({ line, edges: line.map(() => [edge, edge]), sides: [[0, 1], [0, 1]], dark: [], gravel: 0 });
+  for (const z of [2, 8]) dig.platformWall({ x: 0, y: -5, z }, { x: 10, y: -5, z }, [0, 0, z === 2 ? -1 : 1], () => false);
+  assert.ok(walls.length);
+  assert.ok(walls.every(([a, b, c, d]) => a.z === 8 && a.y === -5 && b.y === -5 && c.y === 0 && d.y === 0));
+});
+
 test("a wide underground platform supports walkers without opening the street", () => {
   const data = rails([9, 0, 0, -80, 400, 0, 0]);
   data.platforms = [packed([[0, 2], [0, 25], [40, 25], [40, 2]].map(([x, y]) => ({ x, y, up: -7.2 })))];
@@ -86,6 +96,22 @@ test("a wide underground platform supports walkers without opening the street", 
     assert.equal(world.floor(20, 0, z), 0);
     assert.ok(Math.abs(world.floor(20, -7.2, z) + 7.2) < 1e-6);
   }
+});
+
+test("a street above a shallow covered platform holds a walker on the surface", () => {
+  const data = rails([9, 0, 0, -28, 400, 0, 0]);
+  data.platforms = [packed([[0, 2], [0, 8], [40, 8], [40, 2]].map(([x, y]) => ({ x, y, up: -2 })))];
+  const f = footingOf(data, flat), world = worldOf([], flat, [], undefined, [], [], undefined, () => f);
+  assert.equal(world.floor(20, 0, -7), 0);
+  assert.equal(world.floor(20, -2, -7), -2);
+});
+
+test("a tunnel at one end does not cover the far end of a long platform", () => {
+  const data = rails([9, 0, 0, -80, 200, 0, 0]);
+  data.platforms = [packed([[0, 2], [0, 8], [100, 8], [100, 2]].map(([x, y]) => ({ x, y, up: -7.2 })))];
+  const f = footingOf(data, flat);
+  assert.equal(f.cut(10, -7).roofed, true);
+  assert.equal(f.cut(100, -7).roofed, false);
 });
 
 test("a street across the middle of a platform stays closed only over the tunnel", () => {

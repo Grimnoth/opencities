@@ -7,6 +7,8 @@ import { platformsOn } from "./viaducts.ts";
 const CELL = 48;
 /** How far beside a track its bank can reach, in meters, and how much of a meter it falls for each meter. */
 const REACH = 23, FALL = 0.64;
+/** A roof can span a wide boarding area, but not the rest of a station beyond the tunnel. */
+const ROOF_REACH = 32;
 /** From the ground onto a platform. That is more than a step, but stairs and slopes are too small to be on the map. */
 const UP = 1.5;
 /** Onto the end of a bank, which is a step for someone who runs up beside it. */
@@ -37,7 +39,7 @@ function topOf({ ring, faces, box }: Platform, x: number, z: number) {
 /** What the railways of a place put under someone's feet: banks, bridges and platforms, just as they are drawn. A square of the map is sorted when someone first comes near it, so a big city costs nothing until then. */
 export function footingOf({ tracks, platforms, viaducts = [] }: Pick<Rails, "tracks" | "platforms" | "viaducts">, land?: Ground) {
   // Each piece of track is eight numbers: both ends, what kind it is, and whether its line begins (1) or ends (2) here.
-  const pieces: number[] = [], stands = [...platforms.map(platformOf), ...viaducts.flatMap((v) => platformsOn(v, lineOf(v.line))).map(topped)], squares = new Map<string, { rails: number[]; stands: Platform[] }>();
+  const pieces: number[] = [], stands = [...platforms.map(platformOf), ...viaducts.flatMap((v) => platformsOn(v, lineOf(v.line))).map(topped)], squares = new Map<number, { rails: number[]; roofs: number[]; stands: Platform[] }>();
   // Rails in a street are part of the street.
   for (const t of tracks) { if (t[0] === 7) continue; const line = lineOf(t, 1); for (let i = 0; i + 1 < line.length; i++) pieces.push(line[i].x, line[i].y, line[i].z, line[i + 1].x, line[i + 1].y, line[i + 1].z, t[0], (i ? 0 : 1) + (i + 2 < line.length ? 0 : 2)); }
   /** Whether any track of this place lies below its ground, so that the others needn't look. */
@@ -53,25 +55,34 @@ export function footingOf({ tracks, platforms, viaducts = [] }: Pick<Rails, "tra
   };
   /** The pieces of track by wide squares, so a small one doesn't have to go through those of the whole city. */
   const WIDE = 256, wide = new Map<number, number[]>(), wideAt = (i: number, j: number) => (i + 32768) * 65536 + j + 32768;
-  for (let k = 0, off = CELL / 2 + REACH; k < all.length; k += 8) {
+  for (let k = 0, off = CELL / 2 + ROOF_REACH; k < all.length; k += 8) {
     const [x, z] = [k, k + 2].map((q) => [Math.floor((Math.min(all[q], all[q + 3]) - off) / WIDE), Math.floor((Math.max(all[q], all[q + 3]) + off) / WIDE)]);
     for (let i = x[0]; i <= x[1]; i++) for (let j = z[0]; j <= z[1]; j++) { const key = wideAt(i, j), list = wide.get(key); if (list) list.push(k); else wide.set(key, [k]); }
   }
   const near = (x: number, z: number) => {
-    const i = Math.floor(x / CELL), j = Math.floor(z / CELL), key = `${i},${j}`, known = squares.get(key);
+    const i = Math.floor(x / CELL), j = Math.floor(z / CELL), key = wideAt(i, j), known = squares.get(key);
     if (known) return known;
-    const mx = (i + 0.5) * CELL, mz = (j + 0.5) * CELL, off = CELL / 2 + REACH, made = { rails: [] as number[], stands: stands.filter(({ box }) => box[0] <= mx + off && box[2] >= mx - off && box[1] <= mz + off && box[3] >= mz - off) };
+    const mx = (i + 0.5) * CELL, mz = (j + 0.5) * CELL, off = CELL / 2 + ROOF_REACH, made = { rails: [] as number[], roofs: [] as number[], stands: stands.filter(({ box }) => box[0] <= mx + off && box[2] >= mx - off && box[1] <= mz + off && box[3] >= mz - off) };
     for (const k of wide.get(wideAt(Math.floor(mx / WIDE), Math.floor(mz / WIDE))) ?? []) {
       if (Math.min(all[k], all[k + 3]) > mx + off || Math.max(all[k], all[k + 3]) < mx - off || Math.min(all[k + 2], all[k + 5]) > mz + off || Math.max(all[k + 2], all[k + 5]) < mz - off) continue;
-      if (from(k, mx, mz).far < CELL * 0.71 + REACH) made.rails.push(k);
+      const far = from(k, mx, mz).far;
+      if (far < CELL * 0.71 + REACH) made.rails.push(k);
+      if (all[k + 6] >= ROOFED && far < CELL * 0.71 + ROOF_REACH) made.roofs.push(k);
     }
     squares.set(key, made);
     return made;
   };
+  const outside = (k: number, x: number, z: number, far: number) =>
+    Math.min(all[k], all[k + 3]) > x + far || Math.max(all[k], all[k + 3]) < x - far ||
+    Math.min(all[k + 2], all[k + 5]) > z + far || Math.max(all[k + 2], all[k + 5]) < z - far;
   /** What kind of track is nearest to a spot at about this height, or null without one within 12 m. */
   const beside = (x: number, y: number, z: number, candidates = near(x, z).rails, far = 12) => {
     let kind: number | null = null;
-    for (const k of candidates) { const at = from(k, x, z); if (at.far < far && Math.abs(at.y - y) < 4) { far = at.far; kind = all[k + 6]; } }
+    for (const k of candidates) {
+      if (outside(k, x, z, far)) continue;
+      const at = from(k, x, z);
+      if (at.far < far && Math.abs(at.y - y) < 4) { far = at.far; kind = all[k + 6]; }
+    }
     return kind;
   };
   /** How high the bank of a track is. It ends where its line does, so none reaches out under a bridge. */
@@ -129,12 +140,14 @@ export function footingOf({ tracks, platforms, viaducts = [] }: Pick<Rails, "tra
         rails = [...pieces];
         boarding.set(s, rails);
       }
-      if ((beside(x, y, z, rails, Infinity) ?? 0) >= ROOFED) return true;
+      if ((beside(x, y, z, rails, ROOF_REACH) ?? 0) >= ROOFED) return true;
     }
     return false;
   };
   const covered = (x: number, y: number, z: number) => {
-    return underRoof(x, y, z) || trackCut(x, z)?.roofed === true;
+    const { roofs } = near(x, z);
+    if (!roofs.some((k) => !outside(k, x, z, ROOF_REACH))) return false;
+    return underRoof(x, y, z) || roofs.some((k) => !outside(k, x, z, BASIN / 2 + 0.3)) && trackCut(x, z)?.roofed === true;
   };
   const cut = (x: number, z: number) => {
     const track = trackCut(x, z);

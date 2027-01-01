@@ -499,15 +499,20 @@ export async function buildRails(data: Rails, ground: Ground, skin: Skin, rest: 
   await rest();
   const viaducts = data.viaducts?.length ? drawViaducts(data.viaducts.map((v) => ({ ...v, path: lineOf(v.line) })), ground, squareAt) : null;
   await rest();
+  since = performance.now();
   const footing = footingOf(data, ground);
   for (let index = 0; index < data.platforms.length; index++) {
-    if ((index + 1) % 60 === 0) await rest();
+    if (performance.now() - since > 12) { await rest(); since = performance.now(); }
     const { ring, faces } = footing.platform(index), { bed } = squareAt(ring[0]), k = THREE.ShapeUtils.area(ring.map((p) => new THREE.Vector2(p.x, p.z))) < 0 ? -1 : 1, down = (p: Point, by: number): Point => ({ ...p, y: p.y - by });
-    if (footing.below(index)) for (const [a, b, c] of faces) dug.platform(ring[a], ring[b], ring[c], footing.covered);
+    if (footing.below(index)) for (const [a, b, c] of faces) {
+      dug.platform(ring[a], ring[b], ring[c], footing.covered);
+      if (performance.now() - since > 12) { await rest(); since = performance.now(); }
+    }
     for (const t of faces) for (const i of t) bed.add(ring[i], [0, 1, 0], 0, 0, EDGE);
     let hollow = false;
     ring.forEach((a, i) => {
       const b = ring[(i + 1) % ring.length], long = Math.hypot(b.x - a.x, b.z - a.z) || 1, out: [number, number, number] = [((b.z - a.z) / long) * k, 0, (-(b.x - a.x) / long) * k], n = Math.ceil(long / 8);
+      if (footing.below(index)) dug.platformWall(a, b, out, footing.covered);
       // The sides go down to the ground or the bank. Beside a bridge they are as thick as the bridge, and stand on posts of their own.
       const at = Array.from({ length: n + 1 }, (_, j): Point => ({ x: a.x + ((b.x - a.x) * j) / n, y: a.y + ((b.y - a.y) * j) / n, z: a.z + ((b.z - a.z) * j) / n })), deep = at.map((p) => Math.max(THICK, p.y - Math.max(ground(p.x, p.z), footing.bank(p.x, p.z)) + 0.3));
       const sides = at.slice(1).map((q, j) => { const p = at[j]; return footing.beside((p.x + q.x) / 2, (p.y + q.y) / 2, (p.z + q.z) / 2) ?? 0; });
