@@ -6,6 +6,7 @@ import { test } from "node:test";
 import { gunzipSync } from "node:zlib";
 import sharp from "sharp";
 import { checkNear } from "../src/check.mjs";
+import { lightShape, packNear, SURFACES } from "../src/builder/detail.mjs";
 import { readGlb, surfaceOf } from "../src/builder/glb.mjs";
 import { addLandmark } from "../src/builder/landmark.mjs";
 import { readNear } from "../src/engine/near.ts";
@@ -56,6 +57,18 @@ test("a model never hides behind a building someone already shaped", async () =>
   await assert.rejects(addLandmark(folder, glb, { ...about, building: "w9" }), /isn't on this map/);
   await assert.rejects(addLandmark(folder, glb, { ...about, license: undefined }), /--license/);
 });
+test("paving takes the id of its street, never of a house beside it", async () => {
+  const folder = town(), glb = join(folder, "street.glb"), paving = { ...about, name: "Example Street", paving: true, partly: true, at: [41, -87] }, facts = () => JSON.parse(readFileSync(join(folder, "facts.json")));
+  writeFileSync(glb, await boxGlb());
+  // w1 is a plain block, and w2 has parts.
+  for (const building of ["w1", "w2"]) await assert.rejects(addLandmark(folder, glb, { ...paving, building }), /is a building/);
+  assert.deepEqual(facts(), { w2: { height: 30 } });
+  await addLandmark(folder, glb, { ...paving, building: "w9" });
+  assert.equal(facts().w9.name, "Example Street");
+  // A square may be known by the monument on it, which has that name already.
+  writeFileSync(join(folder, "facts.json"), JSON.stringify({ w2: { name: "Example Street" } }));
+  await addLandmark(folder, glb, { ...paving, building: "w2" });
+});
 test("a stadium's model takes the place of the plain bowl under it", async () => {
   const folder = town(), glb = join(folder, "tower.glb"), file = join(folder, "scene.json"), bowl = (x) => [26, x, -40, x + 100, -40, x + 100, 60, x, 60], read = () => JSON.parse(readFileSync(file));
   writeFileSync(glb, await boxGlb());
@@ -69,4 +82,16 @@ test("files that can't be read say what to do", async () => {
 });
 test("materials become surfaces by name", () => {
   assert.deepEqual([{ name: "Window glass" }, { name: "Gold leaf" }, { name: "Slate" }, {}].map(surfaceOf), [8, 6, 3, 7]);
+});
+test("only named greenery gets close-up detail, on phones too", async () => {
+  const { soup, ...pictures } = await readGlb(await boxGlb({ materials: [{ name: "planting" }, { name: "Lawn" }] }));
+  const { full, small } = await packNear(soup, pictures);
+  for (const file of [full, small]) {
+    const raw = gunzipSync(file), n = readNear(raw.buffer.slice(raw.byteOffset, raw.byteOffset + raw.length));
+    assert.equal(n.head.drawn, 0);
+    assert.deepEqual(new Set(Array.from({ length: n.head.corners }, (_, i) => SURFACES[n.place[i * 4 + 3]])), new Set(["planting", "lawn"]));
+  }
+  assert.ok((await lightShape(soup)).faces.every((f) => f[1] === "plain"));
+  assert.deepEqual(["grass", "planter", "lawn paint", "planting stone", "green roof"].map((name) => surfaceOf({ name })), [7, 7, 4, 1, 3]);
+  assert.equal(surfaceOf({ name: "lawn", pbrMetallicRoughness: { baseColorTexture: { index: 0 } } }), 11);
 });

@@ -1,0 +1,80 @@
+{
+ "id": "w437046635",
+ "name": "ATB Plaza South Tower",
+ "by": "gdilla",
+ "facts": {
+  "height": {
+   "value": 133.5,
+   "source": "https://data.edmonton.ca/d/sz3i-y5ze",
+   "checked": "2026-12-28"
+  }
+ },
+ "shapeSources": [
+  "https://data.edmonton.ca/d/sz3i-y5ze",
+  "https://www.openstreetmap.org/way/437046635"
+ ],
+ "notes": "The tower and the parts on its roof are read from the City of Edmonton's laser scan of June 2025. Thin masts are left out. Colors and windows are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     53.540315,
+     -113.491699
+    ],
+    [
+     53.540297,
+     -113.491722
+    ],
+    [
+     53.539834,
+     -113.491638
+    ],
+    [
+     53.539825,
+     -113.491608
+    ],
+    [
+     53.539852,
+     -113.491102
+    ],
+    [
+     53.539874,
+     -113.491079
+    ],
+    [
+     53.540333,
+     -113.491155
+    ],
+    [
+     53.540346,
+     -113.491192
+    ]
+   ],
+   "top": 128,
+   "windows": "auto"
+  },
+  {
+   "outline": [
+    [
+     53.540232,
+     -113.491526
+    ],
+    [
+     53.539928,
+     -113.491471
+    ],
+    [
+     53.539941,
+     -113.491263
+    ],
+    [
+     53.540245,
+     -113.491317
+    ]
+   ],
+   "base": 128,
+   "top": 133.5,
+   "windows": "none"
+  }
+ ]
+}

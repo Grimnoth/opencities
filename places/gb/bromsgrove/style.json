@@ -1,0 +1,32 @@
+{
+  "about": "Brown-red Midlands brick with some cream and white render, a little buff brick and red sandstone, under brown and red clay or concrete tiles, with slate on the older terraces.",
+  "walls": [
+    "#855b4e",
+    "#8c6457",
+    "#784f46",
+    "#957160",
+    "#6f4a41",
+    "#d9d3c6",
+    "#a5927a",
+    "#895c4e",
+    "#7f5549"
+  ],
+  "roofs": [
+    "#8d8c89",
+    "#9e9b94",
+    "#73767a"
+  ],
+  "ground": "#95938b",
+  "road": "#606265",
+  "green": "#5d7f44",
+  "tiles": [
+    "#6f5148",
+    "#7d5a4b",
+    "#5c6167",
+    "#8a5a47",
+    "#665750",
+    "#70625a"
+  ],
+  "wild": "#6c7f49",
+  "glass": 0.35
+}

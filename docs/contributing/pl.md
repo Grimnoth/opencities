@@ -7,14 +7,12 @@ Najłatwiej pozwolić, aby Twoja AI zajęła się przygotowaniem. Skopiuj polece
 ## Nasze sześć zasad
 
 1. **Otwartość.** Nie dodawaj niczego nielegalnego ani prywatnego. Dodawaj tylko to, z czego każdy może korzystać: własną pracę albo źródła na otwartej licencji, z ich podaniem. Nigdy nie kopiuj z map Google, Apple ani innych zamkniętych map. Jeśli nie masz pewności co do praw, pomiń to.
-   - **[Nigdy nie pokazuj kraju](../../AGENTS.md#name-places-without-a-country)** na stronie: ani nazwy, kodu, flagi, ani granicy, tylko miasto i jego stan lub prowincję.
+   - **[Nigdy nie pokazuj kraju](../../AGENTS.md#name-places-without-a-country)** na stronie: ani nazwy, kodu, flagi, ani granicy, tylko miasto i jego stan lub prowincję albo [miasto, którego częścią jest dane miejsce](../../AGENTS.md#is-it-part-of-a-city).
 2. **Działa i niczego nie psuje.** Wszystkie testy przechodzą, wycieczka działa, a inne miejsca pozostają bez zmian.
 3. **Szybkość.** Każde miejsce mieści się w naszych [limitach szybkości](../../README.md#keep-every-place-fast), także na telefonie. Nie musi być tak szybkie, jak to możliwe.
 4. **Wierność prawdziwemu miejscu.** Nie pokazuj niczego oczywiście fałszywego i nikogo celowo nie wprowadzaj w błąd. Drobne pomyłki nie szkodzą, bo można je później poprawić.
 5. **Prostota.** Zmiana nie przytłacza ekranu.
 6. **Radość.** Gdy pierwsze pięć jest spełnionych, daj tyle radości, na ile pozwalają dostępne źródła: twórcom oraz graczom, którzy chcą po prostu cieszyć się miejscem, zwłaszcza gdy zwiedzają je jako awatar.
-
-**Prosimy, nie dodawaj muzyki.** Strona ma własną.
 
 ## Co dzieje się z pull requestem
 
@@ -23,6 +21,8 @@ Najłatwiej pozwolić, aby Twoja AI zajęła się przygotowaniem. Skopiuj polece
 3. Po scaleniu zmiana trafia na opencities.dev, a Twoja nazwa użytkownika z GitHuba na stronę współtwórców.
 
 **Pull requestów z miastami i budynkami możesz otworzyć, ile chcesz.** Tych dotyczących całej aplikacji sprawdzamy najwyżej 2 dziennie od jednej osoby, a reszta czeka do następnego dnia. Całej aplikacji dotyczy zmiana w przeglądarce map, na stronie lub w innym kodzie, z którego korzystają wszystkie miasta, także gdy przychodzi razem z miastem.
+
+**Jeśli zmiana dotyczy całej aplikacji, napisz w jednym wierszu, który z naszych pięciu wskaźników poprawia:** nowi współtwórcy, zadowoleni współtwórcy, którzy wracają, nowi programiści, zadowoleni programiści, którzy zostają, albo szybkość, stabilność i skalowalność, także dzięki dużym migracjom. Jeśli żaden, napisz, że to inna konserwacja. Decyduje to tylko o tym, co sprawdzamy najpierw. Miasta, budynki i wygląd mapy tego nie potrzebują.
 
 ## Dobre pomysły na początek
 

@@ -3,7 +3,7 @@
 // Run with: node site/scripts/art/stockholm-riddarholmen.mjs. Run it after npm run new. Add names from DRAW to draw only some.
 import { figure, inset, kit, more, plan, spread, turned } from "./stockholm-kit.mjs";
 
-const { PI, cos, sin, hypot, min } = Math, SELF = "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/stockholm-riddarholmen.mjs", CREDIT = "OpenCities, buildings on Riddarholmen drawn in code";
+const { PI, cos, sin, hypot, min } = Math, SELF = "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/stockholm-riddarholmen.mjs", CREDIT = "Landmark drawings for OpenCities, by jgerell";
 const GOLD = "gold #c79b45", HOLE = "paint #2b2623", IRON = "metal #2f3133", BLACK = "metal #3a3d3f", GREEN = "copper #6f9582";
 const NOTE = "Drawn in code. The plan is from OpenStreetMap. Heights, windows and colors are estimated from openly licensed photos, listed in SOURCES.md.";
 /** A chimney with a wider top. */

@@ -1,7 +1,8 @@
 import * as THREE from "three";
 
-/** What a camera does with bright lights on a snowy night: light spills over around the brightest things, and the snow stays as it was. It works on the finished picture, so it can follow anything that draws one. */
-export function bloom() {
+/** What a camera does with a bright street at night: light spills over around the brightest things, shadows go deep, and colors get rich. It works on the finished picture, so it can follow anything that draws one. */
+/** `soft` is for snow: it adds the spilled light and leaves everything else as it was. `again` asks for a new picture once the graphics chip is ready. */
+export function bloom(soft = false, again: () => void = () => {}) {
   const quad = new THREE.Mesh(new THREE.BufferGeometry().setAttribute("position", new THREE.Float32BufferAttribute([-1, -1, 0, 3, -1, 0, -1, 3, 0], 3))), scene = new THREE.Scene(), eye = new THREE.Camera(), size = new THREE.Vector2();
   quad.frustumCulled = false; scene.add(quad);
   const vertexShader = `varying vec2 vAt; void main() { vAt = position.xy * 0.5 + 0.5; gl_Position = vec4(position.xy, 0.0, 1.0); }`, plain = { vertexShader, depthTest: false, depthWrite: false };
@@ -16,7 +17,13 @@ export function bloom() {
   const last = new THREE.ShaderMaterial({ ...plain, uniforms: { uFrom: { value: null }, uLight: { value: null }, uMuch: { value: 1 } }, fragmentShader: `
     uniform sampler2D uFrom; uniform sampler2D uLight; uniform float uMuch; varying vec2 vAt;
     void main() {
-      vec3 was = texture2D(uFrom, vAt).rgb, c = was + texture2D(uLight, vAt).rgb * 0.42; float l = dot(c, vec3(0.3, 0.59, 0.11)); c = mix(vec3(l), c, 1.12); float top = max(c.r, max(c.g, c.b)); if (top > 0.86) c *= (0.86 + 0.18 * (1.0 - exp(-(top - 0.86) / 0.3))) / top; vec2 q = vAt - 0.5; c *= 1.0 - 0.2 * smoothstep(0.35, 0.95, length(q) * 1.25);
+${soft ? `      vec3 was = texture2D(uFrom, vAt).rgb, c = was + texture2D(uLight, vAt).rgb * 0.42; float l = dot(c, vec3(0.3, 0.59, 0.11)); c = mix(vec3(l), c, 1.12); float top = max(c.r, max(c.g, c.b)); if (top > 0.86) c *= (0.86 + 0.18 * (1.0 - exp(-(top - 0.86) / 0.3))) / top; vec2 q = vAt - 0.5; c *= 1.0 - 0.2 * smoothstep(0.35, 0.95, length(q) * 1.25);
+` : `
+      vec3 was = texture2D(uFrom, vAt).rgb, c = was + texture2D(uLight, vAt).rgb * 0.58;
+      // Deep shadows and rich colors, and highlights that roll off instead of clipping.
+      float l = dot(c, vec3(0.3, 0.59, 0.11)); c = mix(vec3(l), c, 1.10); c = max(c - 0.022, 0.0) * 1.06; float rich = max(c.r, max(c.g, c.b)) - min(c.r, min(c.g, c.b)); c *= mix(0.46, 1.22, smoothstep(0.08, 0.42, max(l - 0.28, 0.0) * 1.3 + rich * 0.8 + max(c.r - c.b, 0.0) * 1.4)); float top = max(c.r, max(c.g, c.b)); vec3 film = c * (2.51 * c + 0.03) / (c * (2.43 * c + 0.59) + 0.14); c = mix(c, mix(film * 0.97, c * (1.0 - exp(-top * 1.5)) / max(top, 0.01), 0.6), smoothstep(0.42, 1.25, top));
+      vec2 q = vAt - 0.5; c *= 1.0 - 0.34 * smoothstep(0.32, 0.95, length(q) * 1.25);
+`}
       gl_FragColor = vec4(mix(was, c, uMuch), 1.0);
     }` });
   let whole: THREE.FramebufferTexture | null = null, levels: THREE.WebGLRenderTarget[] = [];
@@ -29,7 +36,7 @@ export function bloom() {
       if (warm) return warm > 1;
       warm = 1;
       const was = renderer.getRenderTarget(), small = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, depthBuffer: false }), of = (m: THREE.Material, to: THREE.WebGLRenderTarget | null) => { const one = new THREE.Mesh(quad.geometry, m); renderer.setRenderTarget(to); return renderer.compileAsync(one, eye, scene); };
-      Promise.all([of(down, small), of(up, small), of(last, null)]).catch(() => {}).then(() => { warm = 2; small.dispose(); });
+      Promise.all([of(down, small), of(up, small), of(last, null)]).catch(() => {}).then(() => { warm = 2; small.dispose(); again(); });
       renderer.setRenderTarget(was);
       return false;
     },

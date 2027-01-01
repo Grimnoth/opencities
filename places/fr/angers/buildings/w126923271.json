@@ -1,0 +1,22 @@
+{
+  "id": "w126923271",
+  "name": "Artémis",
+  "by": "Alexandrevbr",
+  "facts": {
+    "height": {
+      "value": 43.3,
+      "source": "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+      "checked": "2026-12-28"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/126923271",
+    "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+    "https://www.data.gouv.fr/datasets/mnt-lidar-hd"
+  ],
+  "notes": "IGN LiDAR HD, 50 cm grid. Highest filtered roof 71.922 m NGF, median ground 28.647 m. A rectangular rooftop core sits a little off centre. Roof edges, window pattern and colours are estimates. See SOURCES.md.",
+  "sections": [
+    {"outline":[[47.44767,-0.559996],[47.447673,-0.559922],[47.447689,-0.559923],[47.447694,-0.559779],[47.447672,-0.559777],[47.447675,-0.559698],[47.447736,-0.559701],[47.447738,-0.559682],[47.447786,-0.559685],[47.447786,-0.559674],[47.447842,-0.559678],[47.447842,-0.559699],[47.447946,-0.559707],[47.447942,-0.559834],[47.447919,-0.559832],[47.447917,-0.559902],[47.447877,-0.559899],[47.447874,-0.560023],[47.447825,-0.560021],[47.447824,-0.560031],[47.447769,-0.56003],[47.447769,-0.560017],[47.447718,-0.560012],[47.447719,-0.559999]],"top":40.5,"wall":"#e7decb","windows":"separate","roof":"flat","roofColor":"#858990"},
+    {"outline":[[47.4477552,-0.559858],[47.4478091,-0.5598615],[47.4478111,-0.5597952],[47.4477572,-0.5597917]],"base":40.5,"top":43.3,"wall":"#b4b6b2","windows":"none","roof":"flat","roofColor":"#737e87"}
+  ]
+}

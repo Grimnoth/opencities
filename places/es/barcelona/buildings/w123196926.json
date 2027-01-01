@@ -1,0 +1,17 @@
+{
+  "id": "w123196926",
+  "name": "Edifici a prop del carrer de Sepúlveda",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json"
+  ],
+  "notes": "Mapped outline and overall height. Open floor data show a change from one level to 8 levels. Lower roof heights and plaster colors are estimates. The street indicates the vicinity only. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3778732,2.1555883],[41.3776935,2.1555883],[41.3776576,2.1556422],[41.3778417,2.1559416],[41.3778642,2.1559056],[41.3777968,2.1558039],[41.3779181,2.1556482]],"top":4,"wall":"#b58a6a","windows":"separate","roofColor":"#b9a592"},
+    {"outline":[[41.3777237,2.1555883],[41.377724,2.1556365],[41.3777061,2.1556344],[41.3776754,2.1556712],[41.3777587,2.1558066],[41.3777765,2.1557889],[41.3777696,2.1557816],[41.377767,2.1557737],[41.3777671,2.1557625],[41.3777957,2.1557638],[41.3777995,2.1557693],[41.3777917,2.1557806],[41.3777925,2.1557863],[41.3777873,2.1557907],[41.3777798,2.1558044],[41.3777871,2.1558153],[41.3777759,2.1558345],[41.3778072,2.1558854],[41.377818,2.155875],[41.3778317,2.1558566],[41.3777924,2.1558038],[41.3778927,2.1556705],[41.3778659,2.1556342],[41.3778407,2.1556353],[41.3778404,2.1555883]],"base":4,"top":24.5,"wall":"#b58a6a","windows":"separate","roofColor":"#b9a592"},
+    {"outline":[[41.3778407,2.1556353],[41.3778659,2.1556342],[41.3778927,2.1556705],[41.3779137,2.1556423],[41.377871,2.1555883],[41.3778404,2.1555883]],"base":4,"top":21.57,"wall":"#b58a6a","windows":"separate","roofColor":"#b9a592"},
+    {"outline":[[41.3776925,2.1555898],[41.377659,2.1556401],[41.3776754,2.1556712],[41.3777061,2.1556344],[41.377724,2.1556365],[41.3777237,2.1555883]],"base":4,"top":21.57,"wall":"#b58a6a","windows":"separate","roofColor":"#b9a592"}
+  ]
+}

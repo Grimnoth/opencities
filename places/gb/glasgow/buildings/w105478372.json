@@ -1,0 +1,48 @@
+{
+ "id": "w105478372",
+ "name": "IMAX",
+ "by": "jasoncartwright",
+ "facts": {},
+ "shapeSources": [
+  "https://www.data.gov.uk/dataset/lidar-for-scotland-phase-5-dsm",
+  "https://www.openstreetmap.org/way/105478372"
+ ],
+ "notes": "Made by site/scripts/art/glasgow.mjs. Walls, roofs and towers are measured from LiDAR for Scotland Phase 5, a laser scan of 2020 and 2021. Each part is drawn with one flat slope, and its colors are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [55.8582201, -4.2938273],
+    [55.8582066, -4.2940033],
+    [55.8581976, -4.2940513],
+    [55.8581797, -4.2940834],
+    [55.8581078, -4.2941394],
+    [55.8580584, -4.2941554],
+    [55.858, -4.2941554],
+    [55.8579775, -4.2941474],
+    [55.8579641, -4.2941314],
+    [55.8579416, -4.2940834],
+    [55.8578877, -4.2939073],
+    [55.8578742, -4.2938193],
+    [55.8578697, -4.2937472],
+    [55.8578742, -4.2936832],
+    [55.8578787, -4.2936432],
+    [55.8579012, -4.2935632],
+    [55.8579551, -4.2934831],
+    [55.858, -4.2934511],
+    [55.8580314, -4.2934431],
+    [55.8580764, -4.2934431],
+    [55.8581213, -4.2934751],
+    [55.8581662, -4.2935392],
+    [55.8582066, -4.2936672],
+    [55.8582156, -4.2937312],
+    [55.8582156, -4.2937952]
+   ],
+   "top": 19.68,
+   "windows": "none",
+   "wall": "#b4babd",
+   "roofColor": "#bcc2c5",
+   "roof": "dome",
+   "roofHeight": 9
+  }
+ ]
+}

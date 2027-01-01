@@ -1,0 +1,167 @@
+{
+  "id": "eg/giza",
+  "name": "Giza",
+  "region": "Giza Governorate",
+  "country": "Egypt",
+  "names": {
+    "zh": {
+      "name": "吉萨",
+      "region": "吉薩省"
+    },
+    "es": {
+      "name": "Guiza",
+      "region": "Guiza"
+    },
+    "fr": {
+      "name": "Gizeh",
+      "region": "Gouvernorat de Gizeh"
+    },
+    "ja": {
+      "name": "ギーザ",
+      "region": "ギーザ県"
+    },
+    "de": {
+      "name": "Giseh",
+      "region": "Al-Dschiza"
+    },
+    "it": {
+      "name": "Giza",
+      "region": "Governatorato di Giza"
+    },
+    "ko": {
+      "name": "기자",
+      "region": "기자주"
+    },
+    "hi": {
+      "name": "गीज़ा",
+      "region": "गीज़ा मुहाफ़ज़ाह"
+    },
+    "pl": {
+      "name": "Giza",
+      "region": "Giza"
+    },
+    "ru": {
+      "name": "Гиза",
+      "region": "Гиза"
+    },
+    "he": {
+      "name": "גיזה",
+      "region": "אל-גיזה"
+    },
+    "fi": {
+      "name": "Giza",
+      "region": "Gizan kuvernementti"
+    },
+    "ar": {
+      "name": "الجيزة",
+      "region": "الجيزة"
+    }
+  },
+  "kind": "city",
+  "center": [
+    29.998,
+    31.166
+  ],
+  "reach": 5000,
+  "population": 2681863,
+  "populationSource": "https://www.openstreetmap.org/node/27565120",
+  "qualifies": "Giza has about 2,681,863 people.",
+  "osm": "node/27565120",
+  "wikidata": "Q81788",
+  "style": "giza",
+  "maintainers": [
+    "armandParser"
+  ],
+  "photos": null,
+  "most": 44200,
+  "counts": {
+    "mapped": 9637,
+    "drawn": 9637,
+    "recorded": 8838,
+    "floors": 79,
+    "guessed": 720,
+    "sections": 929,
+    "bridges": 1132,
+    "trees": 60290,
+    "mappedTrees": 290,
+    "joined": 71398,
+    "blocks": 40020,
+    "canopy": 69965
+  },
+  "relief": 77,
+  "built": "2026-12-27",
+  "added": "2026-12-27",
+  "view": {
+    "at": [
+      29.9762,
+      31.1317
+    ],
+    "facing": 338,
+    "distance": 1500,
+    "rise": 0.34
+  },
+  "walk": {
+    "at": [
+      29.9749,
+      31.138
+    ],
+    "facing": 327,
+    "rise": -0.15
+  },
+  "landmarks": [
+    {"id":"w4420397","name":"Great Pyramid of Giza","wikidata":"Q37200","names":{"zh":"胡夫金字塔","es":"Gran pirámide de Giza","fr":"Pyramide de Khéops","ja":"ギザの大ピラミッド","de":"Cheops-Pyramide","pt":"Pirâmide de Quéops","it":"Piramide di Cheope","ko":"기자의 대피라미드","hi":"गीजा का महान पिरामिड","pl":"Piramida Cheopsa","ru":"Пирамида Хеопса","he":"הפירמידה הגדולה של גיזה","fi":"Kheopsin pyramidi","ar":"الهرم الأكبر","id":"Piramida Agung Giza","tr":"Keops Piramidi","vi":"Kim tự tháp Kheops","ne":"मिश्रको पिरामिड","th":"พีระมิดคูฟู"}},
+    {"id":"w540058405","name":"Great Sphinx","wikidata":"Q130958","names":{"zh":"狮身人面像","es":"Gran Esfinge de Guiza","fr":"Sphinx de Gizeh","ja":"ギザの大スフィンクス","de":"Große Sphinx von Gizeh","pt":"Esfinge de Gizé","it":"Sfinge di Giza","ko":"기자의 대스핑크스","hi":"गीज़ा का महान स्फिंक्स","pl":"Wielki Sfinks","ru":"Большой Сфинкс","he":"הספינקס הגדול של גיזה","fi":"Gizan sfinksi","ar":"أبو الهول","id":"Sfinks Agung Giza","tr":"Büyük Gize Sfenksi","vi":"Tượng Nhân sư lớn ở Giza","th":"มหาสฟิงซ์"}},
+    {"id":"w4420396","name":"Pyramid of Khafre","names":{"zh":"卡夫拉金字塔","es":"Pirámide de Kefrén","fr":"Pyramide de Khéphren","ja":"カフラー王のピラミッド","de":"Chephren-Pyramide","pt":"Pirâmide de Quéfren","it":"Piramide di Chefren","ko":"카프레의 피라미드","hi":"खाफ्रे का पिरामिड","pl":"Piramida Chefrena","ru":"Пирамида Хефрена","he":"פירמידת חעפרע","fi":"Khefrenin pyramidi","ar":"هرم خفرع","id":"Piramida Khafre","tr":"Kefren Piramidi","vi":"Kim tự tháp Khafre","th":"พีระมิดคาเฟร"}},
+    {"id":"r16783121","name":"Grand Egyptian Museum","wikidata":"Q2583681","names":{"zh":"大埃及博物馆","es":"Gran Museo Egipcio","fr":"Grand Musée égyptien","ja":"大エジプト博物館","de":"Grand Egyptian Museum","pt":"Grande Museu Egípcio","it":"Grande museo egizio","ko":"대이집트 박물관","pl":"Wielkie Muzeum Egipskie","ru":"Большой Египетский музей","he":"המוזיאון המצרי הגדול","fi":"Suuri egyptiläinen museo","ar":"المتحف المصري الكبير","id":"Museum Besar Mesir","tr":"Büyük Mısır Müzesi","vi":"Đại bảo tàng Ai Cập","th":"พิพิธภัณฑ์แกรนด์อียิปต์"}},
+    {"id":"r19540751","name":"Cairo University","wikidata":"Q194445","names":{"zh":"开罗大学","es":"Universidad de El Cairo","fr":"Université du Caire","ja":"カイロ大学","de":"Universität Kairo","pt":"Universidade do Cairo","it":"Università del Cairo","ko":"카이로 대학교","pl":"Uniwersytet Kairski","ru":"Каирский университет","he":"אוניברסיטת קהיר","fi":"Kairon yliopisto","ar":"جامعة القاهرة","id":"Universitas Kairo","tr":"Kahire Üniversitesi","vi":"Đại học Cairo","ne":"काहिरा विश्वविद्यालय"}}
+  ],
+  "private": [
+    "w1389909663",
+    "w1524457352",
+    "w1164076406"
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights along the water"
+    },
+    {
+      "name": "OpenGeoHub, GEDTM30 v1.2, edited by OpenCities",
+      "license": "CC BY 4.0",
+      "url": "https://zenodo.org/records/18887460",
+      "used": "Ground heights of the plateau, without the pyramids"
+    },
+    {
+      "name": "Google Research, Open Buildings 2.5D Temporal Dataset (2023), modified by OpenCities",
+      "license": "CC BY 4.0, also offered under ODbL-1.0",
+      "url": "https://sites.research.google/gr/open-buildings/temporal/",
+      "used": "Rough heights of buildings that the map has no height or floors for"
+    },
+    {
+      "name": "Overture Maps Foundation, from Microsoft Global ML Building Footprints and Google Open Buildings",
+      "license": "ODbL-1.0 (Microsoft); CC BY 4.0, also offered under ODbL-1.0 (Google)",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Houses that OpenStreetMap doesn't have"
+    },
+    {
+      "name": "Contains modified Copernicus Sentinel data 2026; ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.org/en/data-access",
+      "used": "Where the ground is green and trees stand, and where there is farmland"
+    },
+    {
+      "name": "OpenCities, giza-monuments.mjs",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/giza-monuments.mjs",
+      "used": "Shape of Great Pyramid of Giza"
+    }
+  ]
+}

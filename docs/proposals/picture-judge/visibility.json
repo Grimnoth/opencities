@@ -1,0 +1,31 @@
+{
+  "about": "One person's look at the faulty and after pictures of 26 faulty targets side by side. visible: the fault can be seen in the faulty picture alone. side-by-side: only when compared with the after picture. no: not in the picture.",
+  "cases": {
+    "faulty-1": ["visible", "cones of ground under the towers, gone after"],
+    "faulty-2": ["visible", "stubby tower, shaft missing; seen as a broken shape, not a gap"],
+    "faulty-3": ["visible", "a plain grey block in the river where the ship should be"],
+    "faulty-4": ["no", "the monument sits on the roundabout in both"],
+    "faulty-6": ["no", "too far; the subject is not legible"],
+    "faulty-7": ["no", "signs and text in both faulty and after"],
+    "faulty-8": ["visible", "flag pattern on the canopy, a different pattern after"],
+    "faulty-9": ["no", "the same dark band at the base in both"],
+    "faulty-10": ["no", "a building site; unclear what is sunk, no after picture"],
+    "faulty-13": ["no", "no wrong colour to be seen"],
+    "faulty-15": ["side-by-side", "roofs blue slate before, grey after"],
+    "faulty-16": ["no", "shop windows need a view on foot"],
+    "faulty-17": ["no", "the framing places the camera outside, so the fault can't appear"],
+    "faulty-19": ["no", "a tidy view of another landmark; needs knowing which one is expected"],
+    "faulty-21": ["no", "the river in both; needs knowing which landmark is expected"],
+    "faulty-23": ["no", "camera on the building; the pier is out of frame"],
+    "faulty-25": ["visible", "a grey slab across the church front"],
+    "faulty-29": ["no", "too far"],
+    "faulty-31": ["visible", "a white block rising through the towers"],
+    "faulty-32": ["no", "the extra block is there, but nothing shows it is on a road"],
+    "faulty-33": ["visible", "a huge flat slab over the buildings"],
+    "faulty-36": ["no", "too far"],
+    "faulty-37": ["no", "too far"],
+    "faulty-42": ["no", "too far to see people"],
+    "faulty-43": ["no", "the same at a distance in both"],
+    "faulty-44": ["no", "the framing differs between the commits"]
+  }
+}

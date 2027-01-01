@@ -1,0 +1,19 @@
+{
+  "id": "w123198687",
+  "name": "CUAP Manso",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/facts.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz"
+  ],
+  "notes": "The rounded corner faces Manso and Calàbria. The two floor counts in the survey suggest a higher inner volume. Estimated parapet height, strip windows and pale stone finish. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3763191,2.1596892],[41.3763056,2.159791],[41.3763056,2.1598449],[41.3763146,2.1598927],[41.3763505,2.1599885],[41.376382,2.1600304],[41.3764943,2.1598568],[41.3764404,2.159773],[41.3764808,2.1597132],[41.3763865,2.1595814]],"top":24.4,"wall":"#c6c0b2","windows":"bands","roofColor":"#a5a59e"},
+    {"outline":[[41.3764167,2.159968],[41.3764898,2.1598542],[41.3764314,2.1597882],[41.3763583,2.1599019]],"base":24.4,"top":27.8,"wall":"#ccc6b8","windows":"bands","roofColor":"#aaa89f"},
+    {"outline":[[41.3763176,2.1596889],[41.3763041,2.1597906],[41.3763069,2.1597913],[41.3763204,2.1596895]],"base":4.13,"top":4.49,"wall":"#dfd5c2","windows":"none","roofColor":"#dfd5c2"},
+    {"outline":[[41.3763041,2.159791],[41.3763041,2.1598449],[41.376307,2.1598449],[41.376307,2.159791]],"base":4.13,"top":4.49,"wall":"#dfd5c2","windows":"none","roofColor":"#dfd5c2"},
+    {"outline":[[41.3763041,2.1598453],[41.3763131,2.1598932],[41.3763159,2.1598923],[41.3763069,2.1598444]],"base":4.13,"top":4.49,"wall":"#dfd5c2","windows":"none","roofColor":"#dfd5c2"},
+    {"outline":[[41.3763132,2.1598937],[41.3763492,2.1599894],[41.3763517,2.1599877],[41.3763158,2.159892]],"base":4.13,"top":4.49,"wall":"#dfd5c2","windows":"none","roofColor":"#dfd5c2"}
+  ]
+}

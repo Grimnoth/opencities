@@ -1,0 +1,15 @@
+{
+  "id": "w1298599635",
+  "name": "Edifici a prop del carrer de la Mare de Déu del Remei",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json"
+  ],
+  "notes": "Mapped outline and overall height. Open floor data show a change from 3 levels to 4 levels. Lower roof heights and plaster colors are estimates. The street indicates the vicinity only. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.372892,2.1567677],[41.372883,2.1567557],[41.3728606,2.1567498],[41.3728381,2.1567498],[41.3728381,2.1567617],[41.3728291,2.1567617],[41.3728291,2.1569772],[41.3729414,2.1570072],[41.3729369,2.1568515],[41.372928,2.1568336],[41.372883,2.1567797]],"top":10.8,"wall":"#d5cfc2","windows":"separate","roofColor":"#a9a59c"},
+    {"outline":[[41.3728371,2.1569794],[41.3729126,2.1569995],[41.3729074,2.1568595],[41.3728703,2.1568042],[41.3728291,2.1568045],[41.3728291,2.1569746]],"base":10.8,"top":14,"wall":"#d5cfc2","windows":"separate","roofColor":"#a9a59c"}
+  ]
+}

@@ -1,0 +1,135 @@
+{
+  "id": "la/savannakhet",
+  "name": "Savannakhet",
+  "region": "Savannakhet Province",
+  "country": "Laos",
+  "names": {
+    "zh": {
+      "name": "凯山丰威汉市",
+      "region": "沙湾拿吉省"
+    },
+    "fr": {
+      "name": "Savannakhet",
+      "region": "Province de Savannakhét"
+    },
+    "th": {
+      "name": "สะหวันนะเขต",
+      "region": "แขวงสุวรรณเขต"
+    }
+  },
+  "kind": "city",
+  "center": [
+    16.56,
+    104.768
+  ],
+  "reach": 3500,
+  "population": 120000,
+  "populationSource": "https://www.openstreetmap.org/node/6066399433",
+  "qualifies": "Savannakhet has about 120,000 people.",
+  "osm": "node/6066399433",
+  "wikidata": "Q750443",
+  "within": null,
+  "alone": {
+    "source": "https://www.openstreetmap.org/node/6066399433",
+    "checked": "2026-12-31"
+  },
+  "style": "savannakhet",
+  "maintainers": [
+    "dickinsonre"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 10586,
+    "drawn": 10586,
+    "recorded": 0,
+    "floors": 29,
+    "guessed": 10557,
+    "sections": 27,
+    "bridges": 0,
+    "trees": 60674,
+    "mappedTrees": 674,
+    "joined": 27520,
+    "blocks": 15649,
+    "canopy": 180529
+  },
+  "relief": 39,
+  "built": "2026-12-31",
+  "added": "2026-12-31",
+  "view": {
+    "at": [
+      16.5573,
+      104.748
+    ],
+    "facing": 75,
+    "distance": 230,
+    "rise": 0.3
+  },
+  "walk": {
+    "at": [
+      16.5572,
+      104.7475
+    ],
+    "facing": 80,
+    "rise": 0.05
+  },
+  "landmarks": [
+    {
+      "id": "w1290393210",
+      "name": "St. Teresa's Church"
+    },
+    {
+      "id": "w378142785",
+      "name": "Savannakhet Museum"
+    },
+    {
+      "id": "r17711676",
+      "name": "Wat Sayamungkhun"
+    },
+    {
+      "id": "r17698143",
+      "name": "Wat Rattanalangsi"
+    },
+    {
+      "id": "w763522805",
+      "name": "Wat Bouppharam"
+    }
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights along the water"
+    },
+    {
+      "name": "OpenGeoHub, GEDTM30 v1.2, edited by OpenCities",
+      "license": "CC BY 4.0",
+      "url": "https://zenodo.org/records/18887460",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Overture Maps Foundation, from Microsoft Global ML Building Footprints and Google Open Buildings",
+      "license": "ODbL-1.0 (Microsoft); CC BY 4.0, also offered under ODbL-1.0 (Google)",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Houses that OpenStreetMap doesn't have"
+    },
+    {
+      "name": "ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.org/en/data-access",
+      "used": "Where there is farmland, and where wild trees stand"
+    },
+    {
+      "name": "dickinsonre",
+      "license": "CC0-1.0",
+      "url": "https://github.com/dickinsonre/opencities",
+      "used": "Shape of St. Teresa's Church"
+    }
+  ]
+}

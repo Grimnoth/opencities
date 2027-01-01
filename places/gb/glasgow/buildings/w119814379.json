@@ -1,0 +1,47 @@
+{
+ "id": "w119814379",
+ "name": "Waterloo Street car park",
+ "by": "jasoncartwright",
+ "facts": {
+  "height": {
+   "value": 22.6,
+   "source": "https://www.data.gov.uk/dataset/lidar-for-scotland-phase-5-dsm",
+   "checked": "2026-12-26"
+  }
+ },
+ "shapeSources": [
+  "https://www.data.gov.uk/dataset/lidar-for-scotland-phase-5-dsm",
+  "https://www.openstreetmap.org/way/119814379"
+ ],
+ "notes": "Made by site/scripts/art/glasgow.mjs. Walls, roofs and towers are measured from LiDAR for Scotland Phase 5, a laser scan of 2020 and 2021. Its colors are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [55.8601155, -4.2641047],
+    [55.8600841, -4.2640647],
+    [55.8600616, -4.2639927],
+    [55.8600571, -4.2639127],
+    [55.8600661, -4.2638407],
+    [55.8600886, -4.2637846],
+    [55.860111, -4.2637526],
+    [55.8601425, -4.2637286],
+    [55.8601739, -4.2637206],
+    [55.8602188, -4.2637366],
+    [55.8602503, -4.2637846],
+    [55.8602682, -4.2637766],
+    [55.8602682, -4.2637366],
+    [55.8605782, -4.2636486],
+    [55.8606276, -4.2641608],
+    [55.860376, -4.2642328],
+    [55.8603895, -4.2643368],
+    [55.8600931, -4.2644169],
+    [55.8600706, -4.2641448],
+    [55.86012, -4.2641368]
+   ],
+   "top": 22.6,
+   "windows": "bands",
+   "wall": "#a9a7a2",
+   "roofColor": "#77797b"
+  }
+ ]
+}

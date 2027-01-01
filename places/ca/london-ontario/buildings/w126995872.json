@@ -1,0 +1,87 @@
+{
+ "id": "w126995872",
+ "name": "Tower on Richmond Street",
+ "by": "gdilla",
+ "facts": {
+  "height": {
+   "value": 45.5,
+   "source": "https://open.canada.ca/data/en/dataset/0fe65119-e96e-4a57-8bfe-9d9245fba06b",
+   "checked": "2026-12-28"
+  }
+ },
+ "shapeSources": [
+  "https://open.canada.ca/data/en/dataset/0fe65119-e96e-4a57-8bfe-9d9245fba06b",
+  "https://www.openstreetmap.org/way/126995872"
+ ],
+ "notes": "The tower, its lower parts and the rooms on its roof are read from Canada's laser scan of May 2017. Thin masts are left out. Colors and windows are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     43.027022,
+     -81.286744
+    ],
+    [
+     43.026757,
+     -81.286553
+    ],
+    [
+     43.026968,
+     -81.286013
+    ],
+    [
+     43.027229,
+     -81.286203
+    ]
+   ],
+   "top": 40,
+   "windows": "auto"
+  },
+  {
+   "outline": [
+    [
+     43.026846,
+     -81.286338
+    ],
+    [
+     43.026972,
+     -81.286016
+    ],
+    [
+     43.02722,
+     -81.286198
+    ],
+    [
+     43.027095,
+     -81.28652
+    ]
+   ],
+   "base": 40,
+   "top": 43,
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     43.026931,
+     -81.286352
+    ],
+    [
+     43.026988,
+     -81.286206
+    ],
+    [
+     43.027069,
+     -81.286266
+    ],
+    [
+     43.027012,
+     -81.286412
+    ]
+   ],
+   "base": 43,
+   "top": 45.5,
+   "windows": "none"
+  }
+ ]
+}

@@ -26,13 +26,13 @@ async function fromSpace(day, box, size) {
   return sharp(await getBytes(`https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/${box.map((v) => v.toFixed(6)).join(",")}/${size}x${size}.png?${ask}`, { timeout: 90_000 })).toColourspace("srgb").removeAlpha().raw().toBuffer();
 }
 
-/** One square photo between two corners, [west, south, east, north]. */
-export async function kyotoPhoto(box, size) {
+/** What makes one square photo between two corners, [west, south, east, north], with the color of `day`. `plane` is a spot that another day fills. */
+export const photoOn = (day, plane = null) => async (box, size) => {
   const pixel = ((box[3] - box[1]) * 111320) / size, small = Math.max(256, Math.min(2048, Math.ceil((size * pixel) / 8))), raw = { raw: { width: size, height: size, channels: 3 } };
-  const taken = await fromSpace(DAY, box, small), [w, sou, e, n] = box, [a, b, c, d] = PLANE.box;
-  if (a < e && c > w && b < n && d > sou) {
+  const taken = await fromSpace(day, box, small), [w, sou, e, n] = box, [a, b, c, d] = plane?.box ?? [];
+  if (plane && a < e && c > w && b < n && d > sou) {
     const x = ((a - w) / (e - w)) * small, y = ((n - d) / (n - sou)) * small, wide = ((c - a) / (e - w)) * small, high = ((d - b) / (n - sou)) * small, soft = Math.max(0.5, 60 / ((pixel * size) / small));
-    const mask = await sharp(Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${small}" height="${small}"><rect width="100%" height="100%" fill="#000"/><rect x="${x}" y="${y}" width="${wide}" height="${high}" fill="#fff"/></svg>`)).blur(soft).toColourspace("b-w").raw().toBuffer(), other = await fromSpace(PLANE.day, box, small);
+    const mask = await sharp(Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${small}" height="${small}"><rect width="100%" height="100%" fill="#000"/><rect x="${x}" y="${y}" width="${wide}" height="${high}" fill="#fff"/></svg>`)).blur(soft).toColourspace("b-w").raw().toBuffer(), other = await fromSpace(plane.day, box, small);
     for (let i = 0; i < mask.length; i++) if (mask[i]) for (let k = i * 3; k < i * 3 + 3; k++) taken[k] += ((other[k] - taken[k]) * mask[i]) / 255;
   }
   const base = await sharp(taken, { raw: { width: small, height: small, channels: 3 } }).resize(size, size, { kernel: "cubic", fit: "fill" }).modulate({ saturation: 0.72 }).linear([1.04, 1, 1], [0, 0, 0]).raw().toBuffer();
@@ -40,7 +40,8 @@ export async function kyotoPhoto(box, size) {
   if (pixel > SEES * 0.8) return sharp(base, raw).png({ compressionLevel: 1 }).toBuffer();
   const fine = await fromTiles((z, x, y) => `https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/${z}/${x}/${y}.jpg`, box, size, ZOOMS), soft = await sharp(fine, raw).blur(Math.max(0.5, SEES / pixel)).raw().toBuffer();
   return sharp(sharpen(base, fine, soft), raw).png({ compressionLevel: 1 }).toBuffer();
-}
+};
+export const kyotoPhoto = photoOn(DAY, PLANE);
 
 /** How far inside the survey's edge the two grounds start to mix, in meters. */
 const SEAM = 120, LOWEST = 11;

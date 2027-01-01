@@ -1,0 +1,18 @@
+{
+  "id": "w1289617315",
+  "name": "Edifici a la plaça dels Ocellets",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/street.json"
+  ],
+  "notes": "Mapped outline and overall height. Estimated plaster and roof colors. Ground-floor glazing near n3955809295. The map locates the premises. Door position, width and finish are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3746527,2.1615989],[41.3746033,2.1615331],[41.3745404,2.1616947],[41.3746707,2.1617845],[41.3747111,2.1616768],[41.3746527,2.1616049]],"top":21,"wall":"#d5cfc2","windows":"separate","roofColor":"#b9a592"},
+    {"outline":[[41.374684,2.1617521],[41.3747058,2.161694],[41.3747042,2.161693],[41.3746824,2.1617511]],"top":3.14,"wall":"#bd9e82","windows":"none","roofColor":"#bd9e82"},
+    {"outline":[[41.3746855,2.1617508],[41.3746909,2.1617363],[41.3746899,2.1617356],[41.3746844,2.1617501]],"top":2.76,"wall":"#5f5651","windows":"none","roofColor":"#5f5651"},
+    {"outline":[[41.3746914,2.1617343],[41.3746982,2.1617161],[41.3746973,2.1617156],[41.3746905,2.1617337]],"base":0.31,"top":2.76,"wall":"#485456","windows":"none","roofColor":"#485456"},
+    {"outline":[[41.3746989,2.1617144],[41.3747057,2.1616962],[41.3747048,2.1616957],[41.374698,2.1617138]],"base":0.31,"top":2.76,"wall":"#485456","windows":"none","roofColor":"#485456"}
+  ]
+}

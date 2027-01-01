@@ -1,0 +1,43 @@
+{
+  "id": "w168685674",
+  "name": "Mucem",
+  "by": "PhoceoCavallo",
+  "facts": {
+    "height": {
+      "value": 17.1,
+      "source": "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+      "checked": "2026-12-28"
+    }
+  },
+  "shapeSources": [
+    "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+    "https://www.openstreetmap.org/way/168685674"
+  ],
+  "notes": "A plain block on purpose, because the building is from 2013 and its architect's rights still run. The outline and the height above the quay are measured from IGN's laser scan. The color is estimated.",
+  "sections": [
+    {
+      "outline": [
+        [
+          43.296308,
+          5.36089
+        ],
+        [
+          43.29663,
+          5.361603
+        ],
+        [
+          43.297149,
+          5.361161
+        ],
+        [
+          43.296827,
+          5.360448
+        ]
+      ],
+      "top": 17.1,
+      "wall": "#7a7b7d",
+      "roofColor": "#5c5e61",
+      "windows": "none"
+    }
+  ]
+}

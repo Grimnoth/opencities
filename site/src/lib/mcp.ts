@@ -11,7 +11,7 @@ const id = { type: "string", description: "Place id, such as us/chicago" };
 
 const reads = (title: string) => ({ title, annotations: { title, readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false } });
 export const TOOLS = [
-  { name: "how_to_build", ...reads("How to build with OpenCities"), description: "How to put a real city or national park in 3D into someone's own game, app, map or analysis: the package, its exact calls, working code and the credit to show. Call this first when somebody wants to build something.", inputSchema: { type: "object", properties: { place: { ...id, description: "Place id, such as us/chicago, to get its position too" }, using: { type: "string", enum: Object.keys(WAYS), description: `${Object.entries(WAYS).map(([k, w]) => `${k}: ${w.what}`).join(". ")}. three when left out` } } } },
+  { name: "how_to_build", ...reads("How to build with OpenCities"), description: "How to put a real city or national park in 3D into someone's own game, app, map or analysis: the package, its exact calls, working code and the credit to show.", inputSchema: { type: "object", properties: { place: { ...id, description: "Place id, such as us/chicago, to get its position too" }, using: { type: "string", enum: Object.keys(WAYS), description: `${Object.entries(WAYS).map(([k, w]) => `${k}: ${w.what}`).join(". ")}. three when left out` } } } },
   { name: "list_places", ...reads("List places"), description: "The cities and national parks on OpenCities, one on each line: id, name, position and page. Give a query to find one.", inputSchema: { type: "object", properties: { query: { type: "string", description: "Part of a place's, state's or country's name, in any of the site's languages" } } } },
   { name: "find_buildings", ...reads("Find buildings"), description: "Search a place's buildings by name. Returns map ids and known facts.", inputSchema: { type: "object", properties: { place: id, query: { type: "string", description: "Part of a building's name" } }, required: ["place", "query"] } },
   { name: "find_work", ...reads("Find something to improve"), description: "Named buildings in a place that nobody has improved yet, tallest first. Good first contributions.", inputSchema: { type: "object", properties: { place: id }, required: ["place"] } },
@@ -57,7 +57,7 @@ async function call(files: Files, name: string, a: Record<string, unknown>) {
   return rows.filter((r) => r.name!.toLowerCase().includes(q)).slice(0, 20);
 }
 
-export type Message = { jsonrpc?: string; id?: string | number | null; method?: string; params?: { name?: string; arguments?: Record<string, unknown>; protocolVersion?: string } };
+export type Message = { jsonrpc?: string; id?: string | number | null; method?: string; params?: { name?: string; arguments?: Record<string, unknown>; protocolVersion?: string; clientInfo?: { name?: string } } };
 const VERSIONS = ["2025-11-25", "2025-06-18", "2025-03-26"];
 
 export async function answer(m: Message, files: Files) {

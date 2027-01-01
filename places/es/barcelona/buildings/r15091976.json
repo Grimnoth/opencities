@@ -1,0 +1,23 @@
+{
+  "id": "r15091976",
+  "name": "49 Carrer de Rocafort",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/about.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/street.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json"
+  ],
+  "notes": "Mapped outline and overall height. Open floor data show a change from one level to 11 levels. Lower roof heights and plaster colors are estimates. Ground-floor glazing near n7340456338. The map locates the premises. Door position, width and finish are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3772219,2.155313],[41.3771365,2.1554327],[41.3772533,2.1555824],[41.3772668,2.1555644],[41.3772937,2.1556003],[41.3772803,2.1556183],[41.3773476,2.1557081],[41.377433,2.1555943],[41.3774015,2.1555584],[41.3773656,2.1555045],[41.3773342,2.1555464],[41.3773072,2.1555045],[41.3773387,2.1554686],[41.3773027,2.1554267],[41.3772668,2.1553728]],"top":4,"wall":"#d8c3a8","windows":"separate","roofColor":"#a67f6a"},
+    {"outline":[[41.3772198,2.1555394],[41.3772516,2.1555802],[41.3772666,2.1555647],[41.3772937,2.1556003],[41.3772811,2.1556194],[41.3773128,2.1556616],[41.3773956,2.1555495],[41.377365,2.1555053],[41.3773355,2.1555447],[41.3773081,2.1555059],[41.3773377,2.1554675],[41.3773031,2.1554271]],"base":4,"top":38,"wall":"#d8c3a8","windows":"separate","roofColor":"#a67f6a"},
+    {"outline":[[41.3771816,2.1554904],[41.3772198,2.1555394],[41.3773031,2.1554271],[41.377268,2.1553746]],"base":4,"top":34.6,"wall":"#d8c3a8","windows":"separate","roofColor":"#a67f6a"},
+    {"outline":[[41.3773956,2.1555495],[41.3773128,2.1556616],[41.3773326,2.155688],[41.3774153,2.1555741],[41.3774021,2.1555591]],"base":4,"top":34.6,"wall":"#d8c3a8","windows":"separate","roofColor":"#a67f6a"},
+    {"outline":[[41.3773326,2.155688],[41.3773473,2.1557076],[41.3774326,2.1555949],[41.3774153,2.1555741]],"base":4,"top":31.2,"wall":"#d8c3a8","windows":"separate","roofColor":"#a67f6a"},
+    {"outline":[[41.3774017,2.155638],[41.377431,2.1555989],[41.3774298,2.1555972],[41.3774005,2.1556363]],"top":3.73,"wall":"#8c6853","windows":"none","roofColor":"#8c6853"},
+    {"outline":[[41.3774034,2.1556373],[41.3774107,2.1556276],[41.3774099,2.1556265],[41.3774026,2.1556362]],"top":3.42,"wall":"#575251","windows":"none","roofColor":"#575251"},
+    {"outline":[[41.3774117,2.1556259],[41.3774304,2.1556009],[41.3774297,2.1556],[41.377411,2.155625]],"base":0.46,"top":3.42,"wall":"#575251","windows":"none","roofColor":"#575251"}
+  ]
+}

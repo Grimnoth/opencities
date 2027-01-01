@@ -1,0 +1,21 @@
+{
+  "id": "w123198062",
+  "name": "Carrer de Calàbria, 66–78",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/about.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz"
+  ],
+  "notes": "The open survey shows two tall blocks close to Calàbria, with a much lower back and an interior break. The top stays at the mapped 19.5 m. Base, openings and roof heights are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3781651,2.1572347],[41.3783448,2.1574801],[41.3782954,2.157546],[41.3784166,2.1577016],[41.3786502,2.1573963],[41.3786143,2.1572287],[41.3784975,2.1567857],[41.3783178,2.1570251]],"top":6.83,"wall":"#bda789","windows":"none","roofColor":"#aca191"},
+    {"outline":[[41.3781668,2.1572338],[41.3782375,2.1573311],[41.3783165,2.1572278],[41.3782754,2.1571725],[41.3783637,2.157057],[41.3784048,2.1571124],[41.3785357,2.1569412],[41.3784969,2.1567907],[41.3783179,2.1570275]],"base":6.83,"top":19.5,"wall":"#c6bdb0","windows":"bands","roofColor":"#b8a896"},
+    {"outline":[[41.3782586,2.1573608],[41.3783372,2.1574668],[41.3785691,2.1571636],[41.3784905,2.1570576],[41.3784252,2.157143],[41.3784435,2.1571677],[41.3783566,2.1572813],[41.3783383,2.1572566]],"base":6.83,"top":19.5,"wall":"#c6bdb0","windows":"bands","roofColor":"#b8a896"},
+    {"outline":[[41.3782437,2.1571238],[41.3781854,2.1572037],[41.3781884,2.1572074],[41.3782466,2.1571275]],"top":4.32,"wall":"#9b7966","windows":"none","roofColor":"#9b7966"},
+    {"outline":[[41.3782407,2.1571262],[41.378224,2.1571491],[41.3782252,2.1571506],[41.3782418,2.1571277]],"top":3.81,"wall":"#445156","windows":"none","roofColor":"#445156"},
+    {"outline":[[41.3782222,2.1571515],[41.3782056,2.1571743],[41.3782068,2.1571758],[41.3782234,2.157153]],"top":3.81,"wall":"#445156","windows":"none","roofColor":"#445156"},
+    {"outline":[[41.3782038,2.1571767],[41.3781872,2.1571996],[41.3781883,2.1572011],[41.378205,2.1571782]],"top":3.81,"wall":"#445156","windows":"none","roofColor":"#445156"},
+    {"outline":[[41.3782387,2.1571147],[41.3781784,2.1571973],[41.3781877,2.1572092],[41.3782479,2.1571265]],"base":4.02,"top":4.4,"wall":"#625c52","windows":"none","roofColor":"#625c52"}
+  ]
+}

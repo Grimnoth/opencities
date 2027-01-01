@@ -1,0 +1,137 @@
+{
+ "id": "w262779735",
+ "name": "House beside the Dom Tower",
+ "by": "trxphxle",
+ "facts": {
+  "height": {
+   "value": 16,
+   "source": "https://service.pdok.nl/rws/ahn/wcs/v1_0?service=WCS&version=2.0.1&request=GetCoverage&coverageId=dsm_05m&format=image/tiff&subset=x(136770,136798)&subset=y(455827,455855)",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/262779735",
+  "https://docs.3dbag.nl/en/copyright/"
+ ],
+ "sections": [
+  {
+   "outline": [
+    [
+     52.090543,
+     5.121331
+    ],
+    [
+     52.090538,
+     5.121301
+    ],
+    [
+     52.090471,
+     5.121338
+    ],
+    [
+     52.090475,
+     5.121367
+    ],
+    [
+     52.090538,
+     5.121338
+    ],
+    [
+     52.090534,
+     5.121331
+    ]
+   ],
+   "top": 8,
+   "wall": "#8a5442",
+   "roofColor": "#77787a",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     52.090475,
+     5.121367
+    ],
+    [
+     52.090511,
+     5.121543
+    ],
+    [
+     52.090579,
+     5.121513
+    ],
+    [
+     52.09057,
+     5.121462
+    ],
+    [
+     52.090561,
+     5.121411
+    ],
+    [
+     52.090543,
+     5.121382
+    ],
+    [
+     52.090538,
+     5.121338
+    ]
+   ],
+   "top": 15.8,
+   "roof": "gable",
+   "roofHeight": 5,
+   "wall": "#8a5442",
+   "roofColor": "#6e7174",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     52.090538,
+     5.121301
+    ],
+    [
+     52.090543,
+     5.121331
+    ],
+    [
+     52.090534,
+     5.121331
+    ],
+    [
+     52.090538,
+     5.121338
+    ],
+    [
+     52.090543,
+     5.121382
+    ],
+    [
+     52.090561,
+     5.121411
+    ],
+    [
+     52.090556,
+     5.121389
+    ],
+    [
+     52.090574,
+     5.121382
+    ],
+    [
+     52.090561,
+     5.121309
+    ],
+    [
+     52.090543,
+     5.121323
+    ]
+   ],
+   "top": 8,
+   "wall": "#8a5442",
+   "roofColor": "#77787a",
+   "windows": "none"
+  }
+ ],
+ "notes": "The ridge is at 15.8 m in the laser scan AHN4. The scan also caught the scaffolding of the Dom Tower over the narrow strip between them, which 3DBAG drew as a part of 46 m, so that strip is 8 m here like the low part beside it, which is an estimate. The link gives that square of the scan as a picture of heights above sea level. The ground here is 5.3 m. The colors are estimated."
+}

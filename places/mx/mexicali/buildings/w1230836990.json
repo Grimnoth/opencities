@@ -1,0 +1,108 @@
+{
+  "id": "w1230836990",
+  "name": "Umbral de La Chinesca",
+  "by": "chekos",
+  "shapeSources": [
+    "https://github.com/chekos/baja-california-3d/blob/6f4181b0a9718dc08b2d3de2b0494592d437437f/review/opencities-revision/osm/mexicali.json",
+    "https://commons.wikimedia.org/wiki/File:Arco_chino_en_La_Chinesca,_Mexicali.jpg"
+  ],
+  "notes": "Two plain piers, a beam and a raised middle. The street stays open beneath. Red supports and dark roof tones refer to the March 2026 view by ProtoplasmaKid. Dimensions above the ground are estimates. No lettering, lattice, brackets, eaves or texture.",
+  "sections": [
+    {
+      "outline": [
+        [
+          32.6615185,
+          -115.489695
+        ],
+        [
+          32.6615315,
+          -115.4896947
+        ],
+        [
+          32.6615315,
+          -115.4897361
+        ],
+        [
+          32.6615192,
+          -115.4897364
+        ]
+      ],
+      "top": 6.5,
+      "windows": "none",
+      "wall": "#ae2638"
+    },
+    {
+      "outline": [
+        [
+          32.6616727,
+          -115.4897324
+        ],
+        [
+          32.6616597,
+          -115.4897327
+        ],
+        [
+          32.6616597,
+          -115.4896914
+        ],
+        [
+          32.661672,
+          -115.4896911
+        ]
+      ],
+      "top": 6.5,
+      "windows": "none",
+      "wall": "#ae2638"
+    },
+    {
+      "outline": [
+        [
+          32.6616727,
+          -115.4897324
+        ],
+        [
+          32.6615192,
+          -115.4897364
+        ],
+        [
+          32.6615185,
+          -115.489695
+        ],
+        [
+          32.661672,
+          -115.4896911
+        ]
+      ],
+      "top": 9,
+      "base": 6.5,
+      "windows": "none",
+      "wall": "#9e2434",
+      "roofColor": "#233947"
+    },
+    {
+      "outline": [
+        [
+          32.6616357,
+          -115.4897334
+        ],
+        [
+          32.6615555,
+          -115.4897355
+        ],
+        [
+          32.6615555,
+          -115.4896941
+        ],
+        [
+          32.6616357,
+          -115.489692
+        ]
+      ],
+      "top": 11.5,
+      "base": 9,
+      "windows": "none",
+      "wall": "#ac2d38",
+      "roofColor": "#233947"
+    }
+  ]
+}

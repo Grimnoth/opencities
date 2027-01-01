@@ -1,0 +1,41 @@
+{
+ "id": "w928436155",
+ "name": "The Bridge Tavern",
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/928436155"
+ ],
+ "notes": "It stands under the Tyne Bridge, so the scan can't see its roof. The height is worked out from the two floors that OpenStreetMap gives. The color is a guess.",
+ "sections": [
+  {
+   "outline": [
+    [
+     54.969375,
+     -1.6076
+    ],
+    [
+     54.969391,
+     -1.607459
+    ],
+    [
+     54.969481,
+     -1.60749
+    ],
+    [
+     54.969465,
+     -1.60763
+    ]
+   ],
+   "top": 7.5,
+   "wall": "#8b5340",
+   "windows": "separate"
+  }
+ ],
+ "by": "jasoncartwright",
+ "facts": {
+  "height": {
+   "value": 7.5,
+   "source": "https://www.openstreetmap.org/way/928436155",
+   "checked": "2026-12-27"
+  }
+ }
+}

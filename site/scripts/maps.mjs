@@ -10,10 +10,12 @@ import { extname, join } from "node:path";
 import { AwsClient } from "aws4fetch";
 
 /** The site's own pages read the other files, so those stay. */
-const LARGE = /^(squares\/.+|near\/.+|scene\.json|street\.json|furniture\.json|signs\.json|road-facts\.json|trees\.bin|christmas\.json|(near|mid|far|beyond)(-small|-first)?\.webp)$/;
+const LARGE = /^(squares\/.+|near\/.+|scene\.json|street\.json|furniture\.json|signs\.json|road-facts\.json|trees\.bin|christmas\.json|lights\.json|lights-[\w-]+\.webp|(near|mid|far|beyond)(-small|-first)?\.webp)$/;
 export const isLarge = (name) => LARGE.test(name);
 const TYPES = { ".json": "application/json", ".webp": "image/webp", ".bin": "application/octet-stream" };
 const AT_ONCE = 32, TRIES = 4;
+/** How many places are looked up on R2 at the same time. */
+const PLACES = 16;
 
 /** A place's large files, and a folder named after what is in them, so a file there never changes. */
 export function largeFiles(folder) {
@@ -23,9 +25,9 @@ export function largeFiles(folder) {
   return { names, made: hash.digest("hex").slice(0, 16) };
 }
 
-async function each(list, work) {
+async function each(list, work, most = AT_ONCE) {
   const rest = [...list];
-  await Promise.all(Array.from({ length: Math.min(AT_ONCE, rest.length) }, async () => { while (rest.length) await work(rest.shift()); }));
+  await Promise.all(Array.from({ length: Math.min(most, rest.length) }, async () => { while (rest.length) await work(rest.shift()); }));
 }
 
 /** The bucket, for whoever has its key. */
@@ -47,23 +49,34 @@ export function bucketOf(env = process.env) {
   };
 }
 
-/** Sends what is new. A place that can't be sent keeps its files on the site, so R2 being down never stops a new version. */
-export async function sendMaps(to, ids, env = process.env, say = console.log) {
+/** Sends what is new. `known` are the places whose address on R2 is sure already, and whose large files aren't here. `tell` hears the address of every other place that uses R2. A place that can't be sent keeps its files on the site, so R2 being down never stops a new version. */
+export async function sendMaps(to, ids, env = process.env, say = console.log, { known = new Map(), tell = async (_id, _at) => {} } = {}) {
   if (!env.MAPS_URL) return;
   const url = env.MAPS_URL.replace(/\/$/, ""), bucket = bucketOf(env), used = [], left = [];
   let sent = 0;
-  for (const id of ids) {
-    const folder = join(to, id), { names, made } = largeFiles(folder), at = `${id}/${made}`;
+  // Asking R2 takes far longer than reading the files, so many places are looked up at once. What is new is then sent one place at a time.
+  const found = new Map();
+  await each(ids, async (id) => {
+    if (known.has(id)) { found.set(id, { names: [], at: known.get(id), there: true }); return; }
+    const { names, made } = largeFiles(join(to, id)), at = `${id}/${made}`;
     try {
       // `done` is written last, so a folder that was only half sent is never used.
       // Without the key, as in a preview, a place uses R2 only if its files are already there.
       const there = bucket ? await bucket.has(`${at}/done`) : (await fetch(`${url}/${at}/done`, { method: "HEAD", signal: AbortSignal.timeout(10_000) })).ok;
+      found.set(id, { names, at, there });
+    } catch (error) { found.set(id, { names, at, error }); }
+  }, PLACES);
+  for (const id of ids) {
+    const folder = join(to, id), { names, at, there, error: failed } = found.get(id);
+    try {
+      if (failed) throw failed;
       if (!there) {
         if (!bucket) { left.push(id); continue; }
         await each(names, (name) => bucket.put(`${at}/${name}`, readFileSync(join(folder, name)), TYPES[extname(name)] ?? "application/octet-stream"));
         await bucket.put(`${at}/done`, "", "text/plain");
         sent++;
       }
+      if (bucket && !known.has(id)) await tell(id, at);
     } catch (error) { left.push(id); say(`! ${id} keeps its large files on the site: ${error.message}`); continue; }
     used.push(at);
     const file = join(folder, "place.json");

@@ -1,0 +1,21 @@
+{
+  "id": "w1078339197",
+  "name": "Edifici a l’avinguda de Mistral",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/street.json"
+  ],
+  "notes": "Mapped outline and overall height. Estimated plaster and roof colors. Ground-floor glazing near n1711181128, n5208223424. The map locates the premises. Door position, width and finish are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3774689,2.1586715],[41.3775632,2.1589888],[41.3779046,2.1588032],[41.3778058,2.1584799]],"top":20.5,"wall":"#b58a6a","windows":"separate","roofColor":"#b9a592"},
+    {"outline":[[41.377517,2.1588369],[41.3775324,2.1588886],[41.377534,2.1588878],[41.3775186,2.1588361]],"top":3.73,"wall":"#a79079","windows":"none","roofColor":"#a79079"},
+    {"outline":[[41.3775167,2.1588392],[41.3775206,2.1588522],[41.3775217,2.1588516],[41.3775178,2.1588387]],"top":3.42,"wall":"#485456","windows":"none","roofColor":"#485456"},
+    {"outline":[[41.3775214,2.158854],[41.3775312,2.1588871],[41.3775321,2.1588866],[41.3775223,2.1588535]],"base":0.46,"top":3.42,"wall":"#485456","windows":"none","roofColor":"#485456"},
+    {"outline":[[41.3774838,2.1587252],[41.3775009,2.1587828],[41.3775025,2.158782],[41.3774854,2.1587243]],"top":3.81,"wall":"#bd9e82","windows":"none","roofColor":"#bd9e82"},
+    {"outline":[[41.3774835,2.1587275],[41.3774878,2.1587419],[41.3774889,2.1587414],[41.3774846,2.1587269]],"top":3.43,"wall":"#5b5047","windows":"none","roofColor":"#5b5047"},
+    {"outline":[[41.3774886,2.1587437],[41.3774939,2.1587616],[41.3774948,2.1587611],[41.3774895,2.1587432]],"base":0.31,"top":3.43,"wall":"#526260","windows":"none","roofColor":"#526260"},
+    {"outline":[[41.3774944,2.1587634],[41.3774997,2.1587812],[41.3775007,2.1587808],[41.3774953,2.1587629]],"base":0.31,"top":3.43,"wall":"#526260","windows":"none","roofColor":"#526260"}
+  ]
+}

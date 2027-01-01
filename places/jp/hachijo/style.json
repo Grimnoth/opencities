@@ -1,0 +1,14 @@
+{
+  "about": "Low houses of cream, gray and faded blue boards and pale concrete, under painted steel roofs in gray, blue, red-brown and green, on dark lava below evergreen woods.",
+  "walls": ["#d9d2c2", "#c3c2bb", "#e2ddd0", "#b9b3a6", "#a9b6bb", "#cdbfa6", "#8f8172"],
+  "roofs": ["#a9a8a3", "#8d9091", "#bdbab2"],
+  "ground": "#8f8d80",
+  "road": "#5e6063",
+  "green": "#4f7340",
+  "tiles": ["#6f7477", "#5c7288", "#7a5a4e", "#5f7566", "#85867f"],
+  "wild": "#486a3c",
+  "rock": "#55524e",
+  "glass": 0.3,
+  "photo": 0.45,
+  "clear": 30000
+}

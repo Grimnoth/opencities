@@ -1,0 +1,16 @@
+{
+  "id": "w123198098",
+  "name": "35 Carrer del Marquès de Campo Sagrado",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/about.json"
+  ],
+  "notes": "Mapped outline and overall height. Open floor data show a change from one level to 7 levels. Lower roof heights and plaster colors are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3770377,2.1650413],[41.3769254,2.1648916],[41.3768042,2.1650592],[41.3768266,2.1650892],[41.3770018,2.1650892]],"top":4,"wall":"#dccbaa","windows":"separate","roofColor":"#a9a59c"},
+    {"outline":[[41.3768673,2.164972],[41.3768042,2.1650592],[41.3768254,2.1650875],[41.3770029,2.1650877],[41.3770377,2.1650413],[41.3769741,2.1649565],[41.3769614,2.1649724],[41.3769611,2.1650306],[41.3768909,2.16503],[41.3768912,2.1649719]],"base":4,"top":17.33,"wall":"#dccbaa","windows":"separate","roofColor":"#a9a59c"},
+    {"outline":[[41.3769614,2.1649724],[41.3768912,2.1649719],[41.3768909,2.16503],[41.3769611,2.1650306]],"base":4,"top":20,"wall":"#dccbaa","windows":"separate","roofColor":"#a9a59c"}
+  ]
+}

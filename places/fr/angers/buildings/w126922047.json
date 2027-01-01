@@ -1,0 +1,22 @@
+{
+  "id": "w126922047",
+  "name": "Maison de l'Architecture, des Territoires et du Paysage",
+  "by": "Alexandrevbr",
+  "facts": {
+    "height": {
+      "value": 13.4,
+      "source": "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+      "checked": "2026-12-28"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/126922047",
+    "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+    "https://www.data.gouv.fr/datasets/mnt-lidar-hd"
+  ],
+  "notes": "IGN LiDAR HD, 0.5 m grid. Median terrain 53.5 m NGF. Roof levels at 10.4, 13.4 m above this datum follow continuous surface returns within the mapped plan. Isolated points are omitted. Terrace edges, shallow pitches and rooftop equipment are simplified. Colours and windows are estimated.",
+  "sections": [
+    {"outline":[[47.49289,-0.576891],[47.492833,-0.57704],[47.492776,-0.576999],[47.492778,-0.57699],[47.492524,-0.576781],[47.492512,-0.576811],[47.492433,-0.576747],[47.492442,-0.576724],[47.492193,-0.576511],[47.492189,-0.57652],[47.492125,-0.576464],[47.492179,-0.576322],[47.492305,-0.576425],[47.49229,-0.576473],[47.49248,-0.576627],[47.492486,-0.576605],[47.492569,-0.57667],[47.492561,-0.576691],[47.492744,-0.57684],[47.492762,-0.576788]],"top":10.4,"wall":"#bdc4c0","windows":"bands","roofColor":"#80888b"},
+    {"outline":[[47.4924369,-0.5767369],[47.4924902,-0.5767898],[47.4925152,-0.576803],[47.492524,-0.576781],[47.4925558,-0.5768071],[47.4925597,-0.5767951],[47.4925514,-0.5767883],[47.4925744,-0.5767171],[47.4925827,-0.5767238],[47.4925866,-0.5767118],[47.492561,-0.576691],[47.492569,-0.57667],[47.4924869,-0.5766057],[47.49248,-0.576627],[47.4924472,-0.5766004],[47.4924428,-0.576612],[47.4924511,-0.5766187],[47.4924232,-0.5766926],[47.492415,-0.5766856],[47.4924107,-0.5766972],[47.492442,-0.576724]],"top":13.4,"base":10.4,"wall":"#bdc4c0","windows":"bands","roofColor":"#80888b"}
+  ]
+}

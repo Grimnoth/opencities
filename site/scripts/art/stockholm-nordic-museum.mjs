@@ -123,4 +123,4 @@ s.skin(SLATE, [[27, -0.5], [35.6, 8.6], [36.4, 9]].map(([z, d]) => x.rect(-13 + 
   t(BROWN, [[58, 1.8], [58.3, 1.6], [58.7, 1], [59.2, 1.15], [59.7, 0.8], [60, 0.6], [63.4, 0.08]]); spire(u, v, 63.2, 66.2);
   for (const [a, b, m] of [[-8.6, 9.6, GREEN], [9.8, 9.6, GREEN], [-8.6, -9.4, BROWN], [9.8, -9.4, BROWN]]) { x.tiers(m, [a - 1.2, a + 1.2, b - 1.2, b + 1.2], [[30, 0], [40.6, 0]]); x.tiers(m, [a - 1.5, a + 1.5, b - 1.5, b + 1.5], [[40.6, 0], [41, 0], [42.2, 1]]); }
 }
-await k.save({ id: "nordic-museum", name: "Nordic Museum", building: "w348345482", source: SELF, credit: "OpenCities, the Nordic Museum drawn in code", notes: "Drawn in code. The plan and the full height are from OpenStreetMap. The rest is estimated from openly licensed photos, listed in SOURCES.md. Architect: Isak Gustaf Clason." });
+await k.save({ id: "nordic-museum", name: "Nordic Museum", building: "w348345482", source: SELF, credit: "Landmark drawings for OpenCities, by jgerell", notes: "Drawn in code. The plan and the full height are from OpenStreetMap. The rest is estimated from openly licensed photos, listed in SOURCES.md. Architect: Isak Gustaf Clason." });

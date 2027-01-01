@@ -1,0 +1,126 @@
+{
+ "id": "w448360657",
+ "name": "Eighth Avenue Place East",
+ "by": "gdilla",
+ "facts": {
+  "height": {
+   "value": 212.3,
+   "source": "https://www.skyscrapercenter.com/building/eighth-avenue-place-east-tower/1384",
+   "checked": "2026-12-28"
+  }
+ },
+ "shapeSources": [
+  "https://data.calgary.ca/Base-Maps/3D-Buildings-Citywide/cchr-krqg",
+  "https://www.openstreetmap.org/way/448360657"
+ ],
+ "notes": "The parts of the crown are read from the City of Calgary's 3D model, whose top is about 212 m. The published height is 3.8 m higher than the parts drawn from it. A slim fin stands for that last part, and its width and place are estimated. Colors and windows are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     51.045373,
+     -114.07263
+    ],
+    [
+     51.045099,
+     -114.072623
+    ],
+    [
+     51.045004,
+     -114.072573
+    ],
+    [
+     51.044995,
+     -114.072216
+    ],
+    [
+     51.04509,
+     -114.072137
+    ],
+    [
+     51.045355,
+     -114.072101
+    ],
+    [
+     51.045561,
+     -114.072216
+    ],
+    [
+     51.04557,
+     -114.072501
+    ]
+   ],
+   "top": 198,
+   "windows": "auto"
+  },
+  {
+   "outline": [
+    [
+     51.04526,
+     -114.072634
+    ],
+    [
+     51.044996,
+     -114.072627
+    ],
+    [
+     51.045001,
+     -114.072124
+    ],
+    [
+     51.045265,
+     -114.072131
+    ]
+   ],
+   "base": 198,
+   "top": 204,
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     51.04517,
+     -114.072632
+    ],
+    [
+     51.044996,
+     -114.072627
+    ],
+    [
+     51.045001,
+     -114.07214
+    ],
+    [
+     51.045175,
+     -114.072145
+    ]
+   ],
+   "base": 204.2,
+   "top": 208.5,
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     51.045079,
+     -114.072457
+    ],
+    [
+     51.045081,
+     -114.072314
+    ],
+    [
+     51.045092,
+     -114.072315
+    ],
+    [
+     51.04509,
+     -114.072458
+    ]
+   ],
+   "base": 208.5,
+   "top": 212.3,
+   "windows": "none"
+  }
+ ]
+}

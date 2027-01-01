@@ -1,0 +1,50 @@
+{
+  "id": "w659339403",
+  "name": "Ayuntamiento de Huéscar",
+  "by": "coloratto",
+  "shapeSources": [
+    "https://commons.wikimedia.org/wiki/File:Ayuntamiento_de_Hu%C3%A9scar_(Granada).png",
+    "https://www.openstreetmap.org/way/659339403"
+  ],
+  "notes": "Town hall on Plaza Mayor modeled on its OpenStreetMap outline with pale peach-cream classical plaster facade and clay tile roof estimated from Wikimedia Commons photo and Cadastre floor count.",
+  "sections": [
+    {
+      "outline": [
+        [
+          37.809406,
+          -2.539608
+        ],
+        [
+          37.809393,
+          -2.539512
+        ],
+        [
+          37.809716,
+          -2.539443
+        ],
+        [
+          37.809739,
+          -2.539557
+        ],
+        [
+          37.80982,
+          -2.53954
+        ],
+        [
+          37.809833,
+          -2.539603
+        ],
+        [
+          37.809415,
+          -2.539716
+        ]
+      ],
+      "top": 11.5,
+      "roof": "gable",
+      "roofHeight": 2.2,
+      "wall": "#e6cfba",
+      "roofColor": "#a96b4b",
+      "windows": "separate"
+    }
+  ]
+}

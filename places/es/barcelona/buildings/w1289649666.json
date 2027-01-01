@@ -1,0 +1,15 @@
+{
+  "id": "w1289649666",
+  "name": "Edifici a prop del carrer de Palma",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json"
+  ],
+  "notes": "Mapped outline and overall height. Open floor data show a change from one level to 5 levels. Lower roof heights and plaster colors are estimates. The street indicates the vicinity only. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3719713,2.1600723],[41.3719892,2.1599825],[41.3719982,2.1599825],[41.3719668,2.1599406],[41.3719308,2.1600005],[41.3719218,2.1600544],[41.3719533,2.1600664],[41.3719488,2.1600963],[41.3719174,2.1600843],[41.3718994,2.1601562],[41.3718859,2.16024],[41.3719353,2.1602579],[41.3719488,2.1601861],[41.3719308,2.1601801],[41.3719353,2.1601621],[41.3719533,2.1601681],[41.3719668,2.1601023]],"top":4,"wall":"#d5cfc2","windows":"separate","roofColor":"#a67f6a"},
+    {"outline":[[41.3719174,2.1600843],[41.3718861,2.1602386],[41.3719356,2.1602564],[41.3719419,2.1602227],[41.371924,2.1602158],[41.3719312,2.1601788],[41.3719356,2.1601623],[41.3719534,2.1601677],[41.3719669,2.1601013]],"base":4,"top":17.5,"wall":"#d5cfc2","windows":"separate","roofColor":"#a67f6a"}
+  ]
+}

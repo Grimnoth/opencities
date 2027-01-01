@@ -1,0 +1,43 @@
+{
+  "id": "w1352274331",
+  "name": "Hokkaido Shimbun",
+  "by": "gdilla",
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/1352274331",
+    "https://www.hokkaido-np.co.jp/movies/detail/6361352713112/"
+  ],
+  "notes": "The height is estimated from its 9 floors at 3.5 m each, because the height from the survey was too low for them. The company's own page says 9 floors, and OpenStreetMap says 8. The outline is OpenStreetMap's. The plain shape and the color are estimated too.",
+  "sections": [
+    {
+      "outline": [
+        [
+          43.061289,
+          141.3613701
+        ],
+        [
+          43.0606679,
+          141.3615271
+        ],
+        [
+          43.0606655,
+          141.3615951
+        ],
+        [
+          43.0607424,
+          141.362115
+        ],
+        [
+          43.0613435,
+          141.361966
+        ],
+        [
+          43.0613671,
+          141.3619109
+        ]
+      ],
+      "top": 31.5,
+      "wall": "#cbc7bd",
+      "windows": "auto"
+    }
+  ]
+}

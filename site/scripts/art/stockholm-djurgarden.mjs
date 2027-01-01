@@ -4,7 +4,7 @@
 import { groundFrom } from "../../../packages/opencities/src/builder/bridges.mjs";
 import { figure, kit, more, plan, read, spread, turned } from "./stockholm-kit.mjs";
 
-const { PI, cos, sin, hypot } = Math, SELF = "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/stockholm-djurgarden.mjs", CREDIT = "OpenCities, landmarks on Djurgården drawn in code";
+const { PI, cos, sin, hypot } = Math, SELF = "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/stockholm-djurgarden.mjs", CREDIT = "Landmark drawings for OpenCities, by jgerell";
 const NOTE = "Drawn in code. The plan is from OpenStreetMap. Heights, windows and colors are estimated from openly licensed photos, listed in SOURCES.md.";
 const GOLD = "gold #c79b45", HOLE = "paint #2b2623", IRON = "metal #2f3133", WHITE = "paint #e9e4d8", GREEN = "copper #6a9a86", PANE = "glass #5f7079", FOOT = "stone #8d8a83", LAMP = "lamp #ffe2a0";
 const save = (k, o) => k.save({ source: SELF, credit: CREDIT, ...o, notes: `${NOTE} ${o.notes ?? ""}`.trim() });

@@ -1,0 +1,21 @@
+{
+  "id": "w1317573707",
+  "name": "Cortland Broad Street",
+  "by": "jasoncartwright",
+  "facts": {
+    "height": {
+      "value": 111,
+      "source": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_and_structures_in_the_Birmingham_metropolitan_area",
+      "checked": "2026-12-27"
+    }
+  },
+  "shapeSources": [
+    "https://environment.data.gov.uk/survey",
+    "https://www.openstreetmap.org/way/1317573707"
+  ],
+  "notes": "Finished after the laser scan of 2022, so only the outline and the full height are known. Colors are estimated.",
+  "sections": [
+    {"outline":[[52.4741569,-1.9168297],[52.4744174,-1.9162472],[52.4745386,-1.9163947],[52.4742781,-1.9169772]],"top":108,"wall":"#8b7f74","windows":"separate"},
+    {"outline":[[52.4742153,-1.9167427],[52.4743949,-1.9163372],[52.4744758,-1.916433],[52.4742961,-1.916843]],"base":108,"top":111,"wall":"#6d675f","windows":"none"}
+  ]
+}

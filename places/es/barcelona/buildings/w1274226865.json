@@ -1,0 +1,17 @@
+{
+  "id": "w1274226865",
+  "name": "Edifici del Poble-sec",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json"
+  ],
+  "notes": "Mapped outline and overall height. Open floor data show a change from 6 levels to 8 levels. Lower roof heights and plaster colors are estimates. The street indicates the vicinity only. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3741317,2.1680047],[41.3741227,2.1679987],[41.3740868,2.1681064],[41.3742844,2.1682142],[41.3743158,2.1681005],[41.3741542,2.1680166]],"top":21,"wall":"#dccbaa","windows":"separate","roofColor":"#a67f6a"},
+    {"outline":[[41.3741232,2.1681263],[41.3742328,2.1681861],[41.3742445,2.168145],[41.3742002,2.1681221],[41.3742108,2.1680876],[41.3742542,2.1681107],[41.3742646,2.1680739],[41.3741544,2.1680168]],"base":21,"top":28,"wall":"#dccbaa","windows":"separate","roofColor":"#a67f6a"},
+    {"outline":[[41.3740881,2.1681072],[41.3741232,2.1681263],[41.3741544,2.1680168],[41.3741227,2.1679987]],"base":21,"top":24.5,"wall":"#dccbaa","windows":"separate","roofColor":"#a67f6a"},
+    {"outline":[[41.3742328,2.1681861],[41.3742464,2.1681935],[41.3742784,2.168081],[41.3742646,2.1680739]],"base":21,"top":24.5,"wall":"#dccbaa","windows":"separate","roofColor":"#a67f6a"}
+  ]
+}

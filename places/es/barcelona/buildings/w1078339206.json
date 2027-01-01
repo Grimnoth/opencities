@@ -1,0 +1,18 @@
+{
+  "id": "w1078339206",
+  "name": "Edifici a prop del carrer de Floridablanca",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json"
+  ],
+  "notes": "Mapped outline and overall height. Open floor data show a change from one level to 7 levels. Lower roof heights and plaster colors are estimates. The street indicates the vicinity only. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3781831,2.1582644],[41.3778821,2.158432],[41.3780843,2.1587014],[41.3782999,2.15842]],"top":4,"wall":"#d5cfc2","windows":"separate","roofColor":"#a9a59c"},
+    {"outline":[[41.3779833,2.1583757],[41.3781582,2.1586049],[41.3782101,2.1585372],[41.3781669,2.1584775],[41.3781571,2.1584654],[41.3781362,2.1584944],[41.3781173,2.1584698],[41.3781376,2.1584403],[41.3781231,2.158419],[41.3780593,2.1583333]],"base":4,"top":23.5,"wall":"#d5cfc2","windows":"separate","roofColor":"#a9a59c"},
+    {"outline":[[41.3780915,2.1583154],[41.3781561,2.1584035],[41.3781641,2.158411],[41.3781849,2.1583837],[41.378202,2.158406],[41.3781805,2.1584362],[41.3782332,2.1585071],[41.3782999,2.15842],[41.3781831,2.1582644]],"base":4,"top":23.5,"wall":"#d5cfc2","windows":"separate","roofColor":"#a9a59c"},
+    {"outline":[[41.3780915,2.1583154],[41.3780593,2.1583333],[41.3781231,2.158419],[41.3781561,2.1584035]],"base":4,"top":7.25,"wall":"#d5cfc2","windows":"separate","roofColor":"#a9a59c"},
+    {"outline":[[41.3781669,2.1584775],[41.3782101,2.1585372],[41.3782332,2.1585071],[41.3781885,2.1584471]],"base":4,"top":7.25,"wall":"#d5cfc2","windows":"separate","roofColor":"#a9a59c"}
+  ]
+}

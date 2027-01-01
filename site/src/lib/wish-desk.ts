@@ -1,29 +1,18 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
-import { getVercelOidcToken } from "@vercel/functions/oidc";
 import { type Listed, placeIn, REPO, SITE, where } from "./brand.ts";
-import { firestore } from "./firestore.ts";
+import { database } from "./database.ts";
+import { clean as cleanReports } from "./reports.ts";
 import { type Language, pathOf, textIn } from "./language.ts";
 import { github } from "./github.ts";
+import type { Base } from "./limits.ts";
 import { letter, weeklyLetter } from "./mail.ts";
 import { postTotals } from "./totals.ts";
 import { newPlaces, type Pull, topPeople, type Week } from "./week.ts";
-import { clean, type Desk, oneClick, weeklies, secretOf, tell, totals, trials, wanted, WEEKLY } from "./wishes.ts";
+import { clean, type Desk, oneClick, weeklies, tell, totals, trials, wanted, WEEKLY } from "./wishes.ts";
 
 // Everything the city requests need from outside. Without these settings, as in forks and local copies, the feature is off and nothing is asked or kept.
-const { FIRESTORE_PROJECT: project, GOOGLE_AUDIENCE: audience, GOOGLE_ACCOUNT: account, RESEND_API_KEY: key, FIRESTORE_HOST: host, RESEND_HOST: post = "https://api.resend.com" } = process.env;
-
-/** A pass for the database that lasts an hour. Vercel vouches for this site, so there is no stored key that could leak. */
-let pass: { token: string; until: number } | null = null;
-async function google() {
-  if (host) return "owner"; // the emulator's
-  if (pass && pass.until > Date.now() + 60_000) return pass.token;
-  const ask = async (url: string, body: unknown, token?: string) => { const r = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json", ...(token && { Authorization: `Bearer ${token}` }) }, body: JSON.stringify(body), cache: "no-store", signal: AbortSignal.timeout(10_000) }); if (!r.ok) throw new Error(`Google's sign-in answered ${r.status}`); return r.json(); };
-  const { access_token } = await ask("https://sts.googleapis.com/v1/token", { audience, grantType: "urn:ietf:params:oauth:grant-type:token-exchange", requestedTokenType: "urn:ietf:params:oauth:token-type:access_token", scope: "https://www.googleapis.com/auth/cloud-platform", subjectTokenType: "urn:ietf:params:oauth:token-type:jwt", subjectToken: await getVercelOidcToken() });
-  const { accessToken, expireTime } = await ask(`https://iamcredentials.googleapis.com/v1/projects/-/serviceAccounts/${account}:generateAccessToken`, { scope: ["https://www.googleapis.com/auth/datastore"] }, access_token);
-  pass = { token: accessToken, until: Date.parse(expireTime) };
-  return pass.token;
-}
+const { RESEND_API_KEY: key, RESEND_HOST: post = "https://api.resend.com" } = process.env;
 
 const read = async <T,>(file: string): Promise<T> => JSON.parse(await readFile(join(/*turbopackIgnore: true*/ process.cwd(), "public/places", file), "utf8")) as T;
 /** The cities people can ask for: the world's, without those on the map. */
@@ -36,14 +25,12 @@ async function nameOf(city: string, language: string) {
   return own.find(([id]) => id === city)?.[1] ?? (await cities()).get(city)?.name ?? (await arrived())[city]?.name ?? city;
 }
 
-let secret: string | null = null;
 /** Everything the city requests need, or nothing when this site doesn't take them. */
 export async function desk(): Promise<Desk | null> {
-  if (!project || !key || (!host && (!audience || !account))) return null;
-  const store = firestore(project, google, host);
-  secret ??= await secretOf(store);
+  const base = key ? await database() : null;
+  if (!base) return null;
   const mine: Desk = {
-    store, secret, site: process.env.WISH_SITE ?? SITE, now: Date.now,
+    ...base, site: process.env.WISH_SITE ?? SITE,
     async send(m) {
       const words = textIn((await import(`../i18n/${m.language}.json`)).default, m.language as Language), id = m.id.split("/")[1], says = m.kind === "week" ? weeklyLetter(words, await weekIn(m.language), { site: mine.site, stop: m.stop }) : letter(words, m.kind, await nameOf(m.city, m.language), { go: m.go, stop: m.stop, site: mine.site, place: m.kind === "live" ? (await arrived())[m.city]?.id : undefined });
       const r = await fetch(`${post}/emails`, {
@@ -74,6 +61,8 @@ async function weekIn(language: string): Promise<Week> {
   return { at, places: places.map((p) => { const own = placeIn(p, language); return { id: p.id, name: own.name, where: where(own) }; }), people, wanted: await Promise.all(most.map(async (w) => ({ name: await nameOf(w.city, language), people: w.people }))) };
 }
 
+/** Deletes what is too old, also on a site that has a database and sends no emails. */
+export const sweep = async (base: Base) => (await clean(base)) + (await cleanReports(base));
 /** Writes to everybody whose city went live, and deletes what is too old. */
 export async function round(d: Desk) {
   // The day's two totals. Whatever goes wrong with them, everything else goes on.
@@ -97,5 +86,5 @@ export async function round(d: Desk) {
     if (about && trial) weekly += await weeklies(d, about, true);
     if (about && due) weekly += await weeklies(d, about);
   }
-  return { sent, weekly, deleted: await clean(d) };
+  return { sent, weekly, deleted: await sweep(d) };
 }

@@ -91,7 +91,7 @@
   "populationSource": "https://www.openstreetmap.org/node/836898657",
   "qualifies": "Torbay has about 7,395 people.",
   "osm": "node/836898657",
-  "wikidata": null,
+  "wikidata": "Q7825435",
   "style": "stjohns",
   "maintainers": [
     "demetree"

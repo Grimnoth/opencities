@@ -1,0 +1,38 @@
+{
+ "id": "w801827241",
+ "name": "Derby by Mark-Taylor",
+ "by": "gdilla",
+ "shapeSources": [
+  "https://dtphx.org/development/derby",
+  "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+  "https://www.openstreetmap.org/way/801827241"
+ ],
+ "notes": "A plain block on the map's outline. The height is an estimate: 21 floors at 3.45 m, as in PALMtower and Adeline nearby. The building is newer than the USGS laser scan of 2020. Windows and colors are typical.",
+ "sections": [
+  {
+   "outline": [
+    [
+     33.4569794,
+     -112.0718604
+    ],
+    [
+     33.4569787,
+     -112.0717247
+    ],
+    [
+     33.4569772,
+     -112.0714305
+    ],
+    [
+     33.4566849,
+     -112.0714326
+    ],
+    [
+     33.4566871,
+     -112.0718626
+    ]
+   ],
+   "top": 72
+  }
+ ]
+}

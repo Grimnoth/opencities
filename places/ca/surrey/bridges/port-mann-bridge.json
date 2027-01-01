@@ -1,0 +1,49 @@
+{
+  "id": "port-mann-bridge",
+  "name": "Port Mann Bridge",
+  "by": "gdilla",
+  "type": "stayed",
+  "facts": {
+    "height": {
+      "value": 163,
+      "source": "https://en.wikipedia.org/wiki/Port_Mann_Bridge",
+      "checked": "2026-12-28"
+    }
+  },
+  "deck": 56.5,
+  "width": 55,
+  "color": "#eceeee",
+  "towerColor": "#cfcdc6",
+  "mast": {
+    "base": 7,
+    "tip": 4.5
+  },
+  "stays": 36,
+  "backStays": "sides",
+  "towers": [
+    {
+      "at": [
+        49.219735,
+        -122.813105
+      ],
+      "top": 168
+    }
+  ],
+  "ends": [
+    [
+      49.22138,
+      -122.8138
+    ],
+    [
+      49.217803,
+      -122.812306
+    ]
+  ],
+  "shapeSources": [
+    "https://lidar.gov.bc.ca/",
+    "https://www.openstreetmap.org/way/186886529",
+    "https://www.openstreetmap.org/way/186890366",
+    "https://en.wikipedia.org/wiki/Port_Mann_Bridge"
+  ],
+  "notes": "Each tower with its cables is a bridge of its own here, because cables follow the sloping road only around a single tower. The road's height, and the south tower's place and top, come from the province's laser scan of 2024 and 2025. The scan has a gap at the north tower, so its height is taken from the south one, and both stand where the map has them. The page counts 288 cables, as drawn. The width between the outer cables, the towers' thickness and the colors are estimated. Heights here count from the map's zero, 5 m below the sea."
+}

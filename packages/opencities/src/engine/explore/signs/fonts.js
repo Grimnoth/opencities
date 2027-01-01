@@ -1,7 +1,9 @@
 import { metrics, syllables } from './advances.js';
 const capRatio = {
-    Barlow: .7, 'Barlow Condensed': .7, 'Gothic A1': .8,
-    'Libre Baskerville': .77, DINish: .69, Overpass: .7, Tinos: .655, Japanese: .85, Chinese: .85,
+    'Archivo Narrow Regular': .686, Arimo: .716, 'Arimo Bold': .716,
+    Cinzel: .7, 'Stardos Stencil': .694, Bengali: .75, 'Roboto Slab': .711, Cabin: .7,
+    'Archivo Narrow': .686, Barlow: .7, 'Barlow Condensed': .7, 'Gothic A1': .8,
+    'Libre Baskerville': .77, DINish: .69, 'Encode Sans Condensed': .74, Overpass: .7, Tinos: .655, Japanese: .85, Chinese: .85,
 };
 // Separate CSS names prevent a late Latin-ext load from replacing the base face.
 const catalog = Object.entries(metrics).map(([file, [family, weight, em, chars, widths]]) => {
@@ -62,6 +64,12 @@ function estimate(ch) {
 }
 export function coverage(value, face, generic = false, tracking = 0) {
     const parts = catalog.filter(f => f.family === face);
+    // Keep U+02BB even when the primary face lacks the Hawaiian ʻokina.
+    if ((face === 'Libre Baskerville' || face === 'Roboto Slab') && value.includes('ʻ')) {
+        const fallback = catalog.find(f => f.family === 'Tinos' && f.advances.has('ʻ'));
+        if (fallback)
+            parts.push(fallback);
+    }
     if (generic && !/\p{Script=Latin}/u.test(value) && /\p{Script=Cyrillic}/u.test(value)) {
         parts.sort((a, b) => Number(b.font.file.includes('cyrillic')) - Number(a.font.file.includes('cyrillic')));
     }
@@ -95,10 +103,11 @@ export function label(value, face, cap, tracking = 0, generic = false) {
         fonts.push(first);
     // The local CJK plates were sized for full ems, including their punctuation.
     const device = missing && (generic || /[\p{Script=Greek}\p{Script=Georgian}\p{Script=Armenian}\p{Script=Ethiopic}]/u.test(value) || joined.test(value) || rtl.test(value));
-    const local = face === 'Japanese' ? '"Hiragino Sans", "Yu Gothic", "Noto Sans CJK JP", '
-        : face === 'Chinese' ? '"PingFang HK", "Microsoft JhengHei", "Noto Sans CJK HK", '
-            : face === 'Gothic A1' ? '"Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans CJK KR", ' : '';
-    const family = fonts.map(f => `"${f.family}", `).join('') + (device ? fallback : local + 'sans-serif');
+    const local = face === 'Bengali' ? '"Kohinoor Bangla", "Noto Sans Bengali", "Nirmala UI", '
+        : face === 'Japanese' ? '"Hiragino Sans", "Yu Gothic", "Noto Sans CJK JP", '
+            : face === 'Chinese' ? '"PingFang HK", "Microsoft JhengHei", "Noto Sans CJK HK", '
+                : face === 'Gothic A1' ? '"Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans CJK KR", ' : '';
+    const family = fonts.map(f => `"${f.family}", `).join('') + (device && face !== 'Bengali' ? fallback : local + 'sans-serif');
     const direction = rtl.test(value.match(/\p{L}/u)?.[0] ?? '') ? 'rtl' : 'ltr';
     const run = { kind: 'text', value, size, scale: 1, spacing: tracking * size, device, direction,
         family, weight: fonts[0]?.weight ?? 700, fonts, width: advance * size, ascent: cap, descent: size * .2, overhang: 0 };

@@ -1,16 +1,19 @@
 import * as THREE from "three";
 import type { Solid } from "../pick.ts";
 import type { World } from "./collide.ts";
-import { frontsOf, inside, reach, SEEN, TALL } from "./fronts.ts";
+import { type Front, frontsOf, inside, reach, SEEN, TALL } from "./fronts.ts";
 import { cardOf, nowIn, openNow, readHours, type State, type Week } from "./hours.ts";
 import type { Plate } from "./plates.ts";
 import type { Paths } from "./streets.ts";
-import type { Roads } from "./roads.ts";
+import { roadsOf, type Roads } from "./roads.ts";
 import { COLORS, LONG, OUT, sortOf } from "../open.ts";
+import { WINDOW } from "./puddles.ts";
 
 export type Shop = { id: string; name: string; kind: string; at: [lat: number, lon: number]; address?: string; website?: string; hours?: string; level?: string; checked?: string };
 /** `street.json`, which the builder writes for every place. */
 export type ShopFile = { paths?: Paths; timeZone: string; shops: Shop[] };
+/** What a shop takes of its wall: how far it reaches to each side of `x` and `z`, and how high. `low` is the lower edge of its sign where it has no window of its own. */
+export type ShopSpace = { x: number; z: number; nx: number; nz: number; left: number; right: number; low?: number; high: number };
 /** What someone reads after choosing a sign. */
 export type ShopCard = Shop & { week: Week | null; now: State | null; /** The day there now, Monday first. */ day: number };
 export type Sign = { shop: Shop; wall: Solid; x: number; y: number; z: number; /** Points away from the wall. */ nx: number; nz: number; wide: number };
@@ -22,6 +25,10 @@ const GROUPS: [RegExp, string][] = [
   [/^(bank|dry_cleaning|laundry|copyshop|travel_agency|ticket|storage_rental|car_repair|car|tailor|optician|hairdresser|beauty|massage|tattoo|cosmetics)$/, "#31404c"],
 ];
 const colorOf = (kind: string) => GROUPS.find(([r]) => r.test(kind))?.[1] ?? "#1f5273";
+/** The streets that shops face where a place paves its walking streets, which are then no streets for cars: those for cars, the walking streets, and the edges of the paved squares.
+ * People walk under an awning there, so a walking street counts as its middle line, without width. */
+export const shopStreets = (streets: [width: number, ...line: number[]][], paths: Paths) => roadsOf([...streets, ...paths.walk.map(([, ...line]): [number, ...number[]] => [0, ...line]), ...paths.plazas.map((ring): [number, ...number[]] => [0, ...ring, ring[0], ring[1]])]);
+
 /** A shop on another floor has no sign on the street. */
 const onStreet = (s: Shop) => !s.level || s.level.split(";").some((v) => v.trim() === "0");
 const wallCell = (x: number, z: number) => `${Math.floor(x / 12)},${Math.floor(z / 12)}`;
@@ -131,12 +138,24 @@ const paneFragment = /* glsl */ `
     gl_FragColor = vec4(mix(c, uHorizon, smoothstep(uFar * 0.32, uFar * 1.25, vDist)), seen * 0.94);
   }`;
 
+const cellOf = (x: number, z: number) => `${Math.floor(x / CELL)},${Math.floor(z / CELL)}`;
+const put = <T>(lists: Map<string, T[]>, k: string, v: T) => { const l = lists.get(k); if (l) l.push(v); else lists.set(k, [v]); };
+/** Sorts a place's shops by where they are, some at a time. All of a large city's at once would freeze a phone. */
+export async function sortShops(file: ShopFile, spot: (at: [number, number]) => readonly [x: number, z: number], rest?: () => Promise<void>) {
+  const cells = new Map<string, Shop[]>();
+  for (const [i, s] of file.shops.entries()) {
+    if (rest && i && i % 1500 === 0) await rest();
+    if (onStreet(s)) put(cells, cellOf(...spot(s.at)), s);
+  }
+  return cells;
+}
+
 /** Signs over the shop doors. They go up as someone comes near, and share one picture. */
-export function shopsOf(scene: THREE.Scene, world: World, roads: Roads, file: ShopFile, spot: (at: [number, number]) => readonly [x: number, z: number], uniforms: Record<string, THREE.IUniform>, small: boolean, plates?: (x: number, z: number) => Plate[]) {
-  const slots = small ? 48 : 96, rows = slots / COLS, waiting = new Map<string, Shop[]>(), taken = new Map<string, Sign[]>(), up = new Map<string, Sign[]>(), key = (x: number, z: number) => `${Math.floor(x / CELL)},${Math.floor(z / CELL)}`;
-  const put = <T>(into: Map<string, T[]>, k: string, v: T) => { const l = into.get(k); if (l) l.push(v); else into.set(k, [v]); };
-  const waitForWall = (shop: Shop) => put(waiting, key(...spot(shop.at)), shop);
-  for (const s of file.shops) if (onStreet(s)) waitForWall(s);
+export function shopsOf(scene: THREE.Scene, world: World, roads: Roads, file: ShopFile, spot: (at: [number, number]) => readonly [x: number, z: number], uniforms: Record<string, THREE.IUniform>, small: boolean, plates?: (x: number, z: number) => Plate[], /** The businesses whose names already hang on an upper floor, from lights.json, which can arrive later. They get no sign on the street. */ upstairs: () => ReadonlySet<string> | null = () => null, /** The shops from `sortShops`, when there was time to sort them ahead. */ sorted?: Map<string, Shop[]>, /** The place's own colors for awnings. */ cloths?: string[]) {
+  const slots = small ? 48 : 96, rows = slots / COLS, taken = new Map<string, Sign[]>(), up = new Map<string, Sign[]>();
+  const waiting = sorted ?? new Map<string, Shop[]>(), waitForWall = (shop: Shop) => put(waiting, cellOf(...spot(shop.at)), shop);
+  if (!sorted) for (const s of file.shops) if (onStreet(s)) waitForWall(s);
+  let revision = 0;
   const shown: (Sign | null)[] = Array(slots).fill(null), weeks = new Map<Shop, Week | null>();
   const sheet = new THREE.DataTexture(new Uint8Array(COLS * W * rows * H * 4), COLS * W, rows * H), strip = Object.assign(document.createElement("canvas"), { width: W, height: H }), pen = strip.getContext("2d")!, page = new THREE.CanvasTexture(strip);
   Object.assign(sheet, { minFilter: THREE.LinearMipmapLinearFilter, magFilter: THREE.LinearFilter, generateMipmaps: true, anisotropy: 8, needsUpdate: true });
@@ -167,16 +186,25 @@ export function shopsOf(scene: THREE.Scene, world: World, roads: Roads, file: Sh
     }
     glass.attributes.position.needsUpdate = true; glass.attributes.aAt.needsUpdate = true;
   };
-  const fronts = frontsOf(scene, world, roads, uniforms, small, shown, taken, colorOf, plates, (k) => open[k * stride], (k, fits) => plain(k, !fits));
+  /** What each shop takes of its wall. It stays known when the sign goes out of sight. */
+  const spaces = new Map<Sign, ShopSpace>();
+  let known: ShopSpace[] | undefined;
+  const take = (s: Sign, front: Front | null) => {
+    const half = s.wide / 2, next: ShopSpace = { x: s.x, z: s.z, nx: s.nx, nz: s.nz, left: Math.min(-half, front?.left ?? 0), right: Math.max(half, front?.right ?? 0), low: front ? undefined : s.y - TALL / 2, high: s.y + TALL / 2 }, was = spaces.get(s);
+    if (was && Math.abs(was.left - next.left) + Math.abs(was.right - next.right) < 0.05 && was.low === next.low) return;
+    spaces.set(s, next); known = undefined;
+  };
+  const fronts = frontsOf(scene, world, roads, uniforms, small, shown, taken, colorOf, plates, (k) => open[k * stride], (k, front) => { plain(k, !front); if (shown[k]) take(shown[k], front); }, cloths);
   let lastX = Infinity, lastZ = 0, wanted: Sign[] = [], todo: Shop[] = [], fresh = false;
-  let lastWalls: Solid[] | undefined, mounted = new Set<Solid>();
+  let lastWalls: Solid[] | undefined, mounted = new Set<Solid>(), above: ReadonlySet<string> | null = null;
 
-  /** Forget signs whose walls have streamed out, including their reserved space on the wall. */
-  const forget = (wall: Set<Solid>) => {
+  /** Forget signs whose walls have streamed out, or whose names hang on an upper floor, including their reserved space on the wall. */
+  const forget = (stays: (s: Sign) => boolean) => {
     for (const [k, signs] of up) {
       const live = signs.filter((s) => {
-        if (wall.has(s.wall)) return true;
+        if (stays(s)) return true;
         waitForWall(s.shop);
+        if (spaces.delete(s)) known = undefined;
         const place = wallCell(s.x, s.z), others = taken.get(place)!.filter((o) => o !== s);
         if (others.length) taken.set(place, others); else taken.delete(place);
         fronts.changed(s);
@@ -185,7 +213,7 @@ export function shopsOf(scene: THREE.Scene, world: World, roads: Roads, file: Sh
       if (live.length) up.set(k, live); else up.delete(k);
     }
     let removed = false;
-    for (const [i, s] of shown.entries()) if (s && !wall.has(s.wall)) {
+    for (const [i, s] of shown.entries()) if (s && !stays(s)) {
       shown[i] = null;
       fronts.clear(i);
       at.fill(0, i * stride * 3, (i + 1) * stride * 3); paneAt.fill(0, i * 36, (i + 1) * 36);
@@ -225,15 +253,24 @@ export function shopsOf(scene: THREE.Scene, world: World, roads: Roads, file: Sh
   };
 
   return {
+    /** The windows actually lit at street level, without their names. */
+    lights() {
+      return shown.flatMap((s, i) => s && open[i * stride] === 1 ? [{
+        x: s.x + s.nx * 0.1, y: world.ground(s.x + s.nx, s.z + s.nz) + 1.8, z: s.z + s.nz * 0.1,
+        width: Math.min(4, s.wide / 2), color: new THREE.Color().setRGB(...COLORS[sortOf(s.shop.kind)] as [number, number, number]), counts: WINDOW,
+      }] : []);
+    },
     /** Keeps the nearest signs up as someone moves. A little work each frame, so nothing stutters. */
     follow(renderer: THREE.WebGLRenderer, x: number, z: number, solids?: Solid[]) {
-      let wallsChanged = false, removed = false;
+      let wallsChanged = false, removed = false, moot = false;
       if (solids && solids !== lastWalls) {
         lastWalls = solids;
         const next = new Set(solids);
         wallsChanged = next.size !== mounted.size || solids.some((s) => !mounted.has(s));
-        if (wallsChanged) { mounted = next; removed = forget(next); }
+        if (wallsChanged) { mounted = next; removed = forget((s) => next.has(s.wall)); }
       }
+      const hung = upstairs();
+      if (hung !== above) { above = hung; moot = true; if (forget((s) => !hung?.has(s.shop.id))) removed = true; }
       const moved = Math.hypot(x - lastX, z - lastZ) > 6;
       if (moved || wallsChanged) {
         lastX = x; lastZ = z;
@@ -243,11 +280,13 @@ export function shopsOf(scene: THREE.Scene, world: World, roads: Roads, file: Sh
       }
       const until = performance.now() + 2.5;
       while (todo.length && performance.now() < until) {
-        const shop = todo.shift()!, s = hang(world, roads, shop, spot(shop.at), taken, plates);
-        if (s) { put(up, key(s.x, s.z), s); fronts.changed(s); fresh = true; }
+        const shop = todo.shift()!;
+        if (above?.has(shop.id)) continue;
+        const s = hang(world, roads, shop, spot(shop.at), taken, plates);
+        if (s) { put(up, cellOf(s.x, s.z), s); fronts.changed(s); fresh = true; }
         else if (solids) waitForWall(shop);
       }
-      if (moved || wallsChanged || (fresh && !todo.length) || (fresh && !wanted.length)) {
+      if (moved || wallsChanged || moot || (fresh && !todo.length) || (fresh && !wanted.length)) {
         fresh = false;
         const near: [number, Sign][] = [], n = Math.ceil(SEEN / CELL), cx = Math.floor(x / CELL), cz = Math.floor(z / CELL);
         for (let i = -n; i <= n; i++) for (let j = -n; j <= n; j++) for (const s of up.get(`${cx + i},${cz + j}`) ?? []) { const d = Math.hypot(s.x - x, s.z - z); if (d < SEEN + 6) near.push([d, s]); }
@@ -268,8 +307,9 @@ export function shopsOf(scene: THREE.Scene, world: World, roads: Roads, file: Sh
         const now = nowIn(file.timeZone);
         if (now[1] !== clock[1] || now[0] !== clock[0]) { clock = now; shown.forEach((_, k) => { if (tell(k)) changed++; }); }
       }
+      if (changed || removed) revision++;
       if (changed || removed) for (const a of [...Object.values(g.attributes), ...Object.values(glass.attributes)]) (a as THREE.BufferAttribute).needsUpdate = true;
-      fronts.follow(renderer, !todo.length);
+      fronts.follow(!todo.length);
     },
     /** The shop whose sign a ray meets first, unless a wall is in front of it. */
     under({ origin: o, direction: d }: THREE.Ray, blocked: (far: number) => boolean): ShopCard | null {
@@ -286,6 +326,10 @@ export function shopsOf(scene: THREE.Scene, world: World, roads: Roads, file: Sh
       return cardOf(shop, file.timeZone, weekOf(shop));
     },
     /** How many signs are up, for tests. */
+    revision: () => revision,
+    /** The wall that shops take, so that no house front covers them. The same list until something changes. */
+    spaces: () => (known ??= [...spaces.values()]),
+    up: () => shown.filter((s): s is Sign => Boolean(s)),
     count: () => shown.filter(Boolean).length,
     dispose() { fronts.dispose(); mesh.removeFromParent(); panes.removeFromParent(); g.dispose(); glass.dispose(); panes.material.dispose(); mesh.material.dispose(); sheet.dispose(); page.dispose(); },
   };

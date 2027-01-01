@@ -1,0 +1,29 @@
+{
+  "about": "San Miguel de Tucumán, on a warm plain below green mountains: white and gray render, cream plaster and red brick apartment towers over low houses with flat roofs, sheet metal and some clay tile, among orange trees and lapachos.",
+  "walls": [
+    "#e4ded2",
+    "#d8cdb9",
+    "#b98a70",
+    "#c9c5bc",
+    "#a5705a",
+    "#ebe7de",
+    "#cdb79a"
+  ],
+  "roofs": [
+    "#aaa69d",
+    "#94918b",
+    "#bdb7ac"
+  ],
+  "ground": "#a39e8c",
+  "road": "#646467",
+  "green": "#557a40",
+  "tiles": [
+    "#a2614a",
+    "#94958f",
+    "#b0704f",
+    "#8a8c8c"
+  ],
+  "wild": "#4c6b3c",
+  "clear": 30000,
+  "glass": 0.25
+}

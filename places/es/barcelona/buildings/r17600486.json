@@ -1,0 +1,20 @@
+{
+  "id": "r17600486",
+  "name": "Edifici a prop del carrer de Margarit",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/street.json"
+  ],
+  "notes": "Mapped outline and overall height. Open floor data show a change from one level to 8 levels. Lower roof heights and plaster colors are estimates. The street indicates the vicinity only. Ground-floor glazing near n2434563732. The map locates the premises. Door position, width and finish are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3744955,2.1635386],[41.3743922,2.1635027],[41.3743787,2.1635506],[41.3743383,2.1637601],[41.3743832,2.1637781],[41.3744371,2.1637961],[41.374482,2.1635865]],"top":4,"wall":"#e2d6bf","windows":"separate","roofColor":"#b9a592"},
+    {"outline":[[41.374348,2.16371],[41.374448,2.1637452],[41.3744818,2.1635876],[41.3743786,2.1635515]],"base":4,"top":28,"wall":"#e2d6bf","windows":"separate","roofColor":"#b9a592"},
+    {"outline":[[41.374448,2.1637452],[41.374348,2.16371],[41.3743383,2.1637601],[41.3744371,2.1637961]],"base":4,"top":24.57,"wall":"#e2d6bf","windows":"separate","roofColor":"#b9a592"},
+    {"outline":[[41.374341,2.1637626],[41.3743799,2.1637782],[41.3743804,2.163776],[41.3743415,2.1637604]],"top":3.31,"wall":"#bd9e82","windows":"none","roofColor":"#bd9e82"},
+    {"outline":[[41.3743685,2.1637748],[41.3743782,2.1637787],[41.3743785,2.1637772],[41.3743688,2.1637733]],"top":2.93,"wall":"#654f40","windows":"none","roofColor":"#654f40"},
+    {"outline":[[41.3743423,2.1637641],[41.3743671,2.163774],[41.3743673,2.1637727],[41.3743426,2.1637628]],"base":0.31,"top":2.93,"wall":"#575251","windows":"none","roofColor":"#575251"}
+  ]
+}

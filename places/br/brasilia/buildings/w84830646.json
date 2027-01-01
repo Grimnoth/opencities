@@ -1,0 +1,139 @@
+{
+ "id": "w84830646",
+ "name": "JK Memorial",
+ "by": "gonzalolebron",
+ "facts": {
+  "height": {
+   "value": 28,
+   "source": "https://pt.wikipedia.org/wiki/Memorial_JK",
+   "checked": "2026-12-28"
+  }
+ },
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/84830646",
+  "https://pt.wikipedia.org/wiki/Memorial_JK",
+  "https://commons.wikimedia.org/wiki/File:07_12_2023_-_-TBT_Bras%C3%ADlia,_h%C3%A1_36_anos_Patrim%C3%B4nio_Mundial_pela_Unesco_(53380562302).jpg"
+ ],
+ "notes": "28 m is the pedestal alone. Its curved top and the statue by Honório Peçanha are left out on purpose, because they are protected works. The pedestal's exact spot and width are estimated from a photo. The low building has the map's outline and height. Designed by Oscar Niemeyer (died 2012), so it stays simple.",
+ "sections": [
+  {
+   "outline": [
+    [
+     -15.783985,
+     -47.912879
+    ],
+    [
+     -15.783913,
+     -47.913108
+    ],
+    [
+     -15.78373,
+     -47.913047
+    ],
+    [
+     -15.783643,
+     -47.913324
+    ],
+    [
+     -15.783826,
+     -47.913385
+    ],
+    [
+     -15.783727,
+     -47.913698
+    ],
+    [
+     -15.784057,
+     -47.913809
+    ],
+    [
+     -15.784096,
+     -47.913822
+    ],
+    [
+     -15.784242,
+     -47.913872
+    ],
+    [
+     -15.784312,
+     -47.91365
+    ],
+    [
+     -15.784367,
+     -47.913669
+    ],
+    [
+     -15.784396,
+     -47.913576
+    ],
+    [
+     -15.784666,
+     -47.913666
+    ],
+    [
+     -15.784754,
+     -47.913388
+    ],
+    [
+     -15.784488,
+     -47.913299
+    ],
+    [
+     -15.78456,
+     -47.913072
+    ]
+   ],
+   "top": 5.2,
+   "wall": "#eceae4",
+   "roofColor": "#dedbd3",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     -15.784622,
+     -47.913172
+    ],
+    [
+     -15.784622,
+     -47.913148
+    ],
+    [
+     -15.784598,
+     -47.913148
+    ],
+    [
+     -15.784598,
+     -47.913172
+    ]
+   ],
+   "top": 14,
+   "wall": "#c9c6bd",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     -15.784619,
+     -47.913169
+    ],
+    [
+     -15.784619,
+     -47.913151
+    ],
+    [
+     -15.784601,
+     -47.913151
+    ],
+    [
+     -15.784601,
+     -47.913169
+    ]
+   ],
+   "base": 14,
+   "top": 28,
+   "wall": "#c9c6bd",
+   "windows": "none"
+  }
+ ]
+}

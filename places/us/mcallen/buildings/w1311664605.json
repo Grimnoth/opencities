@@ -1,0 +1,247 @@
+{
+ "id": "w1311664605",
+ "name": "Meetinghouse beside the McAllen Texas Temple",
+ "by": "tbrecheisen",
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/1311664605",
+  "https://www.usgs.gov/3d-elevation-program"
+ ],
+ "notes": "A simple shape. The roofs and the steeple have their places and heights from the 2022 laser scan. The colors and windows are typical, not recorded.",
+ "sections": [
+  {
+   "outline": [
+    [
+     26.2684068,
+     -98.2115687
+    ],
+    [
+     26.2685593,
+     -98.2113258
+    ],
+    [
+     26.2689971,
+     -98.2116676
+    ],
+    [
+     26.2688446,
+     -98.2119105
+    ]
+   ],
+   "top": 9.3,
+   "roof": "gable",
+   "roofHeight": 4.9,
+   "wall": "#cdbb9f",
+   "windows": "separate",
+   "roofColor": "#8d867a"
+  },
+  {
+   "outline": [
+    [
+     26.2683916,
+     -98.2114688
+    ],
+    [
+     26.26847,
+     -98.211344
+    ],
+    [
+     26.2685222,
+     -98.2113848
+    ],
+    [
+     26.2684439,
+     -98.2115096
+    ]
+   ],
+   "top": 9.3,
+   "roof": "gable",
+   "roofHeight": 2.6,
+   "wall": "#cdbb9f",
+   "windows": "separate",
+   "roofColor": "#8d867a",
+   "ridge": "short"
+  },
+  {
+   "outline": [
+    [
+     26.2688817,
+     -98.2118515
+    ],
+    [
+     26.26896,
+     -98.2117267
+    ],
+    [
+     26.269013,
+     -98.2117681
+    ],
+    [
+     26.2689347,
+     -98.2118928
+    ]
+   ],
+   "top": 8.2,
+   "roof": "gable",
+   "roofHeight": 2.2,
+   "wall": "#cdbb9f",
+   "windows": "separate",
+   "roofColor": "#8d867a",
+   "ridge": "short"
+  },
+  {
+   "outline": [
+    [
+     26.2688112,
+     -98.2116668
+    ],
+    [
+     26.2688751,
+     -98.211565
+    ],
+    [
+     26.268934,
+     -98.211611
+    ],
+    [
+     26.2688701,
+     -98.2117128
+    ]
+   ],
+   "top": 7.4,
+   "roof": "gable",
+   "roofHeight": 2.9,
+   "wall": "#cdbb9f",
+   "windows": "separate",
+   "roofColor": "#8d867a"
+  },
+  {
+   "outline": [
+    [
+     26.2685809,
+     -98.2114869
+    ],
+    [
+     26.2686448,
+     -98.2113852
+    ],
+    [
+     26.2687081,
+     -98.2114346
+    ],
+    [
+     26.2686442,
+     -98.2115364
+    ]
+   ],
+   "top": 7.4,
+   "roof": "gable",
+   "roofHeight": 2.9,
+   "wall": "#cdbb9f",
+   "windows": "separate",
+   "roofColor": "#8d867a"
+  },
+  {
+   "outline": [
+    [
+     26.2687164,
+     -98.2118178
+    ],
+    [
+     26.2687803,
+     -98.211716
+    ],
+    [
+     26.2688392,
+     -98.211762
+    ],
+    [
+     26.2687753,
+     -98.2118637
+    ]
+   ],
+   "top": 7.4,
+   "roof": "gable",
+   "roofHeight": 2.9,
+   "wall": "#cdbb9f",
+   "windows": "separate",
+   "roofColor": "#8d867a"
+  },
+  {
+   "outline": [
+    [
+     26.2684861,
+     -98.2116379
+    ],
+    [
+     26.26855,
+     -98.2115362
+    ],
+    [
+     26.2686133,
+     -98.2115856
+    ],
+    [
+     26.2685494,
+     -98.2116874
+    ]
+   ],
+   "top": 7.4,
+   "roof": "gable",
+   "roofHeight": 2.9,
+   "wall": "#cdbb9f",
+   "windows": "separate",
+   "roofColor": "#8d867a"
+  },
+  {
+   "outline": [
+    [
+     26.2684235,
+     -98.2114215
+    ],
+    [
+     26.268441,
+     -98.2113936
+    ],
+    [
+     26.2684661,
+     -98.2114131
+    ],
+    [
+     26.2684485,
+     -98.2114411
+    ]
+   ],
+   "top": 13.6,
+   "roof": "flat",
+   "wall": "#e6dfd0",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     26.2684292,
+     -98.2114204
+    ],
+    [
+     26.268442,
+     -98.2113999
+    ],
+    [
+     26.2684604,
+     -98.2114143
+    ],
+    [
+     26.2684475,
+     -98.2114348
+    ]
+   ],
+   "base": 13.6,
+   "top": 20.4,
+   "roof": "pointed",
+   "roofHeight": 5.2,
+   "wall": "#e6dfd0",
+   "windows": "none",
+   "roofColor": "#c9c4b8"
+  }
+ ]
+}

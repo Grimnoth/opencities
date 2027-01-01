@@ -1,0 +1,17 @@
+{
+  "id": "w249402450",
+  "name": "Edifici a prop del carrer del Comte d'Urgell",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json"
+  ],
+  "notes": "Mapped outline and overall height. Open floor data show a change from one level to 7 levels. Lower roof heights and plaster colors are estimates. The street indicates the vicinity only. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3794946,2.1626646],[41.3795171,2.1626706],[41.3795216,2.1624071],[41.3794272,2.1624071],[41.3793599,2.1624969]],"top":4,"wall":"#cfae8c","windows":"separate","roofColor":"#a9a59c"},
+    {"outline":[[41.3794459,2.1624733],[41.3793958,2.1625417],[41.3794627,2.1626249],[41.3795028,2.1625696],[41.3795188,2.1625706],[41.3795198,2.1625075],[41.379495,2.1625083],[41.3794949,2.1624736]],"base":4,"top":21,"wall":"#cfae8c","windows":"separate","roofColor":"#a9a59c"},
+    {"outline":[[41.3793958,2.1625417],[41.3794459,2.1624733],[41.3795204,2.1624731],[41.3795211,2.1624348],[41.37952,2.1624071],[41.3794265,2.1624081],[41.3793624,2.1624936]],"base":4,"top":18.17,"wall":"#cfae8c","windows":"separate","roofColor":"#a9a59c"},
+    {"outline":[[41.3795028,2.1625696],[41.3794627,2.1626249],[41.3794776,2.1626434],[41.3795121,2.1625989],[41.3795126,2.1625702]],"base":4,"top":6.83,"wall":"#cfae8c","windows":"separate","roofColor":"#a9a59c"}
+  ]
+}

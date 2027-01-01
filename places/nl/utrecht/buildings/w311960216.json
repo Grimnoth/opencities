@@ -1,0 +1,85 @@
+{
+ "id": "w311960216",
+ "name": "Building under the railway",
+ "by": "trxphxle",
+ "facts": {},
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/311960216",
+  "https://www.ahn.nl/"
+ ],
+ "sections": [
+  {
+   "outline": [
+    [
+     52.078092,
+     5.122625
+    ],
+    [
+     52.078101,
+     5.122625
+    ],
+    [
+     52.078101,
+     5.122632
+    ],
+    [
+     52.07816,
+     5.122683
+    ],
+    [
+     52.078213,
+     5.122529
+    ],
+    [
+     52.078146,
+     5.122486
+    ],
+    [
+     52.078133,
+     5.122522
+    ],
+    [
+     52.078124,
+     5.122529
+    ],
+    [
+     52.078124,
+     5.122537
+    ],
+    [
+     52.078128,
+     5.122537
+    ],
+    [
+     52.078124,
+     5.122551
+    ],
+    [
+     52.078119,
+     5.122544
+    ],
+    [
+     52.078097,
+     5.12261
+    ],
+    [
+     52.078101,
+     5.12261
+    ],
+    [
+     52.078097,
+     5.122625
+    ],
+    [
+     52.078092,
+     5.122617
+    ]
+   ],
+   "top": 3.7,
+   "wall": "#9a938a",
+   "roofColor": "#8a8c8d",
+   "windows": "glass"
+  }
+ ],
+ "notes": "This stands under the railway. The track above it is 5.1 m over the streets in the laser scan AHN4, so the building must end below that. Its own height isn't known, and its color and windows are a guess. Made by site/scripts/art/utrecht-rails.mjs."
+}

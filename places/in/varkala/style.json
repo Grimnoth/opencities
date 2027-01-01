@@ -1,0 +1,12 @@
+{
+  "about": "White, cream and pastel plaster under red clay tiles and gray concrete, among coconut palms, above cliffs of rust-red laterite.",
+  "walls": ["#e8e3d7", "#dfd3b6", "#ebe6dc", "#d4c1a1", "#cfd5c8", "#dcb9a0", "#cdd0cc"],
+  "roofs": ["#a7a39b", "#8d8983", "#bdb8ae"],
+  "ground": "#a08a66",
+  "road": "#66666a",
+  "green": "#4f7d3c",
+  "tiles": ["#a8543c", "#a9a59c", "#934a36", "#8f8c86", "#b5654b", "#b9b3a7", "#7d7a75"],
+  "wild": "#4d773b",
+  "rock": "#a5583a",
+  "glass": 0.2
+}

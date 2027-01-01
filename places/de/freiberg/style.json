@@ -1,0 +1,12 @@
+{
+  "about": "Freiberg, between the Ore Mountains and the Mulde, in Saxony: cream, ochre, white, pale green and rose plaster under steep roofs of dark slate and red-brown tiles.",
+  "walls": ["#ece3cd", "#e3cd9f", "#f1ede3", "#d2d5bd", "#dfc0ab", "#cdc4b4", "#e8dcc2"],
+  "roofs": ["#8f9090", "#777b7f", "#a8a6a0"],
+  "ground": "#8f9a75",
+  "road": "#5b5d61",
+  "green": "#5f7f43",
+  "tiles": ["#54585e", "#6a5a54", "#7f5648", "#5e6166", "#8f5f4c"],
+  "wild": "#657a49",
+  "glass": 0.18,
+  "photo": 0.75
+}

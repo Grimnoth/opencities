@@ -1,0 +1,11 @@
+{
+  "about": "Pale plaster and tile from the years after the war, red-brown brick and some yellow tuff, under dark gray tiles and flat gravel roofs.",
+  "walls": ["#d8d2c4", "#c9bca4", "#e2ded3", "#9c6350", "#bdb8ac", "#cdb994", "#a9a49a"],
+  "roofs": ["#a3a29d", "#8b8b89", "#bdbab2"],
+  "ground": "#a09c93",
+  "road": "#636569",
+  "green": "#5d7a45",
+  "tiles": ["#54575b", "#64666a", "#6f5d55", "#8a5a48", "#4b4f54"],
+  "glass": 0.4,
+  "photo": 0.4
+}

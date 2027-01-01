@@ -1,0 +1,65 @@
+{
+ "id": "w807765059",
+ "name": "Münchener Straße 49b",
+ "by": "Soachkatzl",
+ "shapeSources": [
+  "https://download1.bayernwolke.de/a/lod2/citygml/692_5394.gml"
+ ],
+ "notes": "Walls, eaves and roofs follow the state's 3D model (LoD2). Colors, and the windows and doors of the walls seen from the street, are measured on openly licensed street photos, straightened with the surveyed walls, so they can be off by a few decimeters. Lettering and signs are left out. The other walls and whatever cars and hedges hide are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     48.677025,
+     11.6189979
+    ],
+    [
+     48.6770471,
+     11.6190626
+    ],
+    [
+     48.6770893,
+     11.6190302
+    ],
+    [
+     48.6770673,
+     11.6189656
+    ]
+   ],
+   "top": 9.84,
+   "roofColor": "#9b5b42",
+   "roof": "slope",
+   "roofHeight": 3.8,
+   "slopeToward": 333,
+   "wall": "#e8d594",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     48.6769827,
+     11.6190301
+    ],
+    [
+     48.6770047,
+     11.6190951
+    ],
+    [
+     48.6770471,
+     11.6190626
+    ],
+    [
+     48.677025,
+     11.6189979
+    ]
+   ],
+   "top": 9.84,
+   "roofColor": "#9b5b42",
+   "roof": "slope",
+   "roofHeight": 3.8,
+   "slopeToward": 153,
+   "wall": "#e8d594",
+   "windows": "separate"
+  }
+ ]
+}

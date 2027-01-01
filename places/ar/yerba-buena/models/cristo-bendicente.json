@@ -1,0 +1,17 @@
+{
+  "id": "cristo-bendicente",
+  "name": "Cristo Bendicente",
+  "building": "n2000655530",
+  "by": "gonzalolebron",
+  "at": [
+    -26.79629,
+    -65.36095
+  ],
+  "source": "https://www.openstreetmap.org/copyright",
+  "license": "ODbL-1.0",
+  "near": true,
+  "replaces": [],
+  "notes": "Only the stone terrace and the plain pedestal, on purpose. The sculptor of the statue, Juan Carlos Iramain, died in 1973, so the statue is protected until the end of 2043 and isn't drawn. The place is from OpenStreetMap. The sizes are estimated from Cristosanja.jpg and Cerro_San_Javier_-_Cristo_Bendicente.jpg on Wikimedia Commons, against the 28 m given for the whole.",
+  "corners": [100,0,-100,0,0,200,0,35,0,0,0,-200,-200,-35,200,0,0,-200,0,35,0,0,0,200,145,0,-145,0,0,90,0,83,0,0,0,-90,-90,-83,90,0,0,-90,0,83,0,0,0,90],
+  "faces": [["#87664e","plain",0,1,2,0,2,3,4,5,6,4,6,7,5,0,3,5,3,6,1,4,7,1,7,2,6,3,2,6,2,7],["#f0efec","plain",8,9,10,8,10,11,12,13,14,12,14,15,13,8,11,13,11,14,9,12,15,9,15,10,14,11,10,14,10,15]]
+}

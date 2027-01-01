@@ -1,0 +1,151 @@
+{
+  "id": "w828988671",
+  "name": "Our Lady of Salvation Syriac Catholic Cathedral",
+  "by": "dark13b",
+  "facts": {
+    "height": {
+      "value": 24,
+      "source": "https://www.mesopotamiaheritage.org/en/monuments/la-cathedrale-syriaque-catholique-notre-dame-du-perpetuel-secours-a-bagdad/",
+      "checked": "2026-12-31"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/828988671",
+    "https://en.wikipedia.org/wiki/Our_Lady_of_Salvation_Church,_Baghdad",
+    "https://commons.wikimedia.org/wiki/File:Sayidat_al-Nejat_Cathedral_in_Baghdad.jpg"
+  ],
+  "notes": "1968 modernist Syriac Catholic cathedral in Karrada designed in the form of a boat with a soaring sail roof. Kept to simple copyright-safe sloped and rectangular geometric sections per Iraq copyright rules; total height ~24 m estimated from Wikimedia Commons photos.",
+  "sections": [
+    {
+      "outline": [
+        [
+          33.306978,
+          44.425641
+        ],
+        [
+          33.306884,
+          44.426232
+        ],
+        [
+          33.306884,
+          44.426297
+        ],
+        [
+          33.306902,
+          44.426345
+        ],
+        [
+          33.306928,
+          44.426377
+        ],
+        [
+          33.307144,
+          44.426538
+        ],
+        [
+          33.307185,
+          44.42656
+        ],
+        [
+          33.30722,
+          44.426565
+        ],
+        [
+          33.307252,
+          44.426555
+        ],
+        [
+          33.30758,
+          44.426388
+        ],
+        [
+          33.307315,
+          44.425705
+        ]
+      ],
+      "base": 0,
+      "top": 4.5,
+      "wall": "#d8cfbe",
+      "roofColor": "#cfc5b4",
+      "windows": "separate"
+    },
+    {
+      "outline": [
+        [
+          33.306943,
+          44.426127
+        ],
+        [
+          33.307109,
+          44.426556
+        ],
+        [
+          33.307289,
+          44.426457
+        ],
+        [
+          33.307123,
+          44.426028
+        ]
+      ],
+      "base": 4.5,
+      "top": 12.5,
+      "wall": "#e2dacb",
+      "roofColor": "#d2c8b6",
+      "windows": "separate"
+    },
+    {
+      "outline": [
+        [
+          33.307039,
+          44.426299
+        ],
+        [
+          33.307122,
+          44.426513
+        ],
+        [
+          33.307253,
+          44.426441
+        ],
+        [
+          33.30717,
+          44.426227
+        ]
+      ],
+      "base": 12.5,
+      "top": 21.5,
+      "roof": "slope",
+      "roofHeight": 7,
+      "slopeToward": 205,
+      "wall": "#e6dfd1",
+      "roofColor": "#c9bfb0",
+      "windows": "none"
+    },
+    {
+      "outline": [
+        [
+          33.307163,
+          44.426442
+        ],
+        [
+          33.307171,
+          44.426464
+        ],
+        [
+          33.307189,
+          44.426454
+        ],
+        [
+          33.307181,
+          44.426432
+        ]
+      ],
+      "base": 12.5,
+      "top": 24,
+      "wall": "#c4b9a6",
+      "roofColor": "#c4b9a6",
+      "windows": "none"
+    }
+  ]
+}

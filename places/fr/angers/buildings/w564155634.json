@@ -1,0 +1,23 @@
+{
+  "id": "w564155634",
+  "name": "SAMU - Centre 15",
+  "by": "Alexandrevbr",
+  "facts": {
+    "height": {
+      "value": 8.8,
+      "source": "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+      "checked": "2026-12-28"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/564155634",
+    "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+    "https://www.data.gouv.fr/datasets/mnt-lidar-hd"
+  ],
+  "notes": "IGN LiDAR HD, 0.5 m grid. Median terrain 29.5 m NGF. Roof levels at 4.5, 8.1, 8.8 m above this datum follow continuous surface returns within the mapped plan. Isolated points are omitted. Terrace edges, shallow pitches and rooftop equipment are simplified. Colours and windows are estimated.",
+  "sections": [
+    {"outline":[[47.4805684,-0.5593446],[47.4805963,-0.5594429],[47.4806133,-0.5594306],[47.4806347,-0.5595085],[47.4804926,-0.5595924],[47.4804779,-0.5595389],[47.4803708,-0.5596053],[47.4803318,-0.5594633],[47.4805642,-0.559333]],"top":4.5,"wall":"#e4dfd4","windows":"bands","roofColor":"#92989a"},
+    {"outline":[[47.4805971,-0.5594571],[47.4806057,-0.5594509],[47.4806026,-0.5594383],[47.4805963,-0.5594429],[47.4805642,-0.559333],[47.4803318,-0.5594633],[47.48037,-0.5596025],[47.4804779,-0.5595389],[47.480483,-0.5595576],[47.4804915,-0.5595531],[47.480488,-0.5595402],[47.4806026,-0.5594796]],"top":8.1,"base":4.5,"wall":"#e4dfd4","windows":"bands","roofColor":"#92989a"},
+    {"outline":[[47.4803433,-0.5594941],[47.4803568,-0.559495],[47.4803576,-0.5594685],[47.4803395,-0.5594739]],"base":8.1,"top":8.8,"wall":"#adb2b0","windows":"none","roofColor":"#969d9e"}
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "about": "Honey-white limestone and cream plaster on Ortigia, with pale ocher, pink and gray apartment blocks on the mainland, under faded clay tiles and light roof terraces.",
+  "walls": ["#e0d2b2", "#d6c39c", "#e8deca", "#cfb890", "#dcc3a4", "#d5cdbf", "#e3cdaf"],
+  "roofs": ["#c2b7a4", "#ada498", "#cec5b5"],
+  "ground": "#b3a78f",
+  "road": "#676563",
+  "green": "#6b7a48",
+  "tiles": ["#c0a081", "#b28c6e", "#c9ae90", "#a78268"],
+  "wild": "#7f8154",
+  "rock": "#cbbb99",
+  "clear": 30000,
+  "glass": 0.15
+}

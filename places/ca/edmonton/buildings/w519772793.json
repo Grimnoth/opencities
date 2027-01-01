@@ -1,0 +1,87 @@
+{
+ "id": "w519772793",
+ "name": "College Plaza Professional Building",
+ "by": "gdilla",
+ "facts": {
+  "height": {
+   "value": 76,
+   "source": "https://data.edmonton.ca/d/sz3i-y5ze",
+   "checked": "2026-12-28"
+  }
+ },
+ "shapeSources": [
+  "https://data.edmonton.ca/d/sz3i-y5ze",
+  "https://www.openstreetmap.org/way/519772793"
+ ],
+ "notes": "The tower and the parts on its roof are read from the City of Edmonton's laser scan of June 2025. Thin masts are left out. Colors and windows are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     53.518652,
+     -113.519981
+    ],
+    [
+     53.518647,
+     -113.520464
+    ],
+    [
+     53.518364,
+     -113.520472
+    ],
+    [
+     53.518355,
+     -113.519981
+    ]
+   ],
+   "top": 71,
+   "windows": "auto"
+  },
+  {
+   "outline": [
+    [
+     53.518414,
+     -113.520132
+    ],
+    [
+     53.518566,
+     -113.520132
+    ],
+    [
+     53.518566,
+     -113.520359
+    ],
+    [
+     53.518414,
+     -113.520359
+    ]
+   ],
+   "base": 71,
+   "top": 76,
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     53.518414,
+     -113.520132
+    ],
+    [
+     53.518566,
+     -113.520132
+    ],
+    [
+     53.518566,
+     -113.520298
+    ],
+    [
+     53.518414,
+     -113.520298
+    ]
+   ],
+   "base": 73.3,
+   "top": 76,
+   "windows": "none"
+  }
+ ]
+}

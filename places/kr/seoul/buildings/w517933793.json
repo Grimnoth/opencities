@@ -1,0 +1,53 @@
+{
+  "id": "w517933793",
+  "by": "andyszy",
+  "name": "Jongchinbu Okcheopdang",
+  "shapeSources": [
+    "https://encykorea.aks.ac.kr/Article/E0053022"
+  ],
+  "notes": "The smaller of the two halls of the Joseon royal family's office, one floor under a tiled roof, five bays by three. The outline is from OpenStreetMap. The heights and colors are estimated from its size and its neighbor, Gyeonggeundang.",
+  "sections": [
+    {
+      "outline": [
+        [37.578719, 126.981317],
+        [37.578701, 126.981445],
+        [37.578873, 126.981479],
+        [37.578891, 126.981351]
+      ],
+      "top": 0.8,
+      "wall": "#b9b4a8",
+      "windows": "none",
+      "roof": "flat",
+      "roofColor": "#b9b4a8"
+    },
+    {
+      "outline": [
+        [37.57873, 126.981329],
+        [37.578715, 126.981439],
+        [37.578862, 126.981467],
+        [37.578878, 126.981357]
+      ],
+      "base": 0.8,
+      "top": 4.6,
+      "wall": "#a5533f",
+      "windows": "none",
+      "roof": "flat",
+      "roofColor": "#3f4246"
+    },
+    {
+      "outline": [
+        [37.578718, 126.981316],
+        [37.5787, 126.981446],
+        [37.578875, 126.98148],
+        [37.578893, 126.98135]
+      ],
+      "base": 4.4,
+      "top": 7.8,
+      "wall": "#4f6b5e",
+      "windows": "none",
+      "roof": "gable",
+      "roofHeight": 3.1,
+      "roofColor": "#3f4246"
+    }
+  ]
+}

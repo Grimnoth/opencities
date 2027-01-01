@@ -1,0 +1,20 @@
+{
+  "id": "w249404190",
+  "name": "Escola Sant Francesc d'Assís",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/about.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz"
+  ],
+  "notes": "The school overlooks Plaça de la Universitat. The floor data indicate a lower rear and a higher middle section. We retained the mapped maximum of 25 m. The entrance, setbacks and plaster are estimated. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3851091,2.1635027],[41.3852169,2.163365],[41.3849968,2.1630657],[41.3848845,2.1632153]],"top":4.63,"wall":"#b59778","windows":"separate","roofColor":"#ab7e60"},
+    {"outline":[[41.3849588,2.1633033],[41.3851093,2.1634992],[41.3852117,2.1633605],[41.3850613,2.1631645]],"base":4.63,"top":20.88,"wall":"#d6c6a9","windows":"separate","roofColor":"#b08a74"},
+    {"outline":[[41.3849802,2.1633301],[41.3850577,2.163431],[41.3851595,2.1632932],[41.3850821,2.1631922]],"base":20.88,"top":25,"wall":"#cfb28f","windows":"separate","roofColor":"#b79b80"},
+    {"outline":[[41.3851489,2.1634548],[41.3851796,2.1634156],[41.3851768,2.1634117],[41.3851461,2.1634509]],"top":4.52,"wall":"#b09272","windows":"none","roofColor":"#b09272"},
+    {"outline":[[41.385152,2.1634525],[41.385164,2.1634372],[41.3851628,2.1634357],[41.3851509,2.1634509]],"top":4.01,"wall":"#445156","windows":"none","roofColor":"#445156"},
+    {"outline":[[41.3851658,2.1634349],[41.3851777,2.1634196],[41.3851766,2.1634181],[41.3851647,2.1634333]],"top":4.01,"wall":"#445156","windows":"none","roofColor":"#445156"},
+    {"outline":[[41.3851489,2.1634575],[41.3851816,2.1634157],[41.3851775,2.16341],[41.3851448,2.1634518]],"base":4.22,"top":4.6,"wall":"#dfcaa7","windows":"none","roofColor":"#dfcaa7"}
+  ]
+}

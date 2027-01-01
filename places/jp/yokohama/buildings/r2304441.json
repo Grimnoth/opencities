@@ -1,0 +1,12 @@
+{
+  "id": "r2304441",
+  "name": "Yokohama Marine Tower",
+  "by": "gonzalolebron",
+  "facts": {
+    "height": {
+      "value": 106,
+      "source": "https://www.city.yokohama.lg.jp/kanko-bunka/kanko-event/kankojoho/marinetower/marine_koubo.html",
+      "checked": "2026-12-29"
+    }
+  }
+}

@@ -9,7 +9,7 @@
     "build": "npm run prepare-data && node scripts/merged.mjs && next build",
     "start": "next start -p 3517",
     "test": "node --test tests/*.test.mjs",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.scripts.json"
   },
   "dependencies": {
     "@expo-google-fonts/noto-naskh-arabic": "^0.4.5",

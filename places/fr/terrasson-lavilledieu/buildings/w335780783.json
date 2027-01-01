@@ -1,0 +1,13 @@
+{
+  "id": "w335780783",
+  "name": "Église Notre-Dame-de-l'Assomption de La Villedieu",
+  "by": "armandParser",
+  "facts": {
+    "height": {
+      "value": 12.7,
+      "source": "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+      "checked": "2026-12-28"
+    }
+  },
+  "notes": "The top of the wall with the bells, above the ground at its foot, in IGN's laser scan: 118.9 m above the sea, with the ground at 106.2 m."
+}

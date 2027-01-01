@@ -1,0 +1,49 @@
+{
+ "id": "w193158445",
+ "name": "Celtic Park, South Stand",
+ "by": "jasoncartwright",
+ "facts": {},
+ "shapeSources": [
+  "https://www.data.gov.uk/dataset/lidar-for-scotland-phase-5-dsm",
+  "https://www.openstreetmap.org/way/193158445"
+ ],
+ "notes": "Made by site/scripts/art/glasgow.mjs. Walls, roofs and towers are measured from LiDAR for Scotland Phase 5, a laser scan of 2020 and 2021. Each part is drawn with one flat slope, and its colors are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [55.849475, -4.2069005],
+    [55.8494391, -4.2069405],
+    [55.8494166, -4.2069005],
+    [55.8493897, -4.2069325],
+    [55.8493672, -4.2068845],
+    [55.8492909, -4.2068845],
+    [55.8492325, -4.2067725],
+    [55.849237, -4.2066844],
+    [55.8491831, -4.2066764],
+    [55.8491606, -4.2066364],
+    [55.8491382, -4.2066364],
+    [55.8490618, -4.2064844],
+    [55.8490618, -4.2064443],
+    [55.8490349, -4.2063883],
+    [55.8490349, -4.2063243],
+    [55.8489989, -4.2063163],
+    [55.8489405, -4.2062043],
+    [55.848936, -4.2060602],
+    [55.8489181, -4.2060122],
+    [55.8489405, -4.2059722],
+    [55.8489136, -4.2059162],
+    [55.8491112, -4.205428],
+    [55.8491516, -4.2053079],
+    [55.8497894, -4.2065724],
+    [55.8497355, -4.2066284]
+   ],
+   "top": 20.93,
+   "windows": "separate",
+   "wall": "#8f5a4a",
+   "roofColor": "#8e9494",
+   "roof": "slope",
+   "roofHeight": 7,
+   "slopeToward": 222
+  }
+ ]
+}

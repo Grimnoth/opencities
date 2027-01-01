@@ -1,0 +1,19 @@
+{
+  "id": "w1278065390",
+  "name": "Carrer de Salvà, 42",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/enmarc4/opencities/blob/af4677ec76df968851f5f062d49ecba8b753406c/places/es/barcelona/SOURCES.md#carrer-de-salv%C3%A0-entrance-positions",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/street.json"
+  ],
+  "notes": "Mapped entrance and footprint. Open floor data inform the setbacks. Heights, plaster and opening sizes are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3731121,2.1653167],[41.3730133,2.1652508],[41.3730043,2.1652867],[41.3729774,2.1653526],[41.3729819,2.1653526],[41.3729145,2.1655262],[41.3730088,2.165592],[41.3730133,2.1655681],[41.3730313,2.1655262],[41.3730088,2.1655142],[41.3730178,2.1654903],[41.3730402,2.1655022],[41.3730762,2.1654124],[41.3730537,2.1654005],[41.3730582,2.1653885],[41.3730807,2.1654005],[41.3730986,2.1653526]],"top":4,"wall":"#e2d6bf","windows":"separate","roofColor":"#b9a592"},
+    {"outline":[[41.3730321,2.1655256],[41.3730093,2.1655118],[41.3730177,2.16549],[41.3730402,2.1655043],[41.3730747,2.1654146],[41.3729807,2.1653515],[41.3729377,2.1654625],[41.3729593,2.1654799],[41.3729367,2.1655419],[41.3730075,2.1655896]],"base":4,"top":21,"wall":"#e2d6bf","windows":"separate","roofColor":"#b9a592"},
+    {"outline":[[41.3730029,2.1652861],[41.3730989,2.1653514],[41.3731116,2.1653185],[41.3730155,2.1652532]],"base":4,"top":7.4,"wall":"#e2d6bf","windows":"separate","roofColor":"#b9a592"},
+    {"outline":[[41.3729367,2.1655419],[41.3729593,2.1654799],[41.3729377,2.1654625],[41.3729132,2.165526]],"base":4,"top":17.6,"wall":"#e2d6bf","windows":"separate","roofColor":"#b9a592"},
+    {"outline":[[41.3729789,2.1653573],[41.3729628,2.1653987],[41.3729642,2.1653997],[41.3729803,2.1653582]],"base":0.42,"top":3.15,"wall":"#465963","windows":"none","roofColor":"#465963"}
+  ]
+}

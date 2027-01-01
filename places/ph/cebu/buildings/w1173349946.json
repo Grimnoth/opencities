@@ -1,0 +1,13 @@
+{
+  "id": "w1173349946",
+  "name": "JEG Tower",
+  "by": "gdilla",
+  "facts": {
+    "height": {
+      "value": 97,
+      "source": "https://www.skyscrapercenter.com/city/cebu/buildings",
+      "checked": "2026-12-28"
+    }
+  },
+  "notes": "OpenStreetMap has 26 floors, which came to 89 m."
+}

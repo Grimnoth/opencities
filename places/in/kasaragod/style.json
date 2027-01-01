@@ -1,0 +1,11 @@
+{
+  "about": "Whitewashed and cream plaster, exposed brown laterite and weathered concrete, under red Mangalore clay tiles and gray flat roofs, among coconut palms and red laterite soil.",
+  "walls": ["#ebe5d8", "#e0cfb3", "#d6bd9c", "#e6e1d6", "#b98f73", "#cbc9c0", "#d9c3ac"],
+  "roofs": ["#a69f94", "#8c867e", "#bcb5a9"],
+  "ground": "#a08364",
+  "road": "#636466",
+  "green": "#5f7d46",
+  "tiles": ["#a4523a", "#8f4835", "#b0644a", "#8a8781", "#a59f95", "#7a5d4f"],
+  "wild": "#55733f",
+  "glass": 0.18
+}

@@ -1,0 +1,19 @@
+{
+  "id": "r17790172",
+  "name": "127 Avinguda del Paral·lel",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/about.json"
+  ],
+  "notes": "Mapped outline and overall height. Open floor data show a change from one level to 10 levels. Lower roof heights and plaster colors are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3746347,2.1595395],[41.3745719,2.1595395],[41.3745719,2.1595755],[41.3745584,2.1595755],[41.3745584,2.1596653],[41.3745719,2.1596653],[41.3745719,2.1597012],[41.3748144,2.1597012],[41.3748144,2.1595455],[41.3746347,2.1595455]],"top":4,"wall":"#d8c3a8","windows":"separate","roofColor":"#b9a592"},
+    {"outline":[[41.3746547,2.1595455],[41.3746558,2.1595887],[41.3746306,2.1595895],[41.3746308,2.1596258],[41.3746564,2.1596258],[41.374656,2.1597012],[41.3747865,2.1597012],[41.3747873,2.1595455]],"base":4,"top":34.5,"wall":"#d8c3a8","windows":"separate","roofColor":"#b9a592"},
+    {"outline":[[41.3746564,2.1596258],[41.3746308,2.1596258],[41.3746317,2.1597012],[41.374656,2.1597012]],"base":4,"top":31.11,"wall":"#d8c3a8","windows":"separate","roofColor":"#b9a592"},
+    {"outline":[[41.3747867,2.1596576],[41.3748144,2.1596575],[41.3748144,2.1595864],[41.3747871,2.1595875]],"base":4,"top":31.11,"wall":"#d8c3a8","windows":"separate","roofColor":"#b9a592"},
+    {"outline":[[41.3747871,2.1595875],[41.3748144,2.1595864],[41.3748134,2.1595455],[41.3747873,2.1595455]],"base":4,"top":27.72,"wall":"#d8c3a8","windows":"separate","roofColor":"#b9a592"},
+    {"outline":[[41.3746558,2.1595887],[41.3746547,2.1595455],[41.3746347,2.159544],[41.3746299,2.1595455],[41.3746306,2.1595895]],"base":4,"top":31.11,"wall":"#d8c3a8","windows":"separate","roofColor":"#b9a592"}
+  ]
+}

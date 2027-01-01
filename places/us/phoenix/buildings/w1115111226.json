@@ -1,0 +1,40 @@
+{
+ "id": "w1115111226",
+ "name": "Rosie",
+ "by": "gdilla",
+ "facts": {
+  "height": {
+   "value": 71.3,
+   "source": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Phoenix",
+   "checked": "2026-12-28"
+  }
+ },
+ "shapeSources": [
+  "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Phoenix",
+  "https://www.openstreetmap.org/way/1115111226"
+ ],
+ "notes": "A plain block on the map's outline, as tall as published. The building is newer than the USGS laser scan of 2020. Windows and colors are typical.",
+ "sections": [
+  {
+   "outline": [
+    [
+     33.455788,
+     -112.0762416
+    ],
+    [
+     33.4557889,
+     -112.075843
+    ],
+    [
+     33.4562935,
+     -112.0758446
+    ],
+    [
+     33.4562926,
+     -112.0762433
+    ]
+   ],
+   "top": 71.3
+  }
+ ]
+}

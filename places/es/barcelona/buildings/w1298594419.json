@@ -1,0 +1,15 @@
+{
+  "id": "w1298594419",
+  "name": "147 Avinguda del Paral·lel",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/about.json"
+  ],
+  "notes": "Mapped outline and overall height. Open floor data show a change from 2 levels to 8 levels. Lower roof heights and plaster colors are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3747605,2.1580369],[41.3748189,2.1580369],[41.3748189,2.1576418],[41.3747291,2.1575759],[41.3746033,2.1578752],[41.3746033,2.157965],[41.3746842,2.1580189],[41.3747246,2.1580369]],"top":7.4,"wall":"#d5cfc2","windows":"separate","roofColor":"#a9a59c"},
+    {"outline":[[41.3746959,2.157655],[41.3747261,2.1576771],[41.374726,2.1578029],[41.3746341,2.1578019],[41.3746033,2.1578782],[41.3746033,2.157965],[41.3746821,2.1580176],[41.3746833,2.1579037],[41.3747256,2.1579048],[41.3747253,2.1580369],[41.3748177,2.1580369],[41.3748189,2.1576434],[41.3747298,2.1575764]],"base":7.4,"top":28,"wall":"#d5cfc2","windows":"separate","roofColor":"#a9a59c"}
+  ]
+}

@@ -1,0 +1,36 @@
+{
+ "id": "w656477601",
+ "name": "Sandy Park, east stand",
+ "by": "jasoncartwright",
+ "shapeSources": [
+  "https://environment.data.gov.uk/survey",
+  "https://www.openstreetmap.org/way/656477601"
+ ],
+ "notes": "The east stand, kept to one plain block because its design is recent and may be protected. The outline is from OpenStreetMap. It was rebuilt in 2022, after the Environment Agency's laser scan, so its height is estimated. Colors are estimated. Made by site/scripts/art/exeter-sandy-park.mjs.",
+ "sections": [
+  {
+   "outline": [
+    [
+     50.7097468,
+     -3.4667218
+    ],
+    [
+     50.7086942,
+     -3.4671848
+    ],
+    [
+     50.7086685,
+     -3.4670391
+    ],
+    [
+     50.7097211,
+     -3.4665761
+    ]
+   ],
+   "top": 11,
+   "windows": "none",
+   "wall": "#a9adac",
+   "roofColor": "#c4c8c8"
+  }
+ ]
+}

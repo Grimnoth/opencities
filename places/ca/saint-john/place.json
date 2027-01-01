@@ -1,0 +1,203 @@
+{
+  "id": "ca/saint-john",
+  "name": "Saint John",
+  "region": "New Brunswick",
+  "country": "Canada",
+  "names": {
+    "zh": {
+      "name": "圣约翰",
+      "region": "新不伦瑞克省"
+    },
+    "es": {
+      "name": "Saint John",
+      "region": "Nuevo Brunswick"
+    },
+    "fr": {
+      "name": "Saint John",
+      "region": "Nouveau-Brunswick"
+    },
+    "ja": {
+      "name": "セントジョン",
+      "region": "ニューブランズウィック州"
+    },
+    "de": {
+      "name": "Saint John",
+      "region": "Neubraunschweig"
+    },
+    "pt": {
+      "name": "Saint John",
+      "region": "Novo Brunsvique"
+    },
+    "it": {
+      "name": "Saint John",
+      "region": "Nuovo Brunswick"
+    },
+    "ko": {
+      "name": "세인트존",
+      "region": "뉴브런즈윅주"
+    },
+    "hi": {
+      "name": "सेंट जॉन",
+      "region": "New Brunswick / Nouveau-Brunswick"
+    },
+    "pl": {
+      "name": "Saint John",
+      "region": "Nowy Brunszwik"
+    },
+    "ru": {
+      "name": "Сент-Джон",
+      "region": "Нью-Брансуик"
+    },
+    "he": {
+      "name": "סנט ג'ון",
+      "region": "ניו ברנזוויק"
+    },
+    "fi": {
+      "name": "Saint John",
+      "region": "New Brunswick / Nouveau-Brunswick"
+    },
+    "ar": {
+      "name": "سانت جون",
+      "region": "نيو برانزويك"
+    },
+    "id": {
+      "name": "Saint John",
+      "region": "New Brunswick / Nouveau-Brunswick"
+    },
+    "tr": {
+      "name": "Saint John",
+      "region": "New Brunswick / Nouveau-Brunswick"
+    },
+    "vi": {
+      "name": "Saint John",
+      "region": "New Brunswick / Nouveau-Brunswick"
+    },
+    "ne": {
+      "name": "Saint John",
+      "region": "New Brunswick / Nouveau-Brunswick"
+    },
+    "th": {
+      "name": "เซนต์จอห์น",
+      "region": "รัฐนิวบรันสวิก"
+    }
+  },
+  "kind": "city",
+  "center": [
+    45.274,
+    -66.066
+  ],
+  "reach": 4000,
+  "completed": [
+    {
+      "id": "w1500638053",
+      "why": "The list of Saint John's tallest buildings says that the southwest building of Fundy Quay was finished in early 2026, and the laser scan of 2025 already shows it at its full height.",
+      "source": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Saint_John,_New_Brunswick",
+      "checked": "2026-12-28"
+    }
+  ],
+  "population": 70063,
+  "populationSource": "https://www.openstreetmap.org/relation/9349818",
+  "qualifies": "Saint John has about 70,063 people.",
+  "osm": "relation/9349818",
+  "wikidata": "Q203403",
+  "style": "newengland",
+  "maintainers": [
+    "gdilla"
+  ],
+  "photos": null,
+  "most": 44200,
+  "counts": {
+    "mapped": 13713,
+    "drawn": 13891,
+    "recorded": 13773,
+    "floors": 6,
+    "guessed": 112,
+    "sections": 3518,
+    "bridges": 136,
+    "trees": 52193,
+    "mappedTrees": 52193
+  },
+  "relief": 77,
+  "built": "2026-12-28",
+  "added": "2026-12-28",
+  "view": {
+    "at": [
+      45.2596,
+      -66.0866
+    ],
+    "facing": 20,
+    "distance": 520,
+    "rise": 0.3
+  },
+  "landmarks": [
+    {"id":"w910511869","name":"Reversing Falls Bridge","wikidata":"Q14875634","names":{}},
+    {"id":"w134706515","name":"Saint John City Market","names":{"fr":"Marché de Saint-Jean","ru":"Сент-Джонский городской рынок"}},
+    {"id":"w163525866","name":"Carleton Martello Tower","names":{"fr":"Tour Martello de Carleton","ru":"Карлтон-Мартелло-Тауэр"}},
+    {"id":"w163037015","name":"Cathedral of the Immaculate Conception","names":{"es":"Catedral de la Inmaculada Concepción","fr":"Cathédrale de l'Immaculée-Conception de Saint-Jean","id":"Katedral Saint John"}},
+    {"id":"w135048200","name":"Fort Howe Blockhouse","wikidata":"Q960026","names":{"fr":"Fort Howe","ja":"フォート・ハウ","he":"פורט האו"}}
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Natural Resources Canada, High Resolution Digital Elevation Model Mosaic, edited by OpenCities",
+      "license": "OGL-Canada-2.0",
+      "url": "https://open.canada.ca/data/en/dataset/0fe65119-e96e-4a57-8bfe-9d9245fba06b",
+      "notice": "Contains information licensed under the Open Government Licence – Canada",
+      "used": "Bare ground, bridges, and heights and shapes of roofs, from the survey of 2025"
+    },
+    {
+      "name": "Overture Maps Foundation, from Microsoft Global ML Building Footprints",
+      "license": "ODbL-1.0",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Buildings that OpenStreetMap doesn't have"
+    },
+    {
+      "name": "Natural Resources Canada, High Resolution Digital Elevation Model Mosaic, edited by OpenCities",
+      "license": "OGL-Canada-2.0",
+      "url": "https://open.canada.ca/data/en/dataset/0fe65119-e96e-4a57-8bfe-9d9245fba06b",
+      "notice": "Contains information licensed under the Open Government Licence – Canada",
+      "used": "Positions and heights of trees"
+    },
+    {
+      "name": "gdilla",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/163037015",
+      "used": "Shape of Cathedral of the Immaculate Conception"
+    },
+    {
+      "name": "gdilla",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/134706515",
+      "used": "Shape of Saint John City Market"
+    },
+    {
+      "name": "gdilla",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/163525866",
+      "used": "Shape of Carleton Martello Tower"
+    },
+    {
+      "name": "gdilla",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/135048200",
+      "used": "Shape of Fort Howe Blockhouse"
+    },
+    {
+      "name": "gdilla",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/910511869",
+      "used": "Shape of Reversing Falls Bridge"
+    },
+    {
+      "name": "gdilla",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/159765135",
+      "used": "Shape of Trinity Church"
+    }
+  ]
+}

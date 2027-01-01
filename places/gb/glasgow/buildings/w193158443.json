@@ -1,0 +1,39 @@
+{
+ "id": "w193158443",
+ "name": "Celtic Park, North West Corner",
+ "by": "jasoncartwright",
+ "facts": {},
+ "shapeSources": [
+  "https://www.data.gov.uk/dataset/lidar-for-scotland-phase-5-dsm",
+  "https://www.openstreetmap.org/way/193158443"
+ ],
+ "notes": "Made by site/scripts/art/glasgow.mjs. Walls, roofs and towers are measured from LiDAR for Scotland Phase 5, a laser scan of 2020 and 2021. Each part is drawn with one flat slope, and its colors are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [55.8505081, -4.205548],
+    [55.8506563, -4.2053159],
+    [55.8506922, -4.205404],
+    [55.8507237, -4.205508],
+    [55.8507641, -4.2056761],
+    [55.8507731, -4.2057721],
+    [55.8507731, -4.2058841],
+    [55.8507506, -4.2061082],
+    [55.8507102, -4.2062523],
+    [55.8506698, -4.2063563],
+    [55.8506249, -4.2064443],
+    [55.8506024, -4.2064123],
+    [55.8503284, -4.2059082],
+    [55.8503464, -4.2058761],
+    [55.8503419, -4.2058281]
+   ],
+   "top": 34.42,
+   "windows": "none",
+   "wall": "#d3d9d2",
+   "roofColor": "#a4aaa9",
+   "roof": "slope",
+   "roofHeight": 2.1,
+   "slopeToward": 149
+  }
+ ]
+}

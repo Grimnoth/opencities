@@ -1,0 +1,49 @@
+{
+  "id": "riverview-bridge",
+  "name": "stal̕əw̓asəm (Riverview) Bridge",
+  "by": "gdilla",
+  "type": "stayed",
+  "facts": {
+    "height": {
+      "value": 167,
+      "source": "https://pattullobridgereplacement.ca/app/uploads/sites/637/2024/09/PBRep-Learning-Bridge-Design-20240918.pdf",
+      "checked": "2026-12-28"
+    }
+  },
+  "deck": 54,
+  "width": 27,
+  "color": "#e6e7e4",
+  "towerColor": "#cbc8bf",
+  "stays": 20,
+  "backStays": "sides",
+  "legThickness": 2.6,
+  "crossbars": [
+    50,
+    117
+  ],
+  "towers": [
+    {
+      "at": [
+        49.20812,
+        -122.89241
+      ],
+      "top": 172
+    }
+  ],
+  "ends": [
+    [
+      49.20945,
+      -122.8962
+    ],
+    [
+      49.20715,
+      -122.8894
+    ]
+  ],
+  "shapeSources": [
+    "https://pattullobridgereplacement.ca/app/uploads/sites/637/2024/09/PBRep-Learning-Bridge-Design-20240918.pdf",
+    "https://www.openstreetmap.org/way/1239520246",
+    "https://en.wikipedia.org/wiki/Stal%CC%95%C9%99w%CC%93as%C9%99m_Bridge"
+  ],
+  "notes": "The builder's booklet gives one tower of 167 m in the shape of an H and 80 cables, as drawn. The tower stands where the map has it. The bridge was unfinished when the province's laser scan was flown, so the road's height, the bars between the legs, the length of the cable spans and the colors are estimated. Heights here count from the map's zero, 5 m below the sea."
+}

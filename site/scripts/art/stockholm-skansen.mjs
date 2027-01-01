@@ -3,7 +3,7 @@
 // Run with: node site/scripts/art/stockholm-skansen.mjs. Run it after npm run new. Add names from DRAW to draw only some.
 import { inset, kit, more, plan, spread, turned } from "./stockholm-kit.mjs";
 
-const { PI, cos, sin, hypot, max, min, round } = Math, SELF = "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/stockholm-skansen.mjs", CREDIT = "OpenCities, Skansen drawn in code";
+const { PI, cos, sin, hypot, max, min, round } = Math, SELF = "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/stockholm-skansen.mjs", CREDIT = "Landmark drawings for OpenCities, by jgerell";
 const NOTE = "Drawn in code. Plans, colors and roof materials are from OpenStreetMap where it has them. The rest is estimated from openly licensed photos, listed in SOURCES.md.";
 const IRON = "metal #2f3133", GOLD = "gold #c79b45", HOLE = "paint #2b2623", FOOT = "stone #8b8780", PLASTER = "paint #e6e1d5", PANE = "glass #5f7079";
 

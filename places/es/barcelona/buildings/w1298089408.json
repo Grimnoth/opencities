@@ -1,0 +1,18 @@
+{
+  "id": "w1298089408",
+  "name": "7 Carrer de la Bòbila",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/about.json"
+  ],
+  "notes": "Mapped outline and overall height. Open floor data show a change from one level to 8 levels. Lower roof heights and plaster colors are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3733726,2.1586475],[41.3732379,2.1585817],[41.3731525,2.158887],[41.3732334,2.1589588],[41.3732873,2.1588391],[41.3733142,2.1588511],[41.3733187,2.1588451],[41.3733636,2.1586834]],"top":4,"wall":"#e2d6bf","windows":"separate","roofColor":"#b08a74"},
+    {"outline":[[41.373342,2.1587614],[41.3732972,2.1587404],[41.3733044,2.1587133],[41.3733498,2.1587333],[41.3733641,2.1586817],[41.373228,2.1586169],[41.3732126,2.1586722],[41.3732576,2.158691],[41.3732535,2.1587073],[41.3732674,2.1587123],[41.3732741,2.1586881],[41.3732925,2.1586967],[41.3732785,2.158749],[41.3732471,2.1587329],[41.3732511,2.1587159],[41.3732063,2.1586947],[41.3731822,2.1587809],[41.3732769,2.1588294],[41.373279,2.1588217],[41.3733189,2.1588445]],"base":4,"top":28,"wall":"#e2d6bf","windows":"separate","roofColor":"#b08a74"},
+    {"outline":[[41.3732379,2.1585817],[41.373228,2.1586169],[41.3733641,2.1586817],[41.3733726,2.1586475]],"base":4,"top":21.14,"wall":"#e2d6bf","windows":"separate","roofColor":"#b08a74"},
+    {"outline":[[41.3732769,2.1588294],[41.3732227,2.1588017],[41.3732173,2.158834],[41.3732681,2.1588563]],"base":4,"top":21.14,"wall":"#e2d6bf","windows":"separate","roofColor":"#b08a74"},
+    {"outline":[[41.3731538,2.1588881],[41.373177,2.1589088],[41.3731875,2.1588655],[41.3731747,2.1588609],[41.3731838,2.1588251],[41.3731717,2.1588186]],"base":4,"top":28,"wall":"#e2d6bf","windows":"separate","roofColor":"#b08a74"}
+  ]
+}

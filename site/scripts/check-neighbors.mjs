@@ -1,10 +1,10 @@
 // Compares every two maps that overlap: the ground, the bridges and the wide roads should line up, so roaming from one to the other is smooth.
 // npm run neighbors                 every pair
 // npm run neighbors -- us/camden    only the pairs with this place
+// On GitHub, NEIGHBORS_OF lists the places that a pull request changes, and lean.mjs downloads only those and the maps they overlap.
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { zeroOf } from "../../packages/opencities/src/engine/sea.mjs";
 
 const METERS = 111320, SPOTS = 40, CLEAR = 3;
 /** How far apart two maps may be, in meters, and how much of the wide roads must be on both. */
@@ -18,9 +18,12 @@ const KNOWN = {
 const middle = (list) => (list.length ? list.sort((a, b) => a - b)[list.length >> 1] : null);
 const wide = (lat) => METERS * Math.cos((lat * Math.PI) / 180);
 
-/** A map's ground, bridges and roads at any latitude and longitude. */
-export function surveyOf(place, scene) {
-  const { center: [lat, lon], reach } = place, low = zeroOf(scene.hills, place);
+/** Whether the maps of two places overlap, from their `center` and `reach`. Only these pairs are compared. A degree of longitude is narrower farther from the equator, so the narrower one counts, and the order of the two never matters. take-back.mjs asks it too. */
+export const touch = (a, b) => { const both = a.reach + b.reach; return Math.abs(a.center[0] - b.center[0]) * METERS < both && Math.abs(a.center[1] - b.center[1]) * Math.min(wide(a.center[0]), wide(b.center[0])) < both; };
+
+/** A map's ground, bridges and roads at any latitude and longitude. `low` is the height of its zero. */
+export function surveyOf(place, scene, low) {
+  const { center: [lat, lon], reach } = place;
   const w = wide(lat), to = ([a, b]) => [(b - lon) * w, (a - lat) * METERS], from = ([x, y]) => [lat + y / METERS, lon + x / w];
   let ground = () => low;
   if (scene.hills) {
@@ -85,16 +88,17 @@ export function crowd({ center: [lat, lon], reach }, others) {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const root = join(dirname(fileURLToPath(import.meta.url)), "../.."), only = process.argv[2]?.replace(/^places\/|\/$/g, ""), json = (f) => JSON.parse(readFileSync(f, "utf8"));
+  const root = join(dirname(fileURLToPath(import.meta.url)), "../.."), asked = process.argv[2] ?? process.env.NEIGHBORS_OF, only = asked === undefined ? null : new Set(asked.split(" ").map((id) => id.replace(/^places\/|\/$/g, ""))), json = (f) => JSON.parse(readFileSync(f, "utf8"));
   const dirs = (p) => readdirSync(p, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name);
   const maps = [...dirs(join(root, "places")).flatMap((c) => dirs(join(root, "places", c)).map((n) => [`${c}/${n}`, join(root, "places", c, n)])), ...Object.entries(json(join(root, "examples/links.json"))).map(([id, f]) => [id, join(root, f)])]
     .filter(([, folder]) => existsSync(join(folder, "place.json"))).map(([id, folder]) => ({ id, folder, place: json(join(folder, "place.json")) }));
-  const touch = ({ place: a }, { place: b }) => { const both = a.reach + b.reach; return Math.abs(a.center[0] - b.center[0]) * METERS < both && Math.abs(a.center[1] - b.center[1]) * wide(a.center[0]) < both; };
-  const read = (m) => (m.survey ??= surveyOf(m.place, json(join(m.folder, "scene.json"))));
+  // Loaded only here, so that the jobs that ask `touch` need nothing but site/scripts.
+  const { zeroOf } = await import("../../packages/opencities/src/engine/sea.mjs");
+  const read = (m) => { if (!m.survey) { const scene = json(join(m.folder, "scene.json")); m.survey = surveyOf(m.place, scene, zeroOf(scene.hills, m.place)); } return m.survey; };
   let pairs = 0;
   maps.sort((a, b) => a.id.localeCompare(b.id));
   for (const [i, a] of maps.entries()) for (const b of maps.slice(i + 1)) {
-    if (!touch(a, b) || (only && a.id !== only && b.id !== only)) continue;
+    if (!touch(a.place, b.place) || (only && !only.has(a.id) && !only.has(b.id))) continue;
     pairs++;
     const { ground, bridges, roads } = compare(read(a), read(b)), name = `${a.id} + ${b.id}`, bad = [];
     if (ground > LIMITS.ground) bad.push("the ground is at different heights");
@@ -105,8 +109,8 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     if (bad.length && !known) process.exitCode = 1;
   }
   for (const m of maps) {
-    if (only && m.id !== only) continue;
-    const { near, at } = crowd(m.place, maps.filter((o) => o !== m && touch(m, o)).map((o) => ({ id: o.id, center: o.place.center, reach: o.place.reach })));
+    if (only && !only.has(m.id)) continue;
+    const { near, at } = crowd(m.place, maps.filter((o) => o !== m && touch(m.place, o.place)).map((o) => ({ id: o.id, center: o.place.center, reach: o.place.reach })));
     if (near.length > DRAWN) console.log(`! ${m.id}: ${near.length} neighbors are close to ${at.map((n) => n.toFixed(4)).join(", ")}, and the map draws ${DRAWN} at once. ${near.slice(DRAWN).join(" and ")} may be left out there until someone comes closer.`);
   }
   console.log(pairs ? `${pairs} pairs of neighbors.` : "No neighbors overlap here.");

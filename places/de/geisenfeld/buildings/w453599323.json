@@ -1,0 +1,120 @@
+{
+ "id": "w453599323",
+ "name": "Building on Regensburger Straße",
+ "by": "Soachkatzl",
+ "shapeSources": [
+  "https://download1.bayernwolke.de/a/lod2/citygml/692_5394.gml",
+  "https://www.mapillary.com/app/?pKey=659083208332305"
+ ],
+ "notes": "Walls, eaves and roofs follow the state's 3D model (LoD2). Colors, and the windows and doors of the walls seen from the street, are measured on openly licensed street photos, straightened with the surveyed walls, so they can be off by a few decimeters. Lettering and signs are left out. The other walls and whatever cars and hedges hide are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     48.6859287,
+     11.6133411
+    ],
+    [
+     48.6859423,
+     11.6134194
+    ],
+    [
+     48.6859653,
+     11.6134099
+    ],
+    [
+     48.6859517,
+     11.6133315
+    ]
+   ],
+   "top": 5.68,
+   "roofColor": "#5a3d36",
+   "roof": "slope",
+   "roofHeight": 2.65,
+   "slopeToward": 345,
+   "wall": "#6b5a50",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     48.6858958,
+     11.613355
+    ],
+    [
+     48.6859129,
+     11.6134316
+    ],
+    [
+     48.6859423,
+     11.6134194
+    ],
+    [
+     48.6859287,
+     11.6133411
+    ]
+   ],
+   "top": 5.68,
+   "roofColor": "#5a3d36",
+   "roof": "slope",
+   "roofHeight": 3.79,
+   "slopeToward": 165,
+   "wall": "#6b5a50",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     48.6859418,
+     11.6134198
+    ],
+    [
+     48.6859556,
+     11.613493
+    ],
+    [
+     48.6859785,
+     11.6134834
+    ],
+    [
+     48.6859653,
+     11.6134099
+    ]
+   ],
+   "top": 5.69,
+   "roofColor": "#5a3d36",
+   "roof": "slope",
+   "roofHeight": 2.63,
+   "slopeToward": 344,
+   "wall": "#6b5a50",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     48.6859133,
+     11.6134319
+    ],
+    [
+     48.6859301,
+     11.6135037
+    ],
+    [
+     48.6859556,
+     11.613493
+    ],
+    [
+     48.6859418,
+     11.6134198
+    ]
+   ],
+   "top": 5.69,
+   "roofColor": "#5a3d36",
+   "roof": "slope",
+   "roofHeight": 3.2,
+   "slopeToward": 164,
+   "wall": "#6b5a50",
+   "windows": "separate"
+  }
+ ]
+}

@@ -72,7 +72,7 @@ export function smallMap(canvas: HTMLCanvasElement, data: SceneData, solids: Sol
     // Walking on brings the map back to the person.
     if (Math.hypot(person.at.x - px, person.at.z - pz) > 0.5) { px = person.at.x; pz = person.at.z; follow = true; }
     if (follow && !fingers.size) { cx = person.at.x; cy = person.at.z; }
-    if (person.others && now - looked > LOOK) { looked = now; dots = person.others(); moves = dots.map((d) => `${d.id} ${d.x.toFixed(1)} ${d.z.toFixed(1)}`).join(); }
+    if (person.others && now - looked > LOOK) { looked = now; dots = person.others(); moves = dots.map((d) => `${d.id} ${d.name} ${d.x.toFixed(1)} ${d.z.toFixed(1)}`).join(); }
     const facing = person.facing(), state = [cx, cy, per, person.at.x, person.at.z, facing, w, h, labels, moves].map((v) => (typeof v === "number" ? v.toFixed(2) : v)).join();
     const off = Math.max(Math.abs(cx - drawn.x) / per / w, Math.abs(cy - drawn.y) / per / h), resized = drawn.w !== w || drawn.h !== h;
     // While zooming, the last picture is stretched, and drawn again when it settles.

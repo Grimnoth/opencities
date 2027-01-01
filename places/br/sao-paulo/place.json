@@ -92,7 +92,7 @@
   "qualifies": "São Paulo has about 11,451,999 people.",
   "osm": "relation/298285",
   "wikidata": "Q174",
-  "style": "rio",
+  "style": "sao-paulo",
   "maintainers": [
     "Iucarassi"
   ],
@@ -120,7 +120,7 @@
     "guessed": 1337,
     "sections": 2320,
     "bridges": 1850,
-    "trees": 93747,
+    "trees": 93740,
     "mappedTrees": 4125,
     "joined": 345359,
     "blocks": 84049

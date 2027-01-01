@@ -1,0 +1,16 @@
+{
+  "id": "w1298089381",
+  "name": "3 Carrer de la Bòbila",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/about.json"
+  ],
+  "notes": "Mapped outline and overall height. Open floor data show a change from one level to 8 levels. Lower roof heights and plaster colors are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3735074,2.1587194],[41.3734894,2.1587014],[41.3733726,2.1586475],[41.3733142,2.1588511],[41.3734086,2.1589109],[41.373413,2.158893],[41.3734355,2.158905],[41.37344,2.158893],[41.373458,2.158899],[41.3734939,2.1587613]],"top":4,"wall":"#dccbaa","windows":"separate","roofColor":"#a67f6a"},
+    {"outline":[[41.3734792,2.1588174],[41.3734354,2.1587965],[41.373441,2.1587716],[41.3734857,2.1587926],[41.3734948,2.1587586],[41.3734759,2.1587355],[41.3734415,2.1587185],[41.3734424,2.1587134],[41.3733932,2.1586899],[41.3733918,2.1586947],[41.373363,2.1586811],[41.3733482,2.1587326],[41.3733945,2.1587506],[41.3733863,2.1587807],[41.3733402,2.1587605],[41.3733165,2.1588433],[41.373359,2.1588671],[41.3733606,2.1588601],[41.373413,2.1588855],[41.373413,2.158893],[41.3734357,2.1589045],[41.37344,2.158893],[41.373458,2.158899]],"base":4,"top":28,"wall":"#dccbaa","windows":"separate","roofColor":"#a67f6a"},
+    {"outline":[[41.373363,2.1586811],[41.3733918,2.1586947],[41.3733932,2.1586899],[41.3734424,2.1587134],[41.3734415,2.1587185],[41.3734759,2.1587355],[41.3734948,2.1587586],[41.3735069,2.1587208],[41.3734894,2.1587014],[41.373374,2.1586481]],"base":4,"top":21.14,"wall":"#dccbaa","windows":"separate","roofColor":"#a67f6a"}
+  ]
+}

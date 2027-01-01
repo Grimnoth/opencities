@@ -1,0 +1,31 @@
+{
+  "id": "w517933796",
+  "name": "National Museum of Modern and Contemporary Art, Seoul",
+  "by": "andyszy",
+  "facts": {
+    "height": {
+      "value": 12,
+      "source": "https://m.go.seoul.co.kr/news/2011/01/14/20110114014016",
+      "checked": "2026-12-30"
+    }
+  },
+  "shapeSources": [
+    "https://www.archdaily.com/775738/museum-of-modern-and-contemporary-art-mp-art-architects-plus-siaplan-consortium"
+  ],
+  "notes": "Galleries with walls of clay tiles. The height is the most that the city allowed the museum here, 12 m or three floors. The colors are from photos.",
+  "sections": [
+    {
+      "outline": [
+        [37.578255, 126.980505],
+        [37.57821, 126.980823],
+        [37.578583, 126.980902],
+        [37.578628, 126.980585]
+      ],
+      "top": 12,
+      "wall": "#bda68c",
+      "windows": "none",
+      "roof": "flat",
+      "roofColor": "#9a9994"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "about": "Georgian terraces around Merrion Square, Fitzwilliam Square, St Stephen's Green, Mountjoy Square and Parnell Square. Which house is Georgian isn't recorded here, so the style goes by size and height, and the doors, fanlights, railings and colors are typical.",
+  "rules": [
+    {"style": "georgian", "height": [9, 19], "size": [60, 520], "area": [[53.3325, -6.2625], [53.3325, -6.242], [53.3425, -6.242], [53.3425, -6.2625]], "source": "https://www.buildingsofireland.ie/buildings-search/building/50930216/23-fitzwilliam-square-dublin-2-dublin", "checked": "2026-12-30"},
+    {"style": "georgian", "height": [9, 19], "size": [60, 520], "area": [[53.3515, -6.268], [53.3515, -6.25], [53.3585, -6.25], [53.3585, -6.268]], "source": "https://askaboutireland.ie/reading-room/history-heritage/architecture/georgian-dublin/architectural-style", "checked": "2026-12-30"}
+  ]
+}

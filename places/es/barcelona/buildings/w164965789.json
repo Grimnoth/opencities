@@ -1,0 +1,20 @@
+{
+  "id": "w164965789",
+  "name": "Edifici a prop del carrer de Rocafort",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/street.json"
+  ],
+  "notes": "Mapped outline and overall height. Open floor data show a change from one level to 8 levels. Lower roof heights and plaster colors are estimates. The street indicates the vicinity only. Ground-floor glazing near n4323784790. The map locates the premises. Door position, width and finish are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3751782,2.1581327],[41.3751782,2.1583662],[41.3751872,2.1583781],[41.3753264,2.1583781],[41.3754253,2.1582524],[41.3753309,2.1581327],[41.3752321,2.1581327]],"top":4,"wall":"#cfae8c","windows":"separate","roofColor":"#a67f6a"},
+    {"outline":[[41.3751782,2.1581327],[41.3751782,2.1583488],[41.3751796,2.1583679],[41.3751917,2.1583781],[41.3753247,2.1583781],[41.3753355,2.1583666],[41.3754251,2.1582522],[41.3753308,2.1581327]],"base":4,"top":28,"wall":"#cfae8c","windows":"separate","roofColor":"#a67f6a"},
+    {"outline":[[41.3751772,2.1582048],[41.3751772,2.1582752],[41.3751789,2.1582752],[41.3751789,2.1582048]],"top":3.47,"wall":"#b69a7c","windows":"none","roofColor":"#b69a7c"},
+    {"outline":[[41.3751763,2.1582069],[41.3751763,2.1582243],[41.3751775,2.1582243],[41.3751775,2.1582069]],"top":3.09,"wall":"#5b5047","windows":"none","roofColor":"#5b5047"},
+    {"outline":[[41.3751765,2.1582264],[41.3751765,2.1582488],[41.3751775,2.1582488],[41.3751775,2.1582264]],"base":0.31,"top":3.09,"wall":"#4e595c","windows":"none","roofColor":"#4e595c"},
+    {"outline":[[41.3751765,2.1582507],[41.3751765,2.1582731],[41.3751775,2.1582731],[41.3751775,2.1582507]],"base":0.31,"top":3.09,"wall":"#4e595c","windows":"none","roofColor":"#4e595c"}
+  ]
+}

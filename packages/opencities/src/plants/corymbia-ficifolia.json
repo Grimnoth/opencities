@@ -1,0 +1,8 @@
+{
+  "id": "corymbia-ficifolia",
+  "name": "Red flowering gum",
+  "scientific": "Corymbia ficifolia",
+  "parent": "corymbia",
+  "alsoCalled": ["Eucalyptus ficifolia"],
+  "shape": "evergreen"
+}

@@ -1,0 +1,188 @@
+{
+  "source": "OpenStreetMap contributors",
+  "license": "ODbL",
+  "read": "2026-12-31",
+  "timeZone": "Asia/Kathmandu",
+  "raised": {},
+  "buried": [],
+  "shops": [
+    {
+      "id": "n13096154734",
+      "name": "Annapurna mart",
+      "kind": "supermarket",
+      "at": [
+        26.9886,
+        84.85383
+      ]
+    },
+    {
+      "id": "n13647452701",
+      "name": "Everest Bank Limited",
+      "kind": "bank",
+      "at": [
+        27.00909,
+        84.87372
+      ]
+    },
+    {
+      "id": "n2498290842",
+      "name": "Trimurti Cinema Hall",
+      "kind": "cinema",
+      "at": [
+        27.02713,
+        84.88521
+      ]
+    },
+    {
+      "id": "n2498299260",
+      "name": "Rastriya Banijya Bank",
+      "kind": "bank",
+      "at": [
+        27.03005,
+        84.88959
+      ],
+      "address": "Tribhuvan Highway"
+    },
+    {
+      "id": "n2502452734",
+      "name": "Himalayan Bank",
+      "kind": "bank",
+      "at": [
+        27.01166,
+        84.87691
+      ]
+    },
+    {
+      "id": "n3469375697",
+      "name": "Himanchal Cabin",
+      "kind": "fast_food",
+      "at": [
+        27.01331,
+        84.87762
+      ],
+      "address": "Tribhuvan Highway"
+    },
+    {
+      "id": "n3906028350",
+      "name": "Sundar Steel Furniture Show Room",
+      "kind": "furniture",
+      "at": [
+        27.02885,
+        84.88802
+      ]
+    },
+    {
+      "id": "n4335023099",
+      "name": "Subodh Enterprises",
+      "kind": "furniture",
+      "at": [
+        27.02885,
+        84.88743
+      ],
+      "address": "Tribhuvan Highway"
+    },
+    {
+      "id": "n4835850123",
+      "name": "Kumari Bank nepal",
+      "kind": "bank",
+      "at": [
+        27.01134,
+        84.89706
+      ]
+    },
+    {
+      "id": "n9726062496",
+      "name": "Rohit Enterprises, Birgunj",
+      "kind": "motorcycle",
+      "at": [
+        27.03008,
+        84.88865
+      ],
+      "address": "Tribhuwan  Highway"
+    },
+    {
+      "id": "n9785316601",
+      "name": "Apna Medical Hall",
+      "kind": "pharmacy",
+      "at": [
+        27.01525,
+        84.87828
+      ]
+    },
+    {
+      "id": "n9785316608",
+      "name": "Agendra Prasad Yadav",
+      "kind": "pharmacy",
+      "at": [
+        27.0186,
+        84.87778
+      ]
+    },
+    {
+      "id": "n9785316610",
+      "name": "Tiwari Medicine Shop",
+      "kind": "pharmacy",
+      "at": [
+        27.01551,
+        84.87802
+      ]
+    },
+    {
+      "id": "n9794285024",
+      "name": "cereals and tubers",
+      "kind": "food_court",
+      "at": [
+        27.0396,
+        84.8928
+      ]
+    },
+    {
+      "id": "w242270655",
+      "name": "Gopal Complex",
+      "kind": "mall",
+      "at": [
+        27.00689,
+        84.87417
+      ]
+    },
+    {
+      "id": "w242336152",
+      "name": "Satya Movie theater",
+      "kind": "theatre",
+      "at": [
+        27.0151,
+        84.87398
+      ]
+    },
+    {
+      "id": "w845015728",
+      "name": "Designer Sanyam Singhi",
+      "kind": "graphic_designer",
+      "at": [
+        27.01208,
+        84.87239
+      ],
+      "hours": "Mo-Fr 09:00-18:00"
+    },
+    {
+      "id": "w848260345",
+      "name": "punam auto parts and reparing center",
+      "kind": "motorcycle_repair",
+      "at": [
+        27.0079,
+        84.8811
+      ]
+    },
+    {
+      "id": "w848421502",
+      "name": "Malt and malt restaurant bar",
+      "kind": "restaurant",
+      "at": [
+        27.01069,
+        84.87515
+      ],
+      "cuisine": "burger;pizza;coffee_shop;indian;asian;ice_cream",
+      "address": "Rungta mall , 3rd floor Adarshnagar Marg"
+    }
+  ]
+}

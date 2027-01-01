@@ -1,0 +1,313 @@
+{
+  "id": "us/san-antonio",
+  "name": "San Antonio",
+  "region": "Texas",
+  "country": "United States",
+  "names": {
+    "zh": {
+      "name": "圣安东尼奥",
+      "region": "得克萨斯州"
+    },
+    "es": {
+      "name": "San Antonio",
+      "region": "Texas"
+    },
+    "fr": {
+      "name": "San Antonio",
+      "region": "Texas"
+    },
+    "ja": {
+      "name": "サンアントニオ",
+      "region": "テキサス州"
+    },
+    "de": {
+      "name": "San Antonio",
+      "region": "Texas"
+    },
+    "pt": {
+      "name": "San Antonio",
+      "region": "Texas"
+    },
+    "it": {
+      "name": "San Antonio",
+      "region": "Texas"
+    },
+    "ko": {
+      "name": "샌안토니오",
+      "region": "텍사스"
+    },
+    "hi": {
+      "name": "सैन एन्टोनियो",
+      "region": "टेक्सास"
+    },
+    "pl": {
+      "name": "San Antonio",
+      "region": "Teksas"
+    },
+    "ru": {
+      "name": "Сан-Антонио",
+      "region": "Техас"
+    },
+    "he": {
+      "name": "סן אנטוניו",
+      "region": "טקסס"
+    },
+    "fi": {
+      "name": "San Antonio",
+      "region": "Texas"
+    },
+    "ar": {
+      "name": "سان أنطونيو",
+      "region": "تكساس"
+    },
+    "id": {
+      "name": "San Antonio",
+      "region": "Texas"
+    },
+    "tr": {
+      "name": "San Antonio",
+      "region": "Teksas"
+    },
+    "vi": {
+      "name": "San Antonio",
+      "region": "Texas"
+    },
+    "ne": {
+      "name": "San Antonio",
+      "region": "Texas"
+    },
+    "th": {
+      "name": "แซนแอนโทนีโอ",
+      "region": "รัฐเทกซัส"
+    }
+  },
+  "kind": "city",
+  "center": [
+    29.5312,
+    -98.488
+  ],
+  "reach": 13800,
+  "population": 1434625,
+  "populationSource": "https://www.openstreetmap.org/relation/253556",
+  "qualifies": "San Antonio has about 1,434,625 people.",
+  "osm": "relation/253556",
+  "wikidata": "Q975",
+  "style": "san-antonio",
+  "maintainers": [
+    "tbrecheisen"
+  ],
+  "photos": [
+    1200,
+    2760,
+    14490
+  ],
+  "photoSpots": {
+    "near": [
+      29.64155,
+      -98.48877
+    ],
+    "mid": [
+      29.4259,
+      -98.4861
+    ]
+  },
+  "most": 36000,
+  "counts": {
+    "mapped": 160322,
+    "drawn": 36000,
+    "recorded": 26,
+    "floors": 460,
+    "guessed": 35514,
+    "sections": 1772,
+    "bridges": 2803,
+    "trees": 76254,
+    "mappedTrees": 3008,
+    "joined": 130447,
+    "blocks": 84541,
+    "canopy": 700729,
+    "measured": 114141,
+    "notMeasured": 6401
+  },
+  "relief": 171,
+  "built": "2026-12-27",
+  "added": "2026-12-27",
+  "view": {
+    "at": [
+      29.42612,
+      -98.48668
+    ],
+    "facing": 141,
+    "distance": 125,
+    "rise": 0.21
+  },
+  "walk": {
+    "at": [
+      29.42576,
+      -98.48653
+    ],
+    "facing": 99,
+    "rise": 0
+  },
+  "private": ["w678533278"],
+  "landmarks": [
+    {
+      "id": "w92060042",
+      "name": "The Alamo",
+      "wikidata": "Q2636724",
+      "names": {
+        "zh": "阿拉莫使团",
+        "es": "Misión de El Álamo",
+        "fr": "Mission Alamo",
+        "ja": "アラモ伝道所",
+        "de": "Alamo",
+        "pt": "Alamo",
+        "it": "Alamo",
+        "ko": "알라모 전도소",
+        "ru": "Миссия Аламо",
+        "he": "אלמו",
+        "fi": "Alamo",
+        "id": "Misi Alamo",
+        "tr": "Alamo Kalesi",
+        "th": "คณะเผยแพร่ศาสนาแอละโมในแซนแอนโทนีโอ"
+      }
+    },
+    {
+      "id": "w78485919",
+      "name": "Tower of the Americas",
+      "names": {
+        "es": "Torre de las Américas",
+        "fr": "Tower of the Americas",
+        "ja": "タワー・オブ・アメリカズ",
+        "de": "Tower of the Americas",
+        "pt": "Torre das Américas",
+        "it": "Tower of the Americas",
+        "ru": "Башня Америк",
+        "he": "מגדל האמריקות"
+      }
+    },
+    {
+      "id": "w154823003",
+      "name": "Alamodome",
+      "names": {
+        "zh": "阿拉莫穹顶",
+        "es": "Alamodome",
+        "fr": "Alamodome",
+        "ja": "アラモドーム",
+        "de": "Alamodome",
+        "pt": "Alamodome",
+        "it": "Alamodome",
+        "ko": "알라모돔",
+        "pl": "Alamodome",
+        "ru": "Аламодом",
+        "ar": "ملعب ألامودومي",
+        "id": "Alamodome",
+        "vi": "Alamodome"
+      }
+    },
+    {
+      "id": "w25313089",
+      "name": "Frost Bank Center",
+      "names": {
+        "zh": "弗罗斯特银行中心",
+        "es": "Frost Bank Center",
+        "fr": "Frost Bank Center",
+        "ja": "フロスト・バンク・センター",
+        "de": "Frost Bank Center",
+        "pt": "Frost Bank Center",
+        "it": "Frost Bank Center",
+        "ko": "프로스트 뱅크 센터",
+        "pl": "AT&T Center",
+        "ru": "Фрост Бэнк-центр",
+        "he": "Frost Bank Center",
+        "ar": "فروست بنك سنتر",
+        "tr": "AT&T Center"
+      }
+    },
+    {
+      "id": "w1330456593",
+      "name": "San Antonio Texas Temple",
+      "names": {
+        "zh": "德克薩斯聖安東尼奧聖殿",
+        "es": "Templo de San Antonio",
+        "fr": "Temple mormon de San Antonio",
+        "pt": "Templo de San Antonio"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Overture Maps Foundation, from Microsoft Global ML Building Footprints",
+      "license": "ODbL-1.0",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Houses that OpenStreetMap doesn't have, around the temple and downtown"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/san-antonio-temple.mjs",
+      "used": "Shape of San Antonio Texas Temple"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/san-antonio-temple-grounds.mjs",
+      "used": "Shape of San Antonio Texas Temple grounds"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/san-antonio-landmarks.mjs",
+      "used": "Shape of The Alamo"
+    },
+    {
+      "name": "USDA NAIP through USGS",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+      "used": "Aerial photos, and where trees stand in parks"
+    },
+    {
+      "name": "US Geological Survey 3DEP",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "used": "Building heights, ground heights and trees from the 2019 laser scan"
+    },
+    {
+      "name": "Michael Barera, on Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:HemisFair_Park_May_2018_04_(Tower_of_the_Americas).jpg",
+      "used": "Looked at for the bands and colors of the Tower of the Americas"
+    },
+    {
+      "name": "Jack Boucher, Historic American Buildings Survey",
+      "license": "Public domain",
+      "url": "https://commons.wikimedia.org/wiki/File:Historic_American_Buildings_Survey,_October,_1961_FRONT_(WEST)_FACADE._-_Mission_San_Antonio_de_Valero,_Alamo_Plaza,_San_Antonio,_Bexar_County,_TX_HABS_TEX,15-SANT,15-17.tif",
+      "used": "Looked at for the front of the Alamo"
+    },
+    {
+      "name": "Rockford1963, on Wikimedia Commons",
+      "license": "Public domain",
+      "url": "https://commons.wikimedia.org/wiki/File:San_Antonio_Texas_Temple.JPG",
+      "used": "Looked at for the walls, stairs and lamps of the temple's gardens"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/san-antonio-camera-and-mixer.mjs",
+      "used": "Shape of Camera and audio mixer"
+    }
+  ],
+  "measured": "2026-12-27",
+  "heights": "Measured by the 2019 laser scan where possible, otherwise from OpenStreetMap or estimated"
+}

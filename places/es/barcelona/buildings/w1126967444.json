@@ -1,0 +1,19 @@
+{
+  "id": "w1126967444",
+  "name": "Edifici a prop de l’avinguda de Mistral",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/street.json"
+  ],
+  "notes": "Mapped outline and overall height. Open floor data show a change from 6 levels to 7 levels. Lower roof heights and plaster colors are estimates. The street indicates the vicinity only. Ground-floor glazing near n6316025985. The map locates the premises. Door position, width and finish are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3767458,2.1578453],[41.3768536,2.1577854],[41.3768266,2.1576897],[41.3767188,2.1577435],[41.3767278,2.1577854]],"top":21,"wall":"#b58a6a","windows":"separate","roofColor":"#a67f6a"},
+    {"outline":[[41.3767188,2.1577435],[41.3767284,2.1577875],[41.3768023,2.1577462],[41.3767908,2.1577076]],"base":21,"top":24.5,"wall":"#b58a6a","windows":"separate","roofColor":"#a67f6a"},
+    {"outline":[[41.3768477,2.1577605],[41.3768332,2.1577091],[41.3768316,2.1577099],[41.376846,2.1577613]],"top":3.47,"wall":"#bd9e82","windows":"none","roofColor":"#bd9e82"},
+    {"outline":[[41.3768382,2.1577235],[41.3768346,2.1577106],[41.3768335,2.1577112],[41.3768371,2.157724]],"top":3.09,"wall":"#4c4940","windows":"none","roofColor":"#4c4940"},
+    {"outline":[[41.3768477,2.1577583],[41.3768385,2.1577255],[41.3768376,2.1577259],[41.3768468,2.1577588]],"base":0.31,"top":3.09,"wall":"#525d5e","windows":"none","roofColor":"#525d5e"}
+  ]
+}

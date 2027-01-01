@@ -1,0 +1,190 @@
+{
+  "id": "pk/rawalpindi",
+  "name": "Rawalpindi",
+  "region": "Punjab",
+  "country": "Pakistan",
+  "names": {
+    "zh": {
+      "name": "拉瓦尔品第",
+      "region": "旁遮普邦"
+    },
+    "es": {
+      "name": "Rawalpindi",
+      "region": "Panyab"
+    },
+    "fr": {
+      "name": "Rawalpindi",
+      "region": "Pendjab"
+    },
+    "ja": {
+      "name": "ラーワルピンディー",
+      "region": "パンジャーブ"
+    },
+    "de": {
+      "name": "Rawalpindi",
+      "region": "Pandschab"
+    },
+    "pt": {
+      "name": "Rawalpindi"
+    },
+    "hi": {
+      "name": "रावलपिंडी",
+      "region": "पंजाब"
+    },
+    "pl": {
+      "name": "Rawalpindi",
+      "region": "Pendżab"
+    },
+    "ru": {
+      "name": "Равалпинди",
+      "region": "Пенджаб"
+    },
+    "he": {
+      "name": "רוואלפינדי",
+      "region": "פנג'אב"
+    },
+    "ar": {
+      "name": "راولبندي",
+      "region": "البنجاب"
+    },
+    "ne": {
+      "name": "रावलपिंडी",
+      "region": "पञ्जाब"
+    }
+  },
+  "kind": "city",
+  "center": [
+    33.635,
+    73.065
+  ],
+  "reach": 6000,
+  "population": 2098231,
+  "populationSource": "https://www.openstreetmap.org/node/58744442",
+  "qualifies": "Rawalpindi has about 2,098,231 people.",
+  "osm": "node/58744442",
+  "wikidata": "Q93230",
+  "style": "rawalpindi",
+  "maintainers": [
+    "MoNav26"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 3661,
+    "drawn": 3661,
+    "recorded": 3137,
+    "floors": 284,
+    "guessed": 240,
+    "sections": 93,
+    "bridges": 275,
+    "trees": 60001,
+    "mappedTrees": 1,
+    "joined": 220848,
+    "blocks": 80659,
+    "canopy": 381921
+  },
+  "relief": 78,
+  "built": "2026-12-28",
+  "added": "2026-12-28",
+  "view": {
+    "at": [
+      33.60375,
+      73.0483
+    ],
+    "facing": 15,
+    "distance": 360,
+    "rise": 0.26
+  },
+  "walk": {
+    "at": [
+      33.60285,
+      73.04835
+    ],
+    "facing": 12,
+    "rise": -0.02
+  },
+  "landmarks": [
+    {
+      "id": "w810454622",
+      "name": "Rawalpindi Railway Station",
+      "wikidata": "Q7296934",
+      "names": {
+        "zh": "拉瓦尔品第站",
+        "es": "Estación de Rawalpindi",
+        "fr": "Gare de Rawalpindi",
+        "ja": "ラーワルピンディー駅",
+        "de": "Bahnhof Rawalpindi",
+        "hi": "रावलपिंडी रेलवे स्टेशन"
+      }
+    },
+    {
+      "id": "w836968848",
+      "name": "Lal Haveli",
+      "wikidata": "Q6480055",
+      "names": {
+        "es": "Lal Haveli"
+      }
+    },
+    {
+      "id": "w782097539",
+      "name": "Sujan Singh Haveli",
+      "wikidata": "Q19891698",
+      "names": {}
+    },
+    {
+      "id": "w23598090",
+      "name": "Pearl Continental Hotel"
+    },
+    {
+      "id": "w23013910",
+      "name": "Benazir Bhutto Hospital",
+      "wikidata": "Q7296924",
+      "names": {
+        "ar": "مستشفى بينظير بوتو"
+      }
+    }
+  ],
+  "private": [
+    "w237325454",
+    "w493616676",
+    "w493825430",
+    "w563694756",
+    "w781302153",
+    "w1007667124",
+    "w1021399692",
+    "w1044316209",
+    "w1081155632",
+    "w1131102448",
+    "w1220337073",
+    "w1270685928",
+    "w646453765",
+    "w967549820",
+    "w1268467411",
+    "w735200240"
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Overture Maps Foundation, from Microsoft Global ML Building Footprints and Google Open Buildings, with heights from Google Open Buildings 2.5D Temporal (2023)",
+      "license": "ODbL-1.0 (Microsoft); CC BY 4.0, also offered under ODbL-1.0 (Google)",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Houses that OpenStreetMap doesn't have, and heights that nobody recorded"
+    },
+    {
+      "name": "Contains modified Copernicus Sentinel data 2026; ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.org/en/data-access",
+      "used": "Where the ground is green and trees stand, and where there is farmland"
+    }
+  ]
+}

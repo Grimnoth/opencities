@@ -1,0 +1,17 @@
+{
+  "id": "w143964456",
+  "name": "Edifici a prop del carrer de Blasco de Garay",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json"
+  ],
+  "notes": "Mapped outline and overall height. Open floor data show a change from one level to 6 levels. Lower roof heights and plaster colors are estimates. The street indicates the vicinity only. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3729504,2.1626706],[41.3728516,2.1626346],[41.3727932,2.16291],[41.3728965,2.1629459],[41.3729414,2.1627185]],"top":4,"wall":"#d8c3a8","windows":"separate","roofColor":"#b9a592"},
+    {"outline":[[41.3729413,2.1627194],[41.3728417,2.1626812],[41.372811,2.162826],[41.3729128,2.1628636]],"base":4,"top":21,"wall":"#d8c3a8","windows":"separate","roofColor":"#b9a592"},
+    {"outline":[[41.3728417,2.1626812],[41.3729413,2.1627194],[41.3729501,2.162672],[41.3728522,2.1626348]],"base":4,"top":14.2,"wall":"#d8c3a8","windows":"separate","roofColor":"#b9a592"},
+    {"outline":[[41.3728026,2.162866],[41.3729049,2.1629037],[41.3729128,2.1628636],[41.372811,2.162826]],"base":4,"top":17.6,"wall":"#d8c3a8","windows":"separate","roofColor":"#b9a592"}
+  ]
+}

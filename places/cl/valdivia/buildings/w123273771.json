@@ -1,0 +1,62 @@
+{
+ "id": "w123273771",
+ "name": "Aula Magna",
+ "by": "luisns",
+ "facts": {},
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/123273771",
+  "https://commons.wikimedia.org/wiki/File:Aula_Magna_UACh.JPG"
+ ],
+ "notes": "The outline is OpenStreetMap's. The tall glass walls under a red-brown roof that reaches past them follow an openly licensed photo of the entrance. The heights are estimated from it. The porch with its posts is left out, because the photo doesn't say which side it is on. The satellite estimate used before was too high, probably because of the tall trees beside it.",
+ "sections": [
+  {
+   "outline": [
+    [
+     -39.8068327,
+     -73.2492438
+    ],
+    [
+     -39.8064918,
+     -73.2488367
+    ],
+    [
+     -39.8064013,
+     -73.2489651
+    ],
+    [
+     -39.8067422,
+     -73.2493722
+    ]
+   ],
+   "top": 8,
+   "wall": "#4d5f66",
+   "windows": "glass"
+  },
+  {
+   "outline": [
+    [
+     -39.806853,
+     -73.2492427
+    ],
+    [
+     -39.8064909,
+     -73.2488103
+    ],
+    [
+     -39.806381,
+     -73.2489663
+    ],
+    [
+     -39.8067431,
+     -73.2493986
+    ]
+   ],
+   "base": 8,
+   "top": 9,
+   "wall": "#6b3a2c",
+   "windows": "none",
+   "roof": "flat",
+   "roofColor": "#6b3a2c"
+  }
+ ]
+}

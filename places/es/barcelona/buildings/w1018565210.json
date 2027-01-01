@@ -1,0 +1,16 @@
+{
+  "id": "w1018565210",
+  "name": "Edifici a prop del carrer de les Pedreres",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json"
+  ],
+  "notes": "Mapped outline and overall height. Open floor data show a change from 5 levels to 7 levels. Lower roof heights and plaster colors are estimates. The street indicates the vicinity only. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3727932,2.1587912],[41.3727483,2.1587553],[41.3726989,2.158869],[41.3727213,2.158887],[41.3727079,2.1589169],[41.3726854,2.158899],[41.372654,2.1589708],[41.3726989,2.1590067],[41.3727797,2.1588271]],"top":17.6,"wall":"#dccbaa","windows":"separate","roofColor":"#a9a59c"},
+    {"outline":[[41.3726649,2.1589457],[41.3726879,2.1589645],[41.3726839,2.1589734],[41.3727058,2.1589913],[41.3727824,2.1588199],[41.372772,2.158811],[41.3727734,2.1587952],[41.3727421,2.1587696]],"base":17.6,"top":24.5,"wall":"#dccbaa","windows":"separate","roofColor":"#a9a59c"},
+    {"outline":[[41.3727058,2.1589913],[41.3726839,2.1589734],[41.3726879,2.1589645],[41.3726649,2.1589457],[41.3726548,2.1589689],[41.3726974,2.1590055]],"base":17.6,"top":21.05,"wall":"#dccbaa","windows":"separate","roofColor":"#a9a59c"}
+  ]
+}

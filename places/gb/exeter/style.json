@@ -1,0 +1,13 @@
+{
+  "about": "Warm red brick, white and cream render, red Heavitree stone and pale limestone, under Welsh slate and brown clay tiles.",
+  "walls": ["#a9674f", "#dcd3c2", "#b47a62", "#e6dfd1", "#96594a", "#cdbca2", "#c19a82", "#a06e5a"],
+  "roofs": ["#8b8a88", "#9b9a96", "#6d7073"],
+  "ground": "#a29b90",
+  "road": "#626266",
+  "green": "#647f49",
+  "tiles": ["#5a5f65", "#666a6e", "#7a5647", "#8a5a48", "#6c5a50", "#50555b"],
+  "wild": "#6f7f4c",
+  "glass": 0.35,
+  "photo": 0.4,
+  "clear": 26000
+}

@@ -1,0 +1,98 @@
+{
+  "id": "np/kamalamai",
+  "name": "Kamalamai",
+  "region": "Bagmati Province",
+  "country": "Nepal",
+  "names": {
+    "ja": {
+      "name": "カマラマイ",
+      "region": "バグマティ州"
+    },
+    "hi": {
+      "name": "कमलामाई",
+      "region": "बागमती प्रदेश"
+    },
+    "ne": {
+      "name": "कमलामाई",
+      "region": "बागमती प्रदेश"
+    }
+  },
+  "kind": "city",
+  "center": [
+    27.21334,
+    85.9155
+  ],
+  "reach": 4900,
+  "population": 71016,
+  "populationSource": "https://www.openstreetmap.org/node/3488407133",
+  "qualifies": "Kamalamai has about 71,016 people.",
+  "osm": "node/3488407133",
+  "wikidata": "Q2477040",
+  "style": "nepal",
+  "maintainers": [
+    "meravi"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 9151,
+    "drawn": 9151,
+    "recorded": 0,
+    "floors": 0,
+    "guessed": 9151,
+    "sections": 7,
+    "bridges": 0,
+    "trees": 44534,
+    "mappedTrees": 2
+  },
+  "relief": 583,
+  "built": "2026-12-31",
+  "added": "2026-12-31",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "private": [
+    "w629025015"
+  ],
+  "view": {
+    "at": [
+      27.21334,
+      85.9155
+    ],
+    "facing": 35,
+    "distance": 600,
+    "rise": 0.35
+  },
+  "landmarks": [
+    {
+      "id": "w473682174",
+      "name": "Kamalamai Municipality office"
+    },
+    {
+      "id": "w705028275",
+      "name": "District Administrative Office"
+    },
+    {
+      "id": "w709587809",
+      "name": "Land revenue office"
+    },
+    {
+      "id": "w629019096",
+      "name": "Saddheswar drinking water office"
+    },
+    {
+      "id": "w705357399",
+      "name": "Ward 5 Office"
+    }
+  ]
+}

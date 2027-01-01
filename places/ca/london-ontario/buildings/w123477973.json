@@ -1,0 +1,96 @@
+{
+ "id": "w123477973",
+ "name": "190 Cherryhill Circle",
+ "by": "gdilla",
+ "facts": {
+  "height": {
+   "value": 61,
+   "source": "https://open.canada.ca/data/en/dataset/0fe65119-e96e-4a57-8bfe-9d9245fba06b",
+   "checked": "2026-12-28"
+  }
+ },
+ "shapeSources": [
+  "https://open.canada.ca/data/en/dataset/0fe65119-e96e-4a57-8bfe-9d9245fba06b",
+  "https://www.openstreetmap.org/way/123477973"
+ ],
+ "notes": "The tower, its lower parts and the rooms on its roof are read from Canada's laser scan of May 2017. Thin masts are left out. Colors and windows are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     42.991678,
+     -81.278509
+    ],
+    [
+     42.991391,
+     -81.278368
+    ],
+    [
+     42.991364,
+     -81.278454
+    ],
+    [
+     42.991278,
+     -81.278411
+    ],
+    [
+     42.991346,
+     -81.278165
+    ],
+    [
+     42.991305,
+     -81.278153
+    ],
+    [
+     42.991337,
+     -81.278061
+    ],
+    [
+     42.991615,
+     -81.278202
+    ],
+    [
+     42.991633,
+     -81.278141
+    ],
+    [
+     42.99171,
+     -81.278172
+    ],
+    [
+     42.991647,
+     -81.278405
+    ],
+    [
+     42.991701,
+     -81.27843
+    ]
+   ],
+   "top": 55.5,
+   "windows": "auto"
+  },
+  {
+   "outline": [
+    [
+     42.991518,
+     -81.278376
+    ],
+    [
+     42.991384,
+     -81.278311
+    ],
+    [
+     42.99142,
+     -81.278176
+    ],
+    [
+     42.991553,
+     -81.278242
+    ]
+   ],
+   "base": 55.5,
+   "top": 61,
+   "windows": "none"
+  }
+ ]
+}

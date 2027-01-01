@@ -1,0 +1,80 @@
+{
+ "id": "w230362386",
+ "name": "National Congress, Annex I",
+ "by": "gonzalolebron",
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/230844490",
+  "https://www.openstreetmap.org/way/230844491"
+ ],
+ "notes": "Two plain towers with the outlines and the 92 m that OpenStreetMap gives them. Wikipedia says 100 m without a source. The short link between them is left out.",
+ "sections": [
+  {
+   "outline": [
+    [
+     -15.799714,
+     -47.863607
+    ],
+    [
+     -15.799807,
+     -47.8636359
+    ],
+    [
+     -15.79986,
+     -47.8634621
+    ],
+    [
+     -15.7999275,
+     -47.8632408
+    ],
+    [
+     -15.7998321,
+     -47.8632096
+    ],
+    [
+     -15.7997854,
+     -47.8633876
+    ],
+    [
+     -15.7997663,
+     -47.8634441
+    ]
+   ],
+   "top": 92,
+   "wall": "#eceae4",
+   "roofColor": "#c9c7c1",
+   "windows": "bands"
+  },
+  {
+   "outline": [
+    [
+     -15.7995479,
+     -47.8635505
+    ],
+    [
+     -15.7996288,
+     -47.8635783
+    ],
+    [
+     -15.7996803,
+     -47.8634148
+    ],
+    [
+     -15.7996987,
+     -47.8633576
+    ],
+    [
+     -15.7997528,
+     -47.8631869
+    ],
+    [
+     -15.7996684,
+     -47.8631554
+    ]
+   ],
+   "top": 92,
+   "wall": "#eceae4",
+   "roofColor": "#c9c7c1",
+   "windows": "bands"
+  }
+ ]
+}

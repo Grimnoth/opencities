@@ -1,0 +1,17 @@
+{
+  "id": "w1278065139",
+  "name": "Edifici a prop de l’avinguda del Paral·lel",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json"
+  ],
+  "notes": "Mapped outline and overall height. Open floor data show a change from 3 levels to 11 levels. Lower roof heights and plaster colors are estimates. The street indicates the vicinity only. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3747964,2.1662865],[41.3747515,2.1662865],[41.3747201,2.1662506],[41.3746572,2.1664182],[41.3747066,2.1664481],[41.3747964,2.1664541],[41.3747964,2.1663284]],"top":10.8,"wall":"#d5cfc2","windows":"separate","roofColor":"#b08a74"},
+    {"outline":[[41.3746812,2.1664038],[41.3746839,2.1663973],[41.3747039,2.1663961],[41.374704,2.1664145],[41.3746863,2.1664148],[41.3746798,2.1664319],[41.374705,2.1664471],[41.3747429,2.1664506],[41.3747434,2.1663047],[41.374741,2.1663045],[41.3747082,2.1662824],[41.3746665,2.1663935]],"base":10.8,"top":38,"wall":"#d5cfc2","windows":"separate","roofColor":"#b08a74"},
+    {"outline":[[41.3747536,2.1663249],[41.3747536,2.1663051],[41.3747434,2.1663047],[41.3747429,2.1664506],[41.3747947,2.166454],[41.3747964,2.1663258]],"base":10.8,"top":34.6,"wall":"#d5cfc2","windows":"separate","roofColor":"#b08a74"},
+    {"outline":[[41.3747082,2.1662824],[41.374741,2.1663045],[41.3747536,2.1663051],[41.3747536,2.1663249],[41.3747964,2.1663258],[41.3747953,2.1662865],[41.3747512,2.1662861],[41.3747212,2.1662518]],"base":10.8,"top":31.2,"wall":"#d5cfc2","windows":"separate","roofColor":"#b08a74"}
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "id": "w1274231037",
+  "name": "Edifici a prop del carrer Nou de la Rambla",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json"
+  ],
+  "notes": "Mapped outline and overall height. Open floor data show a change from one level to 9 levels. Lower roof heights and plaster colors are estimates. The street indicates the vicinity only. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3711223,2.165604],[41.3710864,2.1656998],[41.3710146,2.1658195],[41.3710864,2.1658914],[41.3711583,2.1657716],[41.3712032,2.1656519],[41.3711493,2.165616]],"top":4,"wall":"#d5cfc2","windows":"separate","roofColor":"#b08a74"},
+    {"outline":[[41.3710873,2.1656974],[41.3710462,2.1657669],[41.3711166,2.1658411],[41.3711585,2.1657711],[41.3711761,2.1657242],[41.3711238,2.1656856],[41.3711341,2.1656604],[41.3711079,2.1656426]],"base":4,"top":31,"wall":"#d5cfc2","windows":"separate","roofColor":"#b08a74"},
+    {"outline":[[41.3711226,2.1656041],[41.3711079,2.1656426],[41.3711341,2.1656604],[41.3711238,2.1656856],[41.3711761,2.1657242],[41.3711862,2.1656973],[41.3711834,2.1656806],[41.3711631,2.1656646],[41.3711696,2.1656451],[41.3711432,2.1656292],[41.3711477,2.1656153]],"base":4,"top":27.63,"wall":"#d5cfc2","windows":"separate","roofColor":"#b08a74"},
+    {"outline":[[41.3710264,2.1657998],[41.3710975,2.165873],[41.3711166,2.1658411],[41.3710462,2.1657669]],"base":4,"top":27.63,"wall":"#d5cfc2","windows":"separate","roofColor":"#b08a74"},
+    {"outline":[[41.3710975,2.165873],[41.3710264,2.1657998],[41.3710168,2.1658218],[41.371086,2.1658909]],"base":4,"top":24.25,"wall":"#d5cfc2","windows":"separate","roofColor":"#b08a74"}
+  ]
+}

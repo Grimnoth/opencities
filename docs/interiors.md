@@ -1,6 +1,6 @@
 # Build the inside of a building
 
-People can go inside a few public buildings. Walk to the door, press **Go inside**, and the hall opens as a scene of its own. It loads only then, so it never slows down a city. `places/it/rome/interiors/r3374342.json`, the Pantheon, is the example.
+People can go inside a few public buildings. Walk up to one from any side, press **Go inside**, and the hall opens as a scene of its own. It loads only then, so it never slows down a city. `places/it/rome/interiors/r3374342.json`, the Pantheon, is the example.
 
 This is new, so **open an issue before you start**, and say which building and what your sources are.
 
@@ -45,7 +45,7 @@ Both go in `places/<country>/<place>/interiors/`, named after the building's map
 | Field | Meaning |
 | --- | --- |
 | `id`, `name`, `by` | The building's map id, its name and your GitHub username |
-| `door`, `reach` | The entrance as `[latitude, longitude]`, and how near someone must be, 1 to 60 meters |
+| `door`, `reach` | The entrance as `[latitude, longitude]`, and how near it someone can go in, 1 to 60 meters. Within 25 meters of any wall works too |
 | `start` | `{ "at": [east, north], "facing": 180 }`, where people arrive. `facing` is a compass direction. It must be on the floor |
 | `outline` | The corners of the floor people can walk on |
 | `columns` | Optional `[east, north, radius]` of round things to walk around |

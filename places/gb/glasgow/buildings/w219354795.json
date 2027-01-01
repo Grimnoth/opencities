@@ -1,0 +1,58 @@
+{
+ "id": "w219354795",
+ "name": "Ibrox Stadium",
+ "by": "jasoncartwright",
+ "facts": {},
+ "shapeSources": [
+  "https://www.data.gov.uk/dataset/lidar-for-scotland-phase-5-dsm",
+  "https://www.openstreetmap.org/way/219354795"
+ ],
+ "notes": "Made by site/scripts/art/glasgow.mjs. Walls, roofs and towers are measured from LiDAR for Scotland Phase 5, a laser scan of 2020 and 2021. Each part is drawn with one flat slope, and its colors are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [55.8533827, -4.3082244],
+    [55.8533243, -4.3078882],
+    [55.8535309, -4.3077762],
+    [55.8535893, -4.3081123]
+   ],
+   "top": 28.66,
+   "windows": "none",
+   "wall": "#a86a58",
+   "roofColor": "#aab0b4",
+   "roof": "slope",
+   "roofHeight": 6.3,
+   "slopeToward": 81
+  },
+  {
+   "outline": [
+    [55.8533917, -4.3082244],
+    [55.8533737, -4.3082164],
+    [55.8532794, -4.3076722],
+    [55.8533063, -4.3077042],
+    [55.8534276, -4.3076401],
+    [55.8534141, -4.3075441],
+    [55.8534231, -4.3075281],
+    [55.8535084, -4.3074881],
+    [55.853504, -4.3074561],
+    [55.8535489, -4.3074241],
+    [55.8535713, -4.3074241],
+    [55.8536971, -4.3075521],
+    [55.8537061, -4.3076482],
+    [55.8536926, -4.3076562],
+    [55.8536881, -4.3076482],
+    [55.8537151, -4.3078082],
+    [55.8537061, -4.3078322],
+    [55.8536522, -4.3078562],
+    [55.8536926, -4.3080723]
+   ],
+   "top": 14,
+   "windows": "none",
+   "wall": "#a86a58",
+   "roofColor": "#aab0b4",
+   "roof": "slope",
+   "roofHeight": 8.4,
+   "slopeToward": 64
+  }
+ ]
+}

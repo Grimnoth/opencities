@@ -1,0 +1,16 @@
+{
+  "id": "w1266182595",
+  "name": "Edifici a prop del carrer de Piquer",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json"
+  ],
+  "notes": "Mapped outline and overall height. Open floor data show a change from 2 levels to 10 levels. Lower roof heights and plaster colors are estimates. The street indicates the vicinity only. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.372371,2.1713273],[41.372398,2.1715548],[41.3724069,2.1715847],[41.3724249,2.1715967],[41.3724474,2.1715907],[41.3724563,2.1715787],[41.3725102,2.1713991],[41.3723935,2.1713392]],"top":7.4,"wall":"#d5cfc2","windows":"separate","roofColor":"#a67f6a"},
+    {"outline":[[41.3723951,2.1713401],[41.37241,2.1715574],[41.3724394,2.1715721],[41.3724588,2.1715066],[41.372453,2.1714969],[41.3724838,2.1713855],[41.3724644,2.1713756],[41.3724469,2.171435],[41.3724211,2.1714212],[41.3724385,2.1713623]],"base":7.4,"top":34.5,"wall":"#d5cfc2","windows":"separate","roofColor":"#a67f6a"},
+    {"outline":[[41.3724838,2.1713855],[41.372453,2.1714969],[41.3724588,2.1715066],[41.3724394,2.1715721],[41.37241,2.1715574],[41.3723951,2.1713401],[41.3723711,2.1713277],[41.3723984,2.1715564],[41.3724038,2.1715743],[41.3724085,2.1715858],[41.3724227,2.1715952],[41.3724325,2.1715946],[41.3724459,2.1715911],[41.3724564,2.1715784],[41.3725099,2.1714003]],"base":7.4,"top":31.11,"wall":"#d5cfc2","windows":"separate","roofColor":"#a67f6a"}
+  ]
+}

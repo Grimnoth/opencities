@@ -1,0 +1,77 @@
+{
+ "id": "w50359776",
+ "name": "Chapter House",
+ "by": "jasoncartwright",
+ "shapeSources": [
+  "https://environment.data.gov.uk/survey"
+ ],
+ "notes": "The outline is from OpenStreetMap. The heights of the eaves, the ridge and the low rooms on the north side are from the Environment Agency's laser scan. Colors and windows are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     50.72215,
+     -3.5298
+    ],
+    [
+     50.722167,
+     -3.530031
+    ],
+    [
+     50.72217,
+     -3.530074
+    ],
+    [
+     50.722186,
+     -3.530071
+    ],
+    [
+     50.72227,
+     -3.530056
+    ],
+    [
+     50.722256,
+     -3.529866
+    ],
+    [
+     50.72225,
+     -3.529782
+    ]
+   ],
+   "top": 15.5,
+   "roof": "gable",
+   "roofHeight": 2.6,
+   "wall": "#a08a78",
+   "roofColor": "#6f7679",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     50.722304,
+     -3.530042
+    ],
+    [
+     50.722292,
+     -3.529894
+    ],
+    [
+     50.72229,
+     -3.52986
+    ],
+    [
+     50.722256,
+     -3.529866
+    ],
+    [
+     50.72227,
+     -3.530049
+    ]
+   ],
+   "top": 8.4,
+   "wall": "#a08a78",
+   "roofColor": "#6f7679",
+   "windows": "none"
+  }
+ ]
+}

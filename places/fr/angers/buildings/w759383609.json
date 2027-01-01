@@ -1,0 +1,22 @@
+{
+  "id": "w759383609",
+  "name": "Résidence Carré Mareau",
+  "by": "Alexandrevbr",
+  "facts": {
+    "height": {
+      "value": 9.7,
+      "source": "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+      "checked": "2026-12-28"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/759383609",
+    "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+    "https://www.data.gouv.fr/datasets/mnt-lidar-hd"
+  ],
+  "notes": "IGN LiDAR HD, 50 cm grid. Highest filtered roof 51.484 m NGF, median ground 41.818 m. A small raised enclosure sits beside the recessed end. Roof edges, window pattern and colours are estimates. See SOURCES.md.",
+  "sections": [
+    {"outline":[[47.4591764,-0.5566914],[47.4591141,-0.5565611],[47.4590696,-0.5566077],[47.4590348,-0.5565349],[47.4590226,-0.5565476],[47.4590501,-0.5566051],[47.4589795,-0.556679],[47.4589829,-0.5566861],[47.4589413,-0.5567296],[47.4589232,-0.5566916],[47.4588853,-0.5567312],[47.4589258,-0.556816],[47.4589121,-0.5568303],[47.4589492,-0.5569079],[47.4590339,-0.5568192],[47.4590406,-0.5568332],[47.4590675,-0.5568052],[47.4590609,-0.5567913],[47.4590987,-0.5567518],[47.4591054,-0.5567657]],"top":8.6,"wall":"#d9cdb6","windows":"separate","roof":"flat","roofColor":"#767b81"},
+    {"outline":[[47.4589531,-0.5567782],[47.4589741,-0.5567644],[47.4589596,-0.5567227],[47.4589349,-0.5567403]],"base":8.6,"top":9.7,"wall":"#b4b6b2","windows":"none","roof":"flat","roofColor":"#737e87"}
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "w125991708",
+  "name": "Maison médicale des spécialistes",
+  "by": "Alexandrevbr",
+  "facts": {
+    "height": {
+      "value": 13.5,
+      "source": "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+      "checked": "2026-12-28"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/125991708",
+    "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+    "https://www.data.gouv.fr/datasets/mnt-lidar-hd"
+  ],
+  "notes": "IGN LiDAR HD, 50 cm grid. Highest filtered roof 50.466 m NGF, median ground 36.997 m. A square block sits back from all sides of the medical centre. Roof edges, window pattern and colours are estimates. See SOURCES.md.",
+  "sections": [
+    {"outline":[[47.456573,-0.511875],[47.456575,-0.51188],[47.456593,-0.51187],[47.456607,-0.511919],[47.456634,-0.511902],[47.456619,-0.511845],[47.456656,-0.511825],[47.45674,-0.511788],[47.456808,-0.512028],[47.456554,-0.512182],[47.456489,-0.511945]],"top":10.9,"wall":"#cecac0","windows":"bands","roof":"flat","roofColor":"#a49f97"},
+    {"outline":[[47.456611,-0.5120721],[47.4566943,-0.5120218],[47.4566602,-0.511899],[47.4565769,-0.5119493]],"base":10.9,"top":13.5,"wall":"#b4b6b2","windows":"none","roof":"flat","roofColor":"#737e87"}
+  ]
+}

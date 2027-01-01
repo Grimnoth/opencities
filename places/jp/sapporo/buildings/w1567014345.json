@@ -1,0 +1,38 @@
+{
+  "id": "w1567014345",
+  "name": "WELLZ N5",
+  "by": "gdilla",
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/1567014345"
+  ],
+  "notes": "The height is estimated from its 13 floors on OpenStreetMap at 3.5 m each, because the height from the survey was too low for them. The outline is OpenStreetMap's. The plain shape and the color are estimated too.",
+  "sections": [
+    {
+      "outline": [
+        [
+          43.0661267,
+          141.3420941
+        ],
+        [
+          43.0660145,
+          141.3421242
+        ],
+        [
+          43.0660597,
+          141.3424388
+        ],
+        [
+          43.0661245,
+          141.3424213
+        ],
+        [
+          43.0661682,
+          141.3423833
+        ]
+      ],
+      "top": 45.5,
+      "wall": "#cbc7bd",
+      "windows": "auto"
+    }
+  ]
+}

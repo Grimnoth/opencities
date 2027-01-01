@@ -1,0 +1,13 @@
+{
+  "id": "w1111835602",
+  "name": "Unnamed building",
+  "by": "gdilla",
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/1111835602",
+    "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip"
+  ],
+  "notes": "Built since the 2018 laser scan, which shows open ground here, so it came out 2.5 m tall. The height is estimated from its shadow in the aerial photo.",
+  "sections": [
+    {"outline":[[34.1597599,-118.8157971],[34.1597917,-118.8156765],[34.1598246,-118.8156905],[34.1598463,-118.8156201],[34.159932,-118.8156581],[34.1599398,-118.8156347],[34.1602052,-118.8157431],[34.1601979,-118.8157756],[34.1602556,-118.8158015],[34.160217,-118.8159358],[34.1602365,-118.8159446],[34.160215,-118.8160217],[34.1601669,-118.8159993],[34.1601765,-118.8159591],[34.1600982,-118.815931],[34.1600532,-118.8159411],[34.1600513,-118.8159079],[34.159805,-118.8158048],[34.1598019,-118.8158143]],"top":13,"windows":"separate"}
+  ]
+}

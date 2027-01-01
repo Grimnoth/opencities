@@ -1,0 +1,154 @@
+{
+ "id": "w863003761",
+ "name": "Nilambur Teak Museum",
+ "by": "rajivjc",
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/863003761",
+  "https://commons.wikimedia.org/wiki/File:Teak_Museum_Nilambur_04200.JPG"
+ ],
+ "notes": "A simple shape, because the building is recent. The outline is OpenStreetMap's. Colors, the low dark roof and the small red roof on top are after the photo. The heights are estimated from the people in it. The open porch at the entrance is left out, because no source says which side it is on.",
+ "sections": [
+  {
+   "outline": [
+    [
+     11.2999971,
+     76.250468
+    ],
+    [
+     11.2999581,
+     76.250447
+    ],
+    [
+     11.2999756,
+     76.2504132
+    ],
+    [
+     11.2999394,
+     76.2503937
+    ],
+    [
+     11.2999934,
+     76.2502898
+    ],
+    [
+     11.3000296,
+     76.2503094
+    ],
+    [
+     11.300046,
+     76.2502778
+    ],
+    [
+     11.300085,
+     76.2502988
+    ],
+    [
+     11.3001015,
+     76.2502669
+    ],
+    [
+     11.3001986,
+     76.2503193
+    ],
+    [
+     11.300182,
+     76.2503512
+    ],
+    [
+     11.3002194,
+     76.2503714
+    ],
+    [
+     11.300203,
+     76.250403
+    ],
+    [
+     11.3002367,
+     76.2504213
+    ],
+    [
+     11.3001827,
+     76.2505251
+    ],
+    [
+     11.300149,
+     76.2505069
+    ],
+    [
+     11.3001315,
+     76.2505406
+    ],
+    [
+     11.3000941,
+     76.2505204
+    ],
+    [
+     11.3000773,
+     76.2505528
+    ],
+    [
+     11.2999802,
+     76.2505004
+    ]
+   ],
+   "top": 7.6,
+   "roof": "pointed",
+   "roofHeight": 1.4,
+   "wall": "#93796b",
+   "windows": "none",
+   "roofColor": "#4c4a48"
+  },
+  {
+   "outline": [
+    [
+     11.3000564,
+     76.2503992
+    ],
+    [
+     11.3000783,
+     76.2504412
+    ],
+    [
+     11.3001196,
+     76.2504188
+    ],
+    [
+     11.3000977,
+     76.2503768
+    ]
+   ],
+   "base": 6,
+   "top": 8.4,
+   "wall": "#e6dfd0",
+   "windows": "none",
+   "roofColor": "#a6503f"
+  },
+  {
+   "outline": [
+    [
+     11.3000467,
+     76.2503961
+    ],
+    [
+     11.3000754,
+     76.2504511
+    ],
+    [
+     11.3001293,
+     76.2504219
+    ],
+    [
+     11.3001006,
+     76.2503669
+    ]
+   ],
+   "base": 8.4,
+   "top": 10,
+   "roof": "pointed",
+   "roofHeight": 1.5,
+   "wall": "#a6503f",
+   "windows": "none",
+   "roofColor": "#a6503f"
+  }
+ ]
+}

@@ -89,7 +89,7 @@ async function storkyrkan() {
     for (let i = 0; i + 1 < list.length; i++) { const g = front(list[i], list[i + 1]), m = g.long / 2; g.slab("ashlar #cbbfae", 0, g.long, BASE, 4.2, 0, 0.15); g.panel(PINK, 0, g.long, 4.2, 8.4); g.slab(WHITE, 0, g.long, 4.2, 4.6, 0, 0.35); g.slab(WHITE, 0, g.long, 7.9, 8.6, 0, 0.5); if (g.long > 2) { g.window(m, 5.2, 7.3, { w: Math.min(1.7, g.long * 0.5), top: null }); if (i === 2) { g.arch(HOLE, m, 1.7, 0, 3.4, 0.2); x.gable(g, WHITE, 0.1, g.long - 0.1, 8.6, 10.3, -2, 0.5); } else g.window(m, 1.2, 3.4, { w: 1.1, out: 0.15, top: null }); } }
     const top = list.map(([u, v]) => P(u, v - 0.4, 8.6)), hub = P(-28, S0 + 0.1, 10); for (let i = 0; i + 1 < top.length; i++) s.tri(GREEN, top[i], top[i + 1], hub);
   }
-  await k.save({ id: "storkyrkan", name: "Great Church", building: "w8049504", source: SELF, credit: "OpenCities, landmarks of Stockholm's old town drawn in code", notes: "Drawn in code. The plan is from OpenStreetMap and an old printed plan. Heights, windows and colors are estimated from openly licensed photos, listed in SOURCES.md. The pink and white walls and the red-brown lantern are as they looked in 2025, after a restoration. Architect of the outside: Johan Eberhard Carlberg." });
+  await k.save({ id: "storkyrkan", name: "Great Church", building: "w8049504", source: SELF, credit: "Landmark drawings for OpenCities, by jgerell", notes: "Drawn in code. The plan is from OpenStreetMap and an old printed plan. Heights, windows and colors are estimated from openly licensed photos, listed in SOURCES.md. The pink and white walls and the red-brown lantern are as they looked in 2025, after a restoration. Architect of the outside: Johan Eberhard Carlberg." });
 }
 
 // ---------------------------------------------------------------- the German Church
@@ -137,7 +137,7 @@ async function german() {
   s.skin(PALE, [[63, 2.75], [66, 2.3], [72, 1.65], [80, 0.95], [88, 0.4], [91, 0.15]].map(([z, q]) => eight(z, q)));
   for (const f of Object.values(x.box4(cu - 2.4, cu + 2.4, cv - 2.4, cv + 2.4))) f.box(DARK, 2.4, 0.9, 64.6, 66, -0.6, 0.25);
   x.turned(GOLD, cu, cv, [[90.6, 0.2], [91, 0.55], [91.5, 0.7], [92, 0.5], [92.3, 0.15]], 10); s.bar(IRON, P(cu, cv, 92), P(cu, cv, 95.8), 0.18); s.bar(IRON, P(cu, cv - 0.9, 94.3), P(cu, cv + 0.9, 94.3), 0.15); s.bar(GOLD, P(cu, cv, 95.6), P(cu, cv, 96), 0.35);
-  await k.save({ id: "german-church", name: "German Church", building: "w8049509", source: SELF, credit: "OpenCities, landmarks of Stockholm's old town drawn in code", notes: "Drawn in code. The plan is from OpenStreetMap and an old printed plan. The height of the spire is OpenStreetMap's. Other heights, windows and colors are estimated from openly licensed photos, listed in SOURCES.md. The dragons, statues and bells are simple shapes. Architects: Hans Jakob Kristler, and Julius Carl Raschdorff for the spire of 1887." });
+  await k.save({ id: "german-church", name: "German Church", building: "w8049509", source: SELF, credit: "Landmark drawings for OpenCities, by jgerell", notes: "Drawn in code. The plan is from OpenStreetMap and an old printed plan. The height of the spire is OpenStreetMap's. Other heights, windows and colors are estimated from openly licensed photos, listed in SOURCES.md. The dragons, statues and bells are simple shapes. Architects: Hans Jakob Kristler, and Julius Carl Raschdorff for the spire of 1887." });
 }
 
 // ---------------------------------------------------------------- the House of Nobility
@@ -175,7 +175,7 @@ async function nobility() {
     }
     y.tiers(ROOF, [-a, a, -b, b], [[8.5, -0.9], [9, -0.3], [10.4, 0.3], [11.8, 1.3], [12.8, 2.9], [13.1, 4.2]]); y.tiers(ROOF, [-a, a, -b, b], [[13, 4.3], [14.6, 4.3], [14.7, 4], [15, 4], [15.7, 5.1]]); y.tiers("stone #b9b3a2", [-0.7, 0.7, -0.7, 0.7], [[15.5, 0], [17.2, 0]]);
   }
-  await k.save({ id: "house-of-nobility", name: "House of Nobility", building: "w8049544", replaces: ["w30810536", "w40287777"], source: SELF, credit: "OpenCities, landmarks of Stockholm's old town drawn in code", notes: "Drawn in code. The plan is from OpenStreetMap. Heights, windows, statues and colors are estimated from openly licensed photos, listed in SOURCES.md. The garlands, letters and statues are simple shapes. The two wings in the garden, from around 1870 after Jean de la Vallée's plans, are part of the model. Architects: Simon de la Vallée, Heinrich Wilhelm, Justus Vingboons and Jean de la Vallée." });
+  await k.save({ id: "house-of-nobility", name: "House of Nobility", building: "w8049544", replaces: ["w30810536", "w40287777"], source: SELF, credit: "Landmark drawings for OpenCities, by jgerell", notes: "Drawn in code. The plan is from OpenStreetMap. Heights, windows, statues and colors are estimated from openly licensed photos, listed in SOURCES.md. The garlands, letters and statues are simple shapes. The two wings in the garden, from around 1870 after Jean de la Vallée's plans, are part of the model. Architects: Simon de la Vallée, Heinrich Wilhelm, Justus Vingboons and Jean de la Vallée." });
 }
 
 // ---------------------------------------------------------------- the two curved guard wings
@@ -207,7 +207,7 @@ async function guards() {
     for (const [g, turn] of [[lo, 0], [hi, 1]]) { const f = turn ? k.front(at(g, r1), at(g, r0)) : k.front(at(g, r0), at(g, r1)), T = turn ? WALL + 0.1 : 9.6, m = f.long / 2; f.panel(turn ? PLASTER : BLOCKS, 0, f.long, BASE, T); if (turn) f.fan(PLASTER, [[0, T], [f.long, T], [f.long * 0.58, WALL + 1.7]], 0); f.slab(SAND, 0, f.long, T - 0.5, T, 0, 0.6); if (!turn) { f.slab(SAND, m - 2.2, m + 2.2, BASE, 7.6, 0, 0.3); f.arch(HOLE, m, 2.6, 0, 6.2, 0.35); for (const j of [-3.1, 3.1]) f.slab(SAND, m + j - 0.5, m + j + 0.5, 0, T - 0.5, 0, 0.35); f.railing(0, f.long, T, 1.5, [m], { out: 0.2, m: SAND }); } else f.window(m, 1.9, 4.6, { top: null }); }
     first ??= k;
   }
-  await first.save({ id: "guard-wings", name: "Royal Palace, guard wings", building: "w16108143", replaces: ["w16108088"], source: SELF, credit: "OpenCities, landmarks of Stockholm's old town drawn in code", notes: "Drawn in code. The plan is from OpenStreetMap, as parts of two circles. Heights, windows and colors are estimated from openly licensed photos from the tower of Storkyrkan and from the air, listed in SOURCES.md. Architect: Nicodemus Tessin the Younger." });
+  await first.save({ id: "guard-wings", name: "Royal Palace, guard wings", building: "w16108143", replaces: ["w16108088"], source: SELF, credit: "Landmark drawings for OpenCities, by jgerell", notes: "Drawn in code. The plan is from OpenStreetMap, as parts of two circles. Heights, windows and colors are estimated from openly licensed photos from the tower of Storkyrkan and from the air, listed in SOURCES.md. Architect: Nicodemus Tessin the Younger." });
 }
 
 const DRAW = { storkyrkan, german, nobility, guards }, asked = process.argv.slice(2);

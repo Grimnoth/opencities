@@ -1,0 +1,17 @@
+{
+  "id": "r17799945",
+  "name": "Edifici al carrer de la Font Honrada",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/street.json"
+  ],
+  "notes": "Mapped outline and overall height. Estimated plaster and roof colors. Ground-floor glazing near n6197588385. The map locates the premises. Door position, width and finish are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3746707,2.1559176],[41.3745494,2.1559236],[41.3745539,2.1560912],[41.3746752,2.1560912],[41.3746752,2.1559835]],"top":21,"wall":"#c9a28a","windows":"separate","roofColor":"#a9a59c"},
+    {"outline":[[41.3746615,2.1559167],[41.3746162,2.1559189],[41.3746162,2.1559213],[41.3746615,2.155919]],"top":3.14,"wall":"#b69a7c","windows":"none","roofColor":"#b69a7c"},
+    {"outline":[[41.374629,2.1559171],[41.3746177,2.1559177],[41.3746177,2.1559192],[41.374629,2.1559187]],"top":2.76,"wall":"#4c4940","windows":"none","roofColor":"#4c4940"},
+    {"outline":[[41.3746599,2.1559159],[41.3746305,2.1559174],[41.3746306,2.1559187],[41.3746599,2.1559172]],"base":0.31,"top":2.76,"wall":"#48575f","windows":"none","roofColor":"#48575f"}
+  ]
+}

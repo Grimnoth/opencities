@@ -1,0 +1,147 @@
+{
+ "id": "w1484408903",
+ "name": "Lindaraja side wing, Alhambra",
+ "by": "ajcontreras",
+ "shapeSources": [
+  "https://commons.wikimedia.org/wiki/File:Granada_-_View_from_Mirador_de_San_Nicol%C3%A1s_-_02.jpg",
+  "https://commons.wikimedia.org/wiki/File:Alhambra_-_Granada_1.jpg",
+  "https://www.openstreetmap.org/way/1484408903"
+ ],
+ "notes": "Outline from OpenStreetMap. Its height, roof, openings and colors are estimated from photos of the whole palace, because no open source gives them.",
+ "sections": [
+  {
+   "outline": [
+    [
+     37.1774144,
+     -3.5893339
+    ],
+    [
+     37.1773289,
+     -3.5893359
+    ],
+    [
+     37.1773179,
+     -3.5893362
+    ],
+    [
+     37.1773178,
+     -3.5893848
+    ],
+    [
+     37.1773556,
+     -3.5893843
+    ],
+    [
+     37.1773558,
+     -3.5894137
+    ],
+    [
+     37.1774153,
+     -3.5894111
+    ]
+   ],
+   "top": 7.5,
+   "wall": "#c49a74",
+   "windows": "none",
+   "roof": "gable",
+   "roofHeight": 1.8,
+   "roofColor": "#a87450"
+  },
+  {
+   "outline": [
+    [
+     37.1773824,
+     -3.5893328
+    ],
+    [
+     37.1773914,
+     -3.5893326
+    ],
+    [
+     37.1773914,
+     -3.5893349
+    ],
+    [
+     37.1773824,
+     -3.5893351
+    ]
+   ],
+   "top": 4.85,
+   "wall": "#4a3a2e",
+   "windows": "none",
+   "base": 3.15
+  },
+  {
+   "outline": [
+    [
+     37.1773519,
+     -3.5893336
+    ],
+    [
+     37.1773608,
+     -3.5893333
+    ],
+    [
+     37.1773609,
+     -3.5893356
+    ],
+    [
+     37.1773519,
+     -3.5893358
+    ]
+   ],
+   "top": 4.85,
+   "wall": "#4a3a2e",
+   "windows": "none",
+   "base": 3.15
+  },
+  {
+   "outline": [
+    [
+     37.1773901,
+     -3.589414
+    ],
+    [
+     37.1773811,
+     -3.5894144
+    ],
+    [
+     37.177381,
+     -3.5894121
+    ],
+    [
+     37.17739,
+     -3.5894118
+    ]
+   ],
+   "top": 4.85,
+   "wall": "#4a3a2e",
+   "windows": "none",
+   "base": 3.15
+  },
+  {
+   "outline": [
+    [
+     37.1774162,
+     -3.5893668
+    ],
+    [
+     37.1774164,
+     -3.5893781
+    ],
+    [
+     37.1774146,
+     -3.5893781
+    ],
+    [
+     37.1774144,
+     -3.5893669
+    ]
+   ],
+   "top": 4.85,
+   "wall": "#4a3a2e",
+   "windows": "none",
+   "base": 3.15
+  }
+ ]
+}

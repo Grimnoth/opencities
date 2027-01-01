@@ -1,0 +1,81 @@
+{
+ "id": "w202317413",
+ "name": "Hampden Park, North Stand",
+ "by": "jasoncartwright",
+ "facts": {},
+ "shapeSources": [
+  "https://www.data.gov.uk/dataset/lidar-for-scotland-phase-5-dsm",
+  "https://www.openstreetmap.org/way/202317413"
+ ],
+ "notes": "Made by site/scripts/art/glasgow.mjs. Walls, roofs and towers are measured from LiDAR for Scotland Phase 5, a laser scan of 2020 and 2021. Each part is drawn with one flat slope, and its colors are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [55.8265726, -4.2517004],
+    [55.8263884, -4.2530688],
+    [55.8261953, -4.2529888],
+    [55.8263794, -4.2516203]
+   ],
+   "top": 20.15,
+   "windows": "none",
+   "wall": "#c8ccce",
+   "roofColor": "#8e979d",
+   "roof": "slope",
+   "roofHeight": 3.1,
+   "slopeToward": 349
+  },
+  {
+   "outline": [
+    [55.8265591, -4.2512362],
+    [55.8265007, -4.2516683],
+    [55.8262941, -4.2515803],
+    [55.8263525, -4.2511482]
+   ],
+   "top": 20.71,
+   "windows": "none",
+   "wall": "#c8ccce",
+   "roofColor": "#8e979d",
+   "roof": "slope",
+   "roofHeight": 3.8,
+   "slopeToward": 5
+  },
+  {
+   "outline": [
+    [55.8263794, -4.2516203],
+    [55.8263031, -4.2522125],
+    [55.8262492, -4.2521885],
+    [55.82633, -4.2515963]
+   ],
+   "top": 21.33,
+   "windows": "none",
+   "wall": "#c8ccce",
+   "roofColor": "#8e979d",
+   "roof": "slope",
+   "roofHeight": 2.5,
+   "slopeToward": 353
+  },
+  {
+   "outline": [
+    [55.8269184, -4.2514043],
+    [55.8267118, -4.2529488],
+    [55.8266759, -4.2529328],
+    [55.8266444, -4.2533409],
+    [55.8261953, -4.2529888],
+    [55.8262178, -4.2527727],
+    [55.8263121, -4.2513562],
+    [55.8262986, -4.2511882],
+    [55.8268017, -4.2508761],
+    [55.8267882, -4.2510761],
+    [55.8267972, -4.2511242],
+    [55.8267747, -4.2513882]
+   ],
+   "top": 19,
+   "windows": "none",
+   "wall": "#c8ccce",
+   "roofColor": "#8e979d",
+   "roof": "slope",
+   "roofHeight": 11.4,
+   "slopeToward": 352
+  }
+ ]
+}

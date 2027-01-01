@@ -1,0 +1,112 @@
+{
+  "id": "w248805234",
+  "name": "D'Grafort Kobe Sannomiya Tower",
+  "by": "gdilla",
+  "facts": {
+    "height": {
+      "value": 152,
+      "source": "https://www.skyscrapercenter.com/building/dgrafort-kobe-sannomiya-tower/9517",
+      "checked": "2026-12-28"
+    }
+  },
+  "shapeSources": [
+    "https://www.geospatial.jp/ckan/dataset/2010-2018-hyogo-geo-dsm",
+    "https://www.openstreetmap.org/way/248805234"
+  ],
+  "notes": "The steps and their heights are measured in Hyogo Prefecture's laser scan, which agrees with 152 m. The color and the windows are typical ones, not checked against a photo.",
+  "sections": [
+    {
+      "outline": [
+        [
+          34.6904742,
+          135.1967623
+        ],
+        [
+          34.6904742,
+          135.1968245
+        ],
+        [
+          34.6906682,
+          135.1968245
+        ],
+        [
+          34.6906682,
+          135.1967623
+        ]
+      ],
+      "top": 19,
+      "wall": "#c9c5bb",
+      "windows": "auto"
+    },
+    {
+      "outline": [
+        [
+          34.6904832,
+          135.1972015
+        ],
+        [
+          34.6904832,
+          135.1972703
+        ],
+        [
+          34.6906682,
+          135.1972703
+        ],
+        [
+          34.6906682,
+          135.1972015
+        ]
+      ],
+      "top": 19,
+      "wall": "#c9c5bb",
+      "windows": "auto"
+    },
+    {
+      "outline": [
+        [
+          34.6904203,
+          135.1968245
+        ],
+        [
+          34.6904203,
+          135.1972015
+        ],
+        [
+          34.6907293,
+          135.1972015
+        ],
+        [
+          34.6907293,
+          135.1968245
+        ]
+      ],
+      "top": 141,
+      "wall": "#c9c5bb",
+      "windows": "auto"
+    },
+    {
+      "outline": [
+        [
+          34.6904742,
+          135.1968923
+        ],
+        [
+          34.6904742,
+          135.197137
+        ],
+        [
+          34.6906772,
+          135.197137
+        ],
+        [
+          34.6906772,
+          135.1968923
+        ]
+      ],
+      "base": 141,
+      "top": 152,
+      "wall": "#c9c5bb",
+      "windows": "none"
+    }
+  ]
+}

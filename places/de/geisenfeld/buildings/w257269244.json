@@ -1,0 +1,137 @@
+{
+ "id": "w257269244",
+ "name": "Münchener Straße 75",
+ "by": "Soachkatzl",
+ "shapeSources": [
+  "https://download1.bayernwolke.de/a/lod2/citygml/692_5394.gml",
+  "https://www.mapillary.com/app/?pKey=1374748414079606",
+  "https://www.mapillary.com/app/?pKey=648631128297556"
+ ],
+ "notes": "Walls, eaves and roofs follow the state's 3D model (LoD2). Colors, and the windows and doors of the walls seen from the street, are measured on openly licensed street photos, straightened with the surveyed walls, so they can be off by a few decimeters. Lettering and signs are left out. The other walls and whatever cars and hedges hide are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     48.6753833,
+     11.6195963
+    ],
+    [
+     48.6753853,
+     11.6196056
+    ],
+    [
+     48.6753807,
+     11.6196079
+    ],
+    [
+     48.6754245,
+     11.6198115
+    ],
+    [
+     48.6754738,
+     11.6197876
+    ],
+    [
+     48.67543,
+     11.6195838
+    ],
+    [
+     48.6754132,
+     11.619592
+    ],
+    [
+     48.6754111,
+     11.6195826
+    ]
+   ],
+   "top": 9.19,
+   "roofColor": "#b25a3a",
+   "roof": "slope",
+   "roofHeight": 4.43,
+   "slopeToward": 342,
+   "wall": "#ece3cf",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     48.6753277,
+     11.6196339
+    ],
+    [
+     48.6753713,
+     11.6198377
+    ],
+    [
+     48.6754245,
+     11.6198115
+    ],
+    [
+     48.6753807,
+     11.6196079
+    ]
+   ],
+   "top": 9.19,
+   "roofColor": "#b25a3a",
+   "roof": "slope",
+   "roofHeight": 4.78,
+   "slopeToward": 162,
+   "wall": "#ece3cf",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     48.6754024,
+     11.6198224
+    ],
+    [
+     48.6754232,
+     11.6199196
+    ],
+    [
+     48.6754457,
+     11.6199085
+    ],
+    [
+     48.6754248,
+     11.6198113
+    ]
+   ],
+   "top": 5.38,
+   "roofColor": "#b25a3a",
+   "roof": "slope",
+   "roofHeight": 1.93,
+   "slopeToward": 342,
+   "wall": "#ece3cf",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     48.6753713,
+     11.6198377
+    ],
+    [
+     48.6753921,
+     11.6199348
+    ],
+    [
+     48.6754232,
+     11.6199196
+    ],
+    [
+     48.6754024,
+     11.6198224
+    ]
+   ],
+   "top": 5.38,
+   "roofColor": "#b25a3a",
+   "roof": "slope",
+   "roofHeight": 2.67,
+   "slopeToward": 162,
+   "wall": "#ece3cf",
+   "windows": "separate"
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "w1289618832",
+  "name": "Edifici a prop del carrer d'Anníbal",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json"
+  ],
+  "notes": "Mapped outline and overall height. Open floor data show a change from 6 levels to 7 levels. Lower roof heights and plaster colors are estimates. The street indicates the vicinity only. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3720925,2.1607309],[41.3720386,2.1610003],[41.3720835,2.1610182],[41.372106,2.1609045],[41.3720925,2.1608925],[41.3720925,2.1608805],[41.3721015,2.1608865],[41.372106,2.1608566],[41.372115,2.1608626],[41.3721419,2.1607488],[41.3721105,2.1607369]],"top":21,"wall":"#dccbaa","windows":"separate","roofColor":"#a67f6a"},
+    {"outline":[[41.3720887,2.1608366],[41.3720725,2.160831],[41.3720659,2.1608642],[41.3720939,2.1608739],[41.3720925,2.1608825],[41.3721001,2.1608856],[41.3721059,2.1608574],[41.3721155,2.1608602],[41.3721403,2.1607557],[41.3721406,2.1607484],[41.3721098,2.1607366]],"base":21,"top":24.5,"wall":"#dccbaa","windows":"separate","roofColor":"#a67f6a"}
+  ]
+}

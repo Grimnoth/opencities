@@ -92,7 +92,7 @@
   "qualifies": "Mexico City has about 9,209,944 people.",
   "osm": "relation/17483459",
   "wikidata": "Q1489",
-  "style": "city",
+  "style": "mexico-city",
   "maintainers": [
     "CoyStan"
   ],
@@ -117,6 +117,12 @@
     {"id":"w1423783282","name":"Templo Mayor","names":{"zh":"主神庙","es":"Templo Mayor","fr":"Templo Mayor","ja":"テンプロ・マヨール","de":"Templo Mayor","pt":"Templo Mayor","it":"Templo Mayor","ko":"템플로 마요르","pl":"Templo Mayor","ru":"Темпло Майор","he":"טמפלו מאיור","id":"Templo Mayor","tr":"Templo Mayor"}},
     {"id":"w1095452896","name":"Torre Latinoamericana","wikidata":"Q947870","names":{"zh":"拉丁美洲塔","es":"Torre Latinoamericana","fr":"Torre Latinoamericana","ja":"ラテンアメリカ・タワー","de":"Torre Latinoamericana","pt":"Torre Latinoamericana","it":"Torre Latinoamericana","pl":"Torre Latinoamericana","ru":"Torre Latinoamericana","fi":"Torre Latinoamericana","tr":"Torre Latinoamericana"}},
     {"id":"r17314437","name":"Castillo de Chapultepec","names":{"zh":"查普尔特佩克城堡","es":"Castillo de Chapultepec","fr":"Château de Chapultepec","ja":"チャプルテペク城","de":"Schloss Chapultepec","pt":"Castelo de Chapultepec","it":"Castello di Chapultepec","ko":"차풀테펙성","ru":"Чапультепекский дворец","ar":"قلعة تشابولتيبيك","tr":"Chapultepec Kalesi"}}
+  ],
+  "blossoms": {"tree": "jacaranda", "from": "02-01", "to": "04-30", "source": "https://www.turismo.cdmx.gob.mx/storage/app/media/2026/guias_jacarandas/GACETA%20EDICION%20JACARANDA.pdf", "checked": "2026-12-30"},
+  "famousTrees": [
+    {"species": "Jacaranda mimosifolia", "streets": ["Avenida Amsterdam", "Calle Veracruz"], "rows": true, "apart": 14, "tall": 11, "source": "https://www.turismo.cdmx.gob.mx/storage/app/media/2026/guias_jacarandas/GACETA%20EDICION%20JACARANDA.pdf", "checked": "2026-12-30"},
+    {"species": "Jacaranda mimosifolia", "streets": ["Avenida Paseo de la Reforma"], "share": 0.5, "source": "https://www.turismo.cdmx.gob.mx/storage/app/media/2026/guias_jacarandas/GACETA%20EDICION%20JACARANDA.pdf", "checked": "2026-12-30"},
+    {"species": "Jacaranda mimosifolia", "parks": [[19.4117, -99.1697], [19.436, -99.144]], "share": 0.4, "source": "https://www.turismo.cdmx.gob.mx/storage/app/media/2026/guias_jacarandas/GACETA%20EDICION%20JACARANDA.pdf", "checked": "2026-12-30"}
   ],
   "sources": [
     {

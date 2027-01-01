@@ -1,0 +1,16 @@
+{
+  "id": "w1278065071",
+  "name": "Edifici a prop del carrer del Poeta Cabanyes",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json"
+  ],
+  "notes": "Mapped outline and overall height. Open floor data show a change from one level to 5 levels. Lower roof heights and plaster colors are estimates. The street indicates the vicinity only. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3746572,2.1660171],[41.374518,2.1659213],[41.374509,2.1659572],[41.3744147,2.1661967],[41.3745539,2.1662925],[41.3746213,2.1661069],[41.3746482,2.166047]],"top":4,"wall":"#e2d6bf","windows":"separate","roofColor":"#b9a592"},
+    {"outline":[[41.3744916,2.1660014],[41.3745159,2.166019],[41.3744972,2.1660668],[41.3744725,2.1660498],[41.3744595,2.1660829],[41.3744846,2.1661002],[41.3744634,2.1661569],[41.3745764,2.1662305],[41.3746211,2.1661074],[41.3746476,2.1660484],[41.3745094,2.1659555]],"base":4,"top":17.5,"wall":"#e2d6bf","windows":"separate","roofColor":"#b9a592"},
+    {"outline":[[41.3745094,2.1659555],[41.3746476,2.1660484],[41.3746572,2.1660171],[41.3745199,2.1659226]],"base":4,"top":14.13,"wall":"#e2d6bf","windows":"separate","roofColor":"#b9a592"}
+  ]
+}

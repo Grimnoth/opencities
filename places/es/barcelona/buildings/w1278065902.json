@@ -1,0 +1,14 @@
+{
+  "id": "w1278065902",
+  "name": "Onefam Paralelo Hostel Barcelona",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/enmarc4/opencities/blob/af4677ec76df968851f5f062d49ecba8b753406c/places/es/barcelona/SOURCES.md#carrer-de-salv%C3%A0-entrance-positions"
+  ],
+  "notes": "Mapped outline and entrance. Estimated plaster and terrace colors, plain openings and ordinary windows. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3722318,2.1650652],[41.3722228,2.1651131],[41.3722183,2.1651191],[41.3722138,2.1651191],[41.3722093,2.1651191],[41.3722497,2.1651311],[41.3722497,2.1651191],[41.3722677,2.1650413],[41.3722138,2.1650233],[41.3722093,2.1650532],[41.3722048,2.1650592]],"top":14,"wall":"#dccbaa","windows":"separate","roofColor":"#b08a74"},
+    {"outline":[[41.3721868,2.165149],[41.3722048,2.165155],[41.3722407,2.165167],[41.3722497,2.1651311],[41.3722093,2.1651191],[41.3722093,2.1651311],[41.3721958,2.1651251]],"top":11,"wall":"#dccbaa","windows":"separate","roofColor":"#b08a74"}
+  ]
+}

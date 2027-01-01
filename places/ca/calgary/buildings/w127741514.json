@@ -1,0 +1,133 @@
+{
+ "id": "w127741514",
+ "name": "TC Energy Tower",
+ "by": "gdilla",
+ "facts": {
+  "height": {
+   "value": 177,
+   "source": "https://www.skyscrapercenter.com/building/transcanada-tower/2458",
+   "checked": "2026-12-28"
+  }
+ },
+ "shapeSources": [
+  "https://data.calgary.ca/Base-Maps/3D-Buildings-Citywide/cchr-krqg",
+  "https://www.openstreetmap.org/way/127741514"
+ ],
+ "notes": "The parts of the crown are read from the City of Calgary's 3D model, whose top is about 169 m. The published height is 8.5 m higher than the parts drawn from it. A slim fin stands for that last part, and its width and place are estimated. Colors and windows are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     51.048651,
+     -114.064328
+    ],
+    [
+     51.049226,
+     -114.064321
+    ],
+    [
+     51.049231,
+     -114.064893
+    ],
+    [
+     51.048656,
+     -114.0649
+    ]
+   ],
+   "top": 159.5,
+   "windows": "auto"
+  },
+  {
+   "outline": [
+    [
+     51.048708,
+     -114.064531
+    ],
+    [
+     51.049194,
+     -114.064525
+    ],
+    [
+     51.049195,
+     -114.064853
+    ],
+    [
+     51.04871,
+     -114.064859
+    ]
+   ],
+   "base": 159.5,
+   "top": 163.5,
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     51.048709,
+     -114.064689
+    ],
+    [
+     51.049194,
+     -114.064683
+    ],
+    [
+     51.049195,
+     -114.064853
+    ],
+    [
+     51.04871,
+     -114.064859
+    ]
+   ],
+   "base": 163.6,
+   "top": 166.5,
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     51.04871,
+     -114.064829
+    ],
+    [
+     51.048988,
+     -114.064826
+    ],
+    [
+     51.048988,
+     -114.064855
+    ],
+    [
+     51.04871,
+     -114.064859
+    ]
+   ],
+   "base": 166.5,
+   "top": 168.5,
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     51.048804,
+     -114.064834
+    ],
+    [
+     51.048894,
+     -114.064833
+    ],
+    [
+     51.048894,
+     -114.06485
+    ],
+    [
+     51.048804,
+     -114.064851
+    ]
+   ],
+   "base": 168.5,
+   "top": 177,
+   "windows": "none"
+  }
+ ]
+}

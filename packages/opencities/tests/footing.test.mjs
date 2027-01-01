@@ -59,3 +59,8 @@ test("a platform has walls down to the ground, or posts beside a bridge", async 
   const wall = await lowest(5, 0); assert.ok(wall < 2.6 && wall > 1.5, `${wall}`);
   near(await lowest(7, 2), 7.8 - 1.4);
 });
+test("people stand in the stations of a metro viaduct, and walk under it", () => {
+  const footing = footingOf({ tracks: [[6, 0, 0, 80, 4000, 0, 0]], platforms: [], viaducts: [{ line: [0, 0, 80, 4000, 0, 0], raised: [0, 4000], posts: [], halls: [[1000, 1700]] }] }), world = worldOf([], () => 0, [], undefined, [], [], undefined, () => footing);
+  for (const side of [-5, 5]) { near(world.floor(130, 8.2, side), 8.74); near(world.floor(130, 0, side), 0); assert.equal(world.floor(50, 8.2, side), 0); }
+  near(world.floor(130, 8.2, 0), 7.8);
+});

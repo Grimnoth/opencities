@@ -1,0 +1,61 @@
+{
+ "id": "w81539677",
+ "name": "Hôtel de Ville",
+ "by": "HackTechDev",
+ "shapeSources": [
+  "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+  "https://geoservices.ign.fr/bdortho",
+  "https://commons.wikimedia.org/wiki/File:Longwy_(Meurthe-et-M.)_H%C3%B4tel_de_Ville.JPG"
+ ],
+ "notes": "A simple shape on purpose, because its architect isn't known and the design may be protected. The outline of the wings and their heights were measured in IGN's laser scan, and the wall color is estimated from a photo.",
+ "sections": [
+  {
+   "outline": [
+    [49.5147053, 5.7685804],
+    [49.5144669, 5.7687588],
+    [49.5144181, 5.768605],
+    [49.5146564, 5.7684266]
+   ],
+   "top": 10.29,
+   "wall": "#e3e0d8",
+   "roofColor": "#8b9096",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [49.5145797, 5.768484],
+    [49.5144181, 5.768605],
+    [49.5143779, 5.7684784],
+    [49.5145395, 5.7683575]
+   ],
+   "top": 16.19,
+   "wall": "#e3e0d8",
+   "roofColor": "#8b9096",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [49.5146692, 5.7684323],
+    [49.5145804, 5.7684988],
+    [49.5144996, 5.7682445],
+    [49.5145885, 5.768178]
+   ],
+   "top": 16.59,
+   "wall": "#e3e0d8",
+   "roofColor": "#8b9096",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [49.5145159, 5.7689004],
+    [49.514427, 5.7689669],
+    [49.5142557, 5.7684272],
+    [49.5143445, 5.7683606]
+   ],
+   "top": 16.79,
+   "wall": "#e3e0d8",
+   "roofColor": "#8b9096",
+   "windows": "separate"
+  }
+ ]
+}

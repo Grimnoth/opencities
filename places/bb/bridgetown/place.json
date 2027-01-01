@@ -1,0 +1,217 @@
+{
+  "id": "bb/bridgetown",
+  "name": "Bridgetown",
+  "region": null,
+  "country": "Barbados",
+  "names": {
+    "zh": {
+      "name": "布里奇敦",
+      "region": null
+    },
+    "es": {
+      "name": "Bridgetown",
+      "region": null
+    },
+    "fr": {
+      "name": "Bridgetown",
+      "region": null
+    },
+    "ja": {
+      "name": "ブリッジタウン",
+      "region": null
+    },
+    "de": {
+      "name": "Bridgetown",
+      "region": null
+    },
+    "pt": {
+      "name": "Bridgetown",
+      "region": null
+    },
+    "it": {
+      "name": "Bridgetown",
+      "region": null
+    },
+    "ko": {
+      "name": "브리지타운",
+      "region": null
+    },
+    "hi": {
+      "name": "ब्रिजटाउन",
+      "region": null
+    },
+    "pl": {
+      "name": "Bridgetown",
+      "region": null
+    },
+    "ru": {
+      "name": "Бриджтаун",
+      "region": null
+    },
+    "he": {
+      "name": "ברידג'טאון",
+      "region": null
+    },
+    "fi": {
+      "name": "Bridgetown",
+      "region": null
+    },
+    "ar": {
+      "name": "بريدج تاون",
+      "region": null
+    },
+    "id": {
+      "name": "Bridgetown",
+      "region": null
+    },
+    "tr": {
+      "name": "Bridgetown",
+      "region": null
+    },
+    "vi": {
+      "name": "Bridgetown",
+      "region": null
+    },
+    "ne": {
+      "name": "Bridgetown",
+      "region": null
+    },
+    "th": {
+      "name": "บริดจ์ทาวน์",
+      "region": null
+    }
+  },
+  "kind": "city",
+  "center": [
+    13.0975,
+    -59.6165
+  ],
+  "reach": 4000,
+  "population": 110000,
+  "populationSource": "https://www.openstreetmap.org/relation/7751694",
+  "qualifies": "Bridgetown has about 110,000 people.",
+  "osm": "relation/7751694",
+  "wikidata": "Q867351",
+  "style": "bridgetown",
+  "maintainers": [
+    "gdilla"
+  ],
+  "photos": null,
+  "most": 44200,
+  "counts": {
+    "mapped": 42535,
+    "drawn": 42535,
+    "recorded": 36635,
+    "floors": 167,
+    "guessed": 5733,
+    "sections": 82,
+    "bridges": 5,
+    "trees": 60284,
+    "mappedTrees": 291,
+    "joined": 11316,
+    "blocks": 7244,
+    "canopy": 120634
+  },
+  "relief": 80,
+  "built": "2026-12-28",
+  "added": "2026-12-28",
+  "view": {
+    "at": [
+      13.0967,
+      -59.6145
+    ],
+    "facing": 38,
+    "distance": 260,
+    "rise": 0.28
+  },
+  "landmarks": [
+    {"id":"w385175774","name":"Parliament Buildings","wikidata":"Q7138905","also":["w385175773"],"names":{"zh":"议会大厦","fr":"Bâtiments du Parlement de la Barbade","ar":"مباني البرلمان"}},
+    {"id":"w576678586","name":"Kensington Oval","wikidata":"Q167042","also":["w1271524154"],"shape":[{"ends":[[13.1043,-59.6226],[13.1063,-59.6226]],"width":200,"low":8,"high":28}],"names":{"es":"Óvalo de Kensington","fr":"Kensington Oval","ja":"ケンジントン・オーバル","de":"Kensington Oval","it":"Kensington Oval","hi":"केनिंग्सटन ओवल","pl":"Kensington Oval","ru":"Кенсингтон Овал","ar":"ملعب كنسينغتون أوفال","vi":"Kensington Oval"}},
+    {"id":"w729726712","name":"George Washington House","wikidata":"Q5545987","names":{}},
+    {"id":"w340269759","name":"Barbados Museum","names":{"es":"Museo y sociedad histórica de Barbardos"},"wikidata":"Q2912644"},
+    {"id":"w116774663","name":"Carlisle Bay","shape":[{"ends":[[13.0885,-59.6097],[13.092,-59.6119]],"width":45,"low":4,"high":9},{"ends":[[13.0831,-59.6095],[13.0885,-59.6097]],"width":40,"low":4,"high":9},{"ends":[[13.092,-59.6119],[13.095,-59.6163]],"width":70,"low":4,"high":9}]}
+  ],
+  "private": ["w384370287", "w386058336", "w972987546"],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights along the water"
+    },
+    {
+      "name": "OpenGeoHub, GEDTM30 v1.2, edited by OpenCities",
+      "license": "CC BY 4.0",
+      "url": "https://zenodo.org/records/18887460",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Overture Maps Foundation, from Microsoft Global ML Building Footprints and Google Open Buildings, with heights from Google Open Buildings 2.5D Temporal (2023)",
+      "license": "ODbL-1.0 (Microsoft); CC BY 4.0, also offered under ODbL-1.0 (Google)",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Houses that OpenStreetMap doesn't have, and heights that nobody recorded"
+    },
+    {
+      "name": "Contains modified Copernicus Sentinel data 2025; ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.org/en/data-access",
+      "used": "Where the ground is green and trees stand, and where there is farmland"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/385175774",
+      "used": "Shape of Parliament Buildings"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/385175773",
+      "used": "Shape of Parliament Buildings, West Wing"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/385178249",
+      "used": "Shape of Cathedral Church of Saint Michael and All Angels"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/524175845",
+      "used": "Shape of Nidhe Israel Synagogue"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/729726710",
+      "used": "Shape of Main Guard"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/1271524154",
+      "used": "Shape of Kensington Oval"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/729726712",
+      "used": "Shape of George Washington House"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/340269759",
+      "used": "Shape of Barbados Museum"
+    }
+  ],
+  "heights": "Satellite estimates from 2023 for nearly every building, not measured, and floors counted on the map for 167. Tower heights of Parliament and the Main Guard are estimates",
+  "walk": { "at": [13.09577, -59.61355], "facing": 340 }
+}

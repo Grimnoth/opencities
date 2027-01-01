@@ -1,0 +1,181 @@
+{
+  "id": "us/arlington-massachusetts",
+  "name": "Arlington",
+  "region": "Massachusetts",
+  "country": "United States",
+  "names": {
+    "zh": {
+      "name": "Arlington",
+      "region": "马萨诸塞州"
+    },
+    "es": {
+      "name": "Arlington",
+      "region": "Massachusetts"
+    },
+    "fr": {
+      "name": "Arlington",
+      "region": "Massachusetts"
+    },
+    "ja": {
+      "name": "Arlington",
+      "region": "マサチューセッツ州"
+    },
+    "de": {
+      "name": "Arlington",
+      "region": "Massachusetts"
+    },
+    "pt": {
+      "name": "Arlington",
+      "region": "Massachusetts"
+    },
+    "it": {
+      "name": "Arlington",
+      "region": "Massachusetts"
+    },
+    "ko": {
+      "name": "Arlington",
+      "region": "매사추세츠"
+    },
+    "hi": {
+      "name": "Arlington",
+      "region": "मसाचुएट्स"
+    },
+    "pl": {
+      "name": "Arlington",
+      "region": "Massachusetts"
+    },
+    "ru": {
+      "name": "Arlington",
+      "region": "Массачусетс"
+    },
+    "he": {
+      "name": "Arlington",
+      "region": "מסצ'וסטס"
+    },
+    "fi": {
+      "name": "Arlington",
+      "region": "Massachusetts"
+    },
+    "ar": {
+      "name": "Arlington",
+      "region": "ماساتشوستس"
+    },
+    "id": {
+      "name": "Arlington",
+      "region": "Massachusetts"
+    },
+    "tr": {
+      "name": "Arlington",
+      "region": "Massachusetts"
+    },
+    "vi": {
+      "name": "Arlington",
+      "region": "Massachusetts"
+    },
+    "ne": {
+      "name": "Arlington",
+      "region": "Massachusetts"
+    },
+    "th": {
+      "name": "Arlington",
+      "region": "รัฐแมสซาชูเซตส์"
+    }
+  },
+  "kind": "city",
+  "center": [
+    42.4164,
+    -71.1664
+  ],
+  "reach": 3500,
+  "population": 46308,
+  "populationSource": "https://www.openstreetmap.org/relation/1933055",
+  "qualifies": "Arlington has about 46,308 people.",
+  "osm": "relation/1933055",
+  "wikidata": "Q2090461",
+  "style": "newengland",
+  "maintainers": [
+    "davemitchell"
+  ],
+  "photos": [
+    700,
+    1610,
+    3675
+  ],
+  "most": 39000,
+  "counts": {
+    "mapped": 38642,
+    "drawn": 38642,
+    "recorded": 10,
+    "floors": 836,
+    "guessed": 37796,
+    "sections": 534,
+    "bridges": 105,
+    "trees": 87137,
+    "mappedTrees": 516,
+    "canopy": 95310,
+    "measured": 33928,
+    "notMeasured": 4711
+  },
+  "relief": 93,
+  "built": "2026-12-28",
+  "added": "2026-12-28",
+  "view": {
+    "at": [
+      42.41585,
+      -71.15635
+    ],
+    "facing": 158,
+    "distance": 300,
+    "rise": 0.33
+  },
+  "walk": {
+    "at": [
+      42.41618,
+      -71.15627
+    ],
+    "facing": 192,
+    "rise": -0.1
+  },
+  "landmarks": [
+    {"id":"w36894756","name":"Arlington Town Hall","names":{}},
+    {"id":"w37227061","name":"Jason Russell House","names":{"fr":"Maison Jason Russell"}},
+    {"id":"w168808964","name":"Park Circle Water Tower","names":{}},
+    {"id":"w196448327","name":"Old Schwamb Mill","wikidata":"Q7084941","names":{}},
+    {"id":"w29825442","name":"Capitol Theatre","names":{"es":"Capitol Theater","fr":"Capitol Theater","de":"Capitol Theater"}}
+  ],
+  "private": [
+    "w196453136",
+    "w214276743",
+    "w214276774",
+    "w94011921",
+    "w29550873"
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "USDA NAIP through USGS",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+      "used": "Aerial photos, and where trees stand in parks"
+    },
+    {
+      "name": "US Geological Survey 3DEP",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "used": "Building heights, ground heights and trees from the 2021 laser scan"
+    }
+  ],
+  "measured": "2026-12-28",
+  "heights": "Measured by the 2021 laser scan where possible, otherwise from OpenStreetMap or estimated"
+}

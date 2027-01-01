@@ -1,0 +1,25 @@
+{
+  "id": "r15085146",
+  "name": "8 Carrer del Comte Borrell",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/about.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/street.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json"
+  ],
+  "notes": "Mapped outline and overall height. Open floor data show a change from 6 levels to 8 levels. Lower roof heights and plaster colors are estimates. Ground-floor glazing near n13686933640, n5580510621. The map locates the premises. Door position, width and finish are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3761529,2.1646881],[41.3761259,2.1646521],[41.3759463,2.1646581],[41.3756992,2.1649814],[41.3757531,2.1650532],[41.3757711,2.1650293],[41.375816,2.1650832],[41.3757936,2.1651131],[41.375816,2.165143],[41.375852,2.1651011],[41.3758385,2.1650832],[41.3759193,2.1649814],[41.3759463,2.1649395],[41.3759822,2.1648976],[41.3759912,2.1649096],[41.3760676,2.1648078]],"top":21,"wall":"#d5cfc2","windows":"separate","roofColor":"#b9a592"},
+    {"outline":[[41.3759457,2.1649405],[41.375981,2.164899],[41.3759672,2.1648804],[41.3759689,2.164878],[41.3759263,2.1648204],[41.3759463,2.1647943],[41.3759885,2.1648519],[41.3760461,2.1647763],[41.3760689,2.1648059],[41.3761529,2.1646881],[41.3761243,2.1646522],[41.3759463,2.1646581],[41.3757426,2.1649247],[41.3758504,2.1650682]],"base":21,"top":28,"wall":"#d5cfc2","windows":"separate","roofColor":"#b9a592"},
+    {"outline":[[41.3759218,2.1646883],[41.3758886,2.1647318],[41.3758898,2.1647334],[41.375923,2.1646899]],"top":3.47,"wall":"#a79079","windows":"none","roofColor":"#a79079"},
+    {"outline":[[41.3759201,2.1646889],[41.3759118,2.1646998],[41.3759126,2.1647008],[41.3759209,2.16469]],"top":3.09,"wall":"#62544e","windows":"none","roofColor":"#62544e"},
+    {"outline":[[41.3759108,2.1647014],[41.3759005,2.1647149],[41.3759012,2.1647158],[41.3759115,2.1647023]],"base":0.31,"top":3.09,"wall":"#526260","windows":"none","roofColor":"#526260"},
+    {"outline":[[41.3758995,2.1647162],[41.3758892,2.1647297],[41.3758899,2.1647306],[41.3759002,2.1647172]],"base":0.31,"top":3.09,"wall":"#526260","windows":"none","roofColor":"#526260"},
+    {"outline":[[41.3757659,2.1648923],[41.3757289,2.1649407],[41.3757301,2.1649423],[41.3757671,2.1648939]],"top":3.56,"wall":"#8c6853","windows":"none","roofColor":"#8c6853"},
+    {"outline":[[41.3757386,2.1649263],[41.3757294,2.1649384],[41.3757302,2.1649395],[41.3757394,2.1649274]],"top":3.18,"wall":"#4c4940","windows":"none","roofColor":"#4c4940"},
+    {"outline":[[41.3757643,2.1648931],[41.3757526,2.1649084],[41.3757533,2.1649094],[41.375765,2.164894]],"base":0.31,"top":3.18,"wall":"#575251","windows":"none","roofColor":"#575251"},
+    {"outline":[[41.3757516,2.1649098],[41.3757399,2.1649251],[41.3757406,2.164926],[41.3757523,2.1649107]],"base":0.31,"top":3.18,"wall":"#575251","windows":"none","roofColor":"#575251"}
+  ]
+}

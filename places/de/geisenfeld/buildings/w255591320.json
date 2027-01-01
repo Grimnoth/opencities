@@ -1,0 +1,150 @@
+{
+ "id": "w255591320",
+ "name": "Nordendstraße 6",
+ "by": "Soachkatzl",
+ "shapeSources": [
+  "https://download1.bayernwolke.de/a/lod2/citygml/692_5396.gml"
+ ],
+ "notes": "Walls, eaves and roofs follow the state's 3D model (LoD2). No open photo shows it from the street, so windows are estimated. The roof color is from the public aerial photo, the wall color is estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     48.6895035,
+     11.6123505
+    ],
+    [
+     48.6895492,
+     11.6123578
+    ],
+    [
+     48.6895616,
+     11.6121758
+    ],
+    [
+     48.6895162,
+     11.6121684
+    ]
+   ],
+   "top": 10.02,
+   "roofColor": "#85755f",
+   "roof": "slope",
+   "roofHeight": 2.9,
+   "slopeToward": 186,
+   "wall": "#ece6d8",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     48.6895492,
+     11.6123578
+    ],
+    [
+     48.6895918,
+     11.6123646
+    ],
+    [
+     48.6896062,
+     11.6121855
+    ],
+    [
+     48.6895679,
+     11.6121786
+    ],
+    [
+     48.6895681,
+     11.6121768
+    ],
+    [
+     48.6895616,
+     11.6121758
+    ]
+   ],
+   "top": 10.02,
+   "roofColor": "#85755f",
+   "roof": "slope",
+   "roofHeight": 2.84,
+   "slopeToward": 6,
+   "wall": "#ece6d8",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     48.6894746,
+     11.6123449
+    ],
+    [
+     48.6895035,
+     11.6123505
+    ],
+    [
+     48.6895087,
+     11.6122752
+    ],
+    [
+     48.6894797,
+     11.6122709
+    ]
+   ],
+   "top": 3.8,
+   "roofColor": "#85755f",
+   "roof": "slope",
+   "roofHeight": 0.69,
+   "slopeToward": 186,
+   "wall": "#ece6d8",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     48.6895443,
+     11.6122664
+    ],
+    [
+     48.6895443,
+     11.6122773
+    ],
+    [
+     48.6895497,
+     11.6122773
+    ],
+    [
+     48.6895497,
+     11.6122664
+    ]
+   ],
+   "base": 8.71,
+   "top": 10.92,
+   "wall": "#9a5f45",
+   "roofColor": "#9a5f45",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     48.6895436,
+     11.6122654
+    ],
+    [
+     48.6895436,
+     11.6122783
+    ],
+    [
+     48.6895503,
+     11.6122783
+    ],
+    [
+     48.6895503,
+     11.6122654
+    ]
+   ],
+   "base": 10.92,
+   "top": 11.02,
+   "wall": "#4a4440",
+   "roofColor": "#4a4440",
+   "windows": "none"
+  }
+ ]
+}

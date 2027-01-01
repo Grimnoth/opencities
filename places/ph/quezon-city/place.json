@@ -1,0 +1,187 @@
+{
+  "id": "ph/quezon-city",
+  "name": "Quezon City",
+  "region": "Metro Manila",
+  "country": "Philippines",
+  "names": {
+    "zh": {
+      "name": "计顺市/奎松市",
+      "region": "马尼拉大都会"
+    },
+    "es": {
+      "name": "Ciudad Quezón",
+      "region": "Gran Manila"
+    },
+    "fr": {
+      "name": "Quezon City",
+      "region": "Grand Manille"
+    },
+    "ja": {
+      "name": "ケソンシティ",
+      "region": "マニラ首都圏"
+    },
+    "de": {
+      "name": "Quezon City",
+      "region": "Metro Manila"
+    },
+    "pt": {
+      "name": "Cidade Quezon",
+      "region": "Metro Manila"
+    },
+    "it": {
+      "name": "Città Quezon",
+      "region": "Regione Capitale Nazionale"
+    },
+    "ko": {
+      "name": "케손시티",
+      "region": "마닐라"
+    },
+    "hi": {
+      "name": "Quezon City",
+      "region": "Metro Manila"
+    },
+    "pl": {
+      "name": "Quezon City",
+      "region": "Metro Manila"
+    },
+    "ru": {
+      "name": "Кесон-Сити",
+      "region": "Национальный столичный регион"
+    },
+    "he": {
+      "name": "קואזון סיטי",
+      "region": "מטרו מנילה"
+    },
+    "fi": {
+      "name": "Quezon City",
+      "region": "Metro Manila"
+    },
+    "ar": {
+      "name": "مدينة كيزون",
+      "region": "Metro Manila"
+    },
+    "id": {
+      "name": "Quezon City",
+      "region": "Metro Manila"
+    },
+    "tr": {
+      "name": "Quezon City",
+      "region": "Metro Manila"
+    },
+    "vi": {
+      "name": "Thành phố Quezon",
+      "region": "Metro Manila"
+    },
+    "ne": {
+      "name": "Quezon City",
+      "region": "Metro Manila"
+    },
+    "th": {
+      "name": "เกซอนซิตี",
+      "region": "Metro Manila"
+    }
+  },
+  "kind": "city",
+  "center": [
+    14.6275,
+    121.052
+  ],
+  "reach": 5000,
+  "population": 3084270,
+  "populationSource": "https://www.openstreetmap.org/relation/106569",
+  "qualifies": "Quezon City has about 3,084,270 people.",
+  "osm": "relation/106569",
+  "wikidata": "Q1475",
+  "style": "quezon-city",
+  "maintainers": [
+    "tbrecheisen"
+  ],
+  "photos": null,
+  "most": 44200,
+  "counts": {
+    "mapped": 232479,
+    "drawn": 44200,
+    "recorded": 42060,
+    "floors": 1444,
+    "guessed": 696,
+    "sections": 679,
+    "bridges": 482,
+    "trees": 60860,
+    "mappedTrees": 860,
+    "joined": 220619,
+    "blocks": 68219,
+    "canopy": 175391
+  },
+  "relief": 68,
+  "built": "2026-12-29",
+  "added": "2026-12-29",
+  "view": {
+    "at": [
+      14.60134,
+      121.0693
+    ],
+    "facing": 97,
+    "distance": 140,
+    "rise": 0.18
+  },
+  "walk": {
+    "at": [
+      14.6012,
+      121.06903
+    ],
+    "facing": 75,
+    "rise": -0.1
+  },
+  "landmarks": [
+    {"id":"w5137720","facing": 97,"name":"Quezon Memorial Shrine","names":{"zh":"奎松陵墓"}},
+    {"id":"r12592539","facing": 97,"name":"Manila Philippines Temple","names":{"zh":"菲律宾马尼拉圣殿","es":"Templo de Manila","fr":"Temple mormon de Manille","pt":"Templo de Manila"}},
+    {"id":"w4935803","facing": 97,"name":"Araneta Coliseum","names":{"zh":"阿拉內塔體育館","es":"Coliseo Araneta","fr":"Araneta Coliseum","ja":"アラネタ・コロシアム","de":"Araneta Coliseum","pt":"Araneta Coliseum","it":"Araneta Coliseum","fi":"Araneta Coliseum","ar":"أرانيتا كوليسيوم","id":"Araneta Coliseum"}},
+    {"id":"w27835917","facing": 97,"name":"Church of the Holy Sacrifice","wikidata":"Q7137447","names":{"es":"Iglesia del Santo Sacrificio","ru":"Церковь Святой Жертвы"}},
+    {"id":"w945140969","facing": 20,"name":"Santo Domingo Church","names":{"es":"Iglesia de Santo Domingo","ja":"サントドミンゴ修道院","de":"Santo-Domingo-Kirche"}}
+  ],
+  "private": ["w260868217", "w331159733", "w331324956", "w362346921", "w406219574", "w406220003", "w461997391", "w536913146", "w541295221", "w606534604", "w1025083982", "w265175805", "w265181810", "w1017579813", "w524538997", "w314939822", "w198734687", "w303018154", "w303018173", "w303018187", "w303019081", "w303265039", "w303265143", "w303265146", "w478754668", "w523599412", "w635514072", "w358728047", "w153739380", "w262046737", "w785534975", "w332010844", "w99497686", "w523222716", "w531622492", "w798262061", "w803234526", "w877361656", "w804196055", "w437255890", "w243530623", "w282148216", "w424274942", "w795493549", "w1017579814", "w1017579815", "w1017579816", "w1126481184", "w1383701062", "w1383701063", "w1383701064", "w290918034", "w306779850", "w794373774", "w686963490", "w804211546", "w283293398", "w283293418", "w48958961", "w363172857", "w1088033221", "w282745818", "w681305236", "w1025165581", "w162341297", "w290917972", "w263302288", "w767429589", "w116910642", "w311072255", "w357669214", "w290918018", "w798747556", "w290918039", "w116953326", "w91013373", "w844685847", "w542009412", "w426944311", "w310465542", "w885606228", "w949055100", "w317026161", "w523839502", "w523841440", "w945373178", "w945373179", "w945373180", "w945373181", "w945373183", "w1245783789", "w1135343379", "w1135343380", "w1135343381", "w1135343382", "w1289064290", "w1289064291", "w1331864555", "w1331864556", "w1331864557", "w1304746076", "w1304746077", "w1304746078", "w1304746079", "w1304746080", "w1304746081", "w1304746082", "w1304746083", "w1304746084", "w1304746085", "w1304746086", "w1304746087", "w1304746088", "w1304746089", "w1304746090", "w1304746091", "w1304746092", "w1304746093", "w1304746094", "w1304746095", "w1304746096", "w1304746097", "w1304746098", "w1304746099", "w1304746100", "w1304746101", "w539577774", "w794746933", "w310615058"],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights along the water"
+    },
+    {
+      "name": "OpenGeoHub, GEDTM30 v1.2, edited by OpenCities",
+      "license": "CC BY 4.0",
+      "url": "https://zenodo.org/records/18887460",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Overture Maps Foundation, from Microsoft Global ML Building Footprints and Google Open Buildings, with heights from Google Open Buildings 2.5D Temporal (2023)",
+      "license": "ODbL-1.0 (Microsoft); CC BY 4.0, also offered under ODbL-1.0 (Google)",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Houses that OpenStreetMap doesn't have, and heights that nobody recorded"
+    },
+    {
+      "name": "Contains modified Copernicus Sentinel data 2026; ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.org/en/data-access",
+      "used": "Where the ground is green and trees stand, and where there is farmland"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/manila-temple.mjs",
+      "used": "Simple shapes of Manila Philippines Temple, with heights from photos by JDipterocarpus on Wikimedia Commons, CC BY-SA 4.0"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/manila-temple-grounds.mjs",
+      "used": "Simple shapes of its grounds, laid out from OpenStreetMap, with heights and colors from the same photos"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "r15084298",
+  "name": "Edifici a prop del carrer de Sepúlveda",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json"
+  ],
+  "notes": "Mapped outline and overall height. Open floor data show a change from one level to 10 levels. Lower roof heights and plaster colors are estimates. The street indicates the vicinity only. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3764314,2.1536726],[41.3763505,2.1535649],[41.3762472,2.1536427],[41.3761798,2.1536846],[41.3762203,2.1538103],[41.376337,2.1537385],[41.376373,2.1537085],[41.3764089,2.1536906]],"top":4,"wall":"#dccbaa","windows":"separate","roofColor":"#b08a74"},
+    {"outline":[[41.3761829,2.1536827],[41.3762608,2.1537854],[41.3763369,2.1537386],[41.3763743,2.1537079],[41.3764084,2.1536908],[41.3763267,2.1535828],[41.3762466,2.1536431]],"base":4,"top":34.5,"wall":"#dccbaa","windows":"separate","roofColor":"#b08a74"},
+    {"outline":[[41.3763267,2.1535828],[41.3764084,2.1536908],[41.3764314,2.1536726],[41.3763517,2.1535664]],"base":4,"top":27.72,"wall":"#dccbaa","windows":"separate","roofColor":"#b08a74"}
+  ]
+}

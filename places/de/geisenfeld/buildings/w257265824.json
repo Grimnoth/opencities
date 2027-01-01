@@ -1,0 +1,66 @@
+{
+ "id": "w257265824",
+ "name": "Building on Münchener Straße",
+ "by": "Soachkatzl",
+ "shapeSources": [
+  "https://download1.bayernwolke.de/a/lod2/citygml/692_5394.gml",
+  "https://www.mapillary.com/app/?pKey=825658069798963"
+ ],
+ "notes": "Walls, eaves and roofs follow the state's 3D model (LoD2). Colors, and the windows and doors of the walls seen from the street, are measured on openly licensed street photos, straightened with the surveyed walls, so they can be off by a few decimeters. Lettering and signs are left out. The other walls and whatever cars and hedges hide are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     48.6708733,
+     11.6219431
+    ],
+    [
+     48.6709185,
+     11.6220997
+    ],
+    [
+     48.6712486,
+     11.6218818
+    ],
+    [
+     48.6712034,
+     11.6217259
+    ]
+   ],
+   "top": 10.1,
+   "roofColor": "#7f8ea0",
+   "roof": "slope",
+   "roofHeight": 5.05,
+   "slopeToward": 246,
+   "wall": "#8a5238",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     48.6709185,
+     11.6220997
+    ],
+    [
+     48.6709635,
+     11.622256
+    ],
+    [
+     48.6712937,
+     11.6220381
+    ],
+    [
+     48.6712486,
+     11.6218818
+    ]
+   ],
+   "top": 10.1,
+   "roofColor": "#7f8ea0",
+   "roof": "slope",
+   "roofHeight": 5.04,
+   "slopeToward": 66,
+   "wall": "#8a5238",
+   "windows": "separate"
+  }
+ ]
+}

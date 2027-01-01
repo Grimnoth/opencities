@@ -51,7 +51,15 @@ test("shops on a named street stand back under their upper floors, on pillars at
 
 test("a building site on the map doesn't count as a building, but an ordinary house does", () => {
   assert.ok(isUndrawn({ building: "construction" }) && isUndrawn({ building: "yes", location: "underground" }));
+  assert.ok(isUndrawn({ building: "yes", man_made: "outfall" }));
   assert.ok(!isUndrawn({ building: "house" }) && !isUndrawn(undefined));
+});
+
+test("a garage below the street isn't drawn, but a layer below 0 alone hides nothing", () => {
+  const garage = { building: "yes", parking: "underground", layer: "-1" };
+  assert.ok(isUndrawn(garage));
+  assert.ok(!isUndrawn({ ...garage, location: "surface" }) && !isUndrawn({ building: "apartments", parking: "underground" }));
+  assert.ok(!isUndrawn({ building: "house", layer: "-1" }) && !isUndrawn({ building: "parking", parking: "multi-storey", layer: "-1" }));
 });
 
 test("a river the map lacks is added like one of its own, and only in its city", () => {

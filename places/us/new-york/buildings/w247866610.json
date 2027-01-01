@@ -1,0 +1,59 @@
+{
+  "id": "w247866610",
+  "name": "92 Prince Street",
+  "by": "sqcgl",
+  "shapeSources": [
+    "https://data.cityofnewyork.us/d/5zhs-2jue",
+    "https://www.nyc.gov/assets/lpc/downloads/pdf/presentation-materials/20250513/92-Prince-Street.pdf"
+  ],
+  "notes": "Simple massing on the mapped footprint. Roof height from NYC Building Footprints, BIN 1088113. Glass frontage, colors and trim depth estimated from existing conditions.",
+  "sections": [
+    {
+      "outline": [
+        [
+          40.7244964,
+          -73.998476
+        ],
+        [
+          40.7245368,
+          -73.9985531
+        ],
+        [
+          40.7243032,
+          -73.9987547
+        ],
+        [
+          40.7242673,
+          -73.9986777
+        ]
+      ],
+      "top": 6.15,
+      "wall": "#777977",
+      "windows": "glass"
+    },
+    {
+      "outline": [
+        [
+          40.7244964,
+          -73.998476
+        ],
+        [
+          40.7245368,
+          -73.9985531
+        ],
+        [
+          40.7243032,
+          -73.9987547
+        ],
+        [
+          40.7242673,
+          -73.9986777
+        ]
+      ],
+      "base": 6.15,
+      "top": 7.925,
+      "wall": "#4f5252",
+      "windows": "none"
+    }
+  ]
+}

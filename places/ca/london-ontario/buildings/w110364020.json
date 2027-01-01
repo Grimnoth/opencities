@@ -1,0 +1,80 @@
+{
+ "id": "w110364020",
+ "name": "Tower on Talbot Street",
+ "by": "gdilla",
+ "facts": {
+  "height": {
+   "value": 51.5,
+   "source": "https://open.canada.ca/data/en/dataset/0fe65119-e96e-4a57-8bfe-9d9245fba06b",
+   "checked": "2026-12-28"
+  }
+ },
+ "shapeSources": [
+  "https://open.canada.ca/data/en/dataset/0fe65119-e96e-4a57-8bfe-9d9245fba06b",
+  "https://www.openstreetmap.org/way/110364020"
+ ],
+ "notes": "The tower, its lower parts and the rooms on its roof are read from Canada's laser scan of May 2017. Thin masts are left out. Colors and windows are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     42.986279,
+     -81.253112
+    ],
+    [
+     42.986248,
+     -81.253008
+    ],
+    [
+     42.986356,
+     -81.252633
+    ],
+    [
+     42.986437,
+     -81.252566
+    ],
+    [
+     42.98667,
+     -81.252688
+    ],
+    [
+     42.986706,
+     -81.252799
+    ],
+    [
+     42.986603,
+     -81.253198
+    ],
+    [
+     42.986526,
+     -81.253247
+    ]
+   ],
+   "top": 46,
+   "windows": "auto"
+  },
+  {
+   "outline": [
+    [
+     42.986639,
+     -81.252781
+    ],
+    [
+     42.986548,
+     -81.253133
+    ],
+    [
+     42.986329,
+     -81.253026
+    ],
+    [
+     42.98642,
+     -81.252675
+    ]
+   ],
+   "base": 46,
+   "top": 51.5,
+   "windows": "none"
+  }
+ ]
+}

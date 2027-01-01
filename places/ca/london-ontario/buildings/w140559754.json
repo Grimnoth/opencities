@@ -1,0 +1,91 @@
+{
+ "id": "w140559754",
+ "name": "Centro South Tower",
+ "by": "gdilla",
+ "facts": {
+  "height": {
+   "value": 135.3,
+   "source": "https://www.skyscrapercenter.com/building/centro-south-tower/36724",
+   "checked": "2026-12-28"
+  }
+ },
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/140559754",
+  "https://commons.wikimedia.org/wiki/File:Centro_South_Tower,_London,_Ontario,_2026-08-01.jpg",
+  "https://commons.wikimedia.org/wiki/File:Centro_in_London,_Ontario.jpg"
+ ],
+ "notes": "The height is from the Skyscraper Center. The low base, the smaller top floors, the windows and the colors are estimated from photos.",
+ "sections": [
+  {
+   "outline": [
+    [
+     42.984855,
+     -81.253469
+    ],
+    [
+     42.984981,
+     -81.252983
+    ],
+    [
+     42.985256,
+     -81.253116
+    ],
+    [
+     42.985129,
+     -81.253602
+    ]
+   ],
+   "top": 9,
+   "wall": "#6d7075",
+   "windows": "glass"
+  },
+  {
+   "outline": [
+    [
+     42.984872,
+     -81.253457
+    ],
+    [
+     42.98499,
+     -81.253006
+    ],
+    [
+     42.985239,
+     -81.253128
+    ],
+    [
+     42.985122,
+     -81.253579
+    ]
+   ],
+   "base": 9,
+   "top": 127,
+   "wall": "#34373c",
+   "windows": "bands"
+  },
+  {
+   "outline": [
+    [
+     42.984904,
+     -81.253427
+    ],
+    [
+     42.985,
+     -81.253057
+    ],
+    [
+     42.985207,
+     -81.253158
+    ],
+    [
+     42.985111,
+     -81.253528
+    ]
+   ],
+   "base": 127,
+   "top": 135.3,
+   "wall": "#45484d",
+   "windows": "glass"
+  }
+ ]
+}

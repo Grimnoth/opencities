@@ -1,0 +1,23 @@
+{
+  "id": "w1421203942",
+  "name": "Premier Inn Birmingham City Centre (Exchange Square)",
+  "by": "jasoncartwright",
+  "facts": {
+    "height": {
+      "value": 75.8,
+      "source": "https://environment.data.gov.uk/survey",
+      "checked": "2026-12-27"
+    }
+  },
+  "shapeSources": [
+    "https://environment.data.gov.uk/survey",
+    "https://www.openstreetmap.org/way/1421203942"
+  ],
+  "notes": "Heights are from the Environment Agency's 1 m laser scan of 2022, which shows the tower beside its outline on the map. Colors are estimated.",
+  "sections": [
+    {"outline":[[52.482004,-1.8915885],[52.4820893,-1.8917802],[52.4818962,-1.89209],[52.4819546,-1.8921932],[52.4818737,-1.8924145],[52.4817704,-1.892267],[52.4817255,-1.8920089]],"top":5,"wall":"#7c7f82","windows":"glass"},
+    {"outline":[[52.4818171,-1.891941],[52.4819968,-1.8916165],[52.4820552,-1.8917787],[52.481898,-1.8920295]],"base":5,"top":50,"wall":"#b9b4aa","windows":"separate"},
+    {"outline":[[52.4818126,-1.8922139],[52.4819141,-1.892059],[52.4817695,-1.8917448],[52.4816887,-1.8918599]],"top":73,"wall":"#a39c90","windows":"separate"},
+    {"outline":[[52.4818171,-1.8921328],[52.4818755,-1.8920443],[52.4817767,-1.8918377],[52.4817318,-1.8919041]],"base":73,"top":75.8,"wall":"#77736b","windows":"none"}
+  ]
+}

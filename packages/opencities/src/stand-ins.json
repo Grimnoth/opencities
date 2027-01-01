@@ -1,0 +1,19 @@
+{
+  "metrosideros": ["Acmena", "Artocarpus", "Auranticarpa", "Azara", "Backhousia", "Banksia", "Barringtonia", "Brachychiton", "Buckinghamia", "Calophyllum", "Camellia", "Castanospermum", "Ceanothus", "Chrysophyllum", "Citrus", "Cleyera", "Coccoloba", "Corynocarpus", "Cotoneaster", "Cryptocarya", "Cupaniopsis", "Cussonia", "Daphniphyllum", "Elaeocarpus", "Escallonia", "Eugenia", "Flindersia", "Fortunella", "Frangula californica", "Garcinia", "Garrya", "Grevillea", "Griselinia", "Hakea", "Harpullia", "Heptapleurum", "Heteromeles", "Hibiscus tiliaceus", "Hymenosporum", "Ilex", "Litsea", "Lyonothamnus", "Macadamia", "Machilus", "Mangifera", "Manilkara", "Meryta", "Michelia", "Mimusops", "Morella", "Myrica", "Myrsine", "Neolitsea", "Ocotea", "Osmanthus", "Persea", "Photinia", "Podalyria", "Pseudopanax", "Psidium", "Pyracantha", "Rhamnus alaternus", "Rhamnus californica", "Rhaphiolepis", "Schefflera", "Schinus", "Stenocarpus", "Ternstroemia", "Thespesia", "Tibouchina", "Trochodendron", "Umbellularia", "Viburnum tinus", "Waterhousea", "Xylosma"],
+  "quercus-ilex": ["Castanopsis", "Lithocarpus", "Notholithocarpus", "Quercus acuta", "Quercus chrysolepis", "Quercus coccifera", "Quercus engelmannii", "Quercus glauca", "Quercus myrsinifolia", "Quercus rotundifolia", "Quercus suber", "Quercus tomentella", "Quercus wislizeni"],
+  "laurus": ["Buxus", "Cephalotaxus", "Prunus caroliniana", "Prunus ilicifolia", "Prunus laurocerasus", "Prunus lusitanica", "Prunus lyonii", "Taxus", "Torreya"],
+  "acacia-melanoxylon": ["Acacia"],
+  "acacia-baileyana": ["Acacia cultriformis", "Acacia dealbata", "Acacia decurrens", "Acacia mearnsii", "Acacia podalyriifolia"],
+  "olea": ["Acca", "Dodonaea", "Elaeagnus", "Feijoa", "Hippophae", "Kunzea", "Leptospermum", "Leucadendron", "Nerium", "Phillyrea"],
+  "arbutus": ["Arctostaphylos"],
+  "gleditsia": ["Azadirachta", "Carya", "Cassia", "Cedrela", "Cladrastis", "Juglans", "Koelreuteria", "Leucaena", "Maackia", "Melia", "Moringa", "Parkinsonia", "Phellodendron", "Pistacia", "Pterocarya", "Rhus", "Schinopsis", "Senna", "Sorbus aucuparia", "Tamarindus", "Toona"],
+  "delonix": ["Alstonia", "Caesalpinia", "Dalbergia", "Faidherbia", "Falcataria", "Libidibia", "Paraserianthes", "Peltophorum", "Pterocarpus", "Schizolobium", "Senegalia", "Terminalia", "Vachellia"],
+  "tipuana": ["Lonchocarpus", "Tabebuia"],
+  "platanus": ["Bombax", "Ceiba", "Chorisia"],
+  "tilia": ["Alnus", "Castanea", "Cercidiphyllum", "Davidia", "Halesia", "Styrax"],
+  "salix-babylonica": ["Salix alba Chrysocoma", "Salix alba Tristis", "Salix alba Vitellina Pendula", "Salix chrysocoma", "Salix sepulcralis"],
+  "agonis": ["Allocasuarina", "Casuarina"],
+  "cupressus-sempervirens": ["Monoon longifolium", "Polyalthia longifolia", "Populus simonii Fastigiata", "Taxus baccata Fastigiata"],
+  "conifer": ["Dacrycarpus", "Dacrydium", "Keteleeria", "Nageia", "Platycladus", "Tetraclinis", "Widdringtonia"],
+  "palm": ["Acrocomia", "Arecastrum", "Attalea", "Beaucarnea", "Carica", "Cyathea", "Cycas", "Dicksonia", "Dictyosperma", "Dracaena", "Musa", "Nypa", "Pandanus", "Raphia", "Ravenala", "Rhopalostylis", "Yucca"]
+}

@@ -1,0 +1,42 @@
+{
+ "id": "w460736467",
+ "name": "Cruddas Park Shopping Centre",
+ "shapeSources": [
+  "https://environment.data.gov.uk/survey",
+  "https://www.openstreetmap.org/way/460736467"
+ ],
+ "notes": "The height is from the laser scan. The color is a guess.",
+ "sections": [
+  {
+   "outline": [
+    [
+     54.965686,
+     -1.635945
+    ],
+    [
+     54.96623,
+     -1.636181
+    ],
+    [
+     54.965977,
+     -1.637957
+    ],
+    [
+     54.965433,
+     -1.637721
+    ]
+   ],
+   "top": 8,
+   "wall": "#b9a58c",
+   "windows": "separate"
+  }
+ ],
+ "by": "jasoncartwright",
+ "facts": {
+  "height": {
+   "value": 8,
+   "source": "https://environment.data.gov.uk/survey",
+   "checked": "2026-12-27"
+  }
+ }
+}

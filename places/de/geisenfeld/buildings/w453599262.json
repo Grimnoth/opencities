@@ -1,0 +1,110 @@
+{
+ "id": "w453599262",
+ "name": "Regensburger Straße 20 1/2",
+ "by": "Soachkatzl",
+ "shapeSources": [
+  "https://download1.bayernwolke.de/a/lod2/citygml/692_5394.gml",
+  "https://www.mapillary.com/app/?pKey=266406292009520"
+ ],
+ "notes": "Walls, eaves and roofs follow the state's 3D model (LoD2). Colors, and the windows and doors of the walls seen from the street, are measured on openly licensed street photos, straightened with the surveyed walls, so they can be off by a few decimeters. Lettering and signs are left out. The other walls and whatever cars and hedges hide are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     48.686146,
+     11.6174687
+    ],
+    [
+     48.6861179,
+     11.6175032
+    ],
+    [
+     48.6861271,
+     11.6175532
+    ],
+    [
+     48.6861141,
+     11.6175592
+    ],
+    [
+     48.6861175,
+     11.6175761
+    ],
+    [
+     48.6861195,
+     11.6175753
+    ],
+    [
+     48.6862037,
+     11.6177356
+    ],
+    [
+     48.6862602,
+     11.6176682
+    ],
+    [
+     48.6861533,
+     11.617465
+    ]
+   ],
+   "top": 9.01,
+   "roofColor": "#5a463c",
+   "roof": "slope",
+   "roofHeight": 3.35,
+   "slopeToward": 141,
+   "wall": "#e5e5e2",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     48.6861711,
+     11.6174559
+    ],
+    [
+     48.6861681,
+     11.617443
+    ],
+    [
+     48.6861593,
+     11.6174477
+    ],
+    [
+     48.6861621,
+     11.6174604
+    ],
+    [
+     48.6861533,
+     11.617465
+    ],
+    [
+     48.6862602,
+     11.6176682
+    ],
+    [
+     48.6862925,
+     11.6176291
+    ],
+    [
+     48.6862581,
+     11.6174582
+    ],
+    [
+     48.6862119,
+     11.617479
+    ],
+    [
+     48.6861951,
+     11.6174435
+    ]
+   ],
+   "top": 9.01,
+   "roofColor": "#5a463c",
+   "roof": "slope",
+   "roofHeight": 3.85,
+   "slopeToward": 321,
+   "wall": "#e5e5e2",
+   "windows": "separate"
+  }
+ ]
+}

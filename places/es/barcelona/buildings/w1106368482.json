@@ -1,0 +1,17 @@
+{
+  "id": "w1106368482",
+  "name": "Edifici al carrer de Llança",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/street.json"
+  ],
+  "notes": "Mapped outline and overall height. Estimated plaster and roof colors. Ground-floor glazing near n7340456308. The map locates the premises. Door position, width and finish are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3758205,2.1509726],[41.3757846,2.1508948],[41.3757756,2.1509068],[41.3757487,2.1508649],[41.3757621,2.1508469],[41.3757262,2.1507631],[41.3756992,2.150799],[41.3756813,2.1507751],[41.3756274,2.1508409],[41.3756453,2.1508649],[41.3756229,2.1509008],[41.3756678,2.1509607],[41.3756813,2.1509427],[41.3757127,2.1509846],[41.3756992,2.1510026],[41.3757487,2.1510684]],"top":26.5,"wall":"#d5cfc2","windows":"separate","roofColor":"#a9a59c"},
+    {"outline":[[41.375766,2.1510472],[41.3757956,2.1510078],[41.3757944,2.1510061],[41.3757648,2.1510456]],"top":3.73,"wall":"#a79079","windows":"none","roofColor":"#a79079"},
+    {"outline":[[41.3757677,2.1510466],[41.3757751,2.1510367],[41.3757743,2.1510357],[41.3757669,2.1510455]],"top":3.42,"wall":"#485456","windows":"none","roofColor":"#485456"},
+    {"outline":[[41.375776,2.1510351],[41.375795,2.1510098],[41.3757943,2.1510089],[41.3757753,2.1510342]],"base":0.46,"top":3.42,"wall":"#485456","windows":"none","roofColor":"#485456"}
+  ]
+}

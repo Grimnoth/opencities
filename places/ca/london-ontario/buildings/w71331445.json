@@ -1,0 +1,64 @@
+{
+ "id": "w71331445",
+ "name": "363 Colborne Street",
+ "by": "gdilla",
+ "facts": {
+  "height": {
+   "value": 73.5,
+   "source": "https://open.canada.ca/data/en/dataset/0fe65119-e96e-4a57-8bfe-9d9245fba06b",
+   "checked": "2026-12-28"
+  }
+ },
+ "shapeSources": [
+  "https://open.canada.ca/data/en/dataset/0fe65119-e96e-4a57-8bfe-9d9245fba06b",
+  "https://www.openstreetmap.org/way/71331445"
+ ],
+ "notes": "The tower, its lower parts and the rooms on its roof are read from Canada's laser scan of May 2017. Thin masts are left out. Colors and windows are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     42.984667,
+     -81.239603
+    ],
+    [
+     42.9846,
+     -81.239314
+    ],
+    [
+     42.98482,
+     -81.239216
+    ],
+    [
+     42.984887,
+     -81.239505
+    ]
+   ],
+   "top": 69.5,
+   "windows": "auto"
+  },
+  {
+   "outline": [
+    [
+     42.984663,
+     -81.239373
+    ],
+    [
+     42.984783,
+     -81.239319
+    ],
+    [
+     42.984814,
+     -81.239449
+    ],
+    [
+     42.984694,
+     -81.239503
+    ]
+   ],
+   "base": 69.5,
+   "top": 73.5,
+   "windows": "none"
+  }
+ ]
+}

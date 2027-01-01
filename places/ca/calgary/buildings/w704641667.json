@@ -1,0 +1,181 @@
+{
+ "id": "w704641667",
+ "name": "Sodo",
+ "by": "gdilla",
+ "facts": {
+  "height": {
+   "value": 127.1,
+   "source": "https://www.skyscrapercenter.com/building/sodo-residences/47251",
+   "checked": "2026-12-28"
+  }
+ },
+ "shapeSources": [
+  "https://data.calgary.ca/Base-Maps/3D-Buildings-Citywide/cchr-krqg",
+  "https://www.openstreetmap.org/way/704641667"
+ ],
+ "notes": "The parts of the crown are read from the City of Calgary's 3D model, whose top is about 118 m. The published height is 9.6 m higher than the parts drawn from it. A slim fin stands for that last part, and its width and place are estimated. Colors and windows are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     51.043805,
+     -114.075902
+    ],
+    [
+     51.043783,
+     -114.075052
+    ],
+    [
+     51.043962,
+     -114.075038
+    ],
+    [
+     51.04416,
+     -114.075023
+    ],
+    [
+     51.044187,
+     -114.075874
+    ]
+   ],
+   "top": 17.5,
+   "windows": "auto"
+  },
+  {
+   "outline": [
+    [
+     51.044142,
+     -114.075459
+    ],
+    [
+     51.044146,
+     -114.075459
+    ],
+    [
+     51.044151,
+     -114.075538
+    ],
+    [
+     51.043805,
+     -114.075559
+    ],
+    [
+     51.043805,
+     -114.075488
+    ],
+    [
+     51.043823,
+     -114.075488
+    ]
+   ],
+   "top": 112,
+   "windows": "auto"
+  },
+  {
+   "outline": [
+    [
+     51.043904,
+     -114.075631
+    ],
+    [
+     51.04389,
+     -114.075252
+    ],
+    [
+     51.044066,
+     -114.075238
+    ],
+    [
+     51.044075,
+     -114.075623
+    ]
+   ],
+   "top": 113,
+   "windows": "auto"
+  },
+  {
+   "outline": [
+    [
+     51.043819,
+     -114.075402
+    ],
+    [
+     51.043801,
+     -114.075402
+    ],
+    [
+     51.043796,
+     -114.075323
+    ],
+    [
+     51.044142,
+     -114.075302
+    ],
+    [
+     51.044146,
+     -114.075373
+    ],
+    [
+     51.044142,
+     -114.075373
+    ],
+    [
+     51.044142,
+     -114.075459
+    ],
+    [
+     51.043823,
+     -114.075488
+    ]
+   ],
+   "top": 114.5,
+   "windows": "auto"
+  },
+  {
+   "outline": [
+    [
+     51.043893,
+     -114.075388
+    ],
+    [
+     51.044065,
+     -114.075377
+    ],
+    [
+     51.044067,
+     -114.075473
+    ],
+    [
+     51.043895,
+     -114.075484
+    ]
+   ],
+   "base": 114.5,
+   "top": 117.5,
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     51.043946,
+     -114.075424
+    ],
+    [
+     51.044014,
+     -114.07542
+    ],
+    [
+     51.044015,
+     -114.075437
+    ],
+    [
+     51.043946,
+     -114.075441
+    ]
+   ],
+   "base": 117.5,
+   "top": 127.1,
+   "windows": "none"
+  }
+ ]
+}

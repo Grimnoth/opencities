@@ -1,0 +1,66 @@
+{
+ "id": "w1457794934",
+ "name": "Hogar Estudiantil Elena y David",
+ "by": "luisns",
+ "facts": {},
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/1457794934",
+  "https://commons.wikimedia.org/wiki/File:UACh-Torres_gemelas.JPG",
+  "https://commons.wikimedia.org/wiki/File:UACh-Hogar_Elena_y_David_Nahmias.JPG"
+ ],
+ "notes": "The outline and the four floors are OpenStreetMap's. The cream walls and the red roof follow openly licensed photos, and the heights are estimated from them.",
+ "sections": [
+  {
+   "outline": [
+    [
+     -39.8088311,
+     -73.2539736
+    ],
+    [
+     -39.8087439,
+     -73.2539336
+    ],
+    [
+     -39.8087146,
+     -73.2540417
+    ],
+    [
+     -39.8088019,
+     -73.2540817
+    ]
+   ],
+   "top": 12.9,
+   "wall": "#e4d9bd",
+   "windows": "separate",
+   "roof": "gable",
+   "roofHeight": 1.6,
+   "roofColor": "#9a4038"
+  },
+  {
+   "outline": [
+    [
+     -39.8087501,
+     -73.2539104
+    ],
+    [
+     -39.8086713,
+     -73.2538743
+    ],
+    [
+     -39.8086358,
+     -73.2540056
+    ],
+    [
+     -39.8087146,
+     -73.2540417
+    ]
+   ],
+   "top": 13.2,
+   "wall": "#e4d9bd",
+   "windows": "separate",
+   "roof": "gable",
+   "roofHeight": 1.9,
+   "roofColor": "#9a4038"
+  }
+ ]
+}

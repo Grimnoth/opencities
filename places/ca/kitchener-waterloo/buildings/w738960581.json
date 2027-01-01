@@ -1,0 +1,69 @@
+{
+ "id": "w738960581",
+ "name": "DTK Condos",
+ "by": "gdilla",
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/738960581",
+  "https://srmarchitects.ca/projects/dtk-condos",
+  "https://canada.constructconnect.com/?p=191673",
+  "https://www.vbands.com/vbs-projects/-dtk-condos-at-60-frederick-street-"
+ ],
+ "notes": "Newer than the laser scan of 2018, and no open source gives its height. The sources give 39 floors, a glass tower at the corner of Duke and Frederick streets, and a base with shops and five levels of parking. All sizes are estimated: 3.4 m a floor, and about 1,000 square meters for each floor of the tower, from its 494 homes. Colors are typical.",
+ "sections": [
+  {
+   "outline": [
+    [
+     43.4506697,
+     -80.4875339
+    ],
+    [
+     43.4506546,
+     -80.4874964
+    ],
+    [
+     43.4504555,
+     -80.487004
+    ],
+    [
+     43.4507882,
+     -80.4867487
+    ],
+    [
+     43.4508587,
+     -80.4866946
+    ],
+    [
+     43.4510729,
+     -80.4872246
+    ]
+   ],
+   "top": 19,
+   "wall": "#a9a8a4",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     43.4504541,
+     -80.4870017
+    ],
+    [
+     43.4507685,
+     -80.4867542
+    ],
+    [
+     43.4508763,
+     -80.4870265
+    ],
+    [
+     43.4505619,
+     -80.487274
+    ]
+   ],
+   "base": 19,
+   "top": 133,
+   "wall": "#8fa0a6",
+   "windows": "glass"
+  }
+ ]
+}

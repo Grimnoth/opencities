@@ -88,7 +88,7 @@
 "w64180954":{"name":"Immeubles","use":"apartments"},
 "w64181021":{"year":"1906","use":"apartments"},
 "w64181197":{"name":"Église Saint-Godard","use":"church","wikidata":"Q3581721"},
-"w64181280":{"name":"Tour Jeanne d'Arc","height":30,"year":"1204..1210","wikidata":"Q3492478"},
+"w64181280":{"name":"Tour Jeanne d'Arc","year":"1204..1210","wikidata":"Q3492478"},
 "w64181345":{"name":"Musée Le Secq des Tournelles","use":"church","website":"https://museelesecqdestournelles.fr/","wikidata":"Q3329242"},
 "w64181356":{"name":"Gendarmerie nationale","use":"police","website":"https://www.gendarmerie.interieur.gouv.fr/"},
 "w64181571":{"name":"Chapelle de la Compassion","use":"chapel","wikidata":"Q60337287"},
@@ -1056,5 +1056,16 @@
 "w82565552":{"name":"Pont Boieldieu"},
 "w81568433":{"name":"Pont Pierre-Corneille"},
 "w385568695":{"name":"Pont Mathilde"},
-"w433093585":{"name":"Viaduc d’Eauplet"}
+"w433093585":{"name":"Viaduc d’Eauplet"},
+"w64181527":{"name":"Musée des Beaux-Arts de Rouen"},
+"w61459868":{"name":"Embarcadère Jean Ango"},
+"w1373009901":{"name":"Ponton 107 RG"},
+"n1583222222":{"name":"Péniches du quai de Paris"},
+"n2399445016":{"name":"Promenade du Commandant Charcot"},
+"w67427681":{"name":"Quai du Havre"},
+"w1479504096":{"name":"Quai de la Bourse"},
+"w1479504088":{"name":"Quai Pierre Corneille"},
+"w1479504089":{"name":"Quai de Paris"},
+"w1378855131":{"name":"Quai Cavelier de la Salle"},
+"w25111698":{"name":"Quai Jean Moulin"}
 }

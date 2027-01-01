@@ -4,7 +4,7 @@
 import * as THREE from "three";
 import { bow, fluted, kit, read, spread } from "./stockholm-kit.mjs";
 
-const { PI, cos, sin, hypot, abs, max, min, round } = Math, SELF = "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/stockholm-stortorget.mjs", CREDIT = "OpenCities, landmarks of Stockholm's old town drawn in code";
+const { PI, cos, sin, hypot, abs, max, min, round } = Math, SELF = "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/stockholm-stortorget.mjs", CREDIT = "Landmark drawings for OpenCities, by jgerell";
 const scene = read("scene.json"), STONE = "stone #b9ac94", BLACK = "metal #34373a", HOLE = "paint #2b2623", IRON = "metal #26282a", GREEN = "copper #73987f", GOLD = "gold #c79b45", BASE = -3;
 const pairs = (flat) => Array.from({ length: flat.length / 2 }, (_, i) => [flat[i * 2] / 2, flat[i * 2 + 1] / 2]);
 const rings = () => [...Object.entries(OUTLINES).map(([id, line]) => [id, pairs(line.split(" ").map((v) => v * 2))]), ...[...scene.buildings.map(([id, , ...r]) => [id, pairs(r)]), ...scene.parts.filter((p) => !p[1]).map((p) => [p[9], pairs(p.slice(10))])].filter(([id]) => !OUTLINES[id])];

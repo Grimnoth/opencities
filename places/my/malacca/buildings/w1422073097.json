@@ -1,0 +1,35 @@
+{
+  "id": "w1422073097",
+  "name": "Prayer hall of Malacca Straits Mosque",
+  "by": "rajivjc",
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/1422073097"
+  ],
+  "notes": "Only the floor under the hall. The hall itself is drawn with the rest of the mosque, in w383041700.",
+  "sections": [
+    {
+      "outline": [
+        [
+          2.1792089,
+          102.2489396
+        ],
+        [
+          2.1788571,
+          102.2487877
+        ],
+        [
+          2.1787142,
+          102.2491212
+        ],
+        [
+          2.1790651,
+          102.2492723
+        ]
+      ],
+      "top": 1.6,
+      "wall": "#c9c4b8",
+      "windows": "none",
+      "roofColor": "#d2cdc1"
+    }
+  ]
+}

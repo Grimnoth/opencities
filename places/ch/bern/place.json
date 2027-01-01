@@ -1,0 +1,312 @@
+{
+  "id": "ch/bern",
+  "name": "Bern",
+  "region": "Bern",
+  "country": "Switzerland",
+  "names": {
+    "zh": {
+      "name": "伯尔尼",
+      "region": "伯尔尼"
+    },
+    "es": {
+      "name": "Berna",
+      "region": "Berna"
+    },
+    "fr": {
+      "name": "Berne",
+      "region": "Berne"
+    },
+    "ja": {
+      "name": "ベルン",
+      "region": "ベルン州"
+    },
+    "de": {
+      "name": "Bern",
+      "region": "Bern"
+    },
+    "pt": {
+      "name": "Berna",
+      "region": "Berna"
+    },
+    "it": {
+      "name": "Berna",
+      "region": "Berna"
+    },
+    "ko": {
+      "name": "베른",
+      "region": "베른"
+    },
+    "hi": {
+      "name": "बर्न",
+      "region": "बर्न"
+    },
+    "pl": {
+      "name": "Berno",
+      "region": "Berno"
+    },
+    "ru": {
+      "name": "Берн",
+      "region": "Берн"
+    },
+    "he": {
+      "name": "ברן",
+      "region": "ברן"
+    },
+    "fi": {
+      "name": "Bern",
+      "region": "Bern/Berne"
+    },
+    "ar": {
+      "name": "برن",
+      "region": "برن"
+    },
+    "id": {
+      "name": "Bern",
+      "region": "Bern/Berne"
+    },
+    "tr": {
+      "name": "Bern",
+      "region": "Bern/Berne"
+    },
+    "vi": {
+      "name": "Bern",
+      "region": "Bern/Berne"
+    },
+    "ne": {
+      "name": "बेर्न",
+      "region": "Bern/Berne"
+    },
+    "th": {
+      "name": "เบิร์น",
+      "region": "เบิร์น"
+    }
+  },
+  "kind": "city",
+  "center": [
+    46.967,
+    7.452
+  ],
+  "reach": 5400,
+  "population": 128848,
+  "populationSource": "https://www.openstreetmap.org/relation/1682378",
+  "qualifies": "Bern has about 128,848 people.",
+  "osm": "relation/1682378",
+  "wikidata": "Q70",
+  "style": "bern",
+  "maintainers": [
+    "tbrecheisen"
+  ],
+  "photos": [
+    1080,
+    2484,
+    5670
+  ],
+  "photoSpots": {
+    "near": [
+      46.9481,
+      7.4497
+    ],
+    "mid": [
+      47.0021,
+      7.4583
+    ]
+  },
+  "most": 44200,
+  "counts": {
+    "mapped": 44563,
+    "drawn": 44200,
+    "recorded": 42384,
+    "floors": 135,
+    "guessed": 1681,
+    "sections": 23469,
+    "bridges": 425,
+    "trees": 60000,
+    "mappedTrees": 72487
+  },
+  "relief": 274,
+  "built": "2026-12-29",
+  "added": "2026-12-29",
+  "view": {
+    "at": [
+      46.948,
+      7.449
+    ],
+    "facing": 264,
+    "distance": 430,
+    "rise": 0.46
+  },
+  "walk": {
+    "at": [
+      46.94806,
+      7.44838
+    ],
+    "facing": 262,
+    "rise": -0.12
+  },
+  "private": [
+    "w37964692",
+    "w40347111",
+    "w41575467",
+    "w42256184",
+    "w42927904",
+    "w211253775",
+    "w47975999",
+    "w95697175",
+    "w291640674",
+    "w39022174",
+    "w105068311",
+    "w253514053",
+    "w317333509",
+    "w53844723",
+    "w97728368",
+    "w205361740",
+    "w46932502",
+    "w105578405",
+    "w105578412",
+    "w912354909",
+    "w109922408",
+    "w205217315"
+  ],
+  "landmarks": [
+    {
+      "id": "w39374439",
+      "name": "Zytglogge",
+      "wikidata": "Q246105",
+      "names": {
+        "zh": "时钟塔",
+        "es": "Zytgloggeturm",
+        "fr": "Zytglogge",
+        "ja": "ツィットグロッゲ",
+        "de": "Zytglogge",
+        "it": "Torre Zytglogge",
+        "ko": "치트글로게",
+        "pl": "Zytglogge",
+        "ru": "Цитглогге",
+        "id": "Zytglogge",
+        "tr": "Zytglogge"
+      }
+    },
+    {
+      "id": "w44773615",
+      "name": "Bern Temple",
+      "wikidata": "Q687792",
+      "names": {
+        "zh": "伯尔尼圣殿",
+        "es": "Templo de Berna",
+        "fr": "Temple mormon de Berne",
+        "de": "Bern-Tempel",
+        "pt": "Templo de Berna"
+      }
+    },
+    {
+      "id": "w254958900",
+      "name": "Federal Palace",
+      "wikidata": "Q30911",
+      "names": {
+        "zh": "联邦宫",
+        "es": "Palacio Federal",
+        "fr": "Palais fédéral",
+        "ja": "連邦院",
+        "de": "Bundeshaus",
+        "pt": "Palácio Federal",
+        "it": "Palazzo federale",
+        "pl": "Bundeshaus",
+        "ru": "Федеральный дворец",
+        "he": "הארמון הפדרלי",
+        "fi": "Bundeshaus",
+        "ar": "القصر الاتحادي",
+        "tr": "Federal Saray",
+        "vi": "Cung điện Liên bang"
+      }
+    },
+    {
+      "id": "w7996249",
+      "name": "Bern Minster",
+      "wikidata": "Q688315",
+      "names": {
+        "zh": "伯尔尼大教堂",
+        "es": "Catedral de Berna",
+        "fr": "Collégiale Saint-Vincent de Berne",
+        "ja": "ベルン大聖堂",
+        "de": "Berner Münster",
+        "it": "Münster di Berna",
+        "pl": "Katedra w Bernie",
+        "ru": "Бернский собор",
+        "he": "קתדרלת ברן",
+        "fi": "Berner Münster"
+      }
+    },
+    {
+      "id": "w248205594",
+      "name": "Zentrum Paul Klee",
+      "wikidata": "Q191189",
+      "names": {
+        "zh": "保罗·克利中心",
+        "fr": "Centre Paul-Klee",
+        "ja": "パウル・クレー・センター",
+        "de": "Zentrum Paul Klee",
+        "pt": "Zentrum Paul Klee",
+        "it": "Zentrum Paul Klee",
+        "pl": "Centrum Paula Klee",
+        "ru": "Центр Пауля Клее",
+        "he": "מרכז פאול קלה",
+        "id": "Zentrum Paul Klee"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "license": "Free for any use, with the source named",
+      "url": "https://www.swisstopo.admin.ch/en/height-model-swissalti3d",
+      "name": "Bundesamt für Landestopografie swisstopo, swissALTI3D, edited by OpenCities",
+      "used": "Bare ground"
+    },
+    {
+      "license": "Free for any use, with the source named",
+      "url": "https://www.swisstopo.admin.ch/en/height-model-swisssurface3d-raster",
+      "name": "Bundesamt für Landestopografie swisstopo, swissSURFACE3D Raster, flown in 2023 over Bern, edited by OpenCities",
+      "used": "Heights, shapes and colors of roofs, and positions and heights of trees"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/bern-temple.mjs",
+      "used": "Shape of Bern Temple"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/bern-temple-grounds.mjs",
+      "used": "Shape of Bern Temple grounds"
+    },
+    {
+      "license": "Free for any use, with the source named",
+      "url": "https://www.swisstopo.admin.ch/en/orthoimage-swissimage-10",
+      "name": "Bundesamt für Landestopografie swisstopo, SWISSIMAGE 10 cm, edited by OpenCities",
+      "used": "Aerial photos"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/bern-zytglogge.mjs",
+      "used": "Shape of Zytglogge"
+    },
+    {
+      "name": "Photographers on Wikimedia Commons",
+      "license": "CC BY-SA and public domain, listed for each photo",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/places/ch/bern/SOURCES.md",
+      "used": "Photos that the Zytglogge is drawn after, and the colors of the walls and paving at the Bern Temple"
+    }
+  ],
+  "blossoms": {"from": "03-25", "to": "04-15", "source": "https://bern.com/en/news/stories-and-recommendations/cherry-blossoms-at-the-rose-garden", "checked": "2026-12-31"},
+  "famousTrees": [
+    {"species": "Prunus x yedoensis", "parks": [[46.9517, 7.4606]], "share": 0.3, "only": true, "source": "https://bern.com/en/news/stories-and-recommendations/cherry-blossoms-at-the-rose-garden", "checked": "2026-12-31"},
+    {"species": "Prunus x yedoensis", "streets": ["Aargauerstalden"], "count": 36, "rows": true, "apart": 10, "tall": 7, "between": [[46.94838, 7.46001], [46.9504, 7.4612]], "source": "https://www.bern.ch/mediencenter/medienmitteilungen/aktuell_ptk/neue-japanische-zierkirschen-fuer-den-aargauerstalden/dokumente/press-release-new-somei-yoshino-trees-for.pdf", "checked": "2026-12-31"}
+  ]
+}

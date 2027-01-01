@@ -1,0 +1,25 @@
+{
+  "id": "w273059077",
+  "name": "Caisse Nationale d'Assurance Maladie",
+  "by": "Alexandrevbr",
+  "facts": {
+    "height": {
+      "value": 13.6,
+      "source": "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+      "checked": "2026-12-28"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/273059077",
+    "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+    "https://www.data.gouv.fr/datasets/mnt-lidar-hd"
+  ],
+  "notes": "IGN LiDAR HD, 50 cm grid. Highest filtered roof 44.819 m NGF, median ground 31.173 m. A narrow raised line on the larger wing leads to a small rooftop enclosure. Roof edges, window pattern and colours are estimates. See SOURCES.md.",
+  "sections": [
+    {"outline":[[47.4451299,-0.5461385],[47.4449586,-0.5460796],[47.4448833,-0.5465582],[47.4447416,-0.5465095],[47.4447024,-0.5467586],[47.4450153,-0.5468663]],"top":10.4,"wall":"#cecac0","windows":"bands","roof":"flat","roofColor":"#858990"},
+    {"outline":[[47.44501,-0.5460973],[47.4449661,-0.5460822],[47.4449645,-0.5460928],[47.4450083,-0.5461078]],"base":10.4,"top":11.7,"wall":"#b4b6b2","windows":"none","roof":"flat","roofColor":"#737e87"},
+    {"outline":[[47.4449599,-0.5465612],[47.4449704,-0.5465239],[47.4449987,-0.54652],[47.4449981,-0.5464653],[47.4450231,-0.5464534],[47.4450184,-0.5464246],[47.4449965,-0.5464171],[47.4449752,-0.5464643],[47.4449522,-0.5464632],[47.444935,-0.5464846],[47.4449444,-0.5465423],[47.444927,-0.5466521],[47.4449085,-0.5466526],[47.4449065,-0.5466655],[47.4449274,-0.5466795],[47.4449202,-0.5467247],[47.4448983,-0.5467172],[47.444904,-0.5467396],[47.4449323,-0.5467357]],"base":10.4,"top":11.7,"wall":"#ece5d7","windows":"none","roof":"flat","roofColor":"#a49f97"},
+    {"outline":[[47.4449799,-0.5464931],[47.4449512,-0.5464697],[47.4449431,-0.5465214],[47.4449565,-0.5465532]],"base":11.7,"top":13.6,"wall":"#b4b6b2","windows":"none","roof":"flat","roofColor":"#737e87"},
+    {"outline":[[47.4450187,-0.5464519],[47.4450207,-0.546439],[47.4450196,-0.5464318],[47.4449955,-0.5464235],[47.4449924,-0.5464429]],"base":11.7,"top":13.6,"wall":"#b4b6b2","windows":"none","roof":"flat","roofColor":"#737e87"}
+  ]
+}

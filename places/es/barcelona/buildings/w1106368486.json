@@ -1,0 +1,16 @@
+{
+  "id": "w1106368486",
+  "name": "Edifici a prop del carrer de Llança",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json"
+  ],
+  "notes": "Mapped outline and overall height. Open floor data show a change from one level to 8 levels. Lower roof heights and plaster colors are estimates. The street indicates the vicinity only. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3755151,2.1513678],[41.3753534,2.1511582],[41.3753175,2.1511582],[41.3753264,2.1514815],[41.375304,2.1514935],[41.375322,2.1515773],[41.3753759,2.1515653]],"top":4,"wall":"#d5cfc2","windows":"separate","roofColor":"#b9a592"},
+    {"outline":[[41.3753731,2.1512144],[41.3753655,2.1512042],[41.3753188,2.1512074],[41.3753202,2.1512552],[41.3753584,2.1512526],[41.375363,2.151258],[41.3753635,2.1512803],[41.3753702,2.1512797],[41.3753995,2.1513188],[41.3754071,2.1513089],[41.3754219,2.1513283],[41.3754026,2.1513537],[41.3754186,2.1513747],[41.3754008,2.1513982],[41.3753995,2.1513965],[41.375377,2.151426],[41.3753592,2.1514023],[41.3753727,2.1513847],[41.3753524,2.1513574],[41.3753507,2.1513008],[41.3753215,2.1513031],[41.3753264,2.1514815],[41.3753041,2.1514939],[41.3753253,2.1515765],[41.3753728,2.1515612],[41.3755151,2.1513678],[41.3753855,2.1511998]],"base":4,"top":21.57,"wall":"#d5cfc2","windows":"separate","roofColor":"#b9a592"},
+    {"outline":[[41.3753907,2.1513069],[41.3753739,2.1513289],[41.3753507,2.1513008],[41.3753524,2.1513574],[41.3753727,2.1513847],[41.3753995,2.1513494],[41.3754026,2.1513537],[41.3754219,2.1513283],[41.3754071,2.1513089],[41.3753995,2.1513188]],"base":4,"top":24.5,"wall":"#d5cfc2","windows":"separate","roofColor":"#b9a592"}
+  ]
+}

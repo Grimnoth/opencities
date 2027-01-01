@@ -1,0 +1,18 @@
+{
+  "id": "w659546362",
+  "name": "Hyatt Centric Las Olas Fort Lauderdale",
+  "by": "andyszy",
+  "facts": {
+    "height": { "value": 152.1, "source": "https://www.skyscrapercenter.com/building/100-e-las-olas/26187", "checked": "2026-12-28" }
+  },
+  "shapeSources": [
+    "https://api.openstreetmap.org/api/0.6/way/659546362/full.json",
+    "https://www.skyscrapercenter.com/building/100-e-las-olas/26187"
+  ],
+  "notes": "The tower was 62.5 m on the map and is raised to its 150.9 m architectural height; 152.1 m is to the tip. The footprints and the 24 m base are the blocks the map already drew. The plan of the upper floors is estimated from them.",
+  "sections": [
+    { "outline": [[26.1186285, -80.1422516], [26.1186419, -80.1414312], [26.1189339, -80.1414462], [26.1189968, -80.1415162], [26.1189923, -80.1421366], [26.1189743, -80.1421866], [26.1189069, -80.1422466]], "top": 24 },
+    { "outline": [[26.1187632, -80.1421766], [26.1187722, -80.1417764], [26.1189878, -80.1417814], [26.1189788, -80.1421816]], "top": 150.9 },
+    { "outline": [[26.1186374, -80.1422366], [26.1186419, -80.1419765], [26.1187677, -80.1419765], [26.1187632, -80.1422366]], "top": 150.9 }
+  ]
+}

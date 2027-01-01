@@ -1,0 +1,13 @@
+{
+  "id": "w540058405",
+  "name": "Great Sphinx of Giza",
+  "by": "armandParser",
+  "facts": {
+    "height": {
+      "value": 20,
+      "source": "https://en.wikipedia.org/wiki/Great_Sphinx_of_Giza",
+      "checked": "2026-12-27"
+    }
+  },
+  "notes": "20 m from the ground under its paws to the top of the head."
+}

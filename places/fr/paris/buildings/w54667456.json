@@ -1,0 +1,25 @@
+{
+  "id": "w54667456",
+  "name": "Opéra Garnier",
+  "by": "antoninguyot",
+  "facts": {
+    "height": {
+      "value": 66.6,
+      "source": "https://geoservices.ign.fr/lidarhd",
+      "checked": "2026-12-28"
+    }
+  },
+  "shapeSources": [
+    "https://geoservices.ign.fr/lidarhd",
+    "https://geoservices.ign.fr/bdortho",
+    "https://www.openstreetmap.org/way/54667456",
+    "https://commons.wikimedia.org/wiki/File:Fa%C3%A7ade_principale_Palais_Garnier_Paris_4.jpg",
+    "https://commons.wikimedia.org/wiki/File:Palais_Garnier,_Paris.jpg",
+    "https://commons.wikimedia.org/wiki/File:Fa%C3%A7ade_est_Palais_Garnier_Paris_6.jpg",
+    "https://commons.wikimedia.org/wiki/File:Fa%C3%A7ade_ouest_Palais_Garnier_Paris_1.jpg",
+    "https://commons.wikimedia.org/wiki/File:West_facade_of_Palais_Garnier,_Paris_2017.jpg",
+    "https://commons.wikimedia.org/wiki/File:Palais_Garnier_fa%C3%A7ade_nord_Paris_3.jpg",
+    "https://commons.wikimedia.org/wiki/File:Palais_Garnier_fa%C3%A7ade_nord_Paris_6.jpg"
+  ],
+  "notes": "The height is Apollo's lyre on IGN's laser scan, above the middle of the sloping street. The scan was made while covers and scaffolding stood on the south front and beside the stage house, and they are left out. The statues on the corners of the stage house are estimated from photos, and sculpture is simplified."
+}

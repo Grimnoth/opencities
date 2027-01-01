@@ -1,0 +1,11 @@
+{
+  "about": "Orange-red and dark red brick, terracotta and cream render, with buff stone, pale concrete and blue-gray glass in the middle, under Welsh slate and brown and gray tiles.",
+  "walls": ["#9c5742", "#a9664e", "#8b4c3d", "#b3775e", "#d6ccbb", "#a5a29b", "#bba488"],
+  "roofs": ["#87898b", "#9a9893", "#6d7175"],
+  "ground": "#9d9a90",
+  "road": "#5f6064",
+  "green": "#5c7c45",
+  "tiles": ["#595e63", "#6b5a52", "#7b5547", "#646769"],
+  "wild": "#697a50",
+  "glass": 0.6
+}

@@ -1,0 +1,13 @@
+{
+  "id": "w4532022",
+  "name": "Cologne Cathedral",
+  "by": "trxphxle",
+  "facts": {
+    "height": {
+      "value": 157.22,
+      "source": "https://www.koelner-dom.de/erleben/der-dom-in-zahlen",
+      "checked": "2026-12-27"
+    }
+  },
+  "notes": "157.22 m is the south tower. The north tower is 157.18 m and the crossing tower 109.12 m."
+}

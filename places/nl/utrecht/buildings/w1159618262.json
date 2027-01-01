@@ -1,0 +1,13 @@
+{
+  "id": "w1159618262",
+  "name": "Dom Church",
+  "by": "trxphxle",
+  "facts": {
+    "height": {
+      "value": 45,
+      "source": "https://service.pdok.nl/rws/ahn/wcs/v1_0?service=WCS&version=2.0.1&request=GetCoverage&coverageId=dsm_05m&format=image/tiff&subset=x(136821,136893)&subset=y(455838,455910)",
+      "checked": "2026-12-27"
+    }
+  },
+  "notes": "This is the top of the crosses on its gables in the laser scan AHN4, 45.4 m above the ground around the church. The ridges of the roofs are at 42.3 m. The link gives that square of the scan as a picture of heights above sea level. The ground here is 5.2 m."
+}

@@ -1,0 +1,15 @@
+{
+  "id": "r17387235",
+  "name": "Edifici a prop del carrer de Blesa",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json"
+  ],
+  "notes": "Mapped outline and overall height. Open floor data show a change from 6 levels to 7 levels. Lower roof heights and plaster colors are estimates. The street indicates the vicinity only. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3718455,2.1687889],[41.371823,2.1687949],[41.3718365,2.1689565],[41.3719084,2.1690044],[41.3719578,2.1688667],[41.3718545,2.1687949]],"top":21,"wall":"#d5cfc2","windows":"separate","roofColor":"#b08a74"},
+    {"outline":[[41.3718233,2.1687975],[41.3718365,2.1689563],[41.3718835,2.1689878],[41.3719357,2.1688514],[41.3718443,2.1687892],[41.3718312,2.1687927]],"base":21,"top":24.5,"wall":"#d5cfc2","windows":"separate","roofColor":"#b08a74"}
+  ]
+}

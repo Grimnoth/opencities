@@ -1,6 +1,7 @@
 // England's laser scan from the air, which the Environment Agency shares under the Open Government Licence: how high each square meter stands, with and without buildings.
 // Any town in England can use it. Give its file in `cities/` a `box`, and take the functions below, as `gb-liverpool.mjs` does.
 import { inflateSync } from "node:zlib";
+import { createLazPerf } from "laz-perf";
 import sharp from "sharp";
 import { METERS } from "./geo.mjs";
 import { getBytes, getJson } from "./net.mjs";
@@ -13,6 +14,8 @@ export const EMPTY = -32768, TILE = 5000, YEAR = 2022;
 /** Each file is a square of 5 km, named after its southwest corner on the National Grid. `last` is where the laser's last echo came from, which is the roof and not the leaves over it, `first` is the top of whatever stands there, and `ground` has buildings and trees taken off. */
 const LAYERS = { ground: "lidar_composite_dtm", last: "lidar_composite_last_return_dsm", first: "lidar_composite_first_return_dsm" };
 const COMPOSITE = { layers: LAYERS, year: YEAR };
+/** The composite with a newer flight on top in some squares, as in { SP0585: 2024 }. */
+export const withPoints = (points) => ({ ...COMPOSITE, points });
 /** One year's flight of the National LIDAR Programme, which can be years newer than what the composite holds there, so it has more of the new buildings. A square that wasn't flown that year comes from the composite. */
 export const flight = (year) => ({ year, layers: { ground: "national_lidar_programme_dtm", last: "national_lidar_programme_dsm", first: "national_lidar_programme_first_return_dsm" }, source: { ...EA, name: `Environment Agency, National LIDAR Programme 1 m (${year}), edited by OpenCities`, notice: EA.notice.replace("2022", year) } });
 /** The squares of a flight around a center that hold all three layers, so the ground and the roofs of a square always come from the same scan. */
@@ -92,18 +95,43 @@ async function readTile(layer, name, scan) {
   return out;
 }
 
-/** Heights in decimeters above the sea on a square grid around a center, a spot every `cell` meters, row by row from the northwest. Squares that lie wholly at sea don't exist, and stay empty. `scan` is the composite of all years, or one `flight`. */
+/** What a newer flight saw over one 5 km square: the highest point on each square meter, as `readTile` gives it, and empty where the flight didn't go. The agency shares such flights only as single points, in files of 1 km. A city names the ones it needs in `points`, for buildings finished since the composite. */
+async function readFlight(layer, name, year) {
+  const zip = await getBytes(`https://environment.data.gov.uk/tiles/collections/survey/lidar_point_cloud/${year}/NaN/${name}`, { timeout: 1_800_000, tries: 12, whole: (b) => { try { return filesIn(b).length > 0; } catch { return false; } } });
+  const L = await createLazPerf(), out = new Int16Array(TILE * TILE).fill(EMPTY);
+  for (const f of filesIn(zip)) {
+    if (!/\.laz$/i.test(f.name)) continue;
+    const file = f.read(), at = L._malloc(file.length), laz = new L.LASZip();
+    L.HEAPU8.set(file, at);
+    laz.open(at, file.length);
+    const [sx, sy, sz] = [131, 139, 147].map((o) => file.readDoubleLE(o)), [ox, oy, oz] = [155, 163, 171].map((o) => file.readDoubleLE(o)), count = laz.getCount(), point = L._malloc(laz.getPointLength());
+    if (laz.getPointFormat() < 6) throw new Error("The Environment Agency's points came back in another form.");
+    for (let i = 0; i < count; i++) {
+      laz.getPoint(point);
+      // Which echo this is, of how many, and then its kind, of which 7 and 18 are noise.
+      const b = L.HEAPU8, echo = b[point + 14] & 15, echoes = b[point + 14] >> 4, kind = b[point + 16];
+      if (kind === 7 || kind === 18 || (layer === "first" ? echo !== 1 : echo !== echoes)) continue;
+      const v = new Int32Array(b.buffer, point, 3), e = Math.floor(v[0] * sx + ox) % TILE, n = Math.floor(v[1] * sy + oy) % TILE, k = (TILE - 1 - n) * TILE + e, up = Math.round((v[2] * sz + oz) * 10);
+      if (up > out[k]) out[k] = up;
+    }
+    laz.delete(); L._free(point); L._free(at);
+  }
+  return out;
+}
+
+/** Heights in decimeters above the sea on a square grid around a center, a spot every `cell` meters, row by row from the northwest. Squares that lie wholly at sea don't exist, and stay empty. `scan` is the composite of all years, one `flight`, or the composite `withPoints`. */
 export async function heights(layer, center, half, cell, scan = COMPOSITE) {
   const n = Math.round((2 * half) / cell), out = new Int16Array(n * n).fill(EMPTY), grid = await gridder(), kx = METERS * Math.cos((center[0] * Math.PI) / 180);
   // The two grids are turned against each other by a degree or so, and hardly curved over 200 m, so only every 200 m is worked out in full.
   const STEP = Math.round(200 / cell), wide = Math.ceil(n / STEP) + 1, knots = Array.from({ length: wide * wide }, (_, k) => grid(center[0] + (half - (Math.floor(k / wide) * STEP + 0.5) * cell) / METERS, center[1] + (((k % wide) * STEP + 0.5) * cell - half) / kx));
   const wanted = new Map(), corners = new Map();
   for (let j = 0; j + 1 < wide; j++) for (let i = 0; i + 1 < wide; i++) { const k = j * wide + i; for (const q of [k, k + 1, k + wide, k + wide + 1]) { const name = squareOf(...knots[q]); if (!wanted.has(name)) { wanted.set(name, new Set()); corners.set(name, knots[q].map((v) => Math.floor(v / TILE) * TILE)); } wanted.get(name).add(k); } }
-  const queue = [...wanted], flown = scan === COMPOSITE ? null : await flownIn(scan, center, half);
+  const queue = [...wanted], flown = scan.layers === LAYERS ? null : await flownIn(scan, center, half);
   await Promise.all([0, 1, 2].map(async () => {
     for (let job; (job = queue.pop()); ) {
       const [name, blocks] = job, up = await readTile(layer, name, flown && !flown.has(name) ? COMPOSITE : scan);
       if (!up) continue;
+      if (scan.points?.[name] && layer !== "ground") (await readFlight(layer, name, scan.points[name])).forEach((v, k) => { if (v !== EMPTY) up[k] = v; });
       const [e0, f0] = corners.get(name);
       for (const k of blocks) {
         const [a, b, c, d] = [k, k + 1, k + wide, k + wide + 1].map((q) => knots[q]), top = Math.floor(k / wide) * STEP, left = (k % wide) * STEP;
@@ -119,7 +147,7 @@ export async function heights(layer, center, half, cell, scan = COMPOSITE) {
 
 /** The last grids at 1 m, because roofs and trees are read from the same ones. */
 const kept = new Map();
-const once = (layer, center, half, scan) => { const key = `${scan.layers[layer]} ${scan.year} ${center} ${half}`; if (!kept.has(key)) kept.set(key, heights(layer, center, half, 1, scan)); return kept.get(key); };
+const once = (layer, center, half, scan) => { const key = `${scan.layers[layer]} ${scan.year} ${JSON.stringify(scan.points)} ${center} ${half}`; if (!kept.has(key)) kept.set(key, heights(layer, center, half, 1, scan)); return kept.get(key); };
 
 const around = ([s, w, n, e]) => ({ center: [(s + n) / 2, (w + e) / 2], half: Math.ceil(((n - s) * METERS) / 2) });
 
@@ -175,17 +203,17 @@ export async function englandRoofs(buildings, box, { center, drawn = [], say = (
   return fitRoofs(buildings, { ...(areas ? await fromStreet(tall, center, half, scan) : tall), center, drawn, say, paint: () => "", whose: "laser scan", newer: true, stepped: true });
 }
 
-/** How high raised roads and railways stand, for `bridges` in a city's file. The answer takes a spot and the height that was expected there, both heights in meters above the sea. It is null where the scan shows no bridge, such as one that is newer. */
-export async function englandDecks(box, say = () => {}) {
+/** How high raised roads and railways stand, for `bridges` in a city's file. The answer takes a spot and the height that was expected there, both heights in meters above the sea. It is null where the scan shows no bridge, such as one that is newer. It can also see a gap between two bridges, or the road above, which `doubt` says. A city that checks the answers itself wraps them in its own function without it, as `gb-durham.mjs` does. Anything more than `tallest` meters above the ground is taken for a building, so a city with higher bridges says how high they are. With `every`, streets that cross only a railway in a cutting are measured too. */
+export async function englandDecks(box, say = () => {}, { scan = COMPOSITE, tallest, every = false } = {}) {
   say("Reading the heights of raised roads from the Environment Agency's laser scan...");
-  const { center, half } = around(box), [ground, last] = await Promise.all([once("ground", center, half), once("last", center, half)]), kx = METERS * Math.cos((center[0] * Math.PI) / 180), at = decksIn(ground, last, { half, low: 0 });
+  const { center, half } = around(box), [ground, last] = await Promise.all([once("ground", center, half, scan), once("last", center, half, scan)]), kx = METERS * Math.cos((center[0] * Math.PI) / 180), at = decksIn(ground, last, { half, low: 0, tallest });
   // Many points lie right on the edge between two spots of the grid, so tiny errors are rounded off.
   const even = (v) => Math.round(v * 1e5) / 1e5;
-  return (lat, lon, expected) => at(even((lon - center[1]) * kx), even((lat - center[0]) * METERS), expected);
+  return Object.assign((lat, lon, expected) => at(even((lon - center[1]) * kx), even((lat - center[0]) * METERS), expected), { doubt: true, every });
 }
 
 /** The same from two grids of a point every meter, in decimeters above the sea: the ground, and what the laser hit last. It takes meters east and north, and its heights are above `low`. */
-export function decksIn(ground, last, { half, low }) {
+export function decksIn(ground, last, { half, low, tallest = 30 }) {
   const n = last.n;
   return (east, north, expected) => {
     const c = Math.floor(east + half), r = Math.floor(half - north), seen = [], under = ground.up[r * n + c];
@@ -195,7 +223,7 @@ export function decksIn(ground, last, { half, low }) {
     if (seen.length < 12) return null;
     const up = seen.sort((a, b) => a - b)[Math.floor(seen.length * 0.6)], over = (up - under) / 10;
     // Nothing stands there, or a tall building does.
-    return (over < 2 && expected - (under / 10 - low) > 4) || over > 30 ? null : up / 10 - low;
+    return (over < 2 && expected - (under / 10 - low) > 4) || over > tallest ? null : up / 10 - low;
   };
 }
 

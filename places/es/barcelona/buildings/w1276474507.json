@@ -1,0 +1,14 @@
+{
+  "id": "w1276474507",
+  "name": "Carrer de Salvà, 87",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/enmarc4/opencities/blob/af4677ec76df968851f5f062d49ecba8b753406c/places/es/barcelona/SOURCES.md#carrer-de-salv%C3%A0-entrance-positions"
+  ],
+  "notes": "Mapped outline and entrance. Estimated plaster and terrace colors, plain openings and ordinary windows. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3712167,2.1651131],[41.3712571,2.1649395],[41.3712032,2.1649215],[41.3711673,2.1650952],[41.3711987,2.1651071],[41.3711942,2.1651251],[41.3711628,2.1651131],[41.3711493,2.1651909],[41.3711942,2.1652209],[41.3712077,2.165167]],"top":7.5,"wall":"#d5cfc2","windows":"separate","roofColor":"#b08a74"},
+    {"outline":[[41.3712393,2.1649319],[41.3712283,2.1649282],[41.3712279,2.1649305],[41.3712389,2.1649341]],"top":2.65,"wall":"#5d4b3b","windows":"none","roofColor":"#5d4b3b"}
+  ]
+}

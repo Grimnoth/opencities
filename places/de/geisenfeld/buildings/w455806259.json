@@ -1,0 +1,39 @@
+{
+ "id": "w455806259",
+ "name": "Building on Regensburger Straße",
+ "by": "Soachkatzl",
+ "shapeSources": [
+  "https://download1.bayernwolke.de/a/lod2/citygml/692_5394.gml",
+  "https://www.mapillary.com/app/?pKey=550897939530531"
+ ],
+ "notes": "Walls, eaves and roofs follow the state's 3D model (LoD2). Colors, and the windows and doors of the walls seen from the street, are measured on openly licensed street photos, straightened with the surveyed walls, so they can be off by a few decimeters. Lettering and signs are left out. The other walls and whatever cars and hedges hide are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     48.6865522,
+     11.61511
+    ],
+    [
+     48.6865286,
+     11.6151065
+    ],
+    [
+     48.6865302,
+     11.6149675
+    ],
+    [
+     48.6865641,
+     11.6149684
+    ]
+   ],
+   "top": 5.48,
+   "roofColor": "#7a7672",
+   "roof": "slope",
+   "roofHeight": 0.94,
+   "slopeToward": 7,
+   "wall": "#e2e2df",
+   "windows": "separate"
+  }
+ ]
+}

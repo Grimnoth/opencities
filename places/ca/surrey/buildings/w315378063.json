@@ -1,0 +1,185 @@
+{
+ "id": "w315378063",
+ "name": "Surrey City Hall",
+ "by": "gdilla",
+ "shapeSources": [
+  "https://lidar.gov.bc.ca/",
+  "https://www.openstreetmap.org/way/315378063",
+  "https://kasian.com/project/surrey-city-hall-civic-centre"
+ ],
+ "notes": "Heights and roof shapes are read from the province's laser scan of 2024 and 2025. The glass, the colors and how thin the roof over the entrance is are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     49.1914847,
+     -122.8500865
+    ],
+    [
+     49.191482,
+     -122.8484797
+    ],
+    [
+     49.1910841,
+     -122.8484797
+    ],
+    [
+     49.1910841,
+     -122.8488247
+    ],
+    [
+     49.1912251,
+     -122.8498748
+    ]
+   ],
+   "top": 29.4,
+   "wall": "#aebcc2",
+   "windows": "glass",
+   "roofColor": "#dcdcd6"
+  },
+  {
+   "outline": [
+    [
+     49.1915027,
+     -122.8500287
+    ],
+    [
+     49.1915018,
+     -122.8490652
+    ],
+    [
+     49.1914829,
+     -122.8490652
+    ],
+    [
+     49.1914838,
+     -122.8500164
+    ]
+   ],
+   "top": 23,
+   "windows": "bands",
+   "wall": "#c9ccc9",
+   "roofColor": "#dcdcd6"
+  },
+  {
+   "outline": [
+    [
+     49.1915009,
+     -122.8488316
+    ],
+    [
+     49.1914991,
+     -122.8485374
+    ],
+    [
+     49.191482,
+     -122.8485374
+    ],
+    [
+     49.191482,
+     -122.8488316
+    ]
+   ],
+   "top": 23,
+   "windows": "bands",
+   "wall": "#c9ccc9",
+   "roofColor": "#dcdcd6"
+  },
+  {
+   "outline": [
+    [
+     49.1914254,
+     -122.8498624
+    ],
+    [
+     49.1914254,
+     -122.8490446
+    ],
+    [
+     49.1912907,
+     -122.8490446
+    ],
+    [
+     49.1912907,
+     -122.8497593
+    ]
+   ],
+   "base": 29.4,
+   "top": 33,
+   "windows": "none",
+   "wall": "#c4c8c8",
+   "roofColor": "#dcdcd6"
+  },
+  {
+   "outline": [
+    [
+     49.1914254,
+     -122.8490446
+    ],
+    [
+     49.1914254,
+     -122.8488247
+    ],
+    [
+     49.1912458,
+     -122.8488247
+    ],
+    [
+     49.1912458,
+     -122.8490446
+    ]
+   ],
+   "base": 29.4,
+   "top": 31.8,
+   "windows": "none",
+   "wall": "#c4c8c8",
+   "roofColor": "#dcdcd6"
+  },
+  {
+   "outline": [
+    [
+     49.1914254,
+     -122.8488247
+    ],
+    [
+     49.1914254,
+     -122.8485223
+    ],
+    [
+     49.1912458,
+     -122.8485223
+    ],
+    [
+     49.1912458,
+     -122.8488247
+    ]
+   ],
+   "base": 29.4,
+   "top": 33,
+   "windows": "none",
+   "wall": "#c4c8c8",
+   "roofColor": "#dcdcd6"
+  },
+  {
+   "outline": [
+    [
+     49.1912134,
+     -122.8498652
+    ],
+    [
+     49.1911146,
+     -122.8490955
+    ],
+    [
+     49.1909781,
+     -122.8492247
+    ]
+   ],
+   "base": 5.4,
+   "top": 6.5,
+   "windows": "none",
+   "wall": "#d8d6cc",
+   "roofColor": "#dcdcd6"
+  }
+ ]
+}

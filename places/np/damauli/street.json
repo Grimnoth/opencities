@@ -1,0 +1,420 @@
+{
+  "source": "OpenStreetMap contributors",
+  "license": "ODbL",
+  "read": "2026-12-31",
+  "timeZone": "Asia/Kathmandu",
+  "raised": {},
+  "buried": [],
+  "shops": [
+    {
+      "id": "n10054849217",
+      "name": "Refresh Restaurant & Lodge",
+      "kind": "restaurant",
+      "at": [
+        27.98631,
+        84.30963
+      ]
+    },
+    {
+      "id": "n10054849317",
+      "name": "Babina Hotel & Restaurant",
+      "kind": "restaurant",
+      "at": [
+        27.98641,
+        84.30975
+      ]
+    },
+    {
+      "id": "n10607730007",
+      "name": "Honda",
+      "kind": "motorcycle",
+      "at": [
+        27.97805,
+        84.27049
+      ]
+    },
+    {
+      "id": "n1346561961",
+      "name": "Culture Village",
+      "kind": "restaurant",
+      "at": [
+        27.98786,
+        84.31221
+      ],
+      "cuisine": "regional"
+    },
+    {
+      "id": "n4423736592",
+      "name": "Orange Home Restaurant and Bar",
+      "kind": "restaurant",
+      "at": [
+        27.97646,
+        84.26962
+      ]
+    },
+    {
+      "id": "n4575675193",
+      "name": "Pranav Khaja Ghar",
+      "kind": "fast_food",
+      "at": [
+        27.97543,
+        84.26524
+      ]
+    },
+    {
+      "id": "n4575675194",
+      "name": "Machhapuchhre Bank, Damauli",
+      "kind": "bank",
+      "at": [
+        27.97515,
+        84.26597
+      ]
+    },
+    {
+      "id": "n4575698291",
+      "name": "Singh Khaja Ghar",
+      "kind": "restaurant",
+      "at": [
+        27.97506,
+        84.26614
+      ]
+    },
+    {
+      "id": "n4575699691",
+      "name": "Nepal SBI Bank, Damauli",
+      "kind": "bank",
+      "at": [
+        27.97512,
+        84.26674
+      ]
+    },
+    {
+      "id": "n4575699692",
+      "name": "Hello Cafe",
+      "kind": "cafe",
+      "at": [
+        27.9744,
+        84.26621
+      ]
+    },
+    {
+      "id": "n4575703592",
+      "name": "NIC Asia Bank, Damauli",
+      "kind": "bank",
+      "at": [
+        27.97531,
+        84.26623
+      ]
+    },
+    {
+      "id": "n4575706089",
+      "name": "Sanima Bank",
+      "kind": "bank",
+      "at": [
+        27.97514,
+        84.26546
+      ]
+    },
+    {
+      "id": "n4607343191",
+      "name": "Gateaux House, Pastry & Bakery, Damauli",
+      "kind": "bakery",
+      "at": [
+        27.97398,
+        84.2701
+      ]
+    },
+    {
+      "id": "n4674920990",
+      "name": "United Shopping Center",
+      "kind": "convenience",
+      "at": [
+        27.9758,
+        84.26895
+      ]
+    },
+    {
+      "id": "n4690227191",
+      "name": "Sajha Mart",
+      "kind": "supermarket",
+      "at": [
+        27.97407,
+        84.26688
+      ]
+    },
+    {
+      "id": "n4800828934",
+      "name": "Ratnahari Pharmacy",
+      "kind": "pharmacy",
+      "at": [
+        27.97678,
+        84.26893
+      ]
+    },
+    {
+      "id": "n4803098234",
+      "name": "Bhandari Medical Hall",
+      "kind": "pharmacy",
+      "at": [
+        27.97638,
+        84.26808
+      ]
+    },
+    {
+      "id": "n4803098235",
+      "name": "Sitali Bhada Pasal",
+      "kind": "kitchen",
+      "at": [
+        27.97637,
+        84.26905
+      ]
+    },
+    {
+      "id": "n4803098236",
+      "name": "Madi-Seti Saving & Credit Co-operative Ltd",
+      "kind": "bank",
+      "at": [
+        27.97633,
+        84.26896
+      ]
+    },
+    {
+      "id": "n4803098237",
+      "name": "Bhorletar Bhada Pasal",
+      "kind": "kitchen",
+      "at": [
+        27.97636,
+        84.269
+      ]
+    },
+    {
+      "id": "n4803098241",
+      "name": "Fancy Store",
+      "kind": "clothes",
+      "at": [
+        27.97618,
+        84.26805
+      ]
+    },
+    {
+      "id": "n4803280573",
+      "name": "Suryamukhi Co-operative Ltd.",
+      "kind": "bank",
+      "at": [
+        27.97744,
+        84.26959
+      ]
+    },
+    {
+      "id": "n4803280574",
+      "name": "Amrit Restaurant",
+      "kind": "restaurant",
+      "at": [
+        27.97696,
+        84.26915
+      ]
+    },
+    {
+      "id": "n4803280575",
+      "name": "Sani Gift",
+      "kind": "gift",
+      "at": [
+        27.97678,
+        84.26897
+      ]
+    },
+    {
+      "id": "n4803280581",
+      "name": "Belbas Milk Product",
+      "kind": "dairy",
+      "at": [
+        27.97378,
+        84.26768
+      ]
+    },
+    {
+      "id": "n4803280582",
+      "name": "Rana Medical Hall",
+      "kind": "pharmacy",
+      "at": [
+        27.97384,
+        84.26697
+      ]
+    },
+    {
+      "id": "n4803280583",
+      "name": "Mukti Nath Bikash Bank",
+      "kind": "bank",
+      "at": [
+        27.97387,
+        84.26682
+      ]
+    },
+    {
+      "id": "n4941390121",
+      "name": "Himalayan Beanz Coffee",
+      "kind": "cafe",
+      "at": [
+        27.97847,
+        84.22816
+      ]
+    },
+    {
+      "id": "n5057604221",
+      "name": "RK Newari Khaja Ghar",
+      "kind": "fast_food",
+      "at": [
+        27.9782,
+        84.22824
+      ],
+      "address": "Prithvi Highway"
+    },
+    {
+      "id": "n5137089407",
+      "name": "Ghansikua Restaurant and Bar",
+      "kind": "restaurant",
+      "at": [
+        27.9877,
+        84.31219
+      ]
+    },
+    {
+      "id": "n5365806313",
+      "name": "Nepal Bank",
+      "kind": "bank",
+      "at": [
+        27.9749,
+        84.26767
+      ],
+      "hours": "Su-Fr 10:00-17:00"
+    },
+    {
+      "id": "n568544979",
+      "name": "Green Park Highway Restaurant",
+      "kind": "restaurant",
+      "at": [
+        27.9884,
+        84.28645
+      ],
+      "cuisine": "regional"
+    },
+    {
+      "id": "n9069427105",
+      "name": "Cafteria",
+      "kind": "cafe",
+      "at": [
+        27.96988,
+        84.27594
+      ]
+    },
+    {
+      "id": "n9069427112",
+      "name": "Computer Lab",
+      "kind": "computer",
+      "at": [
+        27.9696,
+        84.27688
+      ]
+    },
+    {
+      "id": "n9069427113",
+      "name": "School Forest",
+      "kind": "computer",
+      "at": [
+        27.97008,
+        84.2754
+      ]
+    },
+    {
+      "id": "n9518551922",
+      "name": "Nepal Bangladesh Bank",
+      "kind": "bank",
+      "at": [
+        27.97689,
+        84.26642
+      ]
+    },
+    {
+      "id": "n9518553221",
+      "name": "QFX Tanuhn",
+      "kind": "cinema",
+      "at": [
+        27.97613,
+        84.26681
+      ]
+    },
+    {
+      "id": "n9518553222",
+      "name": "Royal Enfield",
+      "kind": "motorcycle",
+      "at": [
+        27.97916,
+        84.27156
+      ]
+    },
+    {
+      "id": "n9518555117",
+      "name": "Bedant Medical",
+      "kind": "pharmacy",
+      "at": [
+        27.9765,
+        84.26752
+      ]
+    },
+    {
+      "id": "n9518555317",
+      "name": "Agriculture Development Bank",
+      "kind": "bank",
+      "at": [
+        27.97638,
+        84.26849
+      ]
+    },
+    {
+      "id": "n9518555717",
+      "name": "Subin Automobile Suzuki Car Showroom",
+      "kind": "car",
+      "at": [
+        27.9791,
+        84.27149
+      ]
+    },
+    {
+      "id": "n9793177376",
+      "name": "See You Cafe and Khaja Ghar",
+      "kind": "cafe",
+      "at": [
+        27.98629,
+        84.29721
+      ]
+    },
+    {
+      "id": "n9793177378",
+      "name": "Kukurdhunge Khaja Ghar",
+      "kind": "restaurant",
+      "at": [
+        27.93932,
+        84.31356
+      ]
+    },
+    {
+      "id": "n9793177379",
+      "name": "New Rishing Restaurant and Lodge",
+      "kind": "restaurant",
+      "at": [
+        27.98635,
+        84.29741
+      ]
+    },
+    {
+      "id": "w341166378",
+      "name": "The Original Highway Restaurant at Gunadi",
+      "kind": "restaurant",
+      "at": [
+        27.97854,
+        84.22819
+      ],
+      "cuisine": "regional"
+    }
+  ]
+}

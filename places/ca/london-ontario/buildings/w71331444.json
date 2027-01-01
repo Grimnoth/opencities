@@ -1,0 +1,64 @@
+{
+ "id": "w71331444",
+ "name": "380 King Street",
+ "by": "gdilla",
+ "facts": {
+  "height": {
+   "value": 57.5,
+   "source": "https://open.canada.ca/data/en/dataset/0fe65119-e96e-4a57-8bfe-9d9245fba06b",
+   "checked": "2026-12-28"
+  }
+ },
+ "shapeSources": [
+  "https://open.canada.ca/data/en/dataset/0fe65119-e96e-4a57-8bfe-9d9245fba06b",
+  "https://www.openstreetmap.org/way/71331444"
+ ],
+ "notes": "The tower, its lower parts and the rooms on its roof are read from Canada's laser scan of May 2017. Thin masts are left out. Colors and windows are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     42.985161,
+     -81.24026
+    ],
+    [
+     42.985228,
+     -81.240027
+    ],
+    [
+     42.985583,
+     -81.240205
+    ],
+    [
+     42.98552,
+     -81.240438
+    ]
+   ],
+   "top": 52.5,
+   "windows": "auto"
+  },
+  {
+   "outline": [
+    [
+     42.985407,
+     -81.240324
+    ],
+    [
+     42.985322,
+     -81.240282
+    ],
+    [
+     42.985353,
+     -81.240165
+    ],
+    [
+     42.985438,
+     -81.240207
+    ]
+   ],
+   "base": 52.5,
+   "top": 57.5,
+   "windows": "none"
+  }
+ ]
+}

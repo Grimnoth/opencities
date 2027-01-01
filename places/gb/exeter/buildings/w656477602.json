@@ -1,0 +1,36 @@
+{
+ "id": "w656477602",
+ "name": "Sandy Park, south stand",
+ "by": "jasoncartwright",
+ "shapeSources": [
+  "https://environment.data.gov.uk/survey",
+  "https://www.openstreetmap.org/way/656477602"
+ ],
+ "notes": "The south stand, kept to one plain block because its design is recent and may be protected. The outline is from OpenStreetMap. Its height is from the Environment Agency's 1 m laser scan. Colors are estimated. Made by site/scripts/art/exeter-sandy-park.mjs.",
+ "sections": [
+  {
+   "outline": [
+    [
+     50.7088096,
+     -3.4683558
+    ],
+    [
+     50.7086863,
+     -3.4684129
+    ],
+    [
+     50.7084713,
+     -3.4672541
+    ],
+    [
+     50.7085946,
+     -3.4671971
+    ]
+   ],
+   "top": 7,
+   "windows": "none",
+   "wall": "#a9adac",
+   "roofColor": "#c4c8c8"
+  }
+ ]
+}

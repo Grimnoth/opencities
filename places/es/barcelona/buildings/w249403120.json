@@ -1,0 +1,18 @@
+{
+  "id": "w249403120",
+  "name": "141, 143 Carrer de Floridablanca",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/about.json"
+  ],
+  "notes": "Mapped outline and overall height. Open floor data show a change from one level to 9 levels. Lower roof heights and plaster colors are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3820503,2.1625389],[41.3820323,2.1625149],[41.3820548,2.162479],[41.3821177,2.1625568],[41.3821491,2.1625149],[41.3820997,2.162455],[41.3819874,2.162455],[41.381965,2.1624311],[41.381956,2.1624131],[41.3817539,2.1626765],[41.3817673,2.1626885],[41.3818527,2.1628083]],"top":3.8,"wall":"#dccbaa","windows":"separate","roofColor":"#a9a59c"},
+    {"outline":[[41.3817755,2.1626484],[41.3818715,2.1627763],[41.3820283,2.1625619],[41.3819362,2.1624389]],"base":3.8,"top":25,"wall":"#dccbaa","windows":"separate","roofColor":"#a9a59c"},
+    {"outline":[[41.3818715,2.1627765],[41.3817755,2.1626484],[41.3817561,2.1626736],[41.3818528,2.1628021]],"base":3.8,"top":22.35,"wall":"#dccbaa","windows":"separate","roofColor":"#a9a59c"},
+    {"outline":[[41.3819534,2.1624619],[41.3820094,2.1625363],[41.3820201,2.162522],[41.3819642,2.1624474]],"base":3.8,"top":22.35,"wall":"#dccbaa","windows":"separate","roofColor":"#a9a59c"},
+    {"outline":[[41.3821184,2.1625196],[41.3821348,2.1624975],[41.3821008,2.1624564],[41.3820853,2.162477]],"base":3.8,"top":6.45,"wall":"#dccbaa","windows":"separate","roofColor":"#a9a59c"}
+  ]
+}

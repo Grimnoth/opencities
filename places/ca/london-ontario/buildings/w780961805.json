@@ -1,0 +1,64 @@
+{
+ "id": "w780961805",
+ "name": "Tower on Hickorystick Key",
+ "by": "gdilla",
+ "facts": {
+  "height": {
+   "value": 57.5,
+   "source": "https://open.canada.ca/data/en/dataset/0fe65119-e96e-4a57-8bfe-9d9245fba06b",
+   "checked": "2026-12-28"
+  }
+ },
+ "shapeSources": [
+  "https://open.canada.ca/data/en/dataset/0fe65119-e96e-4a57-8bfe-9d9245fba06b",
+  "https://www.openstreetmap.org/way/780961805"
+ ],
+ "notes": "The tower, its lower parts and the rooms on its roof are read from Canada's laser scan of May 2017. Thin masts are left out. Colors and windows are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     43.01967,
+     -81.307744
+    ],
+    [
+     43.019773,
+     -81.307382
+    ],
+    [
+     43.019993,
+     -81.307499
+    ],
+    [
+     43.019885,
+     -81.307867
+    ]
+   ],
+   "top": 54.5,
+   "windows": "auto"
+  },
+  {
+   "outline": [
+    [
+     43.019943,
+     -81.307484
+    ],
+    [
+     43.019886,
+     -81.307678
+    ],
+    [
+     43.019757,
+     -81.307607
+    ],
+    [
+     43.019814,
+     -81.307414
+    ]
+   ],
+   "base": 54.5,
+   "top": 57.5,
+   "windows": "none"
+  }
+ ]
+}

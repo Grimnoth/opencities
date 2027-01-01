@@ -1,0 +1,25 @@
+{
+  "id": "w126969442",
+  "name": "Tour Viollet",
+  "by": "Alexandrevbr",
+  "facts": {
+    "height": {
+      "value": 47.8,
+      "source": "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+      "checked": "2026-12-28"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/126969442",
+    "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+    "https://www.data.gouv.fr/datasets/mnt-lidar-hd"
+  ],
+  "notes": "IGN LiDAR HD, 0.5 m, EPSG:2154 square 196 m from 429505, 6714351. Peak 94.305 m minus median ground 46.525 m. The raised plant enclosure is on the north end of the almost level roof. The setback at the entrance, coping and small projecting roof fittings are estimates. Colours and small details estimated.",
+  "sections": [
+    {"outline":[[47.4744474,-0.5922049],[47.4744466,-0.5924167],[47.4742307,-0.5924006],[47.474231,-0.5921945]],"top":3.1,"wall":"#85898c","windows":"bands","roofColor":"#85898c"},
+    {"outline":[[47.4744474,-0.5922049],[47.4744466,-0.5924167],[47.4742307,-0.5924006],[47.474231,-0.5921945]],"base":3.1,"top":43.88,"wall":"#c4bfb4","windows":"separate","roofColor":"#c4bfb4"},
+    {"outline":[[47.47444858,-0.59220323],[47.47422983,-0.59219272],[47.47422953,-0.59240224],[47.47444776,-0.59241851]],"base":43.88,"top":44.4,"wall":"#e4e0d4","windows":"none","roofColor":"#85898c"},
+    {"outline":[[47.47444704,-0.59230141],[47.47439391,-0.59229784],[47.47439189,-0.59236349],[47.47444679,-0.59236718]],"base":44.4,"top":47.26,"wall":"#c4bfb4","windows":"none","roofColor":"#85898c"},
+    {"outline":[[47.47442329,-0.59233862],[47.47444487,-0.59234007],[47.47444448,-0.5923528],[47.4744229,-0.59235135]],"base":47.26,"top":47.8,"wall":"#85898c","windows":"none","roofColor":"#85898c"}
+  ]
+}

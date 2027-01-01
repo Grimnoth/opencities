@@ -69,8 +69,10 @@
     "guessed": 42806,
     "sections": 232,
     "bridges": 4,
-    "trees": 51138,
-    "mappedTrees": 193
+    "trees": 51093,
+    "mappedTrees": 193,
+    "joined": 14622,
+    "blocks": 11375
   },
   "relief": 287,
   "built": "2026-12-26",
@@ -130,6 +132,12 @@
       "license": "ODbL-1.0",
       "url": "https://www.openstreetmap.org/way/488226202",
       "used": "Shape of Promthep Cape Lighthouse"
+    },
+    {
+      "name": "Overture Maps Foundation, from OpenStreetMap",
+      "license": "ODbL-1.0",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Which main roads are one-way"
     }
   ]
 }

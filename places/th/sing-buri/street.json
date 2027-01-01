@@ -1,0 +1,22 @@
+{"source":"OpenStreetMap contributors","license":"ODbL","read":"2026-12-28","timeZone":"Asia/Bangkok","raised":{},"buried":[],"shops":[
+{"id":"n10015467569","name":"Rich Beauty","kind":"beauty","at":[14.90285,100.3864]},
+{"id":"n13287206479","name":"ข้าวต้มวินัย","kind":"restaurant","at":[14.89419,100.39424],"cuisine":"thai","address":"ทางเลี่ยงเมืองสิงห์บุรี","hours":"Mo-Su 15:00-23:00","checked":"2025-11-07"},
+{"id":"n14311848838","name":"Baanya Singburi","kind":"restaurant","at":[14.90071,100.41407],"address":"186/1 Highway 32","website":"https://www.instsgram.com/baanya.singburi","hours":"Mo-Sa 07:30-17:00"},
+{"id":"n1839436827","name":"Honda Singburi","kind":"motorcycle","at":[14.89549,100.39851]},
+{"id":"n3141067613","name":"7-Eleven","kind":"convenience","at":[14.89353,100.39617],"hours":"24/7"},
+{"id":"n4401923689","name":"เล็กเลือดหมู","kind":"restaurant","at":[14.89637,100.42107]},
+{"id":"n4805652323","name":"7-Eleven","kind":"convenience","at":[14.89162,100.39931]},
+{"id":"n6011806865","name":"นายมดแดงขายข้าวสาร","kind":"rice","at":[14.89819,100.3955]},
+{"id":"n6015728743","name":"Global House","kind":"doityourself","at":[14.87345,100.39808],"website":"https://globalhouse.co.th/"},
+{"id":"n7509087568","name":"7-Eleven","kind":"convenience","at":[14.8977,100.39588]},
+{"id":"n9876061567","name":"ร้านรุ่งโรจน์","kind":"restaurant","at":[14.89546,100.39384],"cuisine":"seafood;thai","hours":"Tu-Su"},
+{"id":"w1034949881","name":"7-Eleven","kind":"convenience","at":[14.89375,100.39296]},
+{"id":"w1068705756","name":"สิงห์บุรีอีซูซุเซลส์","kind":"car","at":[14.89222,100.3923],"hours":"Mo-Sa 08:00-17:00"},
+{"id":"w1068706727","name":"คลังวิทยาศึกษา","kind":"stationery","at":[14.89269,100.3937]},
+{"id":"w1072257908","name":"ไชยแสง ซูเปอร์สโตร์","kind":"supermarket","at":[14.88766,100.38929]},
+{"id":"w1111060169","name":"Chai Saeng Department Store","kind":"department_store","at":[14.89649,100.39882],"hours":"Mo-Su"},
+{"id":"w1148134761","name":"ร้านก๋วยเตี๋ยวป้าสั้น วัดพรหมสาคร","kind":"restaurant","at":[14.88377,100.40589]},
+{"id":"w1311923802","name":"Thaihua Auto Parts","kind":"yes","at":[14.89726,100.40635],"hours":"Mo-Fr 08:00-17:00"},
+{"id":"w415019517","name":"Advicesb","kind":"supermarket","at":[14.89303,100.40856]},
+{"id":"w756423089","name":"Atis Fish Noodle Restaurant","kind":"restaurant","at":[14.89528,100.40067],"cuisine":"noodle"}
+]}

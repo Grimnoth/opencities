@@ -1,0 +1,11 @@
+{
+  "about": "Honey sandstone of Grainger Town, some of it still dark with coal smoke, red and brown brick terraces and pale concrete, under Welsh slate and red-brown tiles.",
+  "walls": ["#9a5a47", "#a86a53", "#c2a87c", "#8a5345", "#b08f66", "#d3c8b2", "#a9a196"],
+  "roofs": ["#85888a", "#96948e", "#6a6f73"],
+  "ground": "#9f9b91",
+  "road": "#5f6064",
+  "green": "#5d7d46",
+  "tiles": ["#53585f", "#5f646a", "#6e5a52", "#7d5546"],
+  "wild": "#6d7c4e",
+  "glass": 0.5
+}

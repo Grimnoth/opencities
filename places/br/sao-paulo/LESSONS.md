@@ -9,6 +9,7 @@ npm run new -- "São Paulo, Brazil" --at="-23.5615,-46.66" --reach 6800 --most 2
 node site/scripts/art/sao-paulo-rails.mjs sp.osm.pbf --grade
 node site/scripts/art/sao-paulo/ponte-estaiada.mjs
 node site/scripts/art/sao-paulo/viadutos.mjs
+node site/scripts/art/sao-paulo-marte.mjs sp.osm.pbf --grade
 npm run ready -- br/sao-paulo
 ```
 
@@ -33,3 +34,9 @@ Keep the tracks separate around the island platforms. Check the stops against th
 Rebuild the bridges in the order shown above, once on a fresh scene. The two curved decks at the [Ponte Estaiada](../../../site/scripts/art/sao-paulo/ponte-estaiada.json) share a single X. A straight road between two towers would lose the crossing. Use the two existing road widths (10.1 m on the map, including edges) when placing the 144 cable ends. The real decks are 16 m wide. The tower is 138 m tall. Cable positions, deck grades and colors are estimates.
 
 At Viaduto do Chá, check the two piers and the opening above the valley. Use only simple beams and the mapped road. At [Santa Ifigênia](../../../site/scripts/art/sao-paulo/santa-ifigenia.mjs), check both ends of the pedestrian deck and the three arches. The iron bridge dates from 1913. [Giulio Micheli](https://arquitalianasaopaulo.iau.usp.br/profissionais/giulio-micheli/) died in 1919. After changing the extract, check the endpoints against the [approaches](../../../site/scripts/art/sao-paulo/viadutos.mjs) before rebuilding.
+
+## Keep the runway on the ground
+
+At Campo de Marte, run the [paving script](../../../site/scripts/art/sao-paulo-marte.mjs) with `--grade` once on a fresh scene. It sets the slope of the field and clears estimated trees from the pavement. For changes to paint alone, leave off `--grade`.
+
+The mapped centerline stops short of the ends of the asphalt. Find the axis from the short sides of the runway outline and check the displaced thresholds against the published distances. Cut each stripe where it crosses the grid and the diagonals of the ground mesh. Otherwise a long stripe can disappear into the slope.

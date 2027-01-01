@@ -1,0 +1,174 @@
+{
+  "id": "jp/kobe",
+  "name": "Kobe",
+  "region": "Hyogo Prefecture",
+  "country": "Japan",
+  "names": {
+    "zh": {
+      "name": "神户市",
+      "region": "兵库县"
+    },
+    "es": {
+      "name": "Kōbe",
+      "region": "Prefectura de Hyōgo"
+    },
+    "fr": {
+      "name": "Kobe",
+      "region": "Préfecture de Hyōgo"
+    },
+    "ja": {
+      "name": "神戸市",
+      "region": "兵庫県"
+    },
+    "de": {
+      "name": "Kōbe",
+      "region": "Präfektur Hyōgo"
+    },
+    "pt": {
+      "name": "Kobe",
+      "region": "Prefeitura de Hyogo"
+    },
+    "it": {
+      "name": "Kobe",
+      "region": "Prefettura di Hyōgo"
+    },
+    "ko": {
+      "name": "고베시",
+      "region": "효고현"
+    },
+    "hi": {
+      "name": "कोबे"
+    },
+    "pl": {
+      "name": "Kobe",
+      "region": "Prefektura Hyōgo"
+    },
+    "ru": {
+      "name": "Кобе",
+      "region": "Хёго"
+    },
+    "he": {
+      "name": "קובה"
+    },
+    "fi": {
+      "name": "Kōbe"
+    },
+    "ar": {
+      "name": "كوبه"
+    },
+    "id": {
+      "name": "Kobe",
+      "region": "Prefektur Hyogo"
+    },
+    "tr": {
+      "name": "Kobe"
+    },
+    "vi": {
+      "name": "Kōbe"
+    },
+    "th": {
+      "name": "โคเบะ",
+      "region": "จังหวัดเฮียวโงะ"
+    }
+  },
+  "kind": "city",
+  "center": [
+    34.6901,
+    135.1955
+  ],
+  "reach": 5500,
+  "population": 1537272,
+  "populationSource": "https://www.openstreetmap.org/relation/900329",
+  "qualifies": "Kobe has about 1,537,272 people.",
+  "osm": "relation/900329",
+  "wikidata": "Q48320",
+  "style": "kobe",
+  "maintainers": [
+    "gdilla"
+  ],
+  "photos": [
+    1100,
+    2530,
+    5775
+  ],
+  "most": 44200,
+  "counts": {
+    "mapped": 65036,
+    "drawn": 44200,
+    "recorded": 42786,
+    "floors": 207,
+    "guessed": 1207,
+    "sections": 27778,
+    "bridges": 565,
+    "trees": 52556,
+    "mappedTrees": 53032,
+    "joined": 44303,
+    "blocks": 23276
+  },
+  "relief": 525,
+  "built": "2026-12-28",
+  "added": "2026-12-28",
+  "private": ["w302852201"],
+  "view": {
+    "at": [
+      34.6829,
+      135.1867
+    ],
+    "facing": 12,
+    "distance": 620,
+    "rise": 0.17
+  },
+  "walk": {
+    "at": [
+      34.6818,
+      135.1884
+    ],
+    "facing": 300,
+    "rise": -0.15
+  },
+  "landmarks": [
+    {"id":"w99457921","name":"Kobe Port Tower","names":{"zh":"神户港塔","es":"Torre del puerto de Kōbe","fr":"Tour du port de Kobe","ja":"神戸ポートタワー","de":"Kōbe Port Tower","it":"Kobe Port Tower","ko":"고베 포트 타워","ru":"Башня порта Кобе","he":"מגדל נמל קובה","ar":"برج ميناء كوبه","tr":"Kobe Liman Kulesi","vi":"Tháp cảng Kobe"}},
+    {"id":"w302852228","name":"Weathercock House","names":{"zh":"風見雞館","ja":"神戸市風見鶏の館","ko":"풍향계의 집"}},
+    {"id":"w319062062","name":"Ikuta Shrine","wikidata":"Q710086","names":{"zh":"生田神社","es":"Santuario Ikuta","fr":"Ikuta-jinja","ja":"生田神社","de":"Ikuta-Schrein","it":"Santuario di Ikuta","ko":"이쿠타 신사","id":"Kuil Ikuta","th":"ศาลเจ้าอิกุตะ"}},
+    {"id":"w713003572","name":"Nunobiki Herb Gardens","wikidata":"Q7069905","names":{"zh":"布引香草園","es":"Jardín de Hierbas Nunobiki","fr":"Jardin d'herbes de Nunobiki","ja":"布引ハーブ園","de":"Nunobiki Herb Garden","ko":"누노비키 허브원","ru":"Сад трав Нунобики"}},
+    {"id":"w182492589","name":"Hyogo Prefectural Museum of Art","names":{"zh":"兵庫縣立美術館","fr":"Musée préfectoral d'art de Hyōgo","ja":"兵庫県立美術館","de":"Hyōgo Prefectural Museum of Art","it":"Museo prefetturale d'arte di Hyōgo","ko":"효고 현립 미술관","id":"Museum Seni Prefektur Hyōgo","tr":"Hyōgo Valiliği Sanat Müzesi"}}
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "The mountains beyond the map"
+    },
+    {
+      "name": "Hyogo Prefecture, 1 m DSM and DEM (2010 to 2018), edited by OpenCities",
+      "license": "CC BY 4.0",
+      "url": "https://www.geospatial.jp/ckan/dataset/2010-2018-hyogo-geo-dsm",
+      "used": "Bare ground, and heights and shapes of roofs"
+    },
+    {
+      "name": "Overture Maps Foundation, from Microsoft Global ML Building Footprints",
+      "license": "ODbL-1.0",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Houses that OpenStreetMap doesn't have"
+    },
+    {
+      "name": "Hyogo Prefecture, 1 m DSM and DEM (2010 to 2018), edited by OpenCities",
+      "license": "CC BY 4.0",
+      "url": "https://www.geospatial.jp/ckan/dataset/2010-2018-hyogo-geo-dsm",
+      "used": "Positions and heights of trees"
+    },
+    {
+      "name": "Contains modified Copernicus Sentinel data 2024, and GSI Japan photos edited by OpenCities",
+      "license": "Copernicus Sentinel data terms (free, full and open), and Public Data License 1.0 (Japan), compatible with CC BY 4.0",
+      "url": "https://maps.gsi.go.jp/development/ichiran.html",
+      "used": "Aerial photos"
+    }
+  ]
+}

@@ -1,0 +1,255 @@
+{
+ "id": "w832411386",
+ "name": "Hawaiian Hall",
+ "by": "andyszy",
+ "shapeSources": [
+  "https://api.openstreetmap.org/api/0.6/way/832411386/full.json",
+  "https://npgallery.nps.gov/NRHP/GetAsset/NRHP_82002500_text",
+  "https://en.wikipedia.org/wiki/Bishop_Museum",
+  "https://commons.wikimedia.org/wiki/File:Bishop_Museum_exterior.jpg"
+ ],
+ "notes": "No page found states a height, so every section height is estimated from the storey counts in the National Register nomination (1980): Hawaiian Hall three storeys, Polynesian Hall and the Vestibule two, the Kahili Room one, the tower three with a high pyramidal roof. How the outline divides between these halls is estimated from its corners and the nomination. Walls are grey lava rock and roofs hipped copper, per the nomination; colours are estimated from a photo. Dormers, arches, the porch and ridge crests are left out. The map's laser-scan parts here read only 2.5 to 3.4 m and were not used.",
+ "sections": [
+  {
+   "outline": [
+    [
+     21.333086,
+     -157.870849
+    ],
+    [
+     21.333134,
+     -157.87068
+    ],
+    [
+     21.333414,
+     -157.870772
+    ],
+    [
+     21.333366,
+     -157.870941
+    ]
+   ],
+   "base": 0,
+   "top": 19,
+   "roof": "pointed",
+   "roofHeight": 5,
+   "wall": "#5b514c",
+   "windows": "separate",
+   "roofColor": "#7a6656"
+  },
+  {
+   "outline": [
+    [
+     21.333191,
+     -157.871137
+    ],
+    [
+     21.333257,
+     -157.870905
+    ],
+    [
+     21.333366,
+     -157.870941
+    ],
+    [
+     21.3333,
+     -157.871173
+    ]
+   ],
+   "base": 0,
+   "top": 12,
+   "roof": "pointed",
+   "roofHeight": 3.5,
+   "wall": "#5b514c",
+   "windows": "separate",
+   "roofColor": "#7a6656"
+  },
+  {
+   "outline": [
+    [
+     21.333181,
+     -157.871171
+    ],
+    [
+     21.333191,
+     -157.871137
+    ],
+    [
+     21.3333,
+     -157.871173
+    ],
+    [
+     21.33329,
+     -157.871207
+    ]
+   ],
+   "base": 0,
+   "top": 10.5,
+   "roof": "pointed",
+   "roofHeight": 3,
+   "wall": "#5b514c",
+   "windows": "separate",
+   "roofColor": "#7a6656"
+  },
+  {
+   "outline": [
+    [
+     21.333108,
+     -157.870949
+    ],
+    [
+     21.333133,
+     -157.870864
+    ],
+    [
+     21.333257,
+     -157.870905
+    ],
+    [
+     21.333233,
+     -157.87099
+    ]
+   ],
+   "base": 0,
+   "top": 9.5,
+   "roof": "pointed",
+   "roofHeight": 3,
+   "wall": "#5b514c",
+   "windows": "separate",
+   "roofColor": "#7a6656"
+  },
+  {
+   "outline": [
+    [
+     21.333122,
+     -157.871115
+    ],
+    [
+     21.333164,
+     -157.870967
+    ],
+    [
+     21.333233,
+     -157.87099
+    ],
+    [
+     21.333191,
+     -157.871137
+    ]
+   ],
+   "base": 0,
+   "top": 8,
+   "roof": "pointed",
+   "roofHeight": 2.5,
+   "wall": "#5b514c",
+   "windows": "separate",
+   "roofColor": "#7a6656"
+  },
+  {
+   "outline": [
+    [
+     21.333026,
+     -157.871125
+    ],
+    [
+     21.333067,
+     -157.870983
+    ],
+    [
+     21.333152,
+     -157.87101
+    ],
+    [
+     21.333111,
+     -157.871152
+    ]
+   ],
+   "base": 0,
+   "top": 7,
+   "roof": "pointed",
+   "roofHeight": 2.5,
+   "wall": "#5b514c",
+   "windows": "separate",
+   "roofColor": "#7a6656"
+  },
+  {
+   "outline": [
+    [
+     21.333069,
+     -157.870983
+    ],
+    [
+     21.333081,
+     -157.87094
+    ],
+    [
+     21.333137,
+     -157.870958
+    ],
+    [
+     21.333124,
+     -157.871001
+    ]
+   ],
+   "base": 0,
+   "top": 13,
+   "roof": "flat",
+   "wall": "#5b514c",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     21.333069,
+     -157.870983
+    ],
+    [
+     21.333081,
+     -157.87094
+    ],
+    [
+     21.333137,
+     -157.870958
+    ],
+    [
+     21.333124,
+     -157.871001
+    ]
+   ],
+   "base": 13,
+   "top": 22,
+   "roof": "pointed",
+   "roofHeight": 9,
+   "wall": "#5b514c",
+   "windows": "separate",
+   "roofColor": "#7a6656"
+  },
+  {
+   "outline": [
+    [
+     21.333124,
+     -157.871001
+    ],
+    [
+     21.333137,
+     -157.870958
+    ],
+    [
+     21.333164,
+     -157.870967
+    ],
+    [
+     21.333152,
+     -157.87101
+    ]
+   ],
+   "base": 0,
+   "top": 9.5,
+   "roof": "pointed",
+   "roofHeight": 3,
+   "wall": "#5b514c",
+   "windows": "separate",
+   "roofColor": "#7a6656"
+  }
+ ]
+}

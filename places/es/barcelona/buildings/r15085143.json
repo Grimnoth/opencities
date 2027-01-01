@@ -1,0 +1,16 @@
+{
+  "id": "r15085143",
+  "name": "Edifici a prop del carrer del Marquès de Campo Sagrado",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json"
+  ],
+  "notes": "Mapped outline and overall height. Open floor data show a change from one level to 8 levels. Lower roof heights and plaster colors are estimates. The street indicates the vicinity only. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3766065,2.1652987],[41.3765706,2.1652568],[41.3765302,2.1651969],[41.376364,2.1654124],[41.3764404,2.1655202],[41.3765661,2.1653466]],"top":4,"wall":"#dccbaa","windows":"separate","roofColor":"#a9a59c"},
+    {"outline":[[41.3764216,2.1653377],[41.3764974,2.1654415],[41.3765663,2.1653463],[41.3765387,2.1653098],[41.3765109,2.1653432],[41.3764947,2.1653202],[41.3765089,2.1653009],[41.3765075,2.165298],[41.3765294,2.1652695],[41.376503,2.1652322]],"base":4,"top":28,"wall":"#dccbaa","windows":"separate","roofColor":"#a9a59c"},
+    {"outline":[[41.376503,2.1652322],[41.3765294,2.1652695],[41.3765498,2.1652953],[41.3765387,2.1653098],[41.3765663,2.1653463],[41.3766055,2.1652999],[41.3765295,2.1651978]],"base":4,"top":21.14,"wall":"#dccbaa","windows":"separate","roofColor":"#a9a59c"}
+  ]
+}

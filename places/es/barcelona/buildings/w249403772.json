@@ -1,0 +1,16 @@
+{
+  "id": "w249403772",
+  "name": "174 Carrer de Sepúlveda",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/about.json"
+  ],
+  "notes": "Mapped outline and overall height. Open floor data show a change from one level to 7 levels. Lower roof heights and plaster colors are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3828947,2.1627604],[41.3828902,2.162904],[41.3831373,2.1625867],[41.3830834,2.1625149]],"top":4,"wall":"#d8c3a8","windows":"separate","roofColor":"#a67f6a"},
+    {"outline":[[41.3829628,2.1626718],[41.3830132,2.1627401],[41.383136,2.162585],[41.3830834,2.1625149]],"base":4,"top":25.5,"wall":"#d8c3a8","windows":"separate","roofColor":"#a67f6a"},
+    {"outline":[[41.3829441,2.162696],[41.3829586,2.1627147],[41.3829562,2.1627191],[41.3829758,2.1627463],[41.3829792,2.1627425],[41.3829947,2.1627636],[41.3830132,2.1627401],[41.3829628,2.1626718]],"base":4,"top":21.92,"wall":"#d8c3a8","windows":"separate","roofColor":"#a67f6a"}
+  ]
+}

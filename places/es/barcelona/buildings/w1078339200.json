@@ -1,0 +1,16 @@
+{
+  "id": "w1078339200",
+  "name": "Edifici a prop del carrer de Calàbria",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json"
+  ],
+  "notes": "Mapped outline and overall height. Open floor data show a change from 2 levels to 7 levels. Lower roof heights and plaster colors are estimates. The street indicates the vicinity only. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3775318,2.1582285],[41.3775498,2.1582045],[41.3775812,2.1582464],[41.3775632,2.1582704],[41.3775992,2.1583242],[41.3776621,2.1582404],[41.3775273,2.1580548],[41.3775183,2.1580668],[41.3775138,2.1580548],[41.3774644,2.1581207],[41.3774689,2.1581267],[41.3774644,2.1581387]],"top":6.75,"wall":"#d5cfc2","windows":"separate","roofColor":"#a67f6a"},
+    {"outline":[[41.3776088,2.1582089],[41.3775977,2.158194],[41.3775874,2.1582073],[41.377569,2.1581826],[41.3775952,2.1581483],[41.3775454,2.1580798],[41.3774828,2.1581631],[41.3775318,2.1582285],[41.3775509,2.1582061],[41.3775807,2.1582457],[41.3775632,2.1582704],[41.3775934,2.1583156],[41.3776007,2.1583222],[41.3776621,2.1582404],[41.3776245,2.1581886]],"base":6.75,"top":20,"wall":"#d5cfc2","windows":"separate","roofColor":"#a67f6a"},
+    {"outline":[[41.3774828,2.1581631],[41.3775454,2.1580798],[41.3775277,2.1580554],[41.3774647,2.158138]],"base":6.75,"top":17.35,"wall":"#d5cfc2","windows":"separate","roofColor":"#a67f6a"}
+  ]
+}

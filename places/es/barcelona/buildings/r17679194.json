@@ -1,0 +1,15 @@
+{
+  "id": "r17679194",
+  "name": "13 Carrer de Palma",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/about.json"
+  ],
+  "notes": "Mapped outline and overall height. Open floor data show a change from 6 levels to 7 levels. Lower roof heights and plaster colors are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3719982,2.1594737],[41.3720117,2.1594557],[41.3719623,2.1593959],[41.3718455,2.1595695],[41.3718949,2.1596353],[41.3719892,2.1594857]],"top":21,"wall":"#d5cfc2","windows":"separate","roofColor":"#a9a59c"},
+    {"outline":[[41.3718848,2.1595705],[41.371914,2.159605],[41.3719883,2.1594871],[41.371961,2.159456],[41.3719396,2.1594883],[41.3719487,2.1594992],[41.3719101,2.1595573],[41.3719013,2.1595459]],"base":21,"top":24.5,"wall":"#d5cfc2","windows":"separate","roofColor":"#a9a59c"}
+  ]
+}

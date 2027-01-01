@@ -1,0 +1,73 @@
+{
+ "id": "w196481146",
+ "name": "Torre del Cubo",
+ "by": "ajcontreras",
+ "shapeSources": [
+  "https://commons.wikimedia.org/wiki/File:Granada_-_View_from_Mirador_de_San_Nicol%C3%A1s_-_02.jpg",
+  "https://commons.wikimedia.org/wiki/File:Alhambra_-_Granada_1.jpg",
+  "https://www.openstreetmap.org/way/196481146"
+ ],
+ "notes": "Outline from OpenStreetMap. Its height, roof, openings and colors are estimated from photos of the whole palace, because no open source gives them.",
+ "sections": [
+  {
+   "outline": [
+    [
+     37.1775632,
+     -3.5911127
+    ],
+    [
+     37.1775538,
+     -3.5910908
+    ],
+    [
+     37.177534,
+     -3.5910717
+    ],
+    [
+     37.1775054,
+     -3.5910697
+    ],
+    [
+     37.1774608,
+     -3.5910728
+    ],
+    [
+     37.1774587,
+     -3.5911329
+    ],
+    [
+     37.1774592,
+     -3.5911538
+    ],
+    [
+     37.1774608,
+     -3.5912201
+    ],
+    [
+     37.1775071,
+     -3.5912201
+    ],
+    [
+     37.1775273,
+     -3.5912201
+    ],
+    [
+     37.1775456,
+     -3.5912077
+    ],
+    [
+     37.1775581,
+     -3.591192
+    ],
+    [
+     37.1775673,
+     -3.5911655
+    ]
+   ],
+   "top": 12,
+   "wall": "#c49a74",
+   "windows": "none",
+   "roofColor": "#b9a184"
+  }
+ ]
+}

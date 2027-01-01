@@ -1,0 +1,119 @@
+{
+ "id": "w170317260",
+ "name": "Pearl of Africa Hotel",
+ "by": "gdilla",
+ "facts": {
+  "height": {
+   "value": 90,
+   "source": "https://www.skyscrapercenter.com/building/kampala-hilton/9660",
+   "checked": "2026-12-28"
+  }
+ },
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/170317260",
+  "https://www.wikiwand.com/en/articles/The_Pearl_of_Africa_Hotel_Kampala"
+ ],
+ "notes": "A plain block on purpose, because the design is recent. The map has no name for this tower, only its 24 floors. It is taken for the hotel because it stands on Nakasero Hill and no other building there has as many. The height is listed under the older name, Kampala Hilton. The outline is OpenStreetMap's. No photo was compared, so the colors and windows are guesses.",
+ "sections": [
+  {
+   "outline": [
+    [
+     0.3238122,
+     32.5785158
+    ],
+    [
+     0.3237907,
+     32.5784702
+    ],
+    [
+     0.3237392,
+     32.5784277
+    ],
+    [
+     0.3236963,
+     32.578417
+    ],
+    [
+     0.3236673,
+     32.5784193
+    ],
+    [
+     0.3235246,
+     32.5783017
+    ],
+    [
+     0.3234903,
+     32.5783039
+    ],
+    [
+     0.3234576,
+     32.5783231
+    ],
+    [
+     0.3234286,
+     32.5783925
+    ],
+    [
+     0.3234313,
+     32.5784407
+    ],
+    [
+     0.3236058,
+     32.5785105
+    ],
+    [
+     0.3236079,
+     32.5785457
+    ],
+    [
+     0.3236214,
+     32.578602
+    ],
+    [
+     0.3234556,
+     32.5788323
+    ],
+    [
+     0.3234583,
+     32.5788994
+    ],
+    [
+     0.3234872,
+     32.5789346
+    ],
+    [
+     0.3235194,
+     32.5789561
+    ],
+    [
+     0.3235784,
+     32.5789561
+    ],
+    [
+     0.3237614,
+     32.5787011
+    ],
+    [
+     0.3237784,
+     32.5786694
+    ],
+    [
+     0.3237962,
+     32.5786365
+    ],
+    [
+     0.3238005,
+     32.5786157
+    ],
+    [
+     0.323815,
+     32.5785453
+    ]
+   ],
+   "top": 90,
+   "wall": "#c4c6c4",
+   "roofColor": "#a8a49c",
+   "windows": "auto"
+  }
+ ]
+}

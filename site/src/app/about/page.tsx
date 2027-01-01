@@ -4,8 +4,9 @@ import { Builders } from "@/components/builders";
 import { Footer, Header } from "@/components/header";
 import { Part, Point } from "@/components/part";
 import { T } from "@/components/text";
-import { PACKAGE, REPO } from "@/lib/brand";
+import { DISCORD_PAGE, PACKAGE, REPO } from "@/lib/brand";
 import { LIVE } from "@/lib/live";
+import { DISCORD } from "@/lib/logos";
 
 export const metadata: Metadata = { title: "About" };
 
@@ -18,6 +19,7 @@ export default function About() {
           <div className="grid gap-5">
             <h1 className="text-[clamp(2.75rem,6vw,4.25rem)] leading-none"><T k="about.title" /></h1>
             <p className="max-w-2xl text-xl"><T k="about.intro" /></p>
+            <a href={DISCORD_PAGE} target="_blank" rel="noopener noreferrer" className="flex min-h-14 w-fit items-center gap-3 rounded-lg bg-[#5865f2] px-6 font-semibold text-white hover:brightness-110"><svg viewBox="0 0 24 24" className="size-6 shrink-0" fill="currentColor" aria-hidden><path d={DISCORD} /></svg><T k="about.discord" /></a>
           </div>
           <Image src="/brand/logo-large.webp" alt="" width={230} height={230} priority unoptimized className="max-md:-order-1 max-md:size-28" />
         </div>

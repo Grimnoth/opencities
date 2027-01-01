@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import * as THREE from "three";
-import { paintOf, furnitureFrom, furnitureText, KINDS, mayFill } from "../src/builder/furniture.mjs";
+import { paintOf, furnitureFrom, furnitureText, KINDS, mayFill, ownBins } from "../src/builder/furniture.mjs";
 import { checkFurniture } from "../src/check.mjs";
 import { worldOf } from "../src/engine/explore/collide.ts";
 import { AROUND, facing, furniturePlan, inWalkway, nearCrossing, placeItem } from "../src/engine/explore/furniture.ts";
@@ -15,6 +15,26 @@ const place = { kind: "city", center: [0, 0], reach: 1000 };
 const node = (id, tags = {}) => ({ type: "node", id, lat: 0, lon: 0, tags: { amenity: "bench", ...tags } });
 const read = (list) => furnitureFrom(list, place).file;
 const many = (n, tags) => Array.from({ length: n }, (_, i) => node(i + 1, tags));
+
+test("a local bearing fills gaps and modeled seats are skipped", () => {
+  const list = [node(1), node(2, { direction: "N" }), node(3)];
+  const rules = { builtIn: new Set(["n3"]), benchFacing: () => 180 };
+  const { file } = furnitureFrom(list, place, rules);
+  assert.deepEqual(file.spots.bench.map(row => row[3]), [180, 0]);
+  assert.equal(read(list).spots.bench.length, 3);
+});
+
+test("local bearings preserve line geometry and accept only finite angles", () => {
+  const values = [NaN, Infinity, -Infinity, "90", -90, 360, 0];
+  const points = values.map((_, i) => node(i + 1));
+  const line = { type: "way", id: 8, tags: { amenity: "bench" },
+    geometry: [{ lat: 0, lon: 0 }, { lat: 0, lon: 0.001 }] };
+  const { file } = furnitureFrom([...points, line], place, {
+    benchFacing: id => id === "w8" ? 90 : values[Number(id.slice(1)) - 1],
+  });
+  assert.deepEqual(file.spots.bench.map(row => row[3]), [null, null, null, null, 270, 0, 0, 180]);
+  assert.deepEqual(JSON.parse(furnitureText(file)), file);
+});
 
 test("keep outdoor public furniture at street level, including a covered seat", () => {
   const skip = [
@@ -30,6 +50,15 @@ test("keep outdoor public furniture at street level, including a covered seat", 
   assert.deepEqual(file.spots.bench.map(([id]) => id), ["n2", "n4"]);
   assert.deepEqual(file.spots.bin, [["n5", 0, 0]]);
   assert.deepEqual(file.spots.planter, [["n6", 0, 0], ["n7", 0, 0]]);
+});
+
+test("a square whose model has its own benches gets no second set", () => {
+  const valdivia = { center: [-39.813994, -73.245798], reach: 3000 };
+  const at = (id, lat, lon, tags) => ({ ...node(id, tags), lat, lon });
+  const list = [at(1, -39.8141, -73.2458), at(2, -39.8155, -73.2458), at(3, -39.8142, -73.2459, { amenity: "waste_basket" })];
+  const { file } = furnitureFrom(list, valdivia);
+  assert.deepEqual(file.spots.bench.map(([id]) => id), ["n2"]);
+  assert.deepEqual(file.spots.bin, []);
 });
 
 test("a pillar is visible even in Paris. Filling in and assuming an untyped hydrant stands up take different shares", () => {
@@ -271,7 +300,8 @@ test("a phone keeps the closest instances and leaves unchanged buffers alone", (
 test("the back is behind the seat and the hydrant outlet faces -z, at both levels of detail", () => {
   for (const kind of [...KINDS, "seat"]) for (const plain of [false, true]) {
     const g = finish(furnitureShape(kind, plain)), p = g.attributes.position;
-    assert.ok(p.count / 3 <= (plain ? 180 : 800), kind);
+    // A Wallace fountain is a 2.71 m sculpture, instanced only where mapped; it gets a larger budget.
+    assert.ok(p.count / 3 <= (kind === "wallace" ? (plain ? 650 : 1200) : plain ? 180 : 800), kind);
     g.computeBoundingBox();
     if (kind === "bench") {
       const back = Array.from({ length: p.count }, (_, i) => i).filter((i) => p.getY(i) > 0.74);
@@ -280,8 +310,19 @@ test("the back is behind the seat and the hydrant outlet faces -z, at both level
     if (kind === "seat") assert.ok(g.boundingBox.max.y < 0.5);
     if (kind === "hydrant") assert.ok(g.boundingBox.min.z < -0.19 && g.boundingBox.max.z < 0.16);
     if (kind === "planter") assert.ok(g.boundingBox.max.y > 0.9);
+    if (kind === "wallace") assert.ok(Math.abs(g.boundingBox.max.y - 2.71) < 0.02);
     g.dispose();
   }
+});
+
+test("Wallace fountains stand only where the map tags them, never estimated", () => {
+  const wallace = (id, tags = {}) => ({ type: "node", id, lat: 0, lon: 0,
+    tags: { amenity: "drinking_water", fountain: "wallace", ...tags } });
+  const file = read([wallace(1), wallace(2, { note: "Petit modèle" }),
+    wallace(3, { name: "Petite Fontaine Wallace" }), node(4, { amenity: "drinking_water", fountain: undefined })]);
+  assert.deepEqual(file.spots.wallace.map(row => row[0]), ["n1"]);
+  assert.ok(!file.fill.includes("wallace"));
+  assert.equal(mayFill("wallace", 500, 1000, 0, 0), false);
 });
 
 test("hydrants take the color most of them have on the map", () => {
@@ -377,4 +418,14 @@ test("furniture hears about postboxes and street signs, and keeps clear of them"
   assert.deepEqual(things.standing.map((p) => p.x), [0, 10, 20]);
   for (const x of [0, 10, 20]) assert.ok(!things.clear(x, 0.5, 0, true));
   assert.ok(things.clear(20, 0.5) && things.clear(30, 0, 0, true));
+});
+
+test("a city's own list of bins takes the place of the map's, and nothing is added to it", () => {
+  const source = { name: "The city", license: "CC0", url: "https://example.org/bins" }, map = read(many(30, { amenity: "waste_basket" }));
+  assert.deepEqual(map.fill, ["bin"]);
+  const file = ownBins(map, { source, rows: [[7, 1, 1], [7, 0.001, 0], [3, 0, 0.001], [3, 0, 0.002], [9, 1, 1], ["x", 0, 0]] }, place);
+  assert.deepEqual([file.fill, file.spots.bin], [[], [["c3", 0, 0.001], ["c7", 0.001, 0]]]);
+  assert.deepEqual(checkFurniture(JSON.parse(furnitureText(file)), place), []);
+  assert.equal(checkFurniture({ ...file, bins: undefined }, place).length, 2);
+  assert.equal(checkFurniture({ ...file, bins: { ...source, url: "" } }, place).length, 1);
 });

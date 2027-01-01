@@ -1,0 +1,103 @@
+{
+ "id": "w700705200",
+ "name": "Tower on Ridout Street North",
+ "by": "gdilla",
+ "facts": {
+  "height": {
+   "value": 75.5,
+   "source": "https://open.canada.ca/data/en/dataset/0fe65119-e96e-4a57-8bfe-9d9245fba06b",
+   "checked": "2026-12-28"
+  }
+ },
+ "shapeSources": [
+  "https://open.canada.ca/data/en/dataset/0fe65119-e96e-4a57-8bfe-9d9245fba06b",
+  "https://www.openstreetmap.org/way/700705200"
+ ],
+ "notes": "The tower, its lower parts and the rooms on its roof are read from Canada's laser scan of May 2017. Thin masts are left out. Colors and windows are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     42.985215,
+     -81.255132
+    ],
+    [
+     42.98482,
+     -81.254917
+    ],
+    [
+     42.984918,
+     -81.25458
+    ],
+    [
+     42.984963,
+     -81.254604
+    ],
+    [
+     42.984977,
+     -81.254561
+    ],
+    [
+     42.985269,
+     -81.254721
+    ],
+    [
+     42.985251,
+     -81.254789
+    ],
+    [
+     42.985309,
+     -81.254819
+    ]
+   ],
+   "top": 68,
+   "windows": "auto"
+  },
+  {
+   "outline": [
+    [
+     42.98519,
+     -81.255029
+    ],
+    [
+     42.984879,
+     -81.25486
+    ],
+    [
+     42.984929,
+     -81.254688
+    ],
+    [
+     42.98524,
+     -81.254857
+    ]
+   ],
+   "base": 68,
+   "top": 71,
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     42.985106,
+     -81.254898
+    ],
+    [
+     42.985002,
+     -81.254841
+    ],
+    [
+     42.985028,
+     -81.254749
+    ],
+    [
+     42.985133,
+     -81.254806
+    ]
+   ],
+   "base": 71,
+   "top": 75.5,
+   "windows": "none"
+  }
+ ]
+}

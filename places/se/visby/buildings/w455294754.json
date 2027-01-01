@@ -1,0 +1,76 @@
+{
+ "id": "w455294754",
+ "name": "Fornsalen",
+ "by": "andyszy",
+ "shapeSources": [
+  "https://api.openstreetmap.org/api/0.6/way/455294754/full.json",
+  "https://visinvent.gotland.se/byggnad.asp?bid=1173",
+  "https://www.mittvisby.se/byggnader/gotlands-museum/",
+  "https://commons.wikimedia.org/wiki/File:Strandgatan_12_Visby_Gotlands_Fornsal.jpg",
+  "https://commons.wikimedia.org/wiki/File:Gotlands_Museum_(Fornsalen)_Strandgatan_(11).JPG"
+ ],
+ "notes": "Models the 1776 Kronobränneri building on Strandgatan (Brännerihuset to the north, two storeys; Pumphuset to the south, three storeys), the part of Gotlands museum this OpenStreetMap way covers. No page gives a height, so heights are estimated from the storey counts in the Gotland inventory and from one photo. The southern body's 10 m length follows the step in the outline. The southern roof's ridge direction and the colours are estimated from photos; dormers are left out. The rest of the museum is other ways and is not covered.",
+ "sections": [
+  {
+   "outline": [
+    [
+     57.639621,
+     18.292288
+    ],
+    [
+     57.639572,
+     18.292453
+    ],
+    [
+     57.639651,
+     18.292538
+    ],
+    [
+     57.639701,
+     18.292372
+    ]
+   ],
+   "top": 13.5,
+   "roof": "gable",
+   "roofHeight": 3.5,
+   "ridge": "short",
+   "wall": "#d9a65e",
+   "roofColor": "#8c4a37",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     57.639701,
+     18.292372
+    ],
+    [
+     57.639651,
+     18.292538
+    ],
+    [
+     57.639644,
+     18.292562
+    ],
+    [
+     57.639637,
+     18.292585
+    ],
+    [
+     57.639825,
+     18.292784
+    ],
+    [
+     57.63989,
+     18.292572
+    ]
+   ],
+   "top": 11,
+   "roof": "gable",
+   "roofHeight": 4,
+   "wall": "#d9a65e",
+   "roofColor": "#8c4a37",
+   "windows": "separate"
+  }
+ ]
+}

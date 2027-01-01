@@ -1,0 +1,18 @@
+{
+  "id": "w66258205",
+  "name": "Palau Municipal d'Esports de Barcelona",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/facts.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz"
+  ],
+  "notes": "The mapped hall has a deeper side block along one edge. The open survey distinguishes it from the main roof. The 18.5 m overall height is unchanged. The vault is shown as a few broad planes. Pitch and finish estimated. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3719218,2.1552411],[41.3720072,2.1551813],[41.3717152,2.154415],[41.3711044,2.154828],[41.3711762,2.1550136],[41.3711807,2.1550136],[41.3714008,2.1555943],[41.3714817,2.1555405],[41.3715041,2.1556183],[41.3716524,2.1555405],[41.3718365,2.1554147],[41.3719578,2.155313]],"top":7.86,"wall":"#ceb491","windows":"none","roofColor":"#a69985"},
+    {"outline":[[41.3714836,2.1555376],[41.3715076,2.1556141],[41.3716503,2.1555359],[41.3718345,2.1554116],[41.3719539,2.1553125],[41.3719229,2.1552418]],"base":7.86,"top":12.17,"wall":"#c4b296","windows":"bands","roofColor":"#a9a69b"},
+    {"outline":[[41.3711125,2.1548236],[41.371399,2.1555846],[41.3720026,2.1551841],[41.3717161,2.1544231]],"base":7.86,"top":14.97,"wall":"#c7bfac","windows":"none","roofColor":"#a99d88","roof":"gable","roofHeight":6.73},
+    {"outline":[[41.3711692,2.154975],[41.3713418,2.1554334],[41.371946,2.1550325],[41.3717734,2.1545741]],"base":12.5,"top":17.54,"wall":"#cac1ac","windows":"none","roofColor":"#a99d88","roof":"gable","roofHeight":3.09},
+    {"outline":[[41.3712129,2.1550925],[41.3712972,2.1553163],[41.3719021,2.1549149],[41.3718178,2.1546911]],"base":15.28,"top":18.5,"wall":"#c6bda8","windows":"none","roofColor":"#a99d88","roof":"gable","roofHeight":0.94}
+  ]
+}

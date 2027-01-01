@@ -1,0 +1,17 @@
+{
+  "id": "w1289652721",
+  "name": "Edifici a prop del carrer de la Puríssima Concepció",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json"
+  ],
+  "notes": "Mapped outline and overall height. Open floor data show a change from one level to 5 levels. Lower roof heights and plaster colors are estimates. The street indicates the vicinity only. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3719713,2.1587553],[41.3719847,2.1587373],[41.3719218,2.1586595],[41.3718185,2.1587912],[41.3718814,2.158875],[41.3719443,2.1587972],[41.3719488,2.1587852]],"top":4,"wall":"#e2d6bf","windows":"separate","roofColor":"#b08a74"},
+    {"outline":[[41.3718888,2.1587017],[41.3718379,2.1587665],[41.3718649,2.1588043],[41.3718578,2.1588142],[41.3718714,2.1588313],[41.3718777,2.1588223],[41.3719003,2.1588516],[41.3719449,2.1587957],[41.3719485,2.1587859]],"base":4,"top":17.5,"wall":"#e2d6bf","windows":"separate","roofColor":"#b08a74"},
+    {"outline":[[41.3718203,2.1587935],[41.3718469,2.158829],[41.3718649,2.1588043],[41.3718379,2.1587665]],"base":4,"top":14.13,"wall":"#e2d6bf","windows":"separate","roofColor":"#b08a74"},
+    {"outline":[[41.3718777,2.1588223],[41.3718602,2.1588467],[41.3718814,2.158875],[41.3719003,2.1588516]],"base":4,"top":14.13,"wall":"#e2d6bf","windows":"separate","roofColor":"#b08a74"}
+  ]
+}

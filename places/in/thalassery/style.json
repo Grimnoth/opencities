@@ -1,0 +1,30 @@
+{
+  "about": "Limewashed and cream plaster, pale pastel houses and dark laterite, under red clay tiles and weathered flat concrete roofs, among coconut palms.",
+  "walls": [
+    "#ebe5d8",
+    "#e4d8bf",
+    "#dcc9a9",
+    "#e6e4dc",
+    "#cfc3b3",
+    "#d7d9d0",
+    "#dcc3ae"
+  ],
+  "roofs": [
+    "#a8a39a",
+    "#8d8983",
+    "#bfb9ae"
+  ],
+  "ground": "#97886c",
+  "road": "#626467",
+  "green": "#4c783c",
+  "tiles": [
+    "#a5523b",
+    "#904735",
+    "#b2644b",
+    "#8c8983",
+    "#a7a299",
+    "#7c5e50"
+  ],
+  "wild": "#4a703a",
+  "glass": 0.22
+}

@@ -1,0 +1,80 @@
+{
+ "id": "w61955469",
+ "name": "Phipps McKinnon Building",
+ "by": "gdilla",
+ "facts": {
+  "height": {
+   "value": 80,
+   "source": "https://data.edmonton.ca/d/sz3i-y5ze",
+   "checked": "2026-12-28"
+  }
+ },
+ "shapeSources": [
+  "https://data.edmonton.ca/d/sz3i-y5ze",
+  "https://www.openstreetmap.org/way/61955469"
+ ],
+ "notes": "The tower and the parts on its roof are read from the City of Edmonton's laser scan of June 2025. Thin masts are left out. Colors and windows are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     53.542484,
+     -113.492152
+    ],
+    [
+     53.542318,
+     -113.491797
+    ],
+    [
+     53.542327,
+     -113.491722
+    ],
+    [
+     53.542493,
+     -113.491502
+    ],
+    [
+     53.542533,
+     -113.49151
+    ],
+    [
+     53.5427,
+     -113.491865
+    ],
+    [
+     53.542695,
+     -113.491933
+    ],
+    [
+     53.542529,
+     -113.492167
+    ]
+   ],
+   "top": 76,
+   "windows": "auto"
+  },
+  {
+   "outline": [
+    [
+     53.542519,
+     -113.491983
+    ],
+    [
+     53.542421,
+     -113.491775
+    ],
+    [
+     53.542497,
+     -113.491675
+    ],
+    [
+     53.542594,
+     -113.491883
+    ]
+   ],
+   "base": 76,
+   "top": 80,
+   "windows": "none"
+  }
+ ]
+}

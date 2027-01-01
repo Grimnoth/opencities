@@ -1,0 +1,33 @@
+{
+  "id": "r17519377",
+  "name": "Carrer de Salvà, 13",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/enmarc4/opencities/blob/a3784b279077113b591f0f41e595ffc2d41a16a6/site/scripts/art/salva-infill.mjs",
+    "https://github.com/enmarc4/opencities/blob/af4677ec76df968851f5f062d49ecba8b753406c/places/es/barcelona/SOURCES.md#carrer-de-salv%C3%A0-entrance-positions",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/street.json"
+  ],
+  "notes": "The entrance lies on the four-storey middle section. The sides have two levels and the rear one. The small side recess stays open. Plain plinth, openings, cornice and colors are estimates. The shop is represented by glazing only. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3741413,2.1666851],[41.3741092,2.1666623],[41.3740733,2.1666376],[41.3740425,2.166616],[41.3740104,2.1666996],[41.3741092,2.1667654]],"top":4.02,"wall":"#c7ae90","windows":"separate","roofColor":"#aa8570"},
+    {"outline":[[41.3742036,2.16652],[41.3741735,2.1664999],[41.3741574,2.1665401],[41.3741901,2.1665619]],"top":7.88,"wall":"#e1ca9f","windows":"separate","roofColor":"#b9a592"},
+    {"outline":[[41.3741856,2.1665739],[41.3741507,2.1665506],[41.3741092,2.1666623],[41.3741413,2.1666851]],"top":7.88,"wall":"#e1ca9f","windows":"separate","roofColor":"#b9a592"},
+    {"outline":[[41.3741355,2.1664746],[41.3741047,2.1664541],[41.3740425,2.166616],[41.3740733,2.1666376]],"top":7.88,"wall":"#e1ca9f","windows":"separate","roofColor":"#b9a592"},
+    {"outline":[[41.374162,2.1665288],[41.3741735,2.1664999],[41.3741355,2.1664746],[41.3740733,2.1666376],[41.3741092,2.1666623],[41.3741507,2.1665506],[41.3741497,2.1665499],[41.3741542,2.1665379],[41.3741574,2.1665401]],"top":14.46,"wall":"#dfc79f","windows":"separate","roofColor":"#ae866b"},
+    {"outline":[[41.3742035,2.1665188],[41.3741056,2.1664535],[41.374105,2.1664551],[41.3742029,2.1665204]],"top":3.8,"wall":"#ccb38e","windows":"none","roofColor":"#ccb38e"},
+    {"outline":[[41.3741985,2.1665149],[41.3741772,2.1665007],[41.3741764,2.1665027],[41.3741978,2.1665169]],"base":0.4,"top":3.1,"wall":"#465963","windows":"none","roofColor":"#465963"},
+    {"outline":[[41.3741688,2.1664945],[41.3741556,2.1664858],[41.3741547,2.1664882],[41.3741678,2.166497]],"top":3.24,"wall":"#524233","windows":"none","roofColor":"#524233"},
+    {"outline":[[41.3741689,2.1664942],[41.3741557,2.1664854],[41.3741547,2.1664882],[41.3741679,2.166497]],"base":2.58,"top":2.73,"wall":"#ad8b59","windows":"none","roofColor":"#ad8b59"},
+    {"outline":[[41.3741704,2.1664949],[41.3741689,2.1664939],[41.3741677,2.166497],[41.3741692,2.166498]],"top":3.4,"wall":"#ead6b8","windows":"none","roofColor":"#ead6b8"},
+    {"outline":[[41.3741559,2.1664853],[41.3741544,2.1664843],[41.3741532,2.1664874],[41.3741547,2.1664884]],"top":3.4,"wall":"#ead6b8","windows":"none","roofColor":"#ead6b8"},
+    {"outline":[[41.3741708,2.1664952],[41.374154,2.166484],[41.3741528,2.166487],[41.3741697,2.1664982]],"base":3.26,"top":3.49,"wall":"#ecd9b8","windows":"none","roofColor":"#ecd9b8"},
+    {"outline":[[41.374151,2.1664832],[41.3741369,2.1664738],[41.3741361,2.1664758],[41.3741502,2.1664852]],"base":0.2,"top":3.1,"wall":"#465963","windows":"none","roofColor":"#465963"},
+    {"outline":[[41.3741342,2.166472],[41.3741105,2.1664562],[41.3741097,2.1664583],[41.3741334,2.1664741]],"base":0.2,"top":3.1,"wall":"#465963","windows":"none","roofColor":"#465963"},
+    {"outline":[[41.3742044,2.1665173],[41.3741059,2.1664517],[41.3741047,2.1664549],[41.3742032,2.1665205]],"base":3.76,"top":3.99,"wall":"#ead8b8","windows":"none","roofColor":"#ead8b8"},
+    {"outline":[[41.3742044,2.1665177],[41.3741743,2.1664977],[41.3741724,2.1665027],[41.3742025,2.1665228]],"base":7.71,"top":7.96,"wall":"#eedbbb","windows":"none","roofColor":"#eedbbb"},
+    {"outline":[[41.3741363,2.1664723],[41.3741056,2.1664519],[41.3741037,2.1664569],[41.3741344,2.1664774]],"base":7.71,"top":7.96,"wall":"#eedbbb","windows":"none","roofColor":"#eedbbb"},
+    {"outline":[[41.374174,2.1664985],[41.374136,2.1664732],[41.3741347,2.1664766],[41.3741727,2.1665019]],"base":7.71,"top":7.9,"wall":"#ead6b4","windows":"none","roofColor":"#ead6b4"},
+    {"outline":[[41.3741746,2.1664976],[41.3741361,2.166472],[41.3741337,2.1664785],[41.3741722,2.1665041]],"base":14.16,"top":14.52,"wall":"#f1deb9","windows":"none","roofColor":"#f1deb9"}
+  ]
+}

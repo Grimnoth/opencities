@@ -6,6 +6,20 @@ export function drawing(width, plateHeight, metres, top = 0, foot = 0) {
         outline: [], items: [],
     };
 }
+export function plate(width, height, metres, color, radius = 3) {
+    const d = drawing(width, height, metres);
+    panel(d, color, radius);
+    return d;
+}
+export function frame(d, inset, color, stroke, radius = 0) {
+    rect(d, inset, inset, d.width - 2 * inset, d.height - 2 * inset, radius, color, stroke);
+}
+export function center(d, run, baseline, color = '#fff', x = d.width / 2) {
+    if (!run.width)
+        return;
+    // Center local faces by their rendered advances, which vary by device.
+    d.items.push({ ...run, x: x + run.spacing * run.scale / 2, y: baseline - (run.rise ?? 0), color, centered: true });
+}
 export function rect(d, x, y, width, height, radius, color, stroke = 0) {
     d.items.push({ kind: 'rect', x, y, width, height, radius, color, stroke });
 }
@@ -90,6 +104,8 @@ export function paint(ctx, d, size) {
                     ctx.translate(item.x, item.y);
                     ctx.scale(item.scale, item.scale);
                     setFont(ctx, item);
+                    if (item.centered)
+                        ctx.textAlign = 'center';
                     ctx.fillText(item.value, 0, 0);
                     continue;
                 }
@@ -130,8 +146,9 @@ function escape(value) {
 const bounds = (b) => `x="${num(b.x)}" y="${num(b.y)}" width="${num(b.width)}" height="${num(b.height)}"`;
 function svgItem(i) {
     if (i.kind === 'text') {
-        const direction = i.direction === 'rtl' ? ' direction="rtl" text-anchor="end"' : i.device ? ' direction="ltr"' : '';
-        return `<text transform="translate(${num(i.x)} ${num(i.y)}) scale(${i.scale})" fill="${i.color}" font-family="${escape(i.family)}" font-size="${num(i.size)}" font-weight="${i.weight}" letter-spacing="${num(i.spacing)}" font-kerning="${i.device ? 'normal' : 'none'}"${direction} text-rendering="geometricPrecision" xml:space="preserve">${escape(i.value)}</text>`;
+        const direction = i.direction === 'rtl' ? ' direction="rtl"' : i.device ? ' direction="ltr"' : '';
+        const anchor = i.centered ? ' text-anchor="middle"' : i.direction === 'rtl' ? ' text-anchor="end"' : '';
+        return `<text transform="translate(${num(i.x)} ${num(i.y)}) scale(${i.scale})" fill="${i.color}" font-family="${escape(i.family)}" font-size="${num(i.size)}" font-weight="${i.weight}" letter-spacing="${num(i.spacing)}" font-kerning="${i.device ? 'normal' : 'none'}"${direction}${anchor} text-rendering="geometricPrecision" xml:space="preserve">${escape(i.value)}</text>`;
     }
     const paint = i.stroke ? `fill="none" stroke="${i.color}" stroke-width="${i.stroke}"` : `fill="${i.color}"`;
     if (i.kind === 'rect')

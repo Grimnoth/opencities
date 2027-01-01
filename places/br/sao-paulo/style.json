@@ -1,0 +1,12 @@
+{
+  "about": "São Paulo: pale plaster, painted concrete and some brown brick under gray roof decks, with small houses under low roofs of fired clay tile. The colors under clay give the low houses single slopes, gables and peaks at their own pitch.",
+  "walls": ["#e6e1d6", "#d8cdb9", "#c9c3b7", "#efece4", "#c9ae93", "#b9b6ae"],
+  "roofs": ["#b5b0a6", "#9a968f", "#c4beb2"],
+  "ground": "#aea798",
+  "road": "#626367",
+  "green": "#4d6b3a",
+  "tiles": ["#a8674a", "#b0755a", "#94604a", "#a98068"],
+  "clay": ["#95614d", "#a7684d", "#7e5748", "#b57759", "#955945", "#9f6d5a", "#be7d54", "#b66e46", "#a76042"],
+  "wild": "#5c6b4f",
+  "glass": 0.35
+}

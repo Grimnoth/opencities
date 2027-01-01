@@ -45,7 +45,7 @@ export function shelfOf() {
 }
 
 /** The other people who are here right now. They walk through each other and through you. */
-export function othersOf({ scene, light, renderer, ground, folder, car }: { scene: THREE.Scene; light: ReturnType<typeof buildLight>["uniforms"]; renderer: THREE.WebGLRenderer; ground: (x: number, z: number) => number; /** Where the avatars are, and the car's file. */ folder: string; car: string }) {
+export function othersOf({ scene, light, renderer, ground, folder, car, named }: { scene: THREE.Scene; light: ReturnType<typeof buildLight>["uniforms"]; renderer: THREE.WebGLRenderer; ground: (x: number, z: number) => number; /** Where the avatars are, and the car's file. */ folder: string; car: string; /** Whether names show on this screen. Emoji and arrows always do. */ named: () => boolean }) {
   const all = new Map<string, One>(), shelf = shelfOf(), head = new THREE.Vector3();
   let gone = false, since = 1;
   const strip = (o: One) => { o.wanted = false; o.body?.dispose(); o.body = null; o.ride?.dispose(); o.ride = null; o.riding = ""; o.grown = 0; o.skis = null; o.snow?.dispose(); o.snow = null; o.ball = null; o.climb = 0; };
@@ -97,7 +97,7 @@ export function othersOf({ scene, light, renderer, ground, folder, car }: { scen
     o.riding = want;
     o.ride?.dispose(); o.ride = null;
     if (!own) return;
-    loadRide(way, coat, car, renderer, light).then((made) => {
+    loadRide(way, coat, car, renderer, light, scene, () => !here(o) || o.riding !== want).then((made) => {
       if (!here(o) || o.riding !== want) return made.dispose();
       o.ride = made;
       addTraveler(scene, made.group, made.jets);
@@ -138,7 +138,7 @@ export function othersOf({ scene, light, renderer, ground, folder, car }: { scen
       if (far > PULL) head.sub(eye).multiplyScalar(PULL / far).add(eye);
       // Half the size from 300 meters on, so a crowd in the distance doesn't cover the city.
       const scale = 1 - 0.5 * Math.min(1, Math.max(0, (far - 40) / 260));
-      head.y += o.label.step(head, eye, far > 1.5 && (o.name !== "" || !o.body), scale * fit);
+      head.y += o.label.step(head, eye, named() && far > 1.5 && (o.name !== "" || !o.body), scale * fit);
       o.bubble.step(dt, head, eye, scale);
     }
     hidden.sort((a, b) => a.far - b.far).length = Math.min(hidden.length, ARROWS);
@@ -149,6 +149,7 @@ export function othersOf({ scene, light, renderer, ground, folder, car }: { scen
       here.forEach(({ o, edge }, i) => {
         const x = edge.x * across * ahead - (side * size) / 2, y = ys[i] * up * ahead, long = Math.min(Math.abs(x) * 2, size / 2 + (high * o.label.wide) / 2 + high * 0.1);
         o.arrow.show(spot.set(x, y, -ahead).applyMatrix4(camera.matrixWorld), size, edge.turn);
+        if (!named()) { o.label.sprite.visible = false; return; }
         o.label.aside(spot.set(x - side * long, y, -ahead).applyMatrix4(camera.matrixWorld), high);
       });
     }
@@ -170,6 +171,8 @@ export function othersOf({ scene, light, renderer, ground, folder, car }: { scen
     host(id: string, now = performance.now() / 1000) { const o = all.get(id); return o ? hostOf(o, now) : null; },
     /** Everybody here, however far, where their last word puts them. */
     everybody() { return [...all].map(([id, o]) => ({ id, name: o.name, on: o.on, x: o.now.x, y: o.now.y, z: o.now.z, turn: o.now.turn, air: o.now.air })); },
+    /** Where everybody within so many meters is now, and how fast they move. */
+    around(reach: number, now = performance.now() / 1000) { return [...all.values()].filter((o) => o.far <= reach).map((o) => { const { x, y, z, speed } = o.track.at(now); return { x, y, z, speed }; }); },
     /** Everybody within so many meters, nearest first. */
     near(reach: number) { return [...all].filter(([, o]) => o.far <= reach).sort((a, b) => a[1].far - b[1].far).map(([id, o]) => ({ id, far: o.far, way: o.now.way, on: o.on })); },
     say(id: string, emoji: string) { const o = all.get(id); o?.bubble.say(emoji); },

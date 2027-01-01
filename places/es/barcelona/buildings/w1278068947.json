@@ -1,0 +1,18 @@
+{
+  "id": "w1278068947",
+  "name": "Edifici al carrer de Tapioles",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/street.json"
+  ],
+  "notes": "Mapped outline and overall height. Estimated plaster and roof colors. Ground-floor glazing near n13250809006. The map locates the premises. Door position, width and finish are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.372901,2.1642331],[41.3729235,2.164245],[41.372919,2.164257],[41.3729639,2.164281],[41.3729774,2.164251],[41.3729549,2.1642391],[41.3729639,2.1642151],[41.3729863,2.1642271],[41.3729998,2.1641732],[41.3730133,2.1641493],[41.372901,2.1640834],[41.3728561,2.1642271],[41.3728965,2.164245]],"top":21,"wall":"#d5cfc2","windows":"separate","roofColor":"#b08a74"},
+    {"outline":[[41.3729737,2.1641246],[41.3729043,2.1640839],[41.3729036,2.164086],[41.372973,2.1641267]],"top":3.23,"wall":"#8c7764","windows":"none","roofColor":"#8c7764"},
+    {"outline":[[41.3729181,2.1640907],[41.3729061,2.1640836],[41.3729056,2.164085],[41.3729176,2.1640921]],"top":3,"wall":"#48575f","windows":"none","roofColor":"#48575f"},
+    {"outline":[[41.3729726,2.164123],[41.3729467,2.1641077],[41.3729463,2.1641089],[41.3729722,2.1641242]],"base":0.14,"top":3,"wall":"#48575f","windows":"none","roofColor":"#48575f"},
+    {"outline":[[41.3729453,2.164107],[41.3729194,2.1640918],[41.372919,2.164093],[41.3729449,2.1641082]],"base":0.14,"top":3,"wall":"#48575f","windows":"none","roofColor":"#48575f"}
+  ]
+}

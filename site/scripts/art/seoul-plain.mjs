@@ -5,7 +5,7 @@ import { ShapeUtils, Vector2 } from "three";
 import { groundFrom } from "../../../packages/opencities/src/builder/bridges.mjs";
 import { METERS } from "../../../packages/opencities/src/builder/geo.mjs";
 import { addLandmark, saveModel } from "../../../packages/opencities/src/builder/landmark.mjs";
-import { placeModel } from "../../../packages/opencities/src/builder/models.mjs";
+import { cornersOf, placeModel } from "../../../packages/opencities/src/builder/models.mjs";
 import { withLandmarks } from "../../../packages/opencities/src/builder/tour.mjs";
 import { roadsOf } from "../../../packages/opencities/src/engine/explore/roads.ts";
 import { glb, shape } from "./tools.mjs";
@@ -31,7 +31,7 @@ export function prism(s, material, at, ring, low, high) {
   }
 }
 
-export async function installPlain(drawing, { open, ...options }) {
+export async function installPlain(drawing, { open, facades, windowsAbove = 0, ...options }) {
   const file = `${folder}/${options.building}.glb`;
   writeFileSync(file, glb(drawing), { flag: "wx" });
   let model;
@@ -45,6 +45,21 @@ export async function installPlain(drawing, { open, ...options }) {
   }
 
   delete model.near;
+  if (facades) {
+    // Only occupied walls get the viewer's generic windows, never caps or supports.
+    const corners = cornersOf(model);
+    model.faces = model.faces.flatMap(([color, kind, ...indices]) => {
+      const plain = [color, kind], wall = [color, facades[color]];
+      for (let i = 0; i < indices.length; i += 3) {
+        const triangle = indices.slice(i, i + 3);
+        const heights = triangle.map((v) => corners[v][1]);
+        const windows = facades[color] && Math.max(...heights) > Math.max(windowsAbove * 10, Math.min(...heights));
+        (windows ? wall : plain).push(...triangle);
+      }
+      return [plain, wall].filter((face) => face.length > 2);
+    });
+    model.notes += " Window patterns and lighting are generic estimates.";
+  }
   if (open) model.open = true;
   saveModel(folder, model);
   const scene = read("scene.json"), { center } = read("place.json");
@@ -63,6 +78,7 @@ async function orakai() {
   ], -1.7, 91);
   await installPlain(s, {
     building: "w1214925482", name: "Orakai Insadong Suites", at,
+    facades: { "#c6c0b6": "windows" },
     notes: "Plain shape only. Mapped outline and height.",
   });
 }
@@ -100,6 +116,7 @@ async function nakwon() {
 
   await installPlain(s, {
     building: "w239346929", name: "Nakwon Arcade", at, replaces: ["w626418050"], open: true,
+    facades: { "#b8b6ad": "bands", "#e4e1d6": "windows" }, windowsAbove: 5.6,
     notes: "Plain shape only. Mapped outlines and heights. Piers and 5.6 m headroom are estimates.",
   });
 }

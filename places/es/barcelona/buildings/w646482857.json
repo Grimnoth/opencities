@@ -1,0 +1,17 @@
+{
+  "id": "w646482857",
+  "name": "Montjuic Lighthouse",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/facts.json"
+  ],
+  "notes": "The map gives four sections and 14.2 m. The rounded lantern stays on the marked octagon. Pale walls, gallery, lantern glazing and roof colors are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3609714,2.1659872],[41.3610163,2.1659273],[41.360958,2.1658495],[41.3608636,2.1659692],[41.360922,2.166047],[41.3609355,2.1660291]],"top":7.5,"wall":"#d7c8aa","windows":"separate","roofColor":"#a5654c","roof":"gable","roofHeight":1.54},
+    {"outline":[[41.3609714,2.1661189],[41.3610253,2.1661967],[41.3610747,2.1661368],[41.3610208,2.166059],[41.3609849,2.1661009]],"top":7.5,"wall":"#d7c8aa","windows":"separate","roofColor":"#a5654c"},
+    {"outline":[[41.3610208,2.166059],[41.3609714,2.1659872],[41.3609355,2.1660291],[41.3609849,2.1661009]],"top":11,"wall":"#e1d7bc","windows":"none","roofColor":"#bd9b73"},
+    {"outline":[[41.3609718,2.1660732],[41.3609882,2.1660738],[41.3610002,2.1660587],[41.3610006,2.1660369],[41.3609892,2.166021],[41.3609728,2.1660205],[41.3609608,2.1660355],[41.3609604,2.1660574]],"base":11,"top":11.56,"wall":"#766655","windows":"none","roofColor":"#766655"},
+    {"outline":[[41.3609714,2.1660351],[41.3609669,2.166047],[41.3609714,2.166059],[41.3609804,2.166065],[41.3609894,2.166059],[41.3609939,2.166047],[41.3609894,2.1660351],[41.3609804,2.1660291]],"base":11.56,"top":14.2,"wall":"#5d6e71","windows":"glass","roofColor":"#795348","roof":"dome","roofHeight":1.08}
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "w1278068396",
+  "name": "Edifici a prop del carrer de Tapioles",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json"
+  ],
+  "notes": "Mapped outline and overall height. Open floor data show a change from one level to 6 levels. Lower roof heights and plaster colors are estimates. The street indicates the vicinity only. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3742036,2.1649515],[41.374235,2.1648617],[41.3741362,2.1648018],[41.3741003,2.1649096],[41.3740913,2.1649215],[41.3740913,2.1649335],[41.3740194,2.1651371],[41.3741182,2.1651969],[41.3741901,2.1649874]],"top":4,"wall":"#d8c3a8","windows":"separate","roofColor":"#b9a592"},
+    {"outline":[[41.3740593,2.165024],[41.3741572,2.1650834],[41.3741899,2.1649878],[41.3742239,2.1648935],[41.3742338,2.1648609],[41.3741352,2.1648047]],"base":4,"top":21,"wall":"#d8c3a8","windows":"separate","roofColor":"#b9a592"}
+  ]
+}

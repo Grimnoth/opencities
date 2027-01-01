@@ -38,16 +38,18 @@ export function readTile(b) {
   return { up, wide, high, west: b.readDoubleLE(is(33922) + 24), north: b.readDoubleLE(is(33922) + 32) };
 }
 
+/** One zone's tiles from the year `since` on. Older ones come first, so the newest is written last. */
+export const inOrder = (tiles, { zone, since = 0 }) => tiles.filter((t) => t.projection === `utm${zone}` && t.year >= since).sort((a, b) => a.year - b.year || (a.maptile < b.maptile ? -1 : 1));
+
 /** Heights in decimeters above the sea on a square grid around a center, a spot every meter, row by row from the northwest, from the newest tiles alone. The grid is kept on disk. */
-export async function heights(layer, center, half, { moved = [0, 0], zone }) {
-  const n = half * 2, file = join(cacheDir, `lidarbc-${createHash("sha256").update(JSON.stringify([layer, center, half, moved, zone])).digest("hex").slice(0, 20)}.bin`);
+export async function heights(layer, center, half, { moved = [0, 0], zone, since = 0 }) {
+  const n = half * 2, file = join(cacheDir, `lidarbc-${createHash("sha256").update(JSON.stringify([layer, center, half, moved, zone, ...(since ? [since] : [])])).digest("hex").slice(0, 20)}.bin`);
   if (existsSync(file)) { const b = readFileSync(file); return { up: new Int16Array(b.buffer, b.byteOffset, n * n), n, half }; }
   const kx = METERS * Math.cos(center[0] * RAD), high = half / METERS, wide = half / kx, out = new Int16Array(n * n).fill(EMPTY), STEP = 100, W = Math.ceil(n / STEP) + 1;
   const query = new URLSearchParams({ geometry: [center[1] - wide, center[0] - high, center[1] + wide, center[0] + high].map((v) => v.toFixed(5)).join(","), geometryType: "esriGeometryEnvelope", inSR: "4326", spatialRel: "esriSpatialRelIntersects", outFields: "s3Url,year,maptile,projection", returnGeometry: "false", f: "json" });
   const { features, exceededTransferLimit } = await getJson(`${INDEX}/${LISTS[layer]}/query?${query}`);
   if (!features || exceededTransferLimit) throw new Error("LidarBC's list of tiles couldn't be read whole.");
-  // Older tiles first, so the newest is written last.
-  const tiles = features.map((f) => f.attributes).filter((t) => t.projection === `utm${zone}`).sort((a, b) => a.year - b.year || (a.maptile < b.maptile ? -1 : 1));
+  const tiles = inOrder(features.map((f) => f.attributes), { zone, since });
   // The two grids are turned against each other, but hardly curved over 100 m, so only every 100 m is worked out in full.
   const knots = Array.from({ length: W * W }, (_, k) => toUtm(center[0] + (half - Math.floor(k / W) * STEP - 0.5 - moved[1]) / METERS, center[1] + ((k % W) * STEP + 0.5 - half - moved[0]) / kx, zone));
   for (const t of tiles) {
@@ -80,11 +82,37 @@ export function filled(own, old, top, n, widest = 200) {
     }
   };
   for (let i = 0; i < n; i++) { across(i * n, 1); across(i, n); }
-  return Int16Array.from(own, (v, k) => {
-    if (v !== EMPTY) return v;
+  // Not `Int16Array.from`, which first makes a list too long for a map 10 km wide.
+  const out = own.slice();
+  for (let k = 0; k < out.length; k++) {
+    if (out[k] !== EMPTY) continue;
     const level = weight[k] ? Math.round(sum[k] / weight[k]) : EMPTY;
-    return level !== EMPTY && (old[k] === EMPTY || old[k] < level - 30) && top[k] !== EMPTY && top[k] > level + 20 ? level : old[k];
-  });
+    out[k] = level !== EMPTY && (old[k] === EMPTY || old[k] < level - 30) && top[k] !== EMPTY && top[k] > level + 20 ? level : old[k];
+  }
+  return out;
+}
+
+/** Some large flat roofs are in the scan as bare ground, and their buildings would then stand on mounds as high as themselves. So this empties every raised patch of `own` that is over 2.5 m above the older ground `old` and has walls around a third of it or more. New earth has slopes instead, and stays. Both are in decimeters. */
+export function withoutRoofs(own, old, n, { rise = 25, wall = 15 } = {}) {
+  const out = own.slice(), seen = new Uint8Array(n * n), high = (k) => own[k] !== EMPTY && old[k] !== EMPTY && own[k] - old[k] > rise;
+  for (let first = 0; first < seen.length; first++) {
+    if (seen[first] || !high(first)) continue;
+    const patch = [first]; let edge = 0, walls = 0; seen[first] = 1;
+    for (let q = 0; q < patch.length; q++) {
+      const k = patch[q], x = k % n, y = (k - x) / n;
+      for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+        const X = x + dx, Y = y + dy, j = Y * n + X;
+        if (X < 0 || Y < 0 || X >= n || Y >= n || seen[j]) continue;
+        if (high(j)) { seen[j] = 1; patch.push(j); continue; }
+        // Two meters out, because a wall often falls inside a square.
+        const far = X + dx >= 0 && Y + dy >= 0 && X + dx < n && Y + dy < n ? j + dy * n + dx : j, level = own[far] !== EMPTY ? own[far] : own[j];
+        if (level === EMPTY) continue;
+        edge++; if (own[k] - level > wall) walls++;
+      }
+    }
+    if (patch.length >= 20 && walls > edge * 0.33) for (const k of patch) out[k] = EMPTY;
+  }
+  return out;
 }
 
 /** A tree that hangs over a house looks like a spire to `fitRoofs`. Leaves are uneven, so this leaves out a spire that is as rough as a crown, except on a church and on a building with a name, where a real one is likely. */
@@ -134,18 +162,20 @@ export function trusted(buildings, { up, n, half, center }) {
   };
 }
 
-/** The bare ground, roofs and trees of one town, for `ground`, `roofs` and `trees.read` in its file. `zone` is its UTM zone, 7 to 11. `moved` is how many meters east and north OpenStreetMap lies there from this scan, and `mosaicMoved` the same for the national mosaic. */
-export function lidarbc({ zone, moved = [0, 0], mosaicMoved = moved }) {
+/** The bare ground, roofs and trees of one town, for `ground`, `roofs` and `trees.read` in its file. `zone` is its UTM zone, 7 to 11. `moved` is how many meters east and north OpenStreetMap lies there from this scan, and `mosaicMoved` the same for the national mosaic. `since` leaves out surveys from before that year, some of which come in another form. */
+export function lidarbc({ zone, moved = [0, 0], mosaicMoved = moved, since }) {
   const kept = new Map(), once = (key, make) => { if (!kept.has(key)) kept.set(key, make()); return kept.get(key); };
   const around = ([s, w, n, e]) => ({ center: [(s + n) / 2, (w + e) / 2], half: Math.ceil(((n - s) * METERS) / 2) + 40 });
   const ground = (center, half) => once(`ground ${center} ${half}`, async () => {
-    const own = await heights("ground", center, half, { moved, zone }), top = await heights("top", center, half, { moved, zone }), old = await mosaic("ground", center, half, mosaicMoved);
-    return { up: filled(own.up, old.up, top.up, own.n), n: own.n, half };
+    const own = await heights("ground", center, half, { moved, zone, since }), top = await heights("top", center, half, { moved, zone, since }), old = await mosaic("ground", center, half, mosaicMoved);
+    return { up: filled(withoutRoofs(own.up, old.up, own.n), old.up, top.up, own.n), n: own.n, half };
   });
   /** What stands above the ground, in decimeters. The province's bare ground has holes under many large buildings, where its roofs are whole, so there the mosaic's ground is used. Both count from the same zero. */
   const above = (center, half) => once(`above ${center} ${half}`, async () => {
-    const low = await ground(center, half), own = (await heights("top", center, half, { moved, zone })).up, all = (await mosaic("top", center, half, mosaicMoved)).up;
-    return { up: Int16Array.from(own, (v, k) => { const top = v === EMPTY ? all[k] : v; return top === EMPTY || low.up[k] === EMPTY ? EMPTY : Math.max(0, top - low.up[k]); }), n: half * 2, half };
+    const low = await ground(center, half), own = (await heights("top", center, half, { moved, zone, since })).up, all = (await mosaic("top", center, half, mosaicMoved)).up;
+    const up = own.slice();
+    for (let k = 0; k < up.length; k++) { const top = up[k] === EMPTY ? all[k] : up[k]; up[k] = top === EMPTY || low.up[k] === EMPTY ? EMPTY : Math.max(0, top - low.up[k]); }
+    return { up, n: half * 2, half };
   });
   return {
     above,

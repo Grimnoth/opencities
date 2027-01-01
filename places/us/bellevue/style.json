@@ -1,0 +1,9 @@
+{
+  "about": "Blue-green glass towers, and gray, cream and cedar-brown wooden houses under tall dark firs.",
+  "walls": ["#c9c4b8", "#9aa5a8", "#b7ab97", "#d8d3c6", "#8b9a9f", "#a58f78"],
+  "roofs": ["#6f7274", "#8b8e8f", "#5d5f61"],
+  "ground": "#a09e97",
+  "road": "#5f6367",
+  "green": "#557548",
+  "tiles": ["#5a5e61", "#4e5356", "#6b5a4c"]
+}

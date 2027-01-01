@@ -1,0 +1,17 @@
+{
+  "id": "w1284875626",
+  "name": "Edifici a prop del carrer de la Creu dels Molers",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json"
+  ],
+  "notes": "Mapped outline and overall height. Open floor data show a change from one level to 6 levels. Lower roof heights and plaster colors are estimates. The street indicates the vicinity only. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3742619,2.1619342],[41.374208,2.1619162],[41.3741676,2.162024],[41.3741766,2.16203],[41.3741676,2.1620599],[41.3741542,2.1620479],[41.3740239,2.1623652],[41.3740688,2.1623952],[41.3740913,2.1623533],[41.3741362,2.1622395],[41.3741092,2.1622216],[41.3741227,2.1621976],[41.3741452,2.1622156],[41.374208,2.1620719],[41.3742305,2.162006]],"top":4,"wall":"#d8c3a8","windows":"separate","roofColor":"#b08a74"},
+    {"outline":[[41.3740871,2.1622627],[41.3741059,2.1622172],[41.3741108,2.1622226],[41.3741226,2.1621978],[41.3741457,2.1622144],[41.3741977,2.1620955],[41.3741816,2.1620816],[41.3741799,2.1620733],[41.3741935,2.1620391],[41.3742056,2.1620354],[41.374196,2.1620281],[41.3742227,2.1619651],[41.3741972,2.1619452],[41.3741681,2.1620227],[41.3741766,2.16203],[41.3741683,2.1620576],[41.3741551,2.1620488],[41.3740712,2.16225]],"base":4,"top":21,"wall":"#d8c3a8","windows":"separate","roofColor":"#b08a74"},
+    {"outline":[[41.3741972,2.1619452],[41.3742227,2.1619651],[41.374196,2.1620281],[41.3742056,2.1620354],[41.3742048,2.1620268],[41.3742158,2.1620015],[41.3742223,2.1620007],[41.3742303,2.1620067],[41.3742608,2.1619369],[41.3742095,2.1619167]],"base":4,"top":17.6,"wall":"#d8c3a8","windows":"separate","roofColor":"#b08a74"},
+    {"outline":[[41.3740339,2.1623408],[41.3740794,2.1623753],[41.3740917,2.1623523],[41.374043,2.1623186]],"base":4,"top":7.4,"wall":"#d8c3a8","windows":"separate","roofColor":"#b08a74"}
+  ]
+}

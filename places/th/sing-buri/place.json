@@ -1,0 +1,116 @@
+{
+  "id": "th/sing-buri",
+  "name": "Sing Buri",
+  "region": "Sing Buri Province",
+  "country": "Thailand",
+  "names": {
+    "fr": {
+      "name": "Singburi",
+      "region": "Singburi"
+    },
+    "ja": {
+      "name": "シンブリー",
+      "region": "シンブリー県"
+    },
+    "ru": {
+      "name": "Сингбури",
+      "region": "Сингбури"
+    },
+    "th": {
+      "name": "สิงห์บุรี",
+      "region": "จังหวัดสิงห์บุรี"
+    },
+    "de": {
+      "name": "Sing Buri",
+      "region": "Provinz Sing Buri"
+    }
+  },
+  "kind": "city",
+  "center": [
+    14.885,
+    100.404
+  ],
+  "reach": 2000,
+  "elevation": 11.7,
+  "population": 14772,
+  "populationSource": "https://www.openstreetmap.org/relation/20582330",
+  "qualifies": "Sing Buri has about 14,772 people.",
+  "osm": "relation/20582330",
+  "wikidata": "Q1210752",
+  "style": "central-thailand",
+  "maintainers": [
+    "MrBigleg"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 235,
+    "drawn": 12061,
+    "recorded": 0,
+    "floors": 3,
+    "guessed": 12058,
+    "sections": 0,
+    "bridges": 49,
+    "trees": 60000,
+    "mappedTrees": 0,
+    "canopy": 62571
+  },
+  "relief": 7,
+  "built": "2026-12-28",
+  "added": "2026-12-28",
+  "view": {
+    "at": [
+      14.8893,
+      100.405
+    ],
+    "facing": 222,
+    "distance": 150,
+    "rise": 0.36
+  },
+  "walk": {
+    "at": [
+      14.888939,
+      100.405067
+    ],
+    "facing": 233,
+    "rise": -0.03
+  },
+  "landmarks": [
+    {"id":"n11212240102","name":"Old Sing Buri Provincial Hall","names":{"th":"ศาลากลางจังหวัดสิงห์บุรี (หลังเก่า)"}},
+    {"id":"n7518778785","name":"Sing Buri City Pillar Shrine","names":{"th":"ศาลหลักเมืองสิงห์บุรี"}},
+    {"id":"w201274199","name":"Wat Phrom Sakhon","wikidata":"Q116858824","names":{"th":"วัดพรหมสาคร"}},
+    {"id":"n7505198639","name":"Wat Sawang Arom","wikidata":"Q109520346","names":{"de":"Wat Sawang Arom","th":"วัดสว่างอารมณ์"}},
+    {"id":"w756425314","name":"Wat Pho Kaeo Nopphakhun","names":{"th":"วัดโพธิ์แก้วนพคุณ"}}
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights along the water"
+    },
+    {
+      "name": "OpenGeoHub, GEDTM30 v1.2, edited by OpenCities",
+      "license": "CC BY 4.0",
+      "url": "https://zenodo.org/records/18887460",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Overture Maps Foundation, from Microsoft Global ML Building Footprints and Google Open Buildings",
+      "license": "ODbL-1.0 (Microsoft); CC BY 4.0, also offered under ODbL-1.0 (Google)",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Houses that OpenStreetMap doesn't have"
+    },
+    {
+      "name": "ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.org/en/data-access",
+      "used": "Where there is farmland, and where wild trees stand"
+    }
+  ]
+}

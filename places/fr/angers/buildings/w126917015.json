@@ -1,0 +1,23 @@
+{
+  "id": "w126917015",
+  "name": "Résidence Le Noailles",
+  "by": "Alexandrevbr",
+  "facts": {
+    "height": {
+      "value": 20.0,
+      "source": "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+      "checked": "2026-12-28"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/126917015",
+    "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+    "https://www.data.gouv.fr/datasets/mnt-lidar-hd"
+  ],
+  "notes": "IGN LiDAR HD, 50 cm grid. Highest filtered roof 61.308 m NGF, median ground 41.326 m. Two small enclosures stand near opposite ends of the long roof. Roof edges, window pattern and colours are estimates. See SOURCES.md.",
+  "sections": [
+    {"outline":[[47.4612404,-0.5527134],[47.4612431,-0.5526835],[47.461289,-0.5526925],[47.4612905,-0.5526757],[47.4616401,-0.5527443],[47.4616388,-0.5527589],[47.4616849,-0.5527679],[47.4616823,-0.5527973],[47.461735,-0.5528076],[47.4617213,-0.5529605],[47.4616534,-0.5529472],[47.4616544,-0.5529357],[47.4615082,-0.552907],[47.4615099,-0.552888],[47.4614041,-0.5528672],[47.4614017,-0.5528941],[47.4612273,-0.5528599],[47.4612258,-0.5528764],[47.4611719,-0.5528659],[47.4611865,-0.5527029]],"top":16.4,"wall":"#bcb7aa","windows":"separate","roof":"flat","roofColor":"#858990"},
+    {"outline":[[47.4612593,-0.5526955],[47.4612546,-0.5527482],[47.4612903,-0.5527552],[47.461295,-0.5527025]],"base":16.4,"top":20.0,"wall":"#b4b6b2","windows":"none","roof":"flat","roofColor":"#737e87"},
+    {"outline":[[47.4616341,-0.5527689],[47.4616264,-0.552754],[47.4616261,-0.5528075],[47.4616428,-0.5528241],[47.4616478,-0.5528184],[47.4616564,-0.5527733]],"base":16.4,"top":20.0,"wall":"#b4b6b2","windows":"none","roof":"flat","roofColor":"#737e87"}
+  ]
+}

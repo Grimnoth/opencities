@@ -4,8 +4,8 @@ import { MeshoptEncoder, MeshoptSimplifier as M } from "meshoptimizer";
 import sharp from "sharp";
 
 /** The kinds of surface, by number, as the viewer draws them. A lit picture glows after dark, as a clock face does. */
-export const SURFACES = ["stone blocks", "smooth stone", "brick", "slate or lead", "paint", "metal", "gold", "dull", "glass", "lamp", "lit picture", "picture", "neon"];
-const PICTURE = 10, NEON = 12, LAMP = 9, GLASS = 8;
+export const SURFACES = ["stone blocks", "smooth stone", "brick", "slate or lead", "paint", "metal", "gold", "dull", "glass", "lamp", "lit picture", "picture", "neon", "floodlit stone", "lawn", "planting"];
+const PICTURE = 10, NEON = 12, FLOOD = 13, LAMP = 9, GLASS = 8;
 /** At most this many triangles in the detailed shape, the one for phones and the light one. */
 const MOST = 250_000, PHONE = 45_000, LIGHT = 5000;
 /** A surface's number keeps its picture above the lowest four bits. */
@@ -97,10 +97,11 @@ export function split(m, long = 5) {
   }
 }
 
-/** How much of the sky each corner sees, from 96 sides. This is the soft shade under ledges and between columns. */
+/** How much of the sky each corner sees, from 96 sides. This is the soft shade under ledges and between columns. Lamps and neon give light instead of taking it, so a hall under a lit ceiling is as bright as a street. */
 function openness({ corners, triangles, low, high, step }) {
   const side = 1400, mid = low.map((v, j) => (v + high[j]) / 2), radius = length(high.map((v, j) => v - low[j])) / 2 + 1, cell = (2 * radius) / side, n = corners.length;
   const at = new Float32Array(n * 3), eye = new Float32Array(n * 3), middle = new Float32Array(n * 4), open = new Float32Array(n), all = new Float32Array(n), depth = new Float32Array(side * side), px = new Float32Array(n), py = new Float32Array(n), pz = new Float32Array(n);
+  const glows = (i) => corners[i].kind === LAMP || corners[i].kind === NEON;
   corners.forEach((c, i) => { for (const j of [0, 1, 2]) at[i * 3 + j] = c.q[j] * step + low[j] - mid[j]; });
   for (let i = 0; i < triangles.length; i += 3) for (let k = 0; k < 3; k++) { for (const j of [0, 1, 2]) middle[triangles[i + k] * 4 + j] += (at[triangles[i] * 3 + j] + at[triangles[i + 1] * 3 + j] + at[triangles[i + 2] * 3 + j]) / 3; middle[triangles[i + k] * 4 + 3]++; }
   // Each corner looks from a little way out and toward the middle of its own surface, so it doesn't see itself.
@@ -115,7 +116,7 @@ function openness({ corners, triangles, low, high, step }) {
     for (let i = 0; i < n; i++) { px[i] = (along(at, i, a) + radius) / cell; py[i] = (along(at, i, b) + radius) / cell; pz[i] = along(at, i, dir); }
     for (let i = 0; i < triangles.length; i += 3) {
       const p = triangles[i], q = triangles[i + 1], r = triangles[i + 2], area = (py[q] - py[r]) * (px[p] - px[r]) + (px[r] - px[q]) * (py[p] - py[r]);
-      if (Math.abs(area) < 1e-9) continue;
+      if (Math.abs(area) < 1e-9 || glows(p)) continue;
       const x0 = Math.max(0, Math.ceil(Math.min(px[p], px[q], px[r]) - 0.5)), x1 = Math.min(side - 1, Math.floor(Math.max(px[p], px[q], px[r]) - 0.5)), y0 = Math.max(0, Math.ceil(Math.min(py[p], py[q], py[r]) - 0.5)), y1 = Math.min(side - 1, Math.floor(Math.max(py[p], py[q], py[r]) - 0.5));
       for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
         const u = ((py[q] - py[r]) * (x + 0.5 - px[r]) + (px[r] - px[q]) * (y + 0.5 - py[r])) / area, v = ((py[r] - py[p]) * (x + 0.5 - px[r]) + (px[p] - px[r]) * (y + 0.5 - py[r])) / area;
@@ -132,11 +133,11 @@ function openness({ corners, triangles, low, high, step }) {
       if (x < 0 || y < 0 || x >= side || y >= side || depth[y * side + x] < along(eye, i, dir) + cell * 1.2 + 0.1) open[i] += w;
     }
   }
-  return corners.map((_, i) => (all[i] ? open[i] / all[i] : 0.5));
+  return corners.map((_, i) => (glows(i) ? 1 : all[i] ? open[i] / all[i] : 0.5));
 }
 
 /** Writes a shape as changes from one corner to the next, one byte plane at a time, which compresses well. near.ts reads it. */
-export function write(m, picture, spots) {
+export function write(m, picture, spots, paving = false) {
   const index = new Uint32Array(m.triangles), [to, n] = MeshoptEncoder.reorderMesh(index, true, true), open = openness(m), order = new Array(n), out = [];
   to.forEach((v, from) => { if (v !== 0xffffffff) order[v] = from; });
   const corners = order.map((i) => m.corners[i]), planes = (list, count = 3) => { for (let k = 0; k < count; k++) out.push(Buffer.from(Uint8Array.from(list, (v) => (v >> (8 * k)) & 255))); };
@@ -149,7 +150,7 @@ export function write(m, picture, spots) {
   planes(order.map((i) => Math.round(open[i] * 31)), 1);
   const drawn = corners.filter((c) => pictured(c.kind));
   out.push(Buffer.from(new Uint16Array(drawn.flatMap((c) => c.uv)).buffer));
-  const head = Buffer.from(JSON.stringify({ corners: n, faces: index.length / 3, low: m.low.map((v) => Math.round(v * 1000) / 1000), step: m.step, palette: m.palette.map(hex).join(""), drawn: drawn.length, picture: picture.length, ...(spots.length && { spots: spots.map((r) => r.map((v) => Math.round(v * 1e5) / 1e5)) }) })), size = Buffer.alloc(4);
+  const head = Buffer.from(JSON.stringify({ corners: n, faces: index.length / 3, low: m.low.map((v) => Math.round(v * 1000) / 1000), step: m.step, palette: m.palette.map(hex).join(""), drawn: drawn.length, picture: picture.length, ...(paving && { paving: true }), ...(spots.length && { spots: spots.map((r) => r.map((v) => Math.round(v * 1e5) / 1e5)) }) })), size = Buffer.alloc(4);
   size.writeUInt32LE(head.length);
   return gzipSync(Buffer.concat([size, head, ...out, picture]), { level: 9 });
 }
@@ -196,8 +197,9 @@ function fewer(s, most, error, { colors, crumbs = 0 }) {
 /** Shows pictured triangles in their usual color instead. */
 const unpictured = (s, which) => ({ ...s, color: s.color.map((c, i) => { const t = Math.floor(i / 3); return pictured(s.kind[t]) && which(t) ? s.flat[t] : c; }), kind: s.kind.map((k, t) => (pictured(k) && which(t) ? s.under[t] : k)) });
 
-/** Both close-up files. `sheet` and `spots` come from sheetOf. */
-export async function packNear(s, { sheet, spots }) {
+/** Both close-up files. `sheet` and `spots` come from sheetOf. A model of many plain houses can keep longer walls whole with `long`, in meters, and take less of a phone with `most`. */
+export async function packNear(s, { sheet, spots, long, most: phone = PHONE, paving }) {
+  if (long !== undefined && !(long > 0)) throw new Error("long is a length in meters, above 0");
   await Promise.all([M.ready, MeshoptEncoder.ready]);
   M.useExperimentalFeatures = true;
   const drawn = async (most, wide) => {
@@ -207,14 +209,14 @@ export async function packNear(s, { sheet, spots }) {
   };
   const whole = weld(s, 0.008);
   let full, error = 0.012;
-  for (; ; error *= 1.7) { const m = split(tidy(whole, error)); if (m.triangles.length / 3 <= MOST || error > 0.3) { full = write(m, await drawn(320 * 1024, 2048), spots); if (full.length <= 1160 * 1024 || error > 0.3) break; } }
+  for (; ; error *= 1.7) { const m = split(tidy(whole, error), long); if (m.triangles.length / 3 <= MOST || error > 0.3) { full = write(m, await drawn(320 * 1024, 2048), spots, paving); if (full.length <= 1160 * 1024 || error > 0.3) break; } }
   // Clock faces and signs stay on phones. A texture over a whole building would keep every triangle, so there it becomes a color.
   const often = new Map();
   s.kind.forEach((k, t) => pictured(k) && often.set(s.picture[t], (often.get(s.picture[t]) ?? 0) + 1));
   const plain = unpictured(s, (t) => often.get(s.picture[t]) > 2500), picture = await drawn(90 * 1024, 1024);
   // A very ornate one gives up more detail until a phone can take it.
   let small;
-  for (let most = PHONE, error = 0.3; ; most *= 0.75, error *= 1.4) { small = write(split(weld(fewer(plain, most, error, { colors: 60 }), 0.03), 7), picture, spots); if (small.length <= 580 * 1024 || error > 3) break; }
+  for (let most = phone, error = 0.3; ; most *= 0.75, error *= 1.4) { small = write(split(weld(fewer(plain, most, error, { colors: 60 }), 0.03), long ? long * 3 : 7), picture, spots, paving); if (small.length <= 580 * 1024 || error > 3) break; }
   return { full, small, faces: facesOf(full), smallFaces: facesOf(small) };
 }
 const facesOf = (file) => { const b = gunzipSync(file); return JSON.parse(b.subarray(4, 4 + b.readUInt32LE(0)).toString()).faces; };
@@ -226,7 +228,7 @@ export async function lightShape(s) {
 async function lighter(s, error) {
   await M.ready;
   M.useExperimentalFeatures = true;
-  const far = unpictured(s, () => true), plain = { ...far, kind: far.kind.map((k) => (k === GLASS || k === LAMP ? k : k === NEON ? LAMP : 0)) };
+  const far = unpictured(s, () => true), plain = { ...far, kind: far.kind.map((k) => (k === GLASS || k === LAMP || k === FLOOD ? k : k === NEON ? LAMP : 0)) };
   let glass = 0, all = 0;
   for (let t = 0; t < s.kind.length; t++) { const [a, b, c] = [0, 3, 6].map((k) => s.position.slice(t * 9 + k, t * 9 + k + 3)), size = length(crossOf(a, b, c)); all += size; if (s.kind[t] === GLASS) glass += size; }
   const m = fewer(plain, LIGHT, error, { colors: 18, crumbs: 0.1 }), at = new Map(), corners = [], groups = new Map();
@@ -234,7 +236,7 @@ async function lighter(s, error) {
     const three = [0, 1, 2].map((k) => { const p = m.position.slice(t * 9 + k * 3, t * 9 + k * 3 + 3), q = [Math.round(p[0] * 10), Math.round(p[1] * 10), Math.round(-p[2] * 10)], key = q.join(); if (!at.has(key)) { at.set(key, corners.length); corners.push(q); } return at.get(key); });
     if (three[0] === three[1] || three[1] === three[2] || three[0] === three[2]) continue;
     // Only a building that is mostly glass is drawn as a glass front. Panes in a wall are just dark.
-    const key = `#${hex(m.color[t * 3])} ${m.kind[t] === GLASS && glass > all * 0.4 ? "glass" : m.kind[t] === LAMP ? "lit" : "plain"}`;
+    const key = `#${hex(m.color[t * 3])} ${m.kind[t] === GLASS && glass > all * 0.4 ? "glass" : m.kind[t] === LAMP ? "lit" : m.kind[t] === FLOOD ? "flood" : "plain"}`;
     if (!groups.has(key)) groups.set(key, []);
     groups.get(key).push(...three);
   }

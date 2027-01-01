@@ -1,0 +1,20 @@
+{
+  "id": "w570784343",
+  "name": "Unnamed building",
+  "by": "gdilla",
+  "facts": {
+    "height": {
+      "value": 6.1,
+      "source": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/USGS_LPC_CA_SoCal_Wildfires_B3_2018_LAS_2019/ept.json",
+      "checked": "2026-12-28"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/570784343",
+    "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/USGS_LPC_CA_SoCal_Wildfires_B3_2018_LAS_2019/ept.json"
+  ],
+  "notes": "Trees cover part of this low building, and the 2018 laser scan doesn't mark trees, so the highest points came out as a roof of 9 m. The height is that of the scan's even points, which are the roof beside the trees. The roof's shape is estimated.",
+  "sections": [
+    {"outline":[[34.1759147,-118.9122385],[34.175879,-118.9122217],[34.1758581,-118.9122864],[34.1758744,-118.9122941],[34.1758727,-118.9122993],[34.1759363,-118.9123293],[34.1759389,-118.9123214],[34.1760475,-118.9123727],[34.1760675,-118.9123106]],"top":6.1,"windows":"separate","roof":"pointed","roofHeight":1.6}
+  ]
+}

@@ -1,0 +1,301 @@
+{
+  "id": "in/varkala",
+  "name": "Varkala",
+  "region": "Kerala",
+  "country": "India",
+  "names": {
+    "zh": {
+      "name": "Varkala",
+      "region": "喀拉拉邦"
+    },
+    "es": {
+      "name": "Varkala",
+      "region": "Kerala"
+    },
+    "fr": {
+      "name": "Varkala",
+      "region": "Kérala"
+    },
+    "ja": {
+      "name": "Varkala",
+      "region": "ケーララ州"
+    },
+    "de": {
+      "name": "Varkala",
+      "region": "Kerala"
+    },
+    "pt": {
+      "name": "Varkala",
+      "region": "Querala"
+    },
+    "it": {
+      "name": "Varkala",
+      "region": "Kerala"
+    },
+    "ko": {
+      "name": "Varkala",
+      "region": "케랄라"
+    },
+    "hi": {
+      "name": "वर्कला",
+      "region": "केरल"
+    },
+    "pl": {
+      "name": "Varkala",
+      "region": "Kerala"
+    },
+    "ru": {
+      "name": "Варкала",
+      "region": "Керала"
+    },
+    "he": {
+      "name": "Varkala",
+      "region": "קרלה"
+    },
+    "fi": {
+      "name": "Varkala",
+      "region": "Kerala"
+    },
+    "ar": {
+      "name": "وركلا",
+      "region": "كيرلا"
+    },
+    "id": {
+      "name": "Varkala",
+      "region": "Kerala"
+    },
+    "tr": {
+      "name": "Varkala",
+      "region": "Kerala"
+    },
+    "vi": {
+      "name": "Varkala",
+      "region": "Kerala"
+    },
+    "ne": {
+      "name": "Varkala",
+      "region": "Kerala"
+    },
+    "th": {
+      "name": "Varkala",
+      "region": "Kerala"
+    }
+  },
+  "kind": "city",
+  "center": [
+    8.738,
+    76.7145
+  ],
+  "reach": 4200,
+  "population": 50000,
+  "populationSource": "https://www.openstreetmap.org/node/1185039574",
+  "qualifies": "Varkala has about 50,000 people.",
+  "osm": "node/1185039574",
+  "wikidata": "Q1012951",
+  "style": "varkala",
+  "maintainers": [
+    "rajivjc"
+  ],
+  "photos": null,
+  "most": 44200,
+  "counts": {
+    "mapped": 3283,
+    "drawn": 44200,
+    "recorded": 0,
+    "floors": 40,
+    "guessed": 44160,
+    "sections": 82,
+    "bridges": 4,
+    "trees": 60050,
+    "mappedTrees": 73,
+    "canopy": 429008
+  },
+  "relief": 65,
+  "built": "2026-12-28",
+  "added": "2026-12-28",
+  "view": {
+    "at": [
+      8.7362,
+      76.7037
+    ],
+    "facing": 330,
+    "distance": 220,
+    "rise": 0.14
+  },
+  "walk": {
+    "at": [
+      8.7352,
+      76.7039
+    ],
+    "facing": 315
+  },
+  "landmarks": [
+    {"id":"w104721494","name":"Varkala Cliff","also":["w104721492"]},
+    {"id":"r20105357","name":"Janardhana Temple","wikidata":"Q12060846","names":{"ru":"Храм Джанардана"}},
+    {"id":"w102624023","name":"Papanasam Beach","wikidata":"Q26794344","shape":[{"ends":[[8.7346,76.7042],[8.736,76.703]],"width":34,"low":0,"high":4},{"ends":[[8.736,76.703],[8.7376,76.7011]],"width":24,"low":0,"high":4}],"names":{}},
+    {"id":"w378516724","name":"Sivagiri Mutt"},
+    {"id":"w923287471","name":"Varkala Aquarium"}
+  ],
+  "private": [
+    "w822138496",
+    "w896683579",
+    "w899737248",
+    "w921924698",
+    "w922793558",
+    "w923019666",
+    "w950093872",
+    "w950106370",
+    "w950109784",
+    "w950127249",
+    "w950134871",
+    "w950135174",
+    "w1265474448",
+    "w921946371",
+    "w921786931",
+    "w908049287",
+    "w828672807",
+    "w835296330",
+    "n4597800634",
+    "n11415790858",
+    "n11418748112",
+    "n11417635085",
+    "n11415110883",
+    "n11417635083",
+    "n11415752692",
+    "w830597180"
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights along the water"
+    },
+    {
+      "name": "OpenGeoHub, GEDTM30 v1.2, edited by OpenCities",
+      "license": "CC BY 4.0",
+      "url": "https://zenodo.org/records/18887460",
+      "used": "Bare ground, with the sea cliffs drawn along their lines on OpenStreetMap"
+    },
+    {
+      "name": "Overture Maps Foundation, from Microsoft Global ML Building Footprints and Google Open Buildings",
+      "license": "ODbL-1.0 (Microsoft); CC BY 4.0, also offered under ODbL-1.0 (Google)",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Houses that OpenStreetMap doesn't have"
+    },
+    {
+      "name": "Contains modified Copernicus Sentinel data 2025; ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.org/en/data-access",
+      "used": "Where the ground is green and trees stand, and where there is farmland"
+    },
+    {
+      "name": "rajivjc",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/varkala-janardanaswamy-temple.mjs",
+      "used": "Shape of Janardhana Temple"
+    },
+    {
+      "name": "OpenStreetMap contributors; OpenGeoHub, GEDTM30 v1.2 (CC BY 4.0)",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/104721492",
+      "used": "Shape of Varkala Cliff"
+    },
+    {
+      "name": "OpenStreetMap contributors; OpenGeoHub, GEDTM30 v1.2 (CC BY 4.0)",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/104721494",
+      "used": "Shape of Varkala Cliff"
+    },
+    {
+      "name": "OpenStreetMap contributors; OpenGeoHub, GEDTM30 v1.2 (CC BY 4.0)",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/104725336",
+      "used": "Shape of South Cliff"
+    },
+    {
+      "name": "OpenStreetMap contributors; OpenGeoHub, GEDTM30 v1.2 (CC BY 4.0)",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/relation/5641402",
+      "used": "Shape of South Cliff"
+    },
+    {
+      "name": "Tuzanna / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Janardanaswamitemple-Entrance.jpg",
+      "used": "Photos that Janardhana Temple is drawn after"
+    },
+    {
+      "name": "Shajinss / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Janardhana_Swami_temple.jpg",
+      "used": "Photo that Janardhana Temple is drawn after"
+    },
+    {
+      "name": "Dev / Wikimedia Commons",
+      "license": "CC0 1.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Janardhana_swamy_temple.jpg",
+      "used": "Photo that Janardhana Temple is drawn after"
+    },
+    {
+      "name": "Alexey Komarov / Wikimedia Commons",
+      "license": "CC BY 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Janardanaswamy_Temple_-_panoramio_(1).jpg",
+      "used": "Photos that Janardhana Temple is drawn after"
+    },
+    {
+      "name": "Pratheepps / Wikimedia Commons",
+      "license": "public domain",
+      "url": "https://commons.wikimedia.org/wiki/File:Sivagiri_(1).jpg",
+      "used": "Photo that Sivagiri Mutt is drawn after"
+    },
+    {
+      "name": "Akhilan / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Varkala_Sivagiri_Mandapam.jpg",
+      "used": "Photo that Sivagiri Mutt is drawn after"
+    },
+    {
+      "name": "Shajinss / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Varkala_Beach_cliff.jpg",
+      "used": "Photo that Varkala Cliff and South Cliff are drawn after"
+    },
+    {
+      "name": "Shantham11 / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Papanasam_beach,_Varkala.jpg",
+      "used": "Photo that Varkala Cliff and South Cliff are drawn after"
+    },
+    {
+      "name": "Tuderna / Wikimedia Commons",
+      "license": "CC BY 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:South_Cliff_Varkala_-_panoramio.jpg",
+      "used": "Photos that Varkala Cliff and South Cliff are drawn after"
+    },
+    {
+      "name": "Alexey Komarov / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Varkala_Beach-2016-01-25.jpg",
+      "used": "Photo that Varkala Cliff and South Cliff are drawn after"
+    },
+    {
+      "name": "Alexey Komarov / Wikimedia Commons",
+      "license": "CC BY 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Varkala_beach_-_panoramio.jpg",
+      "used": "Photo that Varkala Cliff and South Cliff are drawn after"
+    },
+    {
+      "name": "Navaneeth Krishnan S / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Cliff_at_Varkala_beach.jpeg",
+      "used": "Photo that Varkala Cliff and South Cliff are drawn after"
+    }
+  ]
+}

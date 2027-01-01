@@ -1,6 +1,20 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { liftedFrom, shopsFrom } from "../src/builder/street.mjs";
+import { checkStreet } from "../src/check.mjs";
+
+test("street paths need four lists of valid shapes and any sett counts must fit their lists", () => {
+  const check = (paths) => checkStreet({ source: "OpenStreetMap", read: "2026-12-28", shops: [], paths }, { center: [49, 1], reach: 1000 });
+  const paths = { walk: [[4.5, 0, 0, 20, 0]], plazas: [[0, 0, 0, 10, 10, 0]], cycles: [[2.2, 0, -4, 20, -4]], blue: [] };
+  assert.deepEqual(check(), []);
+  assert.deepEqual(check(paths), []);
+  assert.deepEqual(check({ ...paths, setts: [1, 0] }), []);
+  for (const key of Object.keys(paths)) assert.match(check({ ...paths, [key]: undefined })[0], /paths/);
+  for (const bad of [{ walk: [[0, 0, 0, 20, 0]] }, { plazas: [[0, 0, 0, 10]] }, { blue: [[2, 0, 0, 10, 0, 8]] }, { cycles: [[2, 0.5, 0, 20, 0]] }, { walk: [[4, 0, 0, 9000, 0]] }]) {
+    assert.match(check({ ...paths, ...bad })[0], /paths/);
+  }
+  for (const setts of [null, [1], [1, 0, 0], [0.5, 0], [0, -1], [2, 0], [0, 2]]) assert.match(check({ ...paths, setts })[0], /setts/);
+});
 
 test("only buildings that really stand above the street are raised", () => {
   const b = (id, tags) => ({ type: "way", id, tags: { building: "yes", ...tags } });

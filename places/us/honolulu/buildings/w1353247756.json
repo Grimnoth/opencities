@@ -1,0 +1,9 @@
+{
+  "id": "w1353247756",
+  "name": "Tradewinds School",
+  "by": "andyszy",
+  "facts": {
+    "height": { "value": 4, "source": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/HI_NOAAMauiOahu_2_B20/ept.json", "checked": "2026-12-30" }
+  },
+  "notes": "Height of the main building's flat roof over the parking lot, from the 2020 laser scan. The shape is the model tradewinds-school, drawn by site/scripts/art/tradewinds.mjs."
+}

@@ -1,0 +1,10 @@
+{
+  "about": "Warm sand-colored limestone, cream plaster and pale stone towers with blue glass, under gray and light flat roofs on dry coastal ground.",
+  "walls": ["#dcc69c", "#cfb385", "#e8dcc2", "#c4a478", "#d9d2c4", "#9aaab4", "#bda27c"],
+  "roofs": ["#b0a998", "#99978f", "#c7c0b0"],
+  "ground": "#b8aa8a",
+  "road": "#646568",
+  "green": "#6d8049",
+  "tiles": ["#8f5a45", "#77756c", "#a07a5c"],
+  "glass": 0.4
+}

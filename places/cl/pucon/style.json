@@ -1,0 +1,30 @@
+{
+  "about": "Warm timber, pale stone and charcoal roofs inspired by the parish church and town hall, with forested slopes above Lake Villarrica.",
+  "walls": [
+    "#a57957",
+    "#815b46",
+    "#d5c6af",
+    "#b8aba0",
+    "#eadfc9",
+    "#ae9178"
+  ],
+  "roofs": [
+    "#717072",
+    "#878785",
+    "#595b60"
+  ],
+  "ground": "#998e75",
+  "road": "#67676a",
+  "green": "#577344",
+  "tiles": [
+    "#494a50",
+    "#696a6a",
+    "#834d3c",
+    "#51635c",
+    "#59463e"
+  ],
+  "wild": "#456641",
+  "rock": "#827e79",
+  "clear": 30000,
+  "glass": 0.35
+}

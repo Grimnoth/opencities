@@ -1,0 +1,18 @@
+{
+  "id": "w123198539",
+  "name": "Edifici al carrer del Parlament",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/street.json"
+  ],
+  "notes": "Mapped outline and overall height. Estimated plaster and roof colors. Ground-floor glazing near n2485081460. The map locates the premises. Door position, width and finish are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3762966,2.1619581],[41.3763011,2.1621916],[41.376337,2.1622335],[41.3764044,2.1623293],[41.3765437,2.1621437],[41.3764718,2.1620599],[41.3765122,2.162006],[41.3763865,2.1618324]],"top":17.5,"wall":"#b58a6a","windows":"separate","roofColor":"#a67f6a"},
+    {"outline":[[41.3763526,2.1622577],[41.3764015,2.1623272],[41.3764028,2.1623256],[41.3763539,2.1622561]],"top":2.98,"wall":"#a79079","windows":"none","roofColor":"#a79079"},
+    {"outline":[[41.376353,2.1622599],[41.376362,2.1622727],[41.3763629,2.1622717],[41.3763539,2.1622589]],"top":2.75,"wall":"#525d5e","windows":"none","roofColor":"#525d5e"},
+    {"outline":[[41.3763632,2.162274],[41.3763811,2.1622995],[41.3763818,2.1622986],[41.3763639,2.1622731]],"base":0.14,"top":2.75,"wall":"#525d5e","windows":"none","roofColor":"#525d5e"},
+    {"outline":[[41.3763821,2.1623008],[41.3764,2.1623263],[41.3764007,2.1623254],[41.3763828,2.1623]],"base":0.14,"top":2.75,"wall":"#525d5e","windows":"none","roofColor":"#525d5e"}
+  ]
+}

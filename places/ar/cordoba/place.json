@@ -1,0 +1,188 @@
+{
+  "id": "ar/cordoba",
+  "name": "Córdoba",
+  "region": "Córdoba",
+  "country": "Argentina",
+  "names": {
+    "zh": {
+      "name": "科尔多瓦",
+      "region": "科尔多瓦省"
+    },
+    "es": {
+      "name": "Córdoba",
+      "region": "Córdoba"
+    },
+    "fr": {
+      "name": "Córdoba",
+      "region": "Córdoba"
+    },
+    "ja": {
+      "name": "コルドバ",
+      "region": "コルドバ州"
+    },
+    "de": {
+      "name": "Córdoba",
+      "region": "Provinz Córdoba"
+    },
+    "pt": {
+      "name": "Córdova",
+      "region": "Córdova"
+    },
+    "it": {
+      "name": "Córdoba",
+      "region": "Cordova"
+    },
+    "ko": {
+      "name": "코르도바",
+      "region": "코르도바"
+    },
+    "hi": {
+      "name": "Córdoba",
+      "region": "Córdoba"
+    },
+    "pl": {
+      "name": "Córdoba",
+      "region": "Córdoba"
+    },
+    "ru": {
+      "name": "Кордова",
+      "region": "Кордова"
+    },
+    "he": {
+      "name": "קורדובה",
+      "region": "קורדובה"
+    },
+    "fi": {
+      "name": "Córdoba",
+      "region": "Córdoba"
+    },
+    "ar": {
+      "name": "كوردوبا",
+      "region": "كوردوبا"
+    },
+    "id": {
+      "name": "Córdoba",
+      "region": "Córdoba"
+    },
+    "tr": {
+      "name": "Córdoba",
+      "region": "Córdoba"
+    },
+    "vi": {
+      "name": "Córdoba",
+      "region": "Córdoba"
+    },
+    "ne": {
+      "name": "Córdoba",
+      "region": "Córdoba"
+    },
+    "th": {
+      "name": "กอร์โดบา",
+      "region": "กอร์โดบา"
+    }
+  },
+  "kind": "city",
+  "center": [
+    -31.4167,
+    -64.1834
+  ],
+  "reach": 12000,
+  "population": 1505250,
+  "populationSource": "https://www.argentina.gob.ar/pais/poblacion/centros",
+  "qualifies": "Córdoba has about 1,505,250 people.",
+  "osm": "relation/5167559",
+  "wikidata": "Q44210",
+  "style": "cordoba",
+  "maintainers": [
+    "gonzalolebron"
+  ],
+  "photos": null,
+  "most": 34000,
+  "counts": {
+    "mapped": 22811,
+    "drawn": 22811,
+    "recorded": 18217,
+    "floors": 2775,
+    "guessed": 1819,
+    "sections": 1227,
+    "bridges": 913,
+    "trees": 63123,
+    "mappedTrees": 3123,
+    "joined": 651811,
+    "blocks": 153575,
+    "canopy": 1339175
+  },
+  "relief": 156,
+  "built": "2026-12-28",
+  "added": "2026-12-28",
+  "view": {
+    "at": [
+      -31.4167,
+      -64.18455
+    ],
+    "facing": 285,
+    "distance": 240,
+    "rise": 0.34
+  },
+  "walk": {
+    "at": [
+      -31.4167,
+      -64.1839
+    ],
+    "facing": 262
+  },
+  "landmarks": [
+    {"id":"w1149552632","name":"Córdoba Cathedral","wikidata":"Q2942294","names":{"zh":"哥多華聖母升天主教座堂","es":"Catedral de Córdoba","fr":"Cathédrale Notre-Dame-de-l'Assomption de Córdoba","de":"Kathedrale von Córdoba","it":"Cattedrale di Notre-Dame-de-l'Assomption de Córdoba","ru":"Собор Успения Пресвятой Богородицы","id":"Katedral Córdoba"}},
+    {"id":"w1356799523","name":"Capuchin Church","wikidata":"Q5912812","names":{"zh":"嘉布遣會聖心教堂","es":"Iglesia del Sagrado Corazón de Jesús","it":"Chiesa del Sacro Cuore di Gesù","hi":"इग्लेसिया दे लोस कैपुचिनोस"}},
+    {"id":"w219439829","name":"Church of the Society of Jesus"},
+    {"id":"w417139372","name":"Faro del Bicentenario","wikidata":"Q5856553","names":{"es":"Faro del Bicentenario"}},
+    {"id":"r13797670","name":"Arco de Córdoba","wikidata":"Q5703135","names":{"zh":"科尔多瓦拱门","es":"Arco de Córdoba"}}
+  ],
+  "private": [
+    "w1107769698",
+    "w1221828803",
+    "w773225924",
+    "w1186968072",
+    "w1450998863",
+    "n4617236590",
+    "w1289300771"
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights along the water"
+    },
+    {
+      "name": "OpenGeoHub, GEDTM30 v1.2, edited by OpenCities",
+      "license": "CC BY 4.0",
+      "url": "https://zenodo.org/records/18887460",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Overture Maps Foundation, from Microsoft Global ML Building Footprints and Google Open Buildings, with heights from Google Open Buildings 2.5D Temporal (2023)",
+      "license": "ODbL-1.0 (Microsoft); CC BY 4.0, also offered under ODbL-1.0 (Google)",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Houses that OpenStreetMap doesn't have, and heights that nobody recorded"
+    },
+    {
+      "name": "Contains modified Copernicus Sentinel data 2026; ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.org/en/data-access",
+      "used": "Where the ground is green, how close trees stand, and where there is farmland"
+    },
+    {
+      "name": "gonzalolebron",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities",
+      "used": "Shape of Faro del Bicentenario"
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+ "id": "w223981024",
+ "name": "Holy Family Church",
+ "by": "gdilla",
+ "shapeSources": [
+  "https://open.canada.ca/data/en/dataset/0fe65119-e96e-4a57-8bfe-9d9245fba06b",
+  "https://www.openstreetmap.org/way/223981024"
+ ],
+ "notes": "Heights and roof slopes are read from Natural Resources Canada's laser scan at 1 m. The survey sees the spire at 28.2 m. How the tower steps into its spire, the windows and the colors are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     49.5043164,
+     -115.0642761
+    ],
+    [
+     49.5041681,
+     -115.0639119
+    ],
+    [
+     49.5043089,
+     -115.0637755
+    ],
+    [
+     49.5044578,
+     -115.0641397
+    ]
+   ],
+   "top": 14.6,
+   "roof": "gable",
+   "roofHeight": 6,
+   "wall": "#a35a47",
+   "windows": "separate",
+   "roofColor": "#585e63"
+  },
+  {
+   "outline": [
+    [
+     49.5042601,
+     -115.0638052
+    ],
+    [
+     49.5042099,
+     -115.0638539
+    ],
+    [
+     49.5042415,
+     -115.0639311
+    ],
+    [
+     49.5042917,
+     -115.0638825
+    ]
+   ],
+   "top": 28.2,
+   "roof": "pointed",
+   "roofHeight": 9.5,
+   "wall": "#a35a47",
+   "windows": "separate",
+   "roofColor": "#585e63"
+  }
+ ]
+}

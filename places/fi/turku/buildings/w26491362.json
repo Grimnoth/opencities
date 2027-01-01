@@ -1,0 +1,218 @@
+{
+ "id": "w26491362",
+ "name": "Turku Art Museum",
+ "by": "andyszy",
+ "shapeSources": [
+  "https://api.openstreetmap.org/api/0.6/way/26491362/full.json",
+  "https://commons.wikimedia.org/wiki/File:Turku_Museum_of_Art.jpg",
+  "https://commons.wikimedia.org/wiki/File:Turun_taidemuseo_2.jpg",
+  "https://turku.asiointi.fi/3d/pistepilvi/ (City of Turku laser scan, CC BY 4.0, via https://avoindata.suomi.fi/data/en_GB/dataset/turun-kaupungin-kaupunkitietomalli)"
+ ],
+ "notes": "Roof heights measured from the City of Turku open laser scan (2021, CC BY 4.0), relative to the mean ground just outside the footprint (hill site, ground 30-36 m above sea): front block ridge 23 m, central roof about 17.5 m, side roofs 12-13 m, one tower spire 36 m. The second corner tower's spire was not captured by the scan, so its 26 m top and its position are estimated from photos. Granite and zinc roof colors are estimated from Commons photos. Flagpoles are left out.",
+ "sections": [
+  {
+   "outline": [
+    [
+     60.453949,
+     22.261599
+    ],
+    [
+     60.454126,
+     22.262136
+    ],
+    [
+     60.454239,
+     22.261983
+    ],
+    [
+     60.454063,
+     22.261446
+    ]
+   ],
+   "top": 17.5,
+   "roof": "gable",
+   "roofHeight": 3.5,
+   "wall": "#b08a7a",
+   "roofColor": "#7d8a94",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     60.453894,
+     22.261674
+    ],
+    [
+     60.45407,
+     22.262211
+    ],
+    [
+     60.454126,
+     22.262136
+    ],
+    [
+     60.453949,
+     22.261599
+    ]
+   ],
+   "top": 12.5,
+   "roof": "flat",
+   "wall": "#b08a7a",
+   "roofColor": "#7d8a94",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     60.453938,
+     22.26181
+    ],
+    [
+     60.454028,
+     22.262082
+    ],
+    [
+     60.454076,
+     22.262018
+    ],
+    [
+     60.453986,
+     22.261745
+    ]
+   ],
+   "top": 23,
+   "roof": "gable",
+   "roofHeight": 5,
+   "wall": "#b08a7a",
+   "roofColor": "#7d8a94",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     60.453917,
+     22.261743
+    ],
+    [
+     60.453936,
+     22.261804
+    ],
+    [
+     60.453989,
+     22.261733
+    ],
+    [
+     60.453969,
+     22.261673
+    ]
+   ],
+   "top": 13.5,
+   "roof": "flat",
+   "wall": "#b08a7a",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     60.453938,
+     22.261714
+    ],
+    [
+     60.453958,
+     22.261774
+    ],
+    [
+     60.453988,
+     22.261734
+    ],
+    [
+     60.453968,
+     22.261674
+    ]
+   ],
+   "base": 13.5,
+   "top": 36.1,
+   "roof": "pointed",
+   "roofHeight": 14,
+   "wall": "#b08a7a",
+   "roofColor": "#7d8a94",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     60.454008,
+     22.262087
+    ],
+    [
+     60.454028,
+     22.262147
+    ],
+    [
+     60.454058,
+     22.262107
+    ],
+    [
+     60.454038,
+     22.262047
+    ]
+   ],
+   "top": 22,
+   "roof": "flat",
+   "wall": "#b08a7a",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     60.454008,
+     22.262087
+    ],
+    [
+     60.454028,
+     22.262147
+    ],
+    [
+     60.454058,
+     22.262107
+    ],
+    [
+     60.454038,
+     22.262047
+    ]
+   ],
+   "base": 22,
+   "top": 26,
+   "roof": "pointed",
+   "roofHeight": 4,
+   "wall": "#b08a7a",
+   "roofColor": "#7d8a94",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     60.454135,
+     22.261523
+    ],
+    [
+     60.454227,
+     22.261803
+    ],
+    [
+     60.45426,
+     22.261758
+    ],
+    [
+     60.454168,
+     22.261478
+    ]
+   ],
+   "top": 12,
+   "roof": "flat",
+   "wall": "#b08a7a",
+   "roofColor": "#7d8a94",
+   "windows": "separate"
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+name: Stale pull requests
+# Once a day, reminds and then closes city and building pull requests that wait for their contributor. A maintainer starts that with the label "waiting-on-contributor".
+# The rules are in docs/reviewing.md, "A pull request that waits for its contributor". It runs only the code on main.
+# The repository variable STALE turns it on: with anything but "on" it only says what it would do.
+on:
+  schedule:
+    - cron: "17 14 * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+  checks: read # When a commit was pushed
+  issues: write # The label and the comments
+  pull-requests: write # To close one
+concurrency: stale
+jobs:
+  stale:
+    if: github.repository == 'william-wei-zhu/opencities' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: site/scripts
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node site/scripts/stale.mjs ${{ vars.STALE == 'on' && '--go' || '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}

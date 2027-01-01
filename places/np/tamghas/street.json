@@ -1,0 +1,324 @@
+{
+  "source": "OpenStreetMap contributors",
+  "license": "ODbL",
+  "read": "2026-12-30",
+  "timeZone": "Asia/Kathmandu",
+  "raised": {},
+  "buried": [],
+  "shops": [
+    {
+      "id": "n3143163317",
+      "name": "Bajaj Showroom",
+      "kind": "motorcycle",
+      "at": [
+        28.06634,
+        83.24802
+      ]
+    },
+    {
+      "id": "n3143171518",
+      "name": "Global IME ATM",
+      "kind": "bank",
+      "at": [
+        28.06637,
+        83.24421
+      ]
+    },
+    {
+      "id": "n4237318032",
+      "name": "sneha mobile center",
+      "kind": "mobile_phone",
+      "at": [
+        28.06584,
+        83.2435
+      ]
+    },
+    {
+      "id": "n9797917325",
+      "name": "SWomi",
+      "kind": "bank",
+      "at": [
+        28.07427,
+        83.24033
+      ]
+    },
+    {
+      "id": "n9797917326",
+      "name": "Manakamana",
+      "kind": "bank",
+      "at": [
+        28.07323,
+        83.23884
+      ]
+    },
+    {
+      "id": "n9797917327",
+      "name": "Adhikhola",
+      "kind": "bank",
+      "at": [
+        28.07065,
+        83.24043
+      ]
+    },
+    {
+      "id": "n9797917328",
+      "name": "Shine",
+      "kind": "bank",
+      "at": [
+        28.06966,
+        83.24003
+      ]
+    },
+    {
+      "id": "n9797917329",
+      "name": "BOK",
+      "kind": "bank",
+      "at": [
+        28.06834,
+        83.24803
+      ]
+    },
+    {
+      "id": "n9797917330",
+      "name": "CYC",
+      "kind": "bank",
+      "at": [
+        28.06813,
+        83.25099
+      ]
+    },
+    {
+      "id": "n9797917331",
+      "name": "Garima",
+      "kind": "bank",
+      "at": [
+        28.06748,
+        83.24689
+      ]
+    },
+    {
+      "id": "n9797917332",
+      "name": "NMB",
+      "kind": "bank",
+      "at": [
+        28.06698,
+        83.24547
+      ]
+    },
+    {
+      "id": "n9797917333",
+      "name": "Mega",
+      "kind": "bank",
+      "at": [
+        28.06681,
+        83.24504
+      ]
+    },
+    {
+      "id": "n9797917334",
+      "name": "Prabhu",
+      "kind": "bank",
+      "at": [
+        28.06654,
+        83.24471
+      ]
+    },
+    {
+      "id": "n9797917335",
+      "name": "NIC",
+      "kind": "bank",
+      "at": [
+        28.06633,
+        83.24791
+      ]
+    },
+    {
+      "id": "n9797917336",
+      "name": "Dhaulagiri",
+      "kind": "bank",
+      "at": [
+        28.06611,
+        83.24537
+      ]
+    },
+    {
+      "id": "n9797917337",
+      "name": "Mirmire",
+      "kind": "bank",
+      "at": [
+        28.06075,
+        83.24643
+      ]
+    },
+    {
+      "id": "n9797917338",
+      "name": "Chhimek",
+      "kind": "bank",
+      "at": [
+        28.06024,
+        83.24798
+      ]
+    },
+    {
+      "id": "n9797917339",
+      "name": "Infinity",
+      "kind": "bank",
+      "at": [
+        28.06012,
+        83.2482
+      ]
+    },
+    {
+      "id": "n9797917340",
+      "name": "CivilMF",
+      "kind": "bank",
+      "at": [
+        28.0567,
+        83.24665
+      ]
+    },
+    {
+      "id": "n9797917343",
+      "name": "EBL",
+      "kind": "bank",
+      "at": [
+        28.06748,
+        83.24254
+      ]
+    },
+    {
+      "id": "n9797917344",
+      "name": "BOK",
+      "kind": "bank",
+      "at": [
+        28.06839,
+        83.24803
+      ]
+    },
+    {
+      "id": "w302697778",
+      "name": "Shine-Resunga Bikas Bank.",
+      "kind": "bank",
+      "at": [
+        28.06656,
+        83.24448
+      ],
+      "address": "Naya Bazar Road"
+    },
+    {
+      "id": "w302697823",
+      "name": "Global IME Bank",
+      "kind": "bank",
+      "at": [
+        28.0663,
+        83.24418
+      ],
+      "address": "Putali Bazar"
+    },
+    {
+      "id": "w302698020",
+      "name": "Nepal SBI Bank",
+      "kind": "bank",
+      "at": [
+        28.06639,
+        83.24615
+      ],
+      "address": "Bus Park Road"
+    },
+    {
+      "id": "w302698092",
+      "name": "Shiva Shakti Chalachitra Mandir",
+      "kind": "cinema",
+      "at": [
+        28.0657,
+        83.24424
+      ],
+      "address": "Putali Bazar"
+    },
+    {
+      "id": "w303712475",
+      "name": "Agricultural Development Bank",
+      "kind": "bank",
+      "at": [
+        28.06801,
+        83.2465
+      ],
+      "hours": "24/7"
+    },
+    {
+      "id": "w303712477",
+      "name": "Pandav Fancy Stores",
+      "kind": "clothes",
+      "at": [
+        28.06687,
+        83.24342
+      ],
+      "hours": "Mo-Fr 08:30-20:00"
+    },
+    {
+      "id": "w306391560",
+      "name": "Bhanu Restaurant",
+      "kind": "restaurant",
+      "at": [
+        28.06568,
+        83.24335
+      ],
+      "cuisine": "regional"
+    },
+    {
+      "id": "w309002058",
+      "name": "Banijya Bank",
+      "kind": "bank",
+      "at": [
+        28.06708,
+        83.24577
+      ]
+    },
+    {
+      "id": "w309002082",
+      "name": "Pandey Hotel",
+      "kind": "cafe",
+      "at": [
+        28.07103,
+        83.2474
+      ]
+    },
+    {
+      "id": "w314068770",
+      "name": "Dipa Pabha Stores",
+      "kind": "paint",
+      "at": [
+        28.0658,
+        83.24365
+      ]
+    },
+    {
+      "id": "w314068771",
+      "name": "4 star restaurant",
+      "kind": "restaurant",
+      "at": [
+        28.06574,
+        83.24367
+      ],
+      "cuisine": "regional"
+    },
+    {
+      "id": "w314068774",
+      "name": "Prakash Medical Hall",
+      "kind": "pharmacy",
+      "at": [
+        28.06707,
+        83.24541
+      ]
+    },
+    {
+      "id": "w314069090",
+      "name": "Saru Medical Hall",
+      "kind": "pharmacy",
+      "at": [
+        28.0659,
+        83.24324
+      ]
+    }
+  ]
+}

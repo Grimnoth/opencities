@@ -1,0 +1,193 @@
+{
+  "id": "us/westchase",
+  "name": "Westchase",
+  "region": "Florida",
+  "country": "United States",
+  "names": {
+    "zh": {
+      "name": "Westchase",
+      "region": "佛罗里达州"
+    },
+    "es": {
+      "name": "Westchase",
+      "region": "Florida"
+    },
+    "fr": {
+      "name": "Westchase",
+      "region": "Floride"
+    },
+    "ja": {
+      "name": "Westchase",
+      "region": "フロリダ州"
+    },
+    "de": {
+      "name": "Westchase",
+      "region": "Florida"
+    },
+    "pt": {
+      "name": "Westchase",
+      "region": "Flórida"
+    },
+    "it": {
+      "name": "Westchase",
+      "region": "Florida"
+    },
+    "ko": {
+      "name": "Westchase",
+      "region": "플로리다"
+    },
+    "hi": {
+      "name": "Westchase",
+      "region": "फ़्लोरिडा"
+    },
+    "pl": {
+      "name": "Westchase",
+      "region": "Floryda"
+    },
+    "ru": {
+      "name": "Westchase",
+      "region": "Флорида"
+    },
+    "he": {
+      "name": "Westchase",
+      "region": "פלורידה"
+    },
+    "fi": {
+      "name": "Westchase",
+      "region": "Florida"
+    },
+    "ar": {
+      "name": "Westchase",
+      "region": "فلوريدا"
+    },
+    "id": {
+      "name": "Westchase",
+      "region": "Florida"
+    },
+    "tr": {
+      "name": "Westchase",
+      "region": "Florida"
+    },
+    "vi": {
+      "name": "Westchase",
+      "region": "Florida"
+    },
+    "ne": {
+      "name": "Westchase",
+      "region": "फ्लोरिडा"
+    },
+    "th": {
+      "name": "Westchase",
+      "region": "รัฐฟลอริดา"
+    }
+  },
+  "kind": "city",
+  "center": [
+    28.0555,
+    -82.611
+  ],
+  "reach": 3000,
+  "population": 25952,
+  "populationSource": "https://www.openstreetmap.org/node/154340130",
+  "qualifies": "Westchase has about 25,952 people.",
+  "osm": "node/154340130",
+  "wikidata": "Q2464007",
+  "within": null,
+  "alone": {
+    "source": "https://www.openstreetmap.org/node/154340130",
+    "checked": "2026-12-31"
+  },
+  "style": "florida",
+  "maintainers": [
+    "dickinsonre"
+  ],
+  "photos": [
+    600,
+    1380,
+    3150
+  ],
+  "counts": {
+    "mapped": 12010,
+    "drawn": 12010,
+    "recorded": 470,
+    "floors": 106,
+    "guessed": 11434,
+    "sections": 60,
+    "bridges": 3,
+    "trees": 43143,
+    "mappedTrees": 475,
+    "canopy": 161672,
+    "measured": 7273,
+    "notMeasured": 4737
+  },
+  "relief": 11,
+  "built": "2026-12-31",
+  "added": "2026-12-31",
+  "view": {
+    "at": [
+      28.04791,
+      -82.61612
+    ],
+    "facing": 320,
+    "distance": 520,
+    "rise": 0.35
+  },
+  "walk": {
+    "at": [
+      28.04701,
+      -82.61672
+    ],
+    "facing": 320,
+    "rise": 0.05
+  },
+  "landmarks": [
+    {
+      "id": "w479722050",
+      "name": "Maureen B. Gauzza Public Library"
+    },
+    {
+      "id": "w488571434",
+      "name": "Westchase Golf Club"
+    },
+    {
+      "id": "r17590900",
+      "name": "Westchase Elementary School"
+    },
+    {
+      "id": "w233267855",
+      "name": "Bayanihan Filipino Cultural Center"
+    },
+    {
+      "id": "w1040863397",
+      "name": "Westtown Church"
+    }
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "USDA NAIP through USGS",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+      "used": "Aerial photos, and where trees stand in parks"
+    },
+    {
+      "name": "US Geological Survey 3DEP",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "used": "Building heights, ground heights and trees from the 2018 and 2011 and 2007 laser scans"
+    }
+  ],
+  "measured": "2026-12-31",
+  "heights": "Measured by the 2018 and 2011 and 2007 laser scans where possible, otherwise from OpenStreetMap or estimated"
+}

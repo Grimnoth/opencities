@@ -1,0 +1,19 @@
+{
+  "id": "w1283576971",
+  "name": "Edifici a prop del carrer de Blai",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/street.json"
+  ],
+  "notes": "Mapped outline and overall height. Open floor data show a change from one level to 6 levels. Lower roof heights and plaster colors are estimates. The street indicates the vicinity only. Ground-floor glazing near n13250794382. The map locates the premises. Door position, width and finish are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3739565,2.1633111],[41.3739071,2.1634369],[41.3739341,2.1634548],[41.373943,2.1634548],[41.3740104,2.1635027],[41.3740598,2.163383],[41.373988,2.1633291]],"top":4,"wall":"#cfae8c","windows":"separate","roofColor":"#a67f6a"},
+    {"outline":[[41.373941,2.1634548],[41.3739446,2.1634559],[41.3740104,2.1635027],[41.3740592,2.1633825],[41.3739895,2.1633303],[41.3739691,2.1633827],[41.3739983,2.163402],[41.3739882,2.163427],[41.3739599,2.163407]],"base":4,"top":21,"wall":"#cfae8c","windows":"separate","roofColor":"#a67f6a"},
+    {"outline":[[41.3740128,2.1634997],[41.374034,2.1634483],[41.3740325,2.1634472],[41.3740113,2.1634986]],"top":3.31,"wall":"#b69a7c","windows":"none","roofColor":"#b69a7c"},
+    {"outline":[[41.3740143,2.1634985],[41.3740196,2.1634856],[41.3740186,2.1634849],[41.3740133,2.1634977]],"top":3,"wall":"#575251","windows":"none","roofColor":"#575251"},
+    {"outline":[[41.3740202,2.1634837],[41.3740339,2.1634505],[41.374033,2.1634499],[41.3740193,2.1634831]],"base":0.46,"top":3,"wall":"#575251","windows":"none","roofColor":"#575251"}
+  ]
+}

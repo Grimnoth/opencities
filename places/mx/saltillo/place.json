@@ -1,0 +1,174 @@
+{
+  "id": "mx/saltillo",
+  "name": "Saltillo",
+  "region": "Coahuila",
+  "country": "Mexico",
+  "names": {
+    "zh": {
+      "name": "Saltillo",
+      "region": "科阿韦拉州"
+    },
+    "es": {
+      "name": "Saltillo",
+      "region": "Coahuila"
+    },
+    "fr": {
+      "name": "Saltillo",
+      "region": "Coahuila"
+    },
+    "ja": {
+      "name": "Saltillo",
+      "region": "コアウィラ州"
+    },
+    "de": {
+      "name": "Saltillo",
+      "region": "Coahuila"
+    },
+    "pt": {
+      "name": "Saltillo",
+      "region": "Coahuila"
+    },
+    "it": {
+      "name": "Saltillo",
+      "region": "Coahuila"
+    },
+    "ko": {
+      "name": "살티요",
+      "region": "Coahuila"
+    },
+    "hi": {
+      "name": "Saltillo",
+      "region": "Coahuila"
+    },
+    "pl": {
+      "name": "Saltillo",
+      "region": "Coahuila"
+    },
+    "ru": {
+      "name": "Сальтильо",
+      "region": "Коауила"
+    },
+    "he": {
+      "name": "Saltillo",
+      "region": "Coahuila"
+    },
+    "fi": {
+      "name": "Saltillo",
+      "region": "Coahuila"
+    },
+    "ar": {
+      "name": "سالتيو",
+      "region": "كواويلا"
+    },
+    "id": {
+      "name": "Saltillo",
+      "region": "Coahuila"
+    },
+    "tr": {
+      "name": "Saltillo",
+      "region": "Coahuila"
+    },
+    "vi": {
+      "name": "Saltillo",
+      "region": "Coahuila"
+    },
+    "ne": {
+      "name": "Saltillo",
+      "region": "Coahuila"
+    },
+    "th": {
+      "name": "Saltillo",
+      "region": "Coahuila"
+    }
+  },
+  "kind": "city",
+  "center": [
+    25.4216,
+    -100.9997
+  ],
+  "reach": 6000,
+  "population": 864431,
+  "populationSource": "https://www.openstreetmap.org/node/611897092",
+  "qualifies": "Saltillo has about 864,431 people.",
+  "osm": "node/611897092",
+  "wikidata": "Q53077",
+  "style": "saltillo",
+  "maintainers": [
+    "gonzaloovi"
+  ],
+  "private": [
+    "n1513595185"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 1533,
+    "drawn": 1533,
+    "recorded": 1335,
+    "floors": 149,
+    "guessed": 49,
+    "sections": 26,
+    "bridges": 367,
+    "trees": 60007,
+    "mappedTrees": 7,
+    "joined": 210885,
+    "blocks": 58411,
+    "canopy": 120496
+  },
+  "relief": 401,
+  "built": "2026-12-29",
+  "added": "2026-12-29",
+  "view": {
+    "at": [
+      25.4218,
+      -101.0001
+    ],
+    "facing": 121,
+    "distance": 330,
+    "rise": 0.3
+  },
+  "landmarks": [
+    {"id":"w89826767","wikidata":"Q5758554","name":"Catedral de Santiago","names":{"es":"Catedral de Saltillo","id":"Katedral Saltillo"}},
+    {"id":"w69111068","name":"Museo del Desierto","wikidata":"Q24502406","names":{"zh":"沙漠博物館","es":"Museo del Desierto","fr":"Musée du Désert","ru":"Мексиканский музей пустыни"}},
+    {"id":"w89826785","name":"Museo de las Aves de México","wikidata":"Q6034329","names":{"es":"Museo de las Aves de México","de":"Vogelmuseum von Mexiko"}},
+    {"id":"w180616456","name":"Ateneo Fuente","wikidata":"Q5710560","names":{"es":"Ateneo Fuente"}},
+    {"id":"w68096698","name":"Alameda de Zaragoza","shape":[{"ends":[[25.42336,-101.00963],[25.42658,-101.0078]],"width":145,"low":115,"high":127}]}
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights along the water"
+    },
+    {
+      "name": "OpenGeoHub, GEDTM30 v1.2, edited by OpenCities",
+      "license": "CC BY 4.0",
+      "url": "https://zenodo.org/records/18887460",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Overture Maps Foundation, from Microsoft Global ML Building Footprints and Google Open Buildings, with heights from Google Open Buildings 2.5D Temporal (2023)",
+      "license": "ODbL-1.0 (Microsoft); CC BY 4.0, also offered under ODbL-1.0 (Google)",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Houses that OpenStreetMap doesn't have, and heights that nobody recorded"
+    },
+    {
+      "name": "Contains modified Copernicus Sentinel data 2026; ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.org/en/data-access",
+      "used": "Where the ground is green, how close trees stand, and where there is farmland"
+    },
+    {
+      "name": "gonzaloovi",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/saltillo.mjs",
+      "used": "Shape of Catedral de Santiago"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "id": "w104105714",
+  "name": "Seattle Washington Temple",
+  "by": "tbrecheisen",
+  "facts": {
+    "height": { "value": 54.6, "source": "https://churchofjesuschristtemples.org/seattle-washington-temple/", "checked": "2026-12-28" }
+  },
+  "notes": "The published height counts the statue on the mast, which the model leaves out."
+}

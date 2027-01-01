@@ -1,0 +1,17 @@
+{
+  "id": "w1274231052",
+  "name": "Edifici a prop del carrer de Magalhaes",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json"
+  ],
+  "notes": "Mapped outline and overall height. Open floor data show a change from 8 levels to 10 levels. Lower roof heights and plaster colors are estimates. The street indicates the vicinity only. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3714188,2.166077],[41.3714278,2.166059],[41.3714098,2.166041],[41.3713424,2.1661608],[41.3714547,2.1662685],[41.3714862,2.1662566],[41.3715086,2.1661428],[41.3714727,2.1661069],[41.3714592,2.1661249],[41.3714323,2.1660949]],"top":27.8,"wall":"#d5cfc2","windows":"separate","roofColor":"#b9a592"},
+    {"outline":[[41.3713547,2.1661389],[41.371459,2.1662465],[41.3714853,2.1662024],[41.3714761,2.1661922],[41.3714965,2.166157],[41.3714911,2.1661513],[41.3715014,2.1661356],[41.3714877,2.1661219],[41.3714501,2.1661834],[41.3714279,2.1661603],[41.3714178,2.1661767],[41.3713891,2.1661462],[41.3713989,2.1661293],[41.3713744,2.1661039]],"base":27.8,"top":34.5,"wall":"#d5cfc2","windows":"separate","roofColor":"#b9a592"},
+    {"outline":[[41.3713744,2.1661039],[41.3713989,2.1661293],[41.3713891,2.1661462],[41.3714178,2.1661767],[41.3714279,2.1661603],[41.371407,2.1661376],[41.3714324,2.166095],[41.3714194,2.1660778],[41.3714278,2.166059],[41.3714098,2.166041]],"base":27.8,"top":31.15,"wall":"#d5cfc2","windows":"separate","roofColor":"#b9a592"},
+    {"outline":[[41.3714501,2.1661834],[41.3714877,2.1661219],[41.3714727,2.1661069],[41.3714607,2.1661229],[41.3714533,2.1661183],[41.3714279,2.1661603]],"base":27.8,"top":31.15,"wall":"#d5cfc2","windows":"separate","roofColor":"#b9a592"}
+  ]
+}

@@ -96,7 +96,11 @@
   "maintainers": [
     "luisns"
   ],
-  "photos": null,
+  "photos": [
+    1200,
+    2760,
+    6300
+  ],
   "counts": {
     "mapped": 12898,
     "drawn": 12898,
@@ -104,14 +108,15 @@
     "floors": 1268,
     "guessed": 448,
     "sections": 599,
-    "bridges": 22,
-    "trees": 75601,
+    "bridges": 26,
+    "trees": 84125,
     "mappedTrees": 24175,
-    "joined": 49041,
-    "blocks": 25595
+    "joined": 49035,
+    "blocks": 25583,
+    "canopy": 1591002
   },
   "relief": 247,
-  "built": "2026-12-28",
+  "built": "2026-12-30",
   "added": "2026-12-28",
   "view": {
     "at": [
@@ -201,10 +206,34 @@
       "used": "Houses that OpenStreetMap doesn't have, and heights that nobody recorded"
     },
     {
+      "name": "Contains modified Copernicus Sentinel data 2026; ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.org/en/data-access",
+      "used": "Where the ground is green, how close trees stand, and where there is farmland"
+    },
+    {
       "name": "luisns",
       "license": "MIT",
       "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/valdivia.mjs",
       "used": "Shape of Submarino O'Brien"
+    },
+    {
+      "name": "luisns",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/valdivia-kunstmann.mjs",
+      "used": "Shape of Museo de la Cerveza"
+    },
+    {
+      "name": "luisns",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/valdivia-plaza.mjs",
+      "used": "Shape of Plaza de la República and its bandstand"
+    },
+    {
+      "name": "Contains modified Copernicus Sentinel data 2026",
+      "license": "Copernicus Sentinel data terms (free, full and open)",
+      "url": "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice",
+      "used": "Aerial photos"
     }
   ]
 }

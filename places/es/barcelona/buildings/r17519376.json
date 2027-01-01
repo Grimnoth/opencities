@@ -1,0 +1,15 @@
+{
+  "id": "r17519376",
+  "name": "Edifici a prop del carrer del Roser",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json"
+  ],
+  "notes": "Mapped outline and overall height. Open floor data show a change from one level to 5 levels. Lower roof heights and plaster colors are estimates. The street indicates the vicinity only. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.374235,2.1668492],[41.3742036,2.1669211],[41.3741407,2.1670947],[41.3742395,2.1671546],[41.3743024,2.166981],[41.3742889,2.166975],[41.3742889,2.166963],[41.3743024,2.166975],[41.3743293,2.1669091],[41.3742575,2.1668612]],"top":4,"wall":"#d5cfc2","windows":"separate","roofColor":"#a9a59c"},
+    {"outline":[[41.3743013,2.166984],[41.3742037,2.1669207],[41.3741414,2.1670951],[41.3742393,2.1671544]],"base":4,"top":17.5,"wall":"#d5cfc2","windows":"separate","roofColor":"#a9a59c"}
+  ]
+}

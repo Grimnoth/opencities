@@ -1,0 +1,94 @@
+{
+  "id": "np/taulihawa",
+  "name": "Taulihawa",
+  "region": "Lumbini Province",
+  "country": "Nepal",
+  "names": {
+    "ja": {
+      "name": "トウリハワ",
+      "region": "ルンビニ州"
+    },
+    "hi": {
+      "name": "कपिलवस्तु",
+      "region": "लुम्बिनी प्रदेश"
+    },
+    "ne": {
+      "name": "कपिलवस्तु",
+      "region": "लुम्बिनी प्रदेश"
+    }
+  },
+  "kind": "city",
+  "center": [
+    27.54365,
+    83.05257
+  ],
+  "reach": 4000,
+  "elevation": 102.9,
+  "population": 88874,
+  "populationSource": "https://www.citypopulation.de/en/nepal/mun/admin/kapilbastu/50004__kapilvastu/",
+  "qualifies": "Taulihawa (Kapilvastu) has about 88,874 people.",
+  "osm": "node/2246485364",
+  "wikidata": "Q955882",
+  "style": "city",
+  "maintainers": [
+    "meravi"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 12476,
+    "drawn": 12476,
+    "recorded": 0,
+    "floors": 6,
+    "guessed": 12470,
+    "sections": 0,
+    "bridges": 4,
+    "trees": 26827,
+    "mappedTrees": 0
+  },
+  "relief": 12,
+  "built": "2026-12-30",
+  "added": "2026-12-30",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "private": [
+    "w939610954",
+    "w945739452",
+    "w956567794",
+    "w1080496694"
+  ],
+  "view": {
+    "at": [
+      27.57588,
+      83.05481
+    ],
+    "facing": 0,
+    "distance": 400,
+    "rise": 0.3
+  },
+  "walk": {
+    "at": [
+      27.5755,
+      83.05481
+    ],
+    "facing": 0
+  },
+  "landmarks": [
+    {"id":"r19990298","name":"Tilaurakot","wikidata":"Q30610827","shape":[{"ends":[[27.5757,83.0546],[27.57605,83.055]],"width":40,"low":0,"high":14}],"names":{"zh":"迦毗羅衛","es":"Kapilavastu","fr":"Kapilavastu","ja":"カピラ城","pt":"Capilavastu","it":"Kapilavastu","ko":"카필라바스투","hi":"कपिलवस्तु","ru":"Капилавасту","he":"קאפילוואסטו","id":"Kapilavastu","vi":"Kapilavastu","ne":"कपिलवस्तु","th":"กบิลพัสดุ์"}},
+    {"id":"w789810840","name":"Buddha Padma School"},
+    {"id":"w936684960","name":"Buddha Jyoti Secondary School"},
+    {"id":"w949587556","name":"Siddhartha Vidya Mandir"},
+    {"id":"w770357965","name":"Agricultural Development Bank"}
+  ]
+}

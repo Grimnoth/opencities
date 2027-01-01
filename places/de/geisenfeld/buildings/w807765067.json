@@ -1,0 +1,66 @@
+{
+ "id": "w807765067",
+ "name": "Münchener Straße 56d",
+ "by": "Soachkatzl",
+ "shapeSources": [
+  "https://download1.bayernwolke.de/a/lod2/citygml/692_5394.gml",
+  "https://www.mapillary.com/app/?pKey=1200600241897853"
+ ],
+ "notes": "Walls, eaves and roofs follow the state's 3D model (LoD2). Colors, and the windows and doors of the walls seen from the street, are measured on openly licensed street photos, straightened with the surveyed walls, so they can be off by a few decimeters. Lettering and signs are left out. The other walls and whatever cars and hedges hide are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     48.6770147,
+     11.6182986
+    ],
+    [
+     48.6770269,
+     11.6183782
+    ],
+    [
+     48.677075,
+     11.6183614
+    ],
+    [
+     48.6770627,
+     11.618282
+    ]
+   ],
+   "top": 10.82,
+   "roofColor": "#5e473c",
+   "roof": "slope",
+   "roofHeight": 4.29,
+   "slopeToward": 347,
+   "wall": "#e3ded2",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     48.6769617,
+     11.6183169
+    ],
+    [
+     48.6769739,
+     11.6183967
+    ],
+    [
+     48.6770269,
+     11.6183782
+    ],
+    [
+     48.6770147,
+     11.6182986
+    ]
+   ],
+   "top": 10.82,
+   "roofColor": "#5e473c",
+   "roof": "slope",
+   "roofHeight": 4.73,
+   "slopeToward": 167,
+   "wall": "#e3ded2",
+   "windows": "separate"
+  }
+ ]
+}

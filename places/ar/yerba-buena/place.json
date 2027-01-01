@@ -1,0 +1,175 @@
+{
+  "id": "ar/yerba-buena",
+  "name": "Yerba Buena",
+  "region": "Tucumán",
+  "country": "Argentina",
+  "names": {
+    "zh": {
+      "name": "Yerba Buena",
+      "region": "图库曼省"
+    },
+    "es": {
+      "name": "Yerba Buena",
+      "region": "Tucumán"
+    },
+    "fr": {
+      "name": "Yerba Buena",
+      "region": "Tucumán"
+    },
+    "ja": {
+      "name": "Yerba Buena",
+      "region": "トゥクマン州"
+    },
+    "de": {
+      "name": "Yerba Buena",
+      "region": "Tucumán"
+    },
+    "pt": {
+      "name": "Yerba Buena",
+      "region": "Tucumán"
+    },
+    "it": {
+      "name": "Yerba Buena",
+      "region": "Tucumán"
+    },
+    "ko": {
+      "name": "Yerba Buena",
+      "region": "Tucumán"
+    },
+    "hi": {
+      "name": "Yerba Buena",
+      "region": "Tucumán"
+    },
+    "pl": {
+      "name": "Yerba Buena",
+      "region": "Tucumán"
+    },
+    "ru": {
+      "name": "Yerba Buena",
+      "region": "Тукуман"
+    },
+    "he": {
+      "name": "Yerba Buena",
+      "region": "טוקומאן"
+    },
+    "fi": {
+      "name": "Yerba Buena",
+      "region": "Tucumán"
+    },
+    "ar": {
+      "name": "Yerba Buena",
+      "region": "Tucumán"
+    },
+    "id": {
+      "name": "Yerba Buena",
+      "region": "Tucumán"
+    },
+    "tr": {
+      "name": "Yerba Buena",
+      "region": "Tucumán"
+    },
+    "vi": {
+      "name": "Yerba Buena",
+      "region": "Tucumán"
+    },
+    "ne": {
+      "name": "Yerba Buena",
+      "region": "Tucumán"
+    },
+    "th": {
+      "name": "Yerba Buena",
+      "region": "Tucumán"
+    }
+  },
+  "kind": "city",
+  "center": [
+    -26.805,
+    -65.315
+  ],
+  "reach": 7500,
+  "population": 41245,
+  "populationSource": "https://www.openstreetmap.org/relation/3486116",
+  "qualifies": "Yerba Buena has about 41,245 people.",
+  "osm": "relation/3486116",
+  "wikidata": "Q1719036",
+  "style": "yerba-buena",
+  "maintainers": [
+    "gonzalolebron"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 3694,
+    "drawn": 3694,
+    "recorded": 3620,
+    "floors": 26,
+    "guessed": 48,
+    "sections": 12,
+    "bridges": 12,
+    "trees": 60139,
+    "mappedTrees": 139,
+    "joined": 136042,
+    "blocks": 57394,
+    "canopy": 2560832
+  },
+  "relief": 979,
+  "built": "2026-12-29",
+  "added": "2026-12-28",
+  "view": {
+    "at": [
+      -26.8125,
+      -65.2968
+    ],
+    "facing": 283,
+    "distance": 650,
+    "rise": 0.16
+  },
+  "landmarks": [
+    {"id":"n2000655530","name":"Cristo Bendicente","wikidata":"Q5791645","names":{"es":"Cristo Bendicente","it":"Cristo Bendicente","hi":"क्रिस्तो बेंडिसेंते"}},
+    {"id":"w251672161","name":"Residencia Universitaria ruins","names":{"es":"Ruinas de la Residencia Universitaria"}},
+    {"id":"n4557975293","name":"Reserva Ecológica Horco Molle","shape":[{"ends":[[-26.79278,-65.3164],[-26.79314,-65.3164]],"width":40,"low":208,"high":220}],"names":{"es":"Reserva Ecológica Horco Molle"}},
+    {"id":"w95263767","name":"Shopping Yerba Buena","names":{"es":"Shopping Yerba Buena"}},
+    {"id":"w96019008","name":"Portal Tucumán Shopping","names":{"es":"Portal Tucumán Shopping"}}
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights along the water"
+    },
+    {
+      "name": "OpenGeoHub, GEDTM30 v1.2, edited by OpenCities",
+      "license": "CC BY 4.0",
+      "url": "https://zenodo.org/records/18887460",
+      "used": "Ground heights, with the land under the widest roofs laid on the slope around it"
+    },
+    {
+      "name": "Overture Maps Foundation, from Microsoft Global ML Building Footprints and Google Open Buildings, with heights from Google Open Buildings 2.5D Temporal (2023)",
+      "license": "ODbL-1.0 (Microsoft); CC BY 4.0, also offered under ODbL-1.0 (Google)",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Houses that OpenStreetMap doesn't have, and heights that nobody recorded"
+    },
+    {
+      "name": "Contains modified Copernicus Sentinel data 2026; ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.org/en/data-access",
+      "used": "Where the ground is green, how close trees stand, and where there is farmland"
+    }
+  ],
+  "private": [
+    "n4583124589"
+  ],
+  "walk": {
+    "at": [
+      -26.7966,
+      -65.3606
+    ],
+    "facing": 100
+  }
+}

@@ -1,18 +1,19 @@
 import * as THREE from "three";
+import { airfield, type Airfield } from "./airfield.ts";
 import { siteModel } from "../builder/site-model.mjs";
 import { modelGeometry } from "./models.ts";
 import { buildingGeometry, flatGeometry, roadGeometry, type SceneData } from "./build.ts";
 import { compact, letGo } from "./corners.ts";
-import { picture, treeShapes } from "./detail.ts";
+import { manyOf, picture, treeShapes } from "./detail.ts";
 import { frontOf, pairs } from "./facades.ts";
 import { tileOf } from "./grid.ts";
 import { type Deck, decksOf, type Ground, paintFlat } from "./hills.ts";
-import { buildLight, type Time } from "./light.ts";
+import { buildLight, HOURS, type Time } from "./light.ts";
 import { skyPictures } from "./sky.ts";
 import { type Part, partGeometry } from "./parts.ts";
 import { treeVariation } from "./scenery-format.mjs";
 import { buildingFragment, buildingVertex, flatFragment, flatVertex, LIGHT, type Look, shadowFragment, skyFragment, skyVertex, terrainFragment, terrainVertex, treeFragment, treeShadowVertex, treeVertex } from "./shaders.ts";
-import { lookOf } from "./styles.ts";
+import { lookOf, roofTones } from "./styles.ts";
 import { stream } from "./tiles.ts";
 import type { CameraPose } from "./view.ts";
 import { sandOnIslands } from "./islets.ts";
@@ -23,7 +24,7 @@ import { ACROSS, boxOf, CELLS, FULL, keyOf, PAD, SIMPLE, UNITS } from "./world-f
 
 /** The name of a tile's file, the name of its photo, and about how much memory it takes. */
 type Entry = [name: string, photo: string, bytes: number];
-type Flat = { land: number[][]; green: number[][]; water: number[][]; islands: number[][]; piers: number[][]; /** Left out where there is no beach. */ sand?: number[][]; roads: number[][]; stadiums: number[][] };
+type Flat = { land: number[][]; green: number[][]; water: number[][]; islands: number[][]; piers: number[][]; /** Left out where there is no beach. */ sand?: number[][]; roads: number[][]; stadiums: number[][]; airfield?: Airfield };
 type Town = { style: string; b: [number, string | 0, number, ...number[]][]; p: Part[]; t: Part[]; s: number[][]; sites?: [string, ...number[]][]; k: Record<string, number> };
 type Tile = Flat & { h: number[]; look: string; towns?: Town[]; decks?: [number, string, number, ...number[]][]; around?: [number, string, number, ...number[]][]; posts?: number[][]; trees?: string; blocks?: Record<string, Record<string, Town["b"]>>; kids?: Record<string, Entry> };
 export type Node = { key: string; zoom: number; x: number; y: number; entry: Entry; /** In the scene's meters. */ box: THREE.Box3 };
@@ -51,6 +52,15 @@ export function groundIn(up: Float32Array, x0: number, z0: number, wide: number,
     const i = Math.floor(c), j = Math.floor(r), u = c - i, v = r - j, at = j * SIDE + i, [a, b, d, e] = [up[at], up[at + 1], up[at + SIDE], up[at + SIDE + 1]];
     return u + v <= 1 ? a + (b - a) * u + (d - a) * v : e + (d - e) * (1 - u) + (b - e) * (1 - v);
   };
+}
+
+/** Airport paint sits above the photo. Its coordinates are tile steps from the southwest corner. */
+export function tileAirfield(layers: Airfield, [x0, z0, wide, deep]: number[], ground: Ground, uniforms: Record<string, THREE.IUniform>) {
+  const sx = wide / UNITS, sz = deep / UNITS, south = z0 + deep;
+  const mesh = airfield(layers, (x, z) => ground(x0 + x * sx, south + z * sz), uniforms);
+  mesh.scale.set(sx, 1, sz);
+  mesh.position.set(x0, 0, south);
+  return mesh;
 }
 
 /** Part of a tile's ground, with a short wall down from its edges that hides the gap where a finer tile meets a coarser one. */
@@ -101,13 +111,14 @@ export function mountWorld(el: HTMLElement, { base = "/world", camera: start, on
   blank.needsUpdate = true;
   const uFar = { value: 6000 }, grown = { value: 1 }, still = { value: 0 }, shaded = { value: 0 }, time = { value: 0 };
   const shared: Record<string, THREE.IUniform> = {
-    ...light.uniforms, uFar, uSnow: still, uStorm: still, uBloom: still, uHelp: still, uTime: time, uShaded: shaded,
+    ...light.uniforms, uFar, uSnow: still, uStorm: still, uRain: still, uBloom: still, uHelp: still, uTime: time, uShaded: shaded,
     uTone: { value: Array.from({ length: 4 }, () => new THREE.Color()) }, uWaterColor: { value: new THREE.Color(LIGHT.water) }, uSandColor: { value: new THREE.Color(LIGHT.sand) },
     uSunMap: { value: blank }, uWideMap: { value: blank }, uSunView: { value: new THREE.Matrix4() }, uWideView: { value: new THREE.Matrix4() },
   };
   const defines = { PHOTO: 1, HILLS: 1, TILED: 1 }, colors = (list: string[]) => ({ value: list.map((c) => new THREE.Color(c)) }), looks: Record<string, Look> = {}, tileLook = (style: string) => lookOf({ style, look: looks[style] });
 
   const pictures = skyPictures(), reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  pictures.set(HOURS.afternoon);
   const sky = new THREE.Mesh(new THREE.SphereGeometry(40_000, 32, 16), new THREE.ShaderMaterial({ vertexShader: skyVertex, fragmentShader: skyFragment, uniforms: { ...shared, ...pictures.uniforms }, side: THREE.BackSide, depthWrite: false }));
   sky.renderOrder = -10;
   sky.frustumCulled = false;
@@ -139,12 +150,12 @@ export function mountWorld(el: HTMLElement, { base = "/world", camera: start, on
     const paint = paintFlat(renderer, [layer(tile.land, look.ground), { ...layer(tile.green, look.green), over: true }, ...shores(tile.sand), layer(tile.water, LIGHT.water), layer(tile.islands, look.green), ...shores(sandOnIslands(tile.sand, tile.islands)), layer(tile.piers, look.ground), { geometry: roadGeometry(tile.roads.map((r) => row(r, 1)) as SceneData["roads"]), color: look.road, over: true }, { ...layer(tile.stadiums, "#5f8746"), over: true }], edge, full && !small ? 768 : 512);
     photo.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
     const own = { ...shared, uPhotoTile: { value: photo }, uTile: { value: new THREE.Vector4(edge[0], edge[1], edge[2] - edge[0], edge[3] - edge[1]) }, uPhoto: { value: 1 }, uTown: { value: look.photo ?? 1 }, uOpen: { value: look.open ?? 1e5 } };
-    const land = new THREE.ShaderMaterial({ defines: { ...defines, ...(tile.sand?.length && { SAND: 1 }) }, vertexShader: terrainVertex, fragmentShader: terrainFragment, uniforms: { ...own, uPaint: { value: paint.texture }, uRoadColor: { value: new THREE.Color(look.road) }, uHalf: { value: 1 } }, side: THREE.DoubleSide });
+    const land = new THREE.ShaderMaterial({ defines: { ...defines, ...(tile.sand?.length && { SAND: 1 }), ...(small && { FEW_WAVES: 1 }) }, vertexShader: terrainVertex, fragmentShader: terrainFragment, uniforms: { ...own, uPaint: { value: paint.texture }, uRoadColor: { value: new THREE.Color(look.road) }, uGroundColor: { value: new THREE.Color(look.ground) }, uHalf: { value: 1 } }, side: THREE.DoubleSide });
     const group = new THREE.Group(), materials: THREE.Material[] = [land], tile3: Here = { node, group, ground, shown: { value: 1 }, whole: false, cells: new Map(), solid: [], trees: null, dispose() {} };
     const floor = (cells: number[], into: THREE.Object3D) => { const m = new THREE.Mesh(groundGeometry(up, span, cells, full ? 6 : 25), land); m.renderOrder = 5; into.add(m); };
     const skins = new Map<string, THREE.ShaderMaterial>();
     const skin = (style: string, painted: boolean) => {
-      const name = `${style} ${painted}`, l = tileLook(style), m = skins.get(name) ?? new THREE.ShaderMaterial({ defines: { ...defines, ...(painted && { PAINT: 1 }) }, vertexShader: buildingVertex, fragmentShader: buildingFragment, uniforms: { ...own, uTown: { value: l.photo ?? 1 }, uShow: tile3.shown, uFront: frontOf(l), uWalls: colors(l.walls), uRoofs: colors(l.roofs) }, side: THREE.DoubleSide });
+      const name = `${style} ${painted}`, l = tileLook(style), m = skins.get(name) ?? new THREE.ShaderMaterial({ defines: { ...defines, ...(painted && { PAINT: 1 }) }, vertexShader: buildingVertex, fragmentShader: buildingFragment, uniforms: { ...own, uTown: { value: l.photo ?? 1 }, uShow: tile3.shown, uFront: frontOf(l), uBrick: { value: l.brickTo ?? 40 }, uWalls: colors(l.walls), uRoofs: colors(roofTones(l.roofs)) }, side: THREE.DoubleSide });
       if (!skins.has(name)) { skins.set(name, m); materials.push(m); }
       return m;
     };
@@ -160,6 +171,11 @@ export function mountWorld(el: HTMLElement, { base = "/world", camera: start, on
 
     if (full) {
       floor([0, 0, CELLS, CELLS], group);
+      if (tile.airfield) {
+        const mesh = tileAirfield(tile.airfield, span, ground, shared);
+        materials.push(mesh.material);
+        group.add(mesh);
+      }
       for (const t of tile.towns ?? []) {
         const known = (id: string | 0) => t.k[id] ?? 0, l = tileLook(t.style);
         for (let i = 0; i < t.b.length || (!i && t.s.length); i += 250) { const some = t.b.slice(i, i + 250); job(() => stand(buildingGeometry({ buildings: some.map((r) => row(r, 3).slice(1) as SceneData["buildings"][number]), stadiums: (i ? [] : t.s.map((r) => row(r, 1))) as SceneData["stadiums"] }, ground, known, l, some.map((r) => r[0]), true), t.style, false, group)); }
@@ -182,8 +198,7 @@ export function mountWorld(el: HTMLElement, { base = "/world", camera: start, on
         }
         const middle = new THREE.Vector3(x0 + wide / 2, ground(x0 + wide / 2, z0 + deep / 2) + 10, z0 + deep / 2);
         const shadow = new THREE.Group(), [near, far] = crowns.sort(spots, feet).map((groups, simple) => new THREE.Group().add(...groups.map(({ model, count, spots, feet }) => {
-          const g = new THREE.InstancedBufferGeometry();
-          for (const name of ["position", "normal", "aLeaf"]) g.setAttribute(name, model.attributes[name].clone());
+          const g = manyOf(model, true);
           g.setAttribute("aTree", spots); g.setAttribute("aGround", feet);
           g.instanceCount = count;
           g.boundingSphere = new THREE.Sphere(middle, Math.hypot(wide, deep) / 2 + 40);
@@ -317,7 +332,7 @@ export function mountWorld(el: HTMLElement, { base = "/world", camera: start, on
     uFar.value = 1500 + cam.distance * 4.5;
     sky.position.copy(camera.position);
     plain.position.set(cam.x, 0, cam.z);
-    time.value += dt;
+    if (!reduced) time.value += dt;
     light.settle(Math.min(1, dt * 2.6), 0, () => shade(true));
     const spot = [camera.position.x, camera.position.z, cam.distance].map((v) => Math.round(v / 60)).join() + [cam.angle, cam.rise].map((v) => Math.round(v * 30)).join();
     if (spot !== asked) {
@@ -377,7 +392,7 @@ export function mountWorld(el: HTMLElement, { base = "/world", camera: start, on
   return {
     pose: () => ({ at: [lat0 - goal.z / M, lon0 + goal.x / across0], facing: (-goal.angle * 180) / Math.PI, rise: goal.rise, distance: goal.distance }),
     status,
-    setTime: (t) => { light.set(t); pictures.set(t); wake(); },
+    setTime: (t) => { light.set(HOURS[t]); pictures.set(HOURS[t]); wake(); },
     remove() {
       closed = true;
       life.abort();

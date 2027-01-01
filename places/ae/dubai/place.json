@@ -218,8 +218,10 @@
     "guessed": 39064,
     "sections": 1606,
     "bridges": 1607,
-    "trees": 17634,
-    "mappedTrees": 15452
+    "trees": 17600,
+    "mappedTrees": 15429,
+    "joined": 106467,
+    "blocks": 61580
   },
   "relief": 41,
   "built": "2026-12-25",

@@ -1,0 +1,69 @@
+{
+ "id": "w311960218",
+ "name": "Vaartsche Rijn",
+ "by": "trxphxle",
+ "facts": {},
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/311960218",
+  "https://www.ahn.nl/"
+ ],
+ "sections": [
+  {
+   "outline": [
+    [
+     52.078213,
+     5.122529
+    ],
+    [
+     52.07816,
+     5.122683
+    ],
+    [
+     52.078443,
+     5.122939
+    ],
+    [
+     52.078532,
+     5.123012
+    ],
+    [
+     52.078573,
+     5.123049
+    ],
+    [
+     52.078573,
+     5.123056
+    ],
+    [
+     52.078577,
+     5.123056
+    ],
+    [
+     52.07864,
+     5.12288
+    ],
+    [
+     52.078631,
+     5.122873
+    ],
+    [
+     52.078649,
+     5.122829
+    ],
+    [
+     52.078452,
+     5.122698
+    ],
+    [
+     52.078249,
+     5.122551
+    ]
+   ],
+   "top": 3.5,
+   "wall": "#9a938a",
+   "roofColor": "#8a8c8d",
+   "windows": "glass"
+  }
+ ],
+ "notes": "This stands under the railway. The track above it is 4.9 m over the streets in the laser scan AHN4, so the building must end below that. Its own height isn't known, and its color and windows are a guess. Made by site/scripts/art/utrecht-rails.mjs."
+}

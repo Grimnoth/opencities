@@ -1,0 +1,15 @@
+{
+  "id": "w1284879962",
+  "name": "Edifici a prop del carrer de la Creu dels Molers",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json"
+  ],
+  "notes": "Mapped outline and overall height. Open floor data show a change from 8 levels to 9 levels. Lower roof heights and plaster colors are estimates. The street indicates the vicinity only. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3716748,2.1609823],[41.371594,2.1609524],[41.371585,2.1612397],[41.3716164,2.1612517],[41.3716299,2.1612098],[41.3716524,2.1611021],[41.3716389,2.1611021],[41.3716434,2.1610542],[41.3716613,2.1610542],[41.3716703,2.1610182]],"top":27.8,"wall":"#dccbaa","windows":"separate","roofColor":"#a67f6a"},
+    {"outline":[[41.3716195,2.1610711],[41.3716192,2.1611],[41.3715894,2.1610982],[41.3715853,2.1612399],[41.3716164,2.1612517],[41.3716301,2.1612088],[41.3716509,2.1611021],[41.3716408,2.1611021],[41.3716432,2.1610562],[41.3716607,2.1610542],[41.37167,2.1610197],[41.3716187,2.1610005],[41.3716168,2.1610713]],"base":27.8,"top":31,"wall":"#dccbaa","windows":"separate","roofColor":"#a67f6a"}
+  ]
+}

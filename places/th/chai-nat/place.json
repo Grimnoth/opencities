@@ -1,0 +1,111 @@
+{
+  "id": "th/chai-nat",
+  "name": "Chai Nat",
+  "region": "Chai Nat Province",
+  "country": "Thailand",
+  "names": {
+    "fr": {
+      "name": "Chainat",
+      "region": "Chainat"
+    },
+    "ja": {
+      "name": "チャイナート",
+      "region": "チャイナート県"
+    },
+    "th": {
+      "name": "ชัยนาท",
+      "region": "จังหวัดชัยนาท"
+    },
+    "de": {
+      "name": "Chai Nat",
+      "region": "Provinz Chai Nat"
+    }
+  },
+  "kind": "city",
+  "center": [
+    15.1835,
+    100.137
+  ],
+  "reach": 3000,
+  "population": 14469,
+  "populationSource": "https://www.openstreetmap.org/relation/20582322",
+  "qualifies": "Chai Nat has about 14,469 people.",
+  "osm": "relation/20582322",
+  "wikidata": "Q1059129",
+  "style": "central-thailand",
+  "maintainers": [
+    "MrBigleg"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 34,
+    "drawn": 17504,
+    "recorded": 0,
+    "floors": 1,
+    "guessed": 17503,
+    "sections": 1,
+    "bridges": 23,
+    "trees": 60000,
+    "mappedTrees": 0,
+    "canopy": 117007
+  },
+  "relief": 45,
+  "built": "2026-12-28",
+  "added": "2026-12-28",
+  "view": {
+    "at": [
+      15.15896,
+      100.1517
+    ],
+    "facing": 52,
+    "distance": 62,
+    "rise": 0.3
+  },
+  "walk": {
+    "at": [
+      15.159615,
+      100.15214
+    ],
+    "facing": 135,
+    "rise": -0.02
+  },
+  "landmarks": [
+    {"id":"w1530757211","name":"Wat Phra Borommathat Worawihan","wikidata":"Q13020769","names":{"th":"วัดพระบรมธาตุวรวิหาร"}},
+    {"id":"w1011733970","name":"Chai Nat Bird Park","wikidata":"Q2530020","names":{"de":"Vogelpark Chainat"}},
+    {"id":"n13957840863","name":"Wat Pathommathetsana Aranyawasi","names":{"th":"วัดปฐมเทศนาอรัญวาสี"}},
+    {"id":"r13610841","name":"Chai Nat Provincial Hall","names":{"th":"ศาลากลางจังหวัดชัยนาท"}},
+    {"id":"n13957012305","name":"Chai Nat City Pillar Shrine","names":{"th":"ศาลหลักเมืองชัยนาท"}}
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights along the water"
+    },
+    {
+      "name": "OpenGeoHub, GEDTM30 v1.2, edited by OpenCities",
+      "license": "CC BY 4.0",
+      "url": "https://zenodo.org/records/18887460",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Overture Maps Foundation, from Microsoft Global ML Building Footprints and Google Open Buildings",
+      "license": "ODbL-1.0 (Microsoft); CC BY 4.0, also offered under ODbL-1.0 (Google)",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Houses that OpenStreetMap doesn't have"
+    },
+    {
+      "name": "ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.org/en/data-access",
+      "used": "Where there is farmland, and where wild trees stand"
+    }
+  ]
+}

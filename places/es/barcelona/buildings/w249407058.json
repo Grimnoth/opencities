@@ -1,0 +1,16 @@
+{
+  "id": "w249407058",
+  "name": "498 Gran Via de les Corts Catalanes",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/about.json"
+  ],
+  "notes": "Mapped outline and overall height. Open floor data show a change from one level to 7 levels. Lower roof heights and plaster colors are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3807927,2.1572167],[41.3807163,2.1571149],[41.3802761,2.1576956],[41.3803525,2.1577974]],"top":4,"wall":"#c9a28a","windows":"separate","roofColor":"#a9a59c"},
+    {"outline":[[41.3806328,2.1572252],[41.3806386,2.1572327],[41.3806297,2.1572448],[41.3806235,2.1572374],[41.3805393,2.1573484],[41.3806132,2.1574459],[41.3806969,2.1573346],[41.3806901,2.1573244],[41.3806996,2.1573116],[41.3806812,2.1572879],[41.3806312,2.1573543],[41.380607,2.1573226],[41.3806561,2.1572554],[41.3806941,2.1572074],[41.3806932,2.1572059],[41.3807116,2.1571813],[41.3807618,2.1572488],[41.3807892,2.1572121],[41.3807163,2.1571149]],"base":4,"top":20.67,"wall":"#c9a28a","windows":"separate","roofColor":"#a9a59c"},
+    {"outline":[[41.380707,2.1573213],[41.3807618,2.1572488],[41.3807116,2.1571813],[41.3806932,2.1572059],[41.3807176,2.1572389],[41.3806908,2.1572751],[41.3806661,2.1572419],[41.3806561,2.1572554]],"base":4,"top":24,"wall":"#c9a28a","windows":"separate","roofColor":"#a9a59c"}
+  ]
+}

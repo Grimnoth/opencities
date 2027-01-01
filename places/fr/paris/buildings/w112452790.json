@@ -1,0 +1,22 @@
+{
+  "id": "w112452790",
+  "name": "Dôme des Invalides",
+  "by": "antoninguyot",
+  "facts": {
+    "height": {
+      "value": 107,
+      "source": "https://fr.wikipedia.org/wiki/H%C3%B4tel_des_Invalides",
+      "checked": "2026-12-28"
+    }
+  },
+  "shapeSources": [
+    "https://geoservices.ign.fr/lidarhd",
+    "https://geoservices.ign.fr/bdortho",
+    "https://www.openstreetmap.org/way/112452790",
+    "https://commons.wikimedia.org/wiki/File:D%C3%B4me_des_Invalides,_South_View_140201_1.jpg",
+    "https://commons.wikimedia.org/wiki/File:D%C3%B4me_des_Invalides_clocheton_2010.jpg",
+    "https://commons.wikimedia.org/wiki/File:D%C3%B4me_des_Invalides_(July_2022)_01.jpg",
+    "https://commons.wikimedia.org/wiki/File:Domes_des_invalides.jpg"
+  ],
+  "notes": "The height is the tip of the cross. IGN's laser scan misses the thin spire and sees nothing above 94 m, so the top follows the published height. The scan gives the rest: the dome ends about 71 m above the street and the lantern about 85 m."
+}

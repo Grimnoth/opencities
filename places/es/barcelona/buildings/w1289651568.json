@@ -1,0 +1,17 @@
+{
+  "id": "w1289651568",
+  "name": "Edifici a prop del carrer de Sancho Marraco",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json"
+  ],
+  "notes": "Mapped outline and overall height. Open floor data show a change from one level to 4 levels. Lower roof heights and plaster colors are estimates. The street indicates the vicinity only. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3715535,2.158887],[41.3715176,2.1589289],[41.3715311,2.1589528],[41.3715086,2.1589768],[41.3714951,2.1589528],[41.3714637,2.1589888],[41.3714772,2.1590127],[41.3716389,2.1592761],[41.3717287,2.1591803],[41.3716434,2.1590486],[41.371576,2.1589349],[41.371567,2.1589109]],"top":4,"wall":"#d5cfc2","windows":"separate","roofColor":"#b08a74"},
+    {"outline":[[41.3715575,2.1591436],[41.3716389,2.1592761],[41.3717275,2.1591784],[41.3716435,2.1590488],[41.3716124,2.1590831],[41.371631,2.1591139],[41.371638,2.1591062],[41.3716606,2.1591432],[41.3716248,2.1591829],[41.3716024,2.1591456],[41.3716092,2.1591379],[41.3715906,2.159107]],"base":4,"top":14,"wall":"#d5cfc2","windows":"separate","roofColor":"#b08a74"},
+    {"outline":[[41.3715517,2.1588891],[41.3715176,2.1589289],[41.3715305,2.1589517],[41.3715676,2.1589124]],"base":4,"top":7.33,"wall":"#d5cfc2","windows":"separate","roofColor":"#b08a74"},
+    {"outline":[[41.3714637,2.1589888],[41.3714762,2.1590109],[41.3715104,2.1589749],[41.3714951,2.1589528]],"base":4,"top":7.33,"wall":"#d5cfc2","windows":"separate","roofColor":"#b08a74"}
+  ]
+}

@@ -1,0 +1,180 @@
+{
+  "id": "it/florence",
+  "name": "Florence",
+  "region": "Tuscany",
+  "country": "Italy",
+  "names": {
+    "zh": {
+      "name": "佛罗伦萨",
+      "region": "Toscana"
+    },
+    "es": {
+      "name": "Florencia",
+      "region": "Toscana"
+    },
+    "fr": {
+      "name": "Florence",
+      "region": "Toscane"
+    },
+    "ja": {
+      "name": "フィレンツェ",
+      "region": "トスカーナ州"
+    },
+    "de": {
+      "name": "Florenz",
+      "region": "Toskana"
+    },
+    "pt": {
+      "name": "Florença",
+      "region": "Toscânia"
+    },
+    "it": {
+      "name": "Firenze",
+      "region": "Toscana"
+    },
+    "ko": {
+      "name": "피렌체",
+      "region": "토스카나"
+    },
+    "hi": {
+      "name": "Firenze",
+      "region": "Toscana"
+    },
+    "pl": {
+      "name": "Florencja",
+      "region": "Toskania"
+    },
+    "ru": {
+      "name": "Флоренция",
+      "region": "Тоскана"
+    },
+    "he": {
+      "name": "פירנצה",
+      "region": "Toscana"
+    },
+    "fi": {
+      "name": "Firenze",
+      "region": "Toscana"
+    },
+    "ar": {
+      "name": "فلورنسا",
+      "region": "تسكانة"
+    },
+    "id": {
+      "name": "Firenze",
+      "region": "Toscana"
+    },
+    "tr": {
+      "name": "Firenze",
+      "region": "Toscana"
+    },
+    "vi": {
+      "name": "Firenze",
+      "region": "Toscana"
+    },
+    "ne": {
+      "name": "Firenze",
+      "region": "Toscana"
+    },
+    "th": {
+      "name": "Firenze",
+      "region": "Toscana"
+    }
+  },
+  "kind": "city",
+  "center": [
+    43.7728,
+    11.2515
+  ],
+  "reach": 4000,
+  "population": 362348,
+  "populationSource": "https://www.openstreetmap.org/relation/42602",
+  "qualifies": "Florence has about 362,348 people.",
+  "osm": "relation/42602",
+  "wikidata": "Q2044",
+  "style": "florence",
+  "maintainers": [
+    "trxphxle"
+  ],
+  "photos": [
+    800,
+    1840,
+    4200
+  ],
+  "most": 44200,
+  "counts": {
+    "mapped": 36587,
+    "drawn": 36587,
+    "recorded": 34988,
+    "floors": 104,
+    "guessed": 1495,
+    "sections": 23833,
+    "bridges": 225,
+    "trees": 104884,
+    "mappedTrees": 90376
+  },
+  "relief": 184,
+  "built": "2026-12-29",
+  "added": "2026-12-29",
+  "view": {
+    "at": [
+      43.7728,
+      11.2558
+    ],
+    "facing": 20,
+    "distance": 620,
+    "rise": 0.34
+  },
+  "walk": {
+    "at": [
+      43.76975,
+      11.25525
+    ],
+    "facing": 140
+  },
+  "landmarks": [
+    {"id":"w43768260","name":"Florence Cathedral","names":{"zh":"圣母百花圣殿","es":"Santa María del Fiore","fr":"Cathédrale Santa Maria del Fiore","ja":"サンタ・マリア・デル・フィオーレ大聖堂","de":"Kathedrale von Florenz","pt":"Santa Maria del Fiore","it":"Cattedrale di Santa Maria del Fiore","ko":"피렌체 대성당","pl":"Katedra Santa Maria del Fiore","ru":"Санта-Мария-дель-Фьоре","he":"סנטה מריה דל פיורה","fi":"Santa Maria del Fiore","ar":"كاتدرائية فلورنسا","id":"Florence Cathedral","tr":"Floransa Katedrali","vi":"Nhà thờ chính tòa Firenze","th":"มหาวิหารฟลอเรนซ์"}},
+    {"id":"r2302812","name":"Ponte Vecchio","wikidata":"Q208633","names":{"zh":"老桥","es":"Ponte Vecchio","fr":"Ponte Vecchio","ja":"ヴェッキオ橋","de":"Ponte Vecchio","pt":"Ponte Vecchio","it":"Ponte Vecchio","ko":"베키오 다리","pl":"Most Złotników","ru":"Понте Веккьо","he":"פונטה וקיו","fi":"Ponte Vecchio","ar":"جسر فتشيو","id":"Jembatan Vecchio","tr":"Ponte Vecchio","vi":"Ponte Vecchio"}},
+    {"id":"r1461712","name":"Palazzo Vecchio","names":{"zh":"旧宫","es":"Palazzo Vecchio","fr":"Palais de la Seigneurie","ja":"ヴェッキオ宮殿","de":"Palazzo Vecchio","pt":"Palazzo Vecchio","it":"Palazzo Vecchio","ko":"베키오궁","pl":"Pałac Vecchio","ru":"Палаццо Веккьо","he":"פאלאצו וקיו","fi":"Palazzo Vecchio","ar":"قصر فيكيو","id":"Palazzo Vecchio","tr":"Palazzo Vecchio","vi":"Palazzo Vecchio"}},
+    {"id":"w777563049","name":"Basilica of Santa Croce","names":{"zh":"圣十字圣殿","es":"Basílica de la Santa Cruz","fr":"Basilique Santa Croce de Florence","ja":"サンタ・クローチェ聖堂","de":"Santa Croce","pt":"Basílica de Santa Cruz","it":"Basilica di Santa Croce","ko":"산타 크로체 성당","hi":"बासिलिका ऑफ सांता क्रोचे","pl":"Kościół Santa Croce","ru":"Базилика Санта-Кроче","he":"בזיליקת סנטה קרוצ'ה","fi":"Basilica di Santa Croce","id":"Santa Croce, Firenze","tr":"Santa Croce Bazilikası","vi":"Vương cung thánh đường Santa Croce","th":"มหาวิหารซันตาโกรเช"}},
+    {"id":"w184781037","name":"San Miniato al Monte","names":{"zh":"圣米尼亚托大殿","es":"Basílica de San Miniato al Monte","fr":"Basilique San Miniato al Monte","ja":"サン・ミニアート・アル・モンテ教会","de":"San Miniato al Monte","pt":"Basílica di San Miniato al Monte","it":"Basilica di San Miniato al Monte","ko":"산 미니아토 알 몬테 성당","pl":"Kościół San Miniato al Monte","ru":"Сан-Миниато-аль-Монте","he":"כנסיית סן מניאטו אל מונטה","fi":"Basilica di San Miniato al Monte","id":"Basilika Santo Miniatus dari Gunung, Firenze","tr":"San Miniato al Monte Bazilikası","th":"บาซิลิกาซานมินิอาโตอัลมอนเต"}}
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Comune di Firenze, DTM 2023, laser scan of June 27, 2023, edited by OpenCities",
+      "license": "CC BY 4.0",
+      "url": "https://opendata.comune.fi.it/page_dataset_show?id=dtm-lidar-2023",
+      "used": "Bare ground"
+    },
+    {
+      "name": "Comune di Firenze, DSM 2023, laser scan of June 27, 2023, edited by OpenCities",
+      "license": "CC BY 4.0",
+      "url": "https://opendata.comune.fi.it/page_dataset_show?id=dsm-lidar-2023",
+      "used": "Heights and shapes of roofs"
+    },
+    {
+      "name": "Comune di Firenze, DSM 2023, laser scan of June 27, 2023, edited by OpenCities",
+      "license": "CC BY 4.0",
+      "url": "https://opendata.comune.fi.it/page_dataset_show?id=dsm-lidar-2023",
+      "used": "Positions and heights of trees"
+    },
+    {
+      "name": "Regione Toscana, Ortofoto anno 2023. Fonte dei dati: Regione Toscana - Base Informativa Territoriale regionale, art. 55 della L.R. 65/2014. Edited by OpenCities",
+      "license": "CC BY 4.0",
+      "url": "https://www502.regione.toscana.it/geoscopio/geometa/html/r_toscan_66ca3807-815a-4bd1-b626-98ca240d72a2.htm",
+      "used": "Aerial photos"
+    },
+    {
+      "name": "Comune di Firenze, Alberi pubblici, edited by OpenCities",
+      "license": "CC BY 4.0",
+      "url": "https://dati.toscana.it/dataset/42cd1073-521f-4040-9491-e993d03663a4",
+      "used": "Species of the trees that the city looks after"
+    }
+  ]
+}

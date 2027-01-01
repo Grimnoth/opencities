@@ -1,0 +1,87 @@
+{
+ "id": "w122050904",
+ "name": "The Park Hotel London",
+ "by": "gdilla",
+ "facts": {
+  "height": {
+   "value": 45,
+   "source": "https://open.canada.ca/data/en/dataset/0fe65119-e96e-4a57-8bfe-9d9245fba06b",
+   "checked": "2026-12-28"
+  }
+ },
+ "shapeSources": [
+  "https://open.canada.ca/data/en/dataset/0fe65119-e96e-4a57-8bfe-9d9245fba06b",
+  "https://www.openstreetmap.org/way/122050904"
+ ],
+ "notes": "The tower, its lower parts and the rooms on its roof are read from Canada's laser scan of May 2017. Thin masts are left out. Colors and windows are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     42.992882,
+     -81.250582
+    ],
+    [
+     42.993084,
+     -81.250674
+    ],
+    [
+     42.992954,
+     -81.251141
+    ],
+    [
+     42.992765,
+     -81.251043
+    ]
+   ],
+   "top": 37,
+   "windows": "auto"
+  },
+  {
+   "outline": [
+    [
+     42.99308,
+     -81.250678
+    ],
+    [
+     42.99303,
+     -81.250857
+    ],
+    [
+     42.99287,
+     -81.250773
+    ],
+    [
+     42.99292,
+     -81.250595
+    ]
+   ],
+   "base": 37,
+   "top": 42.5,
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     42.993046,
+     -81.250762
+    ],
+    [
+     42.99303,
+     -81.250817
+    ],
+    [
+     42.992883,
+     -81.250741
+    ],
+    [
+     42.992899,
+     -81.250685
+    ]
+   ],
+   "base": 42.5,
+   "top": 45,
+   "windows": "none"
+  }
+ ]
+}

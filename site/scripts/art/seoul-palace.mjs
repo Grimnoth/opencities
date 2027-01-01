@@ -222,6 +222,24 @@ export function courts(scene, facts, center) {
   return changes;
 }
 
+// The mapped galleries beside Heungnyemun, as red walls on a stone base, and roofs without a
+// recorded color. On the old grounds none of them is a painted roof like those in the city around.
+export function tile(scene, center) {
+  const projection = project(center);
+  const yards = Object.values(grounds).map((r) => insideOf(r.map(([lat, lon]) => projection.to({ lat, lon }))));
+  let changed = 0;
+  scene.parts = scene.parts.flatMap((p) => {
+    if (p[7]) return [p];
+    const ring = tidy(Array.from({ length: (p.length - 10) / 2 }, (_, i) => p.slice(10 + 2 * i, 12 + 2 * i)));
+    if (!yards.some((contains) => contains(middle(ring)))) return [p];
+    changed++;
+    const gallery = p[1] && !p[2] && p[6] === "#c68080" && wings(ring);
+    if (gallery) return gallery.map((r) => [p[0], p[1], 3, Math.round((p[0] - p[1]) / 3), 0, ...p.slice(5, 7), "#545454", ...p.slice(8, 10), ...r.flat()]);
+    return [[...p.slice(0, 7), p[2] ? "#545454" : "#bab7ae", ...p.slice(8)]];
+  });
+  return changed;
+}
+
 function pavilion() {
   const s = shape(), w = 34.4, d = 28.5;
   s.box(stone, 0, 0, w + 2, d + 2, -2, 0.45);
@@ -305,6 +323,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const changes = courts(scene, facts, place.center);
   console.log(`${changes.length} buildings changed (meters).`);
   if (changes.length) console.log("id\tbefore\tafter\n" + changes.map(({ id, before, after }) => `${id}\t${before}\t${after}`).join("\n"));
+  console.log(`${tile(scene, place.center)} roofs on the old grounds got a color.`);
   const changed = new Set(changes.map(({ id }) => id));
   const flat = scene.parts.filter((p) => !p[2] && later[p[9]]?.[1] !== 0 && changed.has(p[9]));
   if (flat.length) console.warn("Kept flat tiled roofs on:", flat.map((p) => p[9]).join(", "));

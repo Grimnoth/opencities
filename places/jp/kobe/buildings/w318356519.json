@@ -1,0 +1,42 @@
+{
+  "id": "w318356519",
+  "name": "Dormy Inn Kobe Motomachi",
+  "by": "gdilla",
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/318356519"
+  ],
+  "notes": "No source that could be opened gives the height, so it is estimated from the 14 floors on OpenStreetMap, at 3.5 m each. Hyogo Prefecture's laser scan ended in 2018, before this building was finished, and measured 22 m here. The plain shape and the color are estimated too.",
+  "sections": [
+    {
+      "outline": [
+        [
+          34.6876666,
+          135.1875815
+        ],
+        [
+          34.6877193,
+          135.1878761
+        ],
+        [
+          34.6877338,
+          135.1880575
+        ],
+        [
+          34.6875364,
+          135.1880811
+        ],
+        [
+          34.68749,
+          135.1880524
+        ],
+        [
+          34.6873823,
+          135.1877041
+        ]
+      ],
+      "top": 49.0,
+      "wall": "#cbc7bd",
+      "windows": "auto"
+    }
+  ]
+}

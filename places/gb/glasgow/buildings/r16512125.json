@@ -1,0 +1,42 @@
+{
+ "id": "r16512125",
+ "name": "Celtic Park",
+ "by": "jasoncartwright",
+ "facts": {},
+ "shapeSources": [
+  "https://www.data.gov.uk/dataset/lidar-for-scotland-phase-5-dsm",
+  "https://www.openstreetmap.org/relation/16512125"
+ ],
+ "notes": "Made by site/scripts/art/glasgow.mjs. Walls, roofs and towers are measured from LiDAR for Scotland Phase 5, a laser scan of 2020 and 2021. Each part is drawn with one flat slope, and its colors are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [55.8503284, -4.2059082],
+    [55.8503464, -4.2058761],
+    [55.8503419, -4.2058281],
+    [55.8505171, -4.205532],
+    [55.8505216, -4.2056281],
+    [55.8504587, -4.2057321],
+    [55.8504632, -4.2057481],
+    [55.8504946, -4.2057961],
+    [55.850544, -4.2059002],
+    [55.8505934, -4.2058121],
+    [55.8506833, -4.2059962],
+    [55.8506833, -4.2060442],
+    [55.8506922, -4.2060762],
+    [55.8506743, -4.2061402],
+    [55.8506967, -4.2061803],
+    [55.8507012, -4.2062523],
+    [55.8506204, -4.2064363],
+    [55.8506024, -4.2064123]
+   ],
+   "top": 35.08,
+   "windows": "none",
+   "wall": "#d3d9d2",
+   "roofColor": "#a4aaa9",
+   "roof": "slope",
+   "roofHeight": 3.7,
+   "slopeToward": 92
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "r17800117",
+  "name": "Edifici al carrer de Lleida",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/street.json"
+  ],
+  "notes": "Mapped outline and overall height. Estimated plaster and roof colors. Ground-floor glazing near n6516694537. The map locates the premises. Door position, width and finish are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3731436,2.155289],[41.3731436,2.1551633],[41.3730672,2.1552052],[41.3730672,2.1552351],[41.3730717,2.1553489],[41.3730941,2.1553489],[41.3730941,2.1553788],[41.3730717,2.1553848],[41.3730717,2.1554207],[41.3731211,2.1554207],[41.3731211,2.1554387],[41.373148,2.1554387],[41.373148,2.1553968],[41.3731391,2.1553968],[41.3731391,2.1553489],[41.373148,2.1553489],[41.3731436,2.155313]],"top":31,"wall":"#c9a28a","windows":"separate","roofColor":"#a67f6a"},
+    {"outline":[[41.3731084,2.1551811],[41.3730697,2.1552023],[41.3730704,2.1552045],[41.373109,2.1551833]],"top":3.31,"wall":"#8c7764","windows":"none","roofColor":"#8c7764"},
+    {"outline":[[41.3731066,2.1551808],[41.3730969,2.1551861],[41.3730974,2.1551876],[41.3731071,2.1551823]],"top":2.93,"wall":"#5f5651","windows":"none","roofColor":"#5f5651"},
+    {"outline":[[41.3730956,2.1551872],[41.3730709,2.1552008],[41.3730713,2.155202],[41.373096,2.1551884]],"base":0.31,"top":2.93,"wall":"#525d5e","windows":"none","roofColor":"#525d5e"}
+  ]
+}

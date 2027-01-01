@@ -1,0 +1,170 @@
+{
+ "id": "w802610351",
+ "name": "The Church of Jesus Christ of Latter-day Saints",
+ "by": "tbrecheisen",
+ "shapeSources": [
+  "https://www.usgs.gov/3d-elevation-program",
+  "https://www.openstreetmap.org/way/802610351"
+ ],
+ "notes": "A simple shape. The outline follows OpenStreetMap's, and the height of each roof is measured in the public USGS 3DEP laser scan of 2024. Colors and window kinds are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     43.5942224,
+     -116.2754145
+    ],
+    [
+     43.5942224,
+     -116.2747385
+    ],
+    [
+     43.5945458,
+     -116.2747385
+    ],
+    [
+     43.5945458,
+     -116.2754145
+    ]
+   ],
+   "top": 6.1,
+   "wall": "#b89a80",
+   "roofColor": "#857a70",
+   "windows": "separate",
+   "roof": "gable",
+   "roofHeight": 2.4
+  },
+  {
+   "outline": [
+    [
+     43.5942853,
+     -116.2753773
+    ],
+    [
+     43.5942853,
+     -116.2745897
+    ],
+    [
+     43.5944469,
+     -116.2745897
+    ],
+    [
+     43.5944469,
+     -116.2753773
+    ]
+   ],
+   "top": 8.8,
+   "wall": "#b89a80",
+   "roofColor": "#857a70",
+   "windows": "separate",
+   "roof": "gable",
+   "roofHeight": 3.2
+  },
+  {
+   "outline": [
+    [
+     43.5941379,
+     -116.2751974
+    ],
+    [
+     43.5941379,
+     -116.2750399
+    ],
+    [
+     43.5946212,
+     -116.2750399
+    ],
+    [
+     43.5946212,
+     -116.2751974
+    ]
+   ],
+   "top": 5.9,
+   "wall": "#b89a80",
+   "roofColor": "#857a70",
+   "windows": "separate",
+   "roof": "gable",
+   "roofHeight": 1.9
+  },
+  {
+   "outline": [
+    [
+     43.5941379,
+     -116.274906
+    ],
+    [
+     43.5941379,
+     -116.2747385
+    ],
+    [
+     43.5946212,
+     -116.2747385
+    ],
+    [
+     43.5946212,
+     -116.274906
+    ]
+   ],
+   "top": 5.9,
+   "wall": "#b89a80",
+   "roofColor": "#857a70",
+   "windows": "separate",
+   "roof": "gable",
+   "roofHeight": 1.9
+  },
+  {
+   "outline": [
+    [
+     43.594332,
+     -116.2754393
+    ],
+    [
+     43.594332,
+     -116.2753649
+    ],
+    [
+     43.5944326,
+     -116.2753649
+    ],
+    [
+     43.5944326,
+     -116.2754393
+    ]
+   ],
+   "top": 5.3,
+   "wall": "#b89a80",
+   "roofColor": "#857a70",
+   "windows": "separate",
+   "roof": "gable",
+   "roofHeight": 1.2,
+   "ridge": "short"
+  },
+  {
+   "outline": [
+    [
+     43.594411,
+     -116.2747522
+    ],
+    [
+     43.594411,
+     -116.2747298
+    ],
+    [
+     43.5944272,
+     -116.2747298
+    ],
+    [
+     43.5944272,
+     -116.2747522
+    ]
+   ],
+   "base": 7,
+   "top": 15.8,
+   "wall": "#eceae4",
+   "roofColor": "#e4e4e0",
+   "windows": "none",
+   "roof": "pointed",
+   "roofHeight": 6
+  }
+ ]
+}

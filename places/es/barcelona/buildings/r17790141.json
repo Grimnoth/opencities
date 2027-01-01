@@ -1,0 +1,16 @@
+{
+  "id": "r17790141",
+  "name": "11 Carrer de la Mare de Déu del Remei",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/about.json"
+  ],
+  "notes": "Mapped outline and overall height. Open floor data show a change from 6 levels to 8 levels. Lower roof heights and plaster colors are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3729324,2.1587613],[41.3729459,2.1587373],[41.3729639,2.1585398],[41.3729055,2.15842],[41.3728651,2.1584021],[41.3728022,2.1586296],[41.3728157,2.1586356],[41.3728067,2.1586655],[41.3728291,2.1586834],[41.3728381,2.1586595],[41.3728785,2.1586834],[41.3728696,2.1587134],[41.37291,2.1587433]],"top":21,"wall":"#d5cfc2","windows":"separate","roofColor":"#a67f6a"},
+    {"outline":[[41.3728209,2.158562],[41.3728395,2.158572],[41.3728332,2.1586225],[41.3728458,2.1586279],[41.3728371,2.1586622],[41.3728773,2.1586827],[41.3728703,2.158711],[41.3728857,2.1587253],[41.3729086,2.1587423],[41.3729216,2.1586931],[41.3729337,2.1585533],[41.3729189,2.1585219],[41.3728985,2.1585112],[41.3729037,2.1584901],[41.3728854,2.1584516],[41.3728555,2.1584366],[41.3728425,2.1584839],[41.3728793,2.1585016],[41.3728661,2.1585511],[41.3728292,2.158532]],"base":21,"top":28,"wall":"#d5cfc2","windows":"separate","roofColor":"#a67f6a"},
+    {"outline":[[41.3728025,2.1586284],[41.3728152,2.1586353],[41.3728067,2.1586655],[41.3728295,2.1586825],[41.3728371,2.1586622],[41.3728458,2.1586279],[41.3728332,2.1586225],[41.3728395,2.158572],[41.3728209,2.158562]],"base":21,"top":24.5,"wall":"#d5cfc2","windows":"separate","roofColor":"#a67f6a"}
+  ]
+}

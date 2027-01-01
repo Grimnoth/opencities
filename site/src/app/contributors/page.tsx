@@ -1,50 +1,17 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import Link from "next/link";
-import { T } from "@/components/text";
-import { Paged } from "@/components/paged";
-import { People } from "@/components/people";
-import { DidFor, ShareName } from "@/components/did";
-import { REPO } from "@/lib/brand";
-import { contributors, generalOf } from "@/lib/contributors";
+import { Leaderboard } from "@/components/leaderboard";
+import { NAME, ON_X } from "@/lib/brand";
+import { changes, contributors, FOUNDER } from "@/lib/contributors";
+import { leaders, listed } from "@/lib/leaders";
+import { allPlaces } from "@/lib/places";
 
-export const metadata: Metadata = { title: "Contributors", description: "The people who have built OpenCities, and what they added." };
+const title = "Contributors", description = "The people who built OpenCities, the open-source 3D map, what they added, and their certificates.", images = ["/opengraph-image.jpg"];
+export const metadata: Metadata = { title, description, alternates: { canonical: "/contributors" }, openGraph: { title: `${NAME}: ${title}`, description, url: "/contributors", siteName: NAME, type: "website", images }, twitter: { ...ON_X, title: `${NAME}: ${title}`, description, images } };
 export const revalidate = 3600;
 
-const BUTTON = "flex min-h-11 shrink-0 items-center rounded-lg bg-[#f3c56b] px-4 font-semibold text-black hover:brightness-105";
-
 export default async function Contributors() {
-  const people = await Promise.all((await contributors()).map(async (c) => ({ ...c, general: await generalOf(c) })));
-  return (
-    <People tab="/contributors">
-      <Paged ids={people.map((c) => c.user)}>
-        {people.map((c) => (
-          <li key={c.user} id={c.user} className="flex scroll-mt-20 gap-4 border-b border-line py-6 sm:gap-5">
-            <Image src={`https://github.com/${c.user}.png`} alt="" width={56} height={56} className="size-14 shrink-0 rounded-full bg-surface" />
-            <div className="grid min-w-0 flex-1 gap-2">
-              <h2 className="font-sans text-2xl font-semibold break-words"><a className="hover:underline" href={`https://github.com/${c.user}`} target="_blank" rel="noopener noreferrer">{c.user}</a></h2>
-              <ul className="grid gap-1.5">
-                {c.founder && (
-                  <li className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-                    <T k="people.started" />
-                    <Link href={`/contributors/${c.user}`} className={BUTTON}><ShareName /></Link>
-                  </li>
-                )}
-                {c.places.map((p) => <li key={p.place.id}><DidFor {...p} /></li>)}
-                {c.pulls.map((p) => (
-                  <li key={p.number} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 py-1.5">
-                    <span className="min-w-0 flex-1 basis-72 break-words text-muted"><T k="people.pull" values={{ number: p.number, title: p.title }} links={{ a: `${REPO}/pull/${p.number}` }} /></span>
-                    <Link href={`/contributors/${c.user}/${p.number}`} className={BUTTON}><ShareName /></Link>
-                  </li>
-                ))}
-              </ul>
-              {!c.founder && c.general.length > 0 && <div className="mt-1.5 flex flex-wrap gap-2.5">
-                {c.general.map((w) => <Link key={w.path} href={`/contributors/${w.path}`} className={BUTTON}><ShareName place={c.general.length > 1 || c.pulls.length ? w.place : undefined} /></Link>)}
-              </div>}
-            </div>
-          </li>
-        ))}
-      </Paged>
-    </People>
-  );
+  const [people, places, all] = await Promise.all([contributors(), allPlaces(), changes()]);
+  // Only what the globe and the lists show, so the page stays light.
+  const shown = places.map(({ id, name, region, country, names, within, kind, center, picture, added }) => ({ id, name, region, country, names, within, kind, center, picture, added, buildings: null, edits: 0 }));
+  return <Leaderboard changes={listed(all, FOUNDER)} places={shown} leaders={leaders(people)} />;
 }

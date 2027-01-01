@@ -1,0 +1,26 @@
+{
+  "id": "w249405390",
+  "name": "3, 7 Carrer de Casanova",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/about.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/street.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json"
+  ],
+  "notes": "Mapped outline and overall height. Open floor data show a change from one level to 9 levels. Lower roof heights and plaster colors are estimates. Ground-floor glazing near n13142277103, n7943151786. The map locates the premises. Door position, width and finish are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3820548,2.162479],[41.3820323,2.1625149],[41.3820503,2.1625389],[41.3818527,2.1628083],[41.3820099,2.1630178],[41.3820413,2.1630357],[41.3820728,2.1630178],[41.3822659,2.1627604],[41.3821312,2.1625867],[41.3821177,2.1625568]],"top":3.8,"wall":"#d5cfc2","windows":"separate","roofColor":"#a67f6a"},
+    {"outline":[[41.3818865,2.1627621],[41.382041,2.1629683],[41.3822309,2.1627152],[41.3821298,2.1625838],[41.3821165,2.1625553],[41.3820848,2.1625161],[41.3820601,2.1625483],[41.382075,2.1625687],[41.3820411,2.1626129],[41.3820185,2.1625822]],"base":3.8,"top":25,"wall":"#d5cfc2","windows":"separate","roofColor":"#a67f6a"},
+    {"outline":[[41.382041,2.1629683],[41.3818865,2.1627621],[41.381855,2.162805],[41.3820151,2.1630208],[41.3820343,2.1630317],[41.3820501,2.1630307],[41.3820609,2.1630245],[41.3820735,2.1630093],[41.3822631,2.1627568],[41.3822309,2.1627152]],"base":3.8,"top":22.35,"wall":"#d5cfc2","windows":"separate","roofColor":"#a67f6a"},
+    {"outline":[[41.382201,2.1628488],[41.3822392,2.1627979],[41.3822379,2.1627963],[41.3821998,2.1628471]],"top":3.62,"wall":"#a99177","windows":"none","roofColor":"#a99177"},
+    {"outline":[[41.3822027,2.1628481],[41.382212,2.1628358],[41.3822112,2.1628347],[41.3822019,2.1628471]],"top":3.24,"wall":"#5f5651","windows":"none","roofColor":"#5f5651"},
+    {"outline":[[41.3822129,2.1628341],[41.3822252,2.1628177],[41.3822245,2.1628168],[41.3822122,2.1628332]],"base":0.31,"top":3.24,"wall":"#526260","windows":"none","roofColor":"#526260"},
+    {"outline":[[41.3822262,2.1628164],[41.3822385,2.1628],[41.3822378,2.1627991],[41.3822255,2.1628155]],"base":0.31,"top":3.24,"wall":"#526260","windows":"none","roofColor":"#526260"},
+    {"outline":[[41.3821412,2.1629285],[41.3821934,2.162859],[41.3821921,2.1628573],[41.3821399,2.1629269]],"top":3.56,"wall":"#8f8577","windows":"none","roofColor":"#8f8577"},
+    {"outline":[[41.3821836,2.1628736],[41.3821929,2.1628612],[41.3821921,2.1628601],[41.3821828,2.1628725]],"top":3.33,"wall":"#525d5e","windows":"none","roofColor":"#525d5e"},
+    {"outline":[[41.3821427,2.1629277],[41.382162,2.1629019],[41.3821613,2.162901],[41.382142,2.1629268]],"base":0.14,"top":3.33,"wall":"#525d5e","windows":"none","roofColor":"#525d5e"},
+    {"outline":[[41.3821631,2.1629006],[41.3821824,2.1628748],[41.3821817,2.1628739],[41.3821624,2.1628997]],"base":0.14,"top":3.33,"wall":"#525d5e","windows":"none","roofColor":"#525d5e"}
+  ]
+}

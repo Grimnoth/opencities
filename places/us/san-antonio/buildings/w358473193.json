@@ -1,0 +1,52 @@
+{
+  "id": "w358473193",
+  "name": "Parking garage",
+  "by": "tbrecheisen",
+  "facts": {
+    "height": {
+      "value": 20,
+      "source": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/USGS_LPC_TX_Central_B2_2017_LAS_2019/ept.json",
+      "checked": "2026-12-26",
+      "corrects": "the map says 120 m, which is the height in feet or a typing mistake"
+    }
+  },
+  "shapeSources": [
+    "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/USGS_LPC_TX_Central_B2_2017_LAS_2019/ept.json"
+  ],
+  "notes": "The outline is OpenStreetMap's, and the height is the middle of its roof in the public laser scan.",
+  "sections": [
+    {
+      "outline": [
+        [
+          29.4391054,
+          -98.481348
+        ],
+        [
+          29.4390906,
+          -98.4812942
+        ],
+        [
+          29.4391071,
+          -98.4812883
+        ],
+        [
+          29.4389855,
+          -98.4808453
+        ],
+        [
+          29.4388958,
+          -98.4808778
+        ],
+        [
+          29.4386568,
+          -98.4809643
+        ],
+        [
+          29.4387931,
+          -98.481461
+        ]
+      ],
+      "top": 20
+    }
+  ]
+}

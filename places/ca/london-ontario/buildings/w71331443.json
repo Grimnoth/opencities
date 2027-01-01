@@ -1,0 +1,64 @@
+{
+ "id": "w71331443",
+ "name": "389 Dundas Street",
+ "by": "gdilla",
+ "facts": {
+  "height": {
+   "value": 71,
+   "source": "https://open.canada.ca/data/en/dataset/0fe65119-e96e-4a57-8bfe-9d9245fba06b",
+   "checked": "2026-12-28"
+  }
+ },
+ "shapeSources": [
+  "https://open.canada.ca/data/en/dataset/0fe65119-e96e-4a57-8bfe-9d9245fba06b",
+  "https://www.openstreetmap.org/way/71331443"
+ ],
+ "notes": "The tower, its lower parts and the rooms on its roof are read from Canada's laser scan of May 2017. Thin masts are left out. Colors and windows are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     42.985763,
+     -81.239971
+    ],
+    [
+     42.986122,
+     -81.240162
+    ],
+    [
+     42.986059,
+     -81.240395
+    ],
+    [
+     42.985695,
+     -81.240217
+    ]
+   ],
+   "top": 68,
+   "windows": "auto"
+  },
+  {
+   "outline": [
+    [
+     42.98595,
+     -81.240228
+    ],
+    [
+     42.985872,
+     -81.24019
+    ],
+    [
+     42.98589,
+     -81.24012
+    ],
+    [
+     42.985968,
+     -81.240158
+    ]
+   ],
+   "base": 68,
+   "top": 71,
+   "windows": "none"
+  }
+ ]
+}

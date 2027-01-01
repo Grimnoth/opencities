@@ -1,0 +1,18 @@
+{
+  "id": "w249402860",
+  "name": "131 Carrer de Floridablanca",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/street.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/about.json"
+  ],
+  "notes": "Mapped outline and overall height. Estimated plaster and roof colors. Ground-floor glazing near n6236811359. The map locates the premises. Door position, width and finish are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3816865,2.1620899],[41.3814035,2.1620899],[41.3814035,2.1622096],[41.3814978,2.1623353]],"top":25,"wall":"#b58a6a","windows":"separate","roofColor":"#a9a59c"},
+    {"outline":[[41.3814025,2.1621308],[41.3814025,2.1621892],[41.3814042,2.1621892],[41.3814042,2.1621308]],"top":3.81,"wall":"#a79079","windows":"none","roofColor":"#a79079"},
+    {"outline":[[41.3814016,2.1621328],[41.3814016,2.1621474],[41.3814028,2.1621474],[41.3814028,2.1621328]],"top":3.5,"wall":"#525d5e","windows":"none","roofColor":"#525d5e"},
+    {"outline":[[41.3814018,2.1621494],[41.3814018,2.1621872],[41.3814028,2.1621872],[41.3814028,2.1621494]],"base":0.46,"top":3.5,"wall":"#525d5e","windows":"none","roofColor":"#525d5e"}
+  ]
+}

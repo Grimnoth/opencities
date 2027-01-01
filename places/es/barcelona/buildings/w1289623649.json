@@ -1,0 +1,18 @@
+{
+  "id": "w1289623649",
+  "name": "Edifici al carrer de Radas",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/street.json"
+  ],
+  "notes": "Mapped outline and overall height. Estimated plaster and roof colors. Ground-floor glazing near n1706985413. The map locates the premises. Door position, width and finish are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3738083,2.1607429],[41.3737903,2.1608327],[41.3737544,2.1608207],[41.3737364,2.1609105],[41.3738397,2.1609464],[41.3738981,2.160689],[41.3738802,2.160671],[41.3738038,2.1605932],[41.3737903,2.160665],[41.3737814,2.160689],[41.3737769,2.1607309]],"top":7.5,"wall":"#e2d6bf","windows":"separate","roofColor":"#b08a74"},
+    {"outline":[[41.3737654,2.160922],[41.3738364,2.1609467],[41.3738369,2.1609444],[41.3737658,2.1609197]],"top":3,"wall":"#a99177","windows":"none","roofColor":"#a99177"},
+    {"outline":[[41.3737667,2.1609236],[41.3737794,2.160928],[41.3737797,2.1609265],[41.373767,2.1609221]],"top":2.77,"wall":"#525d5e","windows":"none","roofColor":"#525d5e"},
+    {"outline":[[41.3737809,2.1609283],[41.3738072,2.1609374],[41.3738074,2.1609361],[41.3737812,2.160927]],"base":0.14,"top":2.77,"wall":"#525d5e","windows":"none","roofColor":"#525d5e"},
+    {"outline":[[41.3738085,2.1609379],[41.3738348,2.160947],[41.373835,2.1609457],[41.3738088,2.1609366]],"base":0.14,"top":2.77,"wall":"#525d5e","windows":"none","roofColor":"#525d5e"}
+  ]
+}

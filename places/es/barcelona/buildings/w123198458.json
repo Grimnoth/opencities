@@ -1,0 +1,17 @@
+{
+  "id": "w123198458",
+  "name": "Edifici al carrer de Calàbria",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/street.json"
+  ],
+  "notes": "Mapped outline and overall height. Estimated plaster and roof colors. Ground-floor glazing near n7340456313. The map locates the premises. Door position, width and finish are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.377954,2.1571688],[41.3778238,2.1569952],[41.3777923,2.1570311],[41.3778282,2.157079],[41.3777609,2.1571628],[41.3777654,2.1572826],[41.3778777,2.1572826]],"top":26,"wall":"#b58a6a","windows":"separate","roofColor":"#b9a592"},
+    {"outline":[[41.3778805,2.1572803],[41.3779071,2.1572408],[41.3779058,2.1572392],[41.3778792,2.1572788]],"top":3.73,"wall":"#8c7764","windows":"none","roofColor":"#8c7764"},
+    {"outline":[[41.3778822,2.1572796],[41.3778888,2.1572697],[41.377888,2.1572687],[41.3778813,2.1572786]],"top":3.42,"wall":"#485456","windows":"none","roofColor":"#485456"},
+    {"outline":[[41.3778897,2.157268],[41.3779066,2.1572429],[41.3779058,2.157242],[41.3778889,2.1572671]],"base":0.46,"top":3.42,"wall":"#485456","windows":"none","roofColor":"#485456"}
+  ]
+}

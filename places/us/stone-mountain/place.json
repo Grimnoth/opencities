@@ -1,0 +1,171 @@
+{
+  "id": "us/stone-mountain",
+  "name": "Stone Mountain",
+  "region": "Georgia",
+  "country": "United States",
+  "names": {
+    "zh": {
+      "name": "Stone Mountain",
+      "region": "佐治亚州"
+    },
+    "es": {
+      "name": "Stone Mountain",
+      "region": "Georgia"
+    },
+    "fr": {
+      "name": "Stone Mountain",
+      "region": "Géorgie"
+    },
+    "ja": {
+      "name": "Stone Mountain",
+      "region": "ジョージア州"
+    },
+    "de": {
+      "name": "Stone Mountain",
+      "region": "Georgia"
+    },
+    "pt": {
+      "name": "Stone Mountain",
+      "region": "Geórgia"
+    },
+    "it": {
+      "name": "Stone Mountain",
+      "region": "Georgia"
+    },
+    "ko": {
+      "name": "Stone Mountain",
+      "region": "조지아"
+    },
+    "hi": {
+      "name": "Stone Mountain",
+      "region": "जार्जिया"
+    },
+    "pl": {
+      "name": "Stone Mountain",
+      "region": "Georgia"
+    },
+    "ru": {
+      "name": "Stone Mountain",
+      "region": "Джорджия"
+    },
+    "he": {
+      "name": "Stone Mountain",
+      "region": "ג'ורג'יה"
+    },
+    "fi": {
+      "name": "Stone Mountain",
+      "region": "Georgia"
+    },
+    "ar": {
+      "name": "Stone Mountain",
+      "region": "جورجيا"
+    },
+    "id": {
+      "name": "Stone Mountain",
+      "region": "Georgia"
+    },
+    "tr": {
+      "name": "Stone Mountain",
+      "region": "Georgia"
+    },
+    "vi": {
+      "name": "Stone Mountain",
+      "region": "Georgia"
+    },
+    "ne": {
+      "name": "Stone Mountain",
+      "region": "Georgia"
+    },
+    "th": {
+      "name": "Stone Mountain",
+      "region": "รัฐจอร์เจีย"
+    }
+  },
+  "kind": "city",
+  "center": [
+    33.806,
+    -84.155
+  ],
+  "reach": 4000,
+  "population": 6368,
+  "populationSource": "https://www.openstreetmap.org/relation/119368",
+  "qualifies": "Stone Mountain has about 6,368 people.",
+  "osm": "relation/119368",
+  "wikidata": "Q2073622",
+  "style": "stone-mountain",
+  "maintainers": ["groundscoreapp2"],
+  "photos": [
+    800,
+    1840,
+    4200
+  ],
+  "counts": {
+    "mapped": 12152,
+    "drawn": 12152,
+    "recorded": 0,
+    "floors": 7,
+    "guessed": 12145,
+    "sections": 45,
+    "bridges": 38,
+    "trees": 43939,
+    "mappedTrees": 218,
+    "canopy": 210659,
+    "measured": 11099,
+    "notMeasured": 1053
+  },
+  "relief": 81,
+  "built": "2026-12-30",
+  "added": "2026-12-30",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "USDA NAIP through USGS",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+      "used": "Aerial photos, and where trees stand in parks"
+    },
+    {
+      "name": "US Geological Survey 3DEP",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "used": "Building heights, ground heights and trees from the 2018 laser scan"
+    }
+  ],
+  "measured": "2026-12-30",
+  "heights": "Measured by the 2018 laser scan where possible, otherwise from OpenStreetMap or estimated",
+  "view": {
+    "at": [
+      33.8068,
+      -84.1455
+    ],
+    "facing": 155,
+    "distance": 1450,
+    "rise": 0.25
+  },
+  "walk": {
+    "at": [
+      33.8131,
+      -84.1436
+    ],
+    "facing": 192,
+    "rise": -0.18
+  },
+  "landmarks": [
+    {"id":"w96366447","name":"Top of the Mountain Building"},
+    {"id":"w102755444","name":"Memorial Hall"},
+    {"id":"w1039757323","name":"Covered Bridge","wikidata":"Q111482745","shape":[{"ends":[[33.803445,-84.1335],[33.803428,-84.132977]],"width":9.5,"low":256,"high":262}],"names":{"es":"College Avenue Bridge","fr":"College Avenue Bridge","de":"College Avenue Bridge","pt":"College Avenue Bridge","it":"College Avenue Bridge","pl":"College Avenue Bridge","fi":"College Avenue Bridge","id":"College Avenue Bridge","vi":"College Avenue Bridge"}},
+    {"id":"w99449257","name":"Confederate Hall"},
+    {"id":"w102639624","name":"Stone Mountain Depot & Visitors Center"}
+  ]
+}

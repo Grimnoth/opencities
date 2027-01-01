@@ -1,0 +1,11 @@
+{
+  "about": "White and cream plaster with some blue, green and pink, under red clay tiles and gray concrete, among coconut palms, dark canals and bright green rice.",
+  "walls": ["#ece8dd", "#e6dcc3", "#dfd0b2", "#cfdcd6", "#d9c3b2", "#c3d2da", "#e9e4da"],
+  "roofs": ["#a9a59c", "#8f8c85", "#bcb7ad"],
+  "ground": "#8c8a66",
+  "road": "#66686a",
+  "green": "#4c7d38",
+  "tiles": ["#a8543b", "#944834", "#b3654a", "#a55f48", "#8e8b84", "#a9a49a", "#7d5c4e"],
+  "wild": "#477436",
+  "glass": 0.15
+}

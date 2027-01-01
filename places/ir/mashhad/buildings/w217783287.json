@@ -1,0 +1,145 @@
+{
+  "id": "w217783287",
+  "name": "Tomb of Nader Shah",
+  "by": "amardan",
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/217783287",
+    "https://en.wikipedia.org/wiki/Tomb_of_Nader_Shah",
+    "https://www.wikidata.org/wiki/Q5957084",
+    "https://commons.wikimedia.org/wiki/File:Tomb_of_Nader_Shah.JPG"
+  ],
+  "notes": "No height fact is added because Wikipedia and Wikidata Q5957084 do not publish a verified total exterior height (OpenStreetMap records 5 m for the lower hall only). Simplified massing keeping a plain platform, hall, and pedestal (statue omitted because Iran protects architectural designs for 50 years after the architect's death; Hooshang Seyhoun died in 2014).",
+  "sections": [
+    {
+      "outline": [
+        [
+          36.294754,
+          59.610328
+        ],
+        [
+          36.294878,
+          59.610186
+        ],
+        [
+          36.29499,
+          59.610336
+        ],
+        [
+          36.295068,
+          59.610247
+        ],
+        [
+          36.295122,
+          59.61032
+        ],
+        [
+          36.294959,
+          59.610506
+        ],
+        [
+          36.295001,
+          59.610562
+        ],
+        [
+          36.294961,
+          59.610607
+        ]
+      ],
+      "top": 2,
+      "wall": "#aba79d",
+      "roofColor": "#b8b4aa",
+      "windows": "none"
+    },
+    {
+      "outline": [
+        [
+          36.294754,
+          59.610328
+        ],
+        [
+          36.294878,
+          59.610186
+        ],
+        [
+          36.29499,
+          59.610336
+        ],
+        [
+          36.295068,
+          59.610247
+        ],
+        [
+          36.295122,
+          59.61032
+        ],
+        [
+          36.294959,
+          59.610506
+        ],
+        [
+          36.295001,
+          59.610562
+        ],
+        [
+          36.294961,
+          59.610607
+        ]
+      ],
+      "base": 2,
+      "top": 5.8,
+      "wall": "#b3afa4",
+      "roofColor": "#c0bcb1",
+      "windows": "none"
+    },
+    {
+      "outline": [
+        [
+          36.294862,
+          59.610324
+        ],
+        [
+          36.294932,
+          59.610418
+        ],
+        [
+          36.294995,
+          59.610346
+        ],
+        [
+          36.294925,
+          59.610252
+        ]
+      ],
+      "base": 5.8,
+      "top": 9.8,
+      "wall": "#a8a499",
+      "roofColor": "#b0aca1",
+      "windows": "none"
+    },
+    {
+      "outline": [
+        [
+          36.294883,
+          59.610325
+        ],
+        [
+          36.294933,
+          59.610392
+        ],
+        [
+          36.294974,
+          59.610345
+        ],
+        [
+          36.294924,
+          59.610278
+        ]
+      ],
+      "base": 9.8,
+      "top": 12.2,
+      "wall": "#a29e93",
+      "roofColor": "#a8a499",
+      "windows": "none"
+    }
+  ]
+}

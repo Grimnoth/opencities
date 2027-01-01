@@ -1,0 +1,20 @@
+{
+  "id": "w1037828444",
+  "name": "Swenson Science Center",
+  "by": "gdilla",
+  "facts": {
+    "height": {
+      "value": 10.8,
+      "source": "https://www.openstreetmap.org/way/1037828444",
+      "checked": "2026-12-28"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/1037828444",
+    "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip"
+  ],
+  "notes": "Built since the 2018 laser scan, which shows open ground here, so it came out 2.5 m tall. The height is OpenStreetMap's, for three floors. The machines on the roof are left out.",
+  "sections": [
+    {"outline":[[34.2218811,-118.8788784],[34.2218794,-118.8784601],[34.2218954,-118.8784601],[34.2218952,-118.8784362],[34.2218952,-118.8784277],[34.221938,-118.8784277],[34.2219383,-118.8783108],[34.2217593,-118.8783099],[34.2217598,-118.8782525],[34.2217123,-118.8782525],[34.2217125,-118.8782025],[34.2216603,-118.8782019],[34.2216601,-118.8782534],[34.2215517,-118.8782528],[34.2215515,-118.8784877],[34.2216791,-118.8784855],[34.2216762,-118.8788472],[34.2216981,-118.878848],[34.2216975,-118.8788795]],"top":10.8,"windows":"glass"}
+  ]
+}

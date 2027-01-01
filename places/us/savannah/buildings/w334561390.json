@@ -1,0 +1,13 @@
+{
+ "id": "w334561390",
+ "name": "Forsyth Park Fountain",
+ "by": "trxphxle",
+ "facts": {
+  "height": {
+   "value": 6.8,
+   "source": "https://www.usgs.gov/3d-elevation-program",
+   "checked": "2026-12-27"
+  }
+ },
+ "notes": "The top of the figure in the 2018 laser scan, over the walk around it."
+}

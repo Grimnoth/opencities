@@ -1,0 +1,47 @@
+name: Full check
+# Checks every place and builds all of them from nothing, once for each release instead of after every merge. release.mjs asks for it on the newest version of main shortly before the live site may move, and people can start it by hand.
+# The steps are those of Check on main, with other job names, so a pull request can never pass with these. It has no keys.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  full-places:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm run check
+      - run: npm run neighbors
+  full-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm test
+  full-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26 # As in check.yml
+      - run: npm ci
+      - run: npm run build
+      - run: npm run typecheck -w site

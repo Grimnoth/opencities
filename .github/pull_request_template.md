@@ -4,6 +4,7 @@
 ## What this adds
 
 <!-- What changed, and anything a reviewer should know. -->
+<!-- Only for app-level changes, such as the site or the tools for developers: say in one line which KPI it moves, and how. Contributor acquisition, contributor retention and satisfaction, developer acquisition, developer retention and satisfaction, speed, stability and scalability (big migrations too), or none, because it is other maintenance. Cities, buildings and the look of the map leave this out. -->
 
 ## Picture
 
@@ -19,4 +20,6 @@
 - [ ] I looked at it on the running site, from far away and up close, or it changes nothing that anyone can see there
 - [ ] Nothing was copied or traced from Google, Apple, Bing, Yelp or Tripadvisor
 
-A change to the engine or the builder also needs pictures of three cities before and after, and `npm run speed`.
+A change to the engine or the builder also needs pictures of three cities before and after.
+
+**For shared code, GitHub's "Speed test needed?" decides whether to time the opening and where.** The Mac mini posts a comparison with `main`. A maintainer's agent queues a separate check of the limits on the mini. No table from your computer is needed. If you changed the check itself, its own "No speed test needed" doesn't count. If you timed an opening to investigate a problem, say why.

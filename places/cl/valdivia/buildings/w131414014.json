@@ -1,0 +1,116 @@
+{
+ "id": "w131414014",
+ "name": "Edificio Emilio Pugín",
+ "by": "luisns",
+ "facts": {},
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/131414014",
+  "https://www.tidy.cl/works/emilio-pugin-uach-science-faculty/",
+  "https://commons.wikimedia.org/wiki/File:Facultad_de_Ciencias,_Universidad_Austral_de_Chile_(2016).jpg"
+ ],
+ "notes": "Plain volumes on purpose, because the building is recent: a glass block raised over a set-back ground floor, and a gray block beside it. The outline is OpenStreetMap's. The architect gives four levels, one of them below the ground. The heights are estimated from that and from an openly licensed photo. The satellite estimate used before was too high, probably because of the tall trees beside it.",
+ "sections": [
+  {
+   "outline": [
+    [
+     -39.8057191,
+     -73.2508366
+    ],
+    [
+     -39.8058383,
+     -73.2506664
+    ],
+    [
+     -39.8059975,
+     -73.2504547
+    ],
+    [
+     -39.8061946,
+     -73.250154
+    ],
+    [
+     -39.8060172,
+     -73.2499437
+    ],
+    [
+     -39.8055461,
+     -73.2506376
+    ]
+   ],
+   "top": 4.2,
+   "wall": "#8d8f8c",
+   "windows": "glass"
+  },
+  {
+   "outline": [
+    [
+     -39.8057625,
+     -73.250921
+    ],
+    [
+     -39.805792,
+     -73.2509111
+    ],
+    [
+     -39.8057734,
+     -73.2508008
+    ],
+    [
+     -39.8058551,
+     -73.2506857
+    ],
+    [
+     -39.8058758,
+     -73.2506799
+    ],
+    [
+     -39.8060281,
+     -73.2504556
+    ],
+    [
+     -39.8062208,
+     -73.2501576
+    ],
+    [
+     -39.8060149,
+     -73.2499083
+    ],
+    [
+     -39.8055182,
+     -73.2506399
+    ]
+   ],
+   "base": 4.2,
+   "top": 16,
+   "wall": "#5f7f90",
+   "windows": "glass",
+   "roof": "flat",
+   "roofColor": "#a5a8a8"
+  },
+  {
+   "outline": [
+    [
+     -39.8059817,
+     -73.2508064
+    ],
+    [
+     -39.8061132,
+     -73.2506128
+    ],
+    [
+     -39.8060055,
+     -73.2504889
+    ],
+    [
+     -39.805874,
+     -73.2506825
+    ]
+   ],
+   "top": 17.5,
+   "wall": "#5b6066",
+   "windows": "none",
+   "roof": "flat",
+   "roofColor": "#7c8084"
+  }
+ ]
+}

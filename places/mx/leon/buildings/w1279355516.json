@@ -1,0 +1,13 @@
+{
+  "id": "w1279355516",
+  "name": "Arco de la Calzada",
+  "by": "VictorMMorG",
+  "facts": {
+    "height": {
+      "value": 20.8,
+      "source": "https://github.com/VictorMMorG/leon-3d/blob/main/monumentos/MEDIDAS.md",
+      "checked": "2026-12-29"
+    }
+  },
+  "notes": "From the ground to the top of the lion. The author measured it in INEGI's open 1.5 m surface and terrain models of 2018, and the linked page explains how. No published height was found."
+}

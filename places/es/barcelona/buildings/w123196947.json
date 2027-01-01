@@ -1,0 +1,18 @@
+{
+  "id": "w123196947",
+  "name": "Edifici al carrer de Sepúlveda",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/street.json"
+  ],
+  "notes": "Mapped outline and overall height. Estimated plaster and roof colors. Ground-floor glazing near n3716385565. The map locates the premises. Door position, width and finish are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3782235,2.1557141],[41.3784256,2.1555105],[41.3783133,2.155313],[41.3782235,2.1553788],[41.3781022,2.1555405]],"top":27.5,"wall":"#e2d6bf","windows":"separate","roofColor":"#a9a59c"},
+    {"outline":[[41.3781459,2.155605],[41.3781812,2.1556555],[41.3781825,2.1556539],[41.3781472,2.1556034]],"top":3.47,"wall":"#a08067","windows":"none","roofColor":"#a08067"},
+    {"outline":[[41.3781463,2.1556073],[41.3781551,2.1556199],[41.378156,2.1556188],[41.3781472,2.1556062]],"top":3.09,"wall":"#5f5651","windows":"none","roofColor":"#5f5651"},
+    {"outline":[[41.3781563,2.1556212],[41.3781675,2.1556372],[41.3781682,2.1556363],[41.3781571,2.1556203]],"base":0.31,"top":3.09,"wall":"#525c60","windows":"none","roofColor":"#525c60"},
+    {"outline":[[41.3781685,2.1556386],[41.3781797,2.1556546],[41.3781804,2.1556537],[41.3781692,2.1556377]],"base":0.31,"top":3.09,"wall":"#525c60","windows":"none","roofColor":"#525c60"}
+  ]
+}

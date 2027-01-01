@@ -79,3 +79,8 @@ test("Cirkelbroen supports walking across all five platforms including their out
     for (let n = 0; n <= 20; n++) assert.ok(world.floor((x + (u - x) * n / 20) / 2, 1, -(y + (v - y) * n / 20) / 2) > 0);
   }
 });
+
+test("a measured footbridge is as wide as its city's table says", () => {
+  const [bridge] = copenhagenWays([{ id: 1, tags: { highway: "footway", bridge: "yes", name: "Ponte", across: 4.6 }, geometry: [{ lat: 55.67, lon: 12.57 }, { lat: 55.6702, lon: 12.57 }] }]);
+  assert.equal(bridge.tags.across, 4.6);
+});

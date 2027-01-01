@@ -1,5 +1,5 @@
 import * as THREE from "three";
-import type { Time } from "./light.ts";
+import type { Hour } from "./light.ts";
 
 /** The color of the air in each direction, for the haze and for the sky where they meet. Needs uHorizon, uGlare and uDisc. */
 export const horizon = /* glsl */ `
@@ -24,7 +24,7 @@ export const horizon = /* glsl */ `
 export const dome = /* glsl */ `
   uniform sampler2D uNextDome;
   uniform float uBlend;
-  uniform mat3 uEquator;
+  uniform mat3 uEquator; uniform vec3 uLamp;
   float grain(vec2 p) {
     vec3 q = fract(p.xyx * .1031);
     q += dot(q, q.yzx + 33.33);
@@ -35,6 +35,28 @@ export const dome = /* glsl */ `
     f *= f * (3. - 2. * f);
     return mix(mix(grain(i), grain(i + vec2(1, 0)), f.x),
                mix(grain(i + vec2(0, 1)), grain(i + 1.), f.x), f.y);
+  }
+  /** The moon with its phase: its color, and how much of it is lit. It is drawn five times too wide, or nobody would see the phase. */
+  vec4 moonAt(vec3 d, out float cover) {
+    cover = 0.;
+    vec3 o = d - uDisc * dot(d, uDisc);
+    float r = length(o) / .0218;
+    if (r > 1.05 || dot(d, uDisc) < 0. || uDisc.y < -.03) return vec4(0.);
+    cover = 1. - smoothstep(.92, 1.04, r);
+    vec3 n = o / .0218 - uDisc * sqrt(max(0., 1. - r * r));
+    // North on the moon is close to north in the sky, so its face leans as it rises and sets.
+    vec3 north = normalize(vec3(uEquator[0].z, uEquator[1].z + .001, uEquator[2].z));
+    vec2 q = vec2(dot(o, normalize(cross(uDisc, north))), dot(o, north)) / .0218;
+    // The seas that make up its face, from Imbrium in the northwest to Nectaris in the southeast.
+    vec2 w = q + (vec2(mist(q * 5.), mist(q * 5. + 9.)) - .5) * .3;
+    #define SEA(x, y, s) (1. - smoothstep(s * .3, s * 1.5, length(w - vec2(x, y))))
+    float sea = min(1., SEA(-.3, .5, .32) + SEA(.27, .44, .2) + SEA(.45, .14, .26) + SEA(.8, .28, .12) + SEA(.7, -.1, .18) + SEA(.52, -.26, .11) + SEA(-.66, .15, .34) + SEA(-.58, -.4, .14) + SEA(-.22, -.33, .24)) * (.75 + .5 * mist(q * 9.));
+    return vec4(vec3(.95, .955, .91) * (1. - .3 * sea) * (1. - .1 * r * r), smoothstep(-.04, .2, dot(n, uLamp)));
+  }
+  /** Lays the moon over the sky. Its dark side hides the stars and glows a little with light from the earth. */
+  vec3 withMoon(vec3 c, vec3 bare, vec3 d, float much) {
+    float cover; vec4 moon = moonAt(d, cover);
+    return mix(c, mix(bare + vec3(.022, .026, .034), moon.rgb, moon.a), cover * much);
   }
   vec3 drawnSky(vec3 d, vec3 gradient, vec3 stars, float sun, float dusk) {
     vec2 at = vec2(atan(d.z, d.x) * .15915494 + .5, sqrt(asin(clamp(d.y, 0., 1.)) * .63661977));
@@ -48,13 +70,17 @@ export const dome = /* glsl */ `
     }
     vec3 c = mix(gradient, film(sky.rgb * .74), .84);
     if (dusk > 0.) {
-      vec3 p = uEquator * d;
+      // Clouds near the moon catch its light: thin edges shine like silver, and thick ones glow a little from behind.
+      float edge = 4. * veil * (1. - veil), near = pow(sun, 1100.), wide = pow(sun, 90.);
+      vec3 lit = uGlare * vec3(1.15, 1.05, .95) * (edge * (near * .9 + wide * .42) + (1. - veil) * (near * .28 + wide * .1));
+      c += lit;
+      vec3 bare = c + uGlare * pow(sun, 180.) * .45 * veil, p = uEquator * d;
       float band = exp(-9. * abs(dot(p, vec3(-.867666, -.198076, .455984))));
       vec2 q = (p.xy + p.z * vec2(.4, .8)) * 11.;
       float m = .55 * mist(q) + .3 * mist(q * 2.) + .15 * mist(q * 4.);
       c += (stars + vec3(.55, .6, .8) * band * m * m * .22 * dusk * smoothstep(.04, .28, d.y)) * veil;
       c += uGlare * pow(sun, 180.) * .45 * veil;
-      c = mix(c, vec3(.93, .94, .90), smoothstep(.99972, .9998, sun) * dusk * veil);
+      c = withMoon(c, bare, d, dusk * veil);
     }
     return c;
   }
@@ -84,7 +110,7 @@ export function skyPictures() {
     return works;
   };
   const uniforms = skyUniforms();
-  let hour: Time = "afternoon", started = false, closed = false;
+  let hour: Hour | undefined, clouds: number | null = null, started = false, closed = false;
   let pictures: ReturnType<typeof import("./heaven.ts").heaven> | undefined;
   function reset() {
     pictures?.dispose();
@@ -95,9 +121,12 @@ export function skyPictures() {
   }
   return {
     uniforms, check,
-    set(t: Time) { hour = t; },
+    set(h: Hour) { hour = h; },
+    /** How much of the sky the clouds cover, from 0 to 1. Null is an ordinary fair day. */
+    cover(share: number | null) { clouds = share; },
     update(renderer: THREE.WebGLRenderer, dt: number, latitude: number, still: boolean, wake: () => void) {
-      if (pictures) return pictures.update(hour, dt, latitude);
+      if (!hour) return;
+      if (pictures) return pictures.update(hour, dt, latitude, clouds);
       if (started || closed) return;
       started = true;
       if (!check(renderer)) return;

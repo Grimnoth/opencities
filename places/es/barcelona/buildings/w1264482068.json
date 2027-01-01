@@ -1,0 +1,15 @@
+{
+  "id": "w1264482068",
+  "name": "Edifici a prop del carrer d'Elkano",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json"
+  ],
+  "notes": "Mapped outline and overall height. Open floor data show a change from 6 levels to 7 levels. Lower roof heights and plaster colors are estimates. The street indicates the vicinity only. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3730178,2.1637063],[41.3729774,2.163838],[41.3730762,2.1638918],[41.3730807,2.1638679],[41.3730627,2.1638619],[41.3730897,2.1637721],[41.3731076,2.1637841],[41.3731166,2.1637601],[41.3730447,2.1637242]],"top":21,"wall":"#b58a6a","windows":"separate","roofColor":"#a67f6a"},
+    {"outline":[[41.373005,2.1637902],[41.3729888,2.1638442],[41.373075,2.1638912],[41.3730807,2.1638679],[41.3730635,2.1638594],[41.3730913,2.1637732],[41.3731078,2.1637835],[41.3731162,2.1637612],[41.3730431,2.1637231],[41.3730266,2.163776],[41.3730463,2.1637877],[41.3730473,2.1637856],[41.3730802,2.1638037],[41.3730728,2.1638284]],"base":21,"top":24.5,"wall":"#b58a6a","windows":"separate","roofColor":"#a67f6a"}
+  ]
+}

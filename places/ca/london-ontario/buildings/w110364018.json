@@ -1,0 +1,91 @@
+{
+ "id": "w110364018",
+ "name": "City Place I",
+ "by": "gdilla",
+ "facts": {
+  "height": {
+   "value": 78.5,
+   "source": "https://open.canada.ca/data/en/dataset/0fe65119-e96e-4a57-8bfe-9d9245fba06b",
+   "checked": "2026-12-28"
+  }
+ },
+ "shapeSources": [
+  "https://open.canada.ca/data/en/dataset/0fe65119-e96e-4a57-8bfe-9d9245fba06b",
+  "https://www.openstreetmap.org/way/110364018"
+ ],
+ "notes": "The tower, its lower parts and the rooms on its roof are read from Canada's laser scan of May 2017. Thin masts are left out. Colors and windows are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     42.985534,
+     -81.243914
+    ],
+    [
+     42.98557,
+     -81.243779
+    ],
+    [
+     42.985615,
+     -81.243619
+    ],
+    [
+     42.986005,
+     -81.243815
+    ],
+    [
+     42.985925,
+     -81.24411
+    ]
+   ],
+   "top": 72.5,
+   "windows": "auto"
+  },
+  {
+   "outline": [
+    [
+     42.985672,
+     -81.243746
+    ],
+    [
+     42.985904,
+     -81.243863
+    ],
+    [
+     42.985857,
+     -81.244037
+    ],
+    [
+     42.985625,
+     -81.243921
+    ]
+   ],
+   "base": 72.5,
+   "top": 76,
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     42.985712,
+     -81.243809
+    ],
+    [
+     42.985785,
+     -81.243845
+    ],
+    [
+     42.985765,
+     -81.243919
+    ],
+    [
+     42.985692,
+     -81.243882
+    ]
+   ],
+   "base": 76,
+   "top": 78.5,
+   "windows": "none"
+  }
+ ]
+}

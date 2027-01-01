@@ -1,0 +1,77 @@
+{
+  "id": "w558301231",
+  "name": "Palacio Municipal",
+  "by": "chekos",
+  "shapeSources": [
+    "https://github.com/chekos/baja-california-3d/blob/6f4181b0a9718dc08b2d3de2b0494592d437437f/review/opencities-revision/osm/playas-de-rosarito.json"
+  ],
+  "notes": "One outline from the OSM town hall. Height is approximate. Glazing, trim, ramps, palms, lettering and arches have been omitted.",
+  "sections": [
+    {
+      "outline": [
+        [
+          32.3638329,
+          -117.0546729
+        ],
+        [
+          32.363488,
+          -117.0546073
+        ],
+        [
+          32.3635005,
+          -117.0545151
+        ],
+        [
+          32.363451,
+          -117.0545057
+        ],
+        [
+          32.3634958,
+          -117.0541756
+        ],
+        [
+          32.3635532,
+          -117.0541865
+        ],
+        [
+          32.363564,
+          -117.054107
+        ],
+        [
+          32.3639063,
+          -117.0541721
+        ],
+        [
+          32.3638957,
+          -117.0542503
+        ],
+        [
+          32.3639487,
+          -117.0542604
+        ],
+        [
+          32.3639411,
+          -117.0543163
+        ],
+        [
+          32.3639372,
+          -117.0543447
+        ],
+        [
+          32.3639042,
+          -117.0545884
+        ],
+        [
+          32.3638458,
+          -117.0545773
+        ],
+        [
+          32.3638403,
+          -117.0546179
+        ]
+      ],
+      "top": 12.5,
+      "windows": "none"
+    }
+  ]
+}

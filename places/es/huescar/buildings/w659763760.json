@@ -1,0 +1,114 @@
+{
+  "id": "w659763760",
+  "name": "Torre del Homenaje",
+  "by": "coloratto",
+  "facts": {
+    "height": {
+      "value": 10.5,
+      "source": "https://filmgranada.com/localizacion/huescar-torre/",
+      "checked": "2026-12-29"
+    }
+  },
+  "shapeSources": [
+    "https://filmgranada.com/localizacion/huescar-torre/",
+    "https://tupatrimonio.dipgra.es/hito/torre-del-homenaje-de-huescar",
+    "https://commons.wikimedia.org/wiki/File:Torre_del_Homenaje.jpg",
+    "https://www.openstreetmap.org/way/659763760"
+  ],
+  "notes": "Conserved medieval rammed-earth tower height is 10.5 m per Diputación de Granada (Film in Granada). The Roman ashlar plinth, tapial shaft, and contemporary timber-slatted mirador crown above the historic parapet are modeled from the OpenStreetMap outline and Wikimedia Commons photo.",
+  "sections": [
+    {
+      "outline": [
+        [
+          37.809465,
+          -2.53809
+        ],
+        [
+          37.809424,
+          -2.538107
+        ],
+        [
+          37.80942,
+          -2.538096
+        ],
+        [
+          37.80929,
+          -2.538113
+        ],
+        [
+          37.809285,
+          -2.537965
+        ],
+        [
+          37.809433,
+          -2.537965
+        ]
+      ],
+      "top": 2.6,
+      "roof": "flat",
+      "wall": "#9d9080",
+      "roofColor": "#9d9080",
+      "windows": "none"
+    },
+    {
+      "outline": [
+        [
+          37.809465,
+          -2.53809
+        ],
+        [
+          37.809424,
+          -2.538107
+        ],
+        [
+          37.80942,
+          -2.538096
+        ],
+        [
+          37.80929,
+          -2.538113
+        ],
+        [
+          37.809285,
+          -2.537965
+        ],
+        [
+          37.809433,
+          -2.537965
+        ]
+      ],
+      "base": 2.6,
+      "top": 10.5,
+      "roof": "flat",
+      "wall": "#b5a68e",
+      "roofColor": "#9a8d7a",
+      "windows": "none"
+    },
+    {
+      "outline": [
+        [
+          37.809312,
+          -2.538098
+        ],
+        [
+          37.809312,
+          -2.53798
+        ],
+        [
+          37.809411,
+          -2.53798
+        ],
+        [
+          37.809411,
+          -2.538098
+        ]
+      ],
+      "base": 10.5,
+      "top": 12.2,
+      "roof": "flat",
+      "wall": "#7c6b5b",
+      "roofColor": "#6e6155",
+      "windows": "none"
+    }
+  ]
+}

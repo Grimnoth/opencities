@@ -1,0 +1,563 @@
+{
+  "id": "w28913899",
+  "name": "Grant R. Brimhall Library",
+  "by": "gdilla",
+  "facts": {
+    "height": {
+      "value": 11.4,
+      "source": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/USGS_LPC_CA_SoCal_Wildfires_B3_2018_LAS_2019/ept.json",
+      "checked": "2026-12-28"
+    }
+  },
+  "shapeSources": [
+    "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/USGS_LPC_CA_SoCal_Wildfires_B3_2018_LAS_2019/ept.json",
+    "https://www.openstreetmap.org/way/28913899",
+    "https://commons.wikimedia.org/wiki/File:Grant_R._Brimhall_Library_view_from_northeast_2015-03-06.jpg",
+    "https://commons.wikimedia.org/wiki/File:Grant_R_Brimhall_Library.JPG"
+  ],
+  "notes": "A plain shape. The outline is OpenStreetMap's, and the stepped roofs that slope down to the south follow the 2018 USGS laser scan. The smaller steps of the west side and of the newer north wing are drawn as flat roofs at their usual height. Trees up to 22 m beside the walls were left out. The plain white walls and the dark glass at the entrance and the east end follow two photos on Wikimedia Commons. The place and width of the glass and the roof color are estimated. No photo shows the south and west sides, so they are left without windows.",
+  "sections": [
+    {
+      "outline": [
+        [
+          34.2012577,
+          -118.852639
+        ],
+        [
+          34.2012577,
+          -118.8520807
+        ],
+        [
+          34.2013844,
+          -118.8520807
+        ],
+        [
+          34.2013844,
+          -118.8527856
+        ]
+      ],
+      "top": 11.38,
+      "roof": "slope",
+      "slopeToward": 180,
+      "roofHeight": 4.4,
+      "windows": "none",
+      "wall": "#ebe9e2",
+      "roofColor": "#a9a8a3"
+    },
+    {
+      "outline": [
+        [
+          34.201379,
+          -118.8530604
+        ],
+        [
+          34.201379,
+          -118.853283
+        ],
+        [
+          34.2012577,
+          -118.8531299
+        ],
+        [
+          34.2012577,
+          -118.852639
+        ],
+        [
+          34.2013844,
+          -118.8527856
+        ]
+      ],
+      "top": 6.58,
+      "windows": "none",
+      "wall": "#ebe9e2",
+      "roofColor": "#a9a8a3"
+    },
+    {
+      "outline": [
+        [
+          34.201131,
+          -118.8527313
+        ],
+        [
+          34.201131,
+          -118.8521415
+        ],
+        [
+          34.2012577,
+          -118.8521415
+        ],
+        [
+          34.2012577,
+          -118.852867
+        ]
+      ],
+      "top": 10.48,
+      "roof": "slope",
+      "slopeToward": 180,
+      "roofHeight": 4.4,
+      "windows": "none",
+      "wall": "#ebe9e2",
+      "roofColor": "#a9a8a3"
+    },
+    {
+      "outline": [
+        [
+          34.201131,
+          -118.8529713
+        ],
+        [
+          34.201131,
+          -118.8527313
+        ],
+        [
+          34.2012577,
+          -118.852867
+        ],
+        [
+          34.2012577,
+          -118.8531299
+        ]
+      ],
+      "top": 6.08,
+      "windows": "none",
+      "wall": "#ebe9e2",
+      "roofColor": "#a9a8a3"
+    },
+    {
+      "outline": [
+        [
+          34.2009954,
+          -118.852803
+        ],
+        [
+          34.2009954,
+          -118.8520644
+        ],
+        [
+          34.2011158,
+          -118.8520644
+        ],
+        [
+          34.2011158,
+          -118.8521415
+        ],
+        [
+          34.201131,
+          -118.8521415
+        ],
+        [
+          34.201131,
+          -118.8529713
+        ]
+      ],
+      "top": 9.28,
+      "roof": "slope",
+      "slopeToward": 180,
+      "roofHeight": 4.9,
+      "windows": "none",
+      "wall": "#ebe9e2",
+      "roofColor": "#a9a8a3"
+    },
+    {
+      "outline": [
+        [
+          34.201379,
+          -118.8530604
+        ],
+        [
+          34.2013808,
+          -118.852829
+        ],
+        [
+          34.2015281,
+          -118.8530082
+        ],
+        [
+          34.2015281,
+          -118.853232
+        ]
+      ],
+      "top": 7.28,
+      "windows": "none",
+      "wall": "#ebe9e2",
+      "roofColor": "#a9a8a3"
+    },
+    {
+      "outline": [
+        [
+          34.2013808,
+          -118.852829
+        ],
+        [
+          34.2013862,
+          -118.852425
+        ],
+        [
+          34.2016413,
+          -118.8527345
+        ],
+        [
+          34.2015991,
+          -118.8527943
+        ],
+        [
+          34.2017194,
+          -118.8529485
+        ],
+        [
+          34.2017123,
+          -118.8532233
+        ],
+        [
+          34.2015281,
+          -118.8530082
+        ]
+      ],
+      "top": 8.88,
+      "windows": "none",
+      "wall": "#ebe9e2",
+      "roofColor": "#a9a8a3"
+    },
+    {
+      "outline": [
+        [
+          34.2009038,
+          -118.8527964
+        ],
+        [
+          34.2009038,
+          -118.8524663
+        ],
+        [
+          34.2009693,
+          -118.8525412
+        ],
+        [
+          34.2009676,
+          -118.8528725
+        ]
+      ],
+      "top": 10.28,
+      "roof": "slope",
+      "slopeToward": 180,
+      "roofHeight": 2.4,
+      "windows": "none",
+      "wall": "#ebe9e2",
+      "roofColor": "#a9a8a3"
+    },
+    {
+      "outline": [
+        [
+          34.2008409,
+          -118.8527258
+        ],
+        [
+          34.2008409,
+          -118.8522479
+        ],
+        [
+          34.2009038,
+          -118.8522479
+        ],
+        [
+          34.2009038,
+          -118.8527258
+        ]
+      ],
+      "top": 10.38,
+      "roof": "slope",
+      "slopeToward": 180,
+      "roofHeight": 2.3,
+      "windows": "none",
+      "wall": "#ebe9e2",
+      "roofColor": "#a9a8a3"
+    },
+    {
+      "outline": [
+        [
+          34.2007618,
+          -118.8526933
+        ],
+        [
+          34.2007618,
+          -118.8523728
+        ],
+        [
+          34.2008409,
+          -118.8523728
+        ],
+        [
+          34.2008409,
+          -118.8527856
+        ]
+      ],
+      "top": 10.38,
+      "roof": "slope",
+      "slopeToward": 180,
+      "roofHeight": 2.9,
+      "windows": "none",
+      "wall": "#ebe9e2",
+      "roofColor": "#a9a8a3"
+    },
+    {
+      "outline": [
+        [
+          34.20069,
+          -118.8526335
+        ],
+        [
+          34.20069,
+          -118.8524489
+        ],
+        [
+          34.2007618,
+          -118.8524489
+        ],
+        [
+          34.2007618,
+          -118.8526335
+        ]
+      ],
+      "top": 10.38,
+      "roof": "slope",
+      "slopeToward": 180,
+      "roofHeight": 2.6,
+      "windows": "none",
+      "wall": "#ebe9e2",
+      "roofColor": "#a9a8a3"
+    },
+    {
+      "outline": [
+        [
+          34.2005489,
+          -118.8525445
+        ],
+        [
+          34.20069,
+          -118.8525445
+        ],
+        [
+          34.20069,
+          -118.8527215
+        ]
+      ],
+      "top": 10.28,
+      "roof": "slope",
+      "slopeToward": 180,
+      "roofHeight": 5.2,
+      "windows": "none",
+      "wall": "#ebe9e2",
+      "roofColor": "#a9a8a3"
+    },
+    {
+      "outline": [
+        [
+          34.2008256,
+          -118.8528106
+        ],
+        [
+          34.2008256,
+          -118.8528964
+        ],
+        [
+          34.20069,
+          -118.8527215
+        ],
+        [
+          34.20069,
+          -118.8526335
+        ],
+        [
+          34.2007618,
+          -118.8526933
+        ],
+        [
+          34.2008409,
+          -118.8526933
+        ],
+        [
+          34.200964,
+          -118.8528345
+        ],
+        [
+          34.2010223,
+          -118.8529061
+        ],
+        [
+          34.2010206,
+          -118.8530636
+        ]
+      ],
+      "top": 6.28,
+      "windows": "none",
+      "wall": "#ebe9e2",
+      "roofColor": "#a9a8a3"
+    },
+    {
+      "outline": [
+        [
+          34.2009038,
+          -118.8523207
+        ],
+        [
+          34.2009038,
+          -118.8522479
+        ],
+        [
+          34.2008472,
+          -118.8522479
+        ],
+        [
+          34.2008472,
+          -118.8521057
+        ],
+        [
+          34.2009711,
+          -118.8521057
+        ],
+        [
+          34.2009693,
+          -118.8523218
+        ]
+      ],
+      "top": 9.28,
+      "roof": "slope",
+      "slopeToward": 180,
+      "roofHeight": 4,
+      "windows": "none",
+      "wall": "#ebe9e2",
+      "roofColor": "#a9a8a3"
+    },
+    {
+      "outline": [
+        [
+          34.2007618,
+          -118.8523728
+        ],
+        [
+          34.2007618,
+          -118.8524489
+        ],
+        [
+          34.20069,
+          -118.8524489
+        ],
+        [
+          34.20069,
+          -118.8525445
+        ],
+        [
+          34.200619,
+          -118.8525445
+        ],
+        [
+          34.2006199,
+          -118.8523468
+        ],
+        [
+          34.2006837,
+          -118.8523468
+        ],
+        [
+          34.2006837,
+          -118.8522523
+        ],
+        [
+          34.2007618,
+          -118.8522523
+        ],
+        [
+          34.2007618,
+          -118.8521839
+        ],
+        [
+          34.2008472,
+          -118.8521839
+        ],
+        [
+          34.2008472,
+          -118.8523728
+        ]
+      ],
+      "top": 6.38,
+      "windows": "none",
+      "wall": "#ebe9e2",
+      "roofColor": "#a9a8a3"
+    },
+    {
+      "outline": [
+        [
+          34.2013854,
+          -118.8522111
+        ],
+        [
+          34.2013854,
+          -118.8524174
+        ],
+        [
+          34.2013844,
+          -118.8524174
+        ],
+        [
+          34.2013844,
+          -118.8522111
+        ]
+      ],
+      "base": 0,
+      "top": 4,
+      "windows": "glass",
+      "wall": "#2b2523",
+      "roofColor": "#2b2523"
+    },
+    {
+      "outline": [
+        [
+          34.2013871,
+          -118.8522111
+        ],
+        [
+          34.2013871,
+          -118.8524174
+        ],
+        [
+          34.2013844,
+          -118.8524174
+        ],
+        [
+          34.2013844,
+          -118.8522111
+        ]
+      ],
+      "base": 4,
+      "top": 4.3,
+      "windows": "none",
+      "wall": "#ebe9e2",
+      "roofColor": "#ebe9e2"
+    },
+    {
+      "outline": [
+        [
+          34.2012631,
+          -118.8520794
+        ],
+        [
+          34.201317,
+          -118.8520794
+        ],
+        [
+          34.201317,
+          -118.8520807
+        ],
+        [
+          34.2012631,
+          -118.8520807
+        ]
+      ],
+      "base": 0.4,
+      "top": 5.6,
+      "windows": "glass",
+      "wall": "#2b2523",
+      "roofColor": "#2b2523"
+    }
+  ]
+}

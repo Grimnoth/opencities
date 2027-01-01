@@ -1,0 +1,10 @@
+{
+  "about": "White and pale concrete, pastel tile and blue-gray glass on long blocks under flat roofs, with low houses under fired clay tile.",
+  "walls": ["#ebe8e0", "#dcd8cd", "#cfccc4", "#e4dcc9", "#c2c1bc", "#d3c3ad"],
+  "roofs": ["#bab6ad", "#a19e97", "#cbc7be"],
+  "ground": "#b0a088",
+  "road": "#626367",
+  "green": "#5f7f45",
+  "tiles": ["#a8674a", "#b0755a", "#94604a", "#a98068"],
+  "glass": 0.35
+}

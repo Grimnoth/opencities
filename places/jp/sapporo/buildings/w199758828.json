@@ -1,0 +1,13 @@
+{
+  "id": "w199758828",
+  "name": "Sapporo TV Tower",
+  "by": "gdilla",
+  "facts": {
+    "height": {
+      "value": 147.2,
+      "source": "https://tv-tower.co.jp/outline/history/index_20220824.php",
+      "checked": "2026-12-28"
+    }
+  },
+  "notes": "The tower's own history page gives 147.2 m above the ground. Its page of questions gives a length of 144 m. PLATEAU, the government's open 3D city model, has the top at 146.3 m with the mast. The shape is in models."
+}

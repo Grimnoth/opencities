@@ -1,0 +1,6 @@
+{
+  "about": "The rows of shophouses and townhouses in the old town west of the river. Which building is one isn't recorded, so low buildings on these streets get the style. Colors, windows and the covered walkway are typical.",
+  "rules": [
+    {"style": "shophouse", "height": [4, 14], "size": [40, 900], "share": 0.92, "walls": ["#efe8d8", "#f1ede3", "#e6d9bd", "#e9dcc9", "#cfdad6", "#e8cfae", "#dfb9a4", "#b9cfd6", "#e5d3a2", "#d9c3b0"], "streets": ["Jalan Hang Jebat", "Jalan Tun Tan Cheng Lock", "Jalan Tokong", "Jalan Tukang Emas", "Jalan Tukang Besi", "Lorong Hang Jebat", "Jalan Hang Lekiu", "Jalan Hang Lekir", "Jalan Hang Kasturi"], "source": "https://penang-traveltips.com/malaysia/malacca/melaka-unesco-world-heritage-site.htm", "checked": "2026-12-30"}
+  ]
+}

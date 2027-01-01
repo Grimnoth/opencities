@@ -1,0 +1,19 @@
+{
+  "id": "w249405537",
+  "name": "31 Carrer del Comte d'Urgell",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/street.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/about.json"
+  ],
+  "notes": "Mapped outline and overall height. Estimated plaster and roof colors. Ground-floor glazing near n10967484706. The map locates the premises. Door position, width and finish are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3805726,2.1604016],[41.380631,2.1603238],[41.3804333,2.1600664],[41.380375,2.1601442]],"top":26,"wall":"#c9a28a","windows":"separate","roofColor":"#a9a59c"},
+    {"outline":[[41.3805755,2.1603996],[41.3806236,2.1603356],[41.3806224,2.1603339],[41.3805743,2.160398]],"top":3.56,"wall":"#a08067","windows":"none","roofColor":"#a08067"},
+    {"outline":[[41.3805772,2.160399],[41.3805865,2.1603866],[41.3805857,2.1603855],[41.3805764,2.1603979]],"top":3.33,"wall":"#525d5e","windows":"none","roofColor":"#525d5e"},
+    {"outline":[[41.3805874,2.160385],[41.3806047,2.160362],[41.380604,2.160361],[41.3805867,2.160384]],"base":0.14,"top":3.33,"wall":"#525d5e","windows":"none","roofColor":"#525d5e"},
+    {"outline":[[41.3806057,2.1603606],[41.380623,2.1603376],[41.3806223,2.1603367],[41.380605,2.1603597]],"base":0.14,"top":3.33,"wall":"#525d5e","windows":"none","roofColor":"#525d5e"}
+  ]
+}

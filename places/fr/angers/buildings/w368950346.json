@@ -1,0 +1,24 @@
+{
+  "id": "w368950346",
+  "name": "Maison du Végétal",
+  "by": "Alexandrevbr",
+  "facts": {
+    "height": {
+      "value": 8.4,
+      "source": "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+      "checked": "2026-12-28"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/368950346",
+    "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+    "https://www.data.gouv.fr/datasets/mnt-lidar-hd"
+  ],
+  "notes": "IGN LiDAR HD, 0.5 m grid. Median terrain 48.4 m NGF. Roof levels at 7.1, 8.4 m above this datum follow continuous surface returns within the mapped plan. Isolated points are omitted. Terrace edges, shallow pitches and rooftop equipment are simplified. Colours and windows are estimated.",
+  "sections": [
+    {"outline":[[47.4783341,-0.607447],[47.4780404,-0.6075912],[47.4780153,-0.6077634],[47.4780315,-0.6077618],[47.4780067,-0.6078521],[47.4780229,-0.6078676],[47.4783884,-0.6076839]],"top":7.1,"wall":"#d9cdb6","windows":"separate","roofColor":"#90979a"},
+    {"outline":[[47.4782581,-0.6076316],[47.4782474,-0.6075809],[47.4781743,-0.6076144],[47.478185,-0.6076651]],"top":8.4,"base":7.1,"wall":"#adb2b0","windows":"none","roofColor":"#969d9e"},
+    {"outline":[[47.4782819,-0.6076554],[47.4783034,-0.6076455],[47.4782981,-0.6076202],[47.4782779,-0.6076364]],"top":8.4,"base":7.1,"wall":"#adb2b0","windows":"none","roofColor":"#969d9e"},
+    {"outline":[[47.4782702,-0.6075774],[47.4782755,-0.6076027],[47.4782898,-0.6076031],[47.4783056,-0.6075889],[47.4783003,-0.6075636]],"top":8.4,"base":7.1,"wall":"#adb2b0","windows":"none","roofColor":"#969d9e"}
+  ]
+}

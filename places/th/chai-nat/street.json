@@ -1,0 +1,7 @@
+{"source":"OpenStreetMap contributors","license":"ODbL","read":"2026-12-28","timeZone":"Asia/Bangkok","raised":{},"buried":[],"shops":[
+{"id":"n4559353891","name":"ก๋วยจับเวียดนาม+อาหารตามสั่ง","kind":"restaurant","at":[15.16611,100.12866]},
+{"id":"n5034119621","name":"Cafe Amazon","kind":"cafe","at":[15.19016,100.1308],"cuisine":"cake;coffee_shop","hours":"Mo-Su 07:00-19:00"},
+{"id":"n8319092155","name":"ผ้าม่านธารพระพรโฮมเซ็นเตอร์ ชัยนาท","kind":"supermarket","at":[15.18151,100.12479],"address":"273/3 ถนนชัยณรงค์","website":"https://www.facebook.com/curtainchainat","hours":"Mo-Fr 09:00-21:00"},
+{"id":"n8353932132","name":"Toyota","kind":"car","at":[15.17435,100.14256]},
+{"id":"w180666397","name":"Tesco Lotus","kind":"supermarket","at":[15.18268,100.13335]}
+]}

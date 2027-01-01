@@ -1,0 +1,15 @@
+{
+  "id": "w658909940",
+  "name": "Centre Albareda",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/facts.json"
+  ],
+  "notes": "Mapped outline and four levels. A plain block and simple dark entrance face Carrer d’Albareda. The color and glazing are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3742664,2.173249],[41.3740284,2.1731292],[41.373952,2.1733986],[41.3741901,2.1735244],[41.3742305,2.1733867]],"top":14.2,"wall":"#b99477","windows":"separate","roofColor":"#a19180"},
+    {"outline":[[41.3739502,2.1733923],[41.373954,2.1733943],[41.374031,2.1731341],[41.3740272,2.1731321]],"top":3.81,"wall":"#7c7568","windows":"none","roofColor":"#7c7568"},
+    {"outline":[[41.3739682,2.1733246],[41.3739709,2.173326],[41.3740053,2.1732098],[41.3740026,2.1732084]],"top":3.27,"wall":"#4f6269","windows":"none","roofColor":"#4f6269"}
+  ]
+}

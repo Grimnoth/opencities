@@ -9,10 +9,11 @@ const red = "paint #924337", jade = "paint #356458", dark = "paint #343934", gol
 const both = [-1, 1], { PI, sin, cos } = Math;
 
 // A concave pitch, turning up at the four corners. The hip meets a shorter raised ridge.
-export function roof(s, w, d, low, high) {
+export function roof(s, w, d, low, high, gable = false) {
   const point = (u, v, t) => {
     const lift = (0.18 + 0.68 * Math.abs(v)) * Math.abs(u) ** 6 * (1 - 0.65 * t);
-    return [u * (w / 2 - d * 0.36 * t), mix(low, high, t ** 1.55) + lift, v * d / 2 * (1 - t)];
+    const hip = gable ? Math.min(t, 0.45) : t;
+    return [u * (w / 2 - d * 0.36 * hip), mix(low, high, t ** 1.55) + lift, v * d / 2 * (1 - t)];
   };
   const edges = [[-1, 1], [1, 1], [1, -1], [-1, -1]];
   const ring = (t, dy) => edges.flatMap(([x, z], i) => {
@@ -26,6 +27,15 @@ export function roof(s, w, d, low, high) {
   s.skin(jade, [ring(0, -0.4), ring(0, -0.18)], { cap: false, base: true });
   s.skin(tile, [ring(0, -0.18), ...[0, 0.2, 0.45, 0.7, 0.95, 0.998].map((t) => ring(t, 0))]);
   for (const side of both) {
+    if (gable) {
+      const a = point(side, -1, 0.45), b = point(side, 1, 0.45), peak = point(side, 0, 1);
+      for (const p of [a, b, peak]) p[0] += side * 0.025;
+      if (side > 0) s.tri(red, b, a, peak);
+      else s.tri(red, a, b, peak);
+      s.bar(jade, a, b, 0.26);
+      s.bar(jade, [peak[0], a[1], 0], peak, 0.24);
+      for (const p of [a, b]) s.bar(ridge, p, peak, 0.25);
+    }
     for (let i = 0; i < 32; i++) {
       const a = i / 16 - 1, b = (i + 1) / 16 - 1;
       s.bar(ridge, point(a, side, 0), point(b, side, 0), 0.13);
@@ -89,14 +99,75 @@ function gate() {
   return s.turn(-2);
 }
 
-function hall(w, d, top, bays, turn) {
+function hall(w, d, top, turn, depthBays, double, rails = false) {
   const s = shape();
-  s.box(stone, 0, 0, w + 5, d + 5, -2, 0.65);
-  s.box(stone, 0, 0, w + 3, d + 3, 0.65, 1.3);
-  timber(s, w, d, 1.3, top * 0.36, bays);
-  roof(s, w + 7, d + 7, top * 0.36, top * 0.57);
-  timber(s, w - 3, d - 3, top * 0.43, top * 0.63, bays);
-  roof(s, w + 4, d + 4, top * 0.63, top);
+  const base = double ? 2 : 1.4, apron = rails ? 5 : 3;
+  for (let i = 0; i < 2; i++) {
+    const margin = apron - i, y = base * (i + 1) / 2;
+    const cap = y - 0.14;
+    s.box(stone, 0, 0, w + 2 * margin, d + 2 * margin, i ? base / 2 : -2, cap);
+    s.box(ridge, 0, 0, w + 2 * margin + 0.2, d + 2 * margin + 0.2, cap, y);
+  }
+  for (const x of [-w / 3, 0, w / 3]) {
+    const width = x ? 2.4 : 4, steps = double ? 12 : 8;
+    for (let i = 0; i < steps; i++) {
+      s.box(stone, x, d / 2 + apron - 1 + (i + 0.5) * 0.34, width, 0.34, -0.5, base * (1 - i / steps));
+    }
+    for (const side of both) {
+      const u = x + side * width / 2, z = d / 2 + apron - 1;
+      s.bar(ridge, [u, base + 0.15, z], [u, 0.22, z + steps * 0.34], 0.32);
+    }
+  }
+  if (rails) for (const side of both) for (const front of [true, false]) {
+    const span = (front ? w : d) + 2 * (apron - 1), edge = side * ((front ? d : w) / 2 + apron - 1);
+    const at = (x, y) => front ? [side * x, y, edge] : [edge, y, -side * x];
+    const count = Math.ceil(span / 1.5);
+    for (let i = 0; i < count; i++) {
+      const a = span * (i / count - 0.5), b = a + span / count;
+      if (front && side > 0 && [-w / 3, 0, w / 3].some((x) => a < x + (x ? 1.2 : 2) && b > x - (x ? 1.2 : 2))) continue;
+      s.bar(stone, at(a, base), at(a, base + 1), 0.22);
+      s.bar(stone, at(a, base + 0.8), at(b, base + 0.8), 0.16);
+    }
+  }
+
+  function storey(width, depth, floor, eave) {
+    s.box(dark, 0, 0, width, depth, floor, eave);
+    for (const side of both) for (const front of [true, false]) {
+      const length = front ? width : depth, edge = (front ? depth : width) / 2, bays = front ? 5 : depthBays;
+      // Traverse the perimeter in order so each corner has exactly one column.
+      const at = (x, y, out = 0) => front ? [side * x, y, side * (edge + out)] : [side * (edge + out), y, -side * x];
+      for (let i = 0; i < bays; i++) {
+        const a = length * (i / bays - 0.5), b = a + length / bays;
+        const [x, , z] = at(a, floor);
+        s.skin(stone, [floor, floor + 0.26].map((y) => round(0.37, y, 12, x, z)));
+        s.skin(red, [round(0.29, floor + 0.26, 12, x, z), round(0.23, eave, 12, x, z)]);
+        for (let j = 1; j < 16; j++) {
+          const u = mix(a, b, j / 16);
+          s.bar(jade, at(u, floor + 0.3, 0.055), at(u, eave - 1, 0.055), j % 4 ? 0.048 : 0.12);
+        }
+        for (const y of [floor + 0.36, floor + 1, eave - 1.5, eave - 1]) s.bar(jade, at(a, y, 0.1), at(b, y, 0.1), 0.13);
+        for (let j = 0; j < 3; j++) {
+          const u = mix(a, b, j / 3);
+          for (let k = 0; k < 3; k++) {
+            const y = eave - 1 + k * 0.24;
+            s.bar(k === 1 ? red : jade, at(u, y), at(u, y, 0.5 + k * 0.36), 0.38 - k * 0.05, 0.24);
+          }
+          s.bar(gold, at(u - 0.08, eave - 0.52, 1.23), at(u + 0.08, eave - 0.52, 1.23), 0.08);
+        }
+      }
+      for (const y of [eave - 0.83, eave - 0.4]) s.bar(red, at(-length / 2, y, 0.32), at(length / 2, y, 0.32), 0.23);
+    }
+    s.box(jade, 0, 0, width + 2.5, depth + 2.5, eave - 0.36, eave);
+  }
+  if (double) {
+    storey(w, d, base, top * 0.36);
+    roof(s, w + 7, d + 7, top * 0.36, top * 0.57);
+    storey(w - 3, d - 3, top * 0.37, top * 0.63);
+    roof(s, w + 4, d + 4, top * 0.63, top, true);
+  } else {
+    storey(w, d, base, top * 0.57);
+    roof(s, w + 5, d + 5, top * 0.57, top, true);
+  }
   return s.turn(turn);
 }
 
@@ -171,11 +242,20 @@ export async function install(drawing, building, name, at, notes, { script = "se
   }
 }
 
+export async function halls() {
+  await install(hall(30, 21, 25, -2.5, 5, true, true), "w170199428", "Geunjeongjeon Hall", [37.578542, 126.976992],
+    "Two tiers over five bays. Height from mapped parts. Roof curves, brackets and colors estimated. https://www.heritage.go.kr/DATA1/heritage/hub_img/html/cul_1111102230000.html");
+  const estimates = "Height follows the estimate in seoul-palace.mjs. Terrace, steps, roof curves, timber, latticework and colors are estimates.";
+  await install(hall(26, 21, 21.5, 7, 4, true), "w380863259", "Injeongjeon Hall", [37.57945, 126.991092], estimates);
+  await install(hall(19, 11.5, 11, 93.5, 3, false), "w380863260", "Myeongjeongjeon", [37.578769, 126.994928], estimates);
+  await install(hall(23, 15, 13, -12, 4, false), "w181574577", "Junghwajeon", [37.565807, 126.974818], estimates);
+  await install(hall(22, 15, 11, 32, 4, false), "w196072052", "Sungjeongjeon", [37.571432, 126.968063], estimates);
+}
+
 if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
   await install(gate(), "w170199440", "Gwanghwamun Gate", gateAt,
     "Arch openings, brackets and roof curves estimated from the supplied photo and https://commons.wikimedia.org/wiki/File:Gwanghwamun_20240413.jpg. Height follows the mapped roof parts.", { gates });
-  await install(hall(30, 21, 25, 5, -2.5), "w170199428", "Geunjeongjeon Hall", [37.578542, 126.976992],
-    "Two tiers over five bays. Height from mapped parts. Roof curves, brackets and colors estimated. https://www.heritage.go.kr/DATA1/heritage/hub_img/html/cul_1111102230000.html");
+  await halls();
   await install(cathedral(), "w210335697", "Myeongdong Cathedral", [37.56351, 126.98717],
     "The heritage record gives a 23 m nave and 45 m tower, not the separately mapped 47 m. https://www.heritage.go.kr/DATA1/heritage/hub_img/html/cul_1331102580000.html. Roof pitches, window spacing, colors and clock estimated from https://commons.wikimedia.org/wiki/File:Myeongdong_Cathedral_01_(cropped).jpg.",
     { replaces: ["w1139745172"] });

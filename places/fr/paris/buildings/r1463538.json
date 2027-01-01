@@ -1,0 +1,22 @@
+{
+  "id": "r1463538",
+  "name": "Hôtel des Invalides",
+  "by": "antoninguyot",
+  "facts": {
+    "height": {
+      "value": 25,
+      "source": "https://geoservices.ign.fr/lidarhd",
+      "checked": "2026-12-28"
+    }
+  },
+  "shapeSources": [
+    "https://geoservices.ign.fr/lidarhd",
+    "https://geoservices.ign.fr/bdortho",
+    "https://www.openstreetmap.org/relation/1463538",
+    "https://commons.wikimedia.org/wiki/File:H%C3%B4tel_des_Invalides,_North_View,_Paris_7e_140402_1.jpg",
+    "https://commons.wikimedia.org/wiki/File:H%C3%B4tel_des_Invalides_-_Fa%C3%A7ade_nord_-_Juillet_2026_-_1.jpg",
+    "https://commons.wikimedia.org/wiki/File:Cour_d%27honneur_des_Invalides,_12_August_2008.jpg",
+    "https://commons.wikimedia.org/wiki/File:Paris_-_Les_Invalides_-_Cours_d%27honneur_-_PA00088714_-_0001.jpg"
+  ],
+  "notes": "The height is that of the chimneys on IGN's laser scan, without the flagpole. The ridges of the main wings are about 24 m high, and those of the lower courts 10 to 13 m. The scan was made while a cover stood over the northeast wing, so its roof repeats its neighbor's."
+}

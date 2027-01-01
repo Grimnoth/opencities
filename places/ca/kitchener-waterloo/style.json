@@ -1,0 +1,11 @@
+{
+  "about": "Red and buff brick with some limestone and gray concrete, and blue-gray glass on the new towers, under gray and brown shingle roofs. Early houses here were almost all of brick (The Canadian Encyclopedia). The exact colors are typical and estimated, not measured or taken from photos.",
+  "walls": ["#a4614c", "#cdb58e", "#b7785f", "#d8cbb4", "#8f5545", "#a9a8a4", "#c2a27c"],
+  "roofs": ["#a3a29e", "#87878a", "#c1beb7"],
+  "ground": "#9b9f84",
+  "road": "#66676a",
+  "green": "#64804a",
+  "wild": "#64784f",
+  "tiles": ["#5f6265", "#6d6a67", "#74645a", "#55595d", "#80756b"],
+  "glass": 0.35
+}

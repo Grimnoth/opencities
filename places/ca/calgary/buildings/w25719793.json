@@ -1,0 +1,12 @@
+{
+  "id": "w25719793",
+  "name": "Calgary Tower",
+  "by": "gdilla",
+  "facts": {
+    "height": {
+      "value": 190.8,
+      "source": "https://www.calgarytower.com/architecture",
+      "checked": "2026-12-28"
+    }
+  }
+}

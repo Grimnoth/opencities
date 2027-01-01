@@ -1,0 +1,91 @@
+{
+ "id": "w71331446",
+ "name": "323 Colborne Street",
+ "by": "gdilla",
+ "facts": {
+  "height": {
+   "value": 78.5,
+   "source": "https://open.canada.ca/data/en/dataset/0fe65119-e96e-4a57-8bfe-9d9245fba06b",
+   "checked": "2026-12-28"
+  }
+ },
+ "shapeSources": [
+  "https://open.canada.ca/data/en/dataset/0fe65119-e96e-4a57-8bfe-9d9245fba06b",
+  "https://www.openstreetmap.org/way/71331446"
+ ],
+ "notes": "The tower, its lower parts and the rooms on its roof are read from Canada's laser scan of May 2017. Thin masts are left out. Colors and windows are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     42.984204,
+     -81.239087
+    ],
+    [
+     42.98442,
+     -81.238989
+    ],
+    [
+     42.98446,
+     -81.239149
+    ],
+    [
+     42.984492,
+     -81.23929
+    ],
+    [
+     42.984276,
+     -81.239388
+    ]
+   ],
+   "top": 69.5,
+   "windows": "auto"
+  },
+  {
+   "outline": [
+    [
+     42.984313,
+     -81.239287
+    ],
+    [
+     42.984276,
+     -81.239135
+    ],
+    [
+     42.984374,
+     -81.239092
+    ],
+    [
+     42.98441,
+     -81.239244
+    ]
+   ],
+   "base": 69.5,
+   "top": 74.5,
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     42.984349,
+     -81.23923
+    ],
+    [
+     42.984339,
+     -81.239185
+    ],
+    [
+     42.984388,
+     -81.239163
+    ],
+    [
+     42.984399,
+     -81.239208
+    ]
+   ],
+   "base": 74.5,
+   "top": 78.5,
+   "windows": "none"
+  }
+ ]
+}

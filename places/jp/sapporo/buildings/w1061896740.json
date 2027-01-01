@@ -1,0 +1,66 @@
+{
+  "id": "w1061896740",
+  "name": "Sapporo Hotel by Granbell",
+  "by": "gdilla",
+  "facts": {
+    "height": {
+      "value": 100,
+      "source": "https://travel.watch.impress.co.jp/docs/news/1652868.html",
+      "checked": "2026-12-28"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/1061896740",
+    "https://www.granbellhotel.jp/sapporoby/"
+  ],
+  "notes": "The source says about 100 m. The hotel's own picture shows a tower on a wide base of two floors. The base fills OpenStreetMap's outline. The size of the tower is estimated from its 26 floors and 605 rooms, and where it stands on the base, the base's height and the colors are estimated too.",
+  "sections": [
+    {
+      "outline": [
+        [
+          43.0694717,
+          141.3574497
+        ],
+        [
+          43.0695709,
+          141.358218
+        ],
+        [
+          43.0700292,
+          141.3581071
+        ],
+        [
+          43.06993,
+          141.3573389
+        ]
+      ],
+      "top": 9,
+      "wall": "#8d7a66",
+      "windows": "glass"
+    },
+    {
+      "outline": [
+        [
+          43.0695831,
+          141.3576129
+        ],
+        [
+          43.0696347,
+          141.3580124
+        ],
+        [
+          43.0699178,
+          141.3579439
+        ],
+        [
+          43.0698662,
+          141.3575444
+        ]
+      ],
+      "base": 9,
+      "top": 100,
+      "wall": "#b7a78f",
+      "windows": "bands"
+    }
+  ]
+}

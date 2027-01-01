@@ -1,0 +1,39 @@
+{
+ "id": "w172268268",
+ "name": "Hor Samrith Phimean",
+ "by": "dickinsonre",
+ "facts": {},
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/172268268",
+  "https://commons.wikimedia.org/wiki/File:Throne_Hall_Royal_Palace_Cambodia_0546.jpg"
+ ],
+ "notes": "The outline is from OpenStreetMap. The height, the kind of roof and the colors are typical of the palace and estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     11.5634929,
+     104.9312049
+    ],
+    [
+     11.5634235,
+     104.9312505
+    ],
+    [
+     11.5634994,
+     104.9313709
+    ],
+    [
+     11.5635688,
+     104.9313254
+    ]
+   ],
+   "top": 5.5,
+   "wall": "#efe9da",
+   "windows": "separate",
+   "roof": "gable",
+   "roofHeight": 2.5,
+   "roofColor": "#c08a45"
+  }
+ ]
+}

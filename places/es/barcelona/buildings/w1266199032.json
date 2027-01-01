@@ -1,0 +1,19 @@
+{
+  "id": "w1266199032",
+  "name": "Edifici a prop del carrer d'Hortes",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/street.json"
+  ],
+  "notes": "Mapped outline and overall height. Open floor data show a change from one level to 3 levels. Lower roof heights and plaster colors are estimates. The street indicates the vicinity only. Ground-floor glazing near n6543118810. The map locates the premises. Door position, width and finish are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3728336,2.1682082],[41.3729414,2.1680226],[41.3728426,2.1679209],[41.3727393,2.1681005],[41.3727303,2.1681244],[41.3726091,2.1682501],[41.3726315,2.1682801],[41.3727483,2.1683639],[41.3728112,2.1682501]],"top":4,"wall":"#b58a6a","windows":"separate","roofColor":"#a67f6a"},
+    {"outline":[[41.3727082,2.1681474],[41.3728104,2.1682516],[41.372833,2.1682095],[41.3729408,2.1680238],[41.3728435,2.1679218],[41.3728088,2.1679797],[41.3727389,2.1681016],[41.3727291,2.1681257]],"base":4,"top":11,"wall":"#b58a6a","windows":"separate","roofColor":"#a67f6a"},
+    {"outline":[[41.372912,2.1679906],[41.3728789,2.1679565],[41.3728778,2.1679583],[41.3729109,2.1679924]],"top":2.74,"wall":"#a99177","windows":"none","roofColor":"#a99177"},
+    {"outline":[[41.3729113,2.1679884],[41.3729031,2.1679799],[41.3729023,2.1679811],[41.3729106,2.1679897]],"top":2.43,"wall":"#575251","windows":"none","roofColor":"#575251"},
+    {"outline":[[41.3729017,2.1679789],[41.3728805,2.1679571],[41.3728799,2.1679581],[41.3729011,2.1679799]],"base":0.46,"top":2.43,"wall":"#575251","windows":"none","roofColor":"#575251"}
+  ]
+}

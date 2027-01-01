@@ -1,0 +1,89 @@
+{
+ "id": "w473235468",
+ "name": "Casa Plumas",
+ "by": "luisns",
+ "facts": {},
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/473235468",
+  "https://commons.wikimedia.org/wiki/File:Casa_plumas_y_casona_verde.jpg"
+ ],
+ "notes": "The outline is OpenStreetMap's. The heights and colors are estimated from the photo. The wing at the back isn't in it.",
+ "sections": [
+  {
+   "outline": [
+    [
+     -39.8168752,
+     -73.2484448
+    ],
+    [
+     -39.8168949,
+     -73.248329
+    ],
+    [
+     -39.8170243,
+     -73.2483653
+    ],
+    [
+     -39.8170054,
+     -73.2484822
+    ]
+   ],
+   "top": 2.7,
+   "wall": "#a9b1b1",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     -39.8168752,
+     -73.2484448
+    ],
+    [
+     -39.8168949,
+     -73.248329
+    ],
+    [
+     -39.8170243,
+     -73.2483653
+    ],
+    [
+     -39.8170054,
+     -73.2484822
+    ]
+   ],
+   "base": 2.7,
+   "top": 7.6,
+   "roof": "gable",
+   "roofHeight": 2.5,
+   "wall": "#58b79c",
+   "roofColor": "#7c4a3b",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     -39.8168949,
+     -73.248329
+    ],
+    [
+     -39.8169192,
+     -73.248184
+    ],
+    [
+     -39.8169677,
+     -73.2481969
+    ],
+    [
+     -39.8169434,
+     -73.2483419
+    ]
+   ],
+   "top": 4.6,
+   "roof": "gable",
+   "roofHeight": 1.4,
+   "wall": "#58b79c",
+   "roofColor": "#7c4a3b",
+   "windows": "separate"
+  }
+ ]
+}

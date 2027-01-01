@@ -8,7 +8,7 @@ import { believable, endsAtBorder, photoKey, PHOTOS, photosAt, raisePeaks, steps
 import { springColor } from "../src/builder/dallas.mjs";
 import { fromTiles, sharpen } from "../src/builder/japan.mjs";
 import sharp from "sharp";
-import { buildScene, nearRoads, tooSteep } from "../src/builder/scene.mjs";
+import { besideWall, buildScene, nearRoads, tooSteep } from "../src/builder/scene.mjs";
 import { STYLES } from "../src/engine/styles.ts";
 
 /** A plateau at 300 m, a wall at x = 0 that drops 200 m in 20 half meters, and a valley. */
@@ -70,6 +70,8 @@ test("trees near a road and low in the valley come first", () => {
 
 test("no tree stands on a rock wall", () => {
   assert.deepEqual([tooSteep([10, 0], wall), tooSteep([200, 0], wall), tooSteep([0, 0], ([x]) => x * 0.3)], [true, false, false]);
+  // Beside a wall of 60 m, far from it, and on even slopes of 31 and 58 degrees.
+  assert.deepEqual([besideWall([0, 0], ([x]) => (x > 15 ? 60 : 0)), besideWall([200, 0], ([x]) => (x > 15 ? 60 : 0)), besideWall([0, 0], ([x]) => x * 0.3), besideWall([0, 0], ([x]) => x * 0.8)], [true, false, false, true]);
 });
 
 test("evening out a photo pulls a red half and a blue half together, and leaves green alone", () => {

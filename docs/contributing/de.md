@@ -7,14 +7,12 @@ Am einfachsten überlässt du die Einrichtung deiner KI. Kopiere einen Prompt vo
 ## Unsere sechs Grundsätze
 
 1. **Offenheit.** Füge nichts Illegales und nichts Privates hinzu. Füge nur hinzu, was alle nutzen dürfen: deine eigene Arbeit oder offen lizenzierte Quellen mit Nennung. Kopiere nie von Google, Apple oder anderen geschlossenen Karten. Wenn du bei den Rechten unsicher bist, lass es weg.
-   - **[Zeige nie ein Land](../../AGENTS.md#name-places-without-a-country)** auf der Website: weder Name, Kürzel, Flagge noch Grenze, nur die Stadt und ihr Bundesland oder ihre Provinz.
+   - **[Zeige nie ein Land](../../AGENTS.md#name-places-without-a-country)** auf der Website: weder Name, Kürzel, Flagge noch Grenze, nur die Stadt und ihr Bundesland oder ihre Provinz, oder [die Stadt, zu der der Ort gehört](../../AGENTS.md#is-it-part-of-a-city).
 2. **Es funktioniert und macht nichts kaputt.** Alle Prüfungen laufen durch, die Tour funktioniert, und die anderen Orte bleiben, wie sie sind.
 3. **Geschwindigkeit.** Jeder Ort bleibt innerhalb unserer [Grenzwerte für die Geschwindigkeit](../../README.md#keep-every-place-fast), auch auf dem Handy. Er muss nicht so schnell wie möglich sein.
 4. **Dem echten Ort treu.** Zeige nichts offensichtlich Falsches und täusche niemanden absichtlich. Kleine Fehler sind in Ordnung, denn sie lassen sich später korrigieren.
 5. **Einfachheit.** Die Änderung überlädt den Bildschirm nicht.
 6. **Freude.** Wenn die ersten fünf erfüllt sind, mach es so schön, wie die verfügbaren Quellen es erlauben: für Entwickler und für Spieler, die den Ort einfach genießen wollen, vor allem beim Erkunden als Avatar.
-
-**Bitte füge keine Musik hinzu.** Die Website hat ihre eigene.
 
 ## Was mit deinem Pull Request passiert
 
@@ -23,6 +21,8 @@ Am einfachsten überlässt du die Einrichtung deiner KI. Kopiere einen Prompt vo
 3. Sobald der Pull Request angenommen ist, erscheint dein Beitrag auf opencities.dev, und dein GitHub-Benutzername kommt auf die Seite der Mitwirkenden.
 
 **Für Städte und Gebäude kannst du so viele Pull Requests öffnen, wie du möchtest.** Für die ganze App prüfen wir höchstens 2 pro Person und Tag, der Rest wartet bis zum nächsten Tag. Zur ganzen App zählt, was den Viewer, die Website oder anderen Code ändert, den alle Städte nutzen, auch wenn es mit einer Stadt kommt.
+
+**Schreib bei Änderungen an der ganzen App in einer Zeile dazu, welche unserer fünf Kennzahlen sie verbessern:** neue Mitwirkende, zufriedene Mitwirkende, die wiederkommen, neue Entwickler, zufriedene Entwickler, die dabeibleiben, oder Tempo, Stabilität und Skalierbarkeit, auch durch große Umstellungen. Sonst schreib, dass es um andere Wartung geht. Das bestimmt nur, was wir zuerst prüfen. Städte, Gebäude und das Aussehen der Karte brauchen das nicht.
 
 ## Gute erste Beiträge
 

@@ -1,0 +1,56 @@
+{
+  "id": "long-beach-international-gateway",
+  "name": "Long Beach International Gateway",
+  "by": "gdilla",
+  "type": "stayed",
+  "facts": {
+    "height": {
+      "value": 157,
+      "source": "https://newgdbridge.com/about-the-bridge",
+      "checked": "2026-12-28"
+    }
+  },
+  "deck": 64.5,
+  "width": 44,
+  "color": "#eef0ef",
+  "towerColor": "#d5d3cc",
+  "mast": {
+    "base": 4.3,
+    "tip": 2.7
+  },
+  "stays": 10,
+  "backStays": "sides",
+  "towers": [
+    {
+      "at": [
+        33.764274,
+        -118.222735
+      ],
+      "top": 159
+    },
+    {
+      "at": [
+        33.765423,
+        -118.219745
+      ],
+      "top": 159
+    }
+  ],
+  "ends": [
+    [
+      33.763747,
+      -118.224109
+    ],
+    [
+      33.765951,
+      -118.218371
+    ]
+  ],
+  "shapeSources": [
+    "https://www.usgs.gov/3d-elevation-program",
+    "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+    "https://www.openstreetmap.org/way/1433959973",
+    "https://newgdbridge.com/about-the-bridge"
+  ],
+  "notes": "A plain shape. The towers' places, tops and thickness, the ten cables on each side, their reach and the road's height come from the USGS laser scan CA_LosAngeles_1_B23, in meters above the sea. The published 515 feet (157 m) is a little lower and doesn't say from where. The road really curves from 60 m at the last cables to 68 m in the middle, so the cables end up to 5 m from it. Colors are estimated."
+}

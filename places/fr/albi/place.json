@@ -1,0 +1,352 @@
+{
+  "id": "fr/albi",
+  "name": "Albi",
+  "region": "Occitania",
+  "country": "France",
+  "names": {
+    "zh": {
+      "name": "阿尔比",
+      "region": "奥克西塔尼大区"
+    },
+    "es": {
+      "name": "Albi",
+      "region": "Occitania"
+    },
+    "fr": {
+      "name": "Albi",
+      "region": "Occitanie"
+    },
+    "ja": {
+      "name": "アルビ",
+      "region": "オクシタニー地域圏"
+    },
+    "de": {
+      "name": "Albi",
+      "region": "Okzitanien"
+    },
+    "pt": {
+      "name": "Albi",
+      "region": "Occitânia"
+    },
+    "it": {
+      "name": "Albi",
+      "region": "Occitania"
+    },
+    "ko": {
+      "name": "알비",
+      "region": "Occitanie"
+    },
+    "hi": {
+      "name": "Albi",
+      "region": "Occitanie"
+    },
+    "pl": {
+      "name": "Albi",
+      "region": "Oksytania"
+    },
+    "ru": {
+      "name": "Альби",
+      "region": "Окситания"
+    },
+    "he": {
+      "name": "Albi",
+      "region": "Occitanie"
+    },
+    "fi": {
+      "name": "Albi",
+      "region": "Oksitania"
+    },
+    "ar": {
+      "name": "Albi",
+      "region": "أوسيتاني"
+    },
+    "id": {
+      "name": "Albi",
+      "region": "Occitanie"
+    },
+    "tr": {
+      "name": "Albi",
+      "region": "Occitanie"
+    },
+    "vi": {
+      "name": "Albi",
+      "region": "Occitanie"
+    },
+    "ne": {
+      "name": "Albi",
+      "region": "Occitanie"
+    },
+    "th": {
+      "name": "อาลบี",
+      "region": "Occitanie"
+    }
+  },
+  "kind": "city",
+  "center": [
+    43.9285,
+    2.1455
+  ],
+  "reach": 3000,
+  "population": 49714,
+  "populationSource": "https://www.openstreetmap.org/relation/135628",
+  "qualifies": "Albi has about 49,714 people.",
+  "osm": "relation/135628",
+  "wikidata": "Q132801",
+  "style": "albi",
+  "maintainers": [
+    "camilleroux"
+  ],
+  "photos": [
+    600,
+    1380,
+    3150
+  ],
+  "most": 31000,
+  "counts": {
+    "mapped": 30605,
+    "drawn": 30605,
+    "recorded": 29445,
+    "floors": 9,
+    "guessed": 1151,
+    "sections": 8390,
+    "bridges": 136,
+    "trees": 11971,
+    "mappedTrees": 1730,
+    "canopy": 10241
+  },
+  "relief": 119,
+  "built": "2026-12-29",
+  "added": "2026-12-29",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "IGN, LiDAR HD",
+      "license": "Licence Ouverte 2.0",
+      "url": "https://www.data.gouv.fr/datasets/mnt-lidar-hd",
+      "used": "Ground heights"
+    },
+    {
+      "name": "IGN, BD TOPO",
+      "license": "Licence Ouverte 2.0",
+      "url": "https://geoservices.ign.fr/bdtopo",
+      "used": "Heights of buildings up to the gutter, and what their roofs and walls are made of"
+    },
+    {
+      "name": "IGN, BD ORTHO",
+      "license": "Licence Ouverte 2.0",
+      "url": "https://geoservices.ign.fr/bdortho",
+      "used": "Aerial photos, and where trees stand in parks"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/260816263",
+      "used": "Shape of Cathédrale Sainte-Cécile"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/34007318",
+      "used": "Shape of Pont-Vieux"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/75161563",
+      "used": "Shape of Marché couvert"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/382247139",
+      "used": "Shape of Pont Neuf"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/75149007",
+      "used": "Shape of Théâtre des Lices"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/75176639",
+      "used": "Shape of Le Pontié"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/382889938",
+      "used": "Shape of Fontaine du Vigan"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/1005417626",
+      "used": "Shape of Gare routière"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/205238205",
+      "used": "Shape of Parking Jean-Jaurès"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/291726533",
+      "used": "Shape of Parking du Bondidou"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/38834491",
+      "used": "Shape of Parking du Bondidou, haut"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/34571218",
+      "used": "Shape of Parking du Jardin National"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/34571156",
+      "used": "Shape of Parking du Jardin National, centre"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/34571157",
+      "used": "Shape of Parking du Jardin National, ouest"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/34629804",
+      "used": "Shape of Place Fernand Pelloutier"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/34629806",
+      "used": "Shape of Place Fernand Pelloutier, ouest"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/232861416",
+      "used": "Shape of Place du Colonel Arnaud Beltrame"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/35002491",
+      "used": "Shape of Parking de la Halle du Castelviel"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/34628271",
+      "used": "Shape of Place Stalingrad"
+    }
+  ],
+  "view": {
+    "at": [
+      43.929,
+      2.1425
+    ],
+    "facing": 165,
+    "distance": 480,
+    "rise": 0.3
+  },
+  "landmarks": [
+    {
+      "id": "w260816263",
+      "name": "Cathédrale Sainte-Cécile",
+      "names": {
+        "zh": "阿尔比主教座堂",
+        "es": "Catedral de Santa Cecilia de Albi",
+        "fr": "Cathédrale Sainte-Cécile d'Albi",
+        "ja": "サント＝セシル大聖堂",
+        "de": "Kathedrale von Albi",
+        "pt": "Catedral de Albi",
+        "it": "Cattedrale di Santa Cecilia",
+        "pl": "Katedra św. Cecylii w Albi",
+        "ru": "Собор Святой Цецилии",
+        "he": "קתדרלת אלבי",
+        "id": "Katedral Albi",
+        "tr": "Albi Katedrali",
+        "th": "อาสนวิหารอาลบี"
+      }
+    },
+    {
+      "id": "w34007318",
+      "name": "Pont-Vieux",
+      "wikidata": "Q3396772",
+      "names": {
+        "zh": "老桥",
+        "es": "Puente Viejo",
+        "fr": "Pont Vieux",
+        "de": "Pont Vieux",
+        "it": "Ponte Vecchio"
+      }
+    },
+    {
+      "id": "r3243408",
+      "name": "Palais de la Berbie",
+      "names": {
+        "zh": "贝尔比宫殿",
+        "es": "Palacio de la Berbie",
+        "fr": "Palais de la Berbie",
+        "ja": "ベルビ宮殿",
+        "de": "Palais de la Berbie",
+        "pt": "Palais de la Berbie",
+        "it": "Palais de la Berbie"
+      }
+    },
+    {
+      "id": "w34571691",
+      "name": "Viaduc ferroviaire",
+      "shape": [
+        {
+          "ends": [
+            [
+              43.928122,
+              2.139596
+            ],
+            [
+              43.9299,
+              2.138224
+            ]
+          ],
+          "width": 12,
+          "low": 2,
+          "high": 33
+        }
+      ]
+    },
+    {
+      "id": "w266854937",
+      "name": "Grand Théâtre des Cordeliers",
+      "wikidata": "Q61855295",
+      "names": {
+        "fr": "Grand Théâtre des Cordeliers"
+      }
+    }
+  ],
+  "walk": {
+    "at": [
+      43.927332,
+      2.141758
+    ],
+    "facing": 8,
+    "rise": -0.2
+  }
+}

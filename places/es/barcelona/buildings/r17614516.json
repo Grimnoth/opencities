@@ -1,0 +1,17 @@
+{
+  "id": "r17614516",
+  "name": "Edifici al carrer de Blasco de Garay",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/street.json"
+  ],
+  "notes": "Mapped outline and overall height. Estimated plaster and roof colors. Ground-floor glazing near n1824133926. The map locates the premises. Door position, width and finish are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3744102,2.16294],[41.3744192,2.1629459],[41.3743922,2.1630118],[41.3743742,2.1630058],[41.3743563,2.1630477],[41.3743383,2.1630357],[41.3743518,2.1629879],[41.3743473,2.1629819],[41.3743563,2.1629579],[41.3743563,2.1629519],[41.3743742,2.162916],[41.3743787,2.1628981],[41.3743473,2.1628801],[41.3742844,2.1630537],[41.3743338,2.1630777],[41.3743832,2.1630956],[41.3744057,2.1630417],[41.3744461,2.16294],[41.3744147,2.162922]],"top":21,"wall":"#dccbaa","windows":"separate","roofColor":"#b08a74"},
+    {"outline":[[41.374287,2.1630564],[41.3743242,2.1630745],[41.3743248,2.1630723],[41.3742876,2.1630542]],"top":3.23,"wall":"#a79079","windows":"none","roofColor":"#a79079"},
+    {"outline":[[41.3742882,2.1630582],[41.3742975,2.1630627],[41.3742979,2.1630613],[41.3742886,2.1630568]],"top":2.92,"wall":"#525d5e","windows":"none","roofColor":"#525d5e"},
+    {"outline":[[41.374299,2.1630631],[41.3743226,2.1630746],[41.3743229,2.1630733],[41.3742993,2.1630619]],"base":0.46,"top":2.92,"wall":"#525d5e","windows":"none","roofColor":"#525d5e"}
+  ]
+}

@@ -1,0 +1,293 @@
+{
+  "id": "w797702295",
+  "name": "Soleymanieh Palace",
+  "by": "amardan",
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/797702295",
+    "https://en.wikipedia.org/wiki/Soleymaniyeh_Palace",
+    "https://www.wikidata.org/wiki/Q5949802",
+    "https://commons.wikimedia.org/wiki/File:%DA%A9%D8%A7%D8%AE_%D8%B3%D9%84%DB%8C%D9%85%D8%A7%D9%86%DB%8C%D9%87_%D9%86%D9%85%D8%A7%DB%8C_%D8%AC%D9%86%D9%88%D8%A8%DB%8C.jpg"
+  ],
+  "notes": "Built from the OSM outline and Wikimedia Commons exterior photo showing whitewashed stucco walls framed by buff brick pilasters, a raised basement plinth, and a shallow gray metal pitched roof. No opened source gives a metric height; the two-story pavilion (~8.0 m eaves, ~10.2 m gable ridge) is estimated from the photo.",
+  "sections": [
+    {
+      "outline": [
+        [
+          35.8026697,
+          50.9983876
+        ],
+        [
+          35.8028197,
+          50.9980536
+        ],
+        [
+          35.8027295,
+          50.997992
+        ],
+        [
+          35.8025795,
+          50.998326
+        ]
+      ],
+      "base": 0,
+      "top": 2.3,
+      "wall": "#d2c4b0",
+      "roofColor": "#d2c4b0",
+      "windows": "none"
+    },
+    {
+      "outline": [
+        [
+          35.8026697,
+          50.9983876
+        ],
+        [
+          35.8028197,
+          50.9980536
+        ],
+        [
+          35.8027295,
+          50.997992
+        ],
+        [
+          35.8025795,
+          50.998326
+        ]
+      ],
+      "base": 2.3,
+      "top": 9.8,
+      "roof": "gable",
+      "roofHeight": 1.9,
+      "wall": "#eae3d8",
+      "roofColor": "#8b9297",
+      "windows": "separate"
+    },
+    {
+      "outline": [
+        [
+          35.8027248,
+          50.9982729
+        ],
+        [
+          35.8027701,
+          50.9981721
+        ],
+        [
+          35.8026744,
+          50.9981067
+        ],
+        [
+          35.8026291,
+          50.9982075
+        ]
+      ],
+      "base": 2.3,
+      "top": 10.2,
+      "roof": "gable",
+      "roofHeight": 2.1,
+      "wall": "#eae3d8",
+      "roofColor": "#8b9297",
+      "windows": "separate"
+    },
+    {
+      "outline": [
+        [
+          35.8026702,
+          50.9983899
+        ],
+        [
+          35.8026765,
+          50.9983758
+        ],
+        [
+          35.8026651,
+          50.998368
+        ],
+        [
+          35.8026588,
+          50.9983821
+        ]
+      ],
+      "base": 0,
+      "top": 8.1,
+      "wall": "#c4aa8a",
+      "roofColor": "#8b9297",
+      "windows": "none"
+    },
+    {
+      "outline": [
+        [
+          35.8028152,
+          50.998067
+        ],
+        [
+          35.8028215,
+          50.9980529
+        ],
+        [
+          35.8028101,
+          50.9980451
+        ],
+        [
+          35.8028038,
+          50.9980592
+        ]
+      ],
+      "base": 0,
+      "top": 8.1,
+      "wall": "#c4aa8a",
+      "roofColor": "#8b9297",
+      "windows": "none"
+    },
+    {
+      "outline": [
+        [
+          35.8025891,
+          50.9983345
+        ],
+        [
+          35.8025954,
+          50.9983204
+        ],
+        [
+          35.802584,
+          50.9983126
+        ],
+        [
+          35.8025777,
+          50.9983267
+        ]
+      ],
+      "base": 0,
+      "top": 8.1,
+      "wall": "#c4aa8a",
+      "roofColor": "#8b9297",
+      "windows": "none"
+    },
+    {
+      "outline": [
+        [
+          35.8027341,
+          50.9980116
+        ],
+        [
+          35.8027404,
+          50.9979975
+        ],
+        [
+          35.802729,
+          50.9979897
+        ],
+        [
+          35.8027227,
+          50.9980038
+        ]
+      ],
+      "base": 0,
+      "top": 8.1,
+      "wall": "#c4aa8a",
+      "roofColor": "#8b9297",
+      "windows": "none"
+    },
+    {
+      "outline": [
+        [
+          35.8027247,
+          50.9982753
+        ],
+        [
+          35.8027291,
+          50.9982656
+        ],
+        [
+          35.802722,
+          50.9982608
+        ],
+        [
+          35.8027177,
+          50.9982705
+        ]
+      ],
+      "base": 2.3,
+      "top": 8.3,
+      "wall": "#c4aa8a",
+      "roofColor": "#8b9297",
+      "windows": "none"
+    },
+    {
+      "outline": [
+        [
+          35.8027674,
+          50.9981804
+        ],
+        [
+          35.8027717,
+          50.9981707
+        ],
+        [
+          35.8027646,
+          50.9981658
+        ],
+        [
+          35.8027603,
+          50.9981755
+        ]
+      ],
+      "base": 2.3,
+      "top": 8.3,
+      "wall": "#c4aa8a",
+      "roofColor": "#8b9297",
+      "windows": "none"
+    },
+    {
+      "outline": [
+        [
+          35.8026346,
+          50.9982138
+        ],
+        [
+          35.8026389,
+          50.9982041
+        ],
+        [
+          35.8026318,
+          50.9981992
+        ],
+        [
+          35.8026275,
+          50.9982089
+        ]
+      ],
+      "base": 2.3,
+      "top": 8.3,
+      "wall": "#c4aa8a",
+      "roofColor": "#8b9297",
+      "windows": "none"
+    },
+    {
+      "outline": [
+        [
+          35.8026772,
+          50.9981188
+        ],
+        [
+          35.8026815,
+          50.9981091
+        ],
+        [
+          35.8026745,
+          50.9981043
+        ],
+        [
+          35.8026701,
+          50.998114
+        ]
+      ],
+      "base": 2.3,
+      "top": 8.3,
+      "wall": "#c4aa8a",
+      "roofColor": "#8b9297",
+      "windows": "none"
+    }
+  ]
+}

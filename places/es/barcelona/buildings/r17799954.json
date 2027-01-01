@@ -1,0 +1,15 @@
+{
+  "id": "r17799954",
+  "name": "Edifici a prop del passatge de Prunera",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json"
+  ],
+  "notes": "Mapped outline and overall height. Open floor data show a change from one level to 5 levels. Lower roof heights and plaster colors are estimates. The street indicates the vicinity only. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3741272,2.1565702],[41.3740958,2.1566779],[41.3741362,2.1567078],[41.374208,2.1567797],[41.3742215,2.1567438],[41.3743428,2.1568036],[41.3743787,2.1567557],[41.3743742,2.1567557],[41.3743877,2.1567019],[41.3742395,2.156624]],"top":4,"wall":"#dccbaa","windows":"separate","roofColor":"#a67f6a"},
+    {"outline":[[41.3741148,2.156692],[41.3742096,2.156736],[41.3742406,2.1566246],[41.3741293,2.1565712],[41.374098,2.1566795]],"base":4,"top":17.5,"wall":"#dccbaa","windows":"separate","roofColor":"#a67f6a"}
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "w1126916960",
+  "name": "12 Carrer de Floridablanca",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/about.json"
+  ],
+  "notes": "Mapped outline and overall height. Open floor data show a change from 2 levels to 7 levels. Lower roof heights and plaster colors are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3756229,2.1551334],[41.3756992,2.1550376],[41.3757262,2.1549957],[41.3756184,2.154852],[41.3752995,2.1552591],[41.3753399,2.1553549],[41.3753579,2.1553309],[41.3753759,2.1553609],[41.3754028,2.1553249],[41.3754387,2.1553788],[41.3756229,2.1551393]],"top":7.4,"wall":"#dccbaa","windows":"separate","roofColor":"#a67f6a"},
+    {"outline":[[41.3755097,2.1549908],[41.3756229,2.1551383],[41.3756229,2.1551351],[41.3756982,2.1550389],[41.3757261,2.1549959],[41.3756184,2.154852]],"base":7.4,"top":24.5,"wall":"#dccbaa","windows":"separate","roofColor":"#a67f6a"}
+  ]
+}

@@ -1,0 +1,180 @@
+{
+  "id": "nl/utrecht",
+  "name": "Utrecht",
+  "region": "Utrecht",
+  "country": "Netherlands",
+  "names": {
+    "zh": {
+      "name": "Utrecht",
+      "region": "乌特勒支"
+    },
+    "es": {
+      "name": "Utrecht",
+      "region": "Utrecht"
+    },
+    "fr": {
+      "name": "Utrecht",
+      "region": "Utrecht"
+    },
+    "ja": {
+      "name": "Utrecht",
+      "region": "ユトレヒト州"
+    },
+    "de": {
+      "name": "Utrecht",
+      "region": "Utrecht"
+    },
+    "pt": {
+      "name": "Utrecht",
+      "region": "Utrecht"
+    },
+    "it": {
+      "name": "Utrecht",
+      "region": "Utrecht"
+    },
+    "ko": {
+      "name": "위트레흐트",
+      "region": "위트레흐트"
+    },
+    "hi": {
+      "name": "Utrecht",
+      "region": "Utrecht"
+    },
+    "pl": {
+      "name": "Utrecht",
+      "region": "Utrecht"
+    },
+    "ru": {
+      "name": "Utrecht",
+      "region": "Утрехт"
+    },
+    "he": {
+      "name": "Utrecht",
+      "region": "אוטרכט"
+    },
+    "fi": {
+      "name": "Utrecht",
+      "region": "Utrecht"
+    },
+    "ar": {
+      "name": "Utrecht",
+      "region": "مقاطعة أوترخت"
+    },
+    "id": {
+      "name": "Utrecht",
+      "region": "Utrecht"
+    },
+    "tr": {
+      "name": "Utrecht",
+      "region": "Utrecht"
+    },
+    "vi": {
+      "name": "Utrecht",
+      "region": "Utrecht"
+    },
+    "ne": {
+      "name": "Utrecht",
+      "region": "Utrecht"
+    },
+    "th": {
+      "name": "Utrecht",
+      "region": "Utrecht"
+    }
+  },
+  "kind": "city",
+  "center": [
+    52.0907,
+    5.1175
+  ],
+  "reach": 4000,
+  "elevation": 0,
+  "population": 367947,
+  "populationSource": "https://www.openstreetmap.org/relation/419203",
+  "qualifies": "Utrecht has about 367,947 people.",
+  "osm": "relation/419203",
+  "wikidata": "Q803",
+  "style": "utrecht",
+  "maintainers": [
+    "trxphxle"
+  ],
+  "photos": [
+    800,
+    1840,
+    4200
+  ],
+  "most": 44200,
+  "counts": {
+    "mapped": 82650,
+    "drawn": 44200,
+    "recorded": 43493,
+    "floors": 33,
+    "guessed": 674,
+    "sections": 31436,
+    "bridges": 684,
+    "trees": 113846,
+    "mappedTrees": 53846,
+    "joined": 38450,
+    "blocks": 17103,
+    "canopy": 127641
+  },
+  "relief": 11,
+  "built": "2026-12-27",
+  "added": "2026-12-27",
+  "view": {
+    "at": [
+      52.0907,
+      5.1216
+    ],
+    "facing": 25,
+    "distance": 330,
+    "rise": 0.22
+  },
+  "walk": {
+    "at": [
+      52.09007,
+      5.11928
+    ],
+    "facing": 65,
+    "rise": -0.2
+  },
+  "private": ["w55309789", "w185353997", "w260195931", "w260196052", "w299563702"],
+  "landmarks": [
+    {"id":"w262779230","name":"Dom Tower","names":{"zh":"烏德勒支聖馬丁主教座堂塔樓","ja":"ドム塔","de":"Turm des Utrechter Doms","it":"Duomo di Utrecht","pl":"Domtoren","ar":"برج دوم أوترخت","id":"Domtoren"}},
+    {"id":"w1159618262","name":"Dom Church","names":{"zh":"聖馬丁主教座堂","es":"Catedral de San Martín","fr":"Cathédrale Saint-Martin d'Utrecht","ja":"ドム教会","de":"Utrechter Dom","it":"Duomo di Utrecht","pl":"Katedra Świętego Marcina w Utrechcie","ru":"Утрехтский собор","he":"קתדרלת אוטרכט","tr":"Utrecht Katedrali"}},
+    {"id":"w191005050","name":"Rietveld Schröder House","names":{"zh":"里特费尔德的施罗德住宅","es":"Casa Rietveld Schröder","fr":"Maison Schröder de Rietveld","ja":"シュレーダー邸","de":"Rietveld-Schröder-Haus","pt":"Casa Rietveld Schröder","it":"Casa Rietveld Schröder","ko":"리트펠트 슈뢰더 하우스","hi":"रित्वेल्ड स्क्रोडर घर","pl":"Dom Rietvelda w Utrechcie","ru":"Дом Шрёдер","he":"בית ריטפלד שרדר","fi":"Rietveld-Schröder-talo","ar":"منزل ريتفيلد شرويدر","id":"Rumah Rietveld Schröder","tr":"Rietveld Schröder Evi","vi":"Rietveld Schröderhuis"}},
+    {"id":"r3571498","name":"De Inktpot","names":{}},
+    {"id":"w264921987","name":"Rijn en Zon","names":{"de":"Windmühle Rijn en Zon"}}
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "3DBAG by tudelft3d and 3DGI, edited by OpenCities",
+      "license": "CC BY 4.0",
+      "url": "https://docs.3dbag.nl/en/copyright/",
+      "used": "Heights, levels and shapes of roofs"
+    },
+    {
+      "name": "Actueel Hoogtebestand Nederland (AHN4), Rijkswaterstaat, edited by OpenCities",
+      "license": "CC0 1.0",
+      "url": "https://www.ahn.nl/",
+      "used": "Positions and heights of trees"
+    },
+    {
+      "name": "Beeldmateriaal Nederland, Luchtfoto 2025, 25 cm, through PDOK",
+      "license": "CC BY 4.0",
+      "url": "https://data.overheid.nl/dataset/80585-luchtfoto-beeldmateriaal-2025-25cm-rgb-open-data",
+      "used": "Aerial photos, and where trees stand in parks"
+    }
+  ]
+}

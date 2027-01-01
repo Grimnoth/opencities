@@ -1,0 +1,6 @@
+{
+  "about": "The Sino-Portuguese shophouses of the old town. Which building is one isn't recorded, so low buildings on these streets get the style. Colors, windows and the covered walkway are typical.",
+  "rules": [
+    {"style": "shophouse", "height": [4, 14], "size": [40, 900], "share": 0.88, "streets": ["ถนนถลาง", "ถนนพังงา", "ถนนกระบี่", "ถนนดีบุก", "ซอยรมณีย์"], "source": "https://www.machupicchu.org/old-phuket-town-guide-sino-portuguese-architecture-culture.htm", "checked": "2026-12-30"}
+  ]
+}

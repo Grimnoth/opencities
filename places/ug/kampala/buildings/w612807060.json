@@ -1,0 +1,67 @@
+{
+ "id": "w612807060",
+ "name": "Uganda Revenue Authority Headquarters",
+ "by": "gdilla",
+ "facts": {
+  "height": {
+   "value": 101,
+   "source": "https://www.skyscrapercenter.com/city/kampala/buildings",
+   "checked": "2026-12-28"
+  }
+ },
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/612807060",
+  "https://independent.co.ug/uras-new-22-floor-headquarters"
+ ],
+ "notes": "A plain block on purpose, because the design is recent. The map has no name for this tower. It is taken for the authority's because it stands beside its old headquarters in Nakawa and is the only tall building there. The outline is OpenStreetMap's. The satellite of 2023 reads 82 m, too low. No photo was compared, so the colors and windows are guesses.",
+ "sections": [
+  {
+   "outline": [
+    [
+     0.3300983,
+     32.6190251
+    ],
+    [
+     0.3302344,
+     32.6191304
+    ],
+    [
+     0.3303182,
+     32.6192323
+    ],
+    [
+     0.3303659,
+     32.6193362
+    ],
+    [
+     0.3302519,
+     32.619459
+    ],
+    [
+     0.3301252,
+     32.6193744
+    ],
+    [
+     0.3300199,
+     32.619235
+    ],
+    [
+     0.3300004,
+     32.6191559
+    ],
+    [
+     0.3300178,
+     32.6190841
+    ],
+    [
+     0.3300903,
+     32.6190258
+    ]
+   ],
+   "top": 101,
+   "wall": "#c4c6c4",
+   "roofColor": "#a8a49c",
+   "windows": "auto"
+  }
+ ]
+}

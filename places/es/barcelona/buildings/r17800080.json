@@ -1,0 +1,17 @@
+{
+  "id": "r17800080",
+  "name": "Edifici al carrer de Grases",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/street.json"
+  ],
+  "notes": "Mapped outline and overall height. Estimated plaster and roof colors. Ground-floor glazing near n14077470301. The map locates the premises. Door position, width and finish are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3730807,2.15663],[41.3731525,2.15663],[41.3731525,2.1565522],[41.3731346,2.1565522],[41.3731346,2.1565163],[41.3731525,2.1565163],[41.373148,2.1564804],[41.3731346,2.1564863],[41.3730941,2.1564863],[41.3730986,2.1565103],[41.3730762,2.1565103],[41.3730762,2.1564863],[41.3730133,2.1564923],[41.3730133,2.1565522],[41.3730447,2.1565881]],"top":11,"wall":"#dccbaa","windows":"separate","roofColor":"#a67f6a"},
+    {"outline":[[41.3730464,2.1565919],[41.3730776,2.1566283],[41.3730788,2.1566265],[41.3730476,2.1565902]],"top":2.83,"wall":"#a99177","windows":"none","roofColor":"#a99177"},
+    {"outline":[[41.373047,2.1565941],[41.3730548,2.1566032],[41.3730556,2.1566021],[41.3730478,2.156593]],"top":2.45,"wall":"#5f5651","windows":"none","roofColor":"#5f5651"},
+    {"outline":[[41.3730561,2.1566043],[41.373076,2.1566276],[41.3730767,2.1566266],[41.3730567,2.1566033]],"base":0.31,"top":2.45,"wall":"#575251","windows":"none","roofColor":"#575251"}
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "id": "r3571498",
+  "name": "De Inktpot",
+  "by": "trxphxle",
+  "facts": {
+    "height": {
+      "value": 60,
+      "source": "https://service.pdok.nl/rws/ahn/wcs/v1_0?service=WCS&version=2.0.1&request=GetCoverage&coverageId=dsm_05m&format=image/tiff&subset=x(136357,136381)&subset=y(455481,455505)",
+      "checked": "2026-12-27"
+    }
+  },
+  "notes": "This is the roof of its tower in the laser scan AHN4, and the edge around it is about a meter higher. The rest of the building is 23 to 30 m tall. The link gives that square of the scan as a picture of heights above sea level. The ground here is 2.5 m."
+}

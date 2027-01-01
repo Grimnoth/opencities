@@ -1,0 +1,135 @@
+{
+  "id": "w198032492",
+  "name": "Pyramid of Hetepheres I",
+  "by": "armandParser",
+  "facts": {
+    "height": {
+      "value": 10,
+      "source": "https://en.wikipedia.org/wiki/Pyramid_G1-a",
+      "checked": "2026-12-27"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/198032492",
+    "https://en.wikipedia.org/wiki/Pyramid_G1-a"
+  ],
+  "notes": "It was 30.25 m tall when new and has lost two thirds of that, so about 10 m is left. The steps are estimated.",
+  "sections": [
+    {
+      "outline": [
+        [29.9790682, 31.1359886],
+        [29.9786695, 31.135986],
+        [29.9786673, 31.1364359],
+        [29.979066, 31.1364385]
+      ],
+      "top": 1.11,
+      "windows": "none",
+      "wall": "#bfa27a",
+      "roofColor": "#bfa27a"
+    },
+    {
+      "outline": [
+        [29.9790587, 31.1359992],
+        [29.9786789, 31.1359967],
+        [29.9786768, 31.1364253],
+        [29.9790566, 31.1364278]
+      ],
+      "base": 1.11,
+      "top": 2.22,
+      "windows": "none",
+      "wall": "#bfa27a",
+      "roofColor": "#bfa27a"
+    },
+    {
+      "outline": [
+        [29.9790492, 31.1360098],
+        [29.9786883, 31.1360075],
+        [29.9786863, 31.1364147],
+        [29.9790472, 31.136417]
+      ],
+      "base": 2.22,
+      "top": 3.33,
+      "windows": "none",
+      "wall": "#bfa27a",
+      "roofColor": "#bfa27a"
+    },
+    {
+      "outline": [
+        [29.9790396, 31.1360205],
+        [29.9786978, 31.1360182],
+        [29.9786959, 31.136404],
+        [29.9790377, 31.1364063]
+      ],
+      "base": 3.33,
+      "top": 4.44,
+      "windows": "none",
+      "wall": "#bfa27a",
+      "roofColor": "#bfa27a"
+    },
+    {
+      "outline": [
+        [29.9790301, 31.1360311],
+        [29.9787072, 31.136029],
+        [29.9787054, 31.1363934],
+        [29.9790283, 31.1363955]
+      ],
+      "base": 4.44,
+      "top": 5.56,
+      "windows": "none",
+      "wall": "#bfa27a",
+      "roofColor": "#bfa27a"
+    },
+    {
+      "outline": [
+        [29.9790206, 31.1360417],
+        [29.9787166, 31.1360397],
+        [29.9787149, 31.1363828],
+        [29.9790189, 31.1363848]
+      ],
+      "base": 5.56,
+      "top": 6.67,
+      "windows": "none",
+      "wall": "#bfa27a",
+      "roofColor": "#bfa27a"
+    },
+    {
+      "outline": [
+        [29.9790111, 31.1360523],
+        [29.978726, 31.1360505],
+        [29.9787244, 31.1363722],
+        [29.9790095, 31.136374]
+      ],
+      "base": 6.67,
+      "top": 7.78,
+      "windows": "none",
+      "wall": "#bfa27a",
+      "roofColor": "#bfa27a"
+    },
+    {
+      "outline": [
+        [29.9790016, 31.136063],
+        [29.9787354, 31.1360612],
+        [29.9787339, 31.1363615],
+        [29.9790001, 31.1363633]
+      ],
+      "base": 7.78,
+      "top": 8.89,
+      "windows": "none",
+      "wall": "#bfa27a",
+      "roofColor": "#bfa27a"
+    },
+    {
+      "outline": [
+        [29.978992, 31.1360736],
+        [29.9787448, 31.136072],
+        [29.9787435, 31.1363509],
+        [29.9789907, 31.1363525]
+      ],
+      "base": 8.89,
+      "top": 10,
+      "windows": "none",
+      "wall": "#bfa27a",
+      "roofColor": "#bfa27a"
+    }
+  ]
+}

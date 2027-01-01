@@ -1,0 +1,50 @@
+{
+ "id": "w139604814",
+ "name": "Colbourne Place",
+ "by": "gdilla",
+ "shapeSources": [
+  "https://open.canada.ca/data/en/dataset/0fe65119-e96e-4a57-8bfe-9d9245fba06b",
+  "https://www.openstreetmap.org/way/139604814"
+ ],
+ "notes": "The low base, read from Canada's laser scan of May 2017. The map has a second outline for the tower, w1564560818, which has a file of its own. No height is listed as a fact. Colors and windows are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     42.98482,
+     -81.237951
+    ],
+    [
+     42.984707,
+     -81.238381
+    ],
+    [
+     42.984631,
+     -81.238436
+    ],
+    [
+     42.984532,
+     -81.238381
+    ],
+    [
+     42.984514,
+     -81.238406
+    ],
+    [
+     42.984379,
+     -81.238338
+    ],
+    [
+     42.984348,
+     -81.238258
+    ],
+    [
+     42.984478,
+     -81.237779
+    ]
+   ],
+   "top": 7.5,
+   "windows": "auto"
+  }
+ ]
+}

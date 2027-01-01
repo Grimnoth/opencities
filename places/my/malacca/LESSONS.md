@@ -1,0 +1,11 @@
+# Lessons from Malacca
+
+- **St. Paul's Hill counts as flat ground.** The whole map rises only 15 m between its low and high parts, so the hill vanished until `hilly` was set in `builder/cities/my-malacca.mjs`. Bare ground from GEDTM30 puts its top at about 28 m, while the usual heights blur it into the square below.
+- **Most houses are missing on OpenStreetMap.** It has about 6,900 buildings here, and Overture adds about 25,600 small ones from Microsoft and Google. They are joined into blocks.
+- **Pick a clear day by eye.** The tropics are cloudy. A day listed at 1.4% cloud had a cloud right over the old town, and one listed at 2.7% had none.
+- **Give a model on a slope walls that go into the ground.** Only the light version, seen from far away, reaches down by itself. The detailed one stood in the air: St. Paul's Church by 3 m at one corner, and the front of the Stadthuys by 1.5 m. Measure the ground under the outline with `groundOf` in `engine/hills.ts`, and start the walls below its lowest point.
+- **Let a gate begin 1 m outside everything that sticks out,** pillars too. A Famosa could be walked through from one side only, because its gate ended at the pillars.
+- **A temple roof is one function.** `templeRoof` in `site/scripts/art/malacca.mjs` draws any roof in the Hokkien style from a list of parts: curved slopes, tile rows, white edges and ridges that end in swallowtails. It suits other temples of that kind.
+- **Nobody has published sizes of the old buildings.** Widths come from their outlines on the map, and heights from comparing them with people, doors and those widths in photos.
+- **The minaret stood on the map without a name.** The Straits Mosque's minaret was a nameless 15 m square. Two photos from different sides, with the towers of the hall as a ruler, gave its place and pointed at that square.
+- **Look for photos of the back and the inside too.** The first St. Paul's Church, drawn from outside views, missed its high arch and its white east room. The [Google Landmarks Dataset v2](https://github.com/cvdfoundation/google-landmark) holds copies of openly licensed photos from Wikimedia Commons, with authors and licenses, about 250 of them of Malacca's old town.

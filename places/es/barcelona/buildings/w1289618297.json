@@ -1,0 +1,20 @@
+{
+  "id": "w1289618297",
+  "name": "Edifici a prop del carrer d'Elkano",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/street.json"
+  ],
+  "notes": "Mapped outline and overall height. Open floor data show a change from 6 levels to 7 levels. Lower roof heights and plaster colors are estimates. The street indicates the vicinity only. Ground-floor glazing near n4177611420. The map locates the premises. Door position, width and finish are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3736825,2.1613056],[41.3736421,2.1612936],[41.3736331,2.1613176],[41.3736421,2.1613415],[41.3736331,2.1613774],[41.3736152,2.1613655],[41.3735747,2.161563],[41.3737005,2.1616109],[41.3737589,2.1613355],[41.373687,2.1613116]],"top":21,"wall":"#e2d6bf","windows":"separate","roofColor":"#b9a592"},
+    {"outline":[[41.3736339,2.1613198],[41.3736417,2.1613432],[41.3736336,2.1613754],[41.3736165,2.1613664],[41.3735999,2.1614402],[41.3736183,2.1614472],[41.3736094,2.1614875],[41.3735916,2.1614808],[41.3735833,2.1615213],[41.3736627,2.1615521],[41.3736792,2.1614693],[41.3736498,2.1614604],[41.3736532,2.1614386],[41.3736663,2.1613786],[41.3736929,2.161391],[41.373697,2.1613687],[41.3736954,2.1613649],[41.3736997,2.1613435],[41.3736809,2.1613368],[41.373686,2.1613102],[41.3736816,2.1613053],[41.3736419,2.1612942]],"base":21,"top":24.5,"wall":"#e2d6bf","windows":"separate","roofColor":"#b9a592"},
+    {"outline":[[41.3737023,2.1616073],[41.373723,2.16151],[41.3737213,2.1615094],[41.3737007,2.1616066]],"top":3.14,"wall":"#8c7764","windows":"none","roofColor":"#8c7764"},
+    {"outline":[[41.3737036,2.1616056],[41.3737072,2.1615888],[41.373706,2.1615884],[41.3737025,2.1616052]],"top":2.91,"wall":"#526260","windows":"none","roofColor":"#526260"},
+    {"outline":[[41.3737074,2.1615868],[41.3737151,2.1615504],[41.3737141,2.1615501],[41.3737064,2.1615864]],"base":0.14,"top":2.91,"wall":"#526260","windows":"none","roofColor":"#526260"},
+    {"outline":[[41.3737155,2.1615486],[41.3737232,2.1615122],[41.3737222,2.1615119],[41.3737145,2.1615482]],"base":0.14,"top":2.91,"wall":"#526260","windows":"none","roofColor":"#526260"}
+  ]
+}

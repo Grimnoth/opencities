@@ -1,0 +1,156 @@
+{
+  "id": "fr/ecrins",
+  "name": "Écrins",
+  "region": "Provence-Alpes-Côte d'Azur",
+  "country": "France",
+  "names": {
+    "zh": {
+      "name": "Parc national des Écrins",
+      "region": "普罗旺斯-阿尔卑斯-蓝色海岸"
+    },
+    "es": {
+      "name": "Parc national des Écrins",
+      "region": "Provenza-Alpes-Costa Azul"
+    },
+    "fr": {
+      "name": "Parc national des Écrins",
+      "region": "Provence-Alpes-Côte d'Azur"
+    },
+    "ja": {
+      "name": "Parc national des Écrins",
+      "region": "プロヴァンス＝アルプ＝コート・ダジュール地域圏"
+    },
+    "de": {
+      "name": "Parc national des Écrins",
+      "region": "Provence-Alpes-Côte d'Azur"
+    },
+    "pt": {
+      "name": "Parc national des Écrins",
+      "region": "Provença-Alpes-Costa Azul"
+    },
+    "it": {
+      "name": "Parco nazionale degli Écrins",
+      "region": "Provenza-Alpi-Costa Azzurra"
+    },
+    "ko": {
+      "name": "Parc national des Écrins",
+      "region": "Provence-Alpes-Côte d'Azur"
+    },
+    "hi": {
+      "name": "Parc national des Écrins",
+      "region": "Provence-Alpes-Côte d'Azur"
+    },
+    "pl": {
+      "name": "Parc national des Écrins",
+      "region": "Prowansja-Alpy-Lazurowe Wybrzeże"
+    },
+    "ru": {
+      "name": "Parc national des Écrins",
+      "region": "Прованс — Альпы — Лазурный Берег"
+    },
+    "he": {
+      "name": "Parc national des Écrins",
+      "region": "Provence-Alpes-Côte d'Azur"
+    },
+    "fi": {
+      "name": "Parc national des Écrins",
+      "region": "Provence-Alpit-Riviera"
+    },
+    "ar": {
+      "name": "Parc national des Écrins",
+      "region": "بروفنس ألب كوت دازور"
+    },
+    "id": {
+      "name": "Parc national des Écrins",
+      "region": "Provence-Alpes-Côte d'Azur"
+    },
+    "tr": {
+      "name": "Parc national des Écrins",
+      "region": "Provence-Alpes-Côte d'Azur"
+    },
+    "vi": {
+      "name": "Parc national des Écrins",
+      "region": "Provence-Alpes-Côte d'Azur"
+    },
+    "ne": {
+      "name": "Parc national des Écrins",
+      "region": "Provence-Alpes-Côte d'Azur"
+    },
+    "th": {
+      "name": "Parc national des Écrins",
+      "region": "Provence-Alpes-Côte d'Azur"
+    }
+  },
+  "kind": "park",
+  "center": [
+    44.96,
+    6.34
+  ],
+  "reach": 9000,
+  "population": null,
+  "populationSource": null,
+  "qualifies": "Écrins is a protected national or major park.",
+  "osm": "relation/1024508",
+  "wikidata": "Q476446",
+  "style": "park",
+  "maintainers": ["thomascharbonneau-tech"],
+  "view": {
+    "at": [44.92216, 6.359547],
+    "facing": 90,
+    "distance": 4000,
+    "rise": 0.15
+  },
+  "landmarks": [
+    {"id":"n26862530","name":"Barre des Écrins","wikidata":"Q30480","names":{"zh":"巴尔德塞克兰峰","es":"Barre des Écrins","fr":"Barre des Écrins","ja":"バール・デゼクラン山","de":"Barre des Écrins","pt":"Barre des Écrins","it":"Barre des Écrins","ko":"바르데제크랭산","pl":"Barre des Écrins","ru":"Барр-дез-Экрен","tr":"Barre des Écrins"}},
+    {"id":"n26863479","name":"La Meije","wikidata":"Q1605356","names":{"zh":"梅日峰","es":"Meije","fr":"La Meije","ja":"ラ・メイジュ","de":"La Meije","it":"Meije","pl":"La Meije"}},
+    {"id":"n345609932","name":"Mont Pelvoux","wikidata":"Q1440833","names":{"zh":"佩爾武峰","es":"Monte Pelvoux","fr":"Mont Pelvoux","de":"Mont Pelvoux","it":"Monte Pelvoux","pl":"Mont Pelvoux"}},
+    {"id":"n582066938","name":"Aiguille Dibona","wikidata":"Q1617977","names":{"zh":"迪博納峰","fr":"Aiguille Dibona","de":"Aiguille Dibona","it":"Aiguille Dibona","pl":"Aiguille Dibona"}},
+    {"id":"w33058358","name":"Refuge du Glacier Blanc","wikidata":"Q3423242","names":{"fr":"Refuge du Glacier-Blanc","de":"Refuge du Glacier Blanc","pt":"Refúgio do Glaciar Branco","it":"Refuge du Glacier Blanc","pl":"Refuge du Glacier Blanc"}}
+  ],
+  "photos": [
+    1800,
+    4140,
+    9450
+  ],
+  "counts": {
+    "mapped": 682,
+    "drawn": 682,
+    "recorded": 631,
+    "floors": 0,
+    "guessed": 51,
+    "sections": 188,
+    "bridges": 0,
+    "trees": 90061,
+    "mappedTrees": 61,
+    "canopy": 188729
+  },
+  "relief": 2047,
+  "built": "2026-12-28",
+  "added": "2026-12-28",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "IGN, BD TOPO",
+      "license": "Licence Ouverte 2.0",
+      "url": "https://geoservices.ign.fr/bdtopo",
+      "used": "Heights of buildings up to the gutter, and what their roofs and walls are made of"
+    },
+    {
+      "name": "IGN, BD ORTHO",
+      "license": "Licence Ouverte 2.0",
+      "url": "https://geoservices.ign.fr/bdortho",
+      "used": "Aerial photos, and where trees stand in parks"
+    }
+  ]
+}

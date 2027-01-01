@@ -1,0 +1,22 @@
+{
+  "id": "w968908551",
+  "name": "Bâtiment Aubance",
+  "by": "Alexandrevbr",
+  "facts": {
+    "height": {
+      "value": 10.1,
+      "source": "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+      "checked": "2026-12-28"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/968908551",
+    "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+    "https://www.data.gouv.fr/datasets/mnt-lidar-hd"
+  ],
+  "notes": "IGN LiDAR HD, 50 cm grid. Highest filtered roof 43.472 m NGF, median ground 33.339 m. A low enclosure sits near the centre of the long rectangular roof. Roof edges, window pattern and colours are estimates. See SOURCES.md.",
+  "sections": [
+    {"outline":[[47.4441676,-0.5437462],[47.4443204,-0.5431672],[47.444163,-0.5430764],[47.4440102,-0.5436554]],"top":7.8,"wall":"#cecac0","windows":"bands","roof":"flat","roofColor":"#858990"},
+    {"outline":[[47.4441421,-0.5434111],[47.4441505,-0.543416],[47.444175,-0.5433232],[47.4441641,-0.5433098],[47.4441534,-0.5433321]],"base":7.8,"top":10.1,"wall":"#b4b6b2","windows":"none","roof":"flat","roofColor":"#737e87"}
+  ]
+}

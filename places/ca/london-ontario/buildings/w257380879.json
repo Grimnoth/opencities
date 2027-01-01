@@ -1,0 +1,103 @@
+{
+ "id": "w257380879",
+ "name": "Tower on Dundas Street",
+ "by": "gdilla",
+ "facts": {
+  "height": {
+   "value": 62,
+   "source": "https://open.canada.ca/data/en/dataset/0fe65119-e96e-4a57-8bfe-9d9245fba06b",
+   "checked": "2026-12-28"
+  }
+ },
+ "shapeSources": [
+  "https://open.canada.ca/data/en/dataset/0fe65119-e96e-4a57-8bfe-9d9245fba06b",
+  "https://www.openstreetmap.org/way/257380879"
+ ],
+ "notes": "The tower, its lower parts and the rooms on its roof are read from Canada's laser scan of May 2017. Thin masts are left out. Colors and windows are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     42.984945,
+     -81.243011
+    ],
+    [
+     42.984927,
+     -81.243029
+    ],
+    [
+     42.984909,
+     -81.24298
+    ],
+    [
+     42.984972,
+     -81.242753
+    ],
+    [
+     42.984995,
+     -81.242741
+    ],
+    [
+     42.985013,
+     -81.242771
+    ],
+    [
+     42.985224,
+     -81.2429
+    ],
+    [
+     42.985165,
+     -81.243121
+    ]
+   ],
+   "top": 55,
+   "windows": "auto"
+  },
+  {
+   "outline": [
+    [
+     42.985183,
+     -81.243059
+    ],
+    [
+     42.98493,
+     -81.242932
+    ],
+    [
+     42.98496,
+     -81.242822
+    ],
+    [
+     42.985213,
+     -81.242949
+    ]
+   ],
+   "base": 55,
+   "top": 58.5,
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     42.985186,
+     -81.243056
+    ],
+    [
+     42.985131,
+     -81.243028
+    ],
+    [
+     42.985157,
+     -81.24293
+    ],
+    [
+     42.985212,
+     -81.242958
+    ]
+   ],
+   "base": 58.5,
+   "top": 62,
+   "windows": "none"
+  }
+ ]
+}

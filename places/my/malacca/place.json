@@ -1,0 +1,275 @@
+{
+  "id": "my/malacca",
+  "name": "Malacca",
+  "region": "Malacca",
+  "country": "Malaysia",
+  "names": {
+    "zh": {
+      "name": "马六甲",
+      "region": "马六甲州"
+    },
+    "es": {
+      "name": "Malaca",
+      "region": "Malaca"
+    },
+    "fr": {
+      "name": "Malacca",
+      "region": "Malacca"
+    },
+    "ja": {
+      "name": "マラッカ",
+      "region": "マラッカ"
+    },
+    "de": {
+      "name": "Malakka",
+      "region": "Malakka"
+    },
+    "pt": {
+      "name": "Malaca",
+      "region": "Malaca"
+    },
+    "it": {
+      "name": "Malacca",
+      "region": "Malacca"
+    },
+    "ko": {
+      "name": "말라카",
+      "region": "말라카"
+    },
+    "hi": {
+      "name": "मलक्का",
+      "region": "मलक्का"
+    },
+    "pl": {
+      "name": "Malakka",
+      "region": "Malakka"
+    },
+    "ru": {
+      "name": "Малакка",
+      "region": "Малакка"
+    },
+    "he": {
+      "name": "מלאקה",
+      "region": "מלאקה"
+    },
+    "fi": {
+      "name": "Malakka",
+      "region": "Malakka"
+    },
+    "ar": {
+      "name": "ملقا",
+      "region": "ملقا"
+    },
+    "id": {
+      "name": "Melaka",
+      "region": "Melaka"
+    },
+    "tr": {
+      "name": "Malakka",
+      "region": "Malakka"
+    },
+    "vi": {
+      "name": "Malacca",
+      "region": "Melaka"
+    },
+    "ne": {
+      "name": "मलाक्का",
+      "region": "मलाक्का"
+    },
+    "th": {
+      "name": "มะละกา",
+      "region": "รัฐมะละกา"
+    }
+  },
+  "kind": "city",
+  "center": [
+    2.1965,
+    102.2495
+  ],
+  "reach": 4000,
+  "population": 453904,
+  "populationSource": "https://www.openstreetmap.org/node/321322622",
+  "qualifies": "Malacca has about 453,904 people.",
+  "osm": "node/321322622",
+  "wikidata": "Q61089",
+  "style": "malacca",
+  "maintainers": [
+    "rajivjc"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 6943,
+    "drawn": 6943,
+    "recorded": 26,
+    "floors": 3292,
+    "guessed": 3625,
+    "sections": 226,
+    "bridges": 109,
+    "trees": 60234,
+    "mappedTrees": 234,
+    "joined": 25633,
+    "blocks": 14634,
+    "canopy": 106115
+  },
+  "relief": 15,
+  "built": "2026-12-28",
+  "added": "2026-12-28",
+  "view": {
+    "at": [
+      2.194146,
+      102.248961
+    ],
+    "facing": 118,
+    "distance": 170,
+    "rise": 0.2
+  },
+  "walk": {
+    "at": [
+      2.19452,
+      102.24893
+    ],
+    "facing": 118
+  },
+  "landmarks": [
+    {
+      "id": "w104954182",
+      "name": "Christ Church",
+      "wikidata": "Q5108702",
+      "names": {
+        "zh": "基督堂",
+        "fr": "Église du Christ",
+        "de": "Christuskirche",
+        "hi": "क्राइस्ट चर्च, मलक्का",
+        "id": "Gereja Kristus",
+        "tr": "Christ Church"
+      }
+    },
+    {
+      "id": "w599113640",
+      "name": "A Famosa",
+      "wikidata": "Q1955098",
+      "names": {
+        "zh": "圣地牙哥古城门",
+        "es": "A Famosa",
+        "fr": "A Famosa",
+        "ja": "ファモサ要塞",
+        "de": "A Famosa",
+        "pt": "Fortaleza de Malaca",
+        "it": "A Famosa",
+        "ru": "А'Фамоса",
+        "ar": "آ فاموسا",
+        "id": "A Famosa",
+        "vi": "A Famosa"
+      }
+    },
+    {
+      "id": "w912357349",
+      "name": "Cheng Hoon Teng",
+      "wikidata": "Q2178942",
+      "names": {
+        "zh": "青雲亭",
+        "fr": "Cheng Hoon Teng",
+        "de": "Cheng Hoon Teng",
+        "pt": "Templo Cheng Hoon Teng",
+        "id": "Cheng Hoon Teng",
+        "th": "วัดเชิงอุนเทิ้ง"
+      }
+    },
+    {
+      "id": "w383041700",
+      "name": "Malacca Straits Mosque",
+      "wikidata": "Q3237825",
+      "names": {
+        "zh": "马六甲海峡清真寺",
+        "ko": "믈라카 해협 모스크",
+        "ar": "مسجد مضائق ملقا",
+        "id": "Masjid Selat Melaka",
+        "th": "มัสยิดช่องแคบมะละกา"
+      },
+      "also": [
+        "w1422073097"
+      ]
+    },
+    {
+      "id": "w105110213",
+      "name": "Taming Sari Tower",
+      "wikidata": "Q12697616",
+      "names": {
+        "ko": "타밍 사리 타워",
+        "ar": "برج تامينغ ساري"
+      }
+    }
+  ],
+  "private": [
+    "w1420893171",
+    "w1420893976"
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights along the water"
+    },
+    {
+      "name": "OpenGeoHub, GEDTM30 v1.2, edited by OpenCities",
+      "license": "CC BY 4.0",
+      "url": "https://zenodo.org/records/18887460",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Overture Maps Foundation, from Microsoft Global ML Building Footprints and Google Open Buildings",
+      "license": "ODbL-1.0 (Microsoft); CC BY 4.0, also offered under ODbL-1.0 (Google)",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Houses that OpenStreetMap doesn't have"
+    },
+    {
+      "name": "Contains modified Copernicus Sentinel data 2026; ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.org/en/data-access",
+      "used": "Where the ground is green and trees stand, and where there is farmland"
+    },
+    {
+      "name": "rajivjc",
+      "license": "MIT",
+      "url": "https://commons.wikimedia.org/wiki/Category:A_Famosa",
+      "used": "Shape of A Famosa"
+    },
+    {
+      "name": "rajivjc",
+      "license": "MIT",
+      "url": "https://commons.wikimedia.org/wiki/Category:Stadthuys,_Melaka",
+      "used": "Shape of Stadthuys"
+    },
+    {
+      "name": "rajivjc",
+      "license": "MIT",
+      "url": "https://commons.wikimedia.org/wiki/Category:Christ_Church,_Melaka",
+      "used": "Shape of Christ Church"
+    },
+    {
+      "name": "rajivjc",
+      "license": "MIT",
+      "url": "https://commons.wikimedia.org/wiki/Category:St_Paul_Church,_Melaka",
+      "used": "Shape of St. Paul's Church"
+    },
+    {
+      "name": "rajivjc",
+      "license": "MIT",
+      "url": "https://github.com/cvdfoundation/google-landmark",
+      "used": "Shape of Cheng Hoon Teng"
+    },
+    {
+      "name": "Photographers on Wikimedia Commons",
+      "license": "CC BY, CC BY-SA and others, listed for each photo",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/places/my/malacca/SOURCES.md",
+      "used": "Photos that the landmarks are drawn after"
+    }
+  ]
+}

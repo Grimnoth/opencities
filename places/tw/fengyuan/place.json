@@ -40,6 +40,7 @@
   "qualifies": "Fengyuan has about 166,778 people.",
   "osm": "relation/2960240",
   "wikidata": "Q569604",
+  "within": { "city": "Taichung", "wikidata": "Q245023", "source": "https://en.wikipedia.org/wiki/Fengyuan_District", "checked": "2026-12-30" },
   "style": "taiwan",
   "maintainers": [
     "3-mmc"

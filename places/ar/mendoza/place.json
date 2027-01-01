@@ -1,0 +1,182 @@
+{
+  "id": "ar/mendoza",
+  "name": "Mendoza",
+  "region": "Mendoza",
+  "country": "Argentina",
+  "names": {
+    "zh": {
+      "name": "门多萨",
+      "region": "门多萨省"
+    },
+    "es": {
+      "name": "Mendoza",
+      "region": "Mendoza"
+    },
+    "fr": {
+      "name": "Mendoza",
+      "region": "Mendoza"
+    },
+    "ja": {
+      "name": "メンドーサ",
+      "region": "メンドーサ州"
+    },
+    "de": {
+      "name": "Mendoza",
+      "region": "Mendoza"
+    },
+    "pt": {
+      "name": "Mendoza",
+      "region": "Mendoza"
+    },
+    "it": {
+      "name": "Mendoza",
+      "region": "Mendoza"
+    },
+    "ko": {
+      "name": "멘도사",
+      "region": "Mendoza"
+    },
+    "hi": {
+      "name": "मेन्दोज़ा",
+      "region": "Mendoza"
+    },
+    "pl": {
+      "name": "Mendoza",
+      "region": "Mendoza"
+    },
+    "ru": {
+      "name": "Мендоса",
+      "region": "Мендоса"
+    },
+    "he": {
+      "name": "מנדוסה",
+      "region": "מנדוסה"
+    },
+    "fi": {
+      "name": "Mendoza",
+      "region": "Mendoza"
+    },
+    "ar": {
+      "name": "مندوزا",
+      "region": "Mendoza"
+    },
+    "id": {
+      "name": "Mendoza",
+      "region": "Mendoza"
+    },
+    "tr": {
+      "name": "Mendoza",
+      "region": "Mendoza"
+    },
+    "vi": {
+      "name": "Mendoza",
+      "region": "Mendoza"
+    },
+    "ne": {
+      "name": "Mendoza",
+      "region": "Mendoza"
+    },
+    "th": {
+      "name": "เมนโดซา",
+      "region": "Mendoza"
+    }
+  },
+  "kind": "city",
+  "center": [
+    -32.8895,
+    -68.8446
+  ],
+  "reach": 12000,
+  "population": 1056893,
+  "populationSource": "https://citypopulation.de/en/argentina/granmendoza",
+  "qualifies": "Mendoza has about 1,056,893 people.",
+  "osm": "relation/4206710",
+  "wikidata": "Q44237",
+  "style": "mendoza",
+  "maintainers": [
+    "gonzalolebron"
+  ],
+  "photos": null,
+  "most": 34000,
+  "counts": {
+    "mapped": 4288,
+    "drawn": 4288,
+    "recorded": 3956,
+    "floors": 135,
+    "guessed": 197,
+    "sections": 81,
+    "bridges": 399,
+    "trees": 60408,
+    "mappedTrees": 408,
+    "joined": 383254,
+    "blocks": 102139,
+    "canopy": 260410
+  },
+  "relief": 887,
+  "built": "2026-12-29",
+  "added": "2026-12-28",
+  "view": {
+    "at": [
+      -32.8895,
+      -68.846
+    ],
+    "facing": 265,
+    "distance": 2600,
+    "rise": 0.2
+  },
+  "walk": {
+    "at": [
+      -32.88655,
+      -68.8609
+    ],
+    "facing": 275
+  },
+  "landmarks": [
+    {"id":"w189156309","name":"Monument to the Army of the Andes","wikidata":"Q6023207","names":{"es":"Monumento al Ejército de Los Andes","de":"Denkmal für die Armee der Anden"}},
+    {"id":"n2179932702","name":"Gates of General San Martín Park","names":{"es":"Portones del Parque General San Martín"}},
+    {"id":"w1297761348","name":"Basilica of San Francisco","wikidata":"Q5721997","names":{"zh":"圣方济各圣殿","es":"Templo de San Francisco","de":"Basilika St. Franziskus","id":"Basilika Santo Fransiskus, Mendoza"}},
+    {"id":"w1488472983","name":"Edificio Gómez","wikidata":"Q20983590","names":{"es":"Edificio Gómez"}},
+    {"id":"w1296077756","name":"Ruins of San Francisco","names":{"es":"Ruinas de San Francisco"}}
+  ],
+  "private": [
+    "w324839921",
+    "w353079206",
+    "w509699734",
+    "w986056518",
+    "w986203689",
+    "w1324875833",
+    "w1368220139"
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights along the water"
+    },
+    {
+      "name": "OpenGeoHub, GEDTM30 v1.2, edited by OpenCities",
+      "license": "CC BY 4.0",
+      "url": "https://zenodo.org/records/18887460",
+      "used": "Ground heights, with the land under wide roofs laid on the slope around them, one sports ground cut into its hillside, and the squares under three bridges made nearly flat"
+    },
+    {
+      "name": "Overture Maps Foundation, from Microsoft Global ML Building Footprints and Google Open Buildings, with heights from Google Open Buildings 2.5D Temporal (2023)",
+      "license": "ODbL-1.0 (Microsoft); CC BY 4.0, also offered under ODbL-1.0 (Google)",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Houses that OpenStreetMap doesn't have, and heights that nobody recorded"
+    },
+    {
+      "name": "Contains modified Copernicus Sentinel data 2026; ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.org/en/data-access",
+      "used": "Where the ground is green, how close trees stand, and where there is farmland"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "id": "r17387114",
+  "name": "Edifici al carrer de Cabanes",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/street.json"
+  ],
+  "notes": "Mapped outline and overall height. Estimated plaster and roof colors. Ground-floor glazing near n5806505053. The map locates the premises. Door position, width and finish are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3735927,2.1700461],[41.3735837,2.170088],[41.3735702,2.170082],[41.3735433,2.1701778],[41.3736466,2.1702317],[41.373696,2.1702018],[41.373705,2.1701778],[41.373723,2.170118],[41.3736915,2.1701]],"top":24.5,"wall":"#c9a28a","windows":"separate","roofColor":"#a9a59c"},
+    {"outline":[[41.3735674,2.1701919],[41.3736126,2.1702155],[41.3736133,2.1702133],[41.3735681,2.1701897]],"top":3.4,"wall":"#8f8577","windows":"none","roofColor":"#8f8577"},
+    {"outline":[[41.3735685,2.1701937],[41.3735798,2.1701996],[41.3735803,2.1701982],[41.373569,2.1701923]],"top":3.02,"wall":"#5f5651","windows":"none","roofColor":"#5f5651"},
+    {"outline":[[41.3735813,2.1702001],[41.3735955,2.1702075],[41.3735959,2.1702062],[41.3735817,2.1701988]],"base":0.31,"top":3.02,"wall":"#575251","windows":"none","roofColor":"#575251"},
+    {"outline":[[41.3735968,2.1702081],[41.373611,2.1702155],[41.3736113,2.1702143],[41.3735972,2.1702069]],"base":0.31,"top":3.02,"wall":"#575251","windows":"none","roofColor":"#575251"}
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "id": "r17519380",
+  "name": "Edifici al carrer del Roser",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/street.json"
+  ],
+  "notes": "Mapped outline and overall height. Estimated plaster and roof colors. Ground-floor glazing near n536686097. The map locates the premises. Door position, width and finish are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3738891,2.1666277],[41.3738218,2.1665798],[41.3737903,2.1666517],[41.3737679,2.1667175],[41.3737948,2.1667355],[41.3737814,2.1667654],[41.3737589,2.1667475],[41.3737275,2.1668313],[41.3737993,2.1668792],[41.3738622,2.1666996]],"top":17.5,"wall":"#d3b88c","windows":"separate","roofColor":"#a67f6a"},
+    {"outline":[[41.3737298,2.1668344],[41.3737895,2.1668742],[41.3737903,2.1668721],[41.3737306,2.1668323]],"top":3.15,"wall":"#b69a7c","windows":"none","roofColor":"#b69a7c"},
+    {"outline":[[41.3737308,2.1668363],[41.3737425,2.1668442],[41.3737431,2.1668428],[41.3737313,2.166835]],"top":2.92,"wall":"#525d5e","windows":"none","roofColor":"#525d5e"},
+    {"outline":[[41.373744,2.1668448],[41.3737653,2.166859],[41.3737657,2.1668578],[41.3737444,2.1668436]],"base":0.14,"top":2.92,"wall":"#525d5e","windows":"none","roofColor":"#525d5e"},
+    {"outline":[[41.3737666,2.1668599],[41.3737879,2.1668741],[41.3737883,2.1668729],[41.373767,2.1668587]],"base":0.14,"top":2.92,"wall":"#525d5e","windows":"none","roofColor":"#525d5e"}
+  ]
+}

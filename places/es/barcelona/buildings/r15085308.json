@@ -1,0 +1,19 @@
+{
+  "id": "r15085308",
+  "name": "39 Avinguda de Mistral",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/street.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/about.json"
+  ],
+  "notes": "Mapped outline and overall height. Estimated plaster and roof colors. Ground-floor glazing near n9866224406. The map locates the premises. Door position, width and finish are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3764943,2.156648],[41.3765077,2.156642],[41.3763954,2.1562708],[41.3762292,2.1563666],[41.3762382,2.1564025],[41.3762517,2.1564025],[41.3762876,2.1565103],[41.3762787,2.1565163],[41.3762787,2.1565282],[41.3762876,2.1565642],[41.3762427,2.156618],[41.3762742,2.156654],[41.3763326,2.1567378],[41.3764853,2.156654]],"top":41.5,"wall":"#d5cfc2","windows":"separate","roofColor":"#b08a74"},
+    {"outline":[[41.3764607,2.1564828],[41.3764427,2.1564234],[41.3764411,2.1564243],[41.376459,2.1564837]],"top":3.56,"wall":"#8c7764","windows":"none","roofColor":"#8c7764"},
+    {"outline":[[41.3764609,2.1564805],[41.3764564,2.1564656],[41.3764553,2.1564662],[41.3764598,2.1564811]],"top":3.25,"wall":"#48575f","windows":"none","roofColor":"#48575f"},
+    {"outline":[[41.3764556,2.1564639],[41.37645,2.1564453],[41.3764491,2.1564458],[41.3764547,2.1564643]],"base":0.46,"top":3.25,"wall":"#48575f","windows":"none","roofColor":"#48575f"},
+    {"outline":[[41.3764495,2.1564435],[41.3764439,2.156425],[41.376443,2.1564255],[41.3764486,2.156444]],"base":0.46,"top":3.25,"wall":"#48575f","windows":"none","roofColor":"#48575f"}
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "w48961220",
+  "name": "University College Birmingham",
+  "by": "jasoncartwright",
+  "facts": {
+    "height": {
+      "value": 47.9,
+      "source": "https://environment.data.gov.uk/survey",
+      "checked": "2026-12-27"
+    }
+  },
+  "shapeSources": [
+    "https://environment.data.gov.uk/survey",
+    "https://www.openstreetmap.org/way/48961220"
+  ],
+  "notes": "Heights are from the Environment Agency's 1 m laser scan of 2022. Colors are estimated.",
+  "sections": [
+    {"outline":[[52.4818779,-1.9055254],[52.4820306,-1.905813],[52.4815276,-1.9065063],[52.4814737,-1.9065432],[52.48133,-1.9062629],[52.481586,-1.9059163],[52.4816354,-1.9060195],[52.4816983,-1.905931],[52.4816489,-1.9058351]],"top":28,"wall":"#b9b2a4","windows":"bands"},
+    {"outline":[[52.4818636,-1.9056227],[52.4819803,-1.9058587],[52.4816929,-1.906257],[52.4815761,-1.906021]],"base":28,"top":45.5,"wall":"#b9b2a4","windows":"bands"},
+    {"outline":[[52.4818276,-1.9058145],[52.4818905,-1.9059472],[52.4817647,-1.9061095],[52.4817019,-1.9059767]],"base":45.5,"top":47.9,"wall":"#7a786f","windows":"none"}
+  ]
+}

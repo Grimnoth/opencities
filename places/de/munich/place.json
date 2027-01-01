@@ -1,0 +1,192 @@
+{
+  "id": "de/munich",
+  "name": "Munich",
+  "region": "Bavaria",
+  "country": "Germany",
+  "names": {
+    "zh": {
+      "name": "慕尼黑",
+      "region": "巴伐利亚"
+    },
+    "es": {
+      "name": "Múnich",
+      "region": "Baviera"
+    },
+    "fr": {
+      "name": "Munich",
+      "region": "Bavière"
+    },
+    "ja": {
+      "name": "ミュンヘン",
+      "region": "バイエルン州"
+    },
+    "de": {
+      "name": "München",
+      "region": "Bayern"
+    },
+    "pt": {
+      "name": "Munique",
+      "region": "Baviera"
+    },
+    "it": {
+      "name": "Monaco di Baviera",
+      "region": "Baviera"
+    },
+    "ko": {
+      "name": "뮌헨",
+      "region": "바이에른"
+    },
+    "hi": {
+      "name": "म्यूनिख",
+      "region": "बायर्न"
+    },
+    "pl": {
+      "name": "Monachium",
+      "region": "Bawaria"
+    },
+    "ru": {
+      "name": "Мюнхен",
+      "region": "Бавария"
+    },
+    "he": {
+      "name": "מינכן",
+      "region": "בוואריה"
+    },
+    "fi": {
+      "name": "München",
+      "region": "Baijeri"
+    },
+    "ar": {
+      "name": "ميونخ",
+      "region": "بفاريا"
+    },
+    "id": {
+      "name": "München",
+      "region": "Bayern"
+    },
+    "tr": {
+      "name": "Münih",
+      "region": "Bavyera"
+    },
+    "vi": {
+      "name": "München",
+      "region": "Bayern"
+    },
+    "ne": {
+      "name": "म्युनिख",
+      "region": "Bayern"
+    },
+    "th": {
+      "name": "มิวนิก",
+      "region": "รัฐไบเอิร์น"
+    }
+  },
+  "kind": "city",
+  "center": [
+    48.1525,
+    11.555
+  ],
+  "reach": 4500,
+  "population": 1478280,
+  "populationSource": "https://www.openstreetmap.org/relation/62428",
+  "qualifies": "Munich has about 1,478,280 people.",
+  "osm": "relation/62428",
+  "wikidata": "Q1726",
+  "style": "prague",
+  "maintainers": [
+    "trxphxle"
+  ],
+  "photos": [
+    900,
+    2070,
+    4725
+  ],
+  "photoSpots": {
+    "near": [
+      48.1372,
+      11.5755
+    ],
+    "mid": [
+      48.148,
+      11.578
+    ]
+  },
+  "most": 44200,
+  "counts": {
+    "mapped": 60953,
+    "drawn": 44200,
+    "recorded": 43518,
+    "floors": 194,
+    "guessed": 488,
+    "sections": 78602,
+    "bridges": 528,
+    "trees": 110000,
+    "mappedTrees": 114785,
+    "joined": 16753,
+    "blocks": 11198
+  },
+  "relief": 42,
+  "built": "2026-12-28",
+  "added": "2026-12-27",
+  "view": {
+    "at": [
+      48.1379,
+      11.5749
+    ],
+    "facing": 322,
+    "distance": 380,
+    "rise": 0.32
+  },
+  "walk": {
+    "at": [
+      48.13712,
+      11.5756
+    ],
+    "facing": 348,
+    "rise": -0.3
+  },
+  "landmarks": [
+    {"id":"r147095","name":"New Town Hall","names":{"zh":"慕尼黑新市政厅","es":"Nuevo Ayuntamiento","fr":"Nouvel hôtel de ville de Munich","ja":"ミュンヘン新市庁舎","de":"Neues Rathaus","pt":"Neues Rathaus","it":"Municipio Nuovo","hi":"न्यू टाउन हॉल","pl":"Nowy Ratusz w Monachium","ru":"Новая ратуша в Мюнхене","he":"בית העירייה החדש של מינכן","fi":"Neues Rathaus","id":"Neues Rathaus","tr":"Münih Yeni Belediye Binası","vi":"Tòa thị chính Mới"}},
+    {"id":"w225698612","name":"Frauenkirche","names":{"zh":"圣母教堂","es":"Catedral de Nuestra Señora de Múnich","fr":"Cathédrale Notre-Dame de Munich","ja":"ミュンヘン聖母教会","de":"Frauenkirche, München","pt":"Frauenkirche","it":"Frauenkirche","ko":"프라우엔키르헤","pl":"Katedra Najświętszej Marii Panny w Monachium","ru":"Фрауэнкирхе в Мюнхене","he":"פראואנקירכה","fi":"Frauenkirche","ar":"كاتدرائية السيدة العذراء","id":"Frauenkirche","tr":"Münih Katedrali","vi":"Nhà thờ Đức Bà München","th":"โบสถ์แม่พระมิวนิก"}},
+    {"id":"r2144986","name":"Nymphenburg Palace","names":{"zh":"宁芬堡宫","es":"Palacio de Nymphenburg","fr":"Château Nymphenburg","ja":"ニンフェンブルク宮殿","de":"Schloss Nymphenburg","pt":"Palácio Nymphenburg","it":"Castello di Nymphenburg","ko":"님펜부르크궁","pl":"Pałac Nymphenburg","ru":"Нимфенбург","he":"ארמון נימפנבורג","fi":"Nymphenburgin linna","ar":"قصر نيمفينبورغ","id":"Nymphenburg Palace","tr":"Nymphenburg Sarayı","vi":"Lâu đài Nymphenburg","th":"พระราชวังนึมเฟนบูร์ก"}},
+    {"id":"w164084344","name":"Olympic Tower","names":{"zh":"奧林匹克塔","es":"Olympiaturm","fr":"Olympiaturm","de":"Olympiaturm","pt":"Olympiaturm","it":"Olympiaturm","pl":"Olympiaturm","ru":"Olympiaturm"}},
+    {"id":"w18961351","name":"Chinese Tower","names":{"zh":"中国宝塔","fr":"Tour chinoise de Munich","de":"Chinesischer Turm","it":"Torre Cinese"}}
+  ],
+  "private": [
+    "w173168629",
+    "w88727043",
+    "w79817247"
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Bayerische Vermessungsverwaltung – www.geodaten.bayern.de, terrain model DGM1, edited by OpenCities",
+      "license": "CC BY 4.0",
+      "url": "https://geodaten.bayern.de/opengeodata/OpenDataDetail.html?pn=dgm1",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Bayerische Vermessungsverwaltung – www.geodaten.bayern.de, 3D building models LoD2, edited by OpenCities",
+      "license": "CC BY 4.0",
+      "url": "https://geodaten.bayern.de/opengeodata/OpenDataDetail.html?pn=lod2",
+      "used": "Heights of buildings, and the shapes of roofs, with their colors from the aerial photo"
+    },
+    {
+      "name": "Bayerische Vermessungsverwaltung – www.geodaten.bayern.de, surface model DOM20, edited by OpenCities",
+      "license": "CC BY 4.0",
+      "url": "https://geodaten.bayern.de/opengeodata/OpenDataDetail.html?pn=dom20",
+      "used": "Positions and heights of trees"
+    },
+    {
+      "name": "Bayerische Vermessungsverwaltung – www.geodaten.bayern.de, aerial photo DOP40, edited by OpenCities",
+      "license": "CC BY 4.0",
+      "url": "https://geodaten.bayern.de/opengeodata/OpenDataDetail.html?pn=dop40",
+      "used": "Aerial photos"
+    }
+  ]
+}

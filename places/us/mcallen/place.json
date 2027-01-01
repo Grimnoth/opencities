@@ -1,0 +1,255 @@
+{
+  "id": "us/mcallen",
+  "name": "McAllen",
+  "region": "Texas",
+  "country": "United States",
+  "names": {
+    "zh": {
+      "name": "McAllen",
+      "region": "得克萨斯州"
+    },
+    "es": {
+      "name": "McAllen",
+      "region": "Texas"
+    },
+    "fr": {
+      "name": "McAllen",
+      "region": "Texas"
+    },
+    "ja": {
+      "name": "McAllen",
+      "region": "テキサス州"
+    },
+    "de": {
+      "name": "McAllen",
+      "region": "Texas"
+    },
+    "pt": {
+      "name": "McAllen",
+      "region": "Texas"
+    },
+    "it": {
+      "name": "McAllen",
+      "region": "Texas"
+    },
+    "ko": {
+      "name": "매켈런",
+      "region": "텍사스"
+    },
+    "hi": {
+      "name": "McAllen",
+      "region": "टेक्सास"
+    },
+    "pl": {
+      "name": "McAllen",
+      "region": "Teksas"
+    },
+    "ru": {
+      "name": "Мак-Аллен",
+      "region": "Техас"
+    },
+    "he": {
+      "name": "McAllen",
+      "region": "טקסס"
+    },
+    "fi": {
+      "name": "McAllen",
+      "region": "Texas"
+    },
+    "ar": {
+      "name": "McAllen",
+      "region": "تكساس"
+    },
+    "id": {
+      "name": "McAllen",
+      "region": "Texas"
+    },
+    "tr": {
+      "name": "McAllen",
+      "region": "Teksas"
+    },
+    "vi": {
+      "name": "McAllen",
+      "region": "Texas"
+    },
+    "ne": {
+      "name": "McAllen",
+      "region": "Texas"
+    },
+    "th": {
+      "name": "McAllen",
+      "region": "รัฐเทกซัส"
+    }
+  },
+  "kind": "city",
+  "center": [
+    26.228,
+    -98.228
+  ],
+  "reach": 6000,
+  "population": 142210,
+  "populationSource": "https://www.openstreetmap.org/relation/113786",
+  "qualifies": "McAllen has about 142,210 people.",
+  "osm": "relation/113786",
+  "wikidata": "Q51698",
+  "style": "mcallen",
+  "maintainers": [
+    "tbrecheisen"
+  ],
+  "photos": [
+    800,
+    1840,
+    6300
+  ],
+  "photoSpots": {
+    "near": [
+      26.26792,
+      -98.21102
+    ],
+    "mid": [
+      26.2034,
+      -98.23
+    ]
+  },
+  "most": 44200,
+  "counts": {
+    "mapped": 9302,
+    "drawn": 9302,
+    "recorded": 314,
+    "floors": 214,
+    "guessed": 8774,
+    "sections": 143,
+    "bridges": 163,
+    "trees": 60000,
+    "mappedTrees": 3,
+    "joined": 53828,
+    "blocks": 36376,
+    "canopy": 25597,
+    "measured": 44195,
+    "notMeasured": 1483
+  },
+  "relief": 15,
+  "built": "2026-12-30",
+  "added": "2026-12-30",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Overture Maps Foundation, from Microsoft Global ML Building Footprints",
+      "license": "ODbL-1.0",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Houses that OpenStreetMap doesn't have"
+    },
+    {
+      "name": "USDA NAIP through USGS",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+      "used": "Aerial photos, and where trees stand in parks"
+    },
+    {
+      "name": "US Geological Survey 3DEP",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "used": "Building heights, ground heights and trees from the 2022 laser scan"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/casa-de-palmas.mjs",
+      "used": "Shape of Casa de Palmas"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/mcallen-temple.mjs",
+      "used": "Shape of McAllen Texas Temple"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/mcallen-temple-grounds.mjs",
+      "used": "Shape of McAllen Texas Temple gardens"
+    },
+    {
+      "name": "Photographers on Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/places/us/mcallen/SOURCES.md",
+      "used": "The front of Casa de Palmas"
+    },
+    {
+      "name": "Noto Serif",
+      "license": "OFL-1.1",
+      "url": "https://github.com/notofonts/latin-greek-cyrillic",
+      "used": "Letters on the temple's name wall"
+    }
+  ],
+  "measured": "2026-12-30",
+  "heights": "Measured by the 2022 laser scan where possible, otherwise from OpenStreetMap or estimated",
+  "view": {
+    "at": [
+      26.20492,
+      -98.23382
+    ],
+    "facing": 293,
+    "distance": 100,
+    "rise": 0.16
+  },
+  "walk": {
+    "at": [
+      26.205036,
+      -98.234136
+    ],
+    "facing": 293,
+    "rise": 0.08
+  },
+  "private": [
+    "w1412735240"
+  ],
+  "landmarks": [
+    {
+      "id": "r13533645",
+      "name": "Casa de Palmas",
+      "facing": 293
+    },
+    {
+      "id": "w1311664606",
+      "name": "McAllen Texas Temple",
+      "wikidata": "Q86762029",
+      "facing": 325,
+      "names": {
+        "es": "Templo de McAllen"
+      }
+    },
+    {
+      "id": "w622197203",
+      "name": "McAllen Convention Center",
+      "wikidata": "Q6799903",
+      "facing": 0,
+      "names": {
+        "es": "Centro de Convenciones de McAllen"
+      }
+    },
+    {
+      "id": "w653495596",
+      "name": "McAllen Public Library",
+      "facing": 0
+    },
+    {
+      "id": "r9087313",
+      "name": "International Museum of Art & Science",
+      "wikidata": "Q6052101",
+      "facing": 0,
+      "names": {}
+    }
+  ]
+}

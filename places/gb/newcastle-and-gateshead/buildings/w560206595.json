@@ -1,0 +1,13 @@
+{
+ "id": "w560206595",
+ "name": "High Level Bridge",
+ "by": "jasoncartwright",
+ "facts": {
+  "height": {
+   "value": 38,
+   "source": "https://environment.data.gov.uk/survey",
+   "checked": "2026-12-28"
+  }
+ },
+ "notes": "From the sea to the top of the stone piers beside the tracks, in the Environment Agency's laser scan of 2022."
+}

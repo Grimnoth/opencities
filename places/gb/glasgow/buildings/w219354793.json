@@ -1,0 +1,29 @@
+{
+ "id": "w219354793",
+ "name": "Copland Road Stand",
+ "by": "jasoncartwright",
+ "facts": {},
+ "shapeSources": [
+  "https://www.data.gov.uk/dataset/lidar-for-scotland-phase-5-dsm",
+  "https://www.openstreetmap.org/way/219354793"
+ ],
+ "notes": "Made by site/scripts/art/glasgow.mjs. Walls, roofs and towers are measured from LiDAR for Scotland Phase 5, a laser scan of 2020 and 2021. Each part is drawn with one flat slope, and its colors are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [55.8533737, -4.3082164],
+    [55.8526775, -4.3086005],
+    [55.8525562, -4.3078802],
+    [55.8532524, -4.3075041],
+    [55.8532794, -4.3076722]
+   ],
+   "top": 28.96,
+   "windows": "none",
+   "wall": "#a86a58",
+   "roofColor": "#aab0b4",
+   "roof": "slope",
+   "roofHeight": 7.8,
+   "slopeToward": 108
+  }
+ ]
+}

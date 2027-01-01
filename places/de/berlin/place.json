@@ -1,0 +1,180 @@
+{
+  "id": "de/berlin",
+  "name": "Berlin",
+  "region": null,
+  "country": "Germany",
+  "names": {
+    "zh": {
+      "name": "柏林",
+      "region": null
+    },
+    "es": {
+      "name": "Berlín",
+      "region": null
+    },
+    "fr": {
+      "name": "Berlin",
+      "region": null
+    },
+    "ja": {
+      "name": "ベルリン",
+      "region": null
+    },
+    "de": {
+      "name": "Berlin",
+      "region": null
+    },
+    "pt": {
+      "name": "Berlim",
+      "region": null
+    },
+    "it": {
+      "name": "Berlino",
+      "region": null
+    },
+    "ko": {
+      "name": "베를린",
+      "region": null
+    },
+    "hi": {
+      "name": "बर्लिन",
+      "region": null
+    },
+    "pl": {
+      "name": "Berlin",
+      "region": null
+    },
+    "ru": {
+      "name": "Берлин",
+      "region": null
+    },
+    "he": {
+      "name": "ברלין",
+      "region": null
+    },
+    "fi": {
+      "name": "Berliini",
+      "region": null
+    },
+    "ar": {
+      "name": "برلين",
+      "region": null
+    },
+    "id": {
+      "name": "Berlin",
+      "region": null
+    },
+    "tr": {
+      "name": "Berlin",
+      "region": null
+    },
+    "vi": {
+      "name": "Berlin",
+      "region": null
+    },
+    "ne": {
+      "name": "बर्लिन",
+      "region": null
+    },
+    "th": {
+      "name": "เบอร์ลิน",
+      "region": null
+    }
+  },
+  "kind": "city",
+  "center": [
+    52.514,
+    13.39
+  ],
+  "reach": 4500,
+  "population": 3769962,
+  "populationSource": "https://www.openstreetmap.org/relation/62422",
+  "qualifies": "Berlin has about 3,769,962 people.",
+  "osm": "relation/62422",
+  "wikidata": "Q64",
+  "photos": [
+    900,
+    2070,
+    4725
+  ],
+  "most": 44200,
+  "style": "berlin",
+  "maintainers": [
+    "trxphxle"
+  ],
+  "counts": {
+    "mapped": 50451,
+    "drawn": 44200,
+    "recorded": 43816,
+    "floors": 172,
+    "guessed": 212,
+    "sections": 98054,
+    "bridges": 394,
+    "trees": 110000,
+    "mappedTrees": 158145,
+    "joined": 6251,
+    "blocks": 4446
+  },
+  "relief": 18,
+  "built": "2026-12-29",
+  "added": "2026-12-29",
+  "view": {
+    "at": [
+      52.5164,
+      13.3785
+    ],
+    "facing": 78,
+    "distance": 420,
+    "rise": 0.3
+  },
+  "walk": { "at": [52.51627, 13.37712], "facing": 84, "rise": -0.1 },
+  "landmarks": [
+    {"id":"w518071791","name":"Brandenburg Gate","names":{"zh":"勃兰登堡门","es":"Puerta de Brandeburgo","fr":"Porte de Brandebourg","ja":"ブランデンブルク門","de":"Brandenburger Tor","pt":"Portão de Brandemburgo","it":"Porta di Brandeburgo","ko":"브란덴부르크 문","hi":"ब्रांडनबर्ग द्वार","pl":"Brama Brandenburska","ru":"Бранденбургские ворота","he":"שער ברנדנבור","fi":"Brandenburgin portti","ar":"بوابة براندنبورغ","id":"Gerbang Brandenburg","tr":"Brandenburg Kapısı","vi":"Cổng Brandenburg","th":"ประตูบรันเดนบูร์ก"}},
+    {"id":"r2201742","name":"Reichstag Building","names":{"zh":"德国国会大厦","es":"Edificio del Reichstag","fr":"Palais du Reichstag","ja":"国会議事堂","de":"Reichstagsgebäude","pt":"Palácio do Reichstag","it":"Palazzo del Reichstag","ko":"국회의사당","pl":"Gmach parlamentu Rzeszy w Berlinie","ru":"Рейхстаг","he":"בניין הרייכסטאג","fi":"Valtiopäivätalo","ar":"مبنى الرايخستاغ","id":"Gedung Reichstag","tr":"Reichstag","vi":"Tòa nhà Reichstag","th":"อาคารไรชส์ทาค"}},
+    {"id":"w556435241","name":"Berlin TV Tower","names":{"zh":"柏林电视塔","es":"Torre de televisión de Berlin","fr":"Fernsehturm de Berlin","ja":"ベルリンテレビ塔","de":"Berliner Fernsehturm","pt":"Berliner Fernsehturm","it":"Torre della televisione di Berlino","ko":"베를린 TV 타워","pl":"Fernsehturm w Berlinie","ru":"Берлинская телебашня","he":"מגדל הטלוויזיה של ברלין","fi":"Berliinin televisiotorni","ar":"برج برلين","id":"Fernsehturm Berlin","tr":"Berliner Fernsehturm","th":"หอกระจายภาพเบอร์ลิน"}},
+    {"id":"w15218373","name":"Kaiser Wilhelm Memorial Church","wikidata":"Q153951","names":{"zh":"威廉皇帝纪念教堂","es":"Iglesia Memorial Kaiser Wilhelm","fr":"Église du Souvenir de Berlin","ja":"カイザー・ヴィルヘルム教会","de":"Kaiser-Wilhelm-Gedächtniskirche","pt":"Kaiser Wilhelm Gedächtniskirche","it":"Kaiser-Wilhelm-Gedächtniskirche","ko":"카이저 빌헬름 기념 교회","hi":"कैसर-विल्हेम-गेडाख्टनिसकिर्खे","pl":"Kościół Pamięci","ru":"Мемориальная церковь кайзера Вильгельма","he":"כנסיית הזיכרון על שם הקייזר וילהלם","fi":"Keisari Vilhelmin muistokirkko","tr":"Kaiser-Wilhelm-Gedächtniskirche","th":"โบสถ์อนุสรณ์ไคเซอร์วิลเฮ็ล์ม"}},
+    {"id":"w288514442","name":"Oberbaum Bridge","wikidata":"Q695082","names":{"zh":"奥伯鲍姆桥","es":"Puente de Oberbaum","fr":"Oberbaumbrücke","ja":"オーバーバウム橋","de":"Oberbaumbrücke","pt":"Oberbaumbrücke","it":"Oberbaumbrücke","pl":"Oberbaumbrücke","ru":"Обербаумбрюкке","he":"גשר אוברבאום","fi":"Oberbaumbrücke","id":"Jembatan Oberbaum","tr":"Oberbaum Köprüsü","th":"สะพานโอเบอร์เบาม์"}}
+  ],
+  "private": [
+    "w186368893",
+    "w878929778"
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "license": "Datenlizenz Deutschland Zero 2.0",
+      "name": "Geoportal Berlin, terrain model DGM1 of 2025, edited by OpenCities",
+      "url": "https://gdi.berlin.de/data/dgm1/atom/",
+      "used": "Ground heights"
+    },
+    {
+      "license": "Datenlizenz Deutschland Zero 2.0",
+      "name": "Geoportal Berlin, 3D building models LoD2, edited by OpenCities",
+      "url": "https://gdi.berlin.de/data/a_lod2/atom/",
+      "used": "Heights of buildings, and the shapes of roofs, with their colors from the aerial photo"
+    },
+    {
+      "license": "Datenlizenz Deutschland Zero 2.0",
+      "name": "Geoportal Berlin, Baumbestand Berlin, edited by OpenCities",
+      "url": "https://gdi.berlin.de/services/wfs/baumbestand?request=GetCapabilities&service=WFS",
+      "used": "Positions and kinds of the city's own trees"
+    },
+    {
+      "license": "Datenlizenz Deutschland Zero 2.0",
+      "name": "Geoportal Berlin, surface model DOM1 of 2025, edited by OpenCities",
+      "url": "https://gdi.berlin.de/data/dom/atom/",
+      "used": "Heights of trees, bridges and raised railways, and corrections to the heights of buildings"
+    },
+    {
+      "license": "Datenlizenz Deutschland Zero 2.0",
+      "name": "Geoportal Berlin, true orthophotos of August 2025, edited by OpenCities",
+      "url": "https://gdi.berlin.de/services/wms/truedop_2025_sommer?request=GetCapabilities&service=WMS",
+      "used": "Aerial photos"
+    }
+  ]
+}

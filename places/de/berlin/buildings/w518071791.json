@@ -1,0 +1,13 @@
+{
+  "id": "w518071791",
+  "name": "Brandenburg Gate",
+  "by": "trxphxle",
+  "facts": {
+    "height": {
+      "value": 26,
+      "source": "https://www.visitberlin.de/de/brandenburger-tor",
+      "checked": "2026-12-28"
+    }
+  },
+  "notes": "The page gives 20.3 m for the gate and about 26 m with the horses and Victory. Berlin's laser scan of 2025 has the top of her staff at 27.2 m."
+}

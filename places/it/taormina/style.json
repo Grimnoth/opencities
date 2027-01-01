@@ -1,0 +1,13 @@
+{
+  "about": "Cream, ocher and faded rose plaster with pale limestone, under sandy clay tiles, on green slopes of olive, cypress and dry grass above a gray-gold shore.",
+  "walls": ["#e6d6b6", "#e0c698", "#ecdfc6", "#dfb99a", "#d9a98c", "#d8ccb8", "#e9d2a8"],
+  "roofs": ["#c2b7a4", "#ada498", "#cec5b5"],
+  "ground": "#b0a68c",
+  "road": "#676563",
+  "green": "#66783f",
+  "tiles": ["#bd9470", "#ae8160", "#c6a581", "#a27557"],
+  "wild": "#75804a",
+  "rock": "#b9ac92",
+  "clear": 30000,
+  "glass": 0.15
+}

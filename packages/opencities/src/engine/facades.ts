@@ -3,8 +3,8 @@ import { FACADE, type Look } from "./shaders.ts";
 
 /** Turns a flat list of half meters into points in meters. */
 export const pairs = (flat: number[]) => {
-  const out: THREE.Vector2[] = [];
-  for (let i = 0; i < flat.length; i += 2) out.push(new THREE.Vector2(flat[i] / 2, flat[i + 1] / 2));
+  const out = new Array<THREE.Vector2>(Math.ceil(flat.length / 2));
+  for (let i = 0; i < flat.length; i += 2) out[i / 2] = new THREE.Vector2(flat[i] / 2, flat[i + 1] / 2);
   return out;
 };
 

@@ -1,0 +1,60 @@
+{
+ "id": "w23918435",
+ "name": "Castillo del Morro quarters",
+ "by": "tbrecheisen",
+ "shapeSources": [
+  "https://commons.wikimedia.org/wiki/File:Lighthouse_(3213164926).jpg",
+  "https://www.openstreetmap.org/way/23918435"
+ ],
+ "notes": "Outline from OpenStreetMap. The map says 25 m, but the photo shows two floors above the castle's lower wall, level with the high wall behind. The height here follows the photo.",
+ "sections": [
+  {
+   "outline": [
+    [
+     23.1507868,
+     -82.3566906
+    ],
+    [
+     23.1504175,
+     -82.3564874
+    ],
+    [
+     23.1502288,
+     -82.3568909
+    ],
+    [
+     23.1503408,
+     -82.3569534
+    ],
+    [
+     23.1502721,
+     -82.3571009
+    ],
+    [
+     23.1504076,
+     -82.3571752
+    ],
+    [
+     23.1504446,
+     -82.3570951
+    ],
+    [
+     23.1504961,
+     -82.3571234
+    ],
+    [
+     23.1505259,
+     -82.3570589
+    ],
+    [
+     23.1505972,
+     -82.357098
+    ]
+   ],
+   "top": 14.4,
+   "wall": "#d3b77f",
+   "roofColor": "#a99c84",
+   "windows": "separate"
+  }
+ ]
+}

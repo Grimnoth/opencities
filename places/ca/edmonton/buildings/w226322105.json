@@ -1,0 +1,136 @@
+{
+ "id": "w226322105",
+ "name": "Enbridge Tower",
+ "by": "gdilla",
+ "facts": {
+  "height": {
+   "value": 96,
+   "source": "https://data.edmonton.ca/d/sz3i-y5ze",
+   "checked": "2026-12-28"
+  }
+ },
+ "shapeSources": [
+  "https://data.edmonton.ca/d/sz3i-y5ze",
+  "https://www.openstreetmap.org/way/226322105"
+ ],
+ "notes": "The tower and the parts on its roof are read from the City of Edmonton's laser scan of June 2025. Thin masts are left out. Colors and windows are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     53.540786,
+     -113.495909
+    ],
+    [
+     53.540786,
+     -113.496256
+    ],
+    [
+     53.540499,
+     -113.496256
+    ],
+    [
+     53.540499,
+     -113.495773
+    ],
+    [
+     53.540786,
+     -113.495773
+    ]
+   ],
+   "top": 83,
+   "windows": "auto"
+  },
+  {
+   "outline": [
+    [
+     53.540768,
+     -113.496075
+    ],
+    [
+     53.540589,
+     -113.496075
+    ],
+    [
+     53.540589,
+     -113.495773
+    ],
+    [
+     53.540768,
+     -113.495773
+    ]
+   ],
+   "top": 87.5,
+   "windows": "auto"
+  },
+  {
+   "outline": [
+    [
+     53.540773,
+     -113.495962
+    ],
+    [
+     53.540665,
+     -113.495962
+    ],
+    [
+     53.540665,
+     -113.49578
+    ],
+    [
+     53.540773,
+     -113.49578
+    ]
+   ],
+   "base": 87.5,
+   "top": 91,
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     53.540773,
+     -113.495901
+    ],
+    [
+     53.540701,
+     -113.495901
+    ],
+    [
+     53.540701,
+     -113.49578
+    ],
+    [
+     53.540773,
+     -113.49578
+    ]
+   ],
+   "base": 90.9,
+   "top": 93.5,
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     53.540773,
+     -113.495841
+    ],
+    [
+     53.540737,
+     -113.495841
+    ],
+    [
+     53.540737,
+     -113.49578
+    ],
+    [
+     53.540773,
+     -113.49578
+    ]
+   ],
+   "base": 93.7,
+   "top": 96,
+   "windows": "none"
+  }
+ ]
+}

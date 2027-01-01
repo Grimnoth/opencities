@@ -1,0 +1,63 @@
+{
+  "id": "w25416067",
+  "name": "Queen's Pyramid, G III-B",
+  "by": "armandParser",
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/25416067",
+    "https://commons.wikimedia.org/wiki/Category:Pyramid_of_Menkaure"
+  ],
+  "notes": "The map's height of 21.2 m. The four great steps of its core and the colors are estimated.",
+  "sections": [
+    {
+      "outline": [
+        [29.971492, 31.1276453],
+        [29.9717709, 31.1276474],
+        [29.9717691, 31.1279731],
+        [29.9714902, 31.1279711]
+      ],
+      "top": 5.6,
+      "windows": "none",
+      "wall": "#bfa27a",
+      "roofColor": "#bfa27a"
+    },
+    {
+      "outline": [
+        [29.9715225, 31.1276814],
+        [29.97174, 31.127683],
+        [29.9717386, 31.127937],
+        [29.9715211, 31.1279355]
+      ],
+      "base": 5.6,
+      "top": 11,
+      "windows": "none",
+      "wall": "#bfa27a",
+      "roofColor": "#bfa27a"
+    },
+    {
+      "outline": [
+        [29.9715516, 31.1277158],
+        [29.9717105, 31.127717],
+        [29.9717095, 31.1279026],
+        [29.9715506, 31.1279015]
+      ],
+      "base": 11,
+      "top": 16.2,
+      "windows": "none",
+      "wall": "#bfa27a",
+      "roofColor": "#bfa27a"
+    },
+    {
+      "outline": [
+        [29.9715807, 31.1277502],
+        [29.9716811, 31.127751],
+        [29.9716804, 31.1278682],
+        [29.97158, 31.1278675]
+      ],
+      "base": 16.2,
+      "top": 21.2,
+      "windows": "none",
+      "wall": "#bfa27a",
+      "roofColor": "#bfa27a"
+    }
+  ]
+}

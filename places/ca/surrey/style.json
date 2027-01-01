@@ -1,0 +1,32 @@
+{
+  "about": "Glass towers with white and gray concrete around City Centre, over long streets of houses in sand, gray, blue and brown siding with charcoal and brown roofs, between dark cedars and firs and the broad Fraser River.",
+  "walls": [
+    "#c6c4bc",
+    "#a9b1b3",
+    "#d9d3c6",
+    "#8f9aa3",
+    "#b8a78f",
+    "#8b7a69",
+    "#97a093"
+  ],
+  "roofs": [
+    "#7b7d7f",
+    "#918f8a",
+    "#626569"
+  ],
+  "ground": "#97998f",
+  "green": "#5f7f49",
+  "tiles": [
+    "#53565a",
+    "#5e5650",
+    "#6a5b50",
+    "#5a6060"
+  ],
+  "wild": "#4d6841",
+  "rock": "#9d9a94",
+  "glass": 0.45,
+  "road": "#646568",
+  "conifers": true,
+  "clear": 40000,
+  "photo": 0.5
+}

@@ -1,0 +1,22 @@
+{
+  "id": "w126939988",
+  "name": "Amphithéâtre Averroes",
+  "by": "Alexandrevbr",
+  "facts": {
+    "height": {
+      "value": 7.1,
+      "source": "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+      "checked": "2026-12-28"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/126939988",
+    "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+    "https://www.data.gouv.fr/datasets/mnt-lidar-hd"
+  ],
+  "notes": "IGN LiDAR HD, 0.5 m grid. Median terrain 32.5 m NGF. Roof levels at 6.0, 7.1 m above this datum follow continuous surface returns within the mapped plan. Isolated points are omitted. Terrace edges, shallow pitches and rooftop equipment are simplified. Colours and windows are estimated.",
+  "sections": [
+    {"outline":[[47.4876989,-0.5512277],[47.4873864,-0.5509149],[47.4875317,-0.5505967],[47.4878443,-0.5509096]],"top":6.0,"wall":"#cbbda4","windows":"bands","roofColor":"#969fa2"},
+    {"outline":[[47.487794,-0.5508901],[47.4875442,-0.5506408],[47.4874181,-0.5509157],[47.4876678,-0.5511651]],"top":7.1,"base":6.0,"wall":"#adb2b0","windows":"none","roofColor":"#969fa2"}
+  ]
+}

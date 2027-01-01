@@ -1,0 +1,172 @@
+{
+  "id": "nl/haarlem",
+  "name": "Haarlem",
+  "region": "North Holland",
+  "country": "Netherlands",
+  "names": {
+    "zh": {
+      "name": "哈勒姆",
+      "region": "北荷兰"
+    },
+    "es": {
+      "name": "Haarlem",
+      "region": "Holanda Septentrional"
+    },
+    "fr": {
+      "name": "Haarlem",
+      "region": "Hollande-Septentrionale"
+    },
+    "ja": {
+      "name": "ハールレム",
+      "region": "北ホラント州"
+    },
+    "de": {
+      "name": "Haarlem",
+      "region": "Nordholland"
+    },
+    "pt": {
+      "name": "Haarlem",
+      "region": "Noord-Holland"
+    },
+    "it": {
+      "name": "Haarlem",
+      "region": "Olanda Settentrionale"
+    },
+    "ko": {
+      "name": "하를럼",
+      "region": "노르트홀란트"
+    },
+    "hi": {
+      "name": "Haarlem",
+      "region": "Noord-Holland"
+    },
+    "pl": {
+      "name": "Haarlem",
+      "region": "Holandia Północna"
+    },
+    "ru": {
+      "name": "Харлем",
+      "region": "Северная Голландия"
+    },
+    "he": {
+      "name": "הארלם",
+      "region": "Noord-Holland"
+    },
+    "fi": {
+      "name": "Haarlem",
+      "region": "Pohjois-Holland"
+    },
+    "ar": {
+      "name": "هارلم",
+      "region": "شمال هولندا"
+    },
+    "id": {
+      "name": "Haarlem",
+      "region": "Noord-Holland"
+    },
+    "tr": {
+      "name": "Haarlem",
+      "region": "Noord-Holland"
+    },
+    "vi": {
+      "name": "Haarlem",
+      "region": "Noord-Holland"
+    },
+    "ne": {
+      "name": "Haarlem",
+      "region": "Noord-Holland"
+    },
+    "th": {
+      "name": "Haarlem",
+      "region": "Noord-Holland"
+    }
+  },
+  "kind": "city",
+  "center": [
+    52.3812,
+    4.6364
+  ],
+  "reach": 4000,
+  "population": 162543,
+  "populationSource": "https://www.openstreetmap.org/relation/2712154",
+  "qualifies": "Haarlem has about 162,543 people.",
+  "osm": "relation/2712154",
+  "wikidata": "Q9920",
+  "style": "haarlem",
+  "maintainers": [
+    "trxphxle"
+  ],
+  "photos": [
+    800,
+    1840,
+    4200
+  ],
+  "most": 44200,
+  "counts": {
+    "mapped": 81038,
+    "drawn": 44200,
+    "recorded": 43764,
+    "floors": 7,
+    "guessed": 429,
+    "sections": 33747,
+    "bridges": 143,
+    "trees": 89030,
+    "mappedTrees": 89030,
+    "joined": 36838,
+    "blocks": 16311
+  },
+  "relief": 21,
+  "built": "2026-12-28",
+  "added": "2026-12-27",
+  "view": {
+    "at": [
+      52.3811,
+      4.637
+    ],
+    "facing": 75,
+    "distance": 300,
+    "rise": 0.24
+  },
+  "walk": {
+    "at": [
+      52.38152,
+      4.63622
+    ],
+    "facing": 125,
+    "rise": -0.1
+  },
+  "landmarks": [
+    {"id":"w52908260","name":"Grote Kerk","names":{"zh":"圣巴弗教堂","es":"Iglesia de San Bavón","fr":"Église Saint-Bavon de Haarlem","ja":"聖バフォ教会","de":"St.-Bavo-Kirche","pt":"Sint-Bavokerk","it":"Chiesa Grande","hi":"ग्रोते केर्क","ru":"Церковь Святого Бавона","he":"כנסיית באוו הקדוש בהארלם","ar":"خروته كرك، هارلم"}},
+    {"id":"w52908761","name":"De Adriaan","names":{"zh":"阿德里安風車","de":"De Adriaan"}},
+    {"id":"w52913990","name":"Amsterdamse Poort","names":{"es":"Amsterdamse Poort","fr":"Amsterdamse Poort","de":"Amsterdamse Poort","it":"Porta di Amsterdam"}},
+    {"id":"w52911944","name":"Cathedral of Saint Bavo","names":{"zh":"聖巴夫主教座堂","es":"Catedral de San Bavón","fr":"Cathédrale Saint-Bavon de Haarlem","ja":"聖バーフ大聖堂","de":"St.-Bavo-Kathedrale","it":"Cattedrale di San Bavone","pl":"Bazylika św. Bawona w Haarlemie","ru":"Католический собор Святого Бавона","id":"Katedral Santo Bavo, Haarlem"}},
+    {"id":"w504617159","name":"Haarlem station","wikidata":"Q800863","names":{"zh":"哈勒姆車站","fr":"Haarlem","ja":"ハーレム鉄道駅","de":"Bahnhof Haarlem","it":"Stazione di Haarlem","pl":"Haarlem","id":"Stasiun Haarlem"}}
+  ],
+  "private": ["w52910736"],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Actueel Hoogtebestand Nederland (AHN4), Rijkswaterstaat, edited by OpenCities",
+      "license": "CC0 1.0",
+      "url": "https://www.ahn.nl/",
+      "used": "Bare ground, positions and heights of trees, and the plans and heights of the landmark models"
+    },
+    {
+      "name": "3DBAG by tudelft3d and 3DGI, edited by OpenCities",
+      "license": "CC BY 4.0",
+      "url": "https://docs.3dbag.nl/en/copyright/",
+      "used": "Heights, levels and shapes of roofs"
+    },
+    {
+      "name": "Beeldmateriaal Nederland, Luchtfoto 2025, 25 cm, through PDOK",
+      "license": "CC BY 4.0",
+      "url": "https://data.overheid.nl/dataset/80585-luchtfoto-beeldmateriaal-2025-25cm-rgb-open-data",
+      "used": "Aerial photos, and where trees stand in parks"
+    }
+  ]
+}

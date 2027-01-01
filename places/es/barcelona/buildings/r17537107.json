@@ -1,0 +1,14 @@
+{
+  "id": "r17537107",
+  "name": "Carrer de Salvà, 16",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/enmarc4/opencities/blob/af4677ec76df968851f5f062d49ecba8b753406c/places/es/barcelona/SOURCES.md#carrer-de-salv%C3%A0-entrance-positions"
+  ],
+  "notes": "Mapped outline and entrance. Estimated plaster and terrace colors, plain openings and ordinary windows. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3742934,2.1661488],[41.3743114,2.1661608],[41.3743203,2.1661308],[41.3742485,2.166083],[41.3742305,2.1661428],[41.3741631,2.1663104],[41.3741497,2.1663583],[41.374217,2.1664002],[41.3742844,2.1662266],[41.3742889,2.1662326],[41.3743024,2.1661907],[41.3742889,2.1661787],[41.3742934,2.1661548],[41.3742889,2.1661548]],"top":31,"wall":"#b58a6a","windows":"separate","roofColor":"#b9a592"},
+    {"outline":[[41.3741685,2.1663719],[41.37418,2.166379],[41.3741807,2.1663769],[41.3741693,2.1663698]],"top":3.16,"wall":"#45574d","windows":"none","roofColor":"#45574d"}
+  ]
+}

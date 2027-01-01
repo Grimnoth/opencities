@@ -1,0 +1,110 @@
+{
+ "id": "w110364019",
+ "name": "City Place II",
+ "by": "gdilla",
+ "facts": {
+  "height": {
+   "value": 77.5,
+   "source": "https://open.canada.ca/data/en/dataset/0fe65119-e96e-4a57-8bfe-9d9245fba06b",
+   "checked": "2026-12-28"
+  }
+ },
+ "shapeSources": [
+  "https://open.canada.ca/data/en/dataset/0fe65119-e96e-4a57-8bfe-9d9245fba06b",
+  "https://www.openstreetmap.org/way/110364019"
+ ],
+ "notes": "The tower, its lower parts and the rooms on its roof are read from Canada's laser scan of May 2017. Thin masts are left out. Colors and windows are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     42.985695,
+     -81.24325
+    ],
+    [
+     42.985776,
+     -81.242962
+    ],
+    [
+     42.986167,
+     -81.243164
+    ],
+    [
+     42.986091,
+     -81.243453
+    ]
+   ],
+   "top": 72,
+   "windows": "auto"
+  },
+  {
+   "outline": [
+    [
+     42.985854,
+     -81.243246
+    ],
+    [
+     42.985811,
+     -81.243224
+    ],
+    [
+     42.985836,
+     -81.243133
+    ],
+    [
+     42.985879,
+     -81.243155
+    ]
+   ],
+   "base": 72,
+   "top": 74.5,
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     42.986055,
+     -81.243339
+    ],
+    [
+     42.985858,
+     -81.243237
+    ],
+    [
+     42.985905,
+     -81.243063
+    ],
+    [
+     42.986103,
+     -81.243164
+    ]
+   ],
+   "base": 72,
+   "top": 75,
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     42.985954,
+     -81.243253
+    ],
+    [
+     42.985874,
+     -81.243212
+    ],
+    [
+     42.985896,
+     -81.24313
+    ],
+    [
+     42.985976,
+     -81.243171
+    ]
+   ],
+   "base": 75,
+   "top": 77.5,
+   "windows": "none"
+  }
+ ]
+}

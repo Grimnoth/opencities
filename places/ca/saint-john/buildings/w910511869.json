@@ -1,0 +1,13 @@
+{
+ "id": "w910511869",
+ "name": "Reversing Falls Bridge",
+ "by": "gdilla",
+ "facts": {
+  "height": {
+   "value": 34,
+   "source": "https://datacube.services.geo.ca/stac/api/collections/hrdem-lidar/items/NB-Saint_John_2025-1m",
+   "checked": "2026-12-28"
+  }
+ },
+ "notes": "The road at the middle of the bridge, over the water on the day of the scan. The tide moves the water by several meters."
+}

@@ -1,0 +1,16 @@
+{
+  "id": "w1298594467",
+  "name": "4 Carrer de Ricart",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/about.json"
+  ],
+  "notes": "Mapped outline and overall height. Open floor data show a change from one level to 4 levels. Lower roof heights and plaster colors are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3745449,2.1579351],[41.3743922,2.1578393],[41.3743922,2.1582584],[41.3745494,2.1583302],[41.3745494,2.1580608]],"top":4,"wall":"#d5cfc2","windows":"separate","roofColor":"#a9a59c"},
+    {"outline":[[41.3744226,2.1581503],[41.3744226,2.158155],[41.3743922,2.1581571],[41.3743922,2.1582584],[41.374548,2.1583296],[41.3745494,2.1582909],[41.3745494,2.1582041],[41.3745151,2.1582062],[41.3745152,2.1581967],[41.3744592,2.1582003],[41.3744595,2.1581479]],"base":4,"top":14,"wall":"#d5cfc2","windows":"separate","roofColor":"#a9a59c"},
+    {"outline":[[41.3743922,2.1581114],[41.3744245,2.1581093],[41.3744244,2.1581189],[41.3744811,2.1581153],[41.374481,2.1581572],[41.3745494,2.158153],[41.3745493,2.1580586],[41.3743922,2.1579897]],"base":4,"top":14,"wall":"#d5cfc2","windows":"separate","roofColor":"#a9a59c"}
+  ]
+}

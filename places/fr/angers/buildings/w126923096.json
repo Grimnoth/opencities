@@ -1,0 +1,25 @@
+{
+  "id": "w126923096",
+  "name": "Pôle de consultations Tassigny",
+  "by": "Alexandrevbr",
+  "facts": {
+    "height": {
+      "value": 15.3,
+      "source": "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+      "checked": "2026-12-28"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/126923096",
+    "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+    "https://www.data.gouv.fr/datasets/mnt-lidar-hd"
+  ],
+  "notes": "IGN LiDAR HD, 50 cm grid. Highest filtered roof 51.511 m NGF, median ground 36.164 m. Three blocks flank a short central link. Small roof fixtures are grouped together. Roof edges, window pattern and colours are estimates. See SOURCES.md.",
+  "sections": [
+    {"outline":[[47.447183,-0.538197],[47.447168,-0.538319],[47.447147,-0.538463],[47.446966,-0.538406],[47.446954,-0.538492],[47.446999,-0.538506],[47.44696,-0.538776],[47.446778,-0.53872],[47.446823,-0.53841],[47.446882,-0.538428],[47.446895,-0.53834],[47.446688,-0.538276],[47.446726,-0.538009],[47.446932,-0.538073],[47.446914,-0.538197],[47.447017,-0.538229],[47.447028,-0.538149]],"top":13.2,"wall":"#cecac0","windows":"bands","roof":"flat","roofColor":"#a49f97"},
+    {"outline":[[47.4467724,-0.5381352],[47.4467625,-0.5381728],[47.4467747,-0.5381834],[47.4468012,-0.5381916],[47.4468209,-0.5381502]],"base":13.2,"top":15.3,"wall":"#b4b6b2","windows":"none","roof":"flat","roofColor":"#737e87"},
+    {"outline":[[47.4468323,-0.5384249],[47.4468277,-0.5384574],[47.4468761,-0.5384724],[47.4468808,-0.5384399]],"base":13.2,"top":15.3,"wall":"#b4b6b2","windows":"none","roof":"flat","roofColor":"#737e87"},
+    {"outline":[[47.4468897,-0.53828],[47.4468851,-0.5383125],[47.4468983,-0.5383166],[47.446903,-0.5382841]],"base":13.2,"top":15.3,"wall":"#b4b6b2","windows":"none","roof":"flat","roofColor":"#737e87"},
+    {"outline":[[47.4469843,-0.5382618],[47.4469711,-0.5382577],[47.4469693,-0.5382707],[47.4469771,-0.53828]],"base":13.2,"top":15.3,"wall":"#b4b6b2","windows":"none","roof":"flat","roofColor":"#737e87"}
+  ]
+}

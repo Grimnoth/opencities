@@ -1,0 +1,22 @@
+{
+  "id": "w983897631",
+  "name": "The Mercian",
+  "by": "jasoncartwright",
+  "facts": {
+    "height": {
+      "value": 132,
+      "source": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_and_structures_in_the_Birmingham_metropolitan_area",
+      "checked": "2026-12-27"
+    }
+  },
+  "shapeSources": [
+    "https://environment.data.gov.uk/survey",
+    "https://www.openstreetmap.org/way/983897631"
+  ],
+  "notes": "Heights are from the Environment Agency's 1 m laser scan of 2022, which shows the tower beside its outline on the map. Colors are estimated.",
+  "sections": [
+    {"outline":[[52.4756391,-1.9135185],[52.4753471,-1.9129212],[52.4754774,-1.9127442],[52.4757693,-1.9133415]],"top":12,"wall":"#6f6a64","windows":"glass"},
+    {"outline":[[52.4756723,-1.9133902],[52.4754028,-1.9128298],[52.4755241,-1.9126749],[52.4758169,-1.9132398]],"base":12,"top":127,"wall":"#9a8d7e","windows":"separate","roofColor":"#8c8f92"},
+    {"outline":[[52.4756858,-1.9133312],[52.4754522,-1.9128445],[52.4755196,-1.912756],[52.4757576,-1.9132427]],"base":127,"top":132,"wall":"#7d746a","windows":"none"}
+  ]
+}

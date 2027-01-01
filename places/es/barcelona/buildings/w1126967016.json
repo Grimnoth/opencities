@@ -1,0 +1,19 @@
+{
+  "id": "w1126967016",
+  "name": "Edifici a prop del carrer de Tamarit",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/street.json"
+  ],
+  "notes": "Mapped outline and overall height. Open floor data show a change from one level to 6 levels. Lower roof heights and plaster colors are estimates. The street indicates the vicinity only. Ground-floor glazing near n8880631417. The map locates the premises. Door position, width and finish are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.376072,2.1570611],[41.376117,2.1570012],[41.3760765,2.1569533],[41.3759283,2.1571449],[41.3759148,2.1571688],[41.3759508,2.1572167],[41.3760586,2.157079],[41.3760586,2.157073]],"top":4,"wall":"#e2d6bf","windows":"separate","roofColor":"#b9a592"},
+    {"outline":[[41.3760227,2.1570229],[41.3759808,2.1570771],[41.3759946,2.1570949],[41.375972,2.1571251],[41.3759579,2.1571067],[41.3759279,2.1571456],[41.3759149,2.1571686],[41.3759499,2.1572155],[41.3760149,2.1571348],[41.3760596,2.1570722]],"base":4,"top":21,"wall":"#e2d6bf","windows":"separate","roofColor":"#b9a592"},
+    {"outline":[[41.3759171,2.1571738],[41.3759446,2.1572104],[41.3759458,2.1572088],[41.3759183,2.1571721]],"top":3.64,"wall":"#a99177","windows":"none","roofColor":"#a99177"},
+    {"outline":[[41.3759176,2.157176],[41.3759244,2.1571852],[41.3759253,2.1571841],[41.3759184,2.1571749]],"top":3.26,"wall":"#5f5651","windows":"none","roofColor":"#5f5651"},
+    {"outline":[[41.3759257,2.1571864],[41.3759431,2.1572096],[41.3759438,2.1572087],[41.3759264,2.1571855]],"base":0.31,"top":3.26,"wall":"#526260","windows":"none","roofColor":"#526260"}
+  ]
+}

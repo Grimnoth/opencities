@@ -1,0 +1,18 @@
+{
+  "id": "w249408649",
+  "name": "90 Carrer de Viladomat",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/street.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/about.json"
+  ],
+  "notes": "Mapped outline and overall height. Estimated plaster and roof colors. Ground-floor glazing near n7340456311. The map locates the premises. Door position, width and finish are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3791937,2.1583123],[41.3794452,2.1586535],[41.3794811,2.1586056],[41.3791577,2.1581746],[41.3791263,2.1582165]],"top":27,"wall":"#d5cfc2","windows":"separate","roofColor":"#b08a74"},
+    {"outline":[[41.3791548,2.1581766],[41.3791278,2.1582126],[41.379129,2.1582142],[41.379156,2.1581782]],"top":3.56,"wall":"#bd9e82","windows":"none","roofColor":"#bd9e82"},
+    {"outline":[[41.3791531,2.1581772],[41.3791463,2.1581862],[41.3791472,2.1581873],[41.3791539,2.1581783]],"top":3.25,"wall":"#575251","windows":"none","roofColor":"#575251"},
+    {"outline":[[41.3791454,2.1581878],[41.3791284,2.1582105],[41.3791291,2.1582114],[41.3791461,2.1581888]],"base":0.46,"top":3.25,"wall":"#575251","windows":"none","roofColor":"#575251"}
+  ]
+}

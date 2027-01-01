@@ -1,0 +1,109 @@
+{
+  "id": "np/kusma",
+  "name": "Kusma",
+  "region": "Gandaki Province",
+  "country": "Nepal",
+  "names": {
+    "ne": {
+      "name": "कुश्मा",
+      "region": "गण्डकी प्रदेश"
+    }
+  },
+  "kind": "city",
+  "center": [
+    28.21929,
+    83.67681
+  ],
+  "reach": 6000,
+  "population": 38101,
+  "populationSource": "https://www.citypopulation.de/en/nepal/mun/admin/parbat/4403__kushma/",
+  "qualifies": "Kushma Municipality has about 38,101 people.",
+  "osm": "relation/10515184",
+  "wikidata": "Q3429735",
+  "style": "city",
+  "maintainers": [
+    "meravi"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 24530,
+    "drawn": 24530,
+    "recorded": 12,
+    "floors": 4,
+    "guessed": 24514,
+    "sections": 16,
+    "bridges": 3,
+    "trees": 44182,
+    "mappedTrees": 95
+  },
+  "relief": 1163,
+  "built": "2026-12-31",
+  "added": "2026-12-31",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "private": [
+    "w348331443",
+    "w348331445",
+    "w348331446",
+    "w348331447",
+    "w348331448",
+    "w348331767",
+    "w380685016",
+    "w453245702",
+    "w944731329",
+    "w1218659682",
+    "w1342061941",
+    "w345011503",
+    "w345011682",
+    "w854849900",
+    "w866326720",
+    "w866326721",
+    "w866326722",
+    "w939126624",
+    "w952309712",
+    "w1086881160"
+  ],
+  "view": {
+    "at": [
+      28.21929,
+      83.67681
+    ],
+    "facing": 35,
+    "distance": 600,
+    "rise": 0.35
+  },
+  "landmarks": [
+    {
+      "id": "w927817634",
+      "name": "Kushma Municipality Office"
+    },
+    {
+      "id": "w927814069",
+      "name": "District Administration Office"
+    },
+    {
+      "id": "w927815084",
+      "name": "Hotel Mountain View Parbat Inn"
+    },
+    {
+      "id": "w362976429",
+      "name": "Kushma Healthpost"
+    },
+    {
+      "id": "w643611751",
+      "name": "Patichaur No Light Office"
+    }
+  ]
+}

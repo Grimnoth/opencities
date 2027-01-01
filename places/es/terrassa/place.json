@@ -1,0 +1,454 @@
+{
+  "id": "es/terrassa",
+  "name": "Terrassa",
+  "region": "Catalonia",
+  "country": "Spain",
+  "names": {
+    "zh": {
+      "name": "Terrassa",
+      "region": "加泰罗尼亚"
+    },
+    "es": {
+      "name": "Terrassa",
+      "region": "Cataluña"
+    },
+    "fr": {
+      "name": "Terrassa",
+      "region": "Catalogne"
+    },
+    "ja": {
+      "name": "Terrassa",
+      "region": "カタルーニャ州"
+    },
+    "de": {
+      "name": "Terrassa",
+      "region": "Katalonien"
+    },
+    "pt": {
+      "name": "Terrassa",
+      "region": "Catalunha"
+    },
+    "it": {
+      "name": "Terrassa",
+      "region": "Catalogna"
+    },
+    "ko": {
+      "name": "Terrassa",
+      "region": "카탈루냐"
+    },
+    "hi": {
+      "name": "Terrassa",
+      "region": "कैटलोनिया"
+    },
+    "pl": {
+      "name": "Terrassa",
+      "region": "Katalonia"
+    },
+    "ru": {
+      "name": "Террасса",
+      "region": "Каталония"
+    },
+    "he": {
+      "name": "Terrassa",
+      "region": "קטלוניה"
+    },
+    "fi": {
+      "name": "Terrassa",
+      "region": "Katalonia"
+    },
+    "ar": {
+      "name": "تاراسا",
+      "region": "كتالونيا"
+    },
+    "id": {
+      "name": "Terrassa",
+      "region": "Katalonia"
+    },
+    "tr": {
+      "name": "Terrassa",
+      "region": "Katalonya"
+    },
+    "vi": {
+      "name": "Terrassa",
+      "region": "Catalunya"
+    },
+    "ne": {
+      "name": "Terrassa",
+      "region": "Catalunya"
+    },
+    "th": {
+      "name": "Terrassa",
+      "region": "แคว้นกาตาลุญญา"
+    }
+  },
+  "kind": "city",
+  "center": [
+    41.5635,
+    2.012
+  ],
+  "reach": 4000,
+  "population": 232676,
+  "populationSource": "https://www.openstreetmap.org/relation/342210",
+  "qualifies": "Terrassa has about 232,676 people.",
+  "osm": "relation/342210",
+  "wikidata": "Q13939",
+  "style": "terrassa",
+  "maintainers": [
+    "cmos486"
+  ],
+  "photos": [
+    800,
+    1840,
+    4200
+  ],
+  "most": 44200,
+  "counts": {
+    "mapped": 14234,
+    "drawn": 31378,
+    "recorded": 30933,
+    "floors": 27,
+    "guessed": 418,
+    "sections": 10514,
+    "bridges": 439,
+    "trees": 57702,
+    "mappedTrees": 57702
+  },
+  "relief": 303,
+  "built": "2026-12-31",
+  "added": "2026-12-29",
+  "view": {
+    "at": [
+      41.56684,
+      2.01855
+    ],
+    "facing": 75,
+    "distance": 300,
+    "rise": 0.55
+  },
+  "landmarks": [
+    {"id":"w143246097","name":"Seu d'Ègara","wikidata":"Q3054904","also":["w143245455","w143245871"],"names":{"es":"Conjunto monumental de las iglesias de San Pedro de Tarrasa","fr":"Ensemble monumental des églises de Sant Pere de Terrassa","de":"Kirchenfamilie von Terrassa","hi":"सांत पेरे दे तेरासा का स्मारकीय चर्च परिसर","tr":"Terrassa anıtsal kilise kompleksi"}},
+    {"id":"w168743667","name":"Masia Freixa","names":{"es":"Masía Freixa","fr":"Masia Freixa","de":"Masia Freixa","pt":"Masia Freixa","it":"Masia Freixa","tr":"Masia Freixa"}},
+    {"id":"w143358490","name":"Vapor Aymerich, Amat i Jover","names":{"es":"Vapor Aymerich, Amat y Jover"}},
+    {"id":"w100770949","name":"Castell Cartoixa de Vallparadís","names":{"es":"Castillo cartuja de Vallparadís","fr":"Château-chartreuse de Vallparadís","de":"Castell cartoixa de Vallparadís","tr":"Cartuja de Vallparadís Kalesi"}},
+    {"id":"w143361299","name":"Catedral del Sant Esperit","names":{"zh":"塔拉薩主教座堂","es":"Catedral del Espíritu Santo de Terrassa","fr":"Cathédrale du Saint-Esprit de Terrassa","de":"Kathedrale von Terrassa","pt":"Catedral do Espírito Santo de Terrassa","it":"Cattedrale dello Spirito Santo","hi":"त्रासा गिरजाघर","id":"Katedral Terrassa","vi":"Nhà thờ chính tòa Terrassa"}}
+  ],
+  "unfinished": [
+    {
+      "id": "w1254331690",
+      "why": "A traffic circle that the map calls a building. No building stands here in the laser scan of 2021 to 2023 or in the aerial photo of 2025.",
+      "source": "https://www.icgc.cat/en/Geoinformation-and-Maps/Online-services-Geoservices/WMS-Orthoimages/WMS-Territorial-Orthophoto",
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "w123379226",
+      "why": "No building stands here in the laser scan of 2021 to 2023 or in the aerial photo of 2025.",
+      "source": "https://www.icgc.cat/en/Geoinformation-and-Maps/Online-services-Geoservices/WMS-Orthoimages/WMS-Territorial-Orthophoto",
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "w1106754174",
+      "why": "No building stands here in the laser scan of 2021 to 2023 or in the aerial photo of 2025.",
+      "source": "https://www.icgc.cat/en/Geoinformation-and-Maps/Online-services-Geoservices/WMS-Orthoimages/WMS-Territorial-Orthophoto",
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "w172402708",
+      "why": "No building stands here in the laser scan of 2021 to 2023 or in the aerial photo of 2025.",
+      "source": "https://www.icgc.cat/en/Geoinformation-and-Maps/Online-services-Geoservices/WMS-Orthoimages/WMS-Territorial-Orthophoto",
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "w96354402",
+      "why": "No building stands here in the laser scan of 2021 to 2023 or in the aerial photo of 2025.",
+      "source": "https://www.icgc.cat/en/Geoinformation-and-Maps/Online-services-Geoservices/WMS-Orthoimages/WMS-Territorial-Orthophoto",
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "w1229557580",
+      "why": "No building stands here in the laser scan of 2021 to 2023 or in the aerial photo of 2025.",
+      "source": "https://www.icgc.cat/en/Geoinformation-and-Maps/Online-services-Geoservices/WMS-Orthoimages/WMS-Territorial-Orthophoto",
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "w504954048",
+      "why": "No building stands here in the laser scan of 2021 to 2023 or in the aerial photo of 2025.",
+      "source": "https://www.icgc.cat/en/Geoinformation-and-Maps/Online-services-Geoservices/WMS-Orthoimages/WMS-Territorial-Orthophoto",
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "w143849857",
+      "why": "No building stands here in the laser scan of 2021 to 2023 or in the aerial photo of 2025.",
+      "source": "https://www.icgc.cat/en/Geoinformation-and-Maps/Online-services-Geoservices/WMS-Orthoimages/WMS-Territorial-Orthophoto",
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "w673629709",
+      "why": "No building stands here in the laser scan of 2021 to 2023 or in the aerial photo of 2025.",
+      "source": "https://www.icgc.cat/en/Geoinformation-and-Maps/Online-services-Geoservices/WMS-Orthoimages/WMS-Territorial-Orthophoto",
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "r1388817",
+      "why": "No building stands here in the laser scan of 2021 to 2023 or in the aerial photo of 2025.",
+      "source": "https://www.icgc.cat/en/Geoinformation-and-Maps/Online-services-Geoservices/WMS-Orthoimages/WMS-Territorial-Orthophoto",
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "w96354372",
+      "why": "No building stands here in the laser scan of 2021 to 2023 or in the aerial photo of 2025.",
+      "source": "https://www.icgc.cat/en/Geoinformation-and-Maps/Online-services-Geoservices/WMS-Orthoimages/WMS-Territorial-Orthophoto",
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "w105905574",
+      "why": "No building stands here in the laser scan of 2021 to 2023 or in the aerial photo of 2025.",
+      "source": "https://www.icgc.cat/en/Geoinformation-and-Maps/Online-services-Geoservices/WMS-Orthoimages/WMS-Territorial-Orthophoto",
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "w100770873",
+      "why": "No building stands here in the laser scan of 2021 to 2023 or in the aerial photo of 2025.",
+      "source": "https://www.icgc.cat/en/Geoinformation-and-Maps/Online-services-Geoservices/WMS-Orthoimages/WMS-Territorial-Orthophoto",
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "w167484237",
+      "why": "No building stands here in the laser scan of 2021 to 2023 or in the aerial photo of 2025.",
+      "source": "https://www.icgc.cat/en/Geoinformation-and-Maps/Online-services-Geoservices/WMS-Orthoimages/WMS-Territorial-Orthophoto",
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "w105905577",
+      "why": "No building stands here in the laser scan of 2021 to 2023 or in the aerial photo of 2025.",
+      "source": "https://www.icgc.cat/en/Geoinformation-and-Maps/Online-services-Geoservices/WMS-Orthoimages/WMS-Territorial-Orthophoto",
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "w167584263",
+      "why": "No building stands here in the laser scan of 2021 to 2023 or in the aerial photo of 2025.",
+      "source": "https://www.icgc.cat/en/Geoinformation-and-Maps/Online-services-Geoservices/WMS-Orthoimages/WMS-Territorial-Orthophoto",
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "w96354399",
+      "why": "No building stands here in the laser scan of 2021 to 2023 or in the aerial photo of 2025.",
+      "source": "https://www.icgc.cat/en/Geoinformation-and-Maps/Online-services-Geoservices/WMS-Orthoimages/WMS-Territorial-Orthophoto",
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "r1371773",
+      "why": "No building stands here in the laser scan of 2021 to 2023 or in the aerial photo of 2025.",
+      "source": "https://www.icgc.cat/en/Geoinformation-and-Maps/Online-services-Geoservices/WMS-Orthoimages/WMS-Territorial-Orthophoto",
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "w96354367",
+      "why": "No building stands here in the laser scan of 2021 to 2023 or in the aerial photo of 2025.",
+      "source": "https://www.icgc.cat/en/Geoinformation-and-Maps/Online-services-Geoservices/WMS-Orthoimages/WMS-Territorial-Orthophoto",
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "r1371774",
+      "why": "No building stands here in the laser scan of 2021 to 2023 or in the aerial photo of 2025.",
+      "source": "https://www.icgc.cat/en/Geoinformation-and-Maps/Online-services-Geoservices/WMS-Orthoimages/WMS-Territorial-Orthophoto",
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "w268366988",
+      "why": "No building stands here in the laser scan of 2021 to 2023 or in the aerial photo of 2025.",
+      "source": "https://www.icgc.cat/en/Geoinformation-and-Maps/Online-services-Geoservices/WMS-Orthoimages/WMS-Territorial-Orthophoto",
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "w143195420",
+      "why": "No building stands here in the laser scan of 2021 to 2023 or in the aerial photo of 2025.",
+      "source": "https://www.icgc.cat/en/Geoinformation-and-Maps/Online-services-Geoservices/WMS-Orthoimages/WMS-Territorial-Orthophoto",
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "w502565037",
+      "why": "No building stands here in the laser scan of 2021 to 2023 or in the aerial photo of 2025.",
+      "source": "https://www.icgc.cat/en/Geoinformation-and-Maps/Online-services-Geoservices/WMS-Orthoimages/WMS-Territorial-Orthophoto",
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "w673130185",
+      "why": "No building stands here in the laser scan of 2021 to 2023 or in the aerial photo of 2025.",
+      "source": "https://www.icgc.cat/en/Geoinformation-and-Maps/Online-services-Geoservices/WMS-Orthoimages/WMS-Territorial-Orthophoto",
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "w167584277",
+      "why": "No building stands here in the laser scan of 2021 to 2023 or in the aerial photo of 2025.",
+      "source": "https://www.icgc.cat/en/Geoinformation-and-Maps/Online-services-Geoservices/WMS-Orthoimages/WMS-Territorial-Orthophoto",
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "w921518050",
+      "why": "No building stands here in the laser scan of 2021 to 2023 or in the aerial photo of 2025.",
+      "source": "https://www.icgc.cat/en/Geoinformation-and-Maps/Online-services-Geoservices/WMS-Orthoimages/WMS-Territorial-Orthophoto",
+      "checked": "2026-12-29"
+    }
+  ],
+  "private": [
+    "w1509707478"
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Institut Cartogràfic i Geològic de Catalunya (ICGC), laser scan of 2021 to 2023, edited by OpenCities",
+      "license": "CC BY 4.0",
+      "url": "https://www.icgc.cat/en/Geoinformation-and-Maps/Data-and-products/Elevations/Territorial-elevations/Elevation-models",
+      "used": "Bare ground, and heights and shapes of roofs"
+    },
+    {
+      "name": "Dirección General del Catastro, INSPIRE buildings, 2026, edited by OpenCities",
+      "license": "Free to use with credit",
+      "url": "https://www.catastro.hacienda.gob.es/webinspire/index.html",
+      "used": "Outlines of houses that OpenStreetMap doesn't have, and floors of those newer than the laser scan"
+    },
+    {
+      "name": "Institut Cartogràfic i Geològic de Catalunya (ICGC), laser scan of 2021 to 2023, edited by OpenCities",
+      "license": "CC BY 4.0",
+      "url": "https://www.icgc.cat/en/Geoinformation-and-Maps/Data-and-products/Elevations/Territorial-elevations/Elevation-models",
+      "used": "Where the beds of the rieras end"
+    },
+    {
+      "name": "Institut Cartogràfic i Geològic de Catalunya (ICGC), laser scan of 2021 to 2023, edited by OpenCities",
+      "license": "CC BY 4.0",
+      "url": "https://www.icgc.cat/en/Geoinformation-and-Maps/Data-and-products/Elevations/Territorial-elevations/Elevation-models",
+      "used": "Positions and heights of trees"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/143245455",
+      "used": "Shape of Sant Pere"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/143245871",
+      "used": "Shape of Sant Miquel"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/143246097",
+      "used": "Shape of Santa Maria"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/168743667",
+      "used": "Shape of Masia Freixa"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/143358490",
+      "used": "Shape of Vapor Aymerich, Amat i Jover"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/100770949",
+      "used": "Shape of Castell Cartoixa de Vallparadís"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/143361299",
+      "used": "Shape of Catedral del Sant Esperit"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/node/480443389",
+      "used": "Shape of Xemeneia de la Bòbila Almirall"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/node/1826480243",
+      "used": "Shape of Xemeneia de la Bòbila Almirall (2)"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/node/1826450402",
+      "used": "Shape of Xemeneia de la Terrassa Industrial"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/node/1826466376",
+      "used": "Shape of Xemeneia Tintoreria Lanera"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/node/1826532114",
+      "used": "Shape of Xemeneia Manufactura Auxiliar"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/171659564",
+      "used": "Shape of Xemeneia Manufactura Auxiliar"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/node/1826562034",
+      "used": "Shape of Xemeneia de la TIPSA"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/node/5469613178",
+      "used": "Shape of Xemeneia de Cal Guardiola"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/143358531",
+      "used": "Shape of Xemeneia del Vapor Aymerich, Amat i Jover"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/168743684",
+      "used": "Shape of Xemeneia de la SAPHIL"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/171656266",
+      "used": "Shape of Xemeneia del Vapor Amat"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/171660719",
+      "used": "Shape of Xemeneia Vapor Montset"
+    },
+    {
+      "name": "Institut Cartogràfic i Geològic de Catalunya (ICGC), orthophoto 25 cm, 2025",
+      "license": "CC BY 4.0",
+      "url": "https://www.icgc.cat/en/Geoinformation-and-Maps/Online-services-Geoservices/WMS-Orthoimages/WMS-Territorial-Orthophoto",
+      "used": "Aerial photos"
+    }
+  ]
+}

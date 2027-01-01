@@ -1,0 +1,28 @@
+{
+  "about": "Yerba Buena, the garden city at the foot of green mountains: white and cream render, some brick, clay tile and gray metal roofs among tall trees, and San Javier on the ridge above.",
+  "walls": [
+    "#ece7db",
+    "#e2d8c4",
+    "#d8cdb9",
+    "#b98a70",
+    "#efece4",
+    "#cdb79a"
+  ],
+  "roofs": [
+    "#aaa69d",
+    "#94918b",
+    "#bdb7ac"
+  ],
+  "ground": "#a39e8c",
+  "road": "#646467",
+  "green": "#547d3f",
+  "tiles": [
+    "#a2614a",
+    "#b0704f",
+    "#94958f",
+    "#9d5b45"
+  ],
+  "wild": "#456539",
+  "clear": 30000,
+  "glass": 0.25
+}

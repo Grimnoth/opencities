@@ -2,7 +2,7 @@
 // Copyright (c) 2026 dannomayernotabot, MIT (see DATA-LICENSE.md).
 import * as THREE from "three";
 import { cherryBoughs, crownOf, frondAt, trunkOf } from "../detail.ts";
-import { BANYAN, CHERRY, COLUMN, CONE, KANZAN, LAYERED, LIVEOAK, OPEN, OVAL, PALM, PARASOL, RED, ROUND, SLENDER, SPREADING, UMBRELLA } from "../tree-shapes.mjs";
+import { BANYAN, BOTTLEBRUSH, CHERRY, COLUMN, CONE, EVERGREEN, formOf, JACARANDA, KANZAN, LAYERED, LIVEOAK, OLIVE, OPEN, OVAL, PALM, PARASOL, RED, ROUND, SLENDER, SPREADING, STRAWBERRY, UMBRELLA, WEEPING } from "../tree-shapes.mjs";
 
 const CARD = { oval: 0, lobed: 2, big: 4, glossy: 5, fig: 6, pod: 8, fir: 10, skirt: 12, cedar: 13, hemlock: 14, feather: 15 };
 const V = THREE.Vector3, TAU = Math.PI * 2, TURN = 2.39996;
@@ -30,7 +30,7 @@ class Body {
   constructor(shape: number, level: Level) {
     this.level = level;
     this.bark = shape === SPREADING ? 2 : shape === COLUMN || shape === PARASOL ? 1
-      : [SLENDER, OPEN, RED, BANYAN, PALM, CHERRY, KANZAN].includes(shape) ? 3 : 0;
+      : [SLENDER, OPEN, RED, BANYAN, PALM, CHERRY, KANZAN, STRAWBERRY].includes(shape) ? 3 : 0;
   }
   corner(p: THREE.Vector3, n: THREE.Vector3, u: number, v: number, light: number, sway: number, beat: number, off?: THREE.Vector3) {
     this.position.push(p.x, p.y, p.z);
@@ -271,7 +271,7 @@ function* cherry(b: Body, r: ReturnType<typeof dice>, tips: Bunch[], shape: numb
 
 /** A spiral of bunches inside the plain tree's profile. Grow the long limbs first, then fork off them. */
 function* broadleaf(b: Body, r: ReturnType<typeof dice>, tips: Bunch[], shape: number, fork: number, radius: number) {
-  const parts = crownOf(shape), top = shape === PARASOL ? 0.86 : shape === LAYERED || shape === OPEN ? 0.82 : 0.77;
+  const parts = crownOf(shape), top = shape === PARASOL ? 0.86 : shape === LAYERED || shape === JACARANDA || shape === OPEN ? 0.82 : 0.77;
   const stem = [new V(0, fork), new V(r(-0.03, 0.03), mix(fork, top, 0.56), r(-0.03, 0.03)), new V(0, top)];
   const trunk = [new V(0, -0.01), new V(0, 0.04), new V(0.006, fork * 0.6), ...stem];
   const sizes = [radius * 1.08, radius, radius * 0.89, radius * 0.74, radius * 0.46, 0.004];
@@ -330,18 +330,22 @@ function* broadleaf(b: Body, r: ReturnType<typeof dice>, tips: Bunch[], shape: n
 const sprays: Record<number, number[]> = {
   [ROUND]: [12, 0.118, 0.95, 1.02], [SPREADING]: [12, 0.106, 0.95, 1], [OVAL]: [12, 0.116, 1, 1.16],
   [SLENDER]: [10, 0.081, 1, 1.08], [RED]: [12, 0.116, 1, 1.07], [OPEN]: [7, 0.076, 0.68, 1],
-  [LAYERED]: [13, 0.146, 0.5, 0.93], [UMBRELLA]: [11, 0.267, 0.42, 1.03],
+  [LAYERED]: [13, 0.146, 0.5, 0.93], [JACARANDA]: [13, 0.146, 0.5, 0.99], [UMBRELLA]: [11, 0.267, 0.42, 1.03],
   [BANYAN]: [10, 0.249, 0.8, 1.05], [LIVEOAK]: [13, 0.22, 0.77, 0.99],
   [CHERRY]: [13, 0.134, 0.55, 0.98], [KANZAN]: [13, 0.121, 0.8, 0.985],
+  [EVERGREEN]: [13, 0.127, 1, 1.09], [OLIVE]: [12, 0.103, 0.95, 0.99], [BOTTLEBRUSH]: [12, 0.11, 1, 1.03],
+  [WEEPING]: [12, 0.142, 1, 1.09], [STRAWBERRY]: [12, 0.113, 0.95, 1.01],
 };
 
 // Reach and exposure of the surviving sprays, compared with the whole tree in tests/crowns.mjs.
 const thinner: Record<number, number[]> = {
   [ROUND]: [1, 0.95, 1.02, 1.05], [SPREADING]: [0.89, 0.92, 0.98, 1.03], [OVAL]: [1.07, 0.94, 1.01, 0.99],
   [SLENDER]: [1, 0.97, 1.02, 0.99], [RED]: [1.04, 0.92, 1.01, 1], [OPEN]: [1.02, 1.02, 1.03, 1.02],
-  [LAYERED]: [0.97, 0.95, 1.02, 1.04], [UMBRELLA]: [1.03, 1, 1.05, 1.05],
+  [LAYERED]: [0.97, 0.95, 1.02, 1.04], [JACARANDA]: [0.97, 0.95, 1, 0.99], [UMBRELLA]: [1.03, 1, 1.05, 1.05],
   [BANYAN]: [1.08, 0.99, 1.04, 1.04], [LIVEOAK]: [1.02, 0.95, 1.03, 1.06],
   [CHERRY]: [1.05, 0.99, 1, 1], [KANZAN]: [1, 0.93, 1, 0.99],
+  [EVERGREEN]: [1, 0.97, 1, 1.01], [OLIVE]: [1.02, 0.95, 1.01, 1], [BOTTLEBRUSH]: [1, 0.93, 1, 1.02],
+  [WEEPING]: [1, 0.91, 1.01, 1.03], [STRAWBERRY]: [1, 0.95, 1, 1],
 };
 
 /** Short crossing sprays straddle each fork, so the ends make cushions rather than spikes. */
@@ -380,7 +384,7 @@ function* foliage(b: Body, r: ReturnType<typeof dice>, tips: Bunch[], shape: num
   const gain = level ? thinner[shape][level + 1] : 1;
   const heart = level && (fig || pod || shape === LIVEOAK) ? mix(center, 0.55, level === 1 ? 0.6 : 0.95) : center;
   // At a distance the brighter sky-facing tips occupy less of a spray.
-  const lift = fig || shape === LIVEOAK || shape === OVAL || shape === CHERRY ? 0.28 : shape === SLENDER ? 0.24 : 0.13;
+  const lift = fig || shape === LIVEOAK || shape === OVAL || shape === CHERRY ? 0.28 : shape === SLENDER ? 0.24 : shape === OLIVE || shape === EVERGREEN ? 0.2 : 0.13;
   for (const { from, tip, beat } of tips) {
     const away = tip.clone().sub(new V(0, mid, 0)).normalize(), back = from.clone().sub(tip).clampLength(0, length * 0.45);
     const phase = r(0, TAU);
@@ -396,22 +400,25 @@ function* foliage(b: Body, r: ReturnType<typeof dice>, tips: Bunch[], shape: num
         const fan = j < 5 ? 0.16 : 0.73;
         d.multiplyScalar(Math.cos(fan)).addScaledVector(side, Math.sin(fan));
       }
-      d.y = d.y * depth - (shape === SLENDER ? 0.18 : 0.07);
+      d.y = d.y * depth - (shape === WEEPING ? 0.75 : shape === SLENDER ? 0.18 : 0.07);
       const roll = (pod ? (j % 4 === 1 ? 0.8 : 0.36) : 1.54) * twist;
       const side = new V(-d.z, 0, d.x).normalize().applyAxisAngle(d.clone().normalize(), roll);
       side.y *= depth;
       const start = tip.clone().addScaledVector(back, j * 0.618 % 1);
       const p = start.clone().addScaledVector(d, size * 0.62);
       const n = new V(p.x, (p.y - heart) * 1.1, p.z).normalize().multiplyScalar(0.65).addScaledVector(d, 0.35).normalize();
+      // A hanging spray faces the sky with its back, not with its tip.
+      if (shape === WEEPING) { n.y += 0.85; n.normalize(); }
       if (level) { n.y += lift; n.normalize(); }
       const rim = Math.min(1, Math.hypot(p.x, p.z) / (pod ? 0.75 : fig || shape === LIVEOAK ? 0.57 : shape === SLENDER ? 0.17 : 0.29));
       const light = 0.71 + 0.33 * Math.max(rim ** 1.6, (p.y - mid) * 2.6) + 0.1 * d.y + shade;
-      const tile = pod || shape === LAYERED ? CARD.pod + pair : fig ? CARD.fig + pair
-        : shape === SPREADING ? (j % 3 ? CARD.lobed + pair : CARD.big) : shape === OPEN ? CARD.glossy
+      const tile = pod || shape === LAYERED || shape === JACARANDA ? CARD.pod + pair : fig ? CARD.fig + pair
+        : shape === SPREADING ? (j % 3 ? CARD.lobed + pair : CARD.big) : shape === OPEN || shape === OLIVE || shape === WEEPING || shape === BOTTLEBRUSH ? CARD.glossy
+        : shape === EVERGREEN ? CARD.fig + pair
         : shape === ROUND && j % 2 ? CARD.lobed + pair : CARD.oval + pair;
       // A larger spray grows back along the same shoot, not out past the crown.
       start.addScaledVector(d, (1 - fat) * size * 0.78);
-      const width = size * fat * (shape === OPEN ? 0.36 : 0.5);
+      const width = size * fat * (shape === OPEN ? 0.36 : shape === OLIVE ? 0.27 : shape === BOTTLEBRUSH ? 0.3 : shape === WEEPING ? 0.19 : 0.5);
       for (const u of [0, 1]) for (const v of [0, 1]) {
         const off = d.clone().multiplyScalar(size * fat * u).addScaledVector(side, width * (1 - 2 * v));
         b.blade(tile, start, off, n, u, v, light * exposure * gain * (0.91 + u * 0.18), 0.2 + u * 0.62, beat);
@@ -422,8 +429,8 @@ function* foliage(b: Body, r: ReturnType<typeof dice>, tips: Bunch[], shape: num
 }
 
 /** Grow in small steps. The frame that finishes a tree can hand it straight to the instancer. */
-export function* grow(shape: number, variant = 0, level: Level = 0) {
-  const b = new Body(shape, level), r = dice(shape * 101 + 29 + variant * 73);
+export function* grow(kind: number, variant = 0, level: Level = 0) {
+  const shape = formOf(kind), b = new Body(shape, level), r = dice(shape * 101 + 29 + variant * 73);
   if (shape === PALM) yield* palm(b, r);
   else if (shape === CONE || shape === COLUMN) yield* conifer(b, r, shape === COLUMN);
   else {
@@ -447,7 +454,8 @@ export function* grow(shape: number, variant = 0, level: Level = 0) {
 
 /** Two halves of level 1 and the whole of level 2, in one draw. Each instance selects one
  * page. Pad the shorter pages with degenerate triangles; charge the padding to the budget. */
-export function* middle(shape: number) {
+export function* middle(kind: number) {
+  const shape = formOf(kind);
   const half = yield* grow(shape, 0, 1), few = yield* grow(shape, 0, 2);
   const count = Math.max(half.index!.count / 2, few.index!.count);
   const g = new THREE.InstancedBufferGeometry();

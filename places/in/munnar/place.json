@@ -1,0 +1,253 @@
+{
+  "id": "in/munnar",
+  "name": "Munnar",
+  "region": "Kerala",
+  "country": "India",
+  "names": {
+    "zh": {
+      "name": "Munnar",
+      "region": "喀拉拉邦"
+    },
+    "es": {
+      "name": "Munnar",
+      "region": "Kerala"
+    },
+    "fr": {
+      "name": "Munnar",
+      "region": "Kérala"
+    },
+    "ja": {
+      "name": "Munnar",
+      "region": "ケーララ州"
+    },
+    "de": {
+      "name": "Munnar",
+      "region": "Kerala"
+    },
+    "pt": {
+      "name": "Munnar",
+      "region": "Querala"
+    },
+    "it": {
+      "name": "Munnar",
+      "region": "Kerala"
+    },
+    "ko": {
+      "name": "Munnar",
+      "region": "케랄라"
+    },
+    "hi": {
+      "name": "मुन्नार",
+      "region": "केरल"
+    },
+    "pl": {
+      "name": "Munnar",
+      "region": "Kerala"
+    },
+    "ru": {
+      "name": "Муннар",
+      "region": "Керала"
+    },
+    "he": {
+      "name": "Munnar",
+      "region": "קרלה"
+    },
+    "fi": {
+      "name": "Munnar",
+      "region": "Kerala"
+    },
+    "ar": {
+      "name": "مونار",
+      "region": "كيرلا"
+    },
+    "id": {
+      "name": "Munnar",
+      "region": "Kerala"
+    },
+    "tr": {
+      "name": "Munnar",
+      "region": "Kerala"
+    },
+    "vi": {
+      "name": "Munnar",
+      "region": "Kerala"
+    },
+    "ne": {
+      "name": "Munnar",
+      "region": "Kerala"
+    },
+    "th": {
+      "name": "Munnar",
+      "region": "Kerala"
+    }
+  },
+  "kind": "city",
+  "center": [
+    10.112,
+    77.085
+  ],
+  "reach": 7500,
+  "population": 5000,
+  "populationSource": "https://www.openstreetmap.org/node/3870703092",
+  "qualifies": "Munnar has about 5,000 people.",
+  "osm": "node/3870703092",
+  "wikidata": "Q1025124",
+  "style": "munnar",
+  "maintainers": [
+    "rajivjc"
+  ],
+  "photos": [
+    1500,
+    3450,
+    7875
+  ],
+  "photoSpots": {
+    "near": [
+      10.088,
+      77.059
+    ],
+    "mid": [
+      10.099,
+      77.07
+    ]
+  },
+  "counts": {
+    "mapped": 1552,
+    "drawn": 9144,
+    "recorded": 4,
+    "floors": 23,
+    "guessed": 9117,
+    "sections": 7,
+    "bridges": 10,
+    "trees": 90020,
+    "mappedTrees": 20
+  },
+  "relief": 1042,
+  "built": "2026-12-28",
+  "added": "2026-12-28",
+  "view": {
+    "at": [
+      10.0915,
+      77.0598
+    ],
+    "facing": 346,
+    "distance": 3300,
+    "rise": 0.3
+  },
+  "walk": {
+    "at": [
+      10.08062,
+      77.06154
+    ],
+    "facing": 3,
+    "rise": -0.18
+  },
+  "landmarks": [
+    {
+      "id": "n5224499201",
+      "name": "Anamudi",
+      "wikidata": "Q485550",
+      "names": {
+        "zh": "阿那穆迪峰",
+        "es": "Anai Mudi",
+        "fr": "Anamudi",
+        "ja": "アナミュディ山",
+        "de": "Anamudi",
+        "pt": "Anamudi",
+        "it": "Anamudi",
+        "hi": "अनाइमुडी",
+        "pl": "Anai Mudi",
+        "ru": "Анай-Муди"
+      }
+    },
+    {
+      "id": "w44141031",
+      "name": "Mattupetty Dam",
+      "wikidata": "Q3531035",
+      "names": {
+        "it": "Diga di Mattupetty"
+      },
+      "facing": 36
+    },
+    {
+      "id": "r15401924",
+      "name": "KDHP Tea Museum",
+      "wikidata": "Q24807588",
+      "names": {}
+    },
+    {
+      "id": "w1597414133",
+      "name": "CSI Christ Church",
+      "facing": 8
+    },
+    {
+      "id": "w498447429",
+      "name": "Lockhart Tea Museum",
+      "wikidata": "Q55621141",
+      "names": {}
+    }
+  ],
+  "private": [
+    "w473771906",
+    "w798370021",
+    "w798370037",
+    "w873043670",
+    "w797821352"
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "The mountains beyond the map"
+    },
+    {
+      "name": "OpenGeoHub, GEDTM30 v1.2, edited by OpenCities",
+      "license": "CC BY 4.0",
+      "url": "https://zenodo.org/records/18887460",
+      "used": "Ground heights, with the valley below Mattupetty Dam put back, the streets at both ends of the dam laid level with it, and the yard of CSI Christ Church made level"
+    },
+    {
+      "name": "Overture Maps Foundation, from Microsoft Global ML Building Footprints and Google Open Buildings",
+      "license": "ODbL-1.0 (Microsoft); CC BY 4.0, also offered under ODbL-1.0 (Google)",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Houses that OpenStreetMap doesn't have"
+    },
+    {
+      "name": "Contains modified Copernicus Sentinel data 2024, edited by OpenCities",
+      "license": "Copernicus Sentinel data terms (free, full and open)",
+      "url": "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice",
+      "used": "Where forest stands between the tea estates"
+    },
+    {
+      "name": "Landmarks of Munnar by rajivjc",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/munnar.mjs",
+      "used": "Shape of Mattupetty Dam"
+    },
+    {
+      "name": "Contains modified Copernicus Sentinel data 2024, edited by OpenCities, with typical picking paths drawn in the tea",
+      "license": "Copernicus Sentinel data terms (free, full and open)",
+      "url": "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice",
+      "used": "Aerial photos"
+    },
+    {
+      "name": "Photographers on Wikimedia Commons",
+      "license": "CC BY, CC BY-SA and others, listed for each photo",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/places/in/munnar/SOURCES.md",
+      "used": "Photos that the landmarks are drawn after"
+    },
+    {
+      "name": "Overture Maps Foundation, from OpenStreetMap",
+      "license": "ODbL-1.0",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Which main roads are one-way"
+    }
+  ]
+}

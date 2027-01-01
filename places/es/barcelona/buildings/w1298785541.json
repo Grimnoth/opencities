@@ -1,0 +1,15 @@
+{
+  "id": "w1298785541",
+  "name": "2B Carrer de Vallhonrat",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/about.json"
+  ],
+  "notes": "Mapped outline and overall height. Open floor data show a change from 5 levels to 8 levels. Lower roof heights and plaster colors are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3746976,2.1573005],[41.3747201,2.1572466],[41.3746842,2.1572227],[41.3746842,2.1571509],[41.3746617,2.1571389],[41.3745898,2.1573125],[41.3746662,2.1573664],[41.3746886,2.1573185]],"top":17.6,"wall":"#b58a6a","windows":"separate","roofColor":"#a67f6a"},
+    {"outline":[[41.3746796,2.1573378],[41.3746971,2.1573016],[41.3747195,2.1572481],[41.3746842,2.1572196],[41.3746842,2.1571509],[41.3746606,2.1571415],[41.3746036,2.1572792]],"base":17.6,"top":28,"wall":"#b58a6a","windows":"separate","roofColor":"#a67f6a"}
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "w126965882",
+  "name": "Résidence Bon Repos",
+  "by": "Alexandrevbr",
+  "facts": {
+    "height": {
+      "value": 22.1,
+      "source": "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+      "checked": "2026-12-28"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/126965882",
+    "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+    "https://www.data.gouv.fr/datasets/mnt-lidar-hd"
+  ],
+  "notes": "IGN LiDAR HD, 50 cm grid. Highest filtered roof 58.628 m NGF, median ground 36.553 m. Raised boxes follow the offset between the two wings. Roof edges, window pattern and colours are estimates. See SOURCES.md.",
+  "sections": [
+    {"outline":[[47.454481,-0.544607],[47.454012,-0.545234],[47.453967,-0.545165],[47.45373,-0.545485],[47.453666,-0.545384],[47.453904,-0.545059],[47.45395,-0.545132],[47.454416,-0.544503]],"top":19.9,"wall":"#d9cdb6","windows":"separate","roof":"flat","roofColor":"#767b81"},
+    {"outline":[[47.4537907,-0.5453293],[47.4537664,-0.5452901],[47.4537432,-0.5453215],[47.4537675,-0.5453607]],"base":19.9,"top":22.1,"wall":"#b4b6b2","windows":"none","roof":"flat","roofColor":"#737e87"},
+    {"outline":[[47.4538825,-0.5451331],[47.4538559,-0.545169],[47.4538803,-0.5452081],[47.4539068,-0.5451722]],"base":19.9,"top":22.1,"wall":"#b4b6b2","windows":"none","roof":"flat","roofColor":"#737e87"},
+    {"outline":[[47.4540652,-0.5450931],[47.454079,-0.5450564],[47.4540561,-0.5450784],[47.454047,-0.5450637],[47.4540309,-0.5450674],[47.4540238,-0.5450951],[47.4540359,-0.5451147],[47.4540191,-0.5451465]],"base":19.9,"top":22.1,"wall":"#b4b6b2","windows":"none","roof":"flat","roofColor":"#737e87"},
+    {"outline":[[47.4541915,-0.5449132],[47.4541719,-0.5449308],[47.4541503,-0.5449059],[47.4541368,-0.5449332],[47.4541548,-0.544972],[47.4541777,-0.5449499],[47.454175,-0.5449357]],"base":19.9,"top":22.1,"wall":"#b4b6b2","windows":"none","roof":"flat","roofColor":"#737e87"},
+    {"outline":[[47.4542938,-0.5447929],[47.4542728,-0.5447493],[47.4542463,-0.5447852],[47.454249,-0.5447995],[47.4542676,-0.5448194]],"base":19.9,"top":22.1,"wall":"#b4b6b2","windows":"none","roof":"flat","roofColor":"#737e87"},
+    {"outline":[[47.454359,-0.5446327],[47.4543834,-0.5446718],[47.4544066,-0.5446404],[47.4543822,-0.5446013]],"base":19.9,"top":22.1,"wall":"#b4b6b2","windows":"none","roof":"flat","roofColor":"#737e87"},
+    {"outline":[[47.4543184,-0.5447146],[47.4543306,-0.5447342],[47.4543405,-0.5447207],[47.4543283,-0.5447012]],"base":19.9,"top":22.1,"wall":"#b4b6b2","windows":"none","roof":"flat","roofColor":"#737e87"}
+  ]
+}

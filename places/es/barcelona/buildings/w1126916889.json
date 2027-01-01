@@ -1,0 +1,19 @@
+{
+  "id": "w1126916889",
+  "name": "Edifici a prop del carrer d'Entença",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/street.json"
+  ],
+  "notes": "Mapped outline and overall height. Open floor data show a change from one level to 6 levels. Lower roof heights and plaster colors are estimates. The street indicates the vicinity only. Ground-floor glazing near n10689288400. The map locates the premises. Door position, width and finish are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3754657,2.1555704],[41.3753938,2.1556422],[41.3754118,2.1556602],[41.3755375,2.1558398],[41.3756004,2.155762],[41.3755106,2.1556302],[41.3754747,2.1555883]],"top":4,"wall":"#e2d6bf","windows":"separate","roofColor":"#a9a59c"},
+    {"outline":[[41.3754155,2.1556655],[41.3755381,2.1558391],[41.3755995,2.1557606],[41.3755096,2.1556291],[41.3754743,2.1555877]],"base":4,"top":21,"wall":"#e2d6bf","windows":"separate","roofColor":"#a9a59c"},
+    {"outline":[[41.3755577,2.1558167],[41.3755877,2.1557795],[41.3755865,2.1557778],[41.3755565,2.155815]],"top":3.47,"wall":"#a79079","windows":"none","roofColor":"#a79079"},
+    {"outline":[[41.3755594,2.1558162],[41.3755669,2.1558069],[41.3755661,2.1558057],[41.3755586,2.155815]],"top":3.09,"wall":"#62544e","windows":"none","roofColor":"#62544e"},
+    {"outline":[[41.3755679,2.1558053],[41.3755871,2.1557816],[41.3755864,2.1557806],[41.3755672,2.1558043]],"base":0.31,"top":3.09,"wall":"#525c60","windows":"none","roofColor":"#525c60"}
+  ]
+}

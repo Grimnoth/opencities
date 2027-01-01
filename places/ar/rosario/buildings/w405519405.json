@@ -1,0 +1,63 @@
+{
+ "id": "w405519405",
+ "name": "Estadio Gabino Sosa",
+ "by": "gonzalolebron",
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/405519405"
+ ],
+ "notes": "Plain stands, drawn the same way for every football ground in Rosario. Their height is estimated from how deep a stand is. The steps are estimated too.",
+ "sections": [
+  {
+   "outline": [
+    [
+     -32.971204,
+     -60.635757
+    ],
+    [
+     -32.971243,
+     -60.635823
+    ],
+    [
+     -32.971064,
+     -60.63681
+    ],
+    [
+     -32.971003,
+     -60.636856
+    ]
+   ],
+   "top": 2.6,
+   "wall": "#c9c7c0",
+   "roofColor": "#b3b1aa",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     -32.971064,
+     -60.63681
+    ],
+    [
+     -32.971243,
+     -60.635823
+    ],
+    [
+     -32.971204,
+     -60.635757
+    ],
+    [
+     -32.971302,
+     -60.635782
+    ],
+    [
+     -32.971104,
+     -60.636883
+    ]
+   ],
+   "top": 5.1,
+   "wall": "#c9c7c0",
+   "roofColor": "#b3b1aa",
+   "windows": "none"
+  }
+ ]
+}

@@ -1,0 +1,55 @@
+{
+ "id": "w965429986",
+ "name": "207 West Clarendon Avenue",
+ "by": "gdilla",
+ "shapeSources": [
+  "https://www.usgs.gov/3d-elevation-program",
+  "https://www.openstreetmap.org/way/965429986"
+ ],
+ "notes": "A plain shape. The outline and top of every step were read from the USGS laser scan AZ_MaricopaPinal_1_2020, whose highest point here, masts and equipment included, is 72.3 m above the ground around it. Windows and colors are typical, not counted.",
+ "sections": [
+  {
+   "outline": [
+    [
+     33.4912531,
+     -112.0772562
+    ],
+    [
+     33.4912435,
+     -112.0766002
+    ],
+    [
+     33.4910197,
+     -112.0766048
+    ],
+    [
+     33.4910292,
+     -112.0772608
+    ]
+   ],
+   "top": 63.3
+  },
+  {
+   "outline": [
+    [
+     33.491184,
+     -112.0770765
+    ],
+    [
+     33.491184,
+     -112.0767965
+    ],
+    [
+     33.4910762,
+     -112.0767965
+    ],
+    [
+     33.4910762,
+     -112.0770765
+    ]
+   ],
+   "base": 63.3,
+   "top": 70.8
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+{
+  "id": "w161450829",
+  "name": "South Gate Building",
+  "by": "bennewton999",
+  "facts": {
+    "height": {
+      "value": 122.2,
+      "source": "https://www.skyscrapercenter.com/building/wd/21851",
+      "checked": "2026-12-28"
+    }
+  },
+  "notes": "The map had 92.4 m. The shape is in models."
+}

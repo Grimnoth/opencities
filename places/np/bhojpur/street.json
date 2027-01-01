@@ -1,0 +1,14 @@
+{"source":"OpenStreetMap contributors","license":"ODbL","read":"2026-12-31","timeZone":"Asia/Kathmandu","raised":{},"buried":["w707119296"],"shops":[
+{"id":"n13434057101","name":"Nabil Bank","kind":"bank","at":[27.1655,87.05135],"address":"Bank Road"},
+{"id":"n13434528501","name":"Ranjita Khukuri Udhyog","kind":"antiques","at":[27.16706,87.05088],"address":"Bhojpur Ring Road"},
+{"id":"n13434528701","name":"Nepal Bank Ltd","kind":"bank","at":[27.1666,87.05106],"address":"Bank Road"},
+{"id":"n13434528801","name":"Goldstar","kind":"shoes","at":[27.16661,87.05103],"address":"Bank Road"},
+{"id":"n13437445802","name":"Bhojpur Cake and Coffee","kind":"bakery","at":[27.16621,87.0513]},
+{"id":"n13437446201","name":"Everest Bank","kind":"bank","at":[27.16726,87.05068]},
+{"id":"n13904872101","name":"Nepal SBI Bank Ltd","kind":"bank","at":[27.16494,87.05145]},
+{"id":"n13906278501","name":"Rastriya Banijya Bank","kind":"bank","at":[27.165,87.05144]},
+{"id":"n2864061483","name":"Agricultural Bank","kind":"bank","at":[27.168,87.05022],"hours":"Su 10:00+"},
+{"id":"n2864061484","name":"Bhojpur Khukuri udyog","kind":"kitchen","at":[27.16787,87.05034],"hours":"08:30-12:30,15:30-20:00"},
+{"id":"n2864061486","name":"Nepal Bangladesh Bank","kind":"bank","at":[27.1674,87.05045],"hours":"Su 10:00+"},
+{"id":"n2864061487","name":"Rastriya Banijya Bank","kind":"bank","at":[27.16772,87.05072],"hours":"Su 10:00+"}
+]}

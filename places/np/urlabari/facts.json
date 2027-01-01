@@ -1,0 +1,84 @@
+{
+  "w235585948": {
+    "name": "Suruchi pharmacy",
+    "use": "pharmacy"
+  },
+  "w264560919": {
+    "name": "Jharna Hotel",
+    "use": "restaurant"
+  },
+  "w264561219": {
+    "name": "Shree Pashupati Higher Secondary Boarding School",
+    "use": "school"
+  },
+  "w264562318": {
+    "name": "pashupati borading school",
+    "use": "school"
+  },
+  "w342678226": {
+    "name": "Dilungchha Traders",
+    "use": "commercial"
+  },
+  "w517987738": {
+    "name": "Krishna Mandir",
+    "use": "place_of_worship"
+  },
+  "w518927130": {
+    "name": "Madarasatul Taswid & Noorani Masjid",
+    "use": "mosque"
+  },
+  "w518933635": {
+    "name": "Rai Hotel and Restaurant",
+    "use": "restaurant"
+  },
+  "w519944656": {
+    "name": "Nabil Bank",
+    "use": "bank"
+  },
+  "w520081605": {
+    "name": "Deepshika Montessori school",
+    "use": "school"
+  },
+  "w521107480": {
+    "name": "Urlabari Post Office"
+  },
+  "w521601597": {
+    "name": "Madan Bhandari Memorial Academy Nepal-Administrative Office",
+    "height": 7.4,
+    "use": "yes",
+    "website": "https://mbman.org.np/"
+  },
+  "w521651585": {
+    "name": "Madan Bhandari Museum",
+    "use": "museum"
+  },
+  "w521651587": {
+    "name": "School Of Engineering - Madan Bhandari Memorial Academy Nepal",
+    "height": 10.8,
+    "use": "college"
+  },
+  "w521733031": {
+    "name": "Guru Gorkhchanath Akhanda Dhuni",
+    "use": "place_of_worship"
+  },
+  "w531617708": {
+    "name": "Not Square"
+  },
+  "w555376001": {
+    "name": "Urlabari Municipality",
+    "use": "house",
+    "website": "https://www.urlabarimun.gov.np/"
+  },
+  "w616564888": {
+    "name": "a"
+  },
+  "w616565411": {
+    "name": "b"
+  },
+  "w616565738": {
+    "name": "c"
+  },
+  "w1181285476": {
+    "name": "Shivam Stationery & Computer Repairing"
+  }
+}

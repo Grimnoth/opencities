@@ -1,0 +1,187 @@
+{
+  "id": "ca/calgary",
+  "name": "Calgary",
+  "region": "Alberta",
+  "country": "Canada",
+  "names": {
+    "zh": {
+      "name": "卡尔加里",
+      "region": "艾伯塔省"
+    },
+    "es": {
+      "name": "Calgary",
+      "region": "Alberta"
+    },
+    "fr": {
+      "name": "Calgary",
+      "region": "Alberta"
+    },
+    "ja": {
+      "name": "カルガリー",
+      "region": "アルバータ州"
+    },
+    "de": {
+      "name": "Calgary",
+      "region": "Alberta"
+    },
+    "pt": {
+      "name": "Calgary",
+      "region": "Alberta"
+    },
+    "it": {
+      "name": "Calgary",
+      "region": "Alberta"
+    },
+    "ko": {
+      "name": "캘거리",
+      "region": "앨버타주"
+    },
+    "hi": {
+      "name": "कैलगरी",
+      "region": "अल्बर्टा"
+    },
+    "pl": {
+      "name": "Calgary",
+      "region": "Alberta"
+    },
+    "ru": {
+      "name": "Калгари",
+      "region": "Альберта"
+    },
+    "he": {
+      "name": "קלגרי",
+      "region": "אלברטה"
+    },
+    "fi": {
+      "name": "Calgary",
+      "region": "Alberta"
+    },
+    "ar": {
+      "name": "كالجاري",
+      "region": "ألبرتا"
+    },
+    "id": {
+      "name": "Calgary",
+      "region": "Alberta"
+    },
+    "tr": {
+      "name": "Calgary",
+      "region": "Alberta"
+    },
+    "vi": {
+      "name": "Calgary",
+      "region": "Alberta"
+    },
+    "ne": {
+      "name": "Calgary",
+      "region": "Alberta"
+    },
+    "th": {
+      "name": "แคลกะรี",
+      "region": "รัฐแอลเบอร์ตา"
+    }
+  },
+  "kind": "city",
+  "center": [
+    51.0465,
+    -114.0655
+  ],
+  "reach": 4000,
+  "population": 1267344,
+  "populationSource": "https://www.openstreetmap.org/relation/3227127",
+  "qualifies": "Calgary has about 1,267,344 people.",
+  "osm": "relation/3227127",
+  "wikidata": "Q36312",
+  "style": "prairies",
+  "maintainers": [
+    "gdilla"
+  ],
+  "photos": null,
+  "most": 44200,
+  "counts": {
+    "mapped": 59663,
+    "drawn": 44200,
+    "recorded": 43979,
+    "floors": 39,
+    "guessed": 182,
+    "sections": 9887,
+    "bridges": 453,
+    "trees": 52927,
+    "mappedTrees": 52927,
+    "joined": 15463,
+    "blocks": 11251
+  },
+  "relief": 84,
+  "built": "2026-12-28",
+  "added": "2026-12-28",
+  "view": {
+    "at": [
+      51.0444,
+      -114.0632
+    ],
+    "facing": 340,
+    "distance": 720,
+    "rise": 0.17
+  },
+  "private": ["w565120713", "w721292484", "w925369504", "w1040065990", "w1340685943", "w597541611", "w599937755"],
+  "landmarks": [
+    {"id":"w25719793","name":"Calgary Tower","names":{"zh":"卡加利塔","es":"Calgary Tower","fr":"Calgary Tower","ja":"カルガリータワー","de":"Calgary Tower","pt":"Calgary Tower","it":"Calgary Tower","ko":"캘거리 타워","ru":"Калгари-тауэр","th":"แคลกะรีทาวเวอร์"}},
+    {"id":"w4397328","name":"Scotiabank Saddledome","names":{"zh":"丰业银行马鞍体育馆","es":"Scotiabank Saddledome","fr":"Scotiabank Saddledome","ja":"スコシアバンク・サドルドーム","de":"Scotiabank Saddledome","pt":"Scotiabank Saddledome","it":"Scotiabank Saddledome","ko":"스코셔뱅크 새들돔","hi":"स्कॉटियाबैंक सैडलडोम","pl":"Scotiabank Saddledome","ru":"Скоушабэнк-Сэдлдоум","fi":"Scotiabank Saddledome","ar":"سكوتيابنك سادلدوم","id":"Scotiabank Saddledome","tr":"Scotiabank Saddledome"}},
+    {"id":"w1313657677","name":"Peace Bridge","names":{"zh":"和平桥","es":"Puente de la paz","fr":"Pont de la Paix","pt":"Ponte da Paz","it":"Ponte della Pace","ru":"Мост Мира"}},
+    {"id":"w496824026","name":"Central Library","names":{"zh":"卡加利中央圖書館","fr":"Bibliothèque Centrale","pt":"Biblioteca Central de Calgary","ru":"Центральная библиотека","he":"הספרייה המרכזית בקלגרי"}},
+    {"id":"w171779909","name":"TELUS Spark","names":{"zh":"泰勒斯星火","fr":"Telus Spark","de":"Calgary Science Centre","pt":"Mundo da Ciência Telus, Calgary"}}
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Natural Resources Canada, High Resolution Digital Elevation Model Mosaic, edited by OpenCities",
+      "license": "OGL-Canada-2.0",
+      "url": "https://open.canada.ca/data/en/dataset/0fe65119-e96e-4a57-8bfe-9d9245fba06b",
+      "notice": "Contains information licensed under the Open Government Licence – Canada",
+      "used": "Bare ground, bridges, trees, and roofs that the City has no model of, from the survey of October 2020"
+    },
+    {
+      "name": "City of Calgary, 3D Buildings – Citywide, edited by OpenCities",
+      "license": "Open Government Licence – City of Calgary",
+      "notice": "Contains information licensed under the Open Government Licence – City of Calgary.",
+      "url": "https://data.calgary.ca/Base-Maps/3D-Buildings-Citywide/cchr-krqg",
+      "used": "Heights and shapes of roofs"
+    },
+    {
+      "name": "gdilla",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/25719793",
+      "used": "Shape of Calgary Tower"
+    },
+    {
+      "name": "gdilla",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/4397328",
+      "used": "Shape of Scotiabank Saddledome"
+    },
+    {
+      "name": "gdilla",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/1313657677",
+      "used": "Shape of Peace Bridge"
+    },
+    {
+      "name": "City of Calgary, Public Trees",
+      "license": "Open Government Licence – City of Calgary",
+      "notice": "Contains information licensed under the Open Government Licence – City of Calgary.",
+      "url": "https://data.calgary.ca/Environment/Public-Trees/tfs4-3wwa",
+      "used": "Species of the trees that the City looks after, matched to treetops"
+    }
+  ]
+}

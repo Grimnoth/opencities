@@ -1,0 +1,17 @@
+{
+  "id": "r15085313",
+  "name": "Edifici a l’avinguda de Mistral",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/street.json"
+  ],
+  "notes": "Mapped outline and overall height. Estimated plaster and roof colors. Ground-floor glazing near n13283343914. The map locates the premises. Door position, width and finish are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3764448,2.1568874],[41.3765437,2.1567617],[41.3765077,2.156642],[41.3763326,2.1567378],[41.3764404,2.1568815]],"top":38,"wall":"#c9a28a","windows":"separate","roofColor":"#a67f6a"},
+    {"outline":[[41.3765244,2.156694],[41.3765098,2.1566454],[41.3765082,2.1566462],[41.3765228,2.1566948]],"top":3.81,"wall":"#a99177","windows":"none","roofColor":"#a99177"},
+    {"outline":[[41.3765149,2.156659],[41.3765112,2.1566468],[41.3765101,2.1566474],[41.3765138,2.1566596]],"top":3.5,"wall":"#525d5e","windows":"none","roofColor":"#525d5e"},
+    {"outline":[[41.3765245,2.1566918],[41.3765152,2.156661],[41.3765143,2.1566615],[41.3765236,2.1566922]],"base":0.46,"top":3.5,"wall":"#525d5e","windows":"none","roofColor":"#525d5e"}
+  ]
+}

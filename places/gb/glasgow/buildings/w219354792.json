@@ -1,0 +1,29 @@
+{
+ "id": "w219354792",
+ "name": "Broomloan Stand",
+ "by": "jasoncartwright",
+ "facts": {},
+ "shapeSources": [
+  "https://www.data.gov.uk/dataset/lidar-for-scotland-phase-5-dsm",
+  "https://www.openstreetmap.org/way/219354792"
+ ],
+ "notes": "Made by site/scripts/art/glasgow.mjs. Walls, roofs and towers are measured from LiDAR for Scotland Phase 5, a laser scan of 2020 and 2021. Each part is drawn with one flat slope, and its colors are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [55.8537555, -4.3105052],
+    [55.8537869, -4.3106732],
+    [55.8530952, -4.3110414],
+    [55.8529739, -4.3103291],
+    [55.8536701, -4.309961]
+   ],
+   "top": 30.19,
+   "windows": "none",
+   "wall": "#a86a58",
+   "roofColor": "#aab0b4",
+   "roof": "slope",
+   "roofHeight": 10.5,
+   "slopeToward": 281
+  }
+ ]
+}

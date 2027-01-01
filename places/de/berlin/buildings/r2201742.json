@@ -1,0 +1,13 @@
+{
+  "id": "r2201742",
+  "name": "Reichstag Building",
+  "by": "trxphxle",
+  "facts": {
+    "height": {
+      "value": 54,
+      "source": "https://gdi.berlin.de/data/dom/atom/",
+      "checked": "2026-12-28"
+    }
+  },
+  "notes": "Measured in Berlin's laser scan of 2025, from the ground at the walls to the top of the dome. The parliament's own page says 47 m from the street, which leaves out the open top of the dome."
+}

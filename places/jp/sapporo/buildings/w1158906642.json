@@ -1,0 +1,74 @@
+{
+  "id": "w1158906642",
+  "name": "moyuk SAPPORO",
+  "by": "gdilla",
+  "facts": {
+    "height": {
+      "value": 120,
+      "source": "https://www.city.sapporo.jp/toshi/saikaihatsu/redevelopment/jirei/moyuk.html",
+      "checked": "2026-12-28"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/1158906642",
+    "https://www.city.sapporo.jp/toshi/saikaihatsu/redevelopment/jirei/moyuk.html"
+  ],
+  "notes": "The city's page says about 120 m, with shops and offices up to the 7th floor and homes from there to the 28th. The low part fills OpenStreetMap's outline. The tower's size is estimated from the total floor area on the city's page. Its place on the low part, the low part's height and the colors are estimated too.",
+  "sections": [
+    {
+      "outline": [
+        [
+          43.0577814,
+          141.3530474
+        ],
+        [
+          43.0577625,
+          141.3530394
+        ],
+        [
+          43.0573892,
+          141.3531209
+        ],
+        [
+          43.057366,
+          141.3531448
+        ],
+        [
+          43.0574807,
+          141.3540131
+        ],
+        [
+          43.0578956,
+          141.3539103
+        ]
+      ],
+      "top": 35,
+      "wall": "#cfcac0",
+      "windows": "auto"
+    },
+    {
+      "outline": [
+        [
+          43.0577326,
+          141.3533496
+        ],
+        [
+          43.0575058,
+          141.3533968
+        ],
+        [
+          43.0575387,
+          141.353699
+        ],
+        [
+          43.0577698,
+          141.3536462
+        ]
+      ],
+      "base": 35,
+      "top": 120,
+      "wall": "#d6d1c6",
+      "windows": "separate"
+    }
+  ]
+}

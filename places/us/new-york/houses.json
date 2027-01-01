@@ -1,0 +1,14 @@
+{
+  "about": "In the city's historic districts, the Landmarks Preservation Commission lists which buildings are row houses and whether their fronts are brownstone, brick or limestone. Elsewhere, a small house built between 1840 and 1910 gets the style: in the districts, 9 of 10 such buildings are row houses. Steps and cornices are typical, not recorded.",
+  "rules": [
+    { "skip": true, "front": "other" },
+    { "skip": true, "front": "wood" },
+    { "style": "brownstone", "front": "brownstone", "source": "https://data.cityofnewyork.us/d/gpmc-yuvp", "checked": "2026-12-31" },
+    { "style": "brownstone", "front": "brick", "walls": ["#8f4f3e", "#9a5a46", "#84483a", "#a5634c", "#7a4438", "#955444"], "source": "https://data.cityofnewyork.us/d/gpmc-yuvp", "checked": "2026-12-31" },
+    { "style": "brownstone", "front": "pale-brick", "walls": ["#c2a98a", "#b89b78", "#cbb698", "#ad9070", "#d0bd9f"], "source": "https://data.cityofnewyork.us/d/gpmc-yuvp", "checked": "2026-12-31" },
+    { "style": "brownstone", "front": "limestone", "walls": ["#d3c8b2", "#c9bda6", "#ddd4c1", "#c0b39c", "#d8ccb8"], "source": "https://data.cityofnewyork.us/d/gpmc-yuvp", "checked": "2026-12-31" },
+    { "style": "brownstone", "front": "row", "source": "https://data.cityofnewyork.us/d/gpmc-yuvp", "checked": "2026-12-31" },
+    { "style": "brownstone", "years": [1840, 1910], "height": [8, 18], "size": [45, 130], "area": [[40.7425, -74.0095], [40.7722, -73.9945], [40.8, -73.973], [40.832, -73.951], [40.832, -73.9345], [40.802, -73.929], [40.775, -73.942], [40.757, -73.9585], [40.735, -73.974], [40.7285, -73.9715]], "source": "https://data.cityofnewyork.us/d/gpmc-yuvp", "checked": "2026-12-31" },
+    { "style": "brownstone", "years": [1840, 1910], "height": [8, 18], "size": [45, 130], "area": [[40.686, -74.003], [40.7035, -73.997], [40.697, -73.98], [40.6975, -73.955], [40.694, -73.935], [40.686, -73.935]], "source": "https://data.cityofnewyork.us/d/gpmc-yuvp", "checked": "2026-12-31" }
+  ]
+}

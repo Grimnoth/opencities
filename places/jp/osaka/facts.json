@@ -319,7 +319,7 @@
 "w161450136":{"name":"Umeda Loft Building","height":27.8,"use":"retail"},
 "w161450137":{"name":"JR西日本本社ビル","height":87,"use":"office","wikidata":"Q11226320"},
 "w161450583":{"name":"NU Chayamachi","height":55.2,"use":"retail","website":"https://nu-chayamachi.com/sp/","wikidata":"Q11236247"},
-"w161450829":{"name":"South Gate Building","height":92.4,"use":"retail","wikidata":"Q11439969"},
+"w161450829":{"name":"South Gate Building","use":"retail","wikidata":"Q11439969"},
 "w161451126":{"name":"HEP Five","height":107.1,"use":"retail","wikidata":"Q138666211"},
 "w161501045":{"name":"LIFE","height":40.2},
 "w161501048":{"name":"きんでん 本社","height":58.7,"use":"office"},
@@ -1197,7 +1197,7 @@
 "w178938125":{"name":"S&Yビル","height":15.8,"use":"commercial"},
 "w178938128":{"name":"パチンコフリーダム銀の葡萄","height":10.9,"use":"retail"},
 "w178938130":{"name":"Times","use":"parking"},
-"w178942508":{"name":"North","height":174,"use":"retail"},
+"w178942508":{"name":"Grand Front Osaka North Building","height":174,"use":"retail"},
 "w178942510":{"name":"和光ビル","height":20.5},
 "w178942512":{"name":"WINS Umeda B","height":38.5},
 "w178942513":{"name":"学園ビル","height":41.5},
@@ -1224,7 +1224,7 @@
 "w178942574":{"name":"大阪総合デザイ専門学校","height":15.9,"use":"college","wikidata":"Q11441589"},
 "w178942576":{"name":"Toyo Building","height":16.2,"use":"office"},
 "w178942577":{"name":"HOTEL LANDMARK UMEDA","height":24.4,"use":"hotel"},
-"w178942581":{"name":"South","height":166},
+"w178942581":{"name":"Grand Front Osaka South Building","height":166},
 "w178958627":{"name":"アクア堂島西館NBFタワー","height":87.3,"use":"office"},
 "w178958628":{"name":"Suntory Building","height":47,"use":"commercial"},
 "w178958631":{"name":"Shibatacho Building","height":44.1},
@@ -2273,7 +2273,7 @@
 "w220185596":{"name":"難波老人憩の家","height":8,"use":"social_facility"},
 "w220185606":{"name":"國樹ビル","height":13.8},
 "w220189180":{"name":"スウィングよしもと","height":41.2},
-"w220195614":{"name":"Owners Tower","height":10.8,"use":"apartments","wikidata":"Q11300380"},
+"w220195614":{"name":"Grand Front Osaka Owners Tower","use":"apartments","wikidata":"Q11300380"},
 "w220198666":{"name":"IMビル","height":12.7},
 "w220198687":{"name":"墨国回転鶏料理","height":9.2,"use":"restaurant"},
 "w220198689":{"name":"三和エコーハイツ","height":15.8,"use":"apartments"},
@@ -13452,5 +13452,6 @@
 "r18077060":{"name":"ローレルハイツ北天満","height":49.4,"use":"apartments"},
 "r19973089":{"name":"森之宮キャンパス学舎","height":44.8,"use":"university"},
 "r21395760":{"name":"太陽ノ塔洋菓子店","height":6.8},
-"w512310561":{"name":"Walls of Osaka Castle"}
+"w512310561":{"name":"Walls of Osaka Castle"},
+"w1241852536":{"name":"One Dojima"}
 }

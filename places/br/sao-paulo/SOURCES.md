@@ -14,3 +14,11 @@
 - [Alstom](https://www.alstom.com/pt/press-releases-news/2023/2/alstom-entrega-o-primeiro-trem-das-linhas-8-diamante-e-9-esmeralda-da-viamobilidade-em-sao-paulo) describes the eight-car trains. The [Série 8900 photo](https://commons.wikimedia.org/wiki/File:TUE_Serie_8900_(Via_Mobilidade).jpg) and [CPTM dimensions](https://diariodotransporte.com.br/2021/01/29/cptm-esclarece-reducao-da-distancia-entre-os-trens-e-plataformas-e-parametros-de-composicoes-em-concessao-das-linhas-8-e-9/) informed the colors and approximate car lengths. The two-minute intervals, 16-second stops and 21 m/s top speed are for the simulation.
 
 Checked 26 December 2026.
+
+## Campo de Marte
+
+- [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL, mapped the [airport boundary](https://www.openstreetmap.org/way/1421149166), [runway outline](https://www.openstreetmap.org/way/1420794198), [aprons](https://www.openstreetmap.org/way/1420883036), taxiways, stands and helicopter pads. The drawing uses the same December extract as the city.
+- [OurAirports](https://ourairports.com/airports/SBMT/runways.html), public domain, gives the numbers of the runway (record 234040 in its [open data](https://ourairports.com/data/)): 5,249 ft by 147 ft, so 1,600 m by 45 m, with thresholds displaced by 984 ft and 492 ft, so 300 m and 150 m. The slope uses the 3 ft between the elevations of its two ends, shifted to the 2,371 ft of the field. Checked 27 December 2026.
+- [INPE’s CBERS-4A image from 27 February 2025](https://data.inpe.br/bdc/stac/v1/collections/CB4A-WPM-PCA-FUSED-1/items/CBERS4A_WPM_PCA_RGB321_20250227_203_143), CC BY 4.0, informed the pavement colors. The four patches joining aprons, taxiway widths and transitions to surrounding ground are estimates. The runway markings are a visual approximation based on [ANAC RBAC 154, amendment 09, section 154.303](https://www.anac.gov.br/assuntos/legislacao/legislacao-1/rbha-e-rbac/rbac/rbac-154/%40%40display-file/arquivo_norma/RBAC154EMD09.pdf#page=50).
+
+Checked 26 December 2026.

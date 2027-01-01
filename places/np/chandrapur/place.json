@@ -1,0 +1,86 @@
+{
+  "id": "np/chandrapur",
+  "name": "Chandrapur",
+  "region": "Madhesh Province",
+  "country": "Nepal",
+  "kind": "city",
+  "center": [
+    27.1219,
+    85.36
+  ],
+  "reach": 5000,
+  "population": 81807,
+  "populationSource": "https://www.citypopulation.de/en/nepal/mun/admin/rautahat/3203__chandrapur/",
+  "qualifies": "Chandrapur has about 81,807 people.",
+  "osm": "relation/10529695",
+  "style": "nepal",
+  "maintainers": [
+    "meravi"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 11724,
+    "drawn": 11724,
+    "recorded": 0,
+    "floors": 0,
+    "guessed": 11724,
+    "sections": 1,
+    "bridges": 1,
+    "trees": 51960,
+    "mappedTrees": 1
+  },
+  "relief": 70,
+  "built": "2027-01-01",
+  "added": "2027-01-01",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "World Bank Climate Change Knowledge Portal, ERA5 0.25 degree (contains modified Copernicus Climate Change Service information)",
+      "license": "CC BY 4.0",
+      "url": "https://datacatalog.worldbank.org/search/dataset/0065626/climate-change-knowledge-portal-observed-climate-data-era5-0-25-degree",
+      "used": "Average rain and warmth, for how wild grass looks"
+    }
+  ],
+  "view": {
+    "at": [
+      27.1219,
+      85.36
+    ],
+    "facing": 35,
+    "distance": 600,
+    "rise": 0.35
+  },
+  "landmarks": [
+    {
+      "id": "w839906073",
+      "name": "Chandranigahapur Municipal Office"
+    },
+    {
+      "id": "w821341633",
+      "name": "Chandrapur Police station"
+    },
+    {
+      "id": "w821341634",
+      "name": "Nepal Bank Limited"
+    },
+    {
+      "id": "w821341637",
+      "name": "Shrestha Hotel"
+    },
+    {
+      "id": "w310933710",
+      "name": "RR Guest House"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "w217140862",
+  "name": "Edifici del passatge de Martras",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/facts.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz"
+  ],
+  "notes": "The floor survey shows a low building by the gardens. Kept the outline and estimated the height from its levels. Colors and openings are approximate. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3702061,2.1596832],[41.3699905,2.1595994],[41.369959,2.1597311],[41.3700084,2.1597551],[41.370004,2.159767],[41.3700264,2.159779],[41.3700354,2.1597491],[41.3700758,2.159773],[41.3700803,2.1597311],[41.3701881,2.159773]],"top":5.65,"wall":"#d9c6a9","windows":"separate","roofColor":"#b47a61"}
+  ]
+}

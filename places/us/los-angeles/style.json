@@ -1,0 +1,12 @@
+{
+  "about": "White, cream and peach stucco with some pale concrete and blue-gray glass downtown, under brown and gray shingles and clay tile, on dry ground below brown hills. Roof colors follow the public domain aerial photo, walls are typical and not measured.",
+  "walls": ["#ebe4d6", "#dccbb0", "#e4cdb6", "#c9c4ba", "#efece4", "#b99b84"],
+  "roofs": ["#a8a396", "#8d8a80", "#cbc6b8"],
+  "ground": "#a89f8b",
+  "road": "#66666a",
+  "green": "#6d7d4a",
+  "tiles": ["#7a746a", "#969084", "#a7664c", "#8a6f60", "#b0775c"],
+  "wild": "#8b8559",
+  "pitched": 0.75,
+  "glass": 0.7
+}

@@ -1,0 +1,13 @@
+{
+ "id": "w817934531",
+ "name": "Talmadge Memorial Bridge",
+ "by": "trxphxle",
+ "facts": {
+  "height": {
+   "value": 128.4,
+   "source": "https://www.usgs.gov/3d-elevation-program",
+   "checked": "2026-12-27"
+  }
+ },
+ "notes": "The top of its towers in the 2018 laser scan, over the river below. The scan has it 127.4 m above the sea, and the water at 1 m below it."
+}

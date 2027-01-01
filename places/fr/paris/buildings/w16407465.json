@@ -4,9 +4,9 @@
   "by": "william-wei-zhu",
   "facts": {
     "height": {
-      "value": 83,
-      "source": "https://www.wikidata.org/wiki/Q188856",
-      "checked": "2026-12-24"
+      "value": 91.3,
+      "source": "https://geoservices.ign.fr/lidarhd",
+      "checked": "2026-12-28"
     },
     "year": {
       "value": 1790,
@@ -14,5 +14,18 @@
       "checked": "2026-12-24"
     }
   },
-  "notes": "The year is when it was completed."
+  "shapeSources": [
+    "https://geoservices.ign.fr/lidarhd",
+    "https://geoservices.ign.fr/bdortho",
+    "https://www.openstreetmap.org/way/16407465",
+    "https://commons.wikimedia.org/wiki/File:Facade_of_the_Panth%C3%A9on_de_Paris,_21_June_2014.jpg",
+    "https://commons.wikimedia.org/wiki/File:Pante%C3%B3n,_Par%C3%ADs,_Francia,_2022-10-29,_DD_63.jpg",
+    "https://commons.wikimedia.org/wiki/File:Dome_Panth%C3%A9on_Paris_10.jpg",
+    "https://commons.wikimedia.org/wiki/File:Dome_of_the_Panth%C3%A9on_de_Paris_in_2025_-_01.jpg",
+    "https://commons.wikimedia.org/wiki/File:P1030653_Paris_V_Panth%C3%A9on-sud-est_rwk.JPG",
+    "https://commons.wikimedia.org/wiki/File:Paris_75005_Panth%C3%A9on_20161111_exterior_SE_(01).jpg",
+    "https://commons.wikimedia.org/wiki/File:Panth%C3%A9on_facade_nord_PA00088420_4_septembre.jpg",
+    "https://commons.wikimedia.org/wiki/File:Panth%C3%A9on,_rue_d'Ulm.jpg"
+  ],
+  "notes": "The height is the top of the cross on IGN's laser scan, above the square. Wikidata gives 83 m, which is about where the lantern's roof begins on the scan. The columns behind the first row of the portico and the low annex at the back are partly estimated, and sculpture is simplified. The year is when it was completed."
 }

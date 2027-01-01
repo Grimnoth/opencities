@@ -1,0 +1,20 @@
+{
+  "id": "copacabana-promenade-7",
+  "name": "Copacabana Promenade",
+  "building": "w42292908",
+  "by": "andyszy",
+  "at": [
+    -22.964759,
+    -43.172172
+  ],
+  "source": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/rio-copacabana-promenade.mjs",
+  "license": "MIT",
+  "near": true,
+  "partly": true,
+  "replaces": [],
+  "open": true,
+  "notes": "Part 7 of 8 of the seafront promenade, from Copacabana to Leme. The shape of the black and white waves is from openly licensed photos on Wikimedia Commons. Their size, 6 m from crest to crest, is estimated from a cycle lane, palm trees and the width of the promenade in the photos. The promenade follows the map's line of the avenue. Its width is that of the sidewalk that the viewer draws, 7 m, and the city's aerial photo shows about the same. The cycle lane, kiosks and lifeguard posts are left out.",
+  "terrainFit": true,
+  "corners": [-2225,4,-1143,319,-1,161,-353,1,-94,213,0,107,246,-1,40,178,1,175,242,0,39,-31,0,69,134,0,-8,-30,0,69,136,0,-11,-31,0,68,138,1,-13,-32,0,68,141,0,-20,-32,0,68,141,-1,-21,-32,1,68,140,-2,-19,-31,1,69,462,0,139,-355,0,-88,216,1,104,107,-1,52,140,0,-17,-32,0,68,139,-1,-16,-31,1,68,139,-1,-17,-32,1,68,140,0,-18,217,-2,99,-140,2,19,108,0,49,140,0,-18,-31,0,68,139,0,-18,-31,0,68,140,0,-19,-31,0,68,139,0,-19,-30,0,68,356,1,78,-139,0,20,217,-1,98,31,1,-69,108,-1,49,-30,0,69,139,0,-20,109,0,49,217,0,98,-30,0,69,138,0,-20,80,0,117,29,0,-69,109,-1,49,-30,0,69,138,0,-20,-29,0,69,138,1,-20,-29,0,69],
+  "faces": [["#a09d96","plain",0,1,2,1,3,2,1,4,5,1,5,3,4,6,5,6,7,5,6,8,9,6,9,7,8,10,11,8,11,9,10,12,13,10,13,11,12,14,15,12,15,13,14,16,17,14,17,15,16,18,19,16,19,17,18,20,21,18,21,19,20,22,21,20,23,22,20,24,25,20,25,23,24,26,27,24,27,25,26,28,29,26,29,27,28,30,29,30,31,32,30,32,29,31,33,32,31,34,35,31,35,33,34,36,37,34,37,35,36,38,39,36,39,37,38,40,41,38,41,39,40,42,43,40,43,41,42,44,43,42,45,44,45,46,47,45,47,44,46,48,47,48,49,47,49,50,51,49,51,47,50,52,53,50,53,51,52,54,53,54,55,56,54,56,53,55,57,58,55,58,56,57,59,60,57,60,58]]
+}

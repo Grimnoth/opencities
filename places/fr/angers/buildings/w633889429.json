@@ -1,0 +1,22 @@
+{
+  "id": "w633889429",
+  "name": "Centre ophtalmologique Saint-Joseph",
+  "by": "Alexandrevbr",
+  "facts": {
+    "height": {
+      "value": 7.3,
+      "source": "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+      "checked": "2026-12-28"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/633889429",
+    "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+    "https://www.data.gouv.fr/datasets/mnt-lidar-hd"
+  ],
+  "notes": "IGN LiDAR HD, 50 cm grid. Highest filtered roof 44.720 m NGF, median ground 37.386 m. A small roof fixture sits near one side of the triangular plan. Roof edges, window pattern and colours are estimates. See SOURCES.md.",
+  "sections": [
+    {"outline":[[47.4559768,-0.5115184],[47.4560208,-0.5116341],[47.4561872,-0.5114973],[47.4561741,-0.5114597],[47.4559886,-0.5113176],[47.455941,-0.5114547],[47.4559873,-0.5114899],[47.4559929,-0.5115046]],"top":6.5,"wall":"#cecac0","windows":"bands","roof":"flat","roofColor":"#767b81"},
+    {"outline":[[47.4559939,-0.5114418],[47.4560042,-0.5114123],[47.4559802,-0.511394],[47.4559699,-0.5114235]],"base":6.5,"top":7.3,"wall":"#b4b6b2","windows":"none","roof":"flat","roofColor":"#737e87"}
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "id": "w99449257",
+  "name": "Confederate Hall",
+  "by": "groundscoreapp2",
+  "facts": {
+    "height": {
+      "value": 12.1,
+      "source": "https://www.usgs.gov/3d-elevation-program",
+      "checked": "2026-12-30"
+    }
+  },
+  "shapeSources": [
+    "https://www.usgs.gov/3d-elevation-program",
+    "https://www.openstreetmap.org/way/99449257"
+  ],
+  "notes": "Cruciform footprint from OpenStreetMap; main hall roof (6.2 m) and central cupola peak (12.1 m) above the 306.8 m average ground measured from the 2018 USGS 3DEP laser scan (GA_Statewide_B3_2018). Light gray Stone Mountain granite walls and dark slate cupola roof are estimated.",
+  "sections": [
+    {
+      "outline": [
+        [33.8117231, -84.1619138],
+        [33.8116175, -84.1617488],
+        [33.8114215, -84.1619305],
+        [33.8114128, -84.1619169],
+        [33.8113898, -84.1619383],
+        [33.8113717, -84.1619101],
+        [33.8113338, -84.1619453],
+        [33.8112984, -84.1619782],
+        [33.8113185, -84.1620096],
+        [33.8112984, -84.1620283],
+        [33.8113069, -84.1620415],
+        [33.8111147, -84.1622201],
+        [33.8112159, -84.1623778],
+        [33.8114077, -84.1621995],
+        [33.8114185, -84.1622164],
+        [33.8114398, -84.1621966],
+        [33.8114572, -84.1622238],
+        [33.8114916, -84.1621918],
+        [33.811534, -84.1621524],
+        [33.811517, -84.1621258],
+        [33.8115381, -84.1621062],
+        [33.8115298, -84.1620931]
+      ],
+      "base": 0,
+      "top": 6.2,
+      "roof": "flat",
+      "wall": "#bfb7a6",
+      "roofColor": "#6e7074",
+      "windows": "separate"
+    },
+    {
+      "outline": [
+        [33.8114204, -84.1622244],
+        [33.8115538, -84.1620639],
+        [33.8114204, -84.1619033],
+        [33.811287, -84.1620639]
+      ],
+      "base": 6.2,
+      "top": 12.1,
+      "roof": "pointed",
+      "roofHeight": 4.5,
+      "wall": "#d8d2c5",
+      "roofColor": "#53585c",
+      "windows": "glass"
+    }
+  ]
+}

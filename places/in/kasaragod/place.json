@@ -1,0 +1,415 @@
+{
+  "id": "in/kasaragod",
+  "name": "Kasaragod",
+  "region": "Kerala",
+  "country": "India",
+  "names": {
+    "zh": {
+      "name": "卡萨拉戈德",
+      "region": "喀拉拉邦"
+    },
+    "es": {
+      "name": "Kasaragod",
+      "region": "Kerala"
+    },
+    "fr": {
+      "name": "Kasaragod",
+      "region": "Kérala"
+    },
+    "ja": {
+      "name": "Kasaragod",
+      "region": "ケーララ州"
+    },
+    "de": {
+      "name": "Kasaragod",
+      "region": "Kerala"
+    },
+    "pt": {
+      "name": "Casrod",
+      "region": "Querala"
+    },
+    "it": {
+      "name": "Kasaragod",
+      "region": "Kerala"
+    },
+    "ko": {
+      "name": "Kasaragod",
+      "region": "케랄라"
+    },
+    "hi": {
+      "name": "कासरगोड",
+      "region": "केरल"
+    },
+    "pl": {
+      "name": "Kasaragod",
+      "region": "Kerala"
+    },
+    "ru": {
+      "name": "Касарагод",
+      "region": "Керала"
+    },
+    "he": {
+      "name": "קסרגוד",
+      "region": "קרלה"
+    },
+    "fi": {
+      "name": "Kasaragod",
+      "region": "Kerala"
+    },
+    "ar": {
+      "name": "كاساراجود",
+      "region": "كيرلا"
+    },
+    "id": {
+      "name": "Kasaragod",
+      "region": "Kerala"
+    },
+    "tr": {
+      "name": "Kasaragod",
+      "region": "Kerala"
+    },
+    "vi": {
+      "name": "Kasaragod",
+      "region": "Kerala"
+    },
+    "ne": {
+      "name": "Kasaragod",
+      "region": "Kerala"
+    },
+    "th": {
+      "name": "Kasaragod",
+      "region": "Kerala"
+    }
+  },
+  "kind": "city",
+  "center": [
+    12.47,
+    74.995
+  ],
+  "reach": 10000,
+  "population": 54172,
+  "populationSource": "https://www.openstreetmap.org/node/8779650703",
+  "qualifies": "Kasaragod has about 54,172 people.",
+  "osm": "node/8779650703",
+  "wikidata": "Q317217",
+  "style": "kasaragod",
+  "maintainers": [
+    "rajivjc"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 7196,
+    "drawn": 7196,
+    "recorded": 19,
+    "floors": 458,
+    "guessed": 6719,
+    "sections": 375,
+    "bridges": 160,
+    "trees": 60049,
+    "mappedTrees": 49,
+    "joined": 97038,
+    "blocks": 74016,
+    "canopy": 2261651
+  },
+  "relief": 100,
+  "built": "2026-12-28",
+  "added": "2026-12-28",
+  "view": {
+    "at": [
+      12.3927,
+      75.0322
+    ],
+    "facing": 35,
+    "distance": 620,
+    "rise": 0.35
+  },
+  "walk": {
+    "at": [
+      12.3944,
+      75.033
+    ],
+    "facing": 180
+  },
+  "landmarks": [
+    {
+      "id": "r22860172",
+      "name": "Bekal Fort",
+      "wikidata": "Q3519346"
+    },
+    {
+      "id": "w269790754",
+      "name": "Madhur Temple"
+    },
+    {
+      "id": "w361383630",
+      "name": "Malik Deenar Mosque"
+    },
+    {
+      "id": "w799197980",
+      "name": "Chandragiri Fort",
+      "wikidata": "Q3520635"
+    },
+    {
+      "id": "w1561069422",
+      "name": "Kasaragod Lighthouse",
+      "wikidata": "Q141523816"
+    }
+  ],
+  "private": [
+    "w802448856",
+    "w799286503",
+    "w966804094",
+    "w747844207",
+    "w795489669",
+    "w802535259",
+    "w802535260",
+    "w884095623",
+    "w884116748",
+    "w884121291",
+    "w884123371",
+    "w891133799",
+    "w955349140",
+    "w784833010",
+    "w891133356",
+    "w799351708",
+    "w787850969",
+    "w796839950",
+    "w796839952",
+    "w797235509",
+    "w797442134",
+    "w797965068",
+    "w802809005",
+    "w1220670150",
+    "w1220998649",
+    "w1224024895",
+    "w1015195350",
+    "w798174980",
+    "w798261813",
+    "w798267132",
+    "w799121450",
+    "w799121493",
+    "w799121494",
+    "w799327608",
+    "w799291652",
+    "w799291653",
+    "w798659285",
+    "w798659288",
+    "w799286498",
+    "w799291643",
+    "w799291661",
+    "w800206622",
+    "w801366742",
+    "w801680660",
+    "w803538818",
+    "w827065874",
+    "w951716940",
+    "w955855009",
+    "n7366665891",
+    "n9597225067",
+    "n9787670169",
+    "n9597183711",
+    "n9597288918",
+    "n9790676134",
+    "n9782866576",
+    "n9597252912",
+    "n9789622834",
+    "n9789628387",
+    "n9783707894",
+    "n7354914369",
+    "w361383060",
+    "w736410645",
+    "w736694680",
+    "w736695707",
+    "w789350838",
+    "w789772047",
+    "w790955023",
+    "w790955024",
+    "w790955025",
+    "w790955027",
+    "w793514275",
+    "w793514276",
+    "w793522507",
+    "w793522508",
+    "w794699114",
+    "w794699116",
+    "w794699125",
+    "w794699126",
+    "w794699131",
+    "w794784174",
+    "w794872982",
+    "w794872985",
+    "w794872986",
+    "w794872987",
+    "w794873000",
+    "w794873002",
+    "w794873003",
+    "w794873004",
+    "w795489672",
+    "w795631417",
+    "w795637746",
+    "w795637747",
+    "w795870651",
+    "w795871628",
+    "w795877785",
+    "w796873826",
+    "w797823406",
+    "w797823407",
+    "w797825072",
+    "w797825073",
+    "w797965067",
+    "w797965069",
+    "w797965071",
+    "w797965078",
+    "w798174076",
+    "w798190466",
+    "w798261814",
+    "w798290649",
+    "w798698311",
+    "w798986122",
+    "w799038314",
+    "w799038315",
+    "w799038316",
+    "w799038317",
+    "w799038318",
+    "w799038319",
+    "w799038320",
+    "w799038321",
+    "w799121449",
+    "w799290999",
+    "w799291667",
+    "w799315882",
+    "w799315883",
+    "w799315884",
+    "w799327609",
+    "w799327610",
+    "w799327611",
+    "w799327613",
+    "w799327615",
+    "w799327617",
+    "w799327618",
+    "w799327629",
+    "w799327630",
+    "w799327632",
+    "w799327633",
+    "w799327634",
+    "w799327635",
+    "w799327642",
+    "w799327646",
+    "w799327648",
+    "w799327649",
+    "w799327650",
+    "w799327652",
+    "w799327653",
+    "w799327654",
+    "w799330656",
+    "w799330657",
+    "w799330658",
+    "w799330662",
+    "w799330663",
+    "w799330664",
+    "w799330665",
+    "w799333168",
+    "w799333170",
+    "w799333171",
+    "w799333172",
+    "w799333173",
+    "w799333174",
+    "w799336969",
+    "w799336973",
+    "w799336975",
+    "w799336976",
+    "w799336983",
+    "w799336987",
+    "w799351690",
+    "w799351693",
+    "w799403100",
+    "w800196825",
+    "w800206626",
+    "w800398933",
+    "w800398937",
+    "w801366740",
+    "w803070014",
+    "w807444790",
+    "w807446712",
+    "w813602405",
+    "w822788169",
+    "w884123357",
+    "w884989492",
+    "w891134133",
+    "w894948868",
+    "w895687976",
+    "w905325053",
+    "w905437863",
+    "w922162914",
+    "w954837979",
+    "w954855443",
+    "w955855008",
+    "w956009437",
+    "w956010297",
+    "w956228527",
+    "w956280039",
+    "w956282340",
+    "w956284693",
+    "w956529998",
+    "w957197671",
+    "w964019845",
+    "w1012966356",
+    "w1017595434",
+    "w1042528853",
+    "w1042532509",
+    "w1096047687",
+    "w1221229913",
+    "w1221251417",
+    "w1222664560",
+    "w1222986478",
+    "w1222986479",
+    "w1254888327",
+    "w1335381064",
+    "w1360718260",
+    "w1411387539"
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights along the water"
+    },
+    {
+      "name": "OpenGeoHub, GEDTM30 v1.2, edited by OpenCities",
+      "license": "CC BY 4.0",
+      "url": "https://zenodo.org/records/18887460",
+      "used": "Bare ground, adjusted along the OpenStreetMap shoreline"
+    },
+    {
+      "name": "Overture Maps Foundation, from Microsoft Global ML Building Footprints and Google Open Buildings",
+      "license": "ODbL-1.0 (Microsoft); CC BY 4.0, also offered under ODbL-1.0 (Google)",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Houses that OpenStreetMap doesn't have"
+    },
+    {
+      "name": "Contains modified Copernicus Sentinel data 2025; ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.org/en/data-access",
+      "used": "Where the ground is green and trees stand, and where there is farmland"
+    },
+    {
+      "name": "rajivjc",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/kasaragod.mjs",
+      "used": "Shapes of Bekal Fort, Madhur Temple, Malik Deenar Mosque, Chandragiri Fort and Sri Mukhyaprana Temple"
+    },
+    {
+      "name": "Photographers on Wikimedia Commons",
+      "license": "CC BY, CC BY-SA and others, listed for each photo",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/places/in/kasaragod/SOURCES.md",
+      "used": "Photos that the landmarks are drawn after"
+    }
+  ]
+}

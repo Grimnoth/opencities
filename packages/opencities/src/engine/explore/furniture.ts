@@ -4,7 +4,7 @@ import type { Roads } from "./roads.ts";
 import type { Shop } from "./shops.ts";
 import type { Post, thingsOf } from "./things.ts";
 
-const kinds = ["hydrant", "bin", "bench", "planter"] as const;
+const kinds = ["hydrant", "bin", "bench", "planter", "wallace"] as const;
 type Kind = typeof kinds[number];
 export type Shape = Kind | "seat";
 type Row = [id: string, lat: number, lon: number, direction?: number | null, back?: number | null];
@@ -18,13 +18,13 @@ export type Placed = Point & { y: number; turn: number; tilt: number; posts: Pos
 export type Lanes = { net: Roads; walks: number };
 type Land = Pick<SceneData, "green" | "water" | "land" | "inland" | "islands" | "reach">;
 type Spot = (at: [number, number]) => readonly [number, number];
-const radius = { hydrant: 0.2, bin: 0.28, bench: 0.32, planter: 0.4 };
-const height = { hydrant: 0.775, bin: 0.93, bench: 0.845, seat: 0.467, planter: 1.02 };
+const radius = { hydrant: 0.2, bin: 0.28, bench: 0.32, planter: 0.4, wallace: 0.56 };
+const height = { hydrant: 0.775, bin: 0.93, bench: 0.845, seat: 0.467, planter: 1.02, wallace: 2.71 };
 const cell = (x: number) => Math.floor(x / 48);
 const distance = (a: Point, b: Point) => Math.hypot(a.x - b.x, a.z - b.z);
 const ramp = (w: number) => w === 7 || w >= 16;
 
-function grid<T extends Point>() {
+export function grid<T extends Point>() {
   const cells = new Map<number, T[]>();
   return {
     add(p: T) {
@@ -39,7 +39,7 @@ function grid<T extends Point>() {
 }
 
 /** Index the edges by row. A single shore can run the length of the map. */
-function areas() {
+export function areas() {
   const rows = new Map<number, Map<number[], number[]>>();
   return {
     *add(ring: number[]) {
@@ -80,12 +80,12 @@ function seed(x: number, z: number, salt: number) {
 
 /** How often a spot gets something, and how often each kind, by street. The spacing and most shares follow Jetpack City. Planters get less, because they are the rarest kind on every map so far. */
 const STREETS = {
-  shops: { chance: 0.62, hydrant: 1, bin: 2, bench: 2, planter: 1 },
-  wide: { chance: 0.3, hydrant: 2, bin: 2, bench: 1.5, planter: 0 },
-  homes: { chance: 0.12, hydrant: 3, bin: 1, bench: 1, planter: 0 },
+  shops: { chance: 0.62, hydrant: 1, bin: 2, bench: 2, planter: 1, wallace: 0 },
+  wide: { chance: 0.3, hydrant: 2, bin: 2, bench: 1.5, planter: 0, wallace: 0 },
+  homes: { chance: 0.12, hydrant: 3, bin: 1, bench: 1, planter: 0, wallace: 0 },
 };
 /** The least room between two estimates of one kind, in meters. */
-const APART = { hydrant: 40, bin: 16, bench: 9, planter: 8 };
+const APART = { hydrant: 40, bin: 16, bench: 9, planter: 8, wallace: 8 };
 
 /** Like the lamps, these are typical. Try a spot every 5.2 m along both sides of each street, up to 25 m from the crossing. `free` leaves out kinds that the map already has nearby. */
 function estimates(c: Corner, street: keyof typeof STREETS, free: (kind: Kind, x: number, z: number) => boolean) {
@@ -135,7 +135,7 @@ export function furniturePlan(file: FurnitureFile, roads: Roads, spot: Spot, lan
     // The same numbers as `spot`, without making a pair for each of 20,000 rows.
     const [x0, z0] = spot([0, 0]), [x1, z1] = spot([1, 1]), east = (b: number) => x0 + b * (x1 - x0), south = (a: number) => z0 + a * (z1 - z0);
     let n = 0, work = 0;
-    for (const kind of kinds) for (const [, a, b, facing, back] of file.spots[kind]) {
+    for (const kind of kinds) for (const [, a, b, facing, back] of file.spots[kind] ?? []) {
       n++;
       if (now(east(b), south(a))) {
         const [x, z] = spot([a, b]);

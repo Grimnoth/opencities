@@ -1,0 +1,15 @@
+{
+  "id": "w1284877125",
+  "name": "Edifici a prop del carrer de Murillo",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json"
+  ],
+  "notes": "Mapped outline and overall height. Open floor data show a change from 5 levels to 6 levels. Lower roof heights and plaster colors are estimates. The street indicates the vicinity only. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3728785,2.1622335],[41.3728336,2.1622156],[41.3728202,2.1622814],[41.3729235,2.1623233],[41.3729369,2.1622575],[41.37291,2.1622455]],"top":17.6,"wall":"#d5cfc2","windows":"separate","roofColor":"#a9a59c"},
+    {"outline":[[41.3728959,2.1623122],[41.3729101,2.1622456],[41.3728341,2.1622158],[41.3728206,2.1622816]],"base":17.6,"top":21,"wall":"#d5cfc2","windows":"separate","roofColor":"#a9a59c"}
+  ]
+}

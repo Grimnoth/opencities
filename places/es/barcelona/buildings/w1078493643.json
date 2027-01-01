@@ -1,0 +1,18 @@
+{
+  "id": "w1078493643",
+  "name": "Edifici al passeig de l'Exposició",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/street.json"
+  ],
+  "notes": "Mapped outline and overall height. Estimated plaster and roof colors. Ground-floor glazing near n3964810077. The map locates the premises. Door position, width and finish are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3714008,2.1606291],[41.3712796,2.1607907],[41.3712885,2.1608087],[41.3713065,2.1608207],[41.3714098,2.1608267]],"top":17.5,"wall":"#dccbaa","windows":"separate","roofColor":"#b08a74"},
+    {"outline":[[41.3714093,2.1607922],[41.3714061,2.1607234],[41.3714044,2.1607235],[41.3714075,2.1607923]],"top":3.15,"wall":"#8c6853","windows":"none","roofColor":"#8c6853"},
+    {"outline":[[41.3714079,2.1607425],[41.3714071,2.1607253],[41.3714059,2.1607254],[41.3714067,2.1607426]],"top":2.77,"wall":"#4c4940","windows":"none","roofColor":"#4c4940"},
+    {"outline":[[41.3714098,2.1607901],[41.3714088,2.1607683],[41.3714079,2.1607684],[41.3714088,2.1607902]],"base":0.31,"top":2.77,"wall":"#485456","windows":"none","roofColor":"#485456"},
+    {"outline":[[41.3714088,2.1607664],[41.3714078,2.1607446],[41.3714068,2.1607447],[41.3714078,2.1607665]],"base":0.31,"top":2.77,"wall":"#485456","windows":"none","roofColor":"#485456"}
+  ]
+}

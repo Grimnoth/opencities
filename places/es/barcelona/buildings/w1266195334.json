@@ -1,0 +1,19 @@
+{
+  "id": "w1266195334",
+  "name": "Edifici a prop del carrer Nou de la Rambla",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/street.json"
+  ],
+  "notes": "Mapped outline and overall height. Open floor data show a change from 6 levels to 7 levels. Lower roof heights and plaster colors are estimates. The street indicates the vicinity only. Ground-floor glazing near n11617295979. The map locates the premises. Door position, width and finish are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3739251,2.1690463],[41.3738622,2.1689805],[41.3738263,2.1690344],[41.3738083,2.1690703],[41.3738712,2.1691361],[41.3739116,2.1690703]],"top":21,"wall":"#d5cfc2","windows":"separate","roofColor":"#a9a59c"},
+    {"outline":[[41.3738083,2.1690703],[41.3738712,2.1691361],[41.3739119,2.1690697],[41.3738478,2.1690021],[41.3738264,2.1690342]],"base":21,"top":24.5,"wall":"#d5cfc2","windows":"separate","roofColor":"#a9a59c"},
+    {"outline":[[41.3739164,2.1690355],[41.3738821,2.1689996],[41.373881,2.1690014],[41.3739153,2.1690374]],"top":3.48,"wall":"#a79079","windows":"none","roofColor":"#a79079"},
+    {"outline":[[41.3738924,2.1690089],[41.3738839,2.169],[41.3738831,2.1690012],[41.3738917,2.1690102]],"top":3.1,"wall":"#4c4940","windows":"none","roofColor":"#4c4940"},
+    {"outline":[[41.3739156,2.1690336],[41.3738935,2.1690104],[41.3738929,2.1690115],[41.373915,2.1690346]],"base":0.31,"top":3.1,"wall":"#575251","windows":"none","roofColor":"#575251"}
+  ]
+}

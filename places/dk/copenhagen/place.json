@@ -106,8 +106,10 @@
     "guessed": 1047,
     "sections": 22140,
     "bridges": 379,
-    "trees": 76277,
-    "mappedTrees": 27207
+    "trees": 76250,
+    "mappedTrees": 27203,
+    "joined": 23354,
+    "blocks": 14462
   },
   "relief": 24,
   "built": "2026-12-26",
@@ -159,6 +161,7 @@
       "url": "https://www.dmikg.dk/om-dmi-kort-og-grunddata/vilkaar-og-priser",
       "name": "Klimadatastyrelsen, Danmarks Højdemodel (DHM/Overflade), and GeoDanmark spring orthophoto, edited by OpenCities",
       "used": "Heights, shapes and colors of roofs"
-    }
+    },
+    {"name":"andyszy","license":"MIT","url":"https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/copenhagen-superkilen.mjs","used":"Paving of two squares in Superkilen"}
   ]
 }

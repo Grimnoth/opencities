@@ -1,0 +1,58 @@
+{
+  "id": "w310518252",
+  "name": "Pearl Court Kotoni 2-jo",
+  "by": "gdilla",
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/310518252"
+  ],
+  "notes": "The height is estimated from its 14 floors on OpenStreetMap at 3.5 m each, because the height from the survey was too low for them. The outline is OpenStreetMap's. The plain shape and the color are estimated too.",
+  "sections": [
+    {
+      "outline": [
+        [
+          43.0753844,
+          141.3007926
+        ],
+        [
+          43.0755844,
+          141.3010127
+        ],
+        [
+          43.0754817,
+          141.3011876
+        ],
+        [
+          43.0753324,
+          141.3010233
+        ],
+        [
+          43.0753556,
+          141.3009838
+        ],
+        [
+          43.0753219,
+          141.3009467
+        ],
+        [
+          43.0753305,
+          141.3009321
+        ],
+        [
+          43.0753054,
+          141.3009044
+        ],
+        [
+          43.0753678,
+          141.3007981
+        ],
+        [
+          43.0753759,
+          141.300807
+        ]
+      ],
+      "top": 49.0,
+      "wall": "#cbc7bd",
+      "windows": "auto"
+    }
+  ]
+}

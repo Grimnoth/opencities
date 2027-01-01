@@ -1,0 +1,50 @@
+{
+  "id": "rodenkirchener-bruecke",
+  "name": "Rodenkirchener Brücke",
+  "by": "andyszy",
+  "type": "suspension",
+  "deck": 17,
+  "lowest": 2,
+  "width": 48,
+  "cables": [
+    -24,
+    0,
+    24
+  ],
+  "color": "#6f9a83",
+  "legs": 3,
+  "legThickness": 1.6,
+  "towerWidth": 48,
+  "crossbars": [],
+  "towers": [
+    {
+      "at": [
+        50.90104,
+        6.99212
+      ],
+      "top": 59
+    },
+    {
+      "at": [
+        50.89831,
+        6.98894
+      ],
+      "top": 59
+    }
+  ],
+  "ends": [
+    [
+      50.90173,
+      6.99292
+    ],
+    [
+      50.89763,
+      6.98814
+    ]
+  ],
+  "shapeSources": [
+    "https://www.kuladig.de/Objektansicht/Drucken/O-89010-20140324-3",
+    "https://www.openstreetmap.org/way/375987759"
+  ],
+  "notes": "KuLaDig says that the pylons are nearly 60 m high, the middle span is 378 m, the bridge is 52.3 m wide, and that it has had three main cables since 1995. OpenStreetMap has the piers. The distance between the ropes, the places of the cables across the road and the thickness of the steel are estimated."
+}

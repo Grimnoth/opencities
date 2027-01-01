@@ -1,0 +1,29 @@
+{
+  "about": "Córdoba, on a plain below the Sierras Chicas: tall apartment towers of bare red brick around a white and cream colonial center, over low houses with flat gray roofs, sheet metal and some clay tile.",
+  "walls": [
+    "#b4735a",
+    "#e6dfd1",
+    "#a9654d",
+    "#d6cab5",
+    "#c28a6e",
+    "#ece7dc",
+    "#c8c3b9"
+  ],
+  "roofs": [
+    "#a9a59c",
+    "#959189",
+    "#bab4a9"
+  ],
+  "ground": "#a59d88",
+  "road": "#646467",
+  "green": "#5f7f45",
+  "tiles": [
+    "#a4634b",
+    "#94958f",
+    "#ae7050",
+    "#8b8d8c"
+  ],
+  "wild": "#5b7343",
+  "clear": 30000,
+  "glass": 0.25
+}

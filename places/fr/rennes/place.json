@@ -92,7 +92,7 @@
   "qualifies": "Rennes has about 225,081 people.",
   "osm": "relation/54517",
   "wikidata": "Q647",
-  "style": "city",
+  "style": "rennes",
   "maintainers": [
     "GuillaumeASSIER"
   ],
@@ -110,9 +110,11 @@
     "guessed": 1440,
     "sections": 15316,
     "bridges": 705,
-    "trees": 100000,
-    "mappedTrees": 50677,
-    "canopy": 236714
+    "trees": 99974,
+    "mappedTrees": 50667,
+    "canopy": 236714,
+    "joined": 12873,
+    "blocks": 8773
   },
   "relief": 47,
   "built": "2026-12-27",

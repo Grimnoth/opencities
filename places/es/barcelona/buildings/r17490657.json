@@ -1,0 +1,17 @@
+{
+  "id": "r17490657",
+  "name": "Edifici al carrer de Blesa",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/street.json"
+  ],
+  "notes": "Mapped outline and overall height. Estimated plaster and roof colors. Ground-floor glazing near n5994481885. The map locates the premises. Door position, width and finish are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3726719,2.1673641],[41.372663,2.1673581],[41.372654,2.1673461],[41.372627,2.167424],[41.3726405,2.1675018],[41.372663,2.1675257],[41.3727393,2.1676036],[41.3727483,2.1675856],[41.3727034,2.1675437],[41.3727258,2.1675078],[41.3727079,2.1674898],[41.3727303,2.1674539],[41.3727438,2.1674719],[41.3727708,2.16743]],"top":17.5,"wall":"#b58a6a","windows":"separate","roofColor":"#b08a74"},
+    {"outline":[[41.3726267,2.1674283],[41.3726366,2.1674853],[41.3726383,2.1674848],[41.3726284,2.1674278]],"top":2.98,"wall":"#a08067","windows":"none","roofColor":"#a08067"},
+    {"outline":[[41.3726262,2.1674306],[41.3726287,2.1674448],[41.3726298,2.1674445],[41.3726274,2.1674302]],"top":2.6,"wall":"#5f5651","windows":"none","roofColor":"#5f5651"},
+    {"outline":[[41.3726292,2.1674467],[41.3726356,2.1674835],[41.3726366,2.1674832],[41.3726302,2.1674464]],"base":0.31,"top":2.6,"wall":"#485456","windows":"none","roofColor":"#485456"}
+  ]
+}

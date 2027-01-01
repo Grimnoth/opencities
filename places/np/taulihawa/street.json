@@ -1,0 +1,379 @@
+{
+  "source": "OpenStreetMap contributors",
+  "license": "ODbL",
+  "read": "2026-12-30",
+  "timeZone": "Asia/Kathmandu",
+  "raised": {},
+  "buried": [],
+  "shops": [
+    {
+      "id": "n9767037313",
+      "name": "Mega Bank",
+      "kind": "bank",
+      "at": [
+        27.54413,
+        83.05597
+      ]
+    },
+    {
+      "id": "n9767037315",
+      "name": "Mega Bank Nepal Limited",
+      "kind": "bank",
+      "at": [
+        27.54465,
+        83.05573
+      ]
+    },
+    {
+      "id": "n9767087018",
+      "name": "Laxmi Bank Limited",
+      "kind": "bank",
+      "at": [
+        27.54481,
+        83.05881
+      ]
+    },
+    {
+      "id": "n9771216500",
+      "name": "New Poudel Restaurant",
+      "kind": "restaurant",
+      "at": [
+        27.54226,
+        83.05095
+      ]
+    },
+    {
+      "id": "n9771216501",
+      "name": "Hamro Chautari Cafe",
+      "kind": "cafe",
+      "at": [
+        27.54426,
+        83.05209
+      ]
+    },
+    {
+      "id": "n9771216502",
+      "name": "Baba Hotel and Restaurant",
+      "kind": "restaurant",
+      "at": [
+        27.54342,
+        83.05538
+      ]
+    },
+    {
+      "id": "n9771216503",
+      "name": "Ghimire Chiya Pasal",
+      "kind": "cafe",
+      "at": [
+        27.54482,
+        83.05706
+      ]
+    },
+    {
+      "id": "n9771216504",
+      "name": "Golden Cakes and Cafe",
+      "kind": "cafe",
+      "at": [
+        27.54573,
+        83.05467
+      ]
+    },
+    {
+      "id": "n9771216505",
+      "name": "Pokharel Hotel and Restaurant",
+      "kind": "restaurant",
+      "at": [
+        27.54437,
+        83.05935
+      ]
+    },
+    {
+      "id": "n9771216506",
+      "name": "Lala Nasta Pasal",
+      "kind": "restaurant",
+      "at": [
+        27.54466,
+        83.05767
+      ]
+    },
+    {
+      "id": "n9771216507",
+      "name": "New Royal Restaurant",
+      "kind": "restaurant",
+      "at": [
+        27.54649,
+        83.05547
+      ]
+    },
+    {
+      "id": "n9771216508",
+      "name": "Swagatam Restaurant",
+      "kind": "restaurant",
+      "at": [
+        27.54611,
+        83.05689
+      ]
+    },
+    {
+      "id": "n9771216509",
+      "name": "Luscious Lounge and Restaurant",
+      "kind": "cafe",
+      "at": [
+        27.55297,
+        83.05889
+      ]
+    },
+    {
+      "id": "n9771216511",
+      "name": "Aroma Restaurant",
+      "kind": "restaurant",
+      "at": [
+        27.55679,
+        83.05238
+      ]
+    },
+    {
+      "id": "n9771216512",
+      "name": "Sen Hotel and Restraurant",
+      "kind": "restaurant",
+      "at": [
+        27.55678,
+        83.0541
+      ]
+    },
+    {
+      "id": "n9771216513",
+      "name": "Raja Cafe and Khaja Ghar",
+      "kind": "cafe",
+      "at": [
+        27.55596,
+        83.0526
+      ]
+    },
+    {
+      "id": "n9771216514",
+      "name": "Prakash Pauroti",
+      "kind": "cafe",
+      "at": [
+        27.56323,
+        83.05222
+      ]
+    },
+    {
+      "id": "n9771216515",
+      "name": "Simran Restro and Dhawa",
+      "kind": "restaurant",
+      "at": [
+        27.56357,
+        83.05259
+      ]
+    },
+    {
+      "id": "n9771216516",
+      "name": "Small Heaven Cottage and Restaurant",
+      "kind": "restaurant",
+      "at": [
+        27.56996,
+        83.06867
+      ]
+    },
+    {
+      "id": "n9798090146",
+      "name": "GMBFL",
+      "kind": "bank",
+      "at": [
+        27.55618,
+        83.04092
+      ]
+    },
+    {
+      "id": "n9798090147",
+      "name": "MahuliMF",
+      "kind": "bank",
+      "at": [
+        27.55035,
+        83.05244
+      ]
+    },
+    {
+      "id": "n9798090148",
+      "name": "NADEP",
+      "kind": "bank",
+      "at": [
+        27.54869,
+        83.05232
+      ]
+    },
+    {
+      "id": "n9798090149",
+      "name": "Swabhiman",
+      "kind": "bank",
+      "at": [
+        27.54794,
+        83.05536
+      ]
+    },
+    {
+      "id": "n9798090150",
+      "name": "Kamana",
+      "kind": "bank",
+      "at": [
+        27.54777,
+        83.05315
+      ]
+    },
+    {
+      "id": "n9798090151",
+      "name": "Citizen",
+      "kind": "bank",
+      "at": [
+        27.54694,
+        83.05281
+      ]
+    },
+    {
+      "id": "n9798090152",
+      "name": "ForwardMF",
+      "kind": "bank",
+      "at": [
+        27.54689,
+        83.0535
+      ]
+    },
+    {
+      "id": "n9798090153",
+      "name": "NMB",
+      "kind": "bank",
+      "at": [
+        27.54464,
+        83.05977
+      ]
+    },
+    {
+      "id": "n9798090154",
+      "name": "Mega",
+      "kind": "bank",
+      "at": [
+        27.54472,
+        83.05575
+      ]
+    },
+    {
+      "id": "n9798090155",
+      "name": "Shree",
+      "kind": "bank",
+      "at": [
+        27.54466,
+        83.05363
+      ]
+    },
+    {
+      "id": "n9798090156",
+      "name": "Laxmi",
+      "kind": "bank",
+      "at": [
+        27.54455,
+        83.05883
+      ]
+    },
+    {
+      "id": "n9798090157",
+      "name": "CBL",
+      "kind": "bank",
+      "at": [
+        27.54454,
+        83.05754
+      ]
+    },
+    {
+      "id": "n9798090158",
+      "name": "EBL",
+      "kind": "bank",
+      "at": [
+        27.54447,
+        83.05939
+      ]
+    },
+    {
+      "id": "n9798090159",
+      "name": "RBB",
+      "kind": "bank",
+      "at": [
+        27.54446,
+        83.05924
+      ]
+    },
+    {
+      "id": "n9798090160",
+      "name": "UnnatiMF",
+      "kind": "bank",
+      "at": [
+        27.54352,
+        83.06522
+      ]
+    },
+    {
+      "id": "n9798090161",
+      "name": "CivilMF",
+      "kind": "bank",
+      "at": [
+        27.54261,
+        83.05938
+      ]
+    },
+    {
+      "id": "n9798090162",
+      "name": "Manakamana",
+      "kind": "bank",
+      "at": [
+        27.54241,
+        83.05166
+      ]
+    },
+    {
+      "id": "n9798090164",
+      "name": "Super",
+      "kind": "bank",
+      "at": [
+        27.51768,
+        83.03957
+      ]
+    },
+    {
+      "id": "n9798090165",
+      "name": "NEPALGBB",
+      "kind": "bank",
+      "at": [
+        27.51482,
+        83.02998
+      ]
+    },
+    {
+      "id": "n9798090167",
+      "name": "EBL",
+      "kind": "bank",
+      "at": [
+        27.56162,
+        83.0549
+      ]
+    },
+    {
+      "id": "n9798090170",
+      "name": "ADBNL",
+      "kind": "bank",
+      "at": [
+        27.55369,
+        83.05195
+      ]
+    },
+    {
+      "id": "w1044506148",
+      "name": "Agricultural Development Bank",
+      "kind": "bank",
+      "at": [
+        27.54529,
+        83.0567
+      ]
+    }
+  ]
+}

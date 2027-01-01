@@ -1,0 +1,396 @@
+{
+  "id": "in/kumarakom",
+  "name": "Kumarakom",
+  "region": "Kerala",
+  "country": "India",
+  "names": {
+    "zh": {
+      "name": "Kumarakom",
+      "region": "喀拉拉邦"
+    },
+    "es": {
+      "name": "Kumarakom",
+      "region": "Kerala"
+    },
+    "fr": {
+      "name": "Kumarakom",
+      "region": "Kérala"
+    },
+    "ja": {
+      "name": "Kumarakom",
+      "region": "ケーララ州"
+    },
+    "de": {
+      "name": "Kumarakom",
+      "region": "Kerala"
+    },
+    "pt": {
+      "name": "Kumarakom",
+      "region": "Querala"
+    },
+    "it": {
+      "name": "Kumarakom",
+      "region": "Kerala"
+    },
+    "ko": {
+      "name": "Kumarakom",
+      "region": "케랄라"
+    },
+    "hi": {
+      "name": "कुमरकम",
+      "region": "केरल"
+    },
+    "pl": {
+      "name": "Kumarakom",
+      "region": "Kerala"
+    },
+    "ru": {
+      "name": "Kumarakom",
+      "region": "Керала"
+    },
+    "he": {
+      "name": "Kumarakom",
+      "region": "קרלה"
+    },
+    "fi": {
+      "name": "Kumarakom",
+      "region": "Kerala"
+    },
+    "ar": {
+      "name": "کوماراکوم",
+      "region": "كيرلا"
+    },
+    "id": {
+      "name": "Kumarakom",
+      "region": "Kerala"
+    },
+    "tr": {
+      "name": "Kumarakom",
+      "region": "Kerala"
+    },
+    "vi": {
+      "name": "Kumarakom",
+      "region": "Kerala"
+    },
+    "ne": {
+      "name": "Kumarakom",
+      "region": "Kerala"
+    },
+    "th": {
+      "name": "Kumarakom",
+      "region": "Kerala"
+    }
+  },
+  "kind": "city",
+  "center": [
+    9.622,
+    76.41
+  ],
+  "reach": 6500,
+  "elevation": 0,
+  "population": 22422,
+  "populationSource": "https://www.census2011.co.in/data/village/628166-kumarakam-kerala.html",
+  "qualifies": "Kumarakom has about 22,422 people.",
+  "osm": "node/245584504",
+  "wikidata": "Q3521576",
+  "style": "kumarakom",
+  "maintainers": [
+    "rajivjc"
+  ],
+  "photos": null,
+  "most": 44200,
+  "counts": {
+    "mapped": 21011,
+    "drawn": 44200,
+    "recorded": 0,
+    "floors": 22,
+    "guessed": 44178,
+    "sections": 163,
+    "bridges": 12,
+    "trees": 98450,
+    "mappedTrees": 98450
+  },
+  "relief": 7,
+  "built": "2026-12-29",
+  "added": "2026-12-28",
+  "view": {
+    "at": [
+      9.5974,
+      76.4259
+    ],
+    "facing": 105,
+    "distance": 120,
+    "rise": 0.2
+  },
+  "walk": {
+    "at": [
+      9.59685,
+      76.42767
+    ],
+    "facing": 300
+  },
+  "landmarks": [
+    {
+      "id": "w965661846",
+      "name": "Kumarakom Bird Sanctuary",
+      "shape": [
+        {
+          "ends": [
+            [
+              9.6318,
+              76.4197
+            ],
+            [
+              9.6302,
+              76.4238
+            ]
+          ],
+          "width": 170,
+          "low": 0,
+          "high": 14
+        },
+        {
+          "ends": [
+            [
+              9.6303,
+              76.4238
+            ],
+            [
+              9.629,
+              76.4279
+            ]
+          ],
+          "width": 50,
+          "low": 0,
+          "high": 14
+        }
+      ]
+    },
+    {
+      "id": "w1276673380",
+      "name": "Kumarakom Boat Jetty"
+    },
+    {
+      "id": "w18757723",
+      "name": "Pathiramanal",
+      "names": {
+        "hi": "पातिरामणल"
+      },
+      "shape": [
+        {
+          "ends": [
+            [
+              9.616,
+              76.3848
+            ],
+            [
+              9.6205,
+              76.3856
+            ]
+          ],
+          "width": 300,
+          "low": 0,
+          "high": 16
+        }
+      ],
+      "wikidata": "Q7144785"
+    },
+    {
+      "id": "w1232494269",
+      "name": "Thanneermukkom Bund"
+    },
+    {
+      "id": "w665875097",
+      "name": "Vilakkumaram Paddy Fields",
+      "shape": [
+        {
+          "ends": [
+            [
+              9.569,
+              76.4227
+            ],
+            [
+              9.5642,
+              76.4238
+            ]
+          ],
+          "width": 300,
+          "low": 0,
+          "high": 1.2
+        }
+      ]
+    }
+  ],
+  "private": [
+    "w620246773",
+    "w620583683",
+    "w620615281",
+    "w620615282",
+    "w627584115",
+    "w628069110",
+    "w629893770",
+    "w629893772",
+    "w629893789",
+    "w690433160",
+    "w727377252",
+    "w895471826",
+    "w910296477",
+    "w956050794",
+    "w1235868900",
+    "w619686270",
+    "r8736908"
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights along the water"
+    },
+    {
+      "name": "OpenGeoHub, GEDTM30 v1.2, edited by OpenCities",
+      "license": "CC BY 4.0",
+      "url": "https://zenodo.org/records/18887460",
+      "used": "Bare ground"
+    },
+    {
+      "name": "Overture Maps Foundation, from Microsoft Global ML Building Footprints and Google Open Buildings",
+      "license": "ODbL-1.0 (Microsoft); CC BY 4.0, also offered under ODbL-1.0 (Google)",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Houses that OpenStreetMap doesn't have"
+    },
+    {
+      "name": "Meta and World Resources Institute, Canopy Height Maps v2 (2026), source imagery © 2016 Vantor",
+      "short": "Meta & WRI CHMv2, imagery © 2016 Vantor",
+      "license": "CC BY 4.0",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "used": "Where trees stand and how tall they are, estimated from canopy peaks"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Lines of the canals and streams. Their widths are estimates"
+    },
+    {
+      "name": "Contains modified Copernicus Sentinel data 2026; ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.org/en/data-access",
+      "used": "Where the ground is green and trees stand, and where there is farmland"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/1232494269",
+      "used": "Shape of Thanneermukkom Bund"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/1276673380",
+      "used": "Shape of Kumarakom Boat Jetty"
+    },
+    {
+      "name": "KartaView contributors",
+      "license": "CC BY-SA 4.0",
+      "url": "https://kartaview.org/details/8433545",
+      "used": "Photo for the shape of Thanneermukkom Bund"
+    },
+    {
+      "name": "Brendanpuck / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Thanneermukkom_Bund.JPG",
+      "used": "Photo for the shape of Thanneermukkom Bund"
+    },
+    {
+      "name": "Ezhuttukari / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Thanneermukkom_Bund_a_close_look.jpg",
+      "used": "Photo for the shape of Thanneermukkom Bund"
+    },
+    {
+      "name": "Vis M / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Kumaramangalam_Subramanyaswami_temple,_Kumarakom_07.jpg",
+      "used": "Photo for the shape of Sree Kumaramangalam Subramanyaswamy Temple"
+    },
+    {
+      "name": "Vis M / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Kumaramangalam_Subramanyaswami_temple,_Kumarakom_09.jpg",
+      "used": "Photo for the shape of Sree Kumaramangalam Subramanyaswamy Temple"
+    },
+    {
+      "name": "Vis M / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Vadakkumkara_Devi_Temple,_Kumarakom.jpg",
+      "used": "Photo for the shape of Vadakkumkara Devi Temple"
+    },
+    {
+      "name": "Vis M / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Vadakkumkara_Devi_Temple,_Kumarakom_-_wide_angle.jpg",
+      "used": "Photo for the shape of Vadakkumkara Devi Temple"
+    },
+    {
+      "name": "Vis M / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Attamangalam_Church_05.jpg",
+      "used": "Photo for the shape of St. John's Jacobite Syrian Church"
+    },
+    {
+      "name": "Vis M / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:St._John_the_Baptist_Church,_Kumarakom_-_canal_view_03.jpg",
+      "used": "Photo for the shape of St. John's Jacobite Syrian Church"
+    },
+    {
+      "name": "Vis M / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Puthenpally,_Kumarakom.jpg",
+      "used": "Photo for the shape of St. John's Orthodox Syrian Church"
+    },
+    {
+      "name": "Vis M / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:St._John%27s_Orthodox_Syrian_Church,_Kumarakom_10.jpg",
+      "used": "Photo for the shape of St. John's Orthodox Syrian Church"
+    },
+    {
+      "name": "Achuthan K V / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:BACKWATERS_OF_KUTTANAD.jpg",
+      "used": "Photo for the shape of Houseboats and canoes at Kumarakom Boat Jetty"
+    },
+    {
+      "name": "Achuthan K V / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:HOUSEBOAT_IN_KUTTANAD_LAKE_IN_ALAPPUZHA,KERALA.jpg",
+      "used": "Photo for the shape of Houseboats and canoes at Kumarakom Boat Jetty"
+    },
+    {
+      "name": "Navaneeth Krishnan S / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Pathiramanal_island_-_view_from_muhamma.jpg",
+      "used": "Photo for the shape of Houseboats and canoes at Kumarakom Boat Jetty"
+    },
+    {
+      "name": "Ashwin Kumar / Wikimedia Commons",
+      "license": "CC BY-SA 2.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Kumarakom_(23658063913).jpg",
+      "used": "Photo for the shape of Houseboats and canoes at Kumarakom Boat Jetty"
+    },
+    {
+      "name": "rajivjc",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/kumarakom.mjs",
+      "used": "Shapes drawn in code"
+    }
+  ]
+}

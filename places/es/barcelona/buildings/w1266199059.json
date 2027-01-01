@@ -1,0 +1,19 @@
+{
+  "id": "w1266199059",
+  "name": "Edifici al carrer Nou de la Rambla",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/street.json"
+  ],
+  "notes": "Mapped outline and overall height. Estimated plaster and roof colors. Ground-floor glazing near n10776457367, n13277438239. The map locates the premises. Door position, width and finish are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3733412,2.1684357],[41.3732828,2.1683818],[41.3732019,2.1685255],[41.3732064,2.1685315],[41.373193,2.1685674],[41.3731795,2.1685614],[41.3731346,2.1686333],[41.3732873,2.168747],[41.3733547,2.1685255],[41.3733457,2.1684776]],"top":28,"wall":"#c9a28a","windows":"separate","roofColor":"#b9a592"},
+    {"outline":[[41.3733157,2.1684105],[41.373286,2.1683831],[41.373285,2.168385],[41.3733147,2.1684124]],"top":3.31,"wall":"#ac8c75","windows":"none","roofColor":"#ac8c75"},
+    {"outline":[[41.3733149,2.1684084],[41.3733073,2.1684014],[41.3733067,2.1684027],[41.3733143,2.1684097]],"top":3,"wall":"#525d5e","windows":"none","roofColor":"#525d5e"},
+    {"outline":[[41.3733059,2.1684005],[41.3732876,2.1683835],[41.373287,2.1683846],[41.3733054,2.1684016]],"base":0.46,"top":3,"wall":"#525d5e","windows":"none","roofColor":"#525d5e"},
+    {"outline":[[41.3733392,2.1684322],[41.3733182,2.1684129],[41.3733172,2.1684148],[41.3733382,2.1684341]],"top":3.48,"wall":"#a79079","windows":"none","roofColor":"#a79079"},
+    {"outline":[[41.3733383,2.1684303],[41.3733199,2.1684132],[41.3733193,2.1684144],[41.3733377,2.1684314]],"top":3.17,"wall":"#525c60","windows":"none","roofColor":"#525c60"}
+  ]
+}

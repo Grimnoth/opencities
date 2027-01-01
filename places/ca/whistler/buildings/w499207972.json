@@ -1,0 +1,117 @@
+{
+ "id": "w499207972",
+ "name": "Audain Art Museum",
+ "by": "gdilla",
+ "shapeSources": [
+  "https://open.canada.ca/data/en/dataset/0fe65119-e96e-4a57-8bfe-9d9245fba06b",
+  "https://www.openstreetmap.org/way/499207972",
+  "https://audainartmuseum.com/architecture/"
+ ],
+ "notes": "Heights and roof slopes are read from Natural Resources Canada's laser scan at 1 m. The narrower base and the colors are estimated, from a page that describes its dark metal. No windows are drawn.",
+ "sections": [
+  {
+   "outline": [
+    [
+     50.117758,
+     -122.9532441
+    ],
+    [
+     50.1176777,
+     -122.9529813
+    ],
+    [
+     50.1186134,
+     -122.9523624
+    ],
+    [
+     50.1186809,
+     -122.9526199
+    ]
+   ],
+   "top": 4,
+   "roof": "flat",
+   "wall": "#33312e",
+   "windows": "none",
+   "roofColor": "#3f4346"
+  },
+  {
+   "outline": [
+    [
+     50.117747,
+     -122.9532896
+    ],
+    [
+     50.11871,
+     -122.9526384
+    ],
+    [
+     50.1186256,
+     -122.9523163
+    ],
+    [
+     50.1176473,
+     -122.9529633
+    ]
+   ],
+   "base": 4,
+   "top": 19,
+   "roof": "gable",
+   "roofHeight": 9.0,
+   "wall": "#4a4742",
+   "windows": "none",
+   "roofColor": "#3f4346"
+  },
+  {
+   "outline": [
+    [
+     50.1185825,
+     -122.9523943
+    ],
+    [
+     50.1184131,
+     -122.9524495
+    ],
+    [
+     50.1184177,
+     -122.9520071
+    ],
+    [
+     50.1185833,
+     -122.9520093
+    ]
+   ],
+   "top": 4,
+   "roof": "flat",
+   "wall": "#33312e",
+   "windows": "none",
+   "roofColor": "#3f4346"
+  },
+  {
+   "outline": [
+    [
+     50.1186049,
+     -122.9524228
+    ],
+    [
+     50.1186058,
+     -122.9519746
+    ],
+    [
+     50.1183956,
+     -122.9519718
+    ],
+    [
+     50.1183902,
+     -122.9524928
+    ]
+   ],
+   "base": 4,
+   "top": 18,
+   "roof": "gable",
+   "roofHeight": 9.0,
+   "wall": "#4a4742",
+   "windows": "none",
+   "roofColor": "#3f4346"
+  }
+ ]
+}

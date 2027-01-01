@@ -1,0 +1,58 @@
+{
+  "id": "w64920777",
+  "name": "Le 108",
+  "by": "omartineau",
+  "facts": {
+    "height": {
+      "value": 34.91,
+      "source": "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+      "checked": "2026-12-27"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/64920777",
+    "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+    "https://geoservices.ign.fr/bdortho",
+    "https://www.metropole-rouen-normandie.fr/sites/default/files/publication/2018/Brochure-habiter-la-seine.pdf#page=6"
+  ],
+  "notes": "Two plain sloping roof planes approximate the two opposing measured gradients. Middle lows around 18–19 m, high ends around 31 and 35 m. No individual cladding or glazing pattern. Plain sections from the OpenStreetMap plan and IGN LiDAR HD roof profiles. Colours and openings estimated. No signs or individual facade details. A recent design, so it stays this plain: see \"A building can be protected by its architect's copyright\" in BUILDING.md.",
+  "sections": [
+    {
+      "outline": [[49.4415419,1.071424], [49.4417961,1.0703768], [49.441817,1.0702908], [49.4417176,1.0702342], [49.441591,1.0701623], [49.4414456,1.0707489], [49.4413171,1.0712968], [49.4414068,1.0713464], [49.4414159,1.0713126], [49.4414377,1.0713221], [49.4414301,1.0713589], [49.4414811,1.0713886]],
+      "top": 5.1,
+      "wall": "#485962",
+      "roofColor": "#485962",
+      "windows": "glass"
+    },
+    {
+      "outline": [[49.4417046,1.0702266], [49.4414297,1.0713591], [49.4415417,1.0714234], [49.4418166,1.0702909]],
+      "base": 5.1,
+      "top": 31.54,
+      "wall": "#829ba5",
+      "roof": "slope",
+      "roofHeight": 13.92,
+      "slopeToward": 110,
+      "roofColor": "#899eab",
+      "windows": "glass"
+    },
+    {
+      "outline": [[49.4415915,1.0701618], [49.4415136,1.0704829], [49.4416267,1.0705478], [49.4417046,1.0702266]],
+      "base": 5.1,
+      "top": 18.89,
+      "wall": "#7c909c",
+      "roofColor": "#91a3ad",
+      "windows": "glass"
+    },
+    {
+      "outline": [[49.4415136,1.0704829], [49.4413166,1.0712943], [49.4414297,1.0713591], [49.4416267,1.0705478]],
+      "base": 5.1,
+      "top": 34.91,
+      "wall": "#7c909c",
+      "roof": "slope",
+      "roofHeight": 16.02,
+      "slopeToward": 290,
+      "roofColor": "#91a3ad",
+      "windows": "glass"
+    }
+  ]
+}

@@ -1,0 +1,164 @@
+{
+ "id": "w448360660",
+ "name": "Eighth Avenue Place West",
+ "by": "gdilla",
+ "facts": {
+  "height": {
+   "value": 176.7,
+   "source": "https://www.skyscrapercenter.com/building/eighth-avenue-place-west-tower/2223",
+   "checked": "2026-12-28"
+  }
+ },
+ "shapeSources": [
+  "https://data.calgary.ca/Base-Maps/3D-Buildings-Citywide/cchr-krqg",
+  "https://www.openstreetmap.org/way/448360660"
+ ],
+ "notes": "The parts of the crown are read from the City of Calgary's 3D model, whose top is about 170 m. The published height is 7.2 m higher than the parts drawn from it. A slim fin stands for that last part, and its width and place are estimated. Colors and windows are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     51.045615,
+     -114.073616
+    ],
+    [
+     51.045328,
+     -114.073659
+    ],
+    [
+     51.045184,
+     -114.073623
+    ],
+    [
+     51.045179,
+     -114.073573
+    ],
+    [
+     51.045148,
+     -114.073566
+    ],
+    [
+     51.045144,
+     -114.073273
+    ],
+    [
+     51.045166,
+     -114.073259
+    ],
+    [
+     51.045166,
+     -114.073216
+    ],
+    [
+     51.045337,
+     -114.073137
+    ],
+    [
+     51.045606,
+     -114.073152
+    ],
+    [
+     51.045701,
+     -114.073194
+    ],
+    [
+     51.045705,
+     -114.073566
+    ]
+   ],
+   "top": 123,
+   "windows": "auto"
+  },
+  {
+   "outline": [
+    [
+     51.045674,
+     -114.073566
+    ],
+    [
+     51.045278,
+     -114.073623
+    ],
+    [
+     51.045256,
+     -114.073223
+    ],
+    [
+     51.045647,
+     -114.073166
+    ]
+   ],
+   "top": 162.5,
+   "windows": "auto"
+  },
+  {
+   "outline": [
+    [
+     51.045646,
+     -114.073447
+    ],
+    [
+     51.045522,
+     -114.073465
+    ],
+    [
+     51.045512,
+     -114.073293
+    ],
+    [
+     51.045636,
+     -114.073275
+    ]
+   ],
+   "base": 162.5,
+   "top": 167.5,
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     51.045635,
+     -114.073414
+    ],
+    [
+     51.045604,
+     -114.073419
+    ],
+    [
+     51.045596,
+     -114.073289
+    ],
+    [
+     51.045627,
+     -114.073284
+    ]
+   ],
+   "base": 167.4,
+   "top": 169.5,
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     51.045612,
+     -114.073378
+    ],
+    [
+     51.045609,
+     -114.073326
+    ],
+    [
+     51.045619,
+     -114.073325
+    ],
+    [
+     51.045622,
+     -114.073377
+    ]
+   ],
+   "base": 169.5,
+   "top": 176.7,
+   "windows": "none"
+  }
+ ]
+}

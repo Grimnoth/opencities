@@ -1,0 +1,153 @@
+{
+  "id": "it/palermo",
+  "name": "Palermo",
+  "region": "Sicily",
+  "country": "Italy",
+  "names": {
+    "zh": {
+      "name": "巴勒莫",
+      "region": "西西里岛"
+    },
+    "es": {
+      "name": "Palermo",
+      "region": "Sicilia"
+    },
+    "fr": {
+      "name": "Palerme",
+      "region": "Sicile"
+    },
+    "ja": {
+      "name": "パレルモ",
+      "region": "シチリア州"
+    },
+    "de": {
+      "name": "Palermo",
+      "region": "Sizilien"
+    },
+    "pt": {
+      "name": "Palermo",
+      "region": "Sicília"
+    },
+    "it": {
+      "name": "Palermo",
+      "region": "Sicilia"
+    },
+    "ko": {
+      "name": "팔레르모",
+      "region": "시칠리아"
+    },
+    "hi": {
+      "name": "पलेर्मो",
+      "region": "Sicilia"
+    },
+    "pl": {
+      "name": "Palermo",
+      "region": "Sycylia"
+    },
+    "ru": {
+      "name": "Палермо",
+      "region": "Сицилия"
+    },
+    "he": {
+      "name": "פלרמו",
+      "region": "סיציליה"
+    },
+    "fi": {
+      "name": "Palermo",
+      "region": "Sisilia"
+    },
+    "ar": {
+      "name": "بلرم",
+      "region": "صقلية"
+    },
+    "id": {
+      "name": "Palermo",
+      "region": "Sicilia"
+    },
+    "tr": {
+      "name": "Palermo",
+      "region": "Sicilya"
+    },
+    "vi": {
+      "name": "Palermo",
+      "region": "Sicilia"
+    },
+    "ne": {
+      "name": "Palermo",
+      "region": "Sicilia"
+    },
+    "th": {
+      "name": "ปาแลร์โม",
+      "region": "แคว้นซิซิลี"
+    }
+  },
+  "kind": "city",
+  "center": [
+    38.1157,
+    13.3565
+  ],
+  "reach": 4200,
+  "population": 631479,
+  "populationSource": "https://www.openstreetmap.org/relation/39513",
+  "qualifies": "Palermo has about 631,479 people.",
+  "osm": "relation/39513",
+  "wikidata": "Q2656",
+  "style": "palermo",
+  "maintainers": [
+    "gdilla"
+  ],
+  "photos": null,
+  "most": 44200,
+  "counts": {
+    "mapped": 41783,
+    "drawn": 41783,
+    "recorded": 34628,
+    "floors": 346,
+    "guessed": 6809,
+    "sections": 4218,
+    "bridges": 280,
+    "trees": 29163,
+    "mappedTrees": 1994
+  },
+  "relief": 189,
+  "built": "2026-12-28",
+  "added": "2026-12-28",
+  "private": ["n12017197085", "n13688117017", "n5100394399", "n5100394400", "n5111559458", "n5124107207", "n5368378866", "n5374892117", "n5393448022", "n5395192246", "n5415833414", "n5415911763", "w279166073", "w279169566", "w280101087", "w280106563", "w81301838"],
+  "view": {
+    "at": [
+      38.1145,
+      13.3562
+    ],
+    "facing": 345,
+    "distance": 900,
+    "rise": 0.3
+  },
+  "walk": { "at": [38.11385, 13.35600], "facing": 10, "rise": -0.12 },
+  "landmarks": [
+    {"id":"w49750033","name":"Palermo Cathedral","names":{"zh":"巴勒莫主教座堂","es":"Catedral de Palermo","fr":"Cathédrale de Palerme","ja":"パレルモのドゥオーモ","de":"Kathedrale von Palermo","pt":"Catedral de Palermo","it":"Cattedrale di Palermo","pl":"Katedra w Palermo","ru":"Кафедральный собор Палермо","he":"קתדרלת פלרמו","fi":"Palermon katedraali","ar":"كاتدرائية باليرمو","id":"Katedral Palermo","tr":"Palermo Katedrali"}},
+    {"id":"w24937131","name":"Teatro Massimo","names":{"zh":"马西莫剧院","es":"Teatro Massimo Vittorio Emanuele","fr":"Teatro Massimo Vittorio Emanuele","ja":"テアトロ・マッシモ","de":"Teatro Massimo Vittorio Emanuele","pt":"Teatro Massimo Vittorio Emanuele","it":"Teatro Massimo Vittorio Emanuele","pl":"Teatro Massimo Vittorio Emanuele","ru":"Театр Массимо Витторио Эмануэле","he":"תיאטרו מאסימו ויטוריו אמנואלה","fi":"Teatro Massimo Vittorio Emanuele","ar":"مسرح ماسيمو فيكتور إيمانويل","tr":"Teatro Massimo Vittorio Emanuele"}},
+    {"id":"r395010","name":"Palazzo dei Normanni","names":{"zh":"诺曼王宫","es":"Palazzo dei Normanni","fr":"Palais des Normands","ja":"ノルマンニ宮殿","de":"Normannenpalast","pt":"Palazzo dei Normanni","it":"Palazzo dei Normanni","pl":"Palazzo dei Normanni","ru":"Палаццо Норманни","he":"פאלאצו דיי נורמני","fi":"Kuninkaallinen palatsi","ar":"بالاتسو دي نورماني","tr":"Palermo Kraliyet Sarayı"}},
+    {"id":"w186187084","name":"La Zisa","names":{"zh":"齐萨王宫","es":"Palacio de Zisa","fr":"Palais de la Zisa","ja":"ジーザ宮殿","de":"La Zisa","it":"La Zisa","pl":"Zisa","ru":"Циза","he":"לה זיסה","fi":"Zisan linna","ar":"قصر العزيزة","tr":"Zisa Sarayı"}},
+    {"id":"w86870886","name":"La Martorana","names":{"zh":"海军元帅圣母教堂","es":"Concatedral de Santa María del Almirante","fr":"Église de la Martorana de Palerme","ja":"マルトラーナ教会","it":"Chiesa della Martorana","hi":"मार्टोराना","pl":"Kościół Santa Maria dell'Ammiraglio","ru":"Марторана","he":"כנסיית סנטה מריה דל'אמיראליו","fi":"Martorana","tr":"Santa Maria dell'Ammiraglio"}}
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Regione Siciliana, SITR: Carta Tecnica Regionale 1:10.000 (2012-2013), edited by OpenCities",
+      "license": "CC BY 4.0",
+      "url": "https://www.sitr.regione.sicilia.it/download/download-carta-tecnica-regionale-10000/ata1213-shape/",
+      "used": "Ground heights, and heights of buildings that the map has no height for, up to the gutter"
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+ "id": "w316698639",
+ "name": "TD Tower",
+ "by": "gdilla",
+ "facts": {
+  "height": {
+   "value": 116,
+   "source": "https://data.edmonton.ca/d/sz3i-y5ze",
+   "checked": "2026-12-28"
+  }
+ },
+ "shapeSources": [
+  "https://data.edmonton.ca/d/sz3i-y5ze",
+  "https://www.openstreetmap.org/way/316698639"
+ ],
+ "notes": "The tower and the parts on its roof are read from the City of Edmonton's laser scan of June 2025. Thin masts are left out. Colors and windows are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     53.54336,
+     -113.493339
+    ],
+    [
+     53.543324,
+     -113.493331
+    ],
+    [
+     53.543369,
+     -113.492636
+    ],
+    [
+     53.543369,
+     -113.492583
+    ],
+    [
+     53.543656,
+     -113.492636
+    ],
+    [
+     53.543611,
+     -113.493377
+    ]
+   ],
+   "base": 8,
+   "top": 113.5,
+   "windows": "auto"
+  },
+  {
+   "outline": [
+    [
+     53.543538,
+     -113.492903
+    ],
+    [
+     53.543524,
+     -113.493129
+    ],
+    [
+     53.543437,
+     -113.493114
+    ],
+    [
+     53.543451,
+     -113.492888
+    ]
+   ],
+   "base": 113.5,
+   "top": 116,
+   "windows": "none"
+  }
+ ]
+}

@@ -1,0 +1,34 @@
+{
+  "id": "w341928651",
+  "name": "Dia Palace Kitadai Nishi",
+  "by": "gdilla",
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/341928651"
+  ],
+  "notes": "The height is estimated from its 13 floors on OpenStreetMap at 3.5 m each, because the height from the survey was too low for them. The outline is OpenStreetMap's. The plain shape and the color are estimated too.",
+  "sections": [
+    {
+      "outline": [
+        [
+          43.0842523,
+          141.3281673
+        ],
+        [
+          43.0843749,
+          141.3281695
+        ],
+        [
+          43.0843647,
+          141.3292153
+        ],
+        [
+          43.084242,
+          141.3292131
+        ]
+      ],
+      "top": 45.5,
+      "wall": "#cbc7bd",
+      "windows": "auto"
+    }
+  ]
+}

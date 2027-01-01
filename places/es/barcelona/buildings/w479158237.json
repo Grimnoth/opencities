@@ -1,0 +1,18 @@
+{
+  "id": "w479158237",
+  "name": "Edifici a la ronda de Sant Pau",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/street.json"
+  ],
+  "notes": "Mapped outline and overall height. Estimated plaster and roof colors. Ground-floor glazing near n14424074101. The map locates the premises. Door position, width and finish are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3772084,2.1648198],[41.376885,2.1643887],[41.3768266,2.1644666],[41.376885,2.1645384],[41.37715,2.1648976]],"top":22,"wall":"#d3b88c","windows":"separate","roofColor":"#a9a59c"},
+    {"outline":[[41.3771699,2.164873],[41.3772024,2.1648297],[41.3772012,2.1648281],[41.3771687,2.1648714]],"top":3.56,"wall":"#ac8c75","windows":"none","roofColor":"#ac8c75"},
+    {"outline":[[41.3771716,2.1648724],[41.3771797,2.1648616],[41.3771789,2.1648605],[41.3771708,2.1648713]],"top":3.18,"wall":"#5f5651","windows":"none","roofColor":"#5f5651"},
+    {"outline":[[41.3771807,2.1648599],[41.3771907,2.1648465],[41.37719,2.1648456],[41.37718,2.164859]],"base":0.31,"top":3.18,"wall":"#525d5e","windows":"none","roofColor":"#525d5e"},
+    {"outline":[[41.3771917,2.1648452],[41.3772018,2.1648318],[41.3772011,2.1648308],[41.377191,2.1648442]],"base":0.31,"top":3.18,"wall":"#525d5e","windows":"none","roofColor":"#525d5e"}
+  ]
+}

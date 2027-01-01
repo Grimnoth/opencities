@@ -1,0 +1,291 @@
+{
+  "id": "gb/birmingham",
+  "name": "Birmingham",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "伯明翰",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Birmingham",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Birmingham",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "バーミンガム",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Birmingham",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Birmingham",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Birmingham",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "버밍엄",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "बर्मिंघम",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Birmingham",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Бирмингем",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "ברמינגהאם",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Birmingham",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "برمنهام",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Birmingham",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Birmingham",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Birmingham",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "बर्मिङ्घम",
+      "region": "England"
+    },
+    "th": {
+      "name": "เบอร์มิงแฮม",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    52.4755,
+    -1.907
+  ],
+  "reach": 5500,
+  "completed": [
+    {
+      "id": "w976272904",
+      "why": "Wikipedia's list of the area's tallest buildings has South Central Tower among the finished ones, with 30 floors, 98 m and 2025 as its year. OpenStreetMap still calls it a construction site.",
+      "source": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_and_structures_in_the_Birmingham_metropolitan_area",
+      "checked": "2026-12-27"
+    }
+  ],
+  "population": 1036878,
+  "populationSource": "https://www.openstreetmap.org/node/17861291",
+  "qualifies": "Birmingham has about 1,036,878 people.",
+  "osm": "relation/162378",
+  "wikidata": "Q2256",
+  "style": "birmingham",
+  "maintainers": [
+    "jasoncartwright"
+  ],
+  "photos": null,
+  "most": 44200,
+  "counts": {
+    "mapped": 123507,
+    "drawn": 44200,
+    "recorded": 43637,
+    "floors": 58,
+    "guessed": 505,
+    "sections": 26248,
+    "bridges": 706,
+    "trees": 87103,
+    "mappedTrees": 72854,
+    "joined": 79307,
+    "blocks": 38696
+  },
+  "relief": 98,
+  "built": "2026-12-27",
+  "added": "2026-12-27",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Environment Agency, LIDAR Composite 1 m (2022) and LIDAR Point Cloud (2024), edited by OpenCities",
+      "license": "OGL-UK-3.0",
+      "url": "https://environment.data.gov.uk/survey",
+      "notice": "© Environment Agency copyright and/or database right 2022 and 2024. All rights reserved.",
+      "used": "Ground heights, and heights and shapes of roofs"
+    },
+    {
+      "name": "Environment Agency, LIDAR Composite 1 m (2022) and LIDAR Point Cloud (2024), edited by OpenCities",
+      "license": "OGL-UK-3.0",
+      "url": "https://environment.data.gov.uk/survey",
+      "notice": "© Environment Agency copyright and/or database right 2022 and 2024. All rights reserved.",
+      "used": "Positions and heights of trees"
+    }
+  ],
+  "private": ["w1016167746"],
+  "landmarks": [
+    {
+      "id": "w17273169",
+      "name": "Selfridges Building",
+      "wikidata": "Q7448350",
+      "names": {
+        "es": "Edificio Selfridges",
+        "ru": "Селфриджес Билдинг"
+      }
+    },
+    {
+      "id": "w195934961",
+      "name": "Library of Birmingham",
+      "names": {
+        "zh": "伯明翰图书馆",
+        "es": "Biblioteca de Birmingham",
+        "fr": "Bibliothèque de Birmingham",
+        "ja": "バーミンガム公共図書館",
+        "de": "Library of Birmingham",
+        "pt": "Biblioteca de Birmingham",
+        "it": "Biblioteca di Birmingham",
+        "ru": "Бирмингемская библиотека",
+        "ar": "مكتبة برمنغهام",
+        "id": "Perpustakaan Birmingham",
+        "tr": "Birmingham Kütüphanesi"
+      }
+    },
+    {
+      "id": "n205704",
+      "name": "Spaghetti Junction",
+      "wikidata": "Q986428",
+      "shape": [
+        {
+          "ends": [
+            [
+              52.51372,
+              -1.86705
+            ],
+            [
+              52.511025,
+              -1.86491
+            ]
+          ],
+          "width": 44,
+          "low": 18,
+          "high": 29
+        },
+        {
+          "ends": [
+            [
+              52.511025,
+              -1.86491
+            ],
+            [
+              52.508375,
+              -1.859006
+            ]
+          ],
+          "width": 44,
+          "low": 22,
+          "high": 32
+        },
+        {
+          "ends": [
+            [
+              52.51175,
+              -1.8643
+            ],
+            [
+              52.5099,
+              -1.86698
+            ]
+          ],
+          "width": 16,
+          "low": 24,
+          "high": 39
+        }
+      ],
+      "names": {
+        "zh": "格瑞夫里山立交桥",
+        "de": "Gravelly Hill Interchange",
+        "it": "Gravelly Hills Interchange",
+        "pl": "Węzeł autostradowy Gravelly Hill"
+      }
+    },
+    {
+      "id": "w23136743",
+      "name": "Villa Park",
+      "wikidata": "Q175339",
+      "names": {
+        "zh": "維拉公園球場",
+        "es": "Villa Park",
+        "fr": "Villa Park",
+        "ja": "ヴィラ・パーク",
+        "de": "Villa Park",
+        "pt": "Villa Park",
+        "it": "Villa Park",
+        "ko": "빌라 파크",
+        "pl": "Villa Park",
+        "ru": "Вилла Парк",
+        "he": "וילה פארק",
+        "fi": "Villa Park",
+        "ar": "ملعب فيلا بارك",
+        "id": "Villa Park",
+        "tr": "Villa Park",
+        "vi": "Sân vận động Villa Park",
+        "th": "วิลลาพาร์ก"
+      }
+    },
+    {
+      "id": "w31004483",
+      "name": "Old Joe",
+      "names": {
+        "zh": "约瑟夫·钱柏林钟塔",
+        "ja": "チェンバレン記念時計塔",
+        "he": "מגדל השעון לזכר ג'וזף צ'מברלין",
+        "ar": "برج ساعة جوزيف تشامبرلين التذكاري"
+      }
+    }
+  ],
+  "view": {
+    "at": [
+      52.4772,
+      -1.8935
+    ],
+    "facing": 345,
+    "distance": 420,
+    "rise": 0.22
+  },
+  "walk": {
+    "at": [
+      52.47935,
+      -1.9028
+    ],
+    "facing": 335,
+    "rise": -0.05
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "w249406227",
+  "name": "39 Ronda de Sant Antoni",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/about.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz"
+  ],
+  "notes": "On the adjoining Ronda frontage the floor data put the highest part of the building behind the street line. Simple stone base and estimated windows, colors and setback height. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3826028,2.1631196],[41.3824366,2.1631914],[41.3824186,2.1634249],[41.3825803,2.1634488]],"top":4.13,"wall":"#bd9b73","windows":"separate","roofColor":"#ab7e60"},
+    {"outline":[[41.3824199,2.1634221],[41.3825774,2.1634442],[41.3825929,2.1632242],[41.3824358,2.163205]],"base":4.13,"top":20.84,"wall":"#dcbe92","windows":"separate","roofColor":"#a67f6a"},
+    {"outline":[[41.3824272,2.1633448],[41.382443,2.1633468],[41.3824482,2.1632746],[41.382494,2.1632804],[41.3824891,2.1633487],[41.3825255,2.1633533],[41.3825303,2.1632852],[41.3825632,2.1632894],[41.382558,2.1633608],[41.382582,2.1633638],[41.3825909,2.1632263],[41.3824373,2.1632069]],"base":20.84,"top":24,"wall":"#ceb491","windows":"separate","roofColor":"#ab7e60"},
+    {"outline":[[41.3824271,2.1634283],[41.3825698,2.1634494],[41.3825703,2.1634441],[41.3824275,2.1634229]],"top":4.23,"wall":"#b68869","windows":"none","roofColor":"#b68869"},
+    {"outline":[[41.3824304,2.16343],[41.3824625,2.1634347],[41.3824627,2.1634326],[41.3824306,2.1634278]],"top":3.72,"wall":"#445156","windows":"none","roofColor":"#445156"},
+    {"outline":[[41.382465,2.1634351],[41.3824971,2.1634399],[41.3824973,2.1634377],[41.3824652,2.163433]],"top":3.72,"wall":"#445156","windows":"none","roofColor":"#445156"},
+    {"outline":[[41.3824996,2.1634402],[41.3825317,2.163445],[41.3825319,2.1634429],[41.3824998,2.1634381]],"top":3.72,"wall":"#445156","windows":"none","roofColor":"#445156"},
+    {"outline":[[41.3825342,2.1634454],[41.3825663,2.1634501],[41.3825665,2.163448],[41.3825344,2.1634432]],"top":3.72,"wall":"#445156","windows":"none","roofColor":"#445156"},
+    {"outline":[[41.3824254,2.1634306],[41.3825711,2.1634521],[41.3825718,2.1634437],[41.3824261,2.1634221]],"base":3.93,"top":4.31,"wall":"#dfcaa7","windows":"none","roofColor":"#dfcaa7"}
+  ]
+}

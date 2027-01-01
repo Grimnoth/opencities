@@ -1,0 +1,221 @@
+{
+ "id": "w519406721",
+ "name": "St. Thomas of Villanova Church",
+ "by": "demetree",
+ "facts": {
+  "height": {
+   "value": 7.5,
+   "source": "https://open.canada.ca/data/en/dataset/0fe65119-e96e-4a57-8bfe-9d9245fba06b",
+   "checked": "2026-12-28"
+  }
+ },
+ "shapeSources": [
+  "https://open.canada.ca/data/en/dataset/0fe65119-e96e-4a57-8bfe-9d9245fba06b",
+  "https://www.openstreetmap.org/way/519406721"
+ ],
+ "notes": "A long, low hall with one broad roof, and a higher, many-sided end with a flat roof and a lean-to on both of its slanted sides. The heights, the roofs' slopes and the outline were measured in Canada's laser scan, which is about 2 m off the map's outline, so the shape was moved to fit the map. The roofs' colors are from Sentinel-2 satellite photos. The color of the walls and the windows are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     47.5233191,
+     -52.948132
+    ],
+    [
+     47.5235118,
+     -52.9476579
+    ],
+    [
+     47.5237234,
+     -52.9478465
+    ],
+    [
+     47.5235307,
+     -52.9483207
+    ]
+   ],
+   "top": 7.5,
+   "roof": "gable",
+   "roofHeight": 2.4,
+   "windows": "separate",
+   "wall": "#a78f7c",
+   "roofColor": "#7b7165"
+  },
+  {
+   "outline": [
+    [
+     47.5235264,
+     -52.9476709
+    ],
+    [
+     47.5235546,
+     -52.9476014
+    ],
+    [
+     47.5236659,
+     -52.9475391
+    ],
+    [
+     47.5236729,
+     -52.947522
+    ],
+    [
+     47.5237452,
+     -52.9475865
+    ],
+    [
+     47.5237383,
+     -52.9476036
+    ],
+    [
+     47.5237492,
+     -52.9477779
+    ],
+    [
+     47.523718,
+     -52.9478417
+    ]
+   ],
+   "top": 6.5,
+   "roof": "flat",
+   "windows": "none",
+   "wall": "#a78f7c",
+   "roofColor": "#a2a097"
+  },
+  {
+   "outline": [
+    [
+     47.5235546,
+     -52.9476014
+    ],
+    [
+     47.5235433,
+     -52.9475571
+    ],
+    [
+     47.5236546,
+     -52.9474948
+    ],
+    [
+     47.5236659,
+     -52.9475391
+    ]
+   ],
+   "top": 5.9,
+   "roof": "slope",
+   "roofHeight": 3.2,
+   "slopeToward": 111,
+   "windows": "separate",
+   "wall": "#a78f7c",
+   "roofColor": "#b0a393"
+  },
+  {
+   "outline": [
+    [
+     47.5237492,
+     -52.9477779
+    ],
+    [
+     47.5237383,
+     -52.9476036
+    ],
+    [
+     47.52377,
+     -52.9475977
+    ],
+    [
+     47.523781,
+     -52.9477721
+    ]
+   ],
+   "top": 5.9,
+   "roof": "slope",
+   "roofHeight": 3.2,
+   "slopeToward": 7,
+   "windows": "separate",
+   "wall": "#a78f7c",
+   "roofColor": "#b0a393"
+  },
+  {
+   "outline": [
+    [
+     47.5235908,
+     -52.9481677
+    ],
+    [
+     47.5236051,
+     -52.9481324
+    ],
+    [
+     47.5236205,
+     -52.9481461
+    ],
+    [
+     47.5236062,
+     -52.9481814
+    ]
+   ],
+   "top": 3.6,
+   "roof": "slope",
+   "roofHeight": 0.6,
+   "slopeToward": 329,
+   "windows": "none",
+   "wall": "#a78f7c",
+   "roofColor": "#7b7165"
+  },
+  {
+   "outline": [
+    [
+     47.5236492,
+     -52.9480241
+    ],
+    [
+     47.5236635,
+     -52.9479888
+    ],
+    [
+     47.5236789,
+     -52.9480025
+    ],
+    [
+     47.5236646,
+     -52.9480378
+    ]
+   ],
+   "top": 3.6,
+   "roof": "slope",
+   "roofHeight": 0.6,
+   "slopeToward": 329,
+   "windows": "none",
+   "wall": "#a78f7c",
+   "roofColor": "#7b7165"
+  },
+  {
+   "outline": [
+    [
+     47.5237052,
+     -52.9478862
+    ],
+    [
+     47.5237196,
+     -52.9478509
+    ],
+    [
+     47.523735,
+     -52.9478646
+    ],
+    [
+     47.5237206,
+     -52.9478999
+    ]
+   ],
+   "top": 3.6,
+   "roof": "slope",
+   "roofHeight": 0.6,
+   "slopeToward": 329,
+   "windows": "none",
+   "wall": "#a78f7c",
+   "roofColor": "#7b7165"
+  }
+ ]
+}

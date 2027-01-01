@@ -15,5 +15,6 @@ s.box(wall, -29, 15, 64, 44, -2, 104);
 
 await installPlain(s, {
   building: "w1136100460", name: "G1 Seoul", at: [37.571, 126.9865],
+  facades: { "#9ca9ac": "glass" },
   notes: "Plain shape only. Tower A uses the 104 m planning limit. Tower B's height and both footprints are estimates.",
 });
