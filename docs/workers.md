@@ -30,15 +30,13 @@ These five pull requests are **open**, not on `main`:
 | [#1940](https://github.com/william-wei-zhu/opencities/pull/1940) | Post results for an earlier commit without replacing current results. |
 | [#1951](https://github.com/william-wei-zhu/opencities/pull/1951) | Wait ten minutes, then prefer mergeable, ready pull requests over drafts and holds. |
 | [#1952](https://github.com/william-wei-zhu/opencities/pull/1952) | Explain when to follow “Speed test needed?”. Words only, not a change to `ready` or `review`. |
-| [#1957](https://github.com/william-wei-zhu/opencities/pull/1957) | Step 1: define requests and opening decisions, not dispatch or execution. |
+| [#1957](https://github.com/william-wei-zhu/opencities/pull/1957) | Step 1: define requests and check the “Speed comparison” notice in `site/scripts/mini/timing.mjs` before deciding whether to time an opening. No dispatch or execution. |
 | [#1958](https://github.com/william-wei-zhu/opencities/pull/1958) | Step 2, independent of step 1: install in standby. Keep #1951's picker and pagination when bringing the two together. |
 
-1. **Step 1a is prepared, not open.** After #1957, have Frames record the
-   pull request, base branch, actual merge base and head in one notice.
-   Check all four in `site/scripts/mini/timing.mjs`, independently of the
-   requested comparison. Use the newest run's latest attempt. Ties between
-   runs, duplicate or missing evidence and wrong bases need a reason, never
-   an older answer. Test both answers and forks. Merge the workflow by hand.
+1. **Step 1a is prepared, not open.** After #1957, change only
+   [frames.yml](../.github/workflows/frames.yml) so its `answer` job emits
+   the “Speed comparison” notice described below. The change cannot vouch
+   for itself because it edits the check. A maintainer merges it by hand.
 2. **Try standby** on a clean second Mac after #1958, as below.
 3. **Share claims and show who is working.** Bring in #1940 and #1951.
    Test two workers racing, sleeping and losing replies. Drain the old
@@ -169,12 +167,22 @@ William can change it.
   Discard interrupted timings. Pictures can run under load. The Mac's owner
   reviews and posts them, not the worker.
 
-For **openings**, wait for the matching Frames check. Skip with a link on
-a verified no; on yes use its places, walk and night settings. Until 1a,
-never skip a fork. Missing, stale or ambiguous answers and changes to the
-check itself need explicit places and a public reason from a writer. A
-reason never waives fork approval or isolation. Until automatic tests report
-limits, a maintainer's agent queues the limits run on the mini for the
+For **openings**, wait for the newest Frames run. Attempt numbers order
+only retries of the same run ID. Before accepting either answer, #1957
+requires exactly one “Speed comparison” notice from the `answer` job.
+It must match the pull request number, `main`, the independently resolved
+merge base of `main` and the head, and the head commit itself. Frames emits
+no such notice today, so #1957 cannot skip any opening yet.
+
+On yes use the check's places, walk and night settings. On a verified no,
+skip with a link only for a branch in this repository. **Forks still cannot
+be skipped after 1a.** Tied newest runs, a newer notice for a since-closed
+pull request, missing or mismatched evidence and changes to the check itself
+need explicit places and a public reason from a writer. Never fall back to
+an older answer. A reason never waives fork approval or isolation.
+
+Until automatic tests report limits, a maintainer's agent queues the
+limits run on the mini for the
 places the check names ([3. Speed in #1952](https://github.com/william-wei-zhu/opencities/blob/342ac770190c00d055ecff013e2bcfaf4462ed7c/docs/reviewing.md#3-speed)).
 
 Report the warm desktop comparison and slowed-phone limits separately.
