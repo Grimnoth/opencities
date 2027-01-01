@@ -1562,6 +1562,9 @@ async function start(el: HTMLElement, { place: id, base = "https://opencities.de
       const [e, n] = flat(at), x = e / 2, z = -n / 2, wall = solids().filter((o) => !o.open && apart(o.ring, x, -z) < 8);
       chosen = tagAt(name, new THREE.Vector3(x, Math.max(city.ground(x, z) + 10, ...wall.map((o) => o.high + 6)), z), "#ffffff");
       Object.assign(goal, { x, z, distance: Math.min(goal.distance, distance) });
+      // Among towers the view looks far above the street, which would leave a spot this close below the picture.
+      const near = park ? Math.min(1, goal.distance / home.distance) : 1;
+      framed = { aloft: (chosen.at.y - level(x, z, near)) / near, distance: goal.distance };
       nudge();
     },
     /** Where a building or a sight stands, or null while the map doesn't have it. */
