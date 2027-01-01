@@ -87,7 +87,6 @@
     -82.29
   ],
   "reach": 4000,
-  "elevation": 14.8,
   "population": 114626,
   "populationSource": "https://www.openstreetmap.org/way/256036762",
   "qualifies": "Brandon has about 114,626 people.",
@@ -96,7 +95,7 @@
   "within": null,
   "alone": {
     "source": "https://www.openstreetmap.org/way/256036762",
-    "checked": "2026-12-31"
+    "checked": "2027-01-01"
   },
   "style": "florida",
   "maintainers": [
@@ -113,15 +112,60 @@
     "recorded": 495,
     "floors": 194,
     "guessed": 25311,
-    "sections": 57,
-    "bridges": 61,
-    "trees": 19711,
+    "sections": 351,
+    "bridges": 53,
+    "trees": 44726,
     "mappedTrees": 14,
-    "canopy": 19697
+    "canopy": 19697,
+    "measured": 21868,
+    "notMeasured": 4122
   },
   "relief": 23,
-  "built": "2026-12-31",
+  "built": "2027-01-01",
   "added": "2026-12-31",
+  "view": {
+    "at": [
+      27.9345,
+      -82.323
+    ],
+    "facing": 240,
+    "distance": 700,
+    "rise": 0.3
+  },
+  "walk": {
+    "at": [
+      27.9298,
+      -82.289
+    ],
+    "facing": 240,
+    "rise": 0.05
+  },
+  "landmarks": [
+    {
+      "id": "w37122454",
+      "name": "Brandon Exchange",
+      "wikidata": "Q7988649",
+      "names": {
+        "es": "Brandon Mall"
+      }
+    },
+    {
+      "id": "w1078949821",
+      "name": "James McCabe Theater"
+    },
+    {
+      "id": "w464183761",
+      "name": "Brandon Regional Library"
+    },
+    {
+      "id": "w408978254",
+      "name": "Bell Shoals Baptist Church"
+    },
+    {
+      "id": "r14422259",
+      "name": "Nativity Catholic Church"
+    }
+  ],
   "sources": [
     {
       "name": "OpenStreetMap contributors",
@@ -140,30 +184,14 @@
       "license": "Public domain",
       "url": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
       "used": "Aerial photos, and where trees stand in parks"
+    },
+    {
+      "name": "US Geological Survey 3DEP",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "used": "Building heights, ground heights and trees from the 2011 and 2007 laser scans"
     }
   ],
-  "landmarks": [
-    {"id":"w37122454","name":"Brandon Exchange","wikidata":"Q7988649","names":{"es":"Brandon Mall"}},
-    {"id":"w1078949821","name":"James McCabe Theater"},
-    {"id":"w464183761","name":"Brandon Regional Library"},
-    {"id":"w408978254","name":"Bell Shoals Baptist Church"},
-    {"id":"r14422259","name":"Nativity Catholic Church"}
-  ],
-  "view": {
-    "at": [
-      27.9345,
-      -82.323
-    ],
-    "facing": 240,
-    "distance": 700,
-    "rise": 0.3
-  },
-  "walk": {
-    "at": [
-      27.9298,
-      -82.289
-    ],
-    "facing": 240,
-    "rise": 0.05
-  }
+  "measured": "2027-01-01",
+  "heights": "Measured by the 2011 and 2007 laser scans where possible, otherwise from OpenStreetMap or estimated"
 }

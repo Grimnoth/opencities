@@ -1,4 +1,4 @@
-{"source":"OpenStreetMap contributors","license":"ODbL","read":"2026-12-31","fill":[],"typed":3,"pillars":3,"paint":null,
+{"source":"OpenStreetMap contributors","license":"ODbL","read":"2027-01-01","fill":[],"typed":3,"pillars":3,"paint":null,
 "spots":{
 "hydrant":[
 ["n2992759917",27.922203,-82.322656],
@@ -30,5 +30,8 @@
 ["n9046390949",27.927860,-82.302280,null,null]
 ],
 "planter":[
+
+],
+"wallace":[
 
 ]}}
