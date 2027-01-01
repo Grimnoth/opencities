@@ -1,0 +1,32 @@
+{
+  "about": "Brick and painted timber along the historic highway, pale trim, cool gray shingles, sage and blue siding. The palette represents the area. Individual finishes are estimates.",
+  "walls": [
+    "#c2bfae",
+    "#dedacb",
+    "#90a19c",
+    "#a0644d",
+    "#8c9da8",
+    "#ac917b",
+    "#a7aa9b"
+  ],
+  "roofs": [
+    "#ada798",
+    "#c6c0b8",
+    "#d7d2c5",
+    "#8d8f8c"
+  ],
+  "ground": "#a29e8e",
+  "road": "#606264",
+  "green": "#537943",
+  "tiles": [
+    "#5d6063",
+    "#626568",
+    "#6c665e",
+    "#746e65",
+    "#505551"
+  ],
+  "wild": "#456638",
+  "close": 1250,
+  "glass": 0.74,
+  "conifers": true
+}
