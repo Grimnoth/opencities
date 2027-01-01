@@ -243,6 +243,12 @@ export const PHOTOS = {
     at: ([w, s, e, n], size, { infrared } = {}) => `https://geo.dgterritorio.gov.pt/wms/ortos2025?${new URLSearchParams({ SERVICE: "WMS", VERSION: "1.3.0", REQUEST: "GetMap", LAYERS: `Ortos2025-${infrared ? "IRG" : "RGB"}`, STYLES: "", CRS: "EPSG:4326", BBOX: [s, w, n, e].join(","), WIDTH: size, HEIGHT: size, FORMAT: "image/png", TRANSPARENT: "TRUE" })}`,
     source: { name: "Direção-Geral do Território, Ortofotos 25 cm, Portugal Continental, 2025", license: "CC BY 4.0", url: "https://dados.gov.pt/pt/datasets/ortofotos-25-cm-portugal-continental-2025/" },
   },
+  // Only around Calpe, from Spain's national photos. They end a few kilometers out to sea, and come back see-through there.
+  calpe: {
+    country: "es", area: [38.6, 0.01, 38.68, 0.11], box: [38.6, 0.01, 38.68, 0.11], cast: [1.03, 1, 0.95],
+    at: ([w, s, e, n], size) => `https://www.ign.es/wms-inspire/pnoa-ma?${new URLSearchParams({ SERVICE: "WMS", VERSION: "1.3.0", REQUEST: "GetMap", LAYERS: "OI.OrthoimageCoverage", STYLES: "", CRS: "EPSG:4326", BBOX: [s, w, n, e].join(","), WIDTH: size, HEIGHT: size, FORMAT: "image/png", TRANSPARENT: "TRUE" })}`,
+    source: { name: "Instituto Geográfico Nacional, PNOA, CC BY 4.0 scne.es", license: "CC BY 4.0", url: "https://pnoa.ign.es/" },
+  },
   // Only around Terrassa, from the summer of 2025.
   terrassa: {
     country: "es", area: [41.5, 1.94, 41.63, 2.079],
