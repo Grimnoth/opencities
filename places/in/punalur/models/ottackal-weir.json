@@ -1,0 +1,19 @@
+{
+  "id": "ottackal-weir",
+  "name": "Ottackal Weir",
+  "building": "w252714744",
+  "by": "rajivjc",
+  "at": [
+    8.976012,
+    77.038258
+  ],
+  "source": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/punalur.mjs",
+  "license": "MIT",
+  "near": true,
+  "land": true,
+  "replaces": [],
+  "notes": "The author's own model. The line and the length are OpenStreetMap's. The road on piers, the curved sill under it and the flat rock below follow one openly licensed photo from the lookout above. The number of openings, eight, and all heights are estimates. The place of each rock is made up.",
+  "terrainFit": true,
+  "corners": [495,-31,609,-967,0,-1237,0,130,0,967,0,1237,-926,-130,-1268,0,130,0,966,-130,1237,0,130,0,-245,-130,-166,-638,0,-816,0,71,0,638,0,816,-602,-71,-844,0,71,0,638,-71,816,0,71,0],
+  "faces": [["#98958b","plain",0,1,2,0,2,3,1,4,5,1,5,2,4,6,7,4,7,5,6,0,3,6,3,7,3,2,5,3,5,7],["#dfe6e4","plain",8,9,10,8,10,11,9,12,13,9,13,10,12,14,15,12,15,13,14,8,11,14,11,15,11,10,13,11,13,15]]
+}

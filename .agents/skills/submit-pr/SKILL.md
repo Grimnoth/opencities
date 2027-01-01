@@ -21,11 +21,11 @@ You take the person's finished work to an open pull request on `william-wei-zhu/
 **A place, or something in a place:**
 
 1. Commit your work, then run `npm run ready -- us/portland`, with your place.
-2. Fix what it names, commit, and run it again until it says "Ready".
+2. Fix what it names, commit, and run it again until it says "Ready". If only the local speed run failed on a slow or busy computer, say so in the pull request and go on.
 3. Read every name in `.cache/ready/us-portland/names.txt` yourself, and take out each home that says who lives there. "Keep private homes out" in `AGENTS.md` says how. This is the fault that our reviews miss most often. Then commit and run `npm run ready` again.
 4. It writes the description to `.cache/ready/us-portland/pull-request.md`.
 
-**Anything else,** such as the engine, the site or a translation: run the checks that the pull request template lists, and make the pictures and speed table that it asks for.
+**Anything else,** such as the engine, the site or a translation: run the checks that the pull request template lists and make the pictures it asks for. Leave opening times to [GitHub's "Speed test needed?" and the Mac mini](../../../docs/reviewing.md#3-speed).
 
 Never change a limit or a check to get through. If something still fails and you can't fix it, stop and tell the person what it is.
 
@@ -44,11 +44,11 @@ In the description, say in a line or two what you ran, what you found and what y
 
 ## 3. Show the person
 
-Show them the result on the running site, with the pictures and the speed table. For a new place, name its five landmarks and take the tour. Go on when they agree. If they already saw this version and told you to send it, that is a yes.
+Show them the result on the running site, with the pictures. For a new place, name its five landmarks and take the tour. Go on when they agree. If they already saw this version and told you to send it, that is a yes.
 
 ## 4. Open it
 
-1. Fill in `.github/pull_request_template.md`. For a new place, use the description from `npm run ready` instead. Check that it has a picture, the sources, the speed table and all five landmarks by name.
+1. Fill in `.github/pull_request_template.md`. For a new place, use the description from `npm run ready` instead. Check that it has a picture, the sources and all five landmarks by name.
 2. Tick only what you really did. Say what you didn't.
 3. Write a clear title. For a place, that is "Add Portland, Maine", without the country.
 4. Push the branch to the person's fork, or to the main repository if they work there. Then open the pull request against `main`, and let maintainers edit it:

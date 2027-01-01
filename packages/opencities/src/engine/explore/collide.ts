@@ -6,6 +6,7 @@ import type { PortFooting } from "../ports.ts";
 import type { Deck, DeckPaths, Ground } from "../hills.ts";
 import { inGate, type Solid } from "../pick.ts";
 import type { Yard } from "../yard.ts";
+import type { Roof } from "./roofs.ts";
 
 const CELL = 32;
 /** How high a person can step up without jumping, in meters. */
@@ -51,7 +52,7 @@ export function ontoDock(p: { x: number; z: number }, dock: Ground, ground: Grou
 }
 
 /** What a person can stand on and bump into: the ground, buildings, raised roads and railways. Sorted into squares, so only the nearest are ever looked at. The railways come after the city, so `railway` answers null until they are there. */
-export function worldOf(solids: Solid[], earth: Ground, decks: Deck[], roof: (s: Solid, x: number, z: number) => number = (s) => s.high, tunnels: Tunnel[] = [], pits: Pit[] = [], paths?: DeckPaths, railway: () => Footing | null = () => null, pier: () => ((x: number, z: number) => number) | null = () => null, cargo: () => PortFooting | null = () => null) {
+export function worldOf(solids: Solid[], earth: Ground, decks: Deck[], roof: Roof = (s) => s.high, tunnels: Tunnel[] = [], pits: Pit[] = [], paths?: DeckPaths, railway: () => Footing | null = () => null, pier: () => ((x: number, z: number) => number) | null = () => null, cargo: () => PortFooting | null = () => null) {
   let sunken = nearPit(pits), walking = earth;
   const yards = new Map<string, Yard[]>(), walls = new Map<string, Solid[]>(), roads = new Map<string, Piece[]>();
   const put = <T>(into: Map<string, T[]>, thing: T, x0: number, z0: number, x1: number, z1: number) => {
@@ -65,7 +66,9 @@ export function worldOf(solids: Solid[], earth: Ground, decks: Deck[], roof: (s:
     return up;
   };
   const ground: Ground = (x, z) => Math.max(earth(x, z), laid(x, z));
-  const setSolids = (current: Solid[], roofAt: typeof roof) => {
+  let reach = roof.reach;
+  const setSolids = (current: Solid[], roofAt: Roof) => {
+    reach = roofAt.reach;
     // A fence is drawn from the map's ground, not from the dirt behind it.
     roof = (s, x, z) => s.site ? earth(x, z) + FENCE_HEIGHT : roofAt(s, x, z);
     walls.clear();
@@ -230,12 +233,8 @@ export function worldOf(solids: Solid[], earth: Ground, decks: Deck[], roof: (s:
       for (let i = Math.floor((x - r) / CELL); i <= Math.floor((x + r) / CELL); i++) for (let j = Math.floor((z - r) / CELL); j <= Math.floor((z + r) / CELL); j++) for (const p of roads.get(`${i},${j}`) ?? []) found.add(p);
       return [...found];
     },
-    /** Whether a 3D model has nothing tall on the way from someone's head to the camera, `far` meters back. Its outline also covers lawns, and there it is no wall. */
-    open(s: Solid, from: { x: number; y: number; z: number }, back: { x: number; y: number; z: number }, far: number) {
-      if (!s.rough) return false;
-      for (let k = 0; k <= far; k += 0.25) if (roof(s, from.x + back.x * k, from.z + back.z * k) > from.y + STEP) return false;
-      return true;
-    },
+    /** How far the camera can go back from someone's head before it meets a wall or a ceiling that a 3D model draws, up to `far` meters, or infinity. Its outline also covers lawns, arches and porches, and there it is no wall. */
+    reach: (from: { x: number; y: number; z: number }, back: { x: number; y: number; z: number }, far: number) => reach?.(from, back, far) ?? Infinity,
     /** Everything standing near a line between two spots. */
     between(ax: number, az: number, bx: number, bz: number) {
       const found = new Set<Solid>(), n = Math.ceil(Math.hypot(bx - ax, bz - az) / (CELL / 2)) || 1;

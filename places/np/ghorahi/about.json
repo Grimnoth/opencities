@@ -1,0 +1,37 @@
+{
+  "source": "OpenStreetMap contributors and Wikidata",
+  "license": "ODbL",
+  "read": "2026-12-30",
+  "buildings": {
+    "w445055053": {
+      "address": "15 Ghorahi Dharna Road"
+    },
+    "w598306583": {
+      "hours": "10:00-17:00"
+    },
+    "w626391052": {
+      "hours": "10:00-16:00"
+    },
+    "w626393228": {
+      "hours": "10:00- 16:00"
+    },
+    "w656877403": {
+      "hours": "24/7"
+    },
+    "w658204578": {
+      "address": "3915 Bhrikutinagar Marg"
+    },
+    "w658204579": {
+      "address": "4115 Bhrikutinagar Marg"
+    },
+    "w658329584": {
+      "address": "315 Pragati Path"
+    },
+    "w659308405": {
+      "entry": "ticket"
+    },
+    "w659308406": {
+      "entry": "ticket"
+    }
+  }
+}

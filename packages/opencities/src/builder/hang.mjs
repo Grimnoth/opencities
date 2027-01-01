@@ -2,15 +2,11 @@
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { roadHeights, shapeBridge } from "./bridges.mjs";
-import { clearRoads } from "./blocked.mjs";
+import { clearRoads, groundOf } from "./blocked.mjs";
 import { project } from "./geo.mjs";
+import { beside, floorOf, seatRails } from "./seat.mjs";
 import { fingerprint } from "../engine/road-facts.ts";
 
-/** How far along a bridge, and how far to one side of it, a point in half meters is, both in meters, and how long the bridge is. */
-const beside = (b, to) => {
-  const [p, q] = b.ends.map(([lat, lon]) => to({ lat, lon })), long = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1, go = [(q[0] - p[0]) / long, (q[1] - p[1]) / long];
-  return ([x, y]) => [((x - p[0]) * go[0] + (y - p[1]) * go[1]) / 2, ((x - p[0]) * go[1] - (y - p[1]) * go[0]) / 2, long / 2];
-};
 const pairs = (f, step = 2) => Array.from({ length: Math.floor(f.length / step) }, (_, i) => [f[i * step], f[i * step + 1]]);
 
 /** Whether a point lies inside a ring. */
@@ -18,15 +14,14 @@ const holds = (ring, [x, y]) => ring.reduce((inside, [a, b], i) => { const [c, d
 
 /** A road that hangs this much lower than its bridge says, in meters, was only a guess. */
 const LOW = 8;
-/** Bridges count their heights from the map's lowest ground. After `npm run measure`, everything on a map counts from the sea, so this is how high its lowest ground is then, in meters. */
-export function floorOf(hills) {
-  if (hills?.low !== 0) return 0;
-  let up = 0, least = Infinity;
-  for (const step of hills.steps) { up += step; if (up < least) least = up; }
-  return Math.max(0, least / 10);
-}
 /** The steepest that a road comes down from a bridge that was raised. */
 const SLOPE = 0.04;
+/** How far beyond the end of a bridge a dip in its road is looked for, in meters. */
+const DIP = 250;
+/** How far beyond that a hill can be on which the bridge begins, in half meters. */
+const HILL = 120;
+/** How far up that hill the bridge road meets the street, beyond the spot as high as the bridge, and how often the piece between bends, in half meters. */
+const CLIMB = 10, BEND = 16;
 /** Lifts the roads of a bridge that a map without heights drew too low, as over a deep valley or a wide river. They come down again beyond both ends. */
 export function liftRoads(scene, b, center) {
   const { to } = project(center), at = beside(b, to), [, , long] = at([0, 0]), mid = b.ends.map(([lat, lon]) => to({ lat, lon })).reduce((p, q) => [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2]);
@@ -83,19 +78,105 @@ function carryOn(scene, old) {
       if (!queue.includes(m)) queue.push(m);
     }
   }
-  const before = roadHeights(old), after = roadHeights(decks);
+  growPosts(scene, old);
+}
+
+/** Posts reach up to the roads they carry, wherever those are higher now than in `old`. */
+function growPosts(scene, old) {
+  const before = roadHeights(old), after = roadHeights(scene.decks);
   for (const q of scene.posts ?? []) { const z = before(q, 4), now = after(q, 4); if (z !== null && now > z && Math.abs(q[2] / 2 - z) < 2) q[2] = Math.round((q[2] + (now - z) * 2) * 10) / 10; }
+}
+
+/** A bridge that begins on a hillside, where the road has already gone down the slope, begins farther back instead, where the hill is as high as the bridge. `way` runs from the bridge outward. The street gives up what the new piece takes over, and `streets` learns which one it was. */
+function fromHill(scene, way, ground, streets) {
+  const first = way[0].p, outer = way.at(-1), out = [outer.p[0] - first[0], outer.p[1] - first[1]], apart = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]);
+  if (way.length < 2 || outer.p[2] > first[2] - 2) return;
+  for (const road of scene.roads ?? []) {
+    const line = pairs(road.slice(1)); let turned = false;
+    if ((line.at(-1)[0] - line[0][0]) * out[0] + (line.at(-1)[1] - line[0][1]) * out[1] < 0) { line.reverse(); turned = true; }
+    // Where the bridge's own road leaves it.
+    const start = line.slice(1).findIndex((q, i) => { const p = line[i], l = apart(p, q) || 1, t = Math.max(0, Math.min(1, ((outer.p[0] - p[0]) * (q[0] - p[0]) + (outer.p[1] - p[1]) * (q[1] - p[1])) / l ** 2)); return t < 1 && apart([p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t], outer.p) <= 2; });
+    if (start < 0 || !line.slice(0, start + 1).every((q) => way.some(({ p }) => apart(p, q) <= 4))) continue;
+    // Along the street, up to the spot that is as high as the bridge and then a little up the hill, so the road can turn into its slope without a dip or a kink.
+    let from = outer.p, spots = [], gone = 0, high = Infinity, meet = null, turn = 0;
+    for (let i = start + 1; i < line.length && !meet && gone < HILL; i++) {
+      const l = apart(from, line[i]);
+      for (let k = 2; k <= l && !meet && gone + k < HILL + CLIMB; k += 2) {
+        const q = [0, 1].map((j) => Math.round(from[j] + ((line[i][j] - from[j]) * k) / l)), far = gone + k;
+        if (ground(q) * 2 >= first[2] - 1) high = Math.min(high, far);
+        if (far >= high + CLIMB) { meet = { q, i }; if (turn && far - turn < BEND / 2) spots.pop(); } else if (far - turn >= BEND && l - k > 4) { spots.push(q); turn = far; }
+      }
+      if (!meet) { spots.push(line[i]); turn = gone + l; }
+      gone += l; from = line[i];
+    }
+    if (!meet) continue;
+    const taken = [...line.slice(0, start + 1), ...spots], left = [meet.q, ...line.slice(meet.i).filter((q) => apart(q, meet.q) > 0)];
+    // Another street that joins here would be cut off.
+    if (left.length < 2 || scene.roads.some((r) => r !== road && pairs(r.slice(1)).some((q) => taken.some((p) => apart(p, q) <= 1) && !way.some(({ p }) => apart(p, q) <= 1)))) continue;
+    if (turned) left.reverse();
+    road.splice(1, road.length - 1, ...left.flat());
+    // The new piece runs the way the street does, because one-way traffic follows it.
+    const points = [outer, ...[...spots, meet.q].map((q) => ({ p: [...q, 0], set: [] }))], n = scene.decks.length, last = points.length - 1;
+    points.forEach((s, i) => { if (i) s.far = points[i - 1].far + apart(s.p, points[i - 1].p) / 2; s.set.push([n, turned ? last - i : i]); });
+    const tenth = (v) => Math.round(v * 10) / 10, half = scene.decks[way[0].set[0][0]][0] / 2, before = points.at(-2);
+    // The highest ground from one edge of the road to the other, so none of it shows through the road.
+    const [a, b] = [before.p, meet.q], l = apart(a, b);
+    const over = (q) => Math.max(...[-1, 0, 1].map((k) => ground([q[0] - ((b[1] - a[1]) / l) * k * half * 2, q[1] + ((b[0] - a[0]) / l) * k * half * 2]))) * 2 + 0.3;
+    const top = tenth(over(b)), rise = top - first[2];
+    scene.decks.push([scene.decks[way[0].set[0][0]][0], ...(turned ? points.toReversed() : points).flatMap((s) => s.p)]);
+    scene.deckColors?.push(""); (scene.banks ??= []).push(n); streets.set(n, scene.roads.indexOf(road));
+    if (scene.oneWay?.roads.includes(streets.get(n))) scene.oneWay.decks.push(n);
+    way.push(...points.slice(1));
+    // It leaves the bridge level and is as steep as the hill where the two meet.
+    const long = way.at(-1).far, slope = (top - over(a)) / 2 / (long - before.far), curve = Math.min(long, slope > 0 && rise > 0 ? rise / slope : long);
+    for (const s of way) { const z = tenth(Math.max(first[2] + rise * (Math.max(0, s.far - long + curve) / curve) ** 2, s.far > outer.far ? over(s.p) : 0)); s.p[2] = z; for (const [r, k] of s.set) scene.decks[r][3 + k * 3] = z; }
+    return;
+  }
+}
+
+/** Fills a dip in the road just before a bridge. A map lays the end of a bridge on the ground, so a road on a bank can sink there and climb again. The road then runs straight from one high spot to the next. Returns how many spots rose. `streets` gets the street that each new raised road was cut from, by their places in the scene's lists. */
+export function fillDips(scene, b, center, streets = new Map()) {
+  const { decks = [] } = scene, { to } = project(center), at = beside(b, to), [, , long] = at([0, 0]), size = (d) => (d.length - 1) / 3, old = decks.map((d) => d.slice()), ground = groundOf(scene.hills);
+  const end = (d, last) => (last ? size(d) - 1 : 0), spot = (n, i) => decks[n].slice(1 + i * 3, 4 + i * 3), roads = decks.flatMap((d, n) => (d[0] >= 4 ? [n] : []));
+  const close = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]) <= 2 && Math.abs(p[2] - q[2]) <= 3;
+  for (const n of roads) {
+    const all = Array.from({ length: size(decks[n]) }, (_, i) => at(spot(n, i))), on = all.map(([s, m]) => s > -5 && s < long + 5 && Math.abs(m) < b.width / 2 + 4);
+    if (!on.includes(true)) continue;
+    for (const last of [false, true]) {
+      // From the last spot on the bridge outward, through the roads that go on from it, until another one joins.
+      const way = [], step = last ? 1 : -1; let far = 0, m = n, i = last ? on.lastIndexOf(true) : on.indexOf(true), dir = step;
+      while (far < DIP) {
+        const p = spot(m, i); if (way.length) far += Math.hypot(p[0] - way.at(-1).p[0], p[1] - way.at(-1).p[1]) / 2;
+        way.push({ p, far, set: [[m, i]] });
+        if (i !== end(decks[m], dir > 0)) { i += dir; continue; }
+        const next = roads.flatMap((r) => (r === m ? [] : Array.from({ length: size(decks[r]) }, (_, k) => k).filter((k) => close(spot(r, k), p)).map((k) => [r, k])));
+        if (next.length !== 1 || ![0, size(decks[next[0][0]]) - 1].includes(next[0][1])) break;
+        way.at(-1).set.push(next[0]); m = next[0][0]; dir = next[0][1] ? -1 : 1; i = next[0][1] + dir;
+      }
+      fromHill(scene, way, ground, streets);
+      for (let a = 0; a < way.length; a++) for (let c = a + 2; c < way.length; c++) {
+        const inner = way.slice(a + 1, c), low = Math.min(...inner.map((q) => q.p[2]));
+        if (low > Math.min(way[a].p[2], way[c].p[2]) - 2) continue;
+        for (const q of inner) { const z = Math.round(way[a].p[2] + ((way[c].p[2] - way[a].p[2]) * (q.far - way[a].far)) / (way[c].far - way[a].far)); if (z > q.p[2]) { q.p[2] = z; for (const [r, k] of q.set) decks[r][3 + k * 3] = z; } }
+      }
+    }
+  }
+  const rose = decks.reduce((sum, d, n) => sum + d.filter((v, i) => i && i % 3 === 0 && v !== old[n]?.[i]).length, 0);
+  if (rose) growPosts(scene, old);
+  return rose;
 }
 
 /** The scene with these bridges drawn on it. What stood there for them goes: their old cables and ropes, and the plain blocks of their towers. */
 export function hang(scene, bridges, center) {
-  for (const b of bridges) liftRoads(scene, b, center);
+  // Only where the heights were a guess. A dip that a survey measured is real.
+  const streets = new Map();
+  for (const b of bridges) if (liftRoads(scene, b, center)) fillDips(scene, b, center, streets);
   const { to } = project(center), floor = floorOf(scene.hills), roads = roadHeights(scene.decks ?? []), heightAt = (q, within) => { const z = roads(q, within); return z === null ? null : z - floor; }, made = bridges.map((b) => shapeBridge(b, center, heightAt)), counts = { ropes: 0, blocks: 0 };
   const over = bridges.map((b) => { const at = beside(b, to), wide = Math.max(b.width, b.towerWidth ?? 0) / 2 + 8; return (q) => { const [s, m, long] = at(q); return s > -30 && s < long + 30 && Math.abs(m) < wide; }; });
   // One old cable can run over two bridges in a row, with an anchorage between them.
   const mine = (points) => points.filter((q) => over.some((on) => on(q))).length > points.length * 0.8;
   const colors = scene.deckColors ?? scene.decks.map(() => ""), keep = scene.decks.map((d) => d[0] >= 2 || !mine(pairs(d.slice(1), 3)));
-  counts.kept = keep;
+  counts.kept = keep; counts.streets = streets;
   // Other lists name a road by its place in this one, so they move with it.
   const moved = new Map();
   keep.forEach((k, i) => k && moved.set(i, moved.size));
@@ -140,11 +221,12 @@ export function hangBridges(folder, say = () => {}, only = []) {
   const bridges = files.filter((f) => !named.length || named.includes(f)).map((f) => read(join(from, f)));
   const place = read(join(folder, "place.json")), file = join(folder, "scene.json"), scene = read(file), listed = join(folder, "road-facts.json"), about = existsSync(listed) ? read(listed) : null, fits = about?.fits === fingerprint(scene), counts = hang(scene, bridges, place.center), cleared = clearRoads(scene, files.map((f) => read(join(from, f))), place.center);
   writeFileSync(file, JSON.stringify(scene));
-  // The facts of each street are listed in the order of the roads. The cables have none.
+  // The facts of each street are listed in the order of the roads. The cables have none, and a new piece of road has those of the street it was cut from.
   if (fits) {
-    for (const k of ["name", "kind"]) { const old = about.decks[k].filter((_, i) => counts.kept[i]); about.decks[k] = scene.decks.map((_, i) => old[i] ?? 0); }
+    for (const k of ["name", "kind"]) { for (const [n, i] of counts.streets) about.decks[k][n] = about.roads[k][i]; const old = about.decks[k].filter((_, i) => counts.kept[i]); about.decks[k] = scene.decks.map((_, i) => old[i] ?? 0); }
     writeFileSync(listed, `${JSON.stringify({ ...about, fits: fingerprint(scene) })}\n`);
   }
+  seatRails(folder, bridges);
   // Nothing on the map has these any more, so the search must not find them.
   const known = join(folder, "facts.json");
   if (counts.ids && existsSync(known)) { const facts = read(known); for (const id of counts.ids) delete facts[id]; writeFileSync(known, `{\n${Object.entries(facts).map(([k, v]) => `${JSON.stringify(k)}:${JSON.stringify(v)}`).join(",\n")}\n}\n`); }

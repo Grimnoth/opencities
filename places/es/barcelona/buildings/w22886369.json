@@ -1,0 +1,28 @@
+{
+  "id": "w22886369",
+  "name": "Palau d'Alfons XIII",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://api.openstreetmap.org/api/0.6/map?bbox=2.1485,41.36825,2.155,41.376",
+    "https://guestevents.firabarcelona.com/web/app/uploads/2022/02/fira-montjuic-2.pdf",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz",
+    "https://commons.wikimedia.org/wiki/File:Barcelona_-_Pla%C3%A7a_de_Carles_Bu%C3%AFgas_-_Font_Magica_de_Montju%C3%AFc_-_View_SSE_towards_Palau_Nacional_1929_-_Palau_d%27Alfons_XIII_%281919%29%2C_4_Ionic_Columns_%281928%2C_rebuilt_2011%29%2C_Palau_de_Vict%C3%B2ria_Eug%C3%A8nia_%281923%29_by_Josep_Puig_i_Cadafalch.jpg",
+    "https://www.firabarcelona.com/en/montjuic-renovation/"
+  ],
+  "notes": "Tagged as under construction, this hall is missing from the generated scene. Fira says work is taking place within the existing shell. The paired halls have stepped plans on sloping terrain. Their cornices meet at about the same elevation. The low roof pitches, opening widths, wall heights and colors are estimates. Only simple volumes are shown. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3715535,2.1540019],[41.371028,2.1526249],[41.3705923,2.1529243],[41.3705879,2.1529123],[41.3705429,2.1529422],[41.3704666,2.1527447],[41.3704711,2.1527387],[41.3704441,2.1526728],[41.3703947,2.1527088],[41.3703947,2.1527147],[41.370004,2.1529782],[41.370004,2.1529722],[41.3699456,2.1530081],[41.369977,2.1530919],[41.369968,2.1530979],[41.3699905,2.1531458],[41.3699995,2.1531398],[41.3703812,2.1541276],[41.3703768,2.1541276],[41.3704037,2.1542054],[41.370799,2.153936],[41.3708978,2.1538762],[41.3710685,2.1543252]],"top":13.3,"wall":"#d9b48d","windows":"none","roofColor":"#b69475"},
+    {"outline":[[41.3710225,2.1526435],[41.37093,2.1527071],[41.3714504,2.1540523],[41.3715428,2.1539887]],"base":13.3,"top":14.95,"roof":"gable","roofHeight":1.5,"wall":"#b49371","windows":"none","roofColor":"#b5977e"},
+    {"outline":[[41.3709289,2.1527078],[41.3708365,2.1527714],[41.3713568,2.1541166],[41.3714492,2.154053]],"base":13.3,"top":14.95,"roof":"gable","roofHeight":1.5,"wall":"#b49371","windows":"none","roofColor":"#b5977e"},
+    {"outline":[[41.3708354,2.1527721],[41.3707429,2.1528357],[41.3712632,2.1541809],[41.3713557,2.1541173]],"base":13.3,"top":14.95,"roof":"gable","roofHeight":1.5,"wall":"#b49371","windows":"none","roofColor":"#b5977e"},
+    {"outline":[[41.3707418,2.1528364],[41.3706493,2.1529],[41.3711696,2.1542452],[41.3712621,2.1541816]],"base":13.3,"top":14.95,"roof":"gable","roofHeight":1.5,"wall":"#b49371","windows":"none","roofColor":"#b5977e"},
+    {"outline":[[41.3706482,2.1529007],[41.3705557,2.1529643],[41.371076,2.1543095],[41.3711685,2.1542459]],"base":13.3,"top":14.95,"roof":"gable","roofHeight":1.5,"wall":"#b49371","windows":"none","roofColor":"#b5977e"},
+    {"outline":[[41.3704372,2.1526982],[41.370343,2.1527629],[41.3707933,2.1539272],[41.3708876,2.1538624]],"base":13.3,"top":14.95,"roof":"gable","roofHeight":1.5,"wall":"#b49371","windows":"none","roofColor":"#b5977e"},
+    {"outline":[[41.3703419,2.1527637],[41.3702477,2.1528284],[41.370698,2.1539927],[41.3707922,2.1539279]],"base":13.3,"top":14.95,"roof":"gable","roofHeight":1.5,"wall":"#b49371","windows":"none","roofColor":"#b5977e"},
+    {"outline":[[41.3702466,2.1528292],[41.3701524,2.1528939],[41.3706027,2.1540582],[41.3706969,2.1539934]],"base":13.3,"top":14.95,"roof":"gable","roofHeight":1.5,"wall":"#b49371","windows":"none","roofColor":"#b5977e"},
+    {"outline":[[41.3701512,2.1528947],[41.370057,2.1529594],[41.3705073,2.1541237],[41.3706016,2.154059]],"base":13.3,"top":14.95,"roof":"gable","roofHeight":1.5,"wall":"#b49371","windows":"none","roofColor":"#b5977e"},
+    {"outline":[[41.3700559,2.1529602],[41.3699617,2.1530249],[41.370412,2.1541892],[41.3705062,2.1541245]],"base":13.3,"top":14.95,"roof":"gable","roofHeight":1.5,"wall":"#b49371","windows":"none","roofColor":"#b5977e"},
+    {"outline":[[41.3712746,2.1532543],[41.3712551,2.1532677],[41.3712896,2.1533571],[41.3713092,2.1533437]],"top":5.8,"wall":"#65544b","windows":"none","roofColor":"#65544b"},
+    {"outline":[[41.3702265,2.1528256],[41.370169,2.1528651],[41.3701722,2.1528734],[41.3702297,2.1528339]],"top":7,"wall":"#5b514c","windows":"none","roofColor":"#5b514c"}
+  ]
+}

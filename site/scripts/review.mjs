@@ -5,10 +5,10 @@
 //   npm run review -- 31 --read 1a2b3c4d5e6f:0a1b2c3d4e5f   after reading its code joined with that main, because running it is running someone else's program
 //   npm run review -- 31 --train             for a merge train: everything to read, and none of its code runs here. GitHub and the train run it. Then: npm run finish -- 31 --train --at COMMIT
 // It never pushes, merges or comments.
-import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { readPull, reviewBuildings } from "./buildings-lane.mjs";
-import { changesOf, privateIn, sharedOf } from "./findings.mjs";
+import { changesOf, privateIn, sharedOf, slowsOthers } from "./findings.mjs";
 import { NO_HOOKS, backToPull, cell, diffCommand, gently, checks, isCode, contributed, mainRemote, missing, must, readForTrain, pictures, placeAt, REPO, REVIEW, run, sheet, speedOf, tour, withSite } from "./pull-request.mjs";
 import { split } from "./split.mjs";
 import { readAs, readRaw, readWord, skillLink } from "./train.mjs";
@@ -67,21 +67,22 @@ const main = await must("git", ["rev-parse", base], at), changed = (await must("
 // Data and words can't run. Everything else can, also a script or a symbolic link in a place's folder.
 const links = await linksIn([main, "HEAD"]);
 const code = changed.filter(isCode), places = [...new Set(changed.map((f) => /^places\/([^/]+\/[^/]+)\//.exec(f)?.[1]).filter((p) => p && existsSync(join(tree, "places", p, "place.json"))))];
-const diff = (how) => must("git", ["diff", "--no-renames", how, "-z", main, "HEAD"], at), shared = sharedOf(changesOf(await diff("--name-status"), await diff("--numstat")));
+const diff = (how) => must("git", ["diff", "--no-renames", how, "-z", main, "HEAD"], at), changes = changesOf(await diff("--name-status"), await diff("--numstat")), shared = sharedOf(changes), timed = slowsOthers(changes).length > 0;
 const sharedList = shared.map((c) => `${cell(c.file)} (+${c.added} -${c.removed})`);
 if (links) stop(LINK);
 // What was read is the pull request joined with one main. Once main changes one of its files, that is shown again.
 const unread = code.length && await readAs(root, read, sha, main, changed.map((path) => ({ path })));
 if (unread) {
   if (read) console.log(`\nShown again: ${unread}.`);
-  console.log(`\nCode lane: it changes ${code.length} files that can run on your computer. Nothing has run yet. Read them first:\n${code.map((f) => `  ${JSON.stringify(f).slice(1, -1)}`).join("\n")}${sharedList.length ? `\n\nThese can change every city, so the owner decides about them:\n${sharedList.map((f) => `  ${f}`).join("\n")}` : ""}\n\n  ${diffCommand(tree, main.slice(0, 12), code)}\n\nThen run: npm run review -- ${number}${train ? " --train" : ""} --read ${readWord(sha, main)}`);
+  console.log(`\nCode lane: it changes ${code.length} files that can run on your computer. Nothing has run yet. Read them first:\n${code.map((f) => `  ${JSON.stringify(f).slice(1, -1)}`).join("\n")}${sharedList.length ? `\n\nThese can change every city, so read every line of them:\n${sharedList.map((f) => `  ${f}`).join("\n")}` : ""}\n\n  ${diffCommand(tree, main.slice(0, 12), code)}\n\nThen run: npm run review -- ${number}${train ? " --train" : ""} --read ${readWord(sha, main)}`);
   process.exit(2);
 }
 console.log(code.length ? "Code lane: you have read its code." : "Data lane: it changes no code.");
 if (train) console.log("For a train: none of it runs here. GitHub's checks and the train run it.");
 // Also a map that belongs to a city, in examples/<name>/map.
-const listed = changed.filter((f) => /^(places\/[^/]+\/[^/]+|examples\/[^/]+\/map)\/(facts|street|about)\.json$/.test(f) && existsSync(join(tree, f)));
-const found = listed.flatMap((f) => privateIn(JSON.parse(readFileSync(join(tree, f), "utf8"))).map(([where, what]) => `${f.replace(/^places\//, "")}, ${where}: ${what}`));
+// Read from git and not from the folder, so a file that isn't there can't pass unseen.
+const listed = (await must("git", ["diff", "--no-renames", "--name-only", "--diff-filter=d", "-z", main, "HEAD"], at)).split("\0").filter((f) => /^(places\/[^/]+\/[^/]+|examples\/[^/]+\/map)\/(facts|street|about)\.json$/.test(f)), found = [];
+for (const f of listed) for (const [where, what] of privateIn(JSON.parse(await must("git", ["show", `HEAD:${f}`], at)))) found.push(`${f.replace(/^places\//, "")}, ${where}: ${what}`);
 for (const f of found) console.log(`! Maybe a private detail: ${f}`);
 if (!train) { console.log("Installing..."); await must("npm", ["ci", "--no-audit", "--no-fund"], { ...at, bare: true }); }
 const results = train ? [] : await checks(tree, places, { BASE: main, AUTHOR: pr.author.login }), rows = [], shots = {}, speeds = {}, tours = {}, lacks = (p) => missing(shots[p], placeAt(tree, p).landmarks ?? []);
@@ -91,8 +92,8 @@ if (places.length && !train) try {
     // One place at a time, and never while something else is measured. What the pictures don't take is left for the next place.
     let left = REVIEW;
     for (const p of places) {
-      // A city that changes nothing shared keeps its contributor's numbers. See "Speed" in docs/reviewing.md.
-      if (shared.length) speeds[p] = await speedOf(tree, p, site, { bare: true });
+      // A city that changes nothing shared needs no speed test. See "Speed" in docs/reviewing.md.
+      if (timed) speeds[p] = await speedOf(tree, p, site, { bare: true });
       if (speeds[p]) console.log(`${speeds[p].ok ? "✓" : "✗"} speed ${p}${speeds[p].problem ? `: ${speeds[p].problem}` : ""}`);
       const stops = placeAt(tree, p).landmarks ?? [], folder = join(out, p.replace("/", "-"));
       const began = Date.now();
@@ -111,7 +112,7 @@ for (const p of places) {
   const dir = `places/${p}/`, works = contributed(join(tree, "places", p), (f) => changed.includes(dir + f));
   rows.push(`## ${p}`, "", ...(train ? [] : [`**Everything on one sheet:** [sheet.jpg](${p.replace("/", "-")}/sheet.jpg)`, ""]), tours[p] ? (tours[p].ok ? "The tour works, up to the badge." : `**The tour stopped after ${tours[p].seen} stops:** ${cell(tours[p].problem)}`) : "The tour wasn't flown.", "", ...(shots[p] ?? []).filter((s) => s.file).flatMap((s) => [`**${cell(s.name)}**`, "", `![](${p.replace("/", "-")}/${s.file})`, ""]), ...(train ? [] : lacks(p)).flatMap((s) => [`**${cell(s.name)}**: no picture (${cell(s.problem)})`, ""]),
     "### Heights to compare with their sources", "", "| Shape | Height | Height from | Shape from | Notes |", "| --- | --- | --- | --- | --- |",
-    ...works.map((w) => `| ${cell(w.name)} | ${w.height === undefined ? "none given" : `${cell(w.height)} m`} | ${cell(w.source)} | ${w.shape.map(cell).join(" ")} | ${cell(w.notes)} |`), "", "```", speeds[p]?.out ?? (shared.length ? "Speed not measured" : "Speed not measured: nothing shared changes, so the contributor's own numbers count"), "```", "");
+    ...works.map((w) => `| ${cell(w.name)} | ${w.height === undefined ? "none given" : `${cell(w.height)} m`} | ${cell(w.source)} | ${w.shape.map(cell).join(" ")} | ${cell(w.notes)} |`), "", "```", speeds[p]?.out ?? (timed ? "Speed not measured" : "Speed not measured: it changes nothing that can make other cities slower"), "```", "");
 }
 const file = join(out, "report.md");
 writeFileSync(file, `# Review of #${number}: ${cell(pr.title)}
@@ -120,7 +121,7 @@ ${pr.url}, by ${pr.author.login}, opened ${pr.createdAt}. Main ${main.slice(0, 8
 
 ## Shared by every city
 
-${sharedList.length ? `The owner decides about these before any of it is merged:\n\n${sharedList.map((f) => `- ${f}`).join("\n")}` : "Nothing. It changes only its own place."}
+${sharedList.length ? `These can change every city, so read every line of them before any of it is merged:\n\n${sharedList.map((f) => `- ${f}`).join("\n")}` : "Nothing. It changes only its own place."}
 
 ## Phone numbers and email addresses
 
@@ -147,7 +148,7 @@ When it is good: npm run finish -- ${number} --train --at ${sha}` : `- [ ] The l
 
 When it is good: npm run finish -- ${number}`}
 `);
-const bad = train ? 0 : results.filter((r) => !r.ok).length + (shared.length ? places.filter((p) => !speeds[p]?.ok).length : 0) + places.flatMap(lacks).length + places.filter((p) => !tours[p]?.ok && placeAt(tree, p).landmarks?.length).length;
+const bad = train ? 0 : results.filter((r) => !r.ok).length + (timed ? places.filter((p) => !speeds[p]?.ok).length : 0) + places.flatMap(lacks).length + places.filter((p) => !tours[p]?.ok && placeAt(tree, p).landmarks?.length).length;
 // What passed, so that npm run finish merges exactly this. For a train, only which commit a person read, joined with which main into which files: nothing passed here.
 const head = await must("git", ["rev-parse", "HEAD"], at);
 writeFileSync(join(out, train ? "read.json" : "passed.json"), JSON.stringify(train ? { train, sha, main, tree: readTree, head, at: Date.now() } : { ok: !bad, sha, head, main, code: code.length > 0, changed, at: Date.now() }));

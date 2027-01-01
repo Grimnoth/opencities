@@ -1,0 +1,202 @@
+{
+  "id": "w886559905",
+  "name": "Església de Sant Honorat",
+  "by": "arielelkin",
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/886559905",
+    "https://wcs-mds.idee.es/mds?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=mdsn_e025&CRS=EPSG:25830&BBOX=724000,4373000,730000,4380000&WIDTH=2400&HEIGHT=2800&FORMAT=application/asc"
+  ],
+  "notes": "OSM perimeter and IGN 2009 PNOA 2.5 m building grid. Main roofs follow bands of similar heights. Peak cells locate higher sections. Roof profiles, belfry stages, cornices and colours are estimates. Small finials and openings omitted.",
+  "sections": [
+    {
+      "outline": [
+        [
+          39.5367859,
+          -0.3704058
+        ],
+        [
+          39.5369366,
+          -0.3702955
+        ],
+        [
+          39.5369078,
+          -0.370237
+        ],
+        [
+          39.5368807,
+          -0.3701819
+        ],
+        [
+          39.5368413,
+          -0.3701017
+        ],
+        [
+          39.5368304,
+          -0.3700795
+        ],
+        [
+          39.5368371,
+          -0.3700714
+        ],
+        [
+          39.536779,
+          -0.3699581
+        ],
+        [
+          39.5366235,
+          -0.3700751
+        ]
+      ],
+      "base": 0,
+      "top": 10,
+      "wall": "#d9bc94",
+      "roofColor": "#a75840",
+      "windows": "none"
+    },
+    {
+      "outline": [
+        [
+          39.5368207,
+          -0.3703761
+        ],
+        [
+          39.5366921,
+          -0.3700961
+        ],
+        [
+          39.5367695,
+          -0.3700367
+        ],
+        [
+          39.5368981,
+          -0.3703168
+        ]
+      ],
+      "base": 10,
+      "top": 17,
+      "wall": "#d9bc94",
+      "roofColor": "#a75840",
+      "windows": "none",
+      "roof": "gable",
+      "roofHeight": 3
+    },
+    {
+      "outline": [
+        [
+          39.5368793,
+          -0.3703359
+        ],
+        [
+          39.5368564,
+          -0.3702859
+        ],
+        [
+          39.5368951,
+          -0.3702562
+        ],
+        [
+          39.5369181,
+          -0.3703062
+        ]
+      ],
+      "base": 10,
+      "top": 26,
+      "wall": "#c7a77e",
+      "roofColor": "#a75840",
+      "windows": "none"
+    },
+    {
+      "outline": [
+        [
+          39.5368787,
+          -0.3703391
+        ],
+        [
+          39.5368539,
+          -0.370285
+        ],
+        [
+          39.5368957,
+          -0.370253
+        ],
+        [
+          39.5369205,
+          -0.370307
+        ]
+      ],
+      "base": 26,
+      "top": 26.7,
+      "wall": "#eddbbd",
+      "roofColor": "#a75840",
+      "windows": "none"
+    },
+    {
+      "outline": [
+        [
+          39.5368806,
+          -0.3703295
+        ],
+        [
+          39.5368613,
+          -0.3702875
+        ],
+        [
+          39.5368938,
+          -0.3702626
+        ],
+        [
+          39.5369131,
+          -0.3703046
+        ]
+      ],
+      "base": 26.7,
+      "top": 29,
+      "wall": "#b38969",
+      "roofColor": "#a75840",
+      "windows": "none"
+    },
+    {
+      "outline": [
+        [
+          39.5368867,
+          -0.3702739
+        ],
+        [
+          39.536899,
+          -0.37028
+        ],
+        [
+          39.5369043,
+          -0.3702954
+        ],
+        [
+          39.5368997,
+          -0.3703112
+        ],
+        [
+          39.5368877,
+          -0.3703181
+        ],
+        [
+          39.5368755,
+          -0.3703121
+        ],
+        [
+          39.5368701,
+          -0.3702967
+        ],
+        [
+          39.5368748,
+          -0.3702809
+        ]
+      ],
+      "base": 29,
+      "top": 32,
+      "wall": "#e1c8a4",
+      "roofColor": "#a75840",
+      "windows": "none",
+      "roof": "pointed",
+      "roofHeight": 2.4
+    }
+  ]
+}

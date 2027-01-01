@@ -4,7 +4,7 @@ import { chmodSync, cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rm
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
-import { changesOf, privateIn, sharedOf } from "../scripts/findings.mjs";
+import { changesOf, privateIn, sharedOf, slowsOthers } from "../scripts/findings.mjs";
 import { askMerge, backToPull, bare, cleanUp, diffCommand, failed, gently, handedOver, isLive, mainRemote, memoryFor, mergeOf, must, mustGently, newCode, onlyHere, pool, readForTrain, REPO, roomFor, stateOf, stillRead, tested, watch } from "../scripts/pull-request.mjs";
 import { ownRuns, ranOn } from "../scripts/auto-merge.mjs";
 import { READING } from "../scripts/claude-review.mjs";
@@ -15,6 +15,7 @@ test("only what other cities can feel is shared", () => {
   const own = [c("places/it/rome/scene.json"), c("site/scripts/art/rome.mjs", "A", 0), c("packages/opencities/src/builder/lazio.mjs", "A", 0), c("places/it/rome/style.json", "A", 0), c("DATA-LICENSE.md", "M", 0)];
   const shared = [c("packages/opencities/src/builder/cities/it-rome.mjs", "A", 0), c("packages/opencities/src/builder/cities/it-rome.mjs"), c("packages/opencities/src/builder/records.mjs", "M", 0), c("packages/opencities/src/builder/sections.mjs"), c("packages/opencities/src/engine/styles.ts", "M", 0), c("AGENTS.md", "M", 0), c("package.json"), c("site/src/app/new.tsx", "A", 0), c("site/scripts/art/tools.mjs")];
   assert.deepEqual(sharedOf([...own, ...shared]), shared);
+  assert.deepEqual(slowsOthers([...own, ...shared]), shared.filter(({ file }) => !/it-rome|AGENTS/.test(file)), "a city with a file of its own needs no speed test");
 });
 test("git's two lists become one", () => {
   assert.deepEqual(changesOf("M\0a b.md\0A\0x.bin\0", "3\t1\ta b.md\0-\t-\tx.bin\0"), [{ status: "M", file: "a b.md", added: 3, removed: 1 }, { status: "A", file: "x.bin", added: 0, removed: 0 }]);
@@ -393,6 +394,43 @@ test("a train is read from the pull request joined with main, never from what a 
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });
 
+test("a worktree for a train leaves out the places that the pull request doesn't change, and nothing that it changes", async () => {
+  const dir = mkdtempSync(join(tmpdir(), "light-")), root = join(dir, "root"), tree = join(dir, "pr-7");
+  const git = (cwd, ...a) => { const r = spawnSync("git", ["-c", "user.name=t", "-c", "user.email=t@t", ...a], { cwd, encoding: "utf8" }); assert.equal(r.status, 0, r.stderr); return r.stdout.trim(); };
+  const put = (at, f, text) => { mkdirSync(join(at, f, ".."), { recursive: true }); writeFileSync(join(at, f), text); }, here = (f) => existsSync(join(tree, f));
+  // Names that git would read as rules, not as names.
+  const odd = ["places/us/new/buildings/!w1.json", "places/us/new/buildings/#w[2]*.json", "places/us/new/buildings/w 3 .json", "places/us/new/buildings/w\n4.json", "places/us/new/buildings/w\\5.json", "places/us/new/buildings/\u6771\u4eac.json"];
+  try {
+    mkdirSync(root);
+    git(root, "init", "-q", "-b", "main");
+    for (const id of ["us/old", "us/gone", "us/other"]) { put(root, `places/${id}/place.json`, "{}\n"); put(root, `places/${id}/scene.json`, "big\n"); put(root, `places/${id}/facts.json`, "{}\n"); }
+    put(root, "packages/opencities/src/builder/cities/a.mjs", "a\n"); git(root, "add", "-A"); git(root, "commit", "-qm", "main");
+    git(root, "checkout", "-qb", "pr"); put(root, "places/us/old/facts.json", '{"w1":"new"}\n'); rmSync(join(root, "places/us/gone/facts.json")); for (const f of ["places/us/new/scene.json", ...odd]) put(root, f, "new\n");
+    git(root, "add", "-A"); git(root, "commit", "-qm", "changes"); const sha = git(root, "rev-parse", "HEAD"); git(root, "checkout", "-q", "main");
+    const read = await readForTrain(root, tree, "7", sha, "main");
+    assert.equal(read.why, undefined);
+    for (const f of ["packages/opencities/src/builder/cities/a.mjs", "places/us/old/facts.json", "places/us/other/place.json", "places/us/new/scene.json", ...odd]) assert.ok(here(f), f);
+    for (const f of ["places/us/old/scene.json", "places/us/other/scene.json", "places/us/gone/facts.json"]) assert.ok(!here(f), f);
+    // It is as strict as a whole one: the same files as a git tree, and nothing of anybody else's.
+    assert.equal(git(tree, "status", "--porcelain"), ""); assert.equal(git(tree, "rev-parse", "HEAD^{tree}"), read.tree);
+    assert.equal(await stillRead(root, tree, { sha, ...read }), null);
+    put(tree, "places/us/other/scene.json", "mine\n");
+    assert.match(await stillRead(root, tree, { sha, ...read }), /isn't what was read/);
+    git(tree, "checkout", "-q", "--", "."); git(tree, "sparse-checkout", "reapply");
+    // A newer commit brings in what it changes, also in a worktree that is there already.
+    git(root, "checkout", "-q", "pr"); put(root, "places/us/other/scene.json", "newer\n"); git(root, "commit", "-qam", "more"); const next = git(root, "rev-parse", "HEAD"); git(root, "checkout", "-q", "main");
+    assert.equal((await readForTrain(root, tree, "7", next, "main")).why, undefined);
+    assert.equal(readFileSync(join(tree, "places/us/other/scene.json"), "utf8"), "newer\n");
+    assert.ok(!here("places/us/old/scene.json"));
+    // An ordinary review runs the checks, so it gets everything.
+    git(root, "branch", "-f", "review-7", next);
+    assert.equal(await backToPull(root, tree, "7", next, "main"), null);
+    assert.ok(here("places/us/old/scene.json")); assert.equal(git(tree, "symbolic-ref", "HEAD"), "refs/heads/review-7"); assert.equal(git(tree, "status", "--porcelain"), "");
+    // The main folder keeps all of its files.
+    assert.ok(existsSync(join(root, "places/us/old/scene.json"))); assert.equal(git(root, "status", "--porcelain"), "");
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
 test("after a review for a train, an ordinary review goes back to the pull request's branch, and git never overwrites an ignored file", async () => {
   const dir = mkdtempSync(join(tmpdir(), "back-")), root = join(dir, "root"), tree = join(dir, "pr-7");
   const git = (cwd, ...a) => { const r = spawnSync("git", ["-c", "user.name=t", "-c", "user.email=t@t", ...a], { cwd, encoding: "utf8" }); assert.equal(r.status, 0, r.stderr); return r.stdout.trim(); };
@@ -519,7 +557,7 @@ function gitHub(repo, pulls, posted, reading, state) {
   // What the rules of the trains ask: everything passed, and nobody marked it yet.
   const list = (...nodes) => ({ totalCount: nodes.length, nodes }), claude = { context: "claude-review", state: "SUCCESS", description: "Claude passed it", createdAt: at, creator: { login: "github-actions" } }, link = `https://github.com/${repo}/pull/31#review-1`, bot = { login: "github-actions[bot]", id: 41898282 };
   const checks = ["places", "tests", "build"].map((name) => ({ name, conclusion: "SUCCESS", checkSuite: { app: { slug: "github-actions" }, workflowRun: { event: "pull_request", workflow: { resourcePath: `/${repo}/actions/workflows/check.yml` } } } }));
-  const whole = { ...full(31), title: "A change", state, isDraft: false, mergeable: "MERGEABLE", author: { login: "ann" }, labels: list(), assignees: list(), comments: list(...comments), reviews: list(), files: list({ path: "site/new.mjs", changeType: "ADDED" }), commits: { nodes: [{ commit: { oid: pulls[31], status: { context: marks[0] ? { ...marks[0], state: marks[0].state.toUpperCase() } : null, claude }, statusCheckRollup: { contexts: list(...checks, claude) } } }] } };
+  const whole = { ...full(31), title: "A change", state, isDraft: false, mergeable: "MERGEABLE", author: { login: "ann" }, labels: list(), released: list(), assignees: list(), comments: list(...comments), reviews: list(), files: list({ path: "site/new.mjs", changeType: "ADDED" }), commits: { nodes: [{ commit: { oid: pulls[31], status: { context: marks[0] ? { ...marks[0], state: marks[0].state.toUpperCase() } : null, claude }, statusCheckRollup: { contexts: list(...checks, claude) } } }] } };
   if (path.includes("/statuses?")) return say([...marks, { context: "claude-review", state: "success", target_url: link, creator: bot, created_at: at }, { context: "claude-review", state: "pending", description: reading, target_url: link, creator: bot, created_at: at }]);
   if (path === "graphql") return say({ data: { repository: { pullRequest: whole, pullRequests: { totalCount: 1, pageInfo: { hasNextPage: false, endCursor: null }, nodes: [full(31)] } } } });
   process.exit(1);

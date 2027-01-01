@@ -1,0 +1,28 @@
+{
+  "about": "Givet: the blue-gray limestone of its own quarries, often with rose brick above it, and buff render, under slate. Colors are estimated from openly licensed photos on Wikimedia Commons.",
+  "walls": [
+    "#b7b2a6",
+    "#a9a69d",
+    "#a27563",
+    "#c9c2b3",
+    "#b58a77",
+    "#d5cebf",
+    "#bdb5a4"
+  ],
+  "roofs": [
+    "#8b8d91",
+    "#73767c",
+    "#a5a39e"
+  ],
+  "ground": "#a09b91",
+  "road": "#626467",
+  "green": "#5d7a45",
+  "tiles": [
+    "#555963",
+    "#5f636c",
+    "#4d515a",
+    "#64605f",
+    "#7d5546"
+  ],
+  "glass": 0.25
+}

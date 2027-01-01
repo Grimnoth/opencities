@@ -1,18 +1,20 @@
 import * as THREE from "three";
+import type { Merry } from "./season.ts";
 import { fromTheSky } from "./mirror.ts";
 import { aside } from "./aside.ts";
+import { cornersOf } from "./corners.ts";
 import type { Blossoms } from "./data.ts";
 import { caughtUp, handed } from "./prepare.ts";
 import { sender } from "./send.ts";
 import type { Ground } from "./hills.ts";
 import { sceneryStream, type Scenery } from "./scenery.ts";
 import { treeVariation } from "./scenery-format.mjs";
-import { BANYAN, BOTTLEBRUSH, CHERRY, EVERGREEN, JACARANDA, KANZAN, LAYERED, OLIVE, SLENDER, COLUMN, CONE, LIVEOAK, OPEN, OVAL, PALM, PARASOL, SPREADING, RED, ROUND, STRAWBERRY, UMBRELLA, USUAL, WEEPING } from "./tree-shapes.mjs";
+import { BANYAN, BOTTLEBRUSH, CHERRY, EVERGREEN, formOf, JACARANDA, KANZAN, LAYERED, OLIVE, SLENDER, COLUMN, CONE, LIVEOAK, OPEN, OVAL, PALM, PARASOL, SPREADING, RED, ROUND, STRAWBERRY, UMBRELLA, USUAL, WEEPING } from "./tree-shapes.mjs";
 import { treeFragment, treeShadowVertex, treeVertex } from "./shaders.ts";
 export type { Scenery } from "./scenery.ts";
 
 /** Where a place's photos and trees are, and half the width of each photo in meters. Null means the place has no photos. */
-export type Extras = { /** Pines and firs instead of trees with round crowns. */ conifers?: boolean; /** The place's center, when it has a `christmas.json`. */ christmas?: [lat: number, lon: number]; /** The place's center, when it has a `lights.json` for after dark. */ lights?: [lat: number, lon: number]; /** The days its trees flower, from place.json. */ blossoms?: Blossoms; /** The address of `hours.json`, where the opening hours of enough shops are known to light the streets with. */ hours?: string; /** Traffic drives on the left. */ left?: boolean; /** Tiny photos to show first, which opencities.dev makes for each place. */ first?: boolean; base: string; photos: [near: number, mid: number, far: number] | null; /** The middle of the near and the mid photo, in meters east and north of the center. */ spots?: { near?: [east: number, north: number]; mid?: [east: number, north: number] }; /** Where people look from on a map too wide for a phone to plant all of, as east and south. Without any, that is the center. */ focus?: [east: number, south: number][]; scenery?: Scenery };
+export type Extras = { /** Pines and firs instead of trees with round crowns. */ conifers?: boolean; /** The place's center, when it has a `christmas.json`. */ christmas?: [lat: number, lon: number]; /** When its Christmas lights are on. */ merry?: Merry; /** The time of the year it opens in, as `day()` in view.ts takes it. */ day?: string | null; /** The place's center, when it has a `lights.json` for after dark. */ lights?: [lat: number, lon: number]; /** The days its trees flower, from place.json. */ blossoms?: Blossoms; /** The address of `hours.json`, where the opening hours of enough shops are known to light the streets with. */ hours?: string; /** Traffic drives on the left. */ left?: boolean; /** Tiny photos to show first, which opencities.dev makes for each place. */ first?: boolean; base: string; photos: [near: number, mid: number, far: number] | null; /** The middle of the near and the mid photo, in meters east and north of the center. */ spots?: { near?: [east: number, north: number]; mid?: [east: number, north: number] }; /** Where people look from on a map too wide for a phone to plant all of, as east and south. Without any, that is the center. */ focus?: [east: number, south: number][]; scenery?: Scenery };
 /** How far around the center shadows also fall on other buildings, in meters. */
 const SHADED = 1750;
 /** How far from the middle windows mirror the buildings across the street. */
@@ -59,7 +61,8 @@ export function cherryBoughs(shape: number, steps: number) {
 }
 
 /** Each part of a crown: middle, radius, half its height, seed and how finely to draw it. */
-export function crownOf(shape: number) {
+export function crownOf(kind: number) {
+  const shape = formOf(kind);
   if (shape === COLUMN) return [[0, 0.3, 0, 0.088, 0.23, 1], [0.012, 0.52, -0.01, 0.094, 0.26, 2], [-0.008, 0.76, 0.008, 0.066, 0.24, 3]];
   if (shape === SLENDER) return [[0, 0.83, 0, 0.11, 0.17, 1], [0.06, 0.68, 0.05, 0.14, 0.17, 2], [-0.08, 0.63, 0.04, 0.14, 0.17, 3], [0.01, 0.6, -0.09, 0.14, 0.17, 4], [0.09, 0.47, -0.02, 0.13, 0.14, 5], [-0.05, 0.45, 0.07, 0.14, 0.14, 6]];
   if (shape === SPREADING) return [[0, 0.8, 0, 0.25, 0.2, 1], [0.21, 0.66, 0.06, 0.19, 0.17, 2], [-0.17, 0.69, 0.14, 0.2, 0.17, 3], [0.03, 0.64, -0.22, 0.2, 0.17, 4], [-0.17, 0.57, -0.08, 0.17, 0.14, 5], [0.09, 0.56, 0.2, 0.17, 0.14, 6, 0]];
@@ -95,7 +98,8 @@ export function crownOf(shape: number) {
 }
 
 /** Height of the fork and radius of the trunk at its foot. */
-export function trunkOf(shape: number) {
+export function trunkOf(kind: number) {
+  const shape = formOf(kind);
   if (shape === CHERRY) return [0.25, 0.034];
   if (shape === KANZAN) return [0.29, 0.034];
   if (shape === EVERGREEN) return [0.23, 0.027];
@@ -135,7 +139,8 @@ function lump(detail: number, seed: number) {
 }
 
 /** A tree one meter tall. `aLeaf` is 1 on leaves and 0 on the trunk. Normals point out of the whole crown, which lights it softly. A simple tree ends with a plain trunk, which only a headset draws, because there it stands close by. */
-export function treeGeometry(fine: boolean, shape: number = ROUND, cushion = false) {
+export function treeGeometry(fine: boolean, kind: number = ROUND, cushion = false) {
+  const shape = formOf(kind);
   const position: number[] = [], normal: number[] = [], leaf: number[] = [], n = new THREE.Vector3();
   /** The middle of the crown, and how much its light changes from top to bottom. A narrow crown is lit from the side. */
   const [mid, tall] = shape === COLUMN ? [0.5, 0.2] : shape === PALM ? [0.7, 1.1] : [0.55, 1.1];
@@ -274,6 +279,26 @@ export function treeGeometry(fine: boolean, shape: number = ROUND, cushion = fal
 /** How many corners of a tree are leaves. */
 export const leavesOf = (g: THREE.BufferGeometry) => (g.attributes.aLeaf.array as Float32Array).reduce((n, leaf) => n + leaf, 0);
 
+/** The same triangles in the same order, with each repeated corner kept once. The graphics chip then works out about 260 corners for a usual tree instead of 1,470, and there are tens of thousands of trees in a picture. */
+function joined(loose: THREE.BufferGeometry) {
+  const { position: p, normal: n, aLeaf: leaf } = loose.attributes, all = cornersOf({ position: 3, normal: 3, aLeaf: 1 }, Infinity);
+  for (let i = 0; i < p.count; i++) {
+    all.start();
+    all.add(p.getX(i), p.getY(i), p.getZ(i));
+    all.add(n.getX(i), n.getY(i), n.getZ(i), leaf.getX(i));
+    all.end();
+  }
+  const g = all.done();
+  return g.setIndex(new THREE.BufferAttribute(new Uint16Array(g.index!.array), 1));
+}
+
+/** One of the shapes from `treeShapes`, to draw many times. They all use the same corners, unless `own` asks for a copy. A shape that is taken away while others stay needs one, because its corners leave the graphics chip with it. */
+export function manyOf(model: THREE.BufferGeometry, own: boolean) {
+  const g = new THREE.InstancedBufferGeometry();
+  for (const name of ["position", "normal", "aLeaf"]) g.setAttribute(name, own ? model.attributes[name].clone() : model.attributes[name]);
+  return g.setIndex(own ? model.index!.clone() : model.index);
+}
+
 /** Below this height in meters, a plant of a dry hill is a low cushion, as `CUSHIONS` in the shader draws it. */
 const CUSHION = 2.6;
 /** Whether a tree is such a cushion. `tall` is its height in meters with 100 added for each step down the list of shapes. */
@@ -287,8 +312,8 @@ export function treeShapes(conifers = false, cushions = false) {
   const model = (fine: boolean, shape: number, cushion = false) => {
     const key = `${fine},${shape},${cushion}`, known = made.get(key);
     if (known) return known;
-    const g = treeGeometry(fine, shape, cushion);
-    g.userData.leaves = leavesOf(g);
+    const loose = treeGeometry(fine, shape, cushion), g = joined(loose);
+    g.userData.leaves = leavesOf(loose);
     made.set(key, g);
     return g;
   };
@@ -439,8 +464,7 @@ export function buildDetail({ base, photos, spots, focus = [[0, 0]], conifers, c
         if (hilly) under.set([ground(x, z), (ground(x + 8, z) - ground(x - 8, z)) / 16, (ground(x, z + 8) - ground(x, z - 8)) / 16], i * 3);
       }
       const [near, far] = shapes.sort(spots, under).map((groups, simple) => groups.map(({ model, count, spots, feet }) => {
-        const g = new THREE.InstancedBufferGeometry();
-        for (const name of ["position", "normal", "aLeaf"]) g.setAttribute(name, scenery ? model.attributes[name].clone() : model.attributes[name]);
+        const g = manyOf(model, !!scenery);
         g.setAttribute("aTree", spots);
         g.setAttribute("aGround", feet);
         g.instanceCount = count;

@@ -52,10 +52,12 @@
     "guessed": 19416,
     "sections": 7583,
     "bridges": 260,
-    "trees": 42670,
-    "mappedTrees": 11918,
+    "trees": 41637,
+    "mappedTrees": 11883,
     "measured": 25637,
-    "notMeasured": 371
+    "notMeasured": 371,
+    "joined": 25576,
+    "blocks": 15558
   },
   "relief": 30,
   "built": "2026-12-24",
@@ -114,8 +116,23 @@
       "license": "PDDL-1.0",
       "url": "https://data.boston.gov/dataset/boston-buildings-with-roof-breaks",
       "used": "Roof outlines and heights in Boston"
+    },
+    {
+      "name": "City of Boston, Property Assessment",
+      "license": "PDDL-1.0",
+      "url": "https://data.boston.gov/dataset/property-assessment",
+      "used": "When buildings were built, and which are brick row houses"
+    },
+    {
+      "name": "City of Boston, Parcels 2025",
+      "license": "PDDL-1.0",
+      "url": "https://data.boston.gov/dataset/parcels-2025",
+      "used": "The land each of those records is about"
     }
   ],
   "measured": "2026-12-24",
-  "heights": "Measured by the 2021 laser scan and the city's own roof records where possible, otherwise from OpenStreetMap or estimated"
+  "heights": "Measured by the 2021 laser scan and the city's own roof records where possible, otherwise from OpenStreetMap or estimated",
+  "famousTrees": [
+    {"species": "Ulmus americana", "walks": [{"line": [[42.353292, -71.072447], [42.349408, -71.086957]], "wide": 20}], "share": 0.5, "source": "https://www.nps.gov/places/commonwealth-avenue.htm", "checked": "2026-12-30"}
+  ]
 }

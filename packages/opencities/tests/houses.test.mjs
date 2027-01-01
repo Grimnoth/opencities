@@ -1,8 +1,11 @@
 import assert from "node:assert/strict";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import test from "node:test";
+import { fileURLToPath } from "node:url";
+import { recordsOf } from "../src/builder/years-file.mjs";
 import { DRAWN, houseFronts, MOST } from "../src/engine/house-fronts.ts";
 import { HOUSES, styleHouses } from "../src/engine/houses.ts";
+import { FACADE } from "../src/engine/shaders.ts";
 import { checkHouses } from "../src/houses.mjs";
 
 const CENTER = [40, -74], SOURCE = { source: "https://example.org/houses", checked: "2026-12-30" };
@@ -23,6 +26,13 @@ test("each house of a row turns its front to the street, and only the ends have 
   // Side 0 is the south side. Side 2 is the garden, 1 and 3 are the neighbors.
   assert.ok(marks.every((m) => m[2] === 0));
   assert.deepEqual(marks.map((m) => m[3] & 0b1010), [0b1000, 0, 0, 0, 0, 0, 0, 0b0010]);
+});
+
+test("a corner in the middle of a straight wall doesn't end a row house's front", () => {
+  const long = (y) => ({ buildings: [["w1", 24, 0, 0, 12, y, 43, 0, 43, 24, 0, 24]], parts: [], roads: [[8, -100, -20, 200, -20]] }), sides = (style, y = 0) => marksOf(dress(style, long(y)), style).map((m) => m[2]).sort();
+  assert.deepEqual(sides("brownstone"), [0, 1]);
+  assert.equal(sides("brownstone", -6).length, 1, "a real corner does");
+  assert.equal(sides("machiya").length, 1, "other houses keep one door");
 });
 
 test("the same houses always get the same colors, and all of them come from the style", () => {
@@ -112,6 +122,47 @@ test("fronts have real corners and stay within the limit of triangles", () => {
   }
 });
 
+test("tall Georgian fronts on Beacon Hill and in Dublin have five finite rows of windows", () => {
+  const boston = [40, 0, 0, 0, 0, 4, "", "", 116077, "w405903337", 1869, 123, 1853, 121, 1859, 94, 1876, 96];
+  const dublin = [38, 0, 0, 0, 0, 4, "", "", 106491, "w249785476", 2791, -2196, 2788, -2199, 2796, -2209, 2816, -2192, 2808, -2183];
+  // Dublin's slope lifts the eaves above the six-storey threshold.
+  const heights = new Map([[1395.5, 10.63], [1394, 10.46], [1398, 10.25], [1408, 11.28], [1404, 11.55]]);
+  const rows = [{ b: [], p: [boston, dublin], t: [], h: { georgian: [[116077, 0, 2, 5, 145, 0, 0], [106491, 0, 3, 11, 27, 0, 0]] } }];
+  for (const part of [boston, dublin]) for (const small of [true, false]) {
+    const heads = new Set();
+    for (const g of houseFronts(rows, (x) => heights.get(x) ?? 0, part[10] / 2, -part[11] / 2, true, small)) {
+      if (!g) continue;
+      const { position, aTurn, aLow } = g.attributes;
+      assert.ok(position.array.every(Number.isFinite));
+      // Each pane carries its head height in aLow, shared by windows on the same floor.
+      for (let i = 0; i < position.count; i++) if (aTurn.array[4 * i + 3] === FACADE.glass) heads.add(aLow.getY(i));
+    }
+    assert.equal(heads.size, 5, part[9]);
+  }
+});
+
+test("an invalid front leaves its neighbors intact and warns once per style", (t) => {
+  const warning = t.mock.method(console, "warn", () => {});
+  const styled = dress("georgian"), marks = marksOf(styled, "georgian");
+  const draw = (m, ground) => [...houseFronts([{ b: [], p: styled.whole, t: [], h: { georgian: m } }], ground, 12, 0, true, false)].filter(Boolean);
+  const expected = draw(marks.slice(1), () => 0);
+  assert.ok(expected.length);
+  for (const height of [1e40, NaN]) {
+    const actual = draw(marks, (x) => x < 1 ? height : 0);
+    assert.deepEqual(actual.map((g) => g.attributes.position.array), expected.map((g) => g.attributes.position.array));
+    assert.deepEqual(actual.map((g) => g.index.array), expected.map((g) => g.index.array));
+  }
+  assert.equal(warning.mock.callCount(), 1);
+  assert.match(warning.mock.calls[0].arguments[0], /georgian.*non-finite/i);
+  // A bad second endpoint reaches the checkpoint with a finite footing and eaves.
+  const brownstones = dress("brownstone");
+  brownstones.whole[0][12] = NaN;
+  const rows = [{ b: [], p: brownstones.whole, t: [], h: { brownstone: marksOf(brownstones, "brownstone").slice(0, 1) } }];
+  for (let i = 0; i < 2; i++) assert.equal([...houseFronts(rows, () => 0, 0, 0, true, false)].filter(Boolean).length, 0);
+  assert.equal(warning.mock.callCount(), 2);
+  assert.match(warning.mock.calls[1].arguments[0], /brownstone.*non-finite/i);
+});
+
 test("upright pieces count as wall, so lamps light them and snow stays off", () => {
   for (const name of DRAWN) {
     const styled = dress(name, row(18)), h = {};
@@ -125,6 +176,14 @@ test("upright pieces count as wall, so lamps light them and snow stays off", () 
   }
 });
 
+test("a rule can ask for the year and the front that the city recorded, and a house without a record never fits", () => {
+  const known = { years: new Map([["w100", { year: 1839 }], ["w101", { year: 1840 }], ["w102", { year: 1910 }], ["w103", { year: 1911 }]]), fronts: new Map([["w104", "brick"], ["w105", "other"]]) };
+  assert.deepEqual([...dress("brownstone", row(), known, { years: [1840, 1910] }).taken], [1, 2]);
+  assert.deepEqual([...dress("brownstone", row(), known, { front: "brick" }).taken], [4]);
+  assert.match(checkHouses({ rules: [{ style: "brownstone", years: [1840, 1910], ...SOURCE }] }, CENTER).join(), /years\.json/);
+  assert.match(checkHouses({ rules: [{ style: "brownstone", years: [1910, 1840], ...SOURCE }] }, CENTER, undefined, true).join(), /years/);
+});
+
 test("the check names what is wrong in a houses.json", () => {
   const good = { rules: [{ style: "brownstone", ...SOURCE }] };
   assert.deepEqual(checkHouses(good, CENTER), []);
@@ -135,7 +194,7 @@ test("every place's houses.json follows the rules", () => {
   const places = new URL("../../../places/", import.meta.url);
   for (const country of readdirSync(places)) for (const place of readdirSync(new URL(`${country}/`, places))) {
     const file = new URL(`${country}/${place}/houses.json`, places);
-    if (existsSync(file)) assert.deepEqual(checkHouses(JSON.parse(readFileSync(file, "utf8")), JSON.parse(readFileSync(new URL("place.json", file), "utf8")).center, existsSync(new URL("road-facts.json", file)) ? JSON.parse(readFileSync(new URL("road-facts.json", file), "utf8")) : undefined), [], place);
+    if (existsSync(file)) assert.deepEqual(checkHouses(JSON.parse(readFileSync(file, "utf8")), JSON.parse(readFileSync(new URL("place.json", file), "utf8")).center, existsSync(new URL("road-facts.json", file)) ? JSON.parse(readFileSync(new URL("road-facts.json", file), "utf8")) : undefined, recordsOf(fileURLToPath(new URL(".", file))) !== undefined), [], place);
   }
 });
 

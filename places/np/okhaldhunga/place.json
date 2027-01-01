@@ -1,0 +1,119 @@
+{
+  "id": "np/okhaldhunga",
+  "name": "Okhaldhunga",
+  "region": "Koshi Province",
+  "country": "Nepal",
+  "kind": "city",
+  "center": [
+    27.3165,
+    86.503
+  ],
+  "reach": 6000,
+  "population": 27351,
+  "populationSource": "https://www.citypopulation.de/en/nepal/mun/admin/12__okhaldhunga/",
+  "qualifies": "Okhaldhunga has about 27,351 people.",
+  "osm": "relation/10434100",
+  "wikidata": "Q952901",
+  "style": "city",
+  "maintainers": [
+    "meravi"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 14002,
+    "drawn": 14002,
+    "recorded": 0,
+    "floors": 1,
+    "guessed": 14001,
+    "sections": 0,
+    "bridges": 0,
+    "trees": 44544,
+    "mappedTrees": 0
+  },
+  "relief": 1753,
+  "built": "2026-12-31",
+  "added": "2026-12-31",
+  "private": [
+    "w344614179",
+    "w344614180"
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "view": {
+    "at": [
+      27.3175,
+      86.502
+    ],
+    "facing": 35,
+    "distance": 600,
+    "rise": 0.35
+  },
+  "landmarks": [
+    {
+      "id": "w346101724",
+      "name": "Siddhicharan Municipal Office"
+    },
+    {
+      "id": "w343372350",
+      "name": "Okhaldhunga Campus",
+      "shape": [
+        {
+          "ends": [
+            [
+              27.31907,
+              86.49804
+            ],
+            [
+              27.31921,
+              86.49804
+            ]
+          ],
+          "width": 20,
+          "low": 1091,
+          "high": 1101
+        }
+      ]
+    },
+    {
+      "id": "w463013617",
+      "name": "Okhaldhunga Community Hospital"
+    },
+    {
+      "id": "w1015231024",
+      "name": "Shree Jalpa Secondary School"
+    },
+    {
+      "id": "w1188762506",
+      "name": "Survey Office Okhaldhunga",
+      "shape": [
+        {
+          "ends": [
+            [
+              27.31248,
+              86.50488
+            ],
+            [
+              27.31262,
+              86.50488
+            ]
+          ],
+          "width": 20,
+          "low": 1132,
+          "high": 1140
+        }
+      ]
+    }
+  ]
+}

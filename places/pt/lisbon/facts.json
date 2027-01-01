@@ -1516,7 +1516,6 @@
 "w550765391":{"name":"My Spot","use":"restaurant"},
 "w551157823":{"name":"Capela do Colégio Universitário Pio XII","use":"chapel"},
 "w551527646":{"name":"FPM41","height":70,"use":"office","wikidata":"Q127415067"},
-"w551530666":{"name":"Pilar Sul","height":190.5,"use":"service"},
 "w552199591":{"name":"Igreja de São José da Anunciada","use":"church","wikidata":"Q65940064"},
 "w552246294":{"name":"Igreja Batista Renovada","height":7,"use":"church"},
 "w552581043":{"height":7,"wikidata":"Q137383061"},
@@ -1691,7 +1690,6 @@
 "w691838747":{"name":"Palácio da Porcalhota","use":"house","website":"https://www.cm-amadora.pt/cultura/patrimonio/747-imoveis-de-interesse-mun-casa-infantado.html"},
 "w692873995":{"name":"Quinta de São Miguel","height":7.4},
 "w696047686":{"name":"Pilar 4"},
-"w696047687":{"name":"Pilar Norte","height":190.5,"use":"service"},
 "w696458614":{"name":"Promenade","height":21,"use":"apartments"},
 "w696891147":{"name":"Estufa","use":"greenhouse"},
 "w704762477":{"name":"Casa do Concelho de Tomar","use":"community_centre"},
@@ -2503,5 +2501,5 @@
 "r22243738":{"name":"Basílica da Estrela, compreendendo os túmulos de D. Maria I e do seu confessor","use":"church","wikidata":"Q2657972"},
 "r22275077":{"name":"Convento da Graça","year":"1271","use":"monastery","wikidata":"Q17117463"},
 "r22994424":{"name":"Asilo da Ajuda","height":9,"use":"university"},
-"w96358448": {"name":"Pink Street"}
+"w708571905": {"name":"Pink Street"}
 }

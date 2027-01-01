@@ -1,0 +1,14 @@
+{
+  "about": "Cream, tan and gray stucco with brown and buff brick and pale stone, under gray and brown shingles, below dry grass and oak brush on the slopes of the Wasatch and the Traverse Mountains.",
+  "walls": ["#d9cdb8", "#c7b498", "#ab8a72", "#d6d1c6", "#b8b1a3", "#99705d", "#e4dccd", "#a7a9a6"],
+  "roofs": ["#b6b4ae", "#949391", "#cccac3"],
+  "ground": "#a5a08a",
+  "road": "#646568",
+  "green": "#5f7d44",
+  "tiles": ["#5f6063", "#72635a", "#54565a", "#83736a", "#7a7773"],
+  "clear": 30000,
+  "wild": "#8f8a62",
+  "rock": "#8f8a80",
+  "photo": 0.4,
+  "pitched": 1
+}

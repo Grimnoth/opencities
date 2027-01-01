@@ -14,13 +14,13 @@ const claude = (n, state, description) => ({ __typename: "StatusContext", contex
 
 /** A GitHub with these pull requests. It answers every question with all that it has, carries out what is written, and its clock goes on by itself. */
 function hub(pulls, { me = "andyszy", main = [MAIN], before = () => {}, refuse = () => 0 } = {}) {
-  const at = { now: START + 60_000 }, wrote = [], state = new Map(pulls.map((p) => [p.number, { state: "OPEN", author: "ana", files: ["site/src/lib/a.ts"], labels: [], comments: [], reviews: [], assigned: [], checks: checks(), claude: ["SUCCESS", "Nothing found"], mark: null, head: headOf(p.number), body: "", branch: "work", mergeable: "MERGEABLE", ...p }]));
+  const at = { now: START + 60_000 }, wrote = [], state = new Map(pulls.map((p) => [p.number, { state: "OPEN", author: "ana", files: ["site/src/lib/a.ts"], labels: [], released: [], comments: [], reviews: [], assigned: [], checks: checks(), claude: ["SUCCESS", "Nothing found"], mark: null, head: headOf(p.number), body: "", branch: "work", mergeable: "MERGEABLE", ...p }]));
   const word = (login, more) => ({ author: { __typename: "User", login }, editor: null, authorAssociation: PEOPLE.has(login) ? "MEMBER" : "NONE", lastEditedAt: null, ...more });
   const say = (n, login, body) => { const at0 = iso(at.now), c = word(login, { id: `c${wrote.length}`, body, url: `${PR}/${n}#issuecomment-${wrote.length}`, createdAt: at0, updatedAt: at0 }); state.get(n).comments.push(c); return c; };
   const shape = (s) => {
     const c = claude(s.number, ...s.claude), status = { mark: s.mark, claude: c, context: s.mark };
     return { number: s.number, headRefOid: s.head, isDraft: !!s.draft, mergeable: s.mergeable, author: { login: s.author }, labels: all(s.labels.map((name) => ({ name }))), assignees: all(s.assigned.map((login) => ({ login }))), reviewRequests: all([]), reviews: all(s.reviews), comments: all(s.comments),
-      commits: { nodes: [{ commit: { committedDate: iso(START - 1e7), status, statusCheckRollup: { contexts: { nodes: [...s.checks, c] } } } }] }, state: s.state, baseRefName: s.base ?? "main", headRefName: s.branch, body: s.body, tags: all(s.labels.map((name) => ({ name }))), said: { ...all(s.comments), ...s.said }, judged: { ...all(s.reviews), ...s.judged }, shut: { nodes: s.shut ? [{ actor: { login: s.shut } }] : [] },
+      commits: { nodes: [{ commit: { committedDate: iso(START - 1e7), status, statusCheckRollup: { contexts: { nodes: [...s.checks, c] } } } }] }, state: s.state, baseRefName: s.base ?? "main", headRefName: s.branch, body: s.body, tags: all(s.labels.map((name) => ({ name }))), said: { ...all(s.comments), ...s.said }, judged: { ...all(s.reviews), ...s.judged }, released: all(s.released), shut: { nodes: s.shut ? [{ actor: { login: s.shut } }] : [] },
       changed: s.changed ?? all(s.files.map((path) => ({ path, changeType: "MODIFIED" }))), newest: { nodes: [{ commit: { oid: s.head, status, statusCheckRollup: { contexts: { totalCount: 4 } } } }] } };
   };
   /** A mark on a commit, as a train and this page write it. The commit keeps all of them. */
@@ -51,7 +51,7 @@ function hub(pulls, { me = "andyszy", main = [MAIN], before = () => {}, refuse =
     },
   };
   /** What a train would say about a mark on this pull request now. */
-  const train = (n) => { const s = state.get(n), by = clearedBy(s.mark, { number: n, author: s.author, files: s.files }, PEOPLE); return by ? objection({ author: s.author, comments: s.comments, reviews: s.reviews }, by) ?? "takes it" : "no mark"; };
+  const train = (n) => { const s = state.get(n), by = clearedBy(s.mark, { number: n, author: s.author, files: s.files }, PEOPLE); return by ? objection({ author: s.author, comments: s.comments, reviews: s.reviews, released: all(s.released) }, by) ?? "takes it" : "no mark"; };
   return { tools, state, wrote, at, train, put, say };
 }
 const said = (number, choice = "Go", more = {}) => ({ number, sha: headOf(number), head: headOf(number), read: iso(START), main: MAIN, card: "", choice, note: "", ...more });
@@ -103,6 +103,17 @@ test("a dry run says what can't be sent, and writes nothing", async () => {
   const twins = hub([{ number: 1 }, { number: 2, head: headOf(1) }]);
   assert.deepEqual((await send(twins, [said(1)], { dry: true }))[1], { why: "twin", who: "#2" });
   for (const main of ["e".repeat(40), ""]) assert.equal((await send(hub([{ number: 1 }]), [said(1, "Go", { main })], { dry: true }))[1].why, "old", "a choice beside a main of long ago, or of nobody knows when, has to be made again");
+});
+
+test("a city or a building that is assigned to somebody else can be approved, unless they are keeping it", async () => {
+  const files = ["places/us/bath/scene.json"], assigned = ["andyszy"], keeping = (login) => [{ id: "k", author: { __typename: "User", login }, editor: null, authorAssociation: "MEMBER", lastEditedAt: null, body: "Keeping this", url: `${PR}/1#issuecomment-1`, createdAt: iso(START - 1e6), updatedAt: iso(START - 1e6) }];
+  const mia = async (more) => { const got = (await send(hub([{ number: 1, files, assigned, ...more }], { me: "mia" }), [said(1)], { dry: true }))[1]; return got.why ?? got.ok; };
+  assert.equal(await mia({}), "ready");
+  assert.equal(await mia({ comments: keeping("andyszy") }), "assigned");
+  assert.equal(await mia({ comments: keeping("william-wei-zhu") }), "ready", "only for whom it is assigned to");
+  assert.equal(await mia({ files: [...files, "site/src/lib/a.ts"] }), "role", "app-level");
+  assert.equal(await mia({ author: "mia" }), "role", "their own");
+  assert.equal(await mia({ reviews: [{ author: { __typename: "User", login: "andyszy" }, authorAssociation: "MEMBER", state: "CHANGES_REQUESTED", body: "", submittedAt: iso(START - 1e6), lastEditedAt: null, commit: { oid: headOf(1) } }] }), "changes");
 });
 
 test("a choice counts only for the card that was on the page", async () => {
@@ -488,6 +499,15 @@ test("an answer is only about the very choice that was sent", () => {
   for (const newer of [{ head: headOf(2) }, { sha: headOf(2) }, { card: "x@y" }, { choice: "No" }, { note: "Two pictures." }]) assert.equal(isSent({ ...kept, ...newer }, sent), false, JSON.stringify(newer));
 });
 
+test("a Go from before the label hold came off lands nothing, and a new one does", async () => {
+  const h = hub([{ number: 1 }]);
+  h.put(headOf(1), { state: "success", target_url: `${PR}/1`, description: `#1 cleared by andyszy for the next merge train, on main ${MAIN.slice(0, 12)}` }, "andyszy", START - 1000);
+  assert.equal(h.train(1), "takes it");
+  h.state.get(1).released.push({ createdAt: iso(START - 500), label: { name: "hold" } });
+  assert.match(h.train(1), /hold came off/);
+  await send(h, [said(1)]);
+  assert.equal(h.wrote.filter((w) => w.endsWith("success")).length, 1); assert.equal(h.train(1), "takes it");
+});
 test("a Go from before that still lands is told as such, whatever goes wrong with a new one", async () => {
   const E = "e".repeat(40), old = (more = {}, pull = {}) => { const h = hub([{ number: 1, ...pull }], { main: [MAIN, E], ...more }); h.put(headOf(1), { state: "success", description: `#1 cleared by andyszy for the next merge train, on main ${E.slice(0, 12)}` }, "andyszy", START - 1000); h.state.get(1).mark.targetUrl = `${PR}/1`; assert.equal(h.train(1), "takes it"); return h; };
   const refused = old({ refuse: () => 403 }); assert.deepEqual((await send(refused, [said(1)]))[1], { why: "still" }); assert.equal(refused.train(1), "takes it");

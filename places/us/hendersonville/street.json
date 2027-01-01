@@ -1,0 +1,2310 @@
+{
+  "source": "OpenStreetMap contributors",
+  "license": "ODbL",
+  "read": "2026-12-31",
+  "timeZone": "America/New_York",
+  "raised": {},
+  "buried": [],
+  "shops": [
+    {
+      "id": "n10155323629",
+      "name": "Bug & Brush Barber",
+      "kind": "hairdresser",
+      "at": [
+        35.30721,
+        -82.46238
+      ]
+    },
+    {
+      "id": "n10951868474",
+      "name": "CVS Pharmacy",
+      "kind": "pharmacy",
+      "at": [
+        35.33393,
+        -82.44911
+      ],
+      "address": "108 Henderson CRossing"
+    },
+    {
+      "id": "n10951868475",
+      "name": "Champion Credit Union",
+      "kind": "bank",
+      "at": [
+        35.33397,
+        -82.44868
+      ]
+    },
+    {
+      "id": "n10951868477",
+      "name": "Aaron's",
+      "kind": "furniture",
+      "at": [
+        35.33319,
+        -82.44951
+      ],
+      "website": "https://locations.aarons.com/us/nc/hendersonville/141-linda-vista-dr",
+      "hours": "Mo-Fr 10:00-19:00; Sa 10:00-18:00; Su closed",
+      "checked": "2024-06-27"
+    },
+    {
+      "id": "n10951868478",
+      "name": "Tractor Supply Company",
+      "kind": "country_store",
+      "at": [
+        35.33463,
+        -82.44999
+      ],
+      "address": "115 Four Seasons Mall",
+      "hours": "Mo-Sa 08:00-21:00; Su 09:00-19:00"
+    },
+    {
+      "id": "n10951868479",
+      "name": "United Grocery Outlet",
+      "kind": "supermarket",
+      "at": [
+        35.33479,
+        -82.44975
+      ]
+    },
+    {
+      "id": "n10951868480",
+      "name": "Panera Bread",
+      "kind": "fast_food",
+      "at": [
+        35.33578,
+        -82.44835
+      ],
+      "cuisine": "sandwich;bakery",
+      "address": "160 Coolridge Street",
+      "website": "https://locations.panerabread.com/nc/hendersonville/160-coolridge-street.html",
+      "hours": "Mo-Sa 06:00-21:00; Su 07:00-20:00"
+    },
+    {
+      "id": "n10951868482",
+      "name": "The Honey Baked Ham",
+      "kind": "restaurant",
+      "at": [
+        35.33541,
+        -82.44904
+      ]
+    },
+    {
+      "id": "n1100959576",
+      "name": "Quiznos",
+      "kind": "fast_food",
+      "at": [
+        35.32079,
+        -82.49138
+      ],
+      "cuisine": "sandwich",
+      "address": "1735 Brevard Road"
+    },
+    {
+      "id": "n11045492421",
+      "name": "Freedom",
+      "kind": "convenience",
+      "at": [
+        35.30436,
+        -82.45819
+      ]
+    },
+    {
+      "id": "n11048830715",
+      "name": "Dollar Tree",
+      "kind": "variety_store",
+      "at": [
+        35.30421,
+        -82.4571
+      ],
+      "website": "https://www.dollartree.com/locations/nc/hendersonville/7220/",
+      "hours": "Mo-Su 09:00-21:00",
+      "checked": "2024-07-11"
+    },
+    {
+      "id": "n11341978809",
+      "name": "Truist",
+      "kind": "bank",
+      "at": [
+        35.31276,
+        -82.45876
+      ]
+    },
+    {
+      "id": "n12110999159",
+      "name": "Joey's Bagels",
+      "kind": "restaurant",
+      "at": [
+        35.32802,
+        -82.46957
+      ],
+      "cuisine": "bagel",
+      "address": "1500 Haywood Road",
+      "website": "https://joeysbagels.com/",
+      "hours": "Mo-Sa 06:00-15:00; Su 07:00-14:00",
+      "checked": "2024-08-14"
+    },
+    {
+      "id": "n12111605001",
+      "name": "Pi-Squared Pizza",
+      "kind": "restaurant",
+      "at": [
+        35.33606,
+        -82.48563
+      ]
+    },
+    {
+      "id": "n12112376471",
+      "name": "Ingles Market",
+      "kind": "supermarket",
+      "at": [
+        35.33676,
+        -82.47127
+      ]
+    },
+    {
+      "id": "n12112400633",
+      "name": "Ugly Mug",
+      "kind": "coffee",
+      "at": [
+        35.33785,
+        -82.4734
+      ],
+      "address": "Asheville Highway"
+    },
+    {
+      "id": "n12324723976",
+      "name": "Walgreens",
+      "kind": "pharmacy",
+      "at": [
+        35.32539,
+        -82.46482
+      ],
+      "address": "Asheville Hwy"
+    },
+    {
+      "id": "n12324771080",
+      "name": "Burger King",
+      "kind": "fast_food",
+      "at": [
+        35.3262,
+        -82.46593
+      ],
+      "cuisine": "burger",
+      "address": "Asheville Hwy"
+    },
+    {
+      "id": "n12331359901",
+      "name": "Shakedown Kava Lounge",
+      "kind": "bar",
+      "at": [
+        35.32284,
+        -82.45499
+      ],
+      "address": "706 7th Avenue East",
+      "website": "https://www.shakedownlounge.com/",
+      "hours": "Mo-Fr 16:00-23:00; Sa 12:00-23:00; Su 16:00-23:00"
+    },
+    {
+      "id": "n12888792342",
+      "name": "PetSmart",
+      "kind": "pet",
+      "at": [
+        35.30793,
+        -82.46019
+      ],
+      "address": "213 Greenville Highway"
+    },
+    {
+      "id": "n13533083061",
+      "name": "NC Printing",
+      "kind": "copyshop",
+      "at": [
+        35.32835,
+        -82.47027
+      ],
+      "address": "1524 Haywood Road",
+      "website": "https://ncprinting.com/",
+      "hours": "Mo-Fr 08:00-11:30, 12:45-17:00"
+    },
+    {
+      "id": "n13676325245",
+      "name": "Bank of America",
+      "kind": "bank",
+      "at": [
+        35.31994,
+        -82.46148
+      ],
+      "address": "707 North Main Street",
+      "website": "https://locators.bankofamerica.com/nc/hendersonville/financial-centers-hendersonville-8249.html"
+    },
+    {
+      "id": "n13679193212",
+      "name": "Macon Bank",
+      "kind": "bank",
+      "at": [
+        35.31935,
+        -82.46045
+      ],
+      "address": "640 North Main Street"
+    },
+    {
+      "id": "n13689780001",
+      "name": "Coin Laundry",
+      "kind": "laundry",
+      "at": [
+        35.32699,
+        -82.46672
+      ],
+      "checked": "2026-03-29"
+    },
+    {
+      "id": "n13703447531",
+      "name": "Adair's Cajun Cooking",
+      "kind": "restaurant",
+      "at": [
+        35.313,
+        -82.45722
+      ],
+      "cuisine": "cajun",
+      "address": "225 South Grove Street"
+    },
+    {
+      "id": "n13703447532",
+      "name": "Thai Spice",
+      "kind": "restaurant",
+      "at": [
+        35.31286,
+        -82.45791
+      ],
+      "cuisine": "thai",
+      "address": "220 South King Street",
+      "website": "https://thaispicehendersonville.com/",
+      "hours": "Mo-Su 11:00-20:00"
+    },
+    {
+      "id": "n13703463106",
+      "name": "Brandy's on Main",
+      "kind": "restaurant",
+      "at": [
+        35.31407,
+        -82.45997
+      ],
+      "address": "111 South Main Street",
+      "website": "https://brandysonmain.net/"
+    },
+    {
+      "id": "n13703463107",
+      "name": "Pedros",
+      "kind": "restaurant",
+      "at": [
+        35.31398,
+        -82.45994
+      ],
+      "cuisine": "mexican",
+      "address": "117 South Main Street",
+      "website": "https://pedroshendersonville.com/"
+    },
+    {
+      "id": "n13703463108",
+      "name": "Tipsy Taco",
+      "kind": "restaurant",
+      "at": [
+        35.31387,
+        -82.45992
+      ],
+      "cuisine": "mexican",
+      "address": "119 South Main Street",
+      "website": "https://tipsytaco.net/",
+      "hours": "Su-Th 11:00-21:30; Fr-Sa 11:00-22:00",
+      "level": "0",
+      "checked": "2026-06-23"
+    },
+    {
+      "id": "n13703463109",
+      "name": "Pinky Promise Bar",
+      "kind": "bar",
+      "at": [
+        35.31418,
+        -82.46005
+      ],
+      "address": "101 1st Avenue West",
+      "website": "https://www.pinkypromisebarhvl.com/"
+    },
+    {
+      "id": "n13703463110",
+      "name": "Edgar's",
+      "kind": "bar",
+      "at": [
+        35.31419,
+        -82.45995
+      ],
+      "address": "105 1st Avenue West"
+    },
+    {
+      "id": "n14003049701",
+      "name": "Vessel",
+      "kind": "art",
+      "at": [
+        35.31554,
+        -82.45974
+      ],
+      "address": "234 North Main Street",
+      "website": "https://www.vesselonmain.com/",
+      "hours": "Mo-Sa 10:00-18:00; Su 11:00-18:00",
+      "level": "0",
+      "checked": "2026-07-10"
+    },
+    {
+      "id": "n14018727054",
+      "name": "Epic Cycles",
+      "kind": "bicycle",
+      "at": [
+        35.3109,
+        -82.45865
+      ],
+      "address": "414 South Main Street",
+      "website": "https://www.epiccyclesnc.com/",
+      "hours": "Mo 11:00-17:00; Tu-Fr 09:00-17:00"
+    },
+    {
+      "id": "n14084139301",
+      "name": "Batteries Plus",
+      "kind": "electronics",
+      "at": [
+        35.30547,
+        -82.45085
+      ],
+      "address": "825 #5 Spartanburg Highway",
+      "website": "https://www.batteriesplus.com/store-locator/nc/hendersonville/batteries-plus-1194/",
+      "hours": "Mo-Fr 08:00-19:00; Sa 09:00-19:00; Su 10:00-17:00",
+      "level": "0",
+      "checked": "2026-08-09"
+    },
+    {
+      "id": "n14086040001",
+      "name": "Southern Streams CoffeeHouse",
+      "kind": "cafe",
+      "at": [
+        35.31479,
+        -82.48165
+      ],
+      "cuisine": "bagel;breakfast;coffee_shop;sandwich;tea",
+      "address": "1628 5th Avenue West",
+      "website": "https://www.southernstreamscoffee.com/",
+      "hours": "Mo-Fr 07:00-16:00; Sa 08:00-16:00",
+      "level": "0",
+      "checked": "2026-08-10"
+    },
+    {
+      "id": "n14112410501",
+      "name": "Crate Wine Market & Project",
+      "kind": "wine",
+      "at": [
+        35.32021,
+        -82.49291
+      ],
+      "address": "100 Daniel Drive",
+      "website": "https://cratenc.com/",
+      "hours": "Tu-Sa 11:00-17:00",
+      "checked": "2026-08-22"
+    },
+    {
+      "id": "n14136126801",
+      "name": "IAM Thrift Store",
+      "kind": "second_hand",
+      "at": [
+        35.33649,
+        -82.44331
+      ],
+      "address": "119 Jack Street",
+      "website": "https://www.iam-hc.org/",
+      "hours": "Mo-Sa 09:00-17:00"
+    },
+    {
+      "id": "n14136141601",
+      "name": "Telco Community Credit Union - Hendersonville Branch",
+      "kind": "bank",
+      "at": [
+        35.33005,
+        -82.44923
+      ],
+      "address": "1452 7th Avenue East",
+      "website": "https://www.telcoccu.org/",
+      "hours": "Mo-Th 08:30-17:00; Fr 08:30-18:00"
+    },
+    {
+      "id": "n14137676503",
+      "name": "Flat Rock Village Bakery",
+      "kind": "bakery",
+      "at": [
+        35.27111,
+        -82.44132
+      ],
+      "address": "2710 Greenville Highway",
+      "website": "https://www.villagebakerync.com/flat-rock-village-bakery",
+      "hours": "Mo-Su 08:00-17:00"
+    },
+    {
+      "id": "n14138031501",
+      "name": "The Wrinkled Egg",
+      "kind": "gift",
+      "at": [
+        35.27104,
+        -82.44145
+      ],
+      "address": "2710 Greenville Highway",
+      "website": "https://www.thewrinkledegg.com/",
+      "hours": "Mo-Sa 10:00-17:00; Su 12:00-17:00"
+    },
+    {
+      "id": "n14210258201",
+      "name": "Mountain Aging Partners Thrift - Hendersonville",
+      "kind": "second_hand",
+      "at": [
+        35.30668,
+        -82.45158
+      ],
+      "address": "802 Spartanburg Highway",
+      "website": "http://www.mountainagingpartners.org/",
+      "hours": "Tu-Fr 10:00-17:00; Sa 10:00-15:00"
+    },
+    {
+      "id": "n14210260002",
+      "name": "Blue Ridge Humane Society - Thrift Store",
+      "kind": "second_hand",
+      "at": [
+        35.29697,
+        -82.45042
+      ],
+      "address": "1214 Greenville Highway",
+      "hours": "Mo-Sa 09:00-17:00"
+    },
+    {
+      "id": "n14243661701",
+      "name": "Economy Drugs",
+      "kind": "pharmacy",
+      "at": [
+        35.3171,
+        -82.46672
+      ],
+      "address": "605 5th Avenue West",
+      "website": "https://www.economydrugsnc.com/",
+      "hours": "Mo-Fr 09:00-19:00; Sa 09:00-17:00"
+    },
+    {
+      "id": "n14411827390",
+      "name": "Kanuga Tire & Auto",
+      "kind": "car_repair",
+      "at": [
+        35.30982,
+        -82.46205
+      ],
+      "address": "432 Kanuga Road",
+      "website": "https://kanugatire.com/",
+      "hours": "Mo-Fr 08:00- 17:00"
+    },
+    {
+      "id": "n2316381570",
+      "name": "Harbor Freight Tools",
+      "kind": "hardware",
+      "at": [
+        35.33131,
+        -82.4463
+      ],
+      "address": "120 Henderson Crossing Plaza",
+      "website": "https://www.harborfreight.com/storelocator/120-henderson-crossing-plaza-hendersonville-28792?number=3146",
+      "hours": "Mo-Sa 08:00-20:00; Su 09:00-18:00"
+    },
+    {
+      "id": "n2316384029",
+      "name": "China Buffet",
+      "kind": "restaurant",
+      "at": [
+        35.33049,
+        -82.44656
+      ],
+      "cuisine": "chinese"
+    },
+    {
+      "id": "n2316386052",
+      "name": "Denny's",
+      "kind": "restaurant",
+      "at": [
+        35.33199,
+        -82.44817
+      ],
+      "cuisine": "american",
+      "address": "1550 Four Seasons Boulevard",
+      "website": "https://locations.dennys.com/NC/HENDERSONVILLE/248054",
+      "hours": "24/7",
+      "checked": "2024-08-19"
+    },
+    {
+      "id": "n2489108452",
+      "name": "Black Rose Pub",
+      "kind": "pub",
+      "at": [
+        35.31537,
+        -82.45971
+      ],
+      "website": "https://www.facebook.com/pages/Black-Rose-Pub/184921674875726",
+      "hours": "Mo-Th 11:00-01:00; Fr-Sa 11:00-02:00; Su 11:00-01:00"
+    },
+    {
+      "id": "n2489108454",
+      "name": "Forest Commercial Bank",
+      "kind": "bank",
+      "at": [
+        35.31528,
+        -82.45971
+      ],
+      "website": "https://www.forestcommercialbank.com/",
+      "hours": "Mo-Fr 08:30-17:00"
+    },
+    {
+      "id": "n2489108455",
+      "name": "GypsyHeart",
+      "kind": "gift",
+      "at": [
+        35.31559,
+        -82.45975
+      ],
+      "website": "https://www.facebook.com/pages/GypsyHeart/273222172701181",
+      "hours": "Mo-Sa 11:30-17:30"
+    },
+    {
+      "id": "n2489108456",
+      "name": "Homestead Fine Linens",
+      "kind": "fabric",
+      "at": [
+        35.31455,
+        -82.45952
+      ],
+      "website": "https://www.homesteadlinens.com/",
+      "hours": "Mo-Sa 10:00-17:00"
+    },
+    {
+      "id": "n2489108457",
+      "name": "La Vida Loca",
+      "kind": "clothes",
+      "at": [
+        35.31565,
+        -82.45976
+      ],
+      "website": "http://shoplavidaloca.com/",
+      "hours": "Mo 11:00-17:00; Tu-We 11:00-17:30; Th 11:00-18:30; Fr-Sa 11:00-19:00"
+    },
+    {
+      "id": "n2489108458",
+      "name": "Mezzaluna",
+      "kind": "restaurant",
+      "at": [
+        35.31547,
+        -82.45972
+      ],
+      "cuisine": "italian",
+      "website": "https://www.mezzaluna-hendersonville.com/"
+    },
+    {
+      "id": "n2489108506",
+      "name": "Sherman's Sports",
+      "kind": "sports",
+      "at": [
+        35.31481,
+        -82.4596
+      ],
+      "website": "https://www.facebook.com/pages/Shermans-Sports/119033984813912",
+      "hours": "Mo-Sa 09:30-17:20"
+    },
+    {
+      "id": "n2489108507",
+      "name": "T's Blue Note",
+      "kind": "restaurant",
+      "at": [
+        35.31461,
+        -82.45954
+      ],
+      "website": "https://www.facebook.com/TsBlueNote",
+      "hours": "We-Sa 17:00-01:00"
+    },
+    {
+      "id": "n2489108508",
+      "name": "Tempo Music Center",
+      "kind": "musical_instrument",
+      "at": [
+        35.31576,
+        -82.45981
+      ],
+      "address": "244 North Main Street",
+      "website": "https://www.tempomusichendersonville.com/",
+      "hours": "Mo-Fr 09:00-18:00; Sa 09:00-17:00"
+    },
+    {
+      "id": "n2489140607",
+      "name": "Salon 104",
+      "kind": "hairdresser",
+      "at": [
+        35.31419,
+        -82.45945
+      ],
+      "website": "http://www.salon104mainstreet.com/",
+      "hours": "Tu 09:00-19:00; We 08:00-19:00; Th 09:00-20:00; Fr 08:00-20:00; Sa 09:00-16:00"
+    },
+    {
+      "id": "n2489140609",
+      "name": "West First Wood-Fired",
+      "kind": "restaurant",
+      "at": [
+        35.31415,
+        -82.46018
+      ],
+      "cuisine": "pizza",
+      "address": "101 1st Avenue West",
+      "website": "https://www.westfirstwoodfired.com/",
+      "hours": "Mo-Fr 11:00-14:00, 17:00+; Sa 11:00-14:00, 17:00+"
+    },
+    {
+      "id": "n2489228031",
+      "name": "DAD'S C.A.T.S.",
+      "kind": "toys",
+      "at": [
+        35.31538,
+        -82.46019
+      ],
+      "website": "https://www.dadscats.com/"
+    },
+    {
+      "id": "n2489228035",
+      "name": "Four Seasons Hospice",
+      "kind": "charity",
+      "at": [
+        35.31526,
+        -82.46019
+      ],
+      "website": "http://www.fourseasonscfl.org/hospice-home-store/",
+      "hours": "Mo-Sa 09:30-17:00"
+    },
+    {
+      "id": "n2489228039",
+      "name": "Moon on Main",
+      "kind": "clothes",
+      "at": [
+        35.31641,
+        -82.46047
+      ],
+      "website": "http://moononmain.com/"
+    },
+    {
+      "id": "n2489228040",
+      "name": "Nana's Antiques",
+      "kind": "antiques",
+      "at": [
+        35.31561,
+        -82.46106
+      ],
+      "website": "http://www.nanas-antiques.com/",
+      "hours": "Tu-Sa 10:00-18:00"
+    },
+    {
+      "id": "n2489228041",
+      "name": "Narnia Studios",
+      "kind": "florist",
+      "at": [
+        35.31616,
+        -82.4604
+      ],
+      "website": "https://www.narniastudios.com/",
+      "hours": "Mo-Sa 09:30-18:00"
+    },
+    {
+      "id": "n2489228042",
+      "name": "Once Upon A Sign",
+      "kind": "gift",
+      "at": [
+        35.316,
+        -82.46036
+      ],
+      "website": "http://www.onceuponasign.net/",
+      "hours": "Mo-Th 10:00-17:30; Fr-Sa 10:00-19:00; Su 13:00-16:00"
+    },
+    {
+      "id": "n2489228075",
+      "name": "RBC Bank",
+      "kind": "bank",
+      "at": [
+        35.31567,
+        -82.46026
+      ],
+      "website": "https://www.pnc.com/",
+      "hours": "Mo-Th 09:00-17:00; Fr 09:00-18:00"
+    },
+    {
+      "id": "n2489228076",
+      "name": "Wag! A Unique Pet Boutique",
+      "kind": "pet",
+      "at": [
+        35.31551,
+        -82.46022
+      ],
+      "website": "https://www.wagpetboutique.com/",
+      "hours": "Mo-Th 10:00-18:00; Fr-Sa 10:00-20:00; Su 12:00-18:00"
+    },
+    {
+      "id": "n2489779294",
+      "name": "Bliss",
+      "kind": "hairdresser",
+      "at": [
+        35.31678,
+        -82.46137
+      ],
+      "address": "147 Chickadee Circle",
+      "website": "http://www.blisssaloninc.com/"
+    },
+    {
+      "id": "n2489779300",
+      "name": "CAKES DU-JOUR",
+      "kind": "confectionery",
+      "at": [
+        35.31694,
+        -82.46142
+      ],
+      "address": "414 North Church Street",
+      "website": "https://www.cakesdujour.com/",
+      "hours": "Tu-Fr 09:30-16:00; Sa 09:00-15:00"
+    },
+    {
+      "id": "n2489779309",
+      "name": "Choy's Flowers and Ikebana",
+      "kind": "florist",
+      "at": [
+        35.31681,
+        -82.46119
+      ],
+      "address": "133 4th Avenue West",
+      "website": "http://www.choysikebana.com/",
+      "hours": "Mo-Fr 09:30-17:00; Sa 10:00-15:00"
+    },
+    {
+      "id": "n2489779315",
+      "name": "Linda Spry Design Interiors",
+      "kind": "interior_design",
+      "at": [
+        35.31682,
+        -82.46101
+      ],
+      "address": "125 4th Avenue West",
+      "website": "https://lindasprydesigninteriors.com/",
+      "hours": "Mo-Fr 09:00-17:00"
+    },
+    {
+      "id": "n2489779323",
+      "name": "Marble Slab Creamery",
+      "kind": "ice_cream",
+      "at": [
+        35.31709,
+        -82.46068
+      ],
+      "cuisine": "ice_cream",
+      "website": "https://www.marbleslab.com/store-locator.aspx?country=us&state=&zipcode=28792"
+    },
+    {
+      "id": "n2489779329",
+      "name": "Mountain Song Gallery",
+      "kind": "art",
+      "at": [
+        35.31713,
+        -82.46075
+      ],
+      "website": "http://www.mountainsongartgallery.com/"
+    },
+    {
+      "id": "n2489779467",
+      "name": "Shelley's Jewelry",
+      "kind": "jewelry",
+      "at": [
+        35.31729,
+        -82.46074
+      ],
+      "website": "https://www.shelleysjewelry.com/Index.aspx",
+      "hours": "Mo-Sa 09:30-17:30"
+    },
+    {
+      "id": "n2489779477",
+      "name": "Sir Toms Tobacco Emporium",
+      "kind": "tobacco",
+      "at": [
+        35.31681,
+        -82.46111
+      ],
+      "address": "129 4th Avenue West",
+      "website": "https://www.sirtoms.com/"
+    },
+    {
+      "id": "n2489779486",
+      "name": "Swanson's & Sons LLC",
+      "kind": "interior_design",
+      "at": [
+        35.31718,
+        -82.46077
+      ],
+      "website": "https://www.swansonpianosandgifts.com/"
+    },
+    {
+      "id": "n2489779490",
+      "name": "Sweet Blue",
+      "kind": "gift",
+      "at": [
+        35.31698,
+        -82.46067
+      ],
+      "website": "http://www.sweetblueblog.com/"
+    },
+    {
+      "id": "n2489960467",
+      "name": "Dancing Bear Toys",
+      "kind": "toys",
+      "at": [
+        35.31721,
+        -82.46008
+      ],
+      "address": "North Main Street"
+    },
+    {
+      "id": "n2489960470",
+      "name": "Gillians Gallery",
+      "kind": "jewelry",
+      "at": [
+        35.31772,
+        -82.4599
+      ],
+      "website": "https://de-de.facebook.com/pages/Gillians-Gallery/196490640370334"
+    },
+    {
+      "id": "n2489960472",
+      "name": "Kilwins Chocolates",
+      "kind": "confectionery",
+      "at": [
+        35.31796,
+        -82.46026
+      ],
+      "website": "https://www.kilwins.com/",
+      "hours": "Mo-Th 10:00-22:00; Fr-Sa 10:00-23:00; Su 12:00-22:00"
+    },
+    {
+      "id": "n2489960660",
+      "name": "Silver Fox Gallery",
+      "kind": "art",
+      "at": [
+        35.31802,
+        -82.4603
+      ],
+      "website": "http://www.silverfoxonline.com/",
+      "hours": "Mo-Fr 10:00-18:00; Sa 10:00-17:00"
+    },
+    {
+      "id": "n2489960662",
+      "name": "Village Green Antique Mall",
+      "kind": "antiques",
+      "at": [
+        35.31733,
+        -82.46012
+      ]
+    },
+    {
+      "id": "n2490703248",
+      "name": "Carolina Mountain Artists Guild",
+      "kind": "art",
+      "at": [
+        35.31765,
+        -82.46022
+      ],
+      "website": "https://www.facebook.com/CarolinaArtists"
+    },
+    {
+      "id": "n2490703249",
+      "name": "Goldsmith By Rudi",
+      "kind": "jewelry",
+      "at": [
+        35.31752,
+        -82.46016
+      ],
+      "website": "https://thegoldsmithbyrudi.com/",
+      "hours": "Mo-Sa 10:00-17:00"
+    },
+    {
+      "id": "n2490703250",
+      "name": "La Magia",
+      "kind": "jewelry",
+      "at": [
+        35.31707,
+        -82.46004
+      ],
+      "website": "https://www.facebook.com/pages/La-Magia/123408467713425",
+      "hours": "Mo-Fr 10:00-18:00; Sa 11:00-18:00; Su 11:00-16:00"
+    },
+    {
+      "id": "n2490703253",
+      "name": "The Dugout",
+      "kind": "pub",
+      "at": [
+        35.31744,
+        -82.46012
+      ],
+      "website": "http://hendersonvillesportsbar.com/",
+      "hours": "Mo-Tu 11:00-23:00; We-Sa 11:00-02:00; Su 11:00-23:00"
+    },
+    {
+      "id": "n2490703254",
+      "name": "The Fountainhead Book Store",
+      "kind": "books",
+      "at": [
+        35.31703,
+        -82.46003
+      ],
+      "website": "https://www.fountainheadbookstore.com/",
+      "hours": "Mo-Sa 10:00-17:30"
+    },
+    {
+      "id": "n2490703255",
+      "name": "Tribal Trends",
+      "kind": "clothes",
+      "at": [
+        35.31711,
+        -82.46005
+      ],
+      "website": "https://tribaltrends.com/",
+      "hours": "Mo-Su 10:00-18:00"
+    },
+    {
+      "id": "n2490703256",
+      "name": "Young Designs LLC",
+      "kind": "jewelry",
+      "at": [
+        35.31748,
+        -82.46015
+      ],
+      "website": "http://www.youngdesignsjewelry.com/",
+      "hours": "Mo-Sa 11:00-17:30; Su 11:30-16:30"
+    },
+    {
+      "id": "n2490820873",
+      "name": "Jane Asher's Antiques & Fine Traditions",
+      "kind": "art",
+      "at": [
+        35.31672,
+        -82.45993
+      ]
+    },
+    {
+      "id": "n2490820879",
+      "name": "La Vida Loca",
+      "kind": "clothes",
+      "at": [
+        35.31645,
+        -82.45986
+      ],
+      "website": "http://shoplavidaloca.com/",
+      "hours": "Mo 11:00-17:00; Tu-We 11:00-17:30; Th 11:00-18:30; Fr-Sa 11:00-19:00"
+    },
+    {
+      "id": "n2490820887",
+      "name": "Mean Mustard's Cafe",
+      "kind": "cafe",
+      "at": [
+        35.31708,
+        -82.45938
+      ],
+      "website": "http://meanmrmustards.com/",
+      "hours": "Mo-Fr 07:00-14:00; Sa,Su 08:00-14:00"
+    },
+    {
+      "id": "n2490820894",
+      "name": "Old Towne Market",
+      "kind": "furniture",
+      "at": [
+        35.31661,
+        -82.45993
+      ],
+      "website": "http://www.oldtownemarketnc.net/",
+      "hours": "Mo-Sa 10:00-17:00"
+    },
+    {
+      "id": "n2490820985",
+      "name": "Sycamore Cycles",
+      "kind": "bicycle",
+      "at": [
+        35.32127,
+        -82.45849
+      ],
+      "address": "743 Locust Street",
+      "website": "https://www.sycamorecycles.com/",
+      "hours": "Mo-Fr 10:00-18:00; Sa 10:00-17:00"
+    },
+    {
+      "id": "n2490820988",
+      "name": "The Corner Pocket",
+      "kind": "bar",
+      "at": [
+        35.31655,
+        -82.45929
+      ],
+      "website": "http://www.thecornerpocket.com/",
+      "hours": "Mo-Tu 17:30-23:00; Th 17:30-23:00; Fr-Sa 17:30-01:00; Su 17:30-23:00"
+    },
+    {
+      "id": "n2490820991",
+      "name": "Three Chopt Sandwich Shoppe",
+      "kind": "fast_food",
+      "at": [
+        35.31606,
+        -82.45957
+      ],
+      "website": "https://www.facebook.com/pages/Three-Chopt-Sandwich-Shoppe/109486139089764"
+    },
+    {
+      "id": "n2490820993",
+      "name": "Wickwire Fine Art Folk Art",
+      "kind": "art",
+      "at": [
+        35.3164,
+        -82.45987
+      ],
+      "website": "http://www.wickwiregallery.com/",
+      "hours": "Apr-Dec: Mo-Th 10:00-18:00; Fr-Sa 10:00-20:00; Su 13:00-16:00; Jan-Mar: Mo-Tu 11:00-18:00; We-Sa 10:00-18:00; Su 13:00-16:00"
+    },
+    {
+      "id": "n3251381938",
+      "name": "The Fresh Market",
+      "kind": "supermarket",
+      "at": [
+        35.30763,
+        -82.46026
+      ],
+      "address": "223 Greenville Highway",
+      "hours": "08:00-21:00"
+    },
+    {
+      "id": "n4551941852",
+      "name": "Key Associates",
+      "kind": "interior_decoration",
+      "at": [
+        35.32236,
+        -82.45916
+      ],
+      "address": "822 Locust Street",
+      "website": "https://keyassociates.biz/"
+    },
+    {
+      "id": "n5228564205",
+      "name": "Southern Appalachian Brewery",
+      "kind": "bar",
+      "at": [
+        35.32219,
+        -82.45905
+      ],
+      "address": "Locust Street"
+    },
+    {
+      "id": "n6166807382",
+      "name": "Applebee's",
+      "kind": "restaurant",
+      "at": [
+        35.33449,
+        -82.44832
+      ],
+      "cuisine": "american",
+      "website": "https://restaurants.applebees.com/en-us/nc/hendersonville/1635-four-seasons-blvd.-85091"
+    },
+    {
+      "id": "n6591730930",
+      "name": "Sakura Japanese Cuisine",
+      "kind": "restaurant",
+      "at": [
+        35.30556,
+        -82.45135
+      ],
+      "cuisine": "japanese",
+      "address": "825 Spartanburg Highway",
+      "hours": "11:00-21:00"
+    },
+    {
+      "id": "n686631006",
+      "name": "Mountain Deli",
+      "kind": "restaurant",
+      "at": [
+        35.31663,
+        -82.46053
+      ],
+      "address": "North Main Street",
+      "website": "http://www.mtndeli.com/",
+      "hours": "Nov-Mar: Mo-Sa 09:30-15:00; Apr-Oct: Mo-Sa 09:30-16:00; Su 09:30-15:00"
+    },
+    {
+      "id": "n686632878",
+      "name": "McFarland Old Fashioned Bakery",
+      "kind": "bakery",
+      "at": [
+        35.31611,
+        -82.46039
+      ],
+      "address": "North Main Street",
+      "website": "https://www.mcfarlanbakery.com/",
+      "hours": "Tu-Sa; 07:00-17:30"
+    },
+    {
+      "id": "n686636820",
+      "name": "Mike's On Main Street Sandwich & Soda Shop",
+      "kind": "cafe",
+      "at": [
+        35.31592,
+        -82.46037
+      ],
+      "website": "https://mikesonmain.com/"
+    },
+    {
+      "id": "n686637709",
+      "name": "Black Bear Coffee Co.",
+      "kind": "cafe",
+      "at": [
+        35.3163,
+        -82.45983
+      ],
+      "cuisine": "coffee_shop;sandwich",
+      "website": "https://www.blackbear.coffee/",
+      "hours": "Mo-Th 07:00-17:00; Fr-Sa 07:00-18:00; Su 08:00-16:00",
+      "checked": "2026-07-10"
+    },
+    {
+      "id": "n686671679",
+      "name": "Mean Mr Mustard's Cafe",
+      "kind": "cafe",
+      "at": [
+        35.31664,
+        -82.4608
+      ]
+    },
+    {
+      "id": "n686681272",
+      "name": "Champa Sushi & Thai Cuisine",
+      "kind": "restaurant",
+      "at": [
+        35.31744,
+        -82.46078
+      ],
+      "cuisine": "asian",
+      "address": "North Main Street",
+      "website": "https://champanc.com/",
+      "hours": "Mo-Fr 11:00-22:00; Sa, Su 12:00-22:00"
+    },
+    {
+      "id": "n686687836",
+      "name": "Mountain Song Gallery",
+      "kind": "art",
+      "at": [
+        35.31337,
+        -82.4634
+      ],
+      "address": "North Main Street"
+    },
+    {
+      "id": "n686700777",
+      "name": "First Citizens Bank",
+      "kind": "bank",
+      "at": [
+        35.31852,
+        -82.46073
+      ]
+    },
+    {
+      "id": "n686701593",
+      "name": "Asheville Savings Bank",
+      "kind": "bank",
+      "at": [
+        35.31878,
+        -82.46081
+      ]
+    },
+    {
+      "id": "n686716313",
+      "name": "McCarter Gallery",
+      "kind": "art",
+      "at": [
+        35.3176,
+        -82.46069
+      ]
+    },
+    {
+      "id": "n687098340",
+      "name": "Sinbad Restaurant",
+      "kind": "restaurant",
+      "at": [
+        35.3133,
+        -82.47302
+      ]
+    },
+    {
+      "id": "n6948467925",
+      "name": "Harris Teeter",
+      "kind": "supermarket",
+      "at": [
+        35.30881,
+        -82.45509
+      ],
+      "address": "636 Spartanburg Highway",
+      "website": "https://www.harristeeter.com/stores/grocery/nc/hendersonville/southside-square/097/00379",
+      "hours": "Mo-Su 07:00-23:00"
+    },
+    {
+      "id": "n6948675070",
+      "name": "McDonald's",
+      "kind": "fast_food",
+      "at": [
+        35.3074,
+        -82.45584
+      ],
+      "cuisine": "burger",
+      "address": "630 Spartanburg Highway",
+      "website": "https://www.mcdonalds.com/us/en-us/location/nc/hendersonville/630-spartanburg-hwy/3622.html"
+    },
+    {
+      "id": "n6950098075",
+      "name": "Jimmy John's",
+      "kind": "fast_food",
+      "at": [
+        35.30789,
+        -82.4549
+      ],
+      "cuisine": "sandwich",
+      "address": "638 Spartanburg Highway",
+      "website": "https://locations.jimmyjohns.com/nc/hendersonville/sandwiches-2463.html"
+    },
+    {
+      "id": "n6950098076",
+      "name": "Wild Birds Unlimited",
+      "kind": "pet",
+      "at": [
+        35.308,
+        -82.45487
+      ]
+    },
+    {
+      "id": "n6950098077",
+      "name": "Soho Nail Spa",
+      "kind": "beauty",
+      "at": [
+        35.3081,
+        -82.45485
+      ]
+    },
+    {
+      "id": "n6950098078",
+      "name": "Regional Finance Loans",
+      "kind": "bank",
+      "at": [
+        35.30817,
+        -82.45483
+      ]
+    },
+    {
+      "id": "n6950098079",
+      "name": "Chick-fil-A",
+      "kind": "fast_food",
+      "at": [
+        35.30733,
+        -82.45503
+      ],
+      "cuisine": "chicken",
+      "address": "640 Spartanburg Highway",
+      "website": "https://www.chick-fil-a.com/locations/nc/hendersonville-south",
+      "hours": "Mo-Sa 06:30-22:00; Su off"
+    },
+    {
+      "id": "n6950102427",
+      "name": "Burgerworx",
+      "kind": "fast_food",
+      "at": [
+        35.30829,
+        -82.4548
+      ],
+      "cuisine": "burger"
+    },
+    {
+      "id": "n6950102428",
+      "name": "South Side Salon",
+      "kind": "hairdresser",
+      "at": [
+        35.30805,
+        -82.45486
+      ]
+    },
+    {
+      "id": "n8043406150",
+      "name": "Shoe Dept. Encore",
+      "kind": "shoes",
+      "at": [
+        35.33525,
+        -82.44505
+      ]
+    },
+    {
+      "id": "n8043406151",
+      "name": "Dunham's Sports",
+      "kind": "sports",
+      "at": [
+        35.33532,
+        -82.44463
+      ]
+    },
+    {
+      "id": "n8043406153",
+      "name": "Tuesday Morning",
+      "kind": "houseware",
+      "at": [
+        35.33368,
+        -82.44597
+      ]
+    },
+    {
+      "id": "n9374828501",
+      "name": "CVS Pharmacy",
+      "kind": "pharmacy",
+      "at": [
+        35.30843,
+        -82.45839
+      ],
+      "address": "522 South Main Street",
+      "website": "https://www.cvs.com/store-locator/hendersonville-nc-pharmacies/522-s-main-st-hendersonville-nc-28792/storeid=5537"
+    },
+    {
+      "id": "n9374828502",
+      "name": "Walgreens",
+      "kind": "pharmacy",
+      "at": [
+        35.30669,
+        -82.45809
+      ],
+      "address": "601 Spartanburg Highway"
+    },
+    {
+      "id": "n9374828515",
+      "name": "Ingles",
+      "kind": "supermarket",
+      "at": [
+        35.30592,
+        -82.45623
+      ],
+      "address": "625 Spartanburg Highway"
+    },
+    {
+      "id": "n9374852825",
+      "name": "Publix",
+      "kind": "supermarket",
+      "at": [
+        35.30557,
+        -82.45919
+      ],
+      "address": "635 Greenville Highway",
+      "website": "https://www.publix.com/locations/1586",
+      "hours": "Mo-Su 07:00-22:00"
+    },
+    {
+      "id": "n9374852838",
+      "name": "Norm's Minit Mart",
+      "kind": "convenience",
+      "at": [
+        35.30685,
+        -82.45211
+      ],
+      "address": "800 Spartanburg Highway",
+      "hours": "24/7"
+    },
+    {
+      "id": "n9374852847",
+      "name": "Speedway",
+      "kind": "convenience",
+      "at": [
+        35.30621,
+        -82.45352
+      ],
+      "address": "707 Spartanburg Highway",
+      "website": "https://www.speedway.com/locations/NC/Hendersonville/707-Spartanburg-Highway"
+    },
+    {
+      "id": "n9620135228",
+      "name": "Kitty Kare",
+      "kind": "pet",
+      "at": [
+        35.27985,
+        -82.43059
+      ],
+      "address": "74 Avonlea Lane",
+      "website": "https://www.lauraskittykare.com/",
+      "hours": "Mo-Su 09:00-18:30"
+    },
+    {
+      "id": "n9875616401",
+      "name": "Underground Baking Co.",
+      "kind": "bakery",
+      "at": [
+        35.32065,
+        -82.45774
+      ],
+      "address": "348 7th Avenue East"
+    },
+    {
+      "id": "n9875616402",
+      "name": "The Blood and Brews Tattoo Studio",
+      "kind": "tattoo",
+      "at": [
+        35.32046,
+        -82.45796
+      ],
+      "address": "340 7th Avenue East"
+    },
+    {
+      "id": "n9875665519",
+      "name": "The Brandy Bar",
+      "kind": "bar",
+      "at": [
+        35.32164,
+        -82.45665
+      ],
+      "address": "504 7th Avenue East"
+    },
+    {
+      "id": "n9875665553",
+      "name": "Junk And Disorderly Resale",
+      "kind": "second_hand",
+      "at": [
+        35.32332,
+        -82.45506
+      ],
+      "address": "701 7th Avenue East"
+    },
+    {
+      "id": "n9875665554",
+      "name": "Stacey's Grooming",
+      "kind": "pet_grooming",
+      "at": [
+        35.3229,
+        -82.45558
+      ],
+      "address": "655 7th Avenue East"
+    },
+    {
+      "id": "n9875665555",
+      "name": "Bright and Beautiful Salon",
+      "kind": "hairdresser",
+      "at": [
+        35.32275,
+        -82.45573
+      ],
+      "address": "627 7th Avenue East"
+    },
+    {
+      "id": "n9875665576",
+      "name": "Marco's Pizza",
+      "kind": "fast_food",
+      "at": [
+        35.32028,
+        -82.45815
+      ],
+      "cuisine": "pizza",
+      "address": "310 7th Avenue East"
+    },
+    {
+      "id": "n9875665581",
+      "name": "M & M Meatlocker",
+      "kind": "butcher",
+      "at": [
+        35.32069,
+        -82.4582
+      ],
+      "address": "321 7th Avenue East"
+    },
+    {
+      "id": "n9945933825",
+      "name": "Wendy's",
+      "kind": "fast_food",
+      "at": [
+        35.30701,
+        -82.45756
+      ],
+      "cuisine": "burger",
+      "address": "607 Spartanburg Highway",
+      "website": "https://locations.wendys.com/united-states/nc/hendersonville/607-spartanburg-hwy",
+      "hours": "Mo-Th 09:00-22:00; Fr-Sa 09:00-23:00; Su 09:00-22:00"
+    },
+    {
+      "id": "n9945933827",
+      "name": "T-Mobile",
+      "kind": "mobile_phone",
+      "at": [
+        35.30589,
+        -82.45477
+      ],
+      "website": "https://www.t-mobile.com/stores/bd/t-mobile-hendersonville-nc-28792-204f"
+    },
+    {
+      "id": "n9945933828",
+      "name": "Great Clips",
+      "kind": "hairdresser",
+      "at": [
+        35.30585,
+        -82.45456
+      ]
+    },
+    {
+      "id": "n9945965156",
+      "name": "CVS Pharmacy",
+      "kind": "pharmacy",
+      "at": [
+        35.29124,
+        -82.42986
+      ],
+      "website": "https://www.cvs.com/store-locator/hendersonville-nc-pharmacies/2001-spartanburg-highway-hendersonville-nc-28792/storeid=4183"
+    },
+    {
+      "id": "w1016425976",
+      "name": "Walgreens",
+      "kind": "chemist",
+      "at": [
+        35.30687,
+        -82.45814
+      ],
+      "address": "601 Spartanburg Highway",
+      "website": "https://www.walgreens.com/locator/walgreens-601+spartanburg+hwy-hendersonville-nc-28792/id=9930"
+    },
+    {
+      "id": "w1016425977",
+      "name": "CVS Pharmacy",
+      "kind": "chemist",
+      "at": [
+        35.30827,
+        -82.45845
+      ],
+      "address": "522 South Main Street",
+      "website": "https://www.cvs.com/store-locator/hendersonville-nc-pharmacies/522-s-main-st-hendersonville-nc-28792/storeid=5537"
+    },
+    {
+      "id": "w1077004474",
+      "name": "HomeTrust Bank",
+      "kind": "bank",
+      "at": [
+        35.31853,
+        -82.45878
+      ],
+      "address": "228 6th Avenue East"
+    },
+    {
+      "id": "w1077004480",
+      "name": "First Bank",
+      "kind": "bank",
+      "at": [
+        35.31894,
+        -82.46118
+      ],
+      "address": "601 North Main Street"
+    },
+    {
+      "id": "w1077004483",
+      "name": "Umi",
+      "kind": "restaurant",
+      "at": [
+        35.31923,
+        -82.46121
+      ],
+      "cuisine": "sushi"
+    },
+    {
+      "id": "w1077006908",
+      "name": "White Duck Taco Shop",
+      "kind": "restaurant",
+      "at": [
+        35.32135,
+        -82.4567
+      ],
+      "cuisine": "tacos",
+      "address": "500 7th Avenue East"
+    },
+    {
+      "id": "w1077006923",
+      "name": "Celtic Creamery WNC",
+      "kind": "ice_cream",
+      "at": [
+        35.32024,
+        -82.45886
+      ],
+      "address": "227 7th Avenue East"
+    },
+    {
+      "id": "w1081308361",
+      "name": "Hendersonville Theatre",
+      "kind": "theatre",
+      "at": [
+        35.31224,
+        -82.46201
+      ]
+    },
+    {
+      "id": "w1093067782",
+      "name": "PMA/TOOLS Inc.",
+      "kind": "car_parts",
+      "at": [
+        35.28593,
+        -82.42887
+      ],
+      "address": "201 Mills St.",
+      "website": "https://pmatools.com/",
+      "hours": "Mo-Fr 08:00-17:00"
+    },
+    {
+      "id": "w1094112755",
+      "name": "Willow Road Market",
+      "kind": "gift",
+      "at": [
+        35.30322,
+        -82.46877
+      ]
+    },
+    {
+      "id": "w1094117066",
+      "name": "Curb Market",
+      "kind": "supermarket",
+      "at": [
+        35.31488,
+        -82.4615
+      ]
+    },
+    {
+      "id": "w1094122982",
+      "name": "A Southern Cup Fine Teas",
+      "kind": "tea",
+      "at": [
+        35.29055,
+        -82.446
+      ]
+    },
+    {
+      "id": "w1094125189",
+      "name": "Haus Heidelberg German Restaurant",
+      "kind": "restaurant",
+      "at": [
+        35.30615,
+        -82.45805
+      ],
+      "cuisine": "german"
+    },
+    {
+      "id": "w1094127015",
+      "name": "Campfire Grill",
+      "kind": "restaurant",
+      "at": [
+        35.26996,
+        -82.44048
+      ]
+    },
+    {
+      "id": "w1094129751",
+      "name": "Flat Rock Wood Room",
+      "kind": "restaurant",
+      "at": [
+        35.29255,
+        -82.44877
+      ],
+      "cuisine": "pizza;barbecue",
+      "address": "1501 Greenville Highway",
+      "website": "https://flatrockwoodroom.com/",
+      "hours": "We, Th, Su 11:30-20:00; Fr, Sa 11:30-21:00",
+      "checked": "2025-10-25"
+    },
+    {
+      "id": "w1094131254",
+      "name": "Piggy's Ice Cream-Harry's Grille",
+      "kind": "restaurant",
+      "at": [
+        35.33136,
+        -82.44978
+      ],
+      "cuisine": "barbecue"
+    },
+    {
+      "id": "w1094131996",
+      "name": "HenDough Chicken & Donuts",
+      "kind": "fast_food",
+      "at": [
+        35.3082,
+        -82.4625
+      ],
+      "cuisine": "chicken"
+    },
+    {
+      "id": "w1094132426",
+      "name": "Hot Dog World",
+      "kind": "fast_food",
+      "at": [
+        35.31098,
+        -82.46101
+      ],
+      "cuisine": "hot_dog"
+    },
+    {
+      "id": "w1094132985",
+      "name": "Hubba Hubba Smokehouse",
+      "kind": "restaurant",
+      "at": [
+        35.27088,
+        -82.44103
+      ],
+      "cuisine": "barbecue",
+      "address": "2724 Greenville Highway",
+      "website": "https://hubbahubbasmokehouse.squarespace.com/location",
+      "hours": "Mo-Th 11:00-15:00; Fr-Su 11:00-19:00"
+    },
+    {
+      "id": "w1094153490",
+      "name": "Papas & Beer",
+      "kind": "restaurant",
+      "at": [
+        35.33451,
+        -82.47145
+      ],
+      "cuisine": "mexican"
+    },
+    {
+      "id": "w1094205614",
+      "name": "Pop's Diner",
+      "kind": "restaurant",
+      "at": [
+        35.32303,
+        -82.46244
+      ]
+    },
+    {
+      "id": "w1094210774",
+      "name": "Whit's Frozen Custard",
+      "kind": "ice_cream",
+      "at": [
+        35.30781,
+        -82.46245
+      ]
+    },
+    {
+      "id": "w1094393132",
+      "name": "Van's Chocolates Inc",
+      "kind": "chocolate",
+      "at": [
+        35.30396,
+        -82.4551
+      ]
+    },
+    {
+      "id": "w1190350562",
+      "name": "Cantina Phoenix",
+      "kind": "bar",
+      "at": [
+        35.32373,
+        -82.4517
+      ],
+      "address": "924 7th Avenue East"
+    },
+    {
+      "id": "w1234914344",
+      "name": "Dollar General",
+      "kind": "variety_store",
+      "at": [
+        35.29312,
+        -82.42997
+      ],
+      "website": "https://www.dollargeneral.com/store-directory/nc/hendersonville/2782"
+    },
+    {
+      "id": "w1235479149",
+      "name": "Little Caesars",
+      "kind": "fast_food",
+      "at": [
+        35.30626,
+        -82.45405
+      ],
+      "cuisine": "pizza",
+      "website": "https://littlecaesars.com/en-us/store/5317/"
+    },
+    {
+      "id": "w1314862783",
+      "name": "Rex's Guns & Ammo",
+      "kind": "weapons",
+      "at": [
+        35.29248,
+        -82.42567
+      ]
+    },
+    {
+      "id": "w1319840908",
+      "name": "Cason Builders Supply",
+      "kind": "trade",
+      "at": [
+        35.28364,
+        -82.42625
+      ],
+      "address": "203 West King Street",
+      "hours": "Mo-Fr 08:00-17:00"
+    },
+    {
+      "id": "w1319862827",
+      "name": "Ingles",
+      "kind": "supermarket",
+      "at": [
+        35.2894,
+        -82.43013
+      ],
+      "address": "220 North Highland Lake Road"
+    },
+    {
+      "id": "w1321729114",
+      "name": "Joyería y variedades Ana LLC",
+      "kind": "jewelry",
+      "at": [
+        35.30673,
+        -82.4481
+      ],
+      "address": "810 South Grove Street"
+    },
+    {
+      "id": "w1321924522",
+      "name": "State Employees Credit Union",
+      "kind": "bank",
+      "at": [
+        35.32791,
+        -82.46841
+      ]
+    },
+    {
+      "id": "w1391579668",
+      "name": "Blossman",
+      "kind": "gas",
+      "at": [
+        35.28586,
+        -82.42334
+      ],
+      "address": "2180 Spartanburg Highway"
+    },
+    {
+      "id": "w1391609174",
+      "name": "The Dixie Gun House",
+      "kind": "weapons",
+      "at": [
+        35.28384,
+        -82.42275
+      ]
+    },
+    {
+      "id": "w1413601135",
+      "name": "Trailside Brewing",
+      "kind": "bar",
+      "at": [
+        35.30871,
+        -82.46965
+      ],
+      "address": "873 Lenox Park Drive",
+      "website": "https://trailsidebrews.com/",
+      "hours": "Mo-Th 11:30-21:00; Fr-Sa 11:30-22:00; Su 11:30-20:00",
+      "level": "0",
+      "checked": "2026-12-16"
+    },
+    {
+      "id": "w1413601136",
+      "name": "Ecusta Market And Cafe",
+      "kind": "restaurant",
+      "at": [
+        35.30902,
+        -82.47011
+      ],
+      "cuisine": "coffee_shop",
+      "address": "877 Lennox Park Drive",
+      "website": "https://www.ecustamarketandcafe.com/",
+      "hours": "Mo-Sa 08:00-20:00; Su 10:00-18:00"
+    },
+    {
+      "id": "w241212038",
+      "name": "Shine",
+      "kind": "restaurant",
+      "at": [
+        35.31506,
+        -82.45953
+      ],
+      "address": "North Main Street"
+    },
+    {
+      "id": "w241305221",
+      "name": "First Citizens Bank",
+      "kind": "bank",
+      "at": [
+        35.31838,
+        -82.46098
+      ],
+      "address": "539 North Main Street",
+      "website": "https://www.firstcitizens.com/",
+      "hours": "Mo-Th 09:00-17:00; Fr 09:00-18:00"
+    },
+    {
+      "id": "w241305226",
+      "name": "Mast General Store Hendersonville",
+      "kind": "department_store",
+      "at": [
+        35.31814,
+        -82.46093
+      ],
+      "address": "527 North Main Street",
+      "website": "https://www.mastgeneralstore.com/",
+      "hours": "Mo-Th 10:00-19:00; Sa 10:00-19:00; Su 11:00-18:00; Fr 10:00-20:00"
+    },
+    {
+      "id": "w241327957",
+      "name": "Narnia Studios",
+      "kind": "florist",
+      "at": [
+        35.31702,
+        -82.45998
+      ],
+      "address": "North Main Street"
+    },
+    {
+      "id": "w241425495",
+      "name": "Bear Falls Wine Company",
+      "kind": "bar",
+      "at": [
+        35.31748,
+        -82.46004
+      ],
+      "address": "432 North Main Street"
+    },
+    {
+      "id": "w241446962",
+      "name": "Hannah Flanagan’s Irish Pub",
+      "kind": "pub",
+      "at": [
+        35.31603,
+        -82.45977
+      ],
+      "address": "300 North Main Street",
+      "website": "https://theoriginalhannahflanagans.com/",
+      "hours": "Mo-Su 11:00-02:00"
+    },
+    {
+      "id": "w666572071",
+      "name": "The Home Depot",
+      "kind": "doityourself",
+      "at": [
+        35.33741,
+        -82.45034
+      ],
+      "address": "401 Linda Vista Drive"
+    },
+    {
+      "id": "w738055126",
+      "name": "Epic Theatres of Hendersonville",
+      "kind": "cinema",
+      "at": [
+        35.33969,
+        -82.44652
+      ],
+      "address": "200 Thompson Street",
+      "website": "https://www.epictheatres.com/location/hendersonville"
+    },
+    {
+      "id": "w742366019",
+      "name": "ALDI",
+      "kind": "supermarket",
+      "at": [
+        35.33232,
+        -82.44979
+      ],
+      "address": "110 Duncan Hill Road",
+      "website": "https://info.aldi.us/stores/l/nc/hendersonville/110-duncan-hill-road/l945",
+      "hours": "Mo-Su 08:30-20:00",
+      "level": "0",
+      "checked": "2026-06-03"
+    },
+    {
+      "id": "w742368303",
+      "name": "Lowe's",
+      "kind": "doityourself",
+      "at": [
+        35.33043,
+        -82.45113
+      ],
+      "address": "1415 7th Avenue East",
+      "website": "https://www.lowes.com/store/nc-hendersonville/0031",
+      "hours": "Mo-Sa 06:00-21:00, Su 08:00-19:00"
+    },
+    {
+      "id": "w746048546",
+      "name": "Binion's Roadhouse",
+      "kind": "restaurant",
+      "at": [
+        35.33249,
+        -82.44923
+      ],
+      "cuisine": "steak_house",
+      "address": "1565 Four Seasons Boulevard"
+    },
+    {
+      "id": "w746152445",
+      "name": "Hendersonville Community Co-op and Deli",
+      "kind": "supermarket",
+      "at": [
+        35.30533,
+        -82.44903
+      ],
+      "address": "60 South Charleston Lane",
+      "website": "https://www.hendersonville.coop/",
+      "hours": "Mo-Sa 07:00-21:00; Su 08:00-20:00"
+    },
+    {
+      "id": "w863436231",
+      "name": "Belk",
+      "kind": "department_store",
+      "at": [
+        35.33308,
+        -82.44592
+      ],
+      "address": "1800 Four Seasons Boulevard"
+    },
+    {
+      "id": "w863436232",
+      "name": "Blue Ridge Mall",
+      "kind": "mall",
+      "at": [
+        35.33436,
+        -82.44494
+      ],
+      "address": "1800 Four Seasons Boulevard",
+      "website": "https://www.shopblueridgemall.com/"
+    },
+    {
+      "id": "w863436233",
+      "name": "Pizza Hut",
+      "kind": "restaurant",
+      "at": [
+        35.33616,
+        -82.44551
+      ],
+      "cuisine": "pizza",
+      "address": "1800 Four Seasons Boulevard",
+      "website": "https://locations.pizzahut.com/nc/hendersonville/1800-four-seasons-blvd"
+    },
+    {
+      "id": "w863436251",
+      "name": "U.S. Cellular",
+      "kind": "mobile_phone",
+      "at": [
+        35.33674,
+        -82.44508
+      ]
+    },
+    {
+      "id": "w863436252",
+      "name": "KFC",
+      "kind": "fast_food",
+      "at": [
+        35.33692,
+        -82.44478
+      ],
+      "cuisine": "chicken",
+      "address": "1903 Four Seasons Boulevard",
+      "website": "https://locations.kfc.com/nc/hendersonville/1903-four-seasons-boulevard"
+    },
+    {
+      "id": "w863436256",
+      "name": "Starbucks",
+      "kind": "cafe",
+      "at": [
+        35.33789,
+        -82.44371
+      ],
+      "cuisine": "coffee_shop",
+      "address": "103 Mitchelle Drive",
+      "website": "https://www.starbucks.com/store-locator/store/1014681/four-seasons-boulevard-i-26-103-mitchelle-drive-hendersonville-nc-287922967-us"
+    },
+    {
+      "id": "w863436257",
+      "name": "Bojangles'",
+      "kind": "fast_food",
+      "at": [
+        35.33737,
+        -82.44565
+      ],
+      "cuisine": "chicken",
+      "address": "1901 Four Seasons Boulevard",
+      "website": "https://locations.bojangles.com/nc/hendersonville/1901-four-seasons-blvd.html"
+    },
+    {
+      "id": "w863436258",
+      "name": "McDonald's",
+      "kind": "fast_food",
+      "at": [
+        35.33772,
+        -82.44523
+      ],
+      "cuisine": "burger",
+      "website": "https://www.mcdonalds.com/us/en-us/location/nc/hendersonville/1909-four-seasons-blvd/5805.html"
+    },
+    {
+      "id": "w863436264",
+      "name": "Metro by T-Mobile",
+      "kind": "mobile_phone",
+      "at": [
+        35.33712,
+        -82.44458
+      ],
+      "website": "https://www.metrobyt-mobile.com/stores/bd/metro-by-t-mobile-hendersonville-nc-10216492/"
+    },
+    {
+      "id": "w863436265",
+      "name": "Energy Mart Stores",
+      "kind": "convenience",
+      "at": [
+        35.33733,
+        -82.44421
+      ]
+    },
+    {
+      "id": "w863436267",
+      "name": "United Federal Credit Union",
+      "kind": "bank",
+      "at": [
+        35.33694,
+        -82.44362
+      ]
+    },
+    {
+      "id": "w863436268",
+      "name": "Tequilas Bar & Grill",
+      "kind": "restaurant",
+      "at": [
+        35.33648,
+        -82.44435
+      ]
+    },
+    {
+      "id": "w863436275",
+      "name": "Taco Bell",
+      "kind": "fast_food",
+      "at": [
+        35.33686,
+        -82.44616
+      ],
+      "cuisine": "tex-mex",
+      "address": "1819 Four Seasons",
+      "website": "https://locations.tacobell.com/nc/hendersonville/1819-four-seasons.html",
+      "hours": "08:00-02:00"
+    },
+    {
+      "id": "w863436276",
+      "name": "Burger King",
+      "kind": "fast_food",
+      "at": [
+        35.33659,
+        -82.44643
+      ],
+      "cuisine": "burger",
+      "address": "1815 Four Seasons Boulevard",
+      "website": "https://www.bk.com/store-locator/store/restaurant_1243",
+      "hours": "07:00-21:00"
+    },
+    {
+      "id": "w863436277",
+      "name": "Arby's",
+      "kind": "fast_food",
+      "at": [
+        35.33631,
+        -82.44678
+      ],
+      "cuisine": "sandwich",
+      "address": "1809 Four Seasons Boulevard",
+      "website": "https://www.arbys.com/locations/us/nc/hendersonville/1809-four-seasons-blvd/store-1628/",
+      "hours": "10:00-22:00",
+      "checked": "2024-06-21"
+    },
+    {
+      "id": "w863436278",
+      "name": "Hardee's",
+      "kind": "fast_food",
+      "at": [
+        35.33609,
+        -82.44722
+      ],
+      "cuisine": "burger",
+      "address": "1807 Four Seasons Boulevard",
+      "website": "https://locations.hardees.com/nc/hendersonville/1807-four-seasons-blvd"
+    },
+    {
+      "id": "w863436279",
+      "name": "TD Bank",
+      "kind": "bank",
+      "at": [
+        35.3366,
+        -82.44772
+      ],
+      "website": "https://locations.td.com/us/201-wren-drive-four-seasons"
+    },
+    {
+      "id": "w863436280",
+      "name": "Goodwill",
+      "kind": "charity",
+      "at": [
+        35.33579,
+        -82.44784
+      ]
+    },
+    {
+      "id": "w863436281",
+      "name": "Verizon",
+      "kind": "mobile_phone",
+      "at": [
+        35.33349,
+        -82.44801
+      ]
+    },
+    {
+      "id": "w863436282",
+      "name": "First Citizens Bank",
+      "kind": "bank",
+      "at": [
+        35.33399,
+        -82.44766
+      ]
+    },
+    {
+      "id": "w92426615",
+      "name": "Outback Steakhouse",
+      "kind": "restaurant",
+      "at": [
+        35.33841,
+        -82.43903
+      ],
+      "cuisine": "american;steak",
+      "address": "250 Mitchelle Drive"
+    },
+    {
+      "id": "w92433245",
+      "name": "CVS Pharmacy",
+      "kind": "chemist",
+      "at": [
+        35.33378,
+        -82.4491
+      ],
+      "address": "108 Henderson CRossing"
+    },
+    {
+      "id": "w937300055",
+      "name": "Season's at Highland Lake",
+      "kind": "restaurant",
+      "at": [
+        35.28332,
+        -82.43277
+      ],
+      "address": "86 Lily Pad Lane"
+    }
+  ]
+}

@@ -11,8 +11,8 @@ export const LIGHT = { sky: "#4a80b4", mid: "#9dbfd6", horizon: "#ecdcc6", storm
 /** Where the sun is: east, up, south. Shadows on the ground use the same direction. */
 export const SUN = [-0.62, 0.6, 0.5] as const;
 
-/** The kinds of rock that can be drawn: sheer `granite` walls, rounded granite `domes`, volcanic `tuff`, level `beds` of sandstone, and `karst`, which is pitted limestone. */
-export type Stone = "granite" | "domes" | "tuff" | "beds" | "karst";
+/** The kinds of rock that can be drawn: sheer `granite` walls, rounded granite `domes`, volcanic `tuff`, level `beds` of sandstone, `karst`, which is pitted limestone, and `caldera`, the cut edge of a volcano: lava, red cinder and pale ash in layers. */
+export type Stone = "granite" | "domes" | "tuff" | "beds" | "karst" | "caldera";
 /** The number each kind has in the shader, its color where the style gives none, and how level ground may be and still show it, as the upward part of its slope: all of it below the first, none above the second. */
 export const STONES: Record<Stone, { kind: number; color: string; shows: [number, number] }> = {
   granite: { kind: 1, color: "#c6c1b6", shows: [0.72, 0.9] },
@@ -20,6 +20,7 @@ export const STONES: Record<Stone, { kind: number; color: string; shows: [number
   tuff: { kind: 3, color: "#a08a6c", shows: [0.8, 0.95] },
   beds: { kind: 4, color: "#a39b8d", shows: [0.68, 0.85] },
   karst: { kind: 5, color: "#b9b3a6", shows: [0.7, 0.88] },
+  caldera: { kind: 6, color: "#6d5549", shows: [0.9, 0.985] },
 };
 
 /** How common each thing is on small houses, from 0 to 1. */
@@ -224,7 +225,7 @@ export const buildingFragment = /* glsl */ `
   ${photo}
   ${sunlight}
   ${skylight}
-  uniform vec3 uTone[4]; uniform float uHelp; uniform float uShow; uniform vec3 uWalls[6]; uniform vec3 uRoofs[6]; uniform float uStorm; uniform float uHours; uniform vec3 uSky;
+  uniform vec3 uTone[4]; uniform float uHelp; uniform float uShow; uniform vec3 uWalls[6]; uniform vec3 uRoofs[6]; uniform float uStorm; uniform float uHours; uniform vec3 uSky; uniform vec3 uFaced; // where houses have real fronts: the middle, and how far they reach
   ${mirror}
   // The shared map draws many places at once, so it has no style of its own.
   #ifdef TILED
@@ -285,10 +286,111 @@ export const buildingFragment = /* glsl */ `
     return ((floor(p.y)-floor(p.x))*vec2(split,end-split)+vec2(lo.y-lo.x,hi.y-hi.x))/w;
   }
   float band(float x, float a, float b, float w) { w = max(w, 0.001); return (upTo(x + w * 0.5, a, b) - upTo(x - w * 0.5, a, b)) / w; }
+  #ifdef ROOMS
+  /** Where the view enters a box, or far away when it misses. top is 1 when it enters from above. */
+  float enterBox(vec3 o, vec3 d, vec3 lo, vec3 hi, out float top) {
+    vec3 t0 = (lo - o) / d, t1 = (hi - o) / d, tn = min(t0, t1), tf = max(t0, t1);
+    float a = max(max(tn.x, tn.y), tn.z), b = min(min(tf.x, tf.y), tf.z);
+    top = step(max(tn.x, tn.z), tn.y);
+    return a <= b && a > 0.0 ? a : 1e9;
+  }
+  /**
+   * A made-up room behind a window, found by following the view into a box: its far wall, its sides, floor and ceiling, and one piece of furniture. Nobody knows what is in a real room, so all of it is made up, and a home shows little more than curtains, a sofa and a lamp.
+   * p is where the view meets the glass and d its direction, in meters across, up and into the room. size is the room's width, height and depth, and opening the window's sides as shares of its width.
+   * use is 1 an office, 2 a home and 3 a hotel room, and 4 more is the lobby on the ground floor of each. r picks among rooms.
+   * Gives the room's color, and in light how bright it is by day, and how bright with its lamps on.
+   */
+  vec3 roomAt(vec2 p, vec3 d, vec3 size, vec2 opening, float use, float r, out vec2 light) {
+    bool lobby = use > 4.5;
+    float kind = lobby ? use - 4.0 : use;
+    bool office = kind < 1.5, home = kind > 1.5 && kind < 2.5, hotel = kind > 2.5;
+    // Curtains, drawn to the sides or right across, in homes and hotel rooms.
+    if (!lobby && !office) {
+      float u = p.x / size.x, wide = opening.y - opening.x, drawn = home ? mix(0.1, 0.3, fract(r * 9.7)) : 0.16;
+      bool across = home && fract(r * 13.1) > 0.6;
+      if (across || u < opening.x + drawn * wide || u > opening.y - drawn * wide) {
+        vec3 cloth = home ? mix(vec3(0.86, 0.81, 0.71), vec3(0.62, 0.58, 0.64), fract(r * 4.7)) : vec3(0.84, 0.80, 0.72);
+        // Cloth catches less daylight than the glass in front of it suggests, and glows softly when the lamp behind it is on.
+        light = vec2(0.36, across ? 0.7 : 0.35);
+        return cloth * (0.95 + 0.05 * sin(p.x * 23.0));
+      }
+    }
+    vec3 o = vec3(p, 0.0);
+    d = vec3(abs(d.x) < 1e-4 ? 1e-4 : d.x, abs(d.y) < 1e-4 ? 1e-4 : d.y, max(d.z, 0.05));
+    float tx = (d.x > 0.0 ? size.x - o.x : o.x) / abs(d.x), ty = (d.y > 0.0 ? size.y - o.y : o.y) / abs(d.y), tz = size.z / d.z;
+    float t = min(min(tx, ty), tz);
+    vec3 q = o + d * t;
+    bool back = tz <= t, side = !back && tx <= t, below = !back && !side && d.y < 0.0, over = !back && !side && !below;
+    vec3 wall = lobby ? (hotel ? vec3(0.78, 0.68, 0.55) : vec3(0.74, 0.71, 0.65)) : office ? mix(vec3(0.80, 0.80, 0.78), vec3(0.63, 0.68, 0.71), step(0.72, r)) : home ? mix(vec3(0.86, 0.80, 0.69), vec3(0.76, 0.80, 0.77), fract(r * 7.0)) : vec3(0.80, 0.74, 0.64);
+    vec3 ground = lobby ? vec3(0.60, 0.58, 0.54) : office ? vec3(0.30, 0.32, 0.35) : home ? vec3(0.47, 0.33, 0.21) : vec3(0.42, 0.27, 0.22);
+    vec3 c = back ? wall * 0.94 : side ? wall : below ? ground : vec3(0.88, 0.87, 0.85);
+    float glow = 0.75;
+    // Ceiling panels in offices and lobbies, and stone tiles on a lobby's floor.
+    if (over && (office || lobby)) {
+      vec2 g = fract(q.xz / vec2(2.4, 1.8));
+      float panel = step(0.3, g.x) * step(g.x, 0.7) * step(0.35, g.y) * step(g.y, 0.65);
+      c = mix(c, vec3(0.96), panel);
+      glow += (hotel ? 1.5 : 3.0) * panel;
+    }
+    if (below && lobby) c *= 0.93 + 0.07 * mod(floor(q.x / 1.2) + floor(q.z / 1.2), 2.0);
+    // A warm lamp in homes and hotel rooms, and its light on what is around it.
+    if (home || hotel) {
+      vec3 lamp = home ? vec3(mix(0.5, size.x - 0.5, fract(r * 3.1)), 1.4, size.z - 0.05) : vec3(size.x * 0.12, 1.0, size.z - 0.05);
+      vec3 off = q - lamp;
+      glow += 1.8 * exp(-dot(off, off) * 1.4);
+    }
+    // What hangs on the far wall: a door in some offices, a picture in homes, a headboard in hotel rooms, letterboxes in the lobby of a block of flats.
+    if (back && !lobby) {
+      if (office && r > 0.5 && q.x > 0.3 && q.x < 1.2 && q.y < 2.1) c = vec3(0.46, 0.37, 0.28);
+      if (home && abs(q.x - size.x * 0.5) < 0.5 && abs(q.y - 1.5) < 0.32) c = mix(c, mix(vec3(0.55, 0.62, 0.70), vec3(0.78, 0.62, 0.45), fract(r * 2.3)), 0.6);
+      if (hotel && abs(q.x - size.x * 0.5) < size.x * 0.32 && q.y < 1.3) c = vec3(0.36, 0.26, 0.19);
+    }
+    if (back && lobby && home && q.y > 0.8 && q.y < 1.8 && abs(q.x - size.x * 0.5) < size.x * 0.3) c = vec3(0.55, 0.55, 0.52) * (0.85 + 0.15 * step(0.08, fract(q.x / 0.35)) * step(0.1, fract(q.y / 0.25)));
+    float shade = mix(0.55, 0.22, q.z / size.z);
+    float edge = back ? min(min(q.x, size.x - q.x), min(q.y, size.y - q.y)) : side ? min(min(q.y, size.y - q.y), size.z - q.z) : min(min(q.x, size.x - q.x), size.z - q.z);
+    shade *= 0.75 + 0.25 * smoothstep(0.0, 0.5, edge);
+    // One piece of furniture: desks with a screen, a sofa, a bed, or a reception desk.
+    float hit = t, top = 0.0, up = 0.0, h;
+    vec3 thing = c;
+    float thingGlow = glow;
+    if (office && !lobby && r > 0.2) {
+      h = enterBox(o, d, vec3(0.3, 0.0, 1.2), vec3(size.x - 0.3, 0.74, 2.0), top);
+      if (h < hit) { hit = h; up = top; thing = mix(vec3(0.33), vec3(0.62, 0.58, 0.52), top); thingGlow = 0.75; }
+      h = enterBox(o, d, vec3(size.x * 0.5 - 0.28, 0.76, 1.5), vec3(size.x * 0.5 + 0.28, 1.12, 1.56), top);
+      if (h < hit) { hit = h; up = 1.0; thing = vec3(0.08, 0.10, 0.13); thingGlow = 6.0; }
+    } else if (home && !lobby && size.x > 2.2) {
+      vec3 fabric = mix(vec3(0.42, 0.45, 0.50), vec3(0.56, 0.42, 0.33), fract(r * 5.3));
+      h = enterBox(o, d, vec3(0.5, 0.0, size.z - 0.95), vec3(size.x - 0.5, 0.45, size.z - 0.1), top);
+      if (h < hit) { hit = h; up = top; thing = fabric; thingGlow = glow; }
+      h = enterBox(o, d, vec3(0.5, 0.0, size.z - 0.35), vec3(size.x - 0.5, 0.88, size.z - 0.1), top);
+      if (h < hit) { hit = h; up = top; thing = fabric * 0.9; thingGlow = glow; }
+    } else if (hotel && !lobby) {
+      h = enterBox(o, d, vec3(size.x * 0.18, 0.0, size.z - 2.1), vec3(size.x * 0.82, 0.55, size.z - 0.05), top);
+      if (h < hit) { hit = h; up = top; thing = mix(vec3(0.58, 0.50, 0.44), vec3(0.88, 0.87, 0.84), top); thingGlow = glow; }
+    } else if (lobby && !home) {
+      // The same reception desk as a hotel's shop front in explore/rooms.ts: stone, a wooden top, and a line of light under it.
+      h = enterBox(o, d, vec3(size.x * 0.25, 0.0, size.z - 3.0), vec3(size.x * 0.75, 1.12, size.z - 2.3), top);
+      if (h < hit) {
+        float y = o.y + d.y * h;
+        hit = h; up = top; thingGlow = 0.9;
+        thing = top > 0.5 || y > 1.05 ? vec3(0.46, 0.33, 0.22) : y > 0.99 ? vec3(1.0, 0.72, 0.4) : (fract(r * 3.7) < 0.5 ? vec3(0.52, 0.47, 0.40) : vec3(0.12, 0.105, 0.10)) * (0.6 + 0.4 * y);
+        if (top < 0.5 && y > 0.99 && y <= 1.05) thingGlow = 4.0;
+      }
+    }
+    if (hit < t) {
+      q = o + d * hit;
+      light = vec2(mix(0.55, 0.22, q.z / size.z) * (up > 0.5 ? 1.0 : 0.72), thingGlow);
+      return thing;
+    }
+    light = vec2(shade, glow);
+    return c;
+  }
+  #endif
   // Soft uneven patches, one to a unit.
   float mottle(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(hash(vec3(i, 1.0)), hash(vec3(i + vec2(1.0, 0.0), 1.0)), f.x), mix(hash(vec3(i + vec2(0.0, 1.0), 1.0)), hash(vec3(i + 1.0, 1.0)), f.x), f.y); }
   void main() {
-    float seed = vBuild.x, kind = vBuild.y, facade = vBuild.z, tall = vBuild.w;
+    // How much is known and what the building is used for share a number, four apart. See buildingGeometry.
+    float seed = vBuild.x, use = floor(vBuild.y / 4.0 + 0.01), kind = vBuild.y - 4.0 * use, facade = vBuild.z, tall = vBuild.w;
     vec3 n = normalize(vNormal2), eye = normalize(cameraPosition - vPos);
     bool roof = vWall.y < 0.0;
     // The back of a parapet, seen across the roof.
@@ -319,6 +421,9 @@ export const buildingFragment = /* glsl */ `
 
     vec3 glass = vec3(0.0);
     float pane = 0.0, lamp = 0.0, gloss = 0.0;
+    // The light of the rooms behind the windows, and how much it takes the place of the plain lit window.
+    vec3 roomGlow = vec3(0.0);
+    float roomy = 0.0;
     vec3 seen = vec3(0.0);
     #ifdef SURFACES
     // Kind 3 includes contributed sections in the same mesh as ordinary buildings.
@@ -416,12 +521,47 @@ export const buildingFragment = /* glsl */ `
     else if (facade > 3.5) {
       float w = fwidth(vWall.y / 0.6);
       if (facade < 4.5) paint *= 1.0 - 0.3 * band(vWall.y / 0.6, 0.0, 0.45, w);
+      else if (tall < 0.0) {
+        // A lime-washed cube, see parts.ts. Few and small openings, a door in some of the lowest rooms, and often a base of dark lava stone where the ground falls away.
+        float ground = mod(-tall, 1000.0) * 0.1, high = floor(-tall / 1000.0) * 0.1, up = vWall.y - ground, floors = max(1.0, floor(high / 3.0 + 0.5)), storey = high / floors;
+        storey = max(storey, 1.0);
+        float wy = max(fwidth(vWall.y), 0.001);
+        // A wall without any height over the ground is all stone.
+        if (pick < 0.55 || high < 0.05) {
+          float row = floor(vWall.y / 0.28), rough = mix(0.5, hash(vec3(floor(vWall.x * 7.0 + hash(vec3(row, seed, 1.0))), row, seed)), 1.0 - smoothstep(0.1, 0.35, wy));
+          paint = mix(paint, mix(vec3(0.27, 0.23, 0.20), vec3(0.37, 0.30, 0.25), min(1.0, pick / 0.55)) * (0.78 + 0.44 * rough), 1.0 - smoothstep(-0.35 - wy, -0.35 + wy, up));
+        }
+        vec2 at = vec2(vWall.x, up / storey), px = fwidth(at), cell = floor(at);
+        float dice = hash(vec3(cell, seed)), odd = hash(vec3(cell.yx, seed + 4.0)), door = cell.y < 0.5 ? step(dice, 0.2) : 0.0, any = max(door, step(dice, 0.66)), small = (1.0 - door) * step(0.52, dice);
+        float wide = mix(mix(0.34, 0.4, door), 0.2, small), low = mix(mix(0.32, 0.0, door), 0.5, small), top = mix(0.72, 0.68, small);
+        vec2 half2 = vec2(0.5 * wide, 0.0);
+        float one = any * band(at.x, 0.5 - half2.x, 0.5 + half2.x, px.x) * band(at.y, low, top, px.y), far = smoothstep(0.4, 1.1, max(px.x, px.y));
+        // Within reach of the real fronts, those take over.
+        float open2 = smoothstep(-1.0, 1.0, distance(vPos.xz, uFaced.xy) - uFaced.z) * step(0.0, up) * step(cell.y, floors - 0.5);
+        pane = mix(one, 0.11, far) * open2;
+        vec3 wood = pick < 0.3 ? vec3(0.03, 0.11, 0.35) : pick < 0.5 ? vec3(0.12, 0.28, 0.42) : pick < 0.75 ? vec3(0.15, 0.05, 0.02) : vec3(0.05, 0.16, 0.11);
+        glass = mix(mix(vec3(0.03, 0.035, 0.045), wood, max(door, step(0.82, odd))), vec3(0.05, 0.055, 0.07), far);
+        lamp = mix(step(0.35, odd) * (0.7 + 0.5 * dice), 0.6, far);
+      }
     } else {
       vec3 storeys = floorsOf(tall);
       float base = storeys.x, top = tall > 7.0 ? 1.2 : 0.3, span = storeys.y, floors = storeys.z;
       vec2 at = vec2(vWall.x, (vWall.y - base) / span * floors);
       vec2 px = fwidth(at);
       float near = 1.0 - smoothstep(0.35, 0.9, max(px.x, px.y));
+      #ifdef ROOMS
+      // Rooms behind the windows, only up close, where a window is many pixels wide. Landmarks and contributed buildings keep their own look.
+      float roomFar = (1.0 - smoothstep(110.0, 170.0, vDist)) * (1.0 - smoothstep(0.05, 0.12, max(px.x, px.y))) * step(kind, 2.5);
+      // Where the map doesn't say, towers and glass fronts are mostly offices, and smaller buildings with separate windows mostly homes.
+      float useHere = use;
+      if (useHere < 0.5) { float roll = hash(vec3(seed, 6.1, 3.7)); useHere = facade > 0.5 || tall > 40.0 ? (roll < 0.86 ? 1.0 : roll < 0.95 ? 3.0 : 2.0) : (roll < 0.72 ? 2.0 : roll < 0.9 ? 1.0 : 3.0); }
+      if (useHere > 3.5) roomFar = 0.0;
+      // How wide a bay is in meters, and the view in the room's own directions: across in the way the bays count, up, and in.
+      vec3 side = normalize(vec3(-n.z, 0.0, n.x));
+      vec2 ga = vec2(dFdx(dot(vPos, side)), dFdy(dot(vPos, side))), gw = vec2(dFdx(vWall.x), dFdy(vWall.x));
+      float bayM = clamp(length(ga) / max(length(gw), 1e-5), 1.0, 9.0);
+      vec3 view = vec3(dot(-eye, side) * (dot(ga, gw) < 0.0 ? -1.0 : 1.0), -eye.y, dot(eye, n));
+      #endif
       vec4 hole = facade < 0.5 ? vec4(0.27, 0.73, 0.28, 0.80) : facade < 1.5 ? vec4(0.035, 0.965, 0.0, 1.0) : facade < 2.5 ? vec4(0.02, 0.98, 0.36, 0.86) : vec4(0.2, 0.8, 0.0, 1.0);
       float body = smoothstep(-0.02, 0.02, at.y) * (1.0 - smoothstep(floors - 0.02, floors + 0.02, at.y));
       // The style's own wall colors come first, so the depth around each window takes them too.
@@ -472,6 +612,19 @@ export const buildingFragment = /* glsl */ `
       if (facade > 2.5) glass = mix(glass, paint * 0.62, band(at.y, 0.0, 0.32, px.y));
       // Blinds drawn in some windows, and a lamp on in a few.
       vec2 within = fract(at);
+      #ifdef ROOMS
+      if (roomFar > 0.0 && pane > 0.001) {
+        // An office spans a few bays, so its floor looks open.
+        float group = useHere < 1.5 ? (front ? 4.0 : 2.0) : 1.0, r = hash(vec3(floor(at.x / group), cell.y, seed + 9.0)), floorM = span / floors;
+        vec2 lit2;
+        vec3 room = roomAt(vec2(fract(at.x / group) * group * bayM, within.y * floorM), view, vec3(group * bayM, floorM, useHere < 1.5 ? 7.0 + 3.0 * fract(r * 5.0) : useHere < 2.5 ? 4.5 : 5.5), group > 1.5 ? vec2(0.0, 1.0) : hole.xy, useHere, r, lit2);
+        glass = mix(glass, room * lit2.x, roomFar);
+        gloss *= 1.0 - 0.25 * roomFar;
+        roomy = roomFar;
+        // The same rooms are lit as without them, so the light on the street still lies under a lit window.
+        if (uNight > 0.0) roomGlow = room * lit2.y * litRoom(cell, seed, busyOf(seed));
+      }
+      #endif
       if (hash(vec3(cell.yx, seed + 6.0)) > 0.72) glass = mix(glass, vec3(0.70, 0.68, 0.63), near * (facade > 0.5 && facade < 1.5 ? 0.2 : 0.45) * smoothstep(0.5, 0.54, within.y));
       if (hash(vec3(cell.yx, seed + 3.0)) > 0.982) glass = mix(glass, vec3(0.93, 0.80, 0.60), near * 0.6);
       // After dark, some buildings are busier than others, and some floors are empty. Further away, windows join into larger patches, so a tower always sparkles instead of blurring.
@@ -584,6 +737,17 @@ export const buildingFragment = /* glsl */ `
         glass = mix(vec3(0.17, 0.20, 0.23), vec3(0.80, 0.66, 0.46), 0.42 * hash(vec3(floor(vWall.x * 0.5), seed, 2.0)) * near);
         // Where the hours of real shops are known, this made-up light steps back, so the open ones stand out.
         lamp = litShop(vWall.x, seed) * (1.0 - 0.6 * uHours);
+        #ifdef ROOMS
+        roomy = 0.0;
+        if (roomFar > 0.0) {
+          float r = hash(vec3(floor(vWall.x * 0.5), seed, 4.4));
+          vec2 lit2;
+          vec3 room = roomAt(vec2(fract(vWall.x * 0.5) * 2.0 * bayM, vWall.y), view, vec3(2.0 * bayM, base, 9.0), vec2(0.06, 0.94), 4.0 + useHere, r, lit2);
+          glass = mix(glass, room * lit2.x, roomFar);
+          roomy = roomFar;
+          roomGlow = room * lit2.y * lamp;
+        }
+        #endif
       }
       // A cap along the top, with its shadow just below.
       float w = fwidth(vWall.y), cap = smoothstep(tall - top - w, tall - top + w, vWall.y);
@@ -604,7 +768,7 @@ export const buildingFragment = /* glsl */ `
     #endif
     // Ceiling lights are brighter than the floor beneath them.
     lamp *= 0.72 + 0.4 * smoothstep(0.0, 1.0, fract(max(vWall.y, 0.0) / 3.5));
-    vec3 lamps = lampColor(seed) * lamp * pane * uNight;
+    vec3 lamps = lampColor(seed) * mix(vec3(lamp), roomGlow, roomy) * pane * uNight;
     // Walls darken near the street, where less sky reaches them.
     #ifdef HILLS
     float over = roof || (facade > 3.5 && facade < 4.5) ? tall : vWall.y;
@@ -752,8 +916,11 @@ export const flatFragment = /* glsl */ `
     vec3 c = uColor;
     #ifdef SHORE
     // Where the picture on the hills has a beach. Its edge fades into the empty sea, which is taken out.
-    vec4 plain = texture2D(uPaint, vec2(vPos.x, -vPos.z) / (2.0 * uHalf) + 0.5);
-    float beach = plain.a < 0.1 ? 0.0 : 1.0 - smoothstep(0.05, 0.15, distance(plain.rgb / plain.a, uSandColor));
+    float beach = 0.0;
+    if (uWater < 0.5) {
+      vec4 plain = texture2D(uPaint, vec2(vPos.x, -vPos.z) / (2.0 * uHalf) + 0.5);
+      if (plain.a >= 0.1) beach = 1.0 - smoothstep(0.05, 0.15, distance(plain.rgb / plain.a, uSandColor));
+    }
     #endif
     if (uWater > 0.5) {
       float open = 1.0;
@@ -899,7 +1066,23 @@ const stones = /* glsl */ `
     c *= 1.0 - 0.30 * fine * (1.0 - smoothstep(0.0, 0.13, abs(thin - 0.5)));
     c *= 1.0 - 0.24 * mid * smoothstep(0.62, 0.80, soft(vec2(q.x / 10.0, q.y / 55.0) + 23.0));
     return c * (1.0 + 0.5 * grit);
-    #else
+    #elif STONE == 6
+    // The cut edge of a volcano. Every eruption left a layer: gray lava that stands out in crags, red cinder, and pale ash that crumbles. Gullies cut through all of them and spill rubble.
+    float bend = p.y + 26.0 * (soft(p / vec2(420.0, 300.0)) - 0.5) + 7.0 * (rough(p / 38.0) - 0.5), kind = soft(vec2(p.x / 900.0, bend / 21.0) + 3.0), thin = soft(vec2(p.x / 240.0, bend / 5.0) + 9.0);
+    float lava = smoothstep(0.52, 0.62, kind), ash = 1.0 - smoothstep(0.26, 0.36, kind);
+    vec3 c = mix(vec3(1.00, 0.95, 0.89), vec3(1.16, 0.90, 0.78), smoothstep(0.45, 0.75, soft(p / vec2(260.0, 40.0) + 13.0)));
+    c = mix(c, vec3(1.42, 1.38, 1.28), 0.8 * ash);
+    c = mix(c, vec3(0.62, 0.64, 0.68), 0.9 * lava);
+    c *= 1.0 + 0.30 * mid * (thin - 0.5) * (1.0 - 0.6 * lava);
+    // Shade under each shelf of lava.
+    c *= 1.0 - 0.40 * mid * smoothstep(0.44, 0.52, kind) * (1.0 - smoothstep(0.52, 0.60, kind));
+    // Crags: the side toward the light is bright and the other dark.
+    vec2 f = q / mix(vec2(34.0, 44.0), vec2(17.0, 21.0), lava), g = q / 5.5;
+    c *= 1.0 + mid * (0.7 + 0.8 * lava) * (rough(f) - rough(f + vec2(0.16, -0.2))) * 3.0 + fine * (rough(g) - rough(g + vec2(0.2, -0.25))) * 1.6;
+    float gully = abs(soft(vec2(q.x / 46.0, q.y / 330.0) + 17.0) - 0.5) * 2.0;
+    c *= 1.0 - 0.42 * mid * (1.0 - smoothstep(0.02, 0.26, gully)) + 0.10 * mid * smoothstep(0.26, 0.40, gully) * (1.0 - smoothstep(0.40, 0.6, gully));
+    return c * (1.0 + 0.6 * grit);
+    #elif STONE == 5
     // Limestone: white where it broke, gray where it weathered, with ochre and black drips and dark hollows.
     vec3 c = mix(vec3(0.72, 0.74, 0.76), vec3(1.22, 1.18, 1.08), smoothstep(0.34, 0.66, rough(q / vec2(42.0, 70.0))));
     c = mix(c, vec3(1.18, 0.88, 0.60), 0.6 * smoothstep(0.56, 0.74, soft(q / vec2(15.0, 95.0) + 11.0)) * smoothstep(0.4, 0.7, soft(q / 80.0)));
@@ -1051,6 +1234,13 @@ export const terrainFragment = /* glsl */ `
     #ifdef SAND
     // Beaches are painted in one color too. Wet sand in a photo can look as green as a lawn, so it keeps only the light and dark.
     float beach = 1.0 - smoothstep(0.05, 0.15, distance(plain.rgb, uSandColor));
+    #ifdef STONE
+    #if STONE == 6
+    // Narrow beaches lie at the foot of these cliffs. The heights are too coarse to show them level, so where the ground is steep it is the cliff. The photo's black sea also reaches over the shore.
+    beach *= smoothstep(0.80, 0.93, n.y);
+    real = max(real, uRock * 0.4);
+    #endif
+    #endif
     real = mix(real, sandy(uSandColor, real), beach);
     #endif
     #ifdef STRAW
@@ -1126,6 +1316,20 @@ export const terrainFragment = /* glsl */ `
     #endif
     // The edge of a wall is ragged.
     if (wall > 0.0 && wall < 1.0) wall = smoothstep(0.0, 1.0, wall + (rough(vPos.xz / 21.0 + vPos.y / 33.0) - 0.5) * 1.3 * smoothstep(0.0, 0.3, wall) * (1.0 - smoothstep(0.8, 1.0, wall)));
+    #if STONE == 6
+    // Lime-washed yards and stairs are no rock.
+    float washed = smoothstep(0.42, 0.62, dot(real, vec3(0.3, 0.6, 0.1)));
+    stony *= 1.0 - washed;
+    // From space a slope is only a smear, so most of its light and dark comes from the rock that is drawn.
+    real = mix(real, uRock * (0.75 + 0.9 * dot(real, vec3(0.3, 0.6, 0.1))), 0.62 * stony * (1.0 - leafy));
+    // Dry ground between the bushes: dust, gravel, and loose stones that catch the light.
+    if (vDist < 420.0) {
+      float close = 1.0 - smoothstep(120.0, 420.0, vDist), hand = (1.0 - smoothstep(0.04, 0.3, px)) * (1.0 - washed);
+      real *= 1.0 + close * (1.0 - leafy) * (1.0 - 0.7 * washed) * (0.5 * (rough(vPos.xz / 9.0) - 0.5) + 0.55 * (rough(vPos.xz / 1.7 + 4.0) - 0.5));
+      float lump = rough(vPos.xz * 1.6 + 31.0), beside = rough((vPos.xz - uSun.xz * 0.12) * 1.6 + 31.0);
+      real *= 1.0 + hand * clamp(2.6 * (lump - beside), -0.35, 0.35) + 0.22 * hand * smoothstep(0.62, 0.72, lump);
+    }
+    #endif
     wall = max(wall, rim);
     // Under leaves none of the marks show, and they are the slowest part of the ground.
     if (max(stony * (1.0 - leafy), wall) > 0.004) {
@@ -1243,7 +1447,10 @@ export const beyondFragment = /* glsl */ `
     // These heights are too coarse for a wall, so bare rock shows on gentler slopes than on the map itself.
     vec3 lie = normalize(vNormal2);
     float px = length(fwidth(vPos.xz)), leafy = smoothstep(1.02, 1.13, c.g / max(max(c.r, c.b), 0.001)), stony = (1.0 - smoothstep(SHOWS.x + 0.04, SHOWS.y + 0.03, lie.y)) * (1.0 - leafy) * uSeen;
+    // The layers of a caldera end with it. The mountain behind can be another rock, so it keeps its photo.
+    #if STONE != 6
     if (stony > 0.0) c = mix(c, mix(c, uRock, 0.35) * stoneOn(vPos, lie, px), stony);
+    #endif
     #ifdef CANOPY
     float woods = leafy * uSeen * (1.0 - smoothstep(0.10, 0.22, c.g)) * (1.0 - smoothstep(2.5, 9.0, px));
     if (woods > 0.0) c *= mix(1.0, crowns(vPos.xz / 9.0, uSun.xz), woods);
@@ -1538,7 +1745,7 @@ export const treeLight = /* glsl */ `
   flat varying vec2 vScrub;
   #endif
   bool is(float shape) { return abs(vShape - shape) < 0.5; }
-  bool blooms() { return (vShape > 14.5 && vShape < 16.5) || is(22.0); } // cherries and jacarandas
+  bool blooms() { return (vShape > 14.5 && vShape < 16.5) || is(22.0) || is(23.0); } // cherries, jacarandas and ipês
   float hash(vec3 p) { return fract(sin(dot(p, vec3(12.9898, 78.233, 37.719))) * 43758.5453); }
   float noise(vec3 p) {
     vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
@@ -1558,10 +1765,25 @@ export const treeLight = /* glsl */ `
     float bloom = blooms() ? uBloom : 0.0;
     #endif
     float spray = bloom > 0.0 ? noise(vPos * 2.1 + 3.0) * 0.55 + noise(vPos * 5.3) * 0.45 : 0.0;
+    #ifndef TWIGS
+    // Close enough to tell one bunch of leaves from the next, a crown is rough: light catches the bunches and shade fills the gaps. Each size of bunch fades out before it is smaller than a pixel, so nothing flickers.
+    vec3 bumpy = n;
+    float px = max(length(dFdx(vPos)), length(dFdy(vPos)));
+    if (vLeaf > 0.5 && !needles && !is(3.0) && px < 1.1) {
+      vec3 size = 1.0 - smoothstep(vec3(0.55, 0.22, 0.09), vec3(1.1, 0.45, 0.18), vec3(px));
+      float rough = 0.55 * (noise(vPos * 0.95 + 5.0) - 0.5) * size.x;
+      if (size.y > 0.0) rough += 0.34 * (noise(vPos * 2.7) - 0.5) * size.y;
+      if (size.z > 0.0) rough += 0.17 * (noise(vPos * 6.8 + 9.0) - 0.5) * size.z;
+      vec3 east = dFdx(vPos), north = dFdy(vPos), a = cross(north, n), b = cross(n, east);
+      float det = dot(east, a);
+      bumpy = normalize((abs(det) + 1e-7) * n - 2.6 * sign(det) * (dFdx(rough) * a + dFdy(rough) * b));
+      clump = mix(clump, clamp(0.47 + rough * 2.2, 0.0, 1.0), size.x);
+    }
+    #endif
     // Leaves end raggedly, so the outline never looks like a ball.
     #ifndef TWIGS
     if (vLeaf > 0.5 && !is(3.0) && close > 0.0) {
-      float edge = abs(dot(n, eye)), cut = 0.42 + 1.5 * edge;
+      float edge = abs(dot(n, eye)), cut = needles ? 0.0 : 0.30 + 1.05 * edge;
       if (needles) {
         // The normal points up at the spire. Measure the edge across the
         // trunk instead, so the sky breaks through the sides, not the centre.
@@ -1572,11 +1794,14 @@ export const treeLight = /* glsl */ `
       }
       cut += 1.0 - close;
       // Noise never passes 1, so most of a crown needs no look at it.
-      if (cut < 1.0 && noise(vPos * (needles ? vec3(4.6, 8.4, 4.6) : vec3(2.6)) + 7.0) > cut) discard;
+      if (cut < 1.0 && (needles ? noise(vPos * vec3(4.6, 8.4, 4.6) + 7.0) : noise(vPos * 1.1 + 3.0) * 0.55 + noise(vPos * 3.1 + 7.0) * 0.45) > cut) discard;
     }
     // For someone standing beside it, each spray breaks up into single flowers.
     float foot = bloom > 0.0 ? bloom * (1.0 - smoothstep(18.0, 70.0, vDist)) : 0.0;
     if (vLeaf > 0.5 && (spray < 0.43 * close * bloom || (foot > 0.0 && noise(vPos * 17.0) + spray * 0.5 < 0.72 * foot))) discard;
+    #endif
+    #ifndef TWIGS
+    n = bumpy;
     #endif
     vec3 green = mix(vec3(0.22, 0.28, 0.15), vec3(0.34, 0.37, 0.21), vSeed);
     vec3 bark = vec3(0.34, 0.29, 0.24);
@@ -1595,7 +1820,7 @@ export const treeLight = /* glsl */ `
     else if (is(5.0)) { green *= vec3(1.22, 1.20, 1.02); bark = mix(vec3(0.80, 0.79, 0.75), vec3(0.20, 0.19, 0.18), close * step(0.70, noise(vPos * vec3(2.0, 9.0, 2.0)))); }
     else if (is(6.0)) { green *= vec3(1.20, 1.16, 0.96); bark = mix(vec3(0.66, 0.64, 0.52), vec3(0.42, 0.40, 0.31), close * smoothstep(0.45, 0.6, noise(vPos * vec3(5.0, 3.0, 5.0)))); }
     else if (is(7.0)) green *= vec3(0.74, 0.92, 0.72);
-    else if (is(8.0) || is(22.0)) green *= vec3(1.20, 1.28, 0.88);
+    else if (is(8.0) || is(22.0) || is(23.0)) green *= vec3(1.20, 1.28, 0.88);
     else if (is(9.0)) { green = mix(green, vec3(0.37, 0.42, 0.34), 0.75); bark = vec3(0.70, 0.64, 0.56); }
     else if (is(10.0)) green = mix(vec3(0.27, 0.12, 0.14), vec3(0.36, 0.16, 0.18), vSeed);
     else if (is(11.0)) green *= vec3(1.09, 1.23, 0.89);
@@ -1627,12 +1852,13 @@ export const treeLight = /* glsl */ `
     #endif
     vec3 c = (vLeaf > 0.5 ? green * leafShade(clump, close) : bark) * tint;
     if (bloom > 0.0 && vLeaf > 0.5) {
-      // Kanzan is pink, a jacaranda violet, and the others are nearly white. Buds and shade between the flowers are deeper than the petals.
-      bool pink = is(16.0), violet = is(22.0);
+      // Kanzan is pink, a jacaranda violet, an ipê yellow, and the others are nearly white. Buds and shade between the flowers are deeper than the petals.
+      bool pink = is(16.0), violet = is(22.0), yellow = is(23.0);
       vec3 petal = pink ? mix(vec3(0.95, 0.36, 0.55), vec3(0.98, 0.47, 0.64), vSeed) : mix(vec3(0.95, 0.84, 0.88), vec3(1.02, 0.95, 0.96), vSeed);
       if (violet) petal = mix(vec3(0.51, 0.42, 0.72), vec3(0.64, 0.54, 0.84), vSeed);
+      if (yellow) petal = mix(vec3(0.95, 0.70, 0.06), vec3(1.02, 0.82, 0.14), vSeed);
       petal *= 1.0 + close * (clump - 0.5) * 0.3;
-      petal = mix(petal * (pink ? vec3(0.66, 0.50, 0.54) : vec3(0.78, 0.69, 0.73)), petal, smoothstep(0.40, 0.66, spray));
+      petal = mix(petal * (pink ? vec3(0.66, 0.50, 0.54) : yellow ? vec3(0.80, 0.68, 0.40) : vec3(0.78, 0.69, 0.73)), petal, smoothstep(0.40, 0.66, spray));
       #ifdef TWIGS
       petal *= tint;
       #else
@@ -1649,7 +1875,7 @@ export const treeLight = /* glsl */ `
     sun *= mix(1.0, vScrub.y * vScrub.y, open);
     #endif
     c *= uShade * mix(vec3(0.50, 0.54, 0.62), vec3(0.64, 0.68, 0.75), 0.5 + 0.5 * n.y) + uBeam * sun * 0.72 + spilled(vPos.xz + n.xz * 1.5) * mix(0.8, 0.2, clamp(vUp, 0.0, 1.0));
-    c *= mix(0.62, 1.05, smoothstep(0.25, 0.85, vUp));
+    c *= vLeaf > 0.5 ? mix(0.62, 1.05, smoothstep(0.25, 0.85, vUp)) : 0.95;
     #ifdef FESTIVE
     // Christmas lights: every tree around the middle of town is wrapped, and most others. A tree has one color, and some have all of them.
     if (uFestive > 0.01 && vLeaf > 0.5) {
@@ -1876,6 +2102,9 @@ export const streetFragment = /* glsl */ `
   ${photo}
   ${sunlight}
   uniform float uWalk; uniform float uStorm; uniform vec2 uSett; uniform vec3 uSettDark; uniform vec3 uSettLight;
+  #ifdef LOCAL_PAVING
+  uniform sampler2D uAggregate;
+  #endif
   // How this place paints its streets, from road-marks.ts. The first of two is at traffic lights, or on two-lane streets.
   uniform vec3 uBars[2]; uniform vec3 uEdges[2]; uniform vec4 uCentre[2]; uniform vec2 uLane; uniform float uLeft; uniform vec3 uGold;
   varying vec3 vMark;
@@ -2000,7 +2229,18 @@ export const streetFragment = /* glsl */ `
     } else {
       float gutter = half_-off;
       float track = abs(abs(off-half_*0.5)-0.86);
+      #ifdef LOCAL_PAVING
+      // World-space, mipmapped aggregate and broad wear; keep native markings and drainage.
+      float chips = texture2D(uAggregate,vPos.xz/5.12).r-.5;
+      float mottling = texture2D(uAggregate,mat2(.8,.6,-.6,.8)*vPos.xz/86.0).r-.5;
+      float clear = smoothstep(.4,3.5,free);
+      float rubber = (1.0-smoothstep(.13,.47,track))*clear;
+      float dust = (1.0-smoothstep(.04,.64,gutter))*clear;
+      c = mix(vec3(.265,.271,.278),vec3(.47,.435,.38),dust*.62);
+      c *= 1.0 + .43*chips + .15*mottling + .12*(soft(vPos.xz*.11)-.5) - .115*rubber;
+      #else
       c = vec3(0.192,0.215,0.25)*(1.0+0.34*grain+0.19*smoothstep(0.06,0.57,track)*close);
+      #endif
       float drain = within(gutter,0.04,0.44)*within(mod(along,16.0),0.1,0.91)*close;
       float slot = within(fract(along*11.0),0.1,0.69);
       c *= 1.0-drain*(.16+.45*slot)*step(6.0,free);

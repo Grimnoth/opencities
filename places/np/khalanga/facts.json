@@ -1,0 +1,22 @@
+{
+  "w568938784": {
+    "name": "Oxford international school"
+  },
+  "w568942406": {
+    "name": "Mahendra Model Higher Secondary school, Khalanga Darchula",
+    "use": "school"
+  },
+  "w922059001": {
+    "name": "Mahakali Municipality office",
+    "use": "community_centre",
+    "website": "http://www.mahakalimundarchula.gov.np/"
+  },
+  "n9697671513": {
+    "name": "Sunrise Bank Ltd.",
+    "use": "bank"
+  },
+  "n9697671514": {
+    "name": "Shangrila Bank",
+    "use": "bank"
+  }
+}

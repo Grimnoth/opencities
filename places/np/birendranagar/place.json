@@ -1,0 +1,123 @@
+{
+  "id": "np/birendranagar",
+  "name": "Birendranagar",
+  "region": "Karnali Province",
+  "country": "Nepal",
+  "names": {
+    "zh": {
+      "name": "比兰德拉纳加尔",
+      "region": "格尔纳利省"
+    },
+    "es": {
+      "name": "Birendranagar",
+      "region": "Provincia de Karnali"
+    },
+    "fr": {
+      "name": "Birendranagar",
+      "region": "Karnali"
+    },
+    "ja": {
+      "name": "ビレンドラナガル",
+      "region": "カルナリ州"
+    },
+    "de": {
+      "name": "Birendranagar",
+      "region": "Provinz Karnali"
+    },
+    "hi": {
+      "name": "वीरेंद्रनगर",
+      "region": "कर्णाली प्रदेश"
+    },
+    "ar": {
+      "name": "بيريندراناغار"
+    },
+    "ne": {
+      "name": "वीरेन्द्रनगर",
+      "region": "कर्णाली प्रदेश"
+    }
+  },
+  "kind": "city",
+  "center": [
+    28.59539,
+    81.62849
+  ],
+  "reach": 4000,
+  "population": 47914,
+  "populationSource": "https://www.openstreetmap.org/node/3345770103",
+  "qualifies": "Birendranagar has about 47,914 people.",
+  "osm": "node/3345770103",
+  "wikidata": "Q865146",
+  "style": "city",
+  "maintainers": [
+    "meravi"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 27234,
+    "drawn": 26000,
+    "recorded": 3,
+    "floors": 6,
+    "guessed": 25991,
+    "sections": 5,
+    "bridges": 0,
+    "trees": 45086,
+    "mappedTrees": 9
+  },
+  "relief": 710,
+  "built": "2026-12-31",
+  "added": "2026-12-31",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "private": [
+    "w365491547",
+    "w388815087",
+    "w780261722",
+    "w780266626",
+    "w787517729",
+    "w875388206",
+    "w923434417"
+  ],
+  "view": {
+    "at": [
+      28.59539,
+      81.62849
+    ],
+    "facing": 35,
+    "distance": 600,
+    "rise": 0.35
+  },
+  "landmarks": [
+    {
+      "id": "w787364820",
+      "name": "Surkhet Hospital"
+    },
+    {
+      "id": "w771326682",
+      "name": "Survey Office Surkhet"
+    },
+    {
+      "id": "w771676727",
+      "name": "Ward -03 Office, Birendranagar municipality"
+    },
+    {
+      "id": "w949903184",
+      "name": "ward office-05"
+    },
+    {
+      "id": "w771332929",
+      "name": "Krisi Pasupanchhi Bikash Mantralaye"
+    }
+  ]
+}

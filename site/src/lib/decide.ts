@@ -1,4 +1,4 @@
-import { clearedBy, clearWords, MARK, mayClear, mergersOf, objection, openHeads, pullUrl, same, twinsOf, UNLISTED, UNSURE } from "../../scripts/clearing.mjs";
+import { clearedBy, clearWords, heldBy, keepersOf, MARK, forPlaces, mayClear, mergersOf, objection, openHeads, pullUrl, RELEASED, same, twinsOf, UNLISTED, UNSURE } from "../../scripts/clearing.mjs";
 import { SITE } from "./brand.ts";
 import { cardKeyOf, claudeCardOf, newestCard, optionsOf, shaOf, type Choice, type Comment, type Item, type RawPull } from "./decisions.ts";
 import { MOVING, PROJECT, REQUIRED, standing, type Moving } from "./queue.ts";
@@ -38,12 +38,13 @@ type List<T> = { totalCount: number; nodes: T[] };
 type Status = { context: string; state: string; description: string | null; targetUrl: string | null; createdAt: string; creator: Who };
 type Word = Comment & { id: string; createdAt: string; lastEditedAt: string | null };
 type Judged = { author: Who; authorAssociation: string; state: string; submittedAt: string; lastEditedAt: string | null; body: string; url: string; commit: { oid: string } | null };
-type Pull = Moving & { state: string; baseRefName: string; headRefName: string; body: string | null; tags: List<{ name: string }>; said: List<Word>; judged: List<Judged>; changed: List<{ path: string; changeType: string }> | null; shut?: { nodes: { actor: Who }[] }; newest: { nodes: { commit: { oid: string; status: { mark: Status | null; claude: Status | null } | null; statusCheckRollup: { contexts: { totalCount: number } } | null } }[] } };
+type Pull = Moving & { state: string; baseRefName: string; headRefName: string; body: string | null; tags: List<{ name: string }>; said: List<Word>; judged: List<Judged>; changed: List<{ path: string; changeType: string }> | null; shut?: { nodes: { actor: Who }[] }; released: { nodes: { createdAt: string; label: { name: string } }[] }; newest: { nodes: { commit: { oid: string; status: { mark: Status | null; claude: Status | null } | null; statusCheckRollup: { contexts: { totalCount: number } } | null } }[] } };
 type Look = { pulls: Map<number, Pull>; main: string[]; people: Map<string, string>; /** The places on main, such as "us/boston". */ places: string[]; /** The account that has the person's name on GitHub now. */ id: number | null; heads: Awaited<ReturnType<typeof openHeads>> };
 
 const STATUS = "context state description targetUrl createdAt creator { __typename login }", WHO = "{ __typename login }";
 const FIELDS = `${MOVING} state baseRefName headRefName body tags: labels(first: 100) { totalCount nodes { name } } changed: files(first: 100) { totalCount nodes { path changeType } }
   shut: timelineItems(last: 1, itemTypes: CLOSED_EVENT) { nodes { ... on ClosedEvent { actor { login } } } }
+  ${RELEASED}
   said: comments(last: 100) { totalCount nodes { id body url createdAt updatedAt lastEditedAt authorAssociation author ${WHO} editor ${WHO} } }
   judged: reviews(last: 100) { totalCount nodes { author ${WHO} authorAssociation state submittedAt lastEditedAt body url commit { oid } } }
   newest: commits(last: 1) { nodes { commit { oid status { mark: context(name: "${MARK}") { ${STATUS} } claude: context(name: "claude-review") { ${STATUS} } } statusCheckRollup { contexts(first: 1) { totalCount } } } } }`;
@@ -142,10 +143,10 @@ export function whyNot(d: Said, p: Pull | undefined, l: Pick<Look, "main" | "peo
   const others = <T extends { author: Who }>(some: T[]) => some.filter((x) => !same(x.author?.login, me));
   const mark = markOf(p), late = (at: string | null) => at !== null && !(Date.parse(at) < read), speaker = [...others(p.said.nodes).filter((c) => late(c.createdAt) || late(c.lastEditedAt)), ...others(p.judged.nodes).filter((r) => late(r.submittedAt) || late(r.lastEditedAt)), ...others(mark && mark.state !== "SUCCESS" && late(mark.createdAt) ? [{ author: mark.creator }] : [])].find((x) => x.author?.__typename !== "Bot");
   if (speaker) return { why: "spoke", who: speaker.author?.login ?? "somebody" };
-  const word = objection({ author: p.author.login, comments: others(p.said.nodes), reviews: others(p.judged.nodes) }, { login: me, at: Infinity });
+  const word = objection({ author: p.author.login, comments: others(p.said.nodes), reviews: others(p.judged.nodes), released: p.released }, { login: me, at: Infinity });
   if (word) return { why: word.endsWith("asked for changes") ? "changes" : "spoke", who: word.split(" ")[0] };
-  const theirs = (p.assignees?.nodes ?? []).map((a) => a.login);
-  if (theirs.length && !theirs.some((a) => same(a, me))) return { why: "assigned", who: theirs.join(", ") };
+  const held = heldBy((p.assignees?.nodes ?? []).map((a) => a.login), me, forPlaces(files, l.places), keepersOf(p.said.nodes));
+  if (held.length) return { why: "assigned", who: held.join(", ") };
   const twin = twinsOf(l.heads, p.number, d.sha);
   return !twin ? null : twin.startsWith("#") ? { why: "twin", who: twin.split(" ")[0] } : { why: twin === UNLISTED ? "down" : "moved" };
 }
@@ -170,9 +171,9 @@ export async function submit(b: Batch, tools: Tools, tell: (a: Answer) => void, 
   };
   const cleared = async (p: Pull, l: Look) => clearedBy(markOf(p), { number: p.number, author: p.author?.login, files: await files(p) }, l.people, l.places);
   /** Whether a mark is there that a train still takes, so that this Go adds nothing: nobody spoke since, and it is from the same main or a newer one. */
-  const stands = async (d: Said, p: Pull, l: Look) => { const c = await cleared(p, l), at = c ? l.main.findIndex((sha) => sha.startsWith(c.read)) : -1; return at >= 0 && at <= l.main.indexOf(d.main) && !objection({ author: p.author!.login, comments: p.said.nodes, reviews: p.judged.nodes }, c!); };
+  const stands = async (d: Said, p: Pull, l: Look) => { const c = await cleared(p, l), at = c ? l.main.findIndex((sha) => sha.startsWith(c.read)) : -1; return at >= 0 && at <= l.main.indexOf(d.main) && !objection({ author: p.author!.login, comments: p.said.nodes, reviews: p.judged.nodes, released: p.released }, c!); };
   /** Whether this person's Go from before is still on this commit and a train takes it, whatever stands in the way of a new one. */
-  const lands = async (d: Said, p: Pull, l: Look) => { const c = p.headRefOid === d.sha ? await cleared(p, l) : null; return !!c && same(c.login, me) && !objection({ author: p.author?.login, comments: p.said.nodes, reviews: p.judged.nodes }, c); };
+  const lands = async (d: Said, p: Pull, l: Look) => { const c = p.headRefOid === d.sha ? await cleared(p, l) : null; return !!c && same(c.login, me) && !objection({ author: p.author?.login, comments: p.said.nodes, reviews: p.judged.nodes, released: p.released }, c); };
   /** Looks at these, and tells those that can't be sent any more. With `heads` from a moment ago it is only a quick look. */
   const see = async (some: Said[], heads?: Look["heads"]) => {
     const all = await look(some.map((d) => d.number), heads === undefined && some.some(isGo), tools), l = heads === undefined ? all : { ...all, heads };

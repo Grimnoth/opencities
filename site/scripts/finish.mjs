@@ -64,7 +64,7 @@ if (pr.state === "OPEN" && values.train) {
   const me = await must("gh", ["api", "user", "-q", ".login"], top), people = await mergers(base, root);
   // What joining it changes on main, from git, so that a renamed file counts where it came from as well as where it goes. Trains ask the same.
   const joined = await changes(root, main, now);
-  if (!mayClear(people, me, user, joined.map((c) => c.path), await placesAt(main, root))) stop(`${me} can't clear #${number}, so trains wouldn't count it. "Who can merge" in docs/reviewing.md says who can: only those who merge everything clear their own, or anything but places with their own build script and drawing scripts.`);
+  if (!mayClear(people, me, user, joined.map((c) => c.path), await placesAt(main, root))) stop(`${me} can't clear #${number}, so trains wouldn't count it. "Who can merge" in docs/reviewing.md says who can: only those who merge everything clear their own, or anything but places with their own scripts and the shared code that builds maps.`);
   // The mark names the main that was read. Trains wait once main changes one of its files after that, and so does this.
   const seen = passed.main.slice(0, 12), since = await sinceRead(root, seen, main, passed.sha, joined);
   if (since) stop(`Nothing was cleared: ${since}. Review it again: npm run review -- ${number} --train`);
