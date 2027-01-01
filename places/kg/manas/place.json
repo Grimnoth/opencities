@@ -1,0 +1,118 @@
+{
+  "id": "kg/manas",
+  "name": "Manas",
+  "region": "Jalal-Abad Region",
+  "country": "Kyrgyzstan",
+  "names": {
+    "zh": {
+      "name": "玛纳斯",
+      "region": "贾拉拉巴德州"
+    },
+    "es": {
+      "name": "Manas",
+      "region": "Provincia de Jalal-Abad"
+    },
+    "ja": {
+      "name": "マナス",
+      "region": "ジャララバード州"
+    },
+    "hi": {
+      "name": "मनास",
+      "region": "जलालाबाद प्रांत"
+    },
+    "ru": {
+      "name": "Манас",
+      "region": "Джалал-Абадская область"
+    },
+    "ar": {
+      "name": "مناس",
+      "region": "جلال أباد أوبلاستي"
+    }
+  },
+  "kind": "city",
+  "center": [
+    40.933,
+    72.995
+  ],
+  "reach": 4500,
+  "population": 123200,
+  "populationSource": "https://www.openstreetmap.org/relation/15547631",
+  "qualifies": "Manas has about 123,200 people.",
+  "osm": "relation/15547631",
+  "wikidata": "Q487689",
+  "within": null,
+  "alone": {
+    "source": "https://www.openstreetmap.org/relation/15547631",
+    "checked": "2027-01-01"
+  },
+  "style": "manas",
+  "maintainers": [
+    "dickinsonre"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 9631,
+    "drawn": 9631,
+    "recorded": 308,
+    "floors": 32,
+    "guessed": 9291,
+    "sections": 36,
+    "bridges": 0,
+    "trees": 4878,
+    "mappedTrees": 1,
+    "joined": 24531,
+    "blocks": 15904
+  },
+  "relief": 297,
+  "built": "2027-01-01",
+  "added": "2027-01-01",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Overture Maps Foundation, from Microsoft Global ML Building Footprints",
+      "license": "ODbL-1.0",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Houses that OpenStreetMap doesn't have"
+    }
+  ],
+  "landmarks": [
+    {"id":"w251441143","name":"Barpy Alykulov Drama Theater"},
+    {"id":"w439919204","name":"Regional History Museum"},
+    {"id":"w993232955","name":"Aity Mosque"},
+    {"id":"w374822669","name":"Modern International University"},
+    {"id":"w1072700291","name":"Jalal-Abad Airport","wikidata":"Q6125855","names":{"fr":"Aéroport de Djalalabad","ja":"ジャララバード空港","de":"Flughafen Dschalalabat","hi":"जलाल-अबाद हवाई अड्डा","pl":"Port lotniczy Dżalalabad","ru":"Джалал-Абад","ar":"مطار جلال آباد"}}
+  ],
+  "view": {
+    "at": [
+      40.92882,
+      73.00712
+    ],
+    "facing": 15,
+    "distance": 180,
+    "rise": 0.28
+  },
+  "walk": {
+    "at": [
+      40.92911,
+      73.0074
+    ],
+    "facing": 0,
+    "rise": 0.06
+  },
+  "private": [
+    "w1025179135",
+    "w1025179137",
+    "w182232684"
+  ]
+}
