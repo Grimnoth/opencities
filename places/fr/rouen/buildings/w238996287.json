@@ -1,0 +1,26 @@
+{
+  "id": "w238996287",
+  "name": "Seine Innopolis",
+  "by": "omartineau",
+  "facts": {
+    "height": {
+      "value": 24.2,
+      "source": "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+      "checked": "2026-12-29"
+    }
+  },
+  "shapeSources": [
+    "https://api.openstreetmap.org/api/0.6/way/238996287/full.json",
+    "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+    "https://www.data.gouv.fr/datasets/mnt-lidar-hd",
+    "https://geoservices.ign.fr/bdortho",
+    "https://inventaire-patrimoine.normandie.fr/dossier/IA76003530",
+    "https://journals.openedition.org/artefact/pdf/18900#page=10",
+    "https://www.rouen-normandie-creation.fr/hebergements/seine-innopolis",
+    "https://commons.wikimedia.org/wiki/File:Caserne_Tallandier_02.jpg",
+    "https://commons.wikimedia.org/wiki/File:Caserne_Tallandier_04.jpg",
+    "https://commons.wikimedia.org/wiki/File:Caserne_Tallandier_05.jpg",
+    "https://commons.wikimedia.org/wiki/File:Caserne_Tallandier_07.jpg"
+  ],
+  "notes": "The top of the north pavilion rises about 24.2 m above the surrounding ground in the IGN scan. The model uses the present footprint and roof profiles. The historic inventory gives 25 m. See SOURCES.md for the comparison and estimates."
+}

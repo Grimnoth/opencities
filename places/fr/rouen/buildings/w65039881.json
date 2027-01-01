@@ -1,0 +1,23 @@
+{
+  "id": "w65039881",
+  "name": "Orangerie du Jardin des Plantes",
+  "by": "omartineau",
+  "facts": {
+    "height": {
+      "value": 13.84,
+      "source": "https://data.geopf.fr/telechargement/download/LiDARHD-NUALID/NUALHD_1-0__LAZ_LAMB93_ID_2024-12-20/LHD_FXX_0560_6927_PTS_LAMB93_IGN69.copc.laz",
+      "checked": "2026-12-29"
+    }
+  },
+  "shapeSources": [
+    "https://api.openstreetmap.org/api/0.6/way/65039881/full.json",
+    "https://data.geopf.fr/telechargement/download/LiDARHD-NUALID/NUALHD_1-0__LAZ_LAMB93_ID_2024-12-20/LHD_FXX_0560_6927_PTS_LAMB93_IGN69.copc.laz",
+    "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+    "https://www.data.gouv.fr/datasets/mnt-lidar-hd",
+    "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ORTHOIMAGERY.ORTHOPHOTOS&STYLES=&CRS=EPSG%3A2154&BBOX=560210%2C6926222%2C560613%2C6926644&WIDTH=2015&HEIGHT=2110&FORMAT=image%2Fjpeg",
+    "https://commons.wikimedia.org/wiki/File:2025-06-01_Jardin_des_Plantes_1270288.JPG",
+    "https://commons.wikimedia.org/wiki/File:Jardin_des_plantes%2C_Rouen_11.jpg",
+    "https://commons.wikimedia.org/wiki/File:Jardin_des_plantes%2C_Rouen_13.jpg"
+  ],
+  "notes": "The highest roof return lies along the narrow glazed ridge. The tall window spacing, rear sheds, roof glazing and colours are estimated."
+}

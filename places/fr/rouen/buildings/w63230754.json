@@ -4,44 +4,18 @@
   "by": "omartineau",
   "facts": {
     "height": {
-      "value": 23.6,
-      "source": "https://www.data.gouv.fr/datasets/mns-lidar-hd",
-      "checked": "2026-12-27"
+      "value": 25.46,
+      "source": "https://data.geopf.fr/telechargement/download/LiDARHD-NUALID/NUALHD_1-0__LAZ_LAMB93_ID_2024-12-20/LHD_FXX_0561_6929_PTS_LAMB93_IGN69.copc.laz",
+      "checked": "2026-12-29"
     }
   },
   "shapeSources": [
-    "https://www.openstreetmap.org/way/63230754",
-    "https://www.data.gouv.fr/datasets/mns-lidar-hd",
-    "https://geoservices.ign.fr/bdortho",
-    "https://www.rouen.fr/halletoiles"
+    "https://api.openstreetmap.org/api/0.6/way/63230754/full.json",
+    "https://data.geopf.fr/telechargement/download/LiDARHD-NUALID/NUALHD_1-0__LAZ_LAMB93_ID_2024-12-20/LHD_FXX_0561_6929_PTS_LAMB93_IGN69.copc.laz",
+    "https://www.rouen.fr/halletoiles",
+    "https://commons.wikimedia.org/wiki/File:Fierte_Saint-Romain_et_la_halle_aux_toiles4.jpg",
+    "https://commons.wikimedia.org/wiki/File:Rouen_-_halle_aux_toiles_06.jpg",
+    "https://commons.wikimedia.org/wiki/File:Place_de_la_Basse-Vieille-Tour.jpg"
   ],
-  "notes": "The long roof has eaves at about 11 m and a single steep ridge. The Fierte Saint-Romain beside it is a separate map feature. The reconstructed building is represented with a plain roof and an approximate window pattern. Plain volumes based on the OpenStreetMap plan and IGN LiDAR HD roof profiles. Colours estimated from IGN BD ORTHO.",
-  "sections": [
-    {
-      "outline": [
-        [
-          49.4381033,
-          1.0944759
-        ],
-        [
-          49.4378664,
-          1.0955183
-        ],
-        [
-          49.4380286,
-          1.0956054
-        ],
-        [
-          49.4382656,
-          1.0945631
-        ]
-      ],
-      "top": 23.6,
-      "wall": "#cfc4ae",
-      "roof": "gable",
-      "roofHeight": 12.5,
-      "roofColor": "#51576a",
-      "windows": "separate"
-    }
-  ]
+  "notes": "The chimney rises above the 23.6 m ridge. The north windows and customs arch use estimated proportions. The reconstructed south front stays schematic. See SOURCES.md for the other references."
 }

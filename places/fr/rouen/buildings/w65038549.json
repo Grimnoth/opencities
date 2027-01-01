@@ -1,0 +1,21 @@
+{
+  "id": "w65038549",
+  "name": "Silo à sucre",
+  "by": "omartineau",
+  "facts": {
+    "height": {
+      "value": 50.81,
+      "source": "https://data.geopf.fr/telechargement/download/LiDARHD-NUALID/NUALHD_1-0__LAZ_LAMB93_ID_2024-12-20/LHD_FXX_0559_6929_PTS_LAMB93_IGN69.copc.laz",
+      "checked": "2026-12-29"
+    }
+  },
+  "shapeSources": [
+    "https://api.openstreetmap.org/api/0.6/way/65038549/full.json",
+    "https://data.geopf.fr/telechargement/download/LiDARHD-NUALID/NUALHD_1-0__LAZ_LAMB93_ID_2024-12-20/LHD_FXX_0559_6929_PTS_LAMB93_IGN69.copc.laz",
+    "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+    "https://www.data.gouv.fr/datasets/mnt-lidar-hd",
+    "https://geoservices.ign.fr/bdortho",
+    "https://inventaire-patrimoine.normandie.fr/dossier/IA76003020"
+  ],
+  "notes": "The 31.2 m OpenStreetMap height differs from the laser survey. The cap reaches 57.33 m above sea level and the apron is about 6.52 m. The IGN ground grid includes the roof, so the model uses nearby paving for the datum. The gallery supports, seams and colours are approximate."
+}

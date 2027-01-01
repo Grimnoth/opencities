@@ -1,0 +1,22 @@
+{
+  "id": "w65037790",
+  "name": "Serres tropicales",
+  "by": "omartineau",
+  "facts": {
+    "height": {
+      "value": 6.79,
+      "source": "https://data.geopf.fr/telechargement/download/LiDARHD-NUALID/NUALHD_1-0__LAZ_LAMB93_ID_2024-12-20/LHD_FXX_0560_6927_PTS_LAMB93_IGN69.copc.laz",
+      "checked": "2026-12-29"
+    }
+  },
+  "shapeSources": [
+    "https://api.openstreetmap.org/api/0.6/way/65037790/full.json",
+    "https://data.geopf.fr/telechargement/download/LiDARHD-NUALID/NUALHD_1-0__LAZ_LAMB93_ID_2024-12-20/LHD_FXX_0560_6927_PTS_LAMB93_IGN69.copc.laz",
+    "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+    "https://www.data.gouv.fr/datasets/mnt-lidar-hd",
+    "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ORTHOIMAGERY.ORTHOPHOTOS&STYLES=&CRS=EPSG%3A2154&BBOX=560210%2C6926222%2C560613%2C6926644&WIDTH=2015&HEIGHT=2110&FORMAT=image%2Fjpeg",
+    "https://commons.wikimedia.org/wiki/File:2025-06-01_Jardin_des_Plantes_1270288.JPG",
+    "https://rouen.fr/sites/default/files/cm/2018-01-22/5-2ann5.pdf#page=1"
+  ],
+  "notes": "The rebuilt ranges follow the current aerial photo and laser profiles in preference to the older outline. The three glazed volumes and rear service block are schematic. The middle ridge is about 5.3 m high. The small projection at its north end reaches 6.79 m."
+}

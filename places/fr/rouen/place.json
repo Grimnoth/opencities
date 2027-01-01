@@ -249,13 +249,13 @@
       "name": "IGN, LiDAR HD 0561-6929",
       "license": "Licence Ouverte 2.0",
       "url": "https://data.geopf.fr/telechargement/download/LiDARHD-NUALID/NUALHD_1-0__LAZ_LAMB93_ID_2024-12-20/LHD_FXX_0561_6929_PTS_LAMB93_IGN69.copc.laz",
-      "used": "Heights and roof profiles for the Gros-Horloge, its belfry and Notre-Dame Cathedral"
+      "used": "Heights and roof profiles for the Gros-Horloge, its belfry, Notre-Dame Cathedral and the Théâtre des Arts, Saint-Godard and Tour Saint-André"
     },
     {
       "name": "IGN, LiDAR HD",
       "license": "Licence Ouverte 2.0",
       "url": "https://www.data.gouv.fr/datasets/mns-lidar-hd",
-      "used": "Roof profiles of churches, civic buildings, the donjon, the Aître Saint-Maclou, old town houses, warehouses and Docks 76, heights of Bonsecours and the Archives tower, profiles of the seven Seine crossings and street level over the Martainville rail tunnel"
+      "used": "Roof profiles of churches, civic buildings, the donjon, the Aître Saint-Maclou, old town houses, warehouses, Docks 76 and Seine Innopolis, heights of Bonsecours and the Archives tower, profiles of the seven Seine crossings and street level over the Martainville rail tunnel"
     },
     {
       "name": "IGN, LiDAR HD 0561-6930",
@@ -267,7 +267,19 @@
       "name": "IGN, LiDAR HD 0560-6929",
       "license": "Licence Ouverte 2.0",
       "url": "https://data.geopf.fr/telechargement/download/LiDARHD-NUALID/NUALHD_1-0__LAZ_LAMB93_ID_2024-12-20/LHD_FXX_0560_6929_PTS_LAMB93_IGN69.copc.laz",
-      "used": "Heights, machinery and jib positions of both Picasso cranes"
+      "used": "Heights, machinery and jib positions of both Picasso cranes, the Marégraphe"
+    },
+    {
+      "name": "IGN, LiDAR HD 0560-6930",
+      "license": "Licence Ouverte 2.0",
+      "url": "https://data.geopf.fr/telechargement/download/LiDARHD-NUALID/NUALHD_1-0__LAZ_LAMB93_ID_2024-12-20/LHD_FXX_0560_6930_PTS_LAMB93_IGN69.copc.laz",
+      "used": "Lantern over the Hôtel-Dieu and roof profiles at Sainte-Madeleine, Musée Flaubert and the gardens"
+    },
+    {
+      "name": "IGN, LiDAR HD",
+      "license": "Licence Ouverte 2.0",
+      "url": "https://www.data.gouv.fr/datasets/nuages-de-points-lidar-hd",
+      "used": "Raw survey tiles for 0562-6928 (Twin spires and roofs of Saint-Paul), 0562-6929 (Porte Guillaume-Lion and Hôtel de Région), 0562-6930 (Muséum and Fontaine Sainte-Marie), 0560-6927 (Roofs at the Jardin des Plantes), 0559-6927 (Chapelle Saint-Julien and both parts of the Théâtre de la Foudre), 0559-6930 (Roof profile of the Chai à vin), 0559-6929 (Sugar silo, gallery and ground on the quay)"
     }
   ],
   "pits": [

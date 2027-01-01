@@ -76,9 +76,18 @@ Original models by omartineau, [CC BY 4.0](https://creativecommons.org/licenses/
 - **Rue Eau-de-Robec.** [64400558](https://www.openstreetmap.org/way/64400558), [64400884](https://www.openstreetmap.org/way/64400884), [668464279](https://www.openstreetmap.org/way/668464279), [64400552](https://www.openstreetmap.org/way/64400552), [1551383069](https://www.openstreetmap.org/way/1551383069), [64400621](https://www.openstreetmap.org/way/64400621). [Street view](https://commons.wikimedia.org/wiki/File:Rue_Eau_de_Robec_2014_-_panoramio.jpg) and the heritage records for [134](https://pop.culture.gouv.fr/notice/merimee/PA00100890), [136](https://pop.culture.gouv.fr/notice/merimee/PA00100891) and [158](https://pop.culture.gouv.fr/notice/merimee/PA00100892).
 - **Musée national de l’Éducation.** [64400602](https://www.openstreetmap.org/way/64400602). The [heritage record](https://pop.culture.gouv.fr/notice/merimee/PA00100924) and the [corner view](https://commons.wikimedia.org/wiki/File%3ARouen_-_Maison_des_Mariages-01.jpg) show two projecting upper floors and a slate-clad west gable.
 
-## Halle aux Toiles and riverside warehouses
+## Halle aux Toiles and Fierte Saint-Romain
 
-The twelve building files record the individual OpenStreetMap plans and IGN sources, checked on 2026-12-27. They use plain sections for recent and reconstructed buildings. [Halle aux Toiles](https://www.rouen.fr/halletoiles) has a steep roof rising from 11 to 23.6 m. The Fierte Saint-Romain next to it remains a separate feature. At Le 106 and hangars B, 9, 10 and 11 the surface grid shows a raised centre strip. Hangars 23 and 107 have different roof pitches. Docks 76 and the adjoining parking structure have separate outlines and roof levels. Short roof fittings and isolated peaks are omitted.
+Original exterior model by omartineau, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Run `node site/scripts/art/rouen-halle.mjs` from the repository root to rebuild all three map versions. Sources checked on 2026-12-29.
+
+- © OpenStreetMap contributors, [ODbL](https://www.openstreetmap.org/copyright). The [hall](https://api.openstreetmap.org/api/0.6/way/63230754/full.json) and the [Fierte](https://api.openstreetmap.org/api/0.6/way/1551383070/full.json) share one model and retain their individual outlines for selection. The loggia is turned about 12° from the north wall.
+- IGN [LiDAR HD tile 0561-6929](https://data.geopf.fr/telechargement/download/LiDARHD-NUALID/NUALHD_1-0__LAZ_LAMB93_ID_2024-12-20/LHD_FXX_0561_6929_PTS_LAMB93_IGN69.copc.laz), [surface](https://www.data.gouv.fr/datasets/mns-lidar-hd), [ground](https://www.data.gouv.fr/datasets/mnt-lidar-hd) and [BD ORTHO](https://data.geopf.fr/wms-r/wms?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ORTHOIMAGERY.ORTHOPHOTOS&CRS=EPSG:4326&BBOX=49.43775,1.0942,49.4384,1.0958&WIDTH=1159&HEIGHT=723&FORMAT=image/jpeg&STYLES=), [Licence Ouverte 2.0](https://www.etalab.gouv.fr/licence-ouverte-open-licence/). Relative to ground at 7.69 m, the eaves reach 11.1 m and the ridge reaches 23.6 m. The chimney on the south slope rises to 25.46 m. The profiles show 12 dormers on the north slope, 11 on the south and three on each hip. The loggia floor sits 5.25 m above ground and the cross reaches about 21.2 m.
+- The [City of Rouen](https://www.rouen.fr/halletoiles) identifies the surviving north wall, Fierte and reconstructed south side. The [Métropole guide](https://data.metropole-rouen-normandie.fr/api/explore/v2.1/catalog/datasets/ris-rouen-pour-opendata/files/11c34891a923e3a994c4b353472d6b43#page=1) identifies the customs arch. The south front stays schematic. The memorial inscription and reliefs are omitted.
+- Wikimedia Commons views of the [north front](https://commons.wikimedia.org/wiki/File:Fierte_Saint-Romain_et_la_halle_aux_toiles4.jpg), [stairs and lantern](https://commons.wikimedia.org/wiki/File:Fierte_Saint-Romain_et_la_halle_aux_toiles.jpg), [loggia](https://commons.wikimedia.org/wiki/File:Rouen_207DSC_0924_%2831694442948%29.jpg), [west end](https://commons.wikimedia.org/wiki/File:Rouen_-_halle_aux_toiles_06.jpg), [arch](https://commons.wikimedia.org/wiki/File:Rouen_-_halle_aux_toiles_04.jpg) and [south side](https://commons.wikimedia.org/wiki/File:Place_de_la_Basse-Vieille-Tour.jpg) inform the estimated openings, colours, masonry and metalwork. No photographs are embedded.
+
+## Riverside warehouses
+
+The eleven building files record the individual OpenStreetMap plans and IGN sources, checked on 2026-12-27. They use plain sections for recent and reconstructed buildings. At Le 106 and hangars B, 9, 10 and 11 the surface grid shows a raised centre strip. Hangars 23 and 107 have different roof pitches. Docks 76 and the adjoining parking structure have separate outlines and roof levels. Short roof fittings and isolated peaks are omitted.
 
 The quays, checked on 2026-12-27. The outlines and the roof profiles come from the same open maps and surveys as above. The generic bands of windows, piers and overhangs indicate the scale of the bays. Their spacing, colours and depths are estimates. Shopfronts, signs and individual cladding patterns are omitted.
 
@@ -115,3 +124,39 @@ npm run roads -- places/fr/rouen
 node --experimental-strip-types site/scripts/art/rouen-rails.mjs
 node --experimental-strip-types site/scripts/art/rouen-walls.mjs
 ```
+
+## Seine Innopolis and the Rouen neighbourhoods
+
+Original exterior models by omartineau, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Sources checked on 2026-12-29. Run each script from the repository root with Node. The building files below list the exact map, survey and photo links. No images or plans are embedded.
+
+- © OpenStreetMap contributors, [ODbL](https://www.openstreetmap.org/copyright), for footprints, walls, fences and parking outlines.
+- IGN [LiDAR HD surface](https://www.data.gouv.fr/datasets/mns-lidar-hd), [ground](https://www.data.gouv.fr/datasets/mnt-lidar-hd), point clouds and [BD ORTHO](https://geoservices.ign.fr/bdortho), [Licence Ouverte 2.0](https://www.etalab.gouv.fr/licence-ouverte-open-licence/).
+
+### Seine Innopolis
+
+Run `node site/scripts/art/seine-innopolis.mjs`. The [survey and views](buildings/w238996287.json) cover the west wall, both stair pavilions, engine house and new wing. The 50 cm grids cover eastings 559592–559699 and northings 6927090–6927271 in Lambert-93. Above the surrounding ground at about 8.23 m, the long ridge reaches 21.1 m and the highest roof on the north pavilion about 24.2 m. The [Mérimée survey](https://pop.culture.gouv.fr/notice/merimee/IA76000534) gives 147 m long and 25 m high. The present outline and scan agree on about 131 m between the outer walls. The model follows those measurements.
+
+The Normandy inventory describes the light wells, tile roof, glazed links and planted terrace. The east and west elevations by Reichen et Robert & Associés, figure 1, inform the bay counts. Rouen Normandie Création shows the entrance and north court. The modern wing is simplified and omits the decorative pattern and signs. Window recesses, colours, mouldings and roundels are estimated from Wikimedia Commons photos.
+
+### Hôtel-Dieu and Église Sainte-Madeleine
+
+Run `node site/scripts/art/rouen-hotel-dieu.mjs` and `node site/scripts/art/rouen-madeleine.mjs`. The [Hôtel-Dieu](buildings/w64924158.json) includes the two curved lodges and leaves the Musée Flaubert separate. On tile 0560-6930, the lantern reaches 37.83 m above sea level, 26.15 m over the local ground at 11.68 m. The thin pole above it has no returns and is omitted. The prefecture booklet on pages 13, 23–24 and 28 and Wikimedia Commons photos inform the estimated masonry, colours, window spacing, clock face and dormers.
+
+The enclosing walls rise roughly 2.7–3.1 m in the scan. Railing heights and ironwork are estimates. The [IGN aerial view of the west lot](https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ORTHOIMAGERY.ORTHOPHOTOS&STYLES=&CRS=EPSG%3A2154&BBOX=560608%2C6929057%2C560772%2C6929232&WIDTH=1640&HEIGHT=1750&FORMAT=image%2Fjpeg) shows the direction and spacing of the rows, islands and unmarked apron. Bay markings are approximate and the cars illustrative. The parking area across the road is separate. The Hôtel-Dieu script draws the grounds with `site/scripts/art/rouen-enclosure.mjs`.
+
+The [church](buildings/w64922465.json) includes its separately mapped portico. Above ground at 11.49 m the nave ridge reaches 23 m and the smaller west belfry about 28 m. Over the crossing the scan shows a temporary roof and platform at 39.2 m. The model omits the scaffolding and uses the [PSS estimate of 39 m](https://www.pss-archi.eu/immeubles/FR-76540-62422.html) for the tip. The booklet, Eugène architectes and Wikimedia Commons show the dome, belfry, cornices and portico. Capitals and reliefs are simplified.
+
+### Théâtre des Arts
+
+Run `node site/scripts/art/rouen-theatre.mjs`. The [survey and photo references](buildings/w63210904.json) include tile 0561-6929. The 50 cm grids cover the Lambert-93 rectangle from 561349, 6928293 to 561462, 6928430. The roof facing the square is about 23 m high, the rear wing 17.4 m and the stage tower 30.85 m. The roof lights reach 31.67 m above ground at 10.55 m. The [IGN aerial view](https://data.geopf.fr/wms-r/wms?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ORTHOIMAGERY.ORTHOPHOTOS&CRS=EPSG:4326&BBOX=49.4390,1.0887,49.4402,1.09040&WIDTH=984&HEIGHT=1068&FORMAT=image/jpeg&STYLES=) separates the two groups of roof lights.
+
+The opera's visitor guide and Wikimedia Commons show the entrance recess. The side and rear window bands follow Panoramax views by TheFighter137 (east and west), tykayn (north) and ludo7620 (north-east), all [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). This recent building has simple volumes, generic openings and estimated colours. Lettering, posters and sculpture are omitted.
+
+### Additional landmarks
+
+Run `node site/scripts/art/rouen-<group>.mjs` with the group names below. Each file in [buildings](buildings/) gives the individual references, survey tile, height datum and estimates. The licences and date above apply throughout.
+
+- `musees` draws [Flaubert](buildings/w64920532.json), the [Muséum](buildings/w64180707.json) as surveyed before redevelopment, and the historic [Hôtel de Région](buildings/w64201641.json). `fontaine` draws [Sainte-Marie](buildings/w64452088.json) from the lower landing. Commons photographs by Parisette, François Leclercq, Fab5669, Paubry76, Chabe01 and Giogo informed these models. The south pavilion, beds and walks belong to `hotel-dieu`.
+- `clochers` draws Saint-Godard, Saint-Paul, Tour Saint-André and Porte Guillaume-Lion. The raw returns place the gate about 3 m towards the quay from its OSM outline. Its grille is shown open.
+- `jardin` draws the clock house, tropical ranges, orangery and pavilion. The city plans and aerial view supersede the old tropical ranges. `saint-julien` draws the chapel from the municipal booklet and the scan.
+- `port` draws the Marégraphe, Chai à vin, silo and Théâtre de la Foudre. The silo cap reaches 57.33 m NGF, 50.81 m above its apron. OSM gives 31.2 m. The script corrects anomalous ground samples within 36 m of the centre. The two theatre wings keep distinct outlines. The glazing follows the cover and page 14 of Petit Quevilly Mag, September 2021.
