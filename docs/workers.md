@@ -24,28 +24,32 @@ start a second timer.
 ## What to do next
 
 The picker from [#1951](https://github.com/william-wei-zhu/opencities/pull/1951)
-is on `main`. It waits ten minutes, then prefers mergeable, ready pull
-requests over drafts and holds. The installed copy on Andy's mini is being
-updated from `main` today, January 1. A separate pull request will put the
-daily round first.
+is on `main`. It waits ten minutes from the newest bundle for a head.
+It skips conflicts and unknown mergeability for that turn. Ready pull
+requests go before drafts, with `hold` last. Within each group `goes-first`
+leads, then oldest first. Putting the daily round first is a separate change.
 
-These four pull requests are **open**, not on `main`:
+Also on `main`: [#1952](https://github.com/william-wei-zhu/opencities/pull/1952)
+documents [the speed rule](reviewing.md#3-speed).
+[#1957](https://github.com/william-wei-zhu/opencities/pull/1957) added step 1:
+requests and [opening decisions](../site/scripts/mini/timing.mjs), not dispatch.
+
+Two pull requests are **open**:
 
 | Pull request | What it changes |
 | --- | --- |
 | [#1940](https://github.com/william-wei-zhu/opencities/pull/1940) | Post results for an earlier commit without replacing current results. |
-| [#1952](https://github.com/william-wei-zhu/opencities/pull/1952) | Explain when to follow “Speed test needed?”. Words only, not a change to `ready` or `review`. |
-| [#1957](https://github.com/william-wei-zhu/opencities/pull/1957) | Step 1: define requests and check the “Speed comparison” notice in `site/scripts/mini/timing.mjs` before deciding whether to time an opening. No dispatch or execution. |
 | [#1958](https://github.com/william-wei-zhu/opencities/pull/1958) | Step 2, independent of step 1: install in standby. Keep the picker and pagination from `main`. |
 
-1. **Step 1a must land before any worker uses either check answer to
-   dispatch or skip an opening.** Have the `answer` job in
+1. **Step 1a: supply the record step 1 already checks.** Land this before
+   using either answer to dispatch or skip an opening in the new queue.
+   Have the `answer` job in
    [frames.yml](../.github/workflows/frames.yml) emit the “Speed comparison”
    notice described below. Keep artifact output from creating notices,
    validate the planned place IDs and test that duplicate notices are
    rejected. The change edits the check and cannot vouch for itself.
    A maintainer merges it by hand.
-2. **Try standby** on a clean second Mac after #1958, as below.
+2. **Rehearse #1958 offline on a second Mac** before rolling out standby.
 3. **Share claims and show who is working.** Bring in #1940.
    Test two workers racing, sleeping and losing replies. Drain the old
    timer and reconcile delivered bundle IDs before enabling shared polling.
@@ -60,32 +64,37 @@ These four pull requests are **open**, not on `main`:
 
 ## How to join and take over
 
-**Andy chose** portable tools in git and a join command trusted developers
-can copy from `/dev/workers`, starting with repository writers. His goal:
-“as easy to run as possible - like one script or even an electron app”.
-One command checks the Mac, asks once for the administrator password,
-installs, verifies and prints status. Nothing to edit. Ship one versioned
-bundle with pinned Node, eventually without a checkout. #1958 implements
-`status --json` for a page or app but registers only on the Mac.
+**Andy chose** portable tools in git and a join command for trusted
+developers, starting with repository writers. The planned `/dev/workers`
+page does not exist yet. The goal is one command copied from that page,
+or a simple app, to check the Mac, ask once for administrator permission,
+install, verify and print status. Nothing to edit. Eventually one versioned
+bundle with pinned Node should work without a checkout.
 
-**Install after #1958 merges.** On a plugged-in Apple silicon Mac, use a
-clean checkout of reviewed, current `main`, Node 22 or later and your own
-`gh` 2 or later sign-in with write access. Run the first command, fix any
-blockers, then get the owner's consent for local administrator access.
-Replace `cedar` with a unique public alias, not a host name.
+**Do not install or upgrade until #1958 merges and its
+[second-Mac rehearsal](https://github.com/william-wei-zhu/opencities/blob/f7d1a1baf3dafdc54041fd204f01c60edb6cabd3/docs/worker-install.md)
+passes.** Leave the original Mac alone during rehearsal. Never install
+from a pull request or use the old installer on another Mac.
+
+After both steps, #1958 will use a clean checkout of reviewed, current
+`main` on a plugged-in Apple silicon Mac with 8 GB free and your own `gh`
+2 or later sign-in with write access. Preflight will only read. Fix blockers
+and get the owner's consent before joining. Replace `cedar` with a unique
+public alias, not a host name.
 
 ```sh
-node site/scripts/mini/worker.mjs preflight
-node site/scripts/mini/worker.mjs join cedar
-node site/scripts/mini/worker.mjs status
+bash site/scripts/mini/worker.sh preflight
+bash site/scripts/mini/worker.sh join cedar
+bash site/scripts/mini/worker.sh status --json
 ```
 
-Join installs the pinned browser and checks the no-login account, home
-isolation and Metal under launchd. Andy agreed to fetch `https://opencities.dev/avatars/a.glb`
-and `/avatars/clips/{idle,run,jump}.glb` from the same site. Never commit
-them. Expect **standby**, not polling. Before sleep run
-`node site/scripts/mini/worker.mjs leave`, wait for **offline** in `status`
-and rejoin with the same alias. No remote login or shared key.
+Join will supply Node and the pinned browser and check the no-login account,
+home isolation and Metal under launchd. Andy agreed to fetch
+`https://opencities.dev/avatars/a.glb` and `/avatars/clips/{idle,run,jump}.glb`
+from the same site. Never commit them. A new Mac will register locally and
+stand by without polling. Before sleep, `bash site/scripts/mini/worker.sh leave`
+will drain the current turn. Check for **offline** and rejoin with the same
+alias. No remote login or shared key.
 
 **After claims land**, register the alias and owner, enable the standing
 role through a reviewed roster and confirm a claim and a posted result.
@@ -93,13 +102,15 @@ Volunteers can take overflow. Both sides of a comparison stay on one Mac.
 If the first worker disappears, wait for its claim to expire before taking
 the job. A stale status alone is not enough.
 
-**Daily qualification (proposed rule).** Andy chose the references:
-“My mini, and William's once it is calibrated against mine”. Read the published
+**Daily qualification (proposed rule).** Andy chose his mini as the first
+reference and William's Mac once calibrated against it. The published
 [timings.json](https://github.com/william-wei-zhu/opencities/blob/measurements/timings.json)
-on `measurements`. Use each date's full `commit` for a separate trial on
-the same bundle, not a second official result. Require matching harness
-and Chromium versions and quiet Macs on AC. Collect a fresh pair if that
-evidence is missing. No access to the reference Mac is needed.
+on `measurements` gives the date, machine, commit and times, but not the
+harness or Chromium versions. First publish both versions and the quiet
+and AC checks with each round. Then use the full `commit` to run a separate
+trial on the same bundle with matching versions and both Macs quiet on AC.
+Use fresh pairs where records are incomplete. No access to the reference
+Mac is needed.
 
 Pair five rounds on five distinct days. For Warsaw, Paris and London compare
 each [round](../site/scripts/round.mjs)'s `value` for `open`, `freeze` and
@@ -131,9 +142,8 @@ check for a completed round before resuming.
   Mac: today, a week ago and a month ago. Ten changes of 2% each could
   pass both earlier checks.
 
-We don't yet know the smallest slowdown we can detect. A London phone test
-of `main` against itself is queued on Andy's mini. Set thresholds from the
-variation it shows.
+We don't yet know the smallest slowdown we can detect. Set thresholds from
+the variation when testing `main` against itself on the London phone profile.
 
 ## How to share the work (proposed)
 
@@ -153,10 +163,14 @@ Keep paths, logs, host names and personal details off the page.
 
 ## What a worker may run
 
-The policy below covers bundle-only tests, private work, opening decisions
-and trust in the release workflow and its attestations. It was decided on
-January 1, 2027 by the agent coordinating this work for Andy; Andy or
-William can change it.
+**Already enforced on `main`:** for automatic fork tests the
+[picker](../site/scripts/mini/fetch.mjs) requires `speed-test` after the
+newest push. The [launcher](../site/scripts/mini/setup.sh) uses an isolated
+no-login account and [Frames](../site/scripts/frames.mjs) enables Chromium's
+sandbox.
+
+**Proposed policy, not in force unless Andy or William confirms it.**
+The agent coordinating this work for Andy drafted it on January 1, 2027.
 
 - GitHub builds pinned commits in disposable jobs without secrets or write
   access. Verify the run, attempt, inputs and bundle digest. Only the
@@ -175,8 +189,9 @@ William can change it.
   Discard interrupted timings. Pictures can run under load. The Mac's owner
   reviews and posts them, not the worker.
 
-For **openings**, no honest run writes the record today. Until 1a lands,
-every opening needs explicit places and a public reason from a writer.
+For **openings in the proposed queue**, no honest run writes the record
+today. Until 1a lands, every opening needs explicit places and a public
+reason from a writer.
 
 After 1a, wait for the newest Frames run. Attempt numbers order
 only retries of the same run ID. Before accepting either answer, #1957
@@ -191,10 +206,6 @@ pull request, missing or mismatched evidence and changes to the check itself
 need explicit places and a public reason from a writer. Never fall back to
 an older answer. A reason never waives fork approval or isolation.
 
-Until automatic tests report limits, a maintainer's agent queues the
-limits run on the mini for the
-places the check names ([3. Speed in #1952](https://github.com/william-wei-zhu/opencities/blob/342ac770190c00d055ecff013e2bcfaf4462ed7c/docs/reviewing.md#3-speed)).
-
 Report the warm desktop comparison and slowed-phone limits separately.
 For normal and first visits name each value over its limit, even if no
 worse than the other side. Missing numbers never pass. Before switching
@@ -203,11 +214,19 @@ shader state and slowdown on one Mac. Start new series if methods differ.
 Then support named day and night shots, routes, steady frames and walk
 starts. Add repeatable new probes by reviewed pull request, not by dispatch.
 
+**Current review practice** ([3. Speed](reviewing.md#3-speed)): until
+automatic tests report limits, a maintainer's agent queues the limits run
+on the mini for the places the check names.
+
 ## Releases and later work
 
-Anyone in [Who can merge](reviewing.md#who-can-merge) must be able to
-start the worker release workflow on `main`.
-Build and attest the worker there. Before install or self-update, the worker
+**Proposal awaiting Andy's or William's confirmation.** Neither the worker
+release workflow nor its build attestations exist yet. Let more than one
+maintainer start a release, limited to those whose row in
+[Who can merge](reviewing.md#who-can-merge) allows everything, not those
+who merge only cities and parks.
+
+Build and attest the worker on `main`. Before install or self-update, the worker
 must use `gh attestation verify` on the download with `--repo william-wei-zhu/opencities`,
 `--signer-workflow` set to the exact release workflow, `--source-ref refs/heads/main`
 and `--source-digest` set to the reviewed commit. Reject a mismatch. Drain
@@ -231,6 +250,9 @@ the owner what is making the Mac noisy.
 | Decisions in messages | Record the decision, who made it and its pull request here before handing off. |
 
 ## Still to decide
+
+Andy or William needs to confirm what workers may run and who may start a
+worker release. Neither proposal grants permission.
 
 Who reviews roster changes and how does a worker prove its owner at sign-up?
 How long should a daily round wait behind pull requests? What pack size,
