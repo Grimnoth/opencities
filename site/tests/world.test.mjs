@@ -130,6 +130,10 @@ test("places south of the equator, across the date line and in the far north are
 });
 
 test("a place with something the tiles can't hold yet is refused", async () => {
+  await place("utility", [5, 5]);
+  const header = join(work, "places/utility/place.json");
+  writeFileSync(header, JSON.stringify({ ...json(header), power: true }));
+  await assert.rejects(make(["utility"], "utility"), /utility has overhead lines/);
   await place("falls", [5, 5], { extra: { falls: [{}] } });
   await assert.rejects(make(["falls"], "falls"), /falls has falls/);
   await place("model", [5, 5]);
