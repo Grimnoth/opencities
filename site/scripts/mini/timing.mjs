@@ -22,22 +22,26 @@ function newest(runs) {
     const run = entry?.run;
     if (!Number.isFinite(timestamp(run?.created_at)) || !Number.isSafeInteger(run.run_attempt) || run.run_attempt < 1) return;
   }
-  const order = (a, b) => timestamp(b.run.created_at) - timestamp(a.run.created_at) || b.run.run_attempt - a.run.run_attempt;
-  const [first, second] = runs.toSorted(order);
-  if (!second || order(first, second)) return first;
+  const created = runs.reduce((max, { run }) => Math.max(max, timestamp(run.created_at)), -Infinity);
+  const latest = runs.filter(({ run }) => timestamp(run.created_at) === created);
+  // Attempt numbers order reruns, never separate runs created in the same second.
+  if (latest.some(({ run }) => run.id !== latest[0].run.id)) return;
+  const [first, second] = latest.sort((a, b) => b.run.run_attempt - a.run.run_attempt);
+  if (first.run.run_attempt !== second?.run.run_attempt) return first;
 }
 
 /**
  * For one validated opening job. The caller supplies the current PR, all files,
  * and all Frames pull_request runs for B as { run, jobs, checkId, annotations }.
  * Only the newest needs job and notice data; never fall back to an older answer.
+ * mergeBase is independently resolved from main and B, not the requested A.
  * openHeads counts all open PRs with head B across branches and forks.
  * lastBaseChange is the latest timestamp across BaseRefChangedEvent and
  * AutomaticBaseChangeSucceededEvent, null only when GitHub confirmed neither.
  * Frames selects work for B, not evidence about the requested baseline A.
  * A decision is not permission to run: writer and fork approval apply to every kind.
  */
-export function timing({ pr, b }, job, { pull, openHeads, lastBaseChange, files, runs } = {}) {
+export function timing({ pr, b }, job, { pull, openHeads, lastBaseChange, mergeBase, files, runs } = {}) {
   if (job.kind !== "opening") throw Error("Expected an opening job");
   if (job.reason) return { state: "time", measure: job.measure, places: job.places, walk: job.walk ?? false, night: job.night ?? false, reason: job.reason.trim() };
   if (!pr || pull?.number !== pr || pull.state !== "open" || pull.base?.ref !== "main" || pull.head?.sha !== b) return needs("Not the current pull request head");
@@ -64,16 +68,23 @@ export function timing({ pr, b }, job, { pull, openHeads, lastBaseChange, files,
       !Number.isSafeInteger(answer.id)) return needs("No unique speed check");
   if (pending(answer.status)) return { state: "waiting for the check", run: run.id };
   if (answer.status !== "completed" || answer.conclusion !== "success" || answer.id !== checkId) return needs("No successful speed check");
-  const notices = Array.isArray(annotations) ? annotations.filter((a) => a?.title === "Speed test" && a.annotation_level === "notice") : [];
+  // GitHub rebuilds run.pull_requests at read time and omits forks. Only the
+  // answer job's comparison notice records which diff the decision describes.
+  const named = (title) => Array.isArray(annotations) ? annotations.filter((a) => a?.title === title && a.annotation_level === "notice") : [];
+  const comparison = named("Speed comparison");
+  if (!comparison.length) return needs("the check didn't record what it compared");
+  if (typeof mergeBase !== "string" || !/^[0-9a-f]{40}$/.test(mergeBase) || comparison.length !== 1 ||
+      comparison[0].message !== `${pr} main ${mergeBase} ${b}`) return needs("No matching speed comparison");
+  const notices = named("Speed test");
   if (notices.length !== 1 || typeof notices[0].message !== "string") return needs("No unique speed notice");
   const { message } = notices[0];
   if (message === "No speed test needed") {
-    // GitHub rebuilds pull_requests at read time. It checks current association
-    // only, not what ran. Until Frames records the comparison, never skip forks.
     const record = run.pull_requests[0];
-    if (pull.base.repo?.id !== pull.head.repo.id || record?.base?.ref !== "main" || record.base.repo?.id !== pull.head.repo.id ||
-        record.head?.sha !== b || !(lastBaseChange === null || timestamp(lastBaseChange) < timestamp(run.created_at))) {
-      return needs("Missing same-repository association or unchanged base history");
+    if (pull.base.repo?.id !== pull.head.repo.id || record?.base?.ref !== "main" || record.base.repo?.id !== pull.head.repo.id || record.head?.sha !== b) {
+      return needs("Missing same-repository association");
+    }
+    if (!(lastBaseChange === null || timestamp(lastBaseChange) < timestamp(run.created_at))) {
+      return needs("Missing or changed base history");
     }
     // Rely on base history and a unique open head, plus this partial guard:
     // draws cannot see a jump in counts.

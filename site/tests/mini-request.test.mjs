@@ -99,17 +99,19 @@ test("bound the whole request, including automatic places, both sides and all ki
   assert.throws(() => read([{ ...frames, repeat: 9 }], { windows }), /Too much work/);
 });
 
+const mergeBase = "c".repeat(40);
+const comparison = { title: "Speed comparison", annotation_level: "notice", message: `1873 main ${mergeBase} ${b}` };
 function attempt(message = "No speed test needed") {
   return {
     run: { id: 42, run_attempt: 2, path: ".github/workflows/frames.yml", event: "pull_request", head_sha: b, head_branch: "rooms",
       created_at: "2026-12-31T12:00:00Z", head_repository: { id: 1 }, pull_requests: [{ number: 1873, base: { ref: "main", repo: { id: 1 } }, head: { sha: b } }], status: "completed", conclusion: "success" },
     jobs: [{ name: "Speed test needed?", head_sha: b, run_id: 42, run_attempt: 2, id: 37, status: "completed", conclusion: "success" }],
-    checkId: 37, annotations: [{ title: "Speed test", annotation_level: "notice", message }],
+    checkId: 37, annotations: [{ title: "Speed test", annotation_level: "notice", message }, comparison],
   };
 }
 function evidence(message) {
   return {
-    openHeads: 1, lastBaseChange: null,
+    openHeads: 1, lastBaseChange: null, mergeBase,
     pull: { number: 1873, state: "open", base: { ref: "main", repo: { id: 1 } }, head: { sha: b, ref: "rooms", repo: { id: 1 } }, changed_files: 1 },
     files: [{ filename: "places/us/boston/scene.json", status: "modified" }],
     runs: [attempt(message)],
@@ -162,6 +164,8 @@ test("only the newest run and attempt decide, never array order or a stale answe
       assert.equal(result.run, 42);
     }
     const decide = () => timing(r, opening, { ...evidence(), runs: [older, latest] }).state;
+    older.run.created_at = latest.run.created_at;
+    assert.equal(decide(), "needs a reason", "a higher attempt cannot break a tie across runs");
     older.run = { ...latest.run, run_attempt: 1 };
     Object.assign(older.jobs[0], { run_id: 42, run_attempt: 1 });
     assert.equal(decide(), state);
@@ -170,6 +174,36 @@ test("only the newest run and attempt decide, never array order or a stale answe
     older.run.created_at = undefined;
     assert.equal(decide(), "needs a reason");
   }
+});
+
+test("today's unrecorded negative answer cannot skip any opening profile", () => {
+  const e = evidence();
+  e.runs[0].annotations.pop();
+  for (const measure of ["comparison", "limits", "both"]) {
+    assert.deepEqual(timing(r, { ...opening, measure }, e), { state: "needs a reason", why: "the check didn't record what it compared" });
+  }
+});
+
+test("both answers need exactly one record of this PR, target, merge base and head", () => {
+  for (const message of [undefined, "Speed test needed in fr/paris"]) {
+    const e = evidence(message), [entry] = e.runs, [answer] = entry.annotations;
+    for (const records of [[], [comparison, comparison], [{ ...comparison, annotation_level: "warning" }],
+      ...[`1874 main ${mergeBase} ${b}`, `1873 other ${mergeBase} ${b}`, `1873 main ${a} ${b}`, `1873 main ${mergeBase} ${a}`]
+        .map((text) => [{ ...comparison, message: text }])]) {
+      entry.annotations = [answer, ...records];
+      assert.equal(timing(r, opening, e).state, "needs a reason");
+    }
+    assert.equal(timing(r, opening, { ...evidence(message), mergeBase: undefined }).state, "needs a reason");
+  }
+});
+
+test("a newer run for a closed PR cannot decide for the open PR sharing its head", () => {
+  const e = evidence("Speed test needed in fr/paris"), newer = attempt();
+  Object.assign(newer.run, { id: 43, created_at: "2026-12-31T12:01:00Z" });
+  newer.jobs[0].run_id = 43;
+  newer.annotations[1] = { ...comparison, message: `1874 main ${mergeBase} ${b}` };
+  e.runs.push(newer);
+  assert.equal(timing(r, opening, e).why, "No matching speed comparison");
 });
 
 test("only the answer job matters, even if pack is running or failed", () => {
@@ -214,7 +248,7 @@ test("no skip or timing from missing, failed, stale, ambiguous or unrelated evid
     changed({ checkId: 38 }), changed({ jobs: [...jobs, ...jobs] }), changed({ jobs: {} }), changed({ annotations: [] }),
     changed({ annotations: [...annotations, ...annotations] }), { ...e, pull: { ...e.pull, head: { ...e.pull.head, sha: a } } },
     ...[{ conclusion: "failure" }, { head_sha: a }, { run_attempt: 1 }, { run_id: 12 }].map((change) => changed({ jobs: [{ ...jobs[0], ...change }] })),
-    { ...e, openHeads: 2 }, { ...e, openHeads: undefined }, changed({ annotations: [{ ...annotations[0], annotation_level: "warning" }] }),
+    { ...e, openHeads: 2 }, { ...e, openHeads: undefined }, changed({ annotations: [{ ...annotations[0], annotation_level: "warning" }, comparison] }),
     ...[{ state: "closed" }, { base: { ref: "feature" } }, { number: 1 }].map((change) => ({ ...e, pull: { ...e.pull, ...change } })),
     ...[{ head_sha: a }, { path: "other" }, { event: "push" }, { head_repository: { id: 2 } },
       { head_branch: "other" }, { pull_requests: [{ number: 9 }] }].map((change) => changed({ run: { ...run, ...change } })),
