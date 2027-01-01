@@ -116,48 +116,48 @@
   },
   "landmarks": [
     {
-      "id": "w925554628",
-      "name": "Bindabasini Temple"
+      "id": "w341747782",
+      "name": "Ichangu Narayan"
     },
     {
-      "id": "n4338251389",
-      "name": "Hasantar Gumba",
+      "id": "n14072964998",
+      "name": "Amitabha Monastery",
       "shape": [
         {
           "ends": [
             [
-              27.7132,
-              85.24889
+              27.72469,
+              85.26186
             ],
             [
-              27.7132,
-              85.24911
+              27.72469,
+              85.26214
             ]
           ],
-          "width": 21,
-          "low": 394,
-          "high": 414
+          "width": 28,
+          "low": 467,
+          "high": 479
         }
       ]
     },
     {
-      "id": "n14073012707",
-      "name": "Kankali Mandir",
+      "id": "n14073012720",
+      "name": "Adeshwor Mahadev Temple",
       "shape": [
         {
           "ends": [
             [
-              27.7057,
-              85.25511
+              27.72267,
+              85.27118
             ],
             [
-              27.7057,
-              85.25529
+              27.72267,
+              85.27136
             ]
           ],
           "width": 17,
-          "low": 451,
-          "high": 464
+          "low": 308,
+          "high": 324
         }
       ]
     },
@@ -183,8 +183,25 @@
       ]
     },
     {
-      "id": "w228171840",
-      "name": "Bhimdhunga Secondary School"
+      "id": "n4338251389",
+      "name": "Hasantar Gumba",
+      "shape": [
+        {
+          "ends": [
+            [
+              27.7132,
+              85.24889
+            ],
+            [
+              27.7132,
+              85.24911
+            ]
+          ],
+          "width": 21,
+          "low": 394,
+          "high": 414
+        }
+      ]
     }
   ]
 }
