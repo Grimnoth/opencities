@@ -97,10 +97,11 @@ export function split(m, long = 5) {
   }
 }
 
-/** How much of the sky each corner sees, from 96 sides. This is the soft shade under ledges and between columns. */
+/** How much of the sky each corner sees, from 96 sides. This is the soft shade under ledges and between columns. Lamps and neon give light instead of taking it, so a hall under a lit ceiling is as bright as a street. */
 function openness({ corners, triangles, low, high, step }) {
   const side = 1400, mid = low.map((v, j) => (v + high[j]) / 2), radius = length(high.map((v, j) => v - low[j])) / 2 + 1, cell = (2 * radius) / side, n = corners.length;
   const at = new Float32Array(n * 3), eye = new Float32Array(n * 3), middle = new Float32Array(n * 4), open = new Float32Array(n), all = new Float32Array(n), depth = new Float32Array(side * side), px = new Float32Array(n), py = new Float32Array(n), pz = new Float32Array(n);
+  const glows = (i) => corners[i].kind === LAMP || corners[i].kind === NEON;
   corners.forEach((c, i) => { for (const j of [0, 1, 2]) at[i * 3 + j] = c.q[j] * step + low[j] - mid[j]; });
   for (let i = 0; i < triangles.length; i += 3) for (let k = 0; k < 3; k++) { for (const j of [0, 1, 2]) middle[triangles[i + k] * 4 + j] += (at[triangles[i] * 3 + j] + at[triangles[i + 1] * 3 + j] + at[triangles[i + 2] * 3 + j]) / 3; middle[triangles[i + k] * 4 + 3]++; }
   // Each corner looks from a little way out and toward the middle of its own surface, so it doesn't see itself.
@@ -115,7 +116,7 @@ function openness({ corners, triangles, low, high, step }) {
     for (let i = 0; i < n; i++) { px[i] = (along(at, i, a) + radius) / cell; py[i] = (along(at, i, b) + radius) / cell; pz[i] = along(at, i, dir); }
     for (let i = 0; i < triangles.length; i += 3) {
       const p = triangles[i], q = triangles[i + 1], r = triangles[i + 2], area = (py[q] - py[r]) * (px[p] - px[r]) + (px[r] - px[q]) * (py[p] - py[r]);
-      if (Math.abs(area) < 1e-9) continue;
+      if (Math.abs(area) < 1e-9 || glows(p)) continue;
       const x0 = Math.max(0, Math.ceil(Math.min(px[p], px[q], px[r]) - 0.5)), x1 = Math.min(side - 1, Math.floor(Math.max(px[p], px[q], px[r]) - 0.5)), y0 = Math.max(0, Math.ceil(Math.min(py[p], py[q], py[r]) - 0.5)), y1 = Math.min(side - 1, Math.floor(Math.max(py[p], py[q], py[r]) - 0.5));
       for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
         const u = ((py[q] - py[r]) * (x + 0.5 - px[r]) + (px[r] - px[q]) * (y + 0.5 - py[r])) / area, v = ((py[r] - py[p]) * (x + 0.5 - px[r]) + (px[p] - px[r]) * (y + 0.5 - py[r])) / area;
@@ -132,7 +133,7 @@ function openness({ corners, triangles, low, high, step }) {
       if (x < 0 || y < 0 || x >= side || y >= side || depth[y * side + x] < along(eye, i, dir) + cell * 1.2 + 0.1) open[i] += w;
     }
   }
-  return corners.map((_, i) => (all[i] ? open[i] / all[i] : 0.5));
+  return corners.map((_, i) => (glows(i) ? 1 : all[i] ? open[i] / all[i] : 0.5));
 }
 
 /** Writes a shape as changes from one corner to the next, one byte plane at a time, which compresses well. near.ts reads it. */

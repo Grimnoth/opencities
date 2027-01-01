@@ -1,4 +1,4 @@
-import { clearedBy, clearWords, heldBy, keepersOf, MARK, mayClear, mergersOf, objection, onlyPlaces, openHeads, pullUrl, RELEASED, same, twinsOf, UNLISTED, UNSURE } from "../../scripts/clearing.mjs";
+import { clearedBy, clearWords, heldBy, keepersOf, MARK, forPlaces, mayClear, mergersOf, objection, openHeads, pullUrl, RELEASED, same, twinsOf, UNLISTED, UNSURE } from "../../scripts/clearing.mjs";
 import { SITE } from "./brand.ts";
 import { cardKeyOf, claudeCardOf, newestCard, optionsOf, shaOf, type Choice, type Comment, type Item, type RawPull } from "./decisions.ts";
 import { MOVING, PROJECT, REQUIRED, standing, type Moving } from "./queue.ts";
@@ -145,7 +145,7 @@ export function whyNot(d: Said, p: Pull | undefined, l: Pick<Look, "main" | "peo
   if (speaker) return { why: "spoke", who: speaker.author?.login ?? "somebody" };
   const word = objection({ author: p.author.login, comments: others(p.said.nodes), reviews: others(p.judged.nodes), released: p.released }, { login: me, at: Infinity });
   if (word) return { why: word.endsWith("asked for changes") ? "changes" : "spoke", who: word.split(" ")[0] };
-  const held = heldBy((p.assignees?.nodes ?? []).map((a) => a.login), me, onlyPlaces(files, l.places), keepersOf(p.said.nodes));
+  const held = heldBy((p.assignees?.nodes ?? []).map((a) => a.login), me, forPlaces(files, l.places), keepersOf(p.said.nodes));
   if (held.length) return { why: "assigned", who: held.join(", ") };
   const twin = twinsOf(l.heads, p.number, d.sha);
   return !twin ? null : twin.startsWith("#") ? { why: "twin", who: twin.split(" ")[0] } : { why: twin === UNLISTED ? "down" : "moved" };
