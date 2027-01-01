@@ -132,11 +132,11 @@ export async function hillsFor(center, half, step = 32, { survey = false, keep =
   return { relief, survey: sharpest, hills: { half, across, low: Math.round(low * 10) / 10, ...(level && { level }), steps: stepsOf(up, low) } };
 }
 
-/** Sinks the coarse country around a map wherever the coastline says there is sea, because those heights blur the shore. `onLand` takes half meters, and gives null where it can't tell. */
-export function sinkSea(beyond, low, onLand) {
+/** Sinks the coarse country around a map wherever the coastline says there is sea, because those heights blur the shore. `onLand` takes half meters, and gives null where it can't tell. With `level`, ground there at the height of the sea is the sea. It would stand above the water around a map with ground below the sea, such as Trapani's salt pans. */
+export function sinkSea(beyond, low, onLand, level = false) {
   const { half, across, steps } = beyond, cell = (2 * half) / (across - 1);
   let sum = 0;
-  const up = steps.map((s, k) => { sum += s; const v = low + sum / 10, land = onLand([((k % across) * cell - half) * 2, (half - Math.floor(k / across) * cell) * 2]); return land === null ? v : land ? Math.max(v, 1.5) : Math.min(v, -6); });
+  const up = steps.map((s, k) => { sum += s; const v = low + sum / 10, land = onLand([((k % across) * cell - half) * 2, (half - Math.floor(k / across) * cell) * 2]); return land === null ? (level && Math.abs(v) < 0.3 ? -6 : v) : land ? Math.max(v, 1.5) : Math.min(v, -6); });
   return { ...beyond, steps: stepsOf(up, low) };
 }
 
@@ -394,6 +394,12 @@ export const PHOTOS = {
     country: "se", area: [68.2, 18.4, 68.5, 19.3], snowy: true, roads: { color: "#47494c", strength: 0.85 },
     at: satellite(["S2B_MSIL2A_20190727T104029_R008_T33WXS_20201106T033138", "S2B_MSIL2A_20190727T104029_R008_T33WXR_20201106T033134"], { range: "0,2900", gamma: 1.85 }),
     source: { name: "Contains modified Copernicus Sentinel data 2019", license: "Copernicus Sentinel data terms (free, full and open)", url: "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice" },
+  },
+  // Only around Torres del Paine, for the granite, the glaciers and the turquoise lakes. December 18, 2021 had no clouds over the map and short shadows. Pictures from before 2022 start at 0, not at 1000.
+  paine: {
+    country: "cl", area: [-51.13, -73.24, -50.91, -72.89], snowy: true,
+    at: satellite(["S2A_MSIL2A_20211218T141741_R010_T18FXJ_20211219T011607"], { range: "0,6500", gamma: 1.8 }),
+    source: { name: "Contains modified Copernicus Sentinel data 2021", license: "Copernicus Sentinel data terms (free, full and open)", url: "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice" },
   },
   // Only around Lagos, for the color of the ground. May 5, 2023 had almost no clouds here and none of the dust that the dry season brings.
   ng: {

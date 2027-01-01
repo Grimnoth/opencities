@@ -24,7 +24,7 @@ function color(s, v) {
 }
 const look = await picture({ long: LONG, wide: 2 * HALF, pixels: [1024, 672], color });
 await place.model({
-  at: line.at(75, 0), id: "ninenzaka", name: "Ninenzaka", building: "w338983388",
+  at: line.at(75, 0), id: "ninenzaka", name: "Ninenzaka", building: "w30913263",
   notes: "The lane of Ninenzaka, about 125 m of granite slabs with a curb on both sides, and its stone steps. The look is from openly licensed photos. The size of the slabs, 38 cm by 45 to 95 cm, and the width of the lane are estimated from people in them. No source gives the number of steps: 17 is a guess, and each is only 8 cm high, as the map's ground rises just 1.4 m there. Left out: gutters, manhole covers, lamps and the shops' own steps.",
 }, (to) => {
   ribbon({ ...to, put: (x, y, h) => to.put(x, y, h + lift(y)) }, line, look, { from: 0, to: line.long, u0: -HALF, u1: HALF, up: UP, across: 2, edge: "stone #8d8b86", plain: "stone #8f8d88" });

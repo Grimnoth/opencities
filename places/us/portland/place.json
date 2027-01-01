@@ -658,6 +658,48 @@
     {
       "name": "OpenStreetMap contributors",
       "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/27401099",
+      "used": "Governor Tom McCall Waterfront Park outline, paths and paving exclusions, checked December 31, 2026"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/relation/2130034",
+      "used": "Governor Tom McCall Waterfront Park outline, paths and paving exclusions, checked December 31, 2026"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/130666914",
+      "used": "South Waterfront Park outline, paths and paving exclusions, checked December 31, 2026"
+    },
+    {
+      "name": "City of Portland, Oregon",
+      "url": "https://www.portlandmaps.com/od/rest/services/COP_OpenData_Environment/MapServer/35",
+      "license": "PDDL-1.0",
+      "used": "Park boundaries on the west waterfront, checked December 31, 2026"
+    },
+    {
+      "name": "City of Portland, Oregon",
+      "url": "https://www.portlandmaps.com/od/rest/services/COP_OpenData_Environment/MapServer/31",
+      "license": "PDDL-1.0",
+      "used": "Cultivated vegetation and estimates under trees on the west waterfront, checked December 31, 2026"
+    },
+    {
+      "name": "City of Portland, Oregon",
+      "url": "https://www.portlandmaps.com/od/rest/services/COP_OpenData_Environment/MapServer/27",
+      "license": "PDDL-1.0",
+      "used": "Existing trail alignments and widths on the west waterfront, checked December 31, 2026"
+    },
+    {
+      "name": "City of Portland, Oregon",
+      "url": "https://www.portlandmaps.com/od/rest/services/COP_OpenData_Transportation/MapServer/77",
+      "license": "PDDL-1.0",
+      "used": "Sidewalk outlines on the west waterfront, checked December 31, 2026"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
       "url": "https://www.openstreetmap.org/way/1490064580",
       "used": "Holladay sidewalk, Oregon Convention Center plaza paths and planted areas"
     },

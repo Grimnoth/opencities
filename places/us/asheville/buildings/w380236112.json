@@ -1,0 +1,159 @@
+{
+  "id": "w380236112",
+  "name": "Buncombe County Courthouse",
+  "by": "groundscoreapp2",
+  "facts": {
+    "height": {
+      "value": 70,
+      "source": "https://www.skyscrapercenter.com/building/buncombe-county-courthouse/15423",
+      "checked": "2026-12-30"
+    }
+  },
+  "shapeSources": [
+    "https://apps.nationalmap.gov/downloader/",
+    "https://commons.wikimedia.org/wiki/File:Buncombe_County_Courthouse,_Asheville,_NC_(46019892304).jpg"
+  ],
+  "notes": "Setback podium, flanking Classical wings, east annex, 16-story shaft, and columned upper penthouse from 2017 USGS 3DEP 1m LiDAR and Wikimedia Commons photos.",
+  "sections": [
+    {
+      "outline": [
+        [
+          35.5961614,
+          -82.5488731
+        ],
+        [
+          35.5962524,
+          -82.5484651
+        ],
+        [
+          35.5961784,
+          -82.5484402
+        ],
+        [
+          35.5961662,
+          -82.5484951
+        ],
+        [
+          35.5959395,
+          -82.5484187
+        ],
+        [
+          35.5959526,
+          -82.5483599
+        ],
+        [
+          35.5958775,
+          -82.5483346
+        ],
+        [
+          35.5957857,
+          -82.5487464
+        ]
+      ],
+      "top": 20,
+      "windows": "separate",
+      "wall": "#cfc6b4",
+      "roofColor": "#9c968c"
+    },
+    {
+      "outline": [
+        [
+          35.5959169,
+          -82.5483551
+        ],
+        [
+          35.5962114,
+          -82.5484545
+        ],
+        [
+          35.5961901,
+          -82.5485503
+        ],
+        [
+          35.5958955,
+          -82.548451
+        ]
+      ],
+      "base": 19,
+      "top": 40.5,
+      "windows": "separate",
+      "wall": "#c4b69e",
+      "roofColor": "#8f8b82"
+    },
+    {
+      "outline": [
+        [
+          35.595862,
+          -82.548434
+        ],
+        [
+          35.5962259,
+          -82.5485567
+        ],
+        [
+          35.5961629,
+          -82.5488389
+        ],
+        [
+          35.5957991,
+          -82.5487162
+        ]
+      ],
+      "base": 19,
+      "top": 33,
+      "windows": "separate",
+      "wall": "#cbbda6",
+      "roofColor": "#99948b"
+    },
+    {
+      "outline": [
+        [
+          35.5959175,
+          -82.5484985
+        ],
+        [
+          35.5961514,
+          -82.5485774
+        ],
+        [
+          35.5961051,
+          -82.5487851
+        ],
+        [
+          35.5958712,
+          -82.5487062
+        ]
+      ],
+      "base": 32,
+      "top": 64,
+      "windows": "separate",
+      "wall": "#cbbba2",
+      "roofColor": "#99948b"
+    },
+    {
+      "outline": [
+        [
+          35.5959438,
+          -82.5485475
+        ],
+        [
+          35.5961084,
+          -82.548603
+        ],
+        [
+          35.5960787,
+          -82.5487361
+        ],
+        [
+          35.5959141,
+          -82.5486806
+        ]
+      ],
+      "base": 62.5,
+      "top": 68.5,
+      "windows": "none",
+      "wall": "#d6cbb6",
+      "roofColor": "#8f8c86"
+    }
+  ]
+}

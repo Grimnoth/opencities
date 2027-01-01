@@ -1,4 +1,4 @@
-import { onlyPlaces } from "../../scripts/clearing.mjs";
+import { forPlaces } from "../../scripts/clearing.mjs";
 import { kindsIf, type FileKind } from "../../scripts/kinds.mjs";
 import { type Listed, REPO } from "./brand.ts";
 import { titled } from "./titled.ts";
@@ -178,7 +178,7 @@ export function pullOf(pr: PullNode, live: (id: string) => boolean, places: List
   // What the page can see of the job's rules: small files of one place that is on the map, only added or changed. The job reads more before it lands one.
   const ids = new Set(files.map((f) => SMALL.exec(f)?.[1]));
   const small = files.length > 0 && files.length === total && files.length <= MOST && ids.size === 1 && !ids.has(undefined) && live([...ids][0]!) && list(pr.files).every((f) => f.changeType === "ADDED" || f.changeType === "MODIFIED");
-  const reach = files.some((f) => f.startsWith(".github/")) ? "github" : files.length > 0 && files.length >= total && onlyPlaces(files, places.map((p) => p.id)) ? "places" : "site";
+  const reach = files.some((f) => f.startsWith(".github/")) ? "github" : files.length > 0 && files.length >= total && forPlaces(files, places.map((p) => p.id)) ? "places" : "site";
   return { number: pr.number, title: titled(pr.title, placesOf(files), places, files.length >= total), author: pr.author?.login ?? null, created: pr.createdAt, kind: kindOf(list(pr.files), total, live), kinds: kindsIf(files, files.length === total && list(pr.files).every((f) => f.changeType === "ADDED" || f.changeType === "MODIFIED"), live), reach, ...standing(pr, small, now) };
 }
 /** How one landed. A merge train pushes as whoever runs it, so its mark says whose Go it was, and the label says that nobody had to say anything. */
