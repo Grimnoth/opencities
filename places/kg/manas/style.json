@@ -1,0 +1,10 @@
+{
+  "about": "Whitewashed and cream houses, pale panels and brown brick, with gray slate and red or blue metal roofs among walnut trees and gardens below the hills.",
+  "walls": ["#e7e0d0", "#d8ccb3", "#c2a27c", "#d0cbc1", "#ece8de", "#b8ac98", "#bac5c5"],
+  "roofs": ["#a19e96", "#8c9090", "#b7b1a4"],
+  "ground": "#a9a27e",
+  "road": "#646668",
+  "green": "#617e46",
+  "tiles": ["#8c5745", "#6a7f8b", "#777b78", "#a5654f"],
+  "glass": 0.3
+}
