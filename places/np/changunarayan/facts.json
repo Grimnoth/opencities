@@ -1,0 +1,728 @@
+{
+  "w186264410": {
+    "name": "Changu Narayan Temple",
+    "use": "temple",
+    "wikidata": "Q1062150"
+  },
+  "w186266672": {
+    "name": "Block A",
+    "use": "college"
+  },
+  "w203134369": {
+    "name": "Academic Block B"
+  },
+  "w203134370": {
+    "name": "College library",
+    "height": 12.2,
+    "use": "college"
+  },
+  "w203134378": {
+    "name": "ict center"
+  },
+  "w203134381": {
+    "name": "saraswati temple",
+    "use": "place_of_worship"
+  },
+  "w203319877": {
+    "name": "Paropakar Orphanage"
+  },
+  "w205315886": {
+    "name": "Guard house"
+  },
+  "w205317067": {
+    "name": "Geology lab"
+  },
+  "w205317773": {
+    "name": "Girls Hostel"
+  },
+  "w208129840": {
+    "height": 14.2,
+    "year": "2000-2013",
+    "use": "school"
+  },
+  "w208129915": {
+    "height": 4,
+    "year": "2000-2013",
+    "use": "school"
+  },
+  "w208129936": {
+    "height": 4,
+    "year": "2000-2013",
+    "use": "school"
+  },
+  "w208129951": {
+    "height": 4,
+    "year": "2000-2013",
+    "use": "school"
+  },
+  "w208129975": {
+    "height": 7.4,
+    "year": "1990-2000",
+    "use": "school"
+  },
+  "w208130051": {
+    "height": 10.8,
+    "year": "2000-2013",
+    "use": "school"
+  },
+  "w208138430": {
+    "height": 4,
+    "year": "2000-2013",
+    "use": "school"
+  },
+  "w208138439": {
+    "height": 10.8,
+    "year": "1990-2000",
+    "use": "school"
+  },
+  "w209426695": {
+    "height": 4,
+    "year": "2000-2013",
+    "use": "school"
+  },
+  "w209665611": {
+    "height": 10.8,
+    "year": "1990-2000",
+    "use": "school"
+  },
+  "w209665935": {
+    "height": 4,
+    "year": "1960-1990",
+    "use": "school"
+  },
+  "w210856907": {
+    "height": 4,
+    "year": "2000-2013",
+    "use": "school"
+  },
+  "w210856913": {
+    "height": 4,
+    "year": "1960-1990",
+    "use": "school"
+  },
+  "w210857117": {
+    "height": 7.4,
+    "year": "2000-2013",
+    "use": "school"
+  },
+  "w210863773": {
+    "height": 10.8,
+    "year": "1960-1990",
+    "use": "school"
+  },
+  "w210863796": {
+    "height": 7.4,
+    "year": "1990-2000",
+    "use": "school"
+  },
+  "w210863868": {
+    "height": 7.4,
+    "year": "1960-1990",
+    "use": "school"
+  },
+  "w214788040": {
+    "name": "Rastriya Prajatantra Party Office"
+  },
+  "w214788049": {
+    "name": "old building",
+    "use": "residential"
+  },
+  "w215118655": {
+    "height": 4,
+    "year": "2000-2013",
+    "use": "school"
+  },
+  "w215118658": {
+    "height": 14.2,
+    "year": "1990-2000",
+    "use": "school"
+  },
+  "w215118677": {
+    "height": 4,
+    "year": "1990-2000",
+    "use": "school"
+  },
+  "w215118686": {
+    "height": 4,
+    "year": "2000-2013",
+    "use": "school"
+  },
+  "w215118730": {
+    "height": 4,
+    "year": "1990-2000",
+    "use": "school"
+  },
+  "w215118769": {
+    "height": 7.4,
+    "year": "2000-2013",
+    "use": "school"
+  },
+  "w216006934": {
+    "height": 4,
+    "year": "2000-2013",
+    "use": "school"
+  },
+  "w216006938": {
+    "height": 4,
+    "year": "2000-2013",
+    "use": "school"
+  },
+  "w216006956": {
+    "height": 4,
+    "year": "2000-2013",
+    "use": "school"
+  },
+  "w216029899": {
+    "name": "old house"
+  },
+  "w216029964": {
+    "name": "Bhaktapur Baseball and Softball Club \"Rising Stars\""
+  },
+  "w216030006": {
+    "name": "Jhaukhel VDC building"
+  },
+  "w216520047": {
+    "name": "Agricultural development bank and central training center",
+    "use": "bank"
+  },
+  "w216737792": {
+    "height": 4,
+    "year": "1960-1990",
+    "use": "school"
+  },
+  "w217923464": {
+    "height": 4,
+    "year": "2000-2013",
+    "use": "school"
+  },
+  "w217925100": {
+    "height": 14.2,
+    "year": "1990-2000",
+    "use": "school"
+  },
+  "w217925101": {
+    "height": 4,
+    "year": "2000-2013",
+    "use": "school"
+  },
+  "w217925102": {
+    "height": 4,
+    "year": "2000-2013",
+    "use": "school"
+  },
+  "w217926331": {
+    "height": 7.4,
+    "year": "1960-1990",
+    "use": "school"
+  },
+  "w217926332": {
+    "height": 7.4,
+    "year": "1990-2000",
+    "use": "school"
+  },
+  "w217929232": {
+    "height": 10.8,
+    "year": "before_1960",
+    "use": "school"
+  },
+  "w217929258": {
+    "height": 10.8,
+    "year": "2000-2013",
+    "use": "school"
+  },
+  "w217940492": {
+    "height": 4,
+    "year": "2000-2013",
+    "use": "school"
+  },
+  "w217940493": {
+    "height": 4,
+    "year": "2000-2013",
+    "use": "school"
+  },
+  "w217940497": {
+    "height": 4,
+    "year": "2000-2013",
+    "use": "school"
+  },
+  "w218982610": {
+    "height": 7.4,
+    "year": "2000-2013",
+    "use": "school"
+  },
+  "w218982611": {
+    "height": 4,
+    "year": "1960-1990",
+    "use": "school"
+  },
+  "w218982612": {
+    "height": 4,
+    "year": "1990-2000",
+    "use": "school"
+  },
+  "w218983847": {
+    "name": "Jhaukhel Sub Health Post",
+    "height": 4,
+    "year": "1990-2000",
+    "use": "health_post"
+  },
+  "w218983849": {
+    "height": 4,
+    "year": "1990-2000",
+    "use": "college"
+  },
+  "w218983850": {
+    "height": 4,
+    "year": "2000-2013",
+    "use": "school"
+  },
+  "w218983851": {
+    "height": 7.4,
+    "year": "1990-2000",
+    "use": "school"
+  },
+  "w218983852": {
+    "height": 4,
+    "year": "1990-2000",
+    "use": "college"
+  },
+  "w218983853": {
+    "height": 10.8,
+    "year": "2000-2013",
+    "use": "school"
+  },
+  "w218983854": {
+    "height": 7.4,
+    "year": "2000-2013",
+    "use": "college"
+  },
+  "w218983855": {
+    "height": 10.8,
+    "year": "2000-2013",
+    "use": "college"
+  },
+  "w218983856": {
+    "height": 4,
+    "year": "1990-2000",
+    "use": "college"
+  },
+  "w218983857": {
+    "height": 4,
+    "year": "1960-1990",
+    "use": "college"
+  },
+  "w218983858": {
+    "height": 4,
+    "year": "1990-2000",
+    "use": "college"
+  },
+  "w218984048": {
+    "height": 4,
+    "year": "2000-2013",
+    "use": "school"
+  },
+  "w218984049": {
+    "height": 4,
+    "year": "2000-2013",
+    "use": "school"
+  },
+  "w218984050": {
+    "height": 4,
+    "year": "2000-2013",
+    "use": "school"
+  },
+  "w218984051": {
+    "height": 4,
+    "year": "2000-2013",
+    "use": "school"
+  },
+  "w220258861": {
+    "height": 7.4,
+    "year": "1990-2000",
+    "use": "school"
+  },
+  "w220260252": {
+    "height": 7.4,
+    "year": "1990-2000",
+    "use": "school"
+  },
+  "w220295548": {
+    "name": "Lotus Innovative School",
+    "height": 10.8,
+    "year": "1960-1990",
+    "use": "school"
+  },
+  "w220295562": {
+    "height": 4,
+    "year": "2000-2013",
+    "use": "school"
+  },
+  "w220295568": {
+    "height": 14.2,
+    "year": "1990-2000",
+    "use": "school"
+  },
+  "w220295570": {
+    "height": 14.2,
+    "year": "1990-2000",
+    "use": "school"
+  },
+  "w220295571": {
+    "height": 7.4,
+    "year": "1960-1990",
+    "use": "health_post"
+  },
+  "w220295572": {
+    "height": 4,
+    "year": "2000-2013",
+    "use": "school"
+  },
+  "w220295574": {
+    "height": 4,
+    "year": "1990-2000",
+    "use": "school"
+  },
+  "w220295587": {
+    "height": 7.4,
+    "year": "1990-2000",
+    "use": "school"
+  },
+  "w220295596": {
+    "height": 4,
+    "year": "1990-2000",
+    "use": "school"
+  },
+  "w220589092": {
+    "name": "Shree Nil Barahi Primary School",
+    "height": 7.4,
+    "year": "1960-1990",
+    "use": "school"
+  },
+  "w221216621": {
+    "height": 4,
+    "year": "2000-2013",
+    "use": "school"
+  },
+  "w221218523": {
+    "height": 4,
+    "year": "2000-2013",
+    "use": "school"
+  },
+  "w221821139": {
+    "height": 4,
+    "year": "2000-2013",
+    "use": "school"
+  },
+  "w221821140": {
+    "height": 4,
+    "year": "2000-2013",
+    "use": "school"
+  },
+  "w222860804": {
+    "name": "Shree Kanti Bhairab Gurukul School",
+    "height": 10.8,
+    "year": "1990-2000",
+    "use": "school"
+  },
+  "w223500898": {
+    "height": 7.4,
+    "year": "2000-2013",
+    "use": "school"
+  },
+  "w223500899": {
+    "height": 7.4,
+    "year": "1960-1990",
+    "use": "school"
+  },
+  "w223500900": {
+    "height": 10.8,
+    "year": "1990-2000",
+    "use": "school"
+  },
+  "w223500901": {
+    "height": 4,
+    "year": "2000-2013",
+    "use": "school"
+  },
+  "w223500902": {
+    "height": 7.4,
+    "year": "1960-1990",
+    "use": "school"
+  },
+  "w223500903": {
+    "height": 4,
+    "year": "2000-2013",
+    "use": "school"
+  },
+  "w223500904": {
+    "height": 10.8,
+    "year": "2000-2013",
+    "use": "school"
+  },
+  "w223500905": {
+    "height": 7.4,
+    "year": "1990-2000",
+    "use": "school"
+  },
+  "w223500906": {
+    "height": 14.2,
+    "year": "2000-2013",
+    "use": "school"
+  },
+  "w223500984": {
+    "name": "Danchi Sub Health Post",
+    "height": 7.4,
+    "year": "1990-2000",
+    "use": "health_post"
+  },
+  "w223500986": {
+    "height": 4,
+    "year": "1990-2000",
+    "use": "school"
+  },
+  "w223500987": {
+    "height": 4,
+    "year": "1990-2000",
+    "use": "school"
+  },
+  "w223503933": {
+    "name": "Indrayeni Health Post",
+    "height": 4,
+    "year": "1960-1990",
+    "use": "health_post"
+  },
+  "w223503934": {
+    "height": 4,
+    "year": "2000-2013",
+    "use": "school"
+  },
+  "w223503935": {
+    "height": 7.4,
+    "year": "1960-1990",
+    "use": "school"
+  },
+  "w223504899": {
+    "height": 14.2,
+    "year": "1990-2000",
+    "use": "school"
+  },
+  "w223504900": {
+    "height": 14.2,
+    "year": "2000-2013",
+    "use": "school"
+  },
+  "w223518700": {
+    "name": "Chaula Narayan Primary School",
+    "height": 7.4,
+    "year": "1960-1990",
+    "use": "school"
+  },
+  "w223518706": {
+    "name": "Sikshalaya Nepal",
+    "height": 7.4,
+    "year": "2000-2013",
+    "use": "school"
+  },
+  "w223518708": {
+    "height": 10.8,
+    "year": "2000-2013",
+    "use": "school"
+  },
+  "w223518709": {
+    "height": 4,
+    "year": "2000-2013",
+    "use": "school"
+  },
+  "w223518710": {
+    "height": 4,
+    "year": "2000-2013",
+    "use": "school"
+  },
+  "w223518711": {
+    "height": 4,
+    "year": "2000-2013",
+    "use": "school"
+  },
+  "w223521066": {
+    "name": "Changu Narayan Primary School",
+    "height": 4,
+    "year": "1990-2000",
+    "use": "school"
+  },
+  "w223521070": {
+    "name": "Shree Krishna Primary School",
+    "height": 10.8,
+    "year": "1990-2000",
+    "use": "school"
+  },
+  "w223521073": {
+    "height": 4,
+    "year": "1990-2000",
+    "use": "school"
+  },
+  "w223521075": {
+    "height": 4,
+    "year": "1960-1990",
+    "use": "school"
+  },
+  "w227896535": {
+    "height": 4,
+    "year": "1960-1990",
+    "use": "health_post"
+  },
+  "w227896536": {
+    "height": 4,
+    "year": "1960-1990",
+    "use": "health_post"
+  },
+  "w238547614": {
+    "name": "Saja shop and  Giri  shop"
+  },
+  "w238558768": {
+    "name": "Ram Mandir",
+    "use": "place_of_worship"
+  },
+  "w239859569": {
+    "name": "laxmi narayan temple",
+    "use": "place_of_worship"
+  },
+  "w239859688": {
+    "name": "laxmi narayan bhajan pati"
+  },
+  "w240113764": {
+    "name": "Poultry Farm"
+  },
+  "w240113765": {
+    "name": "Poultry Farm"
+  },
+  "w240113766": {
+    "name": "poultry farm"
+  },
+  "w240117121": {
+    "name": "Narayan Devi Mandir",
+    "use": "place_of_worship"
+  },
+  "w240119551": {
+    "name": "Kotdevi Cooperative"
+  },
+  "w244008936": {
+    "name": "Gram Mukteshwar Mahadev",
+    "use": "place_of_worship"
+  },
+  "w302985286": {
+    "name": "Gumba",
+    "use": "place_of_worship"
+  },
+  "w306783062": {
+    "name": "Bode Khanepani Sanstha"
+  },
+  "w341776778": {
+    "name": "Changunarayan Ward no 4 Office"
+  },
+  "w341776797": {
+    "name": "The Nest Guest Gouse",
+    "use": "guest_house"
+  },
+  "w341783422": {
+    "name": "Yamaraya Souvenir Shop"
+  },
+  "w341783433": {
+    "name": "Changunarayan Tol Sudhar Samiti, Balambu Paati",
+    "use": "place_of_worship"
+  },
+  "w341864971": {
+    "name": "Radha Krishna Temple",
+    "use": "place_of_worship"
+  },
+  "w342730315": {
+    "name": "Women and Children Learning Center"
+  },
+  "w343355459": {
+    "name": "Yuwa Uthaan Community"
+  },
+  "w343688730": {
+    "name": "North point mall"
+  },
+  "w346252954": {
+    "name": "Hrisheshwar Mahadev Mandir",
+    "use": "place_of_worship"
+  },
+  "w456544789": {
+    "name": "Radha-Krishna temple",
+    "use": "place_of_worship"
+  },
+  "w497635874": {
+    "name": "Laxmi Narayan Temple",
+    "use": "place_of_worship"
+  },
+  "w509791012": {
+    "name": "Urban Health Center",
+    "use": "Healthpost"
+  },
+  "w647678174": {
+    "name": "Manohara Digital Photo Studio",
+    "use": "studio"
+  },
+  "w656659901": {
+    "name": "Kids Liberty Montessori",
+    "use": "kindergarten"
+  },
+  "w691348636": {
+    "name": "Champak Thangka Painting School"
+  },
+  "w691485741": {
+    "name": "Dolagiri Higher Secondary School",
+    "use": "school"
+  },
+  "w692245323": {
+    "name": "Paschim Bhadel Kul Devata",
+    "use": "place_of_worship"
+  },
+  "w692369759": {
+    "name": "Shree Champakpur Ganesh",
+    "use": "place_of_worship"
+  },
+  "w692369761": {
+    "name": "Changu Heritage Coffee Shop",
+    "use": "cafe"
+  },
+  "w692376212": {
+    "name": "Bhimsen Pati",
+    "use": "temple"
+  },
+  "w692376217": {
+    "name": "Village Disability Coordination Committee"
+  },
+  "w692555560": {
+    "name": "Tourist Ticket Counter (400 rs)"
+  },
+  "w697671035": {
+    "name": "Balambu Pati",
+    "use": "place_of_worship"
+  },
+  "w697671063": {
+    "name": "Bhairav Pati",
+    "use": "place_of_worship"
+  },
+  "w798170615": {
+    "name": "Laekanath Rice Mill"
+  },
+  "w906418845": {
+    "name": "Kageshwori Manahara Municipality office",
+    "website": "https://www.kageshworimanoharamun.gov.np/"
+  },
+  "w1165596265": {
+    "name": "Changu Cafe & Restaurant",
+    "use": "cafe"
+  },
+  "w1200988641": {
+    "name": "Bhadrabas Community Health Service Center"
+  },
+  "w697671096": {
+    "name": "Changu Museum"
+  },
+  "w1166099374": {
+    "name": "Kalika Gufa",
+    "use": "place_of_worship"
+  }
+}
