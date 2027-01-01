@@ -2,6 +2,19 @@
 
 The map's data sources are in `place.json`.
 
+## Bay Street and North Point Street
+
+Checked January 1, 2027. The models use the photographs as visual references. The sections contain geometry and colors only.
+
+| Building | Evidence | What it supports |
+| --- | --- | --- |
+| Galileo Gymnasium | [Bay Street photograph by Goodshoped35110s](https://commons.wikimedia.org/wiki/File:GalileoGymnasium1925AtVanNessAndBayStreet-1.jpg), public domain | Spelling on the wall, three groups of high windows, pale piers, dark sashes and the darker base |
+| Chocolate and Cocoa Buildings | [North Point and Polk photograph by Sanfranman59](https://commons.wikimedia.org/wiki/File:Pioneer_Woolen_Mills_and_D._Ghirardelli_Company,_900_North_Point_St.,_San_Francisco,_CA_8-30-2011_2-41-33_PM.jpg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | Brick color, window spacing, light belt courses, stepped parapets and the entrance surround |
+| All three footprints | © OpenStreetMap contributors, [Galileo](https://www.openstreetmap.org/way/32839512), [Chocolate](https://www.openstreetmap.org/way/939539794), [Cocoa](https://www.openstreetmap.org/way/288388853), ODbL 1.0 | Outlines, adjoining wall and the setback of the lower gym wing |
+| All three roofs | [USGS 3DEP, CA_SanFrancisco_1_B23](https://s3-us-west-2.amazonaws.com/usgs-lidar-public/CA_SanFrancisco_1_B23/ept.json), 2023, public domain | Relative roof levels, ridge directions and the estimated height of the gym above the map ground |
+
+The gym's west hall reaches roughly 40.5 m above sea level and the long east wing reaches about 36 m. The map ground averages about 25 m at the footprint vertices. That puts the ridge of the hall about 15.5 m above the map ground. The Chocolate Building keeps the existing 23.5 m height. The Cocoa Building keeps 22 m for its main pitched roof. An isolated higher group of returns over part of that roof is unresolved. The small trim, windows and less visible sides are estimates.
+
 ## Painted Ladies
 
 `site/scripts/art/painted-ladies.mjs` and `painted-ladies.json`, by andyszy, MIT. They draw 710 to 722 Steiner Street.
