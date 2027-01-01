@@ -106,8 +106,10 @@
     "guessed": 28183,
     "sections": 3856,
     "bridges": 1253,
-    "trees": 90012,
-    "mappedTrees": 68217
+    "trees": 89955,
+    "mappedTrees": 68176,
+    "joined": 12221,
+    "blocks": 7383
   },
   "relief": 91,
   "built": "2026-12-24",
@@ -160,5 +162,10 @@
       "url": "https://services1.arcgis.com/cNVyNtjGVZybOQWZ/arcgis/rest/services/Trees/FeatureServer",
       "used": "Positions, heights and species of trees in the City of Sydney council area"
     }
+  ],
+  "blossoms": {"tree": "jacaranda", "from": "10-15", "to": "11-30", "source": "https://theurbanlist.com/sydney/things-to-do/sydneys-best-jacaranda-walks/", "checked": "2026-12-30"},
+  "famousTrees": [
+    {"species": "Jacaranda mimosifolia", "streets": ["McDougall Street"], "between": [[-33.8432, 151.2126], [-33.8468, 151.2163]], "rows": true, "apart": 10, "tall": 9, "source": "https://www.sydney.com/sg/articles/sydney-jacaranda-trail", "checked": "2026-12-30"},
+    {"species": "Ficus microcarpa var. hillii", "walks": [{"line": [[-33.870564, 151.211864], [-33.87463, 151.211191]], "wide": 32}], "source": "https://apps.environment.nsw.gov.au/dpcheritageapp/ViewHeritageItemDetails.aspx?ID=5060189", "checked": "2026-12-30"}
   ]
 }

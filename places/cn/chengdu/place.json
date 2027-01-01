@@ -346,5 +346,9 @@
       "url": "https://esa-worldcover.org/en/data-access",
       "used": "Where there is farmland and where there are trees"
     }
+  ],
+  "famousTrees": [
+    {"species": "Ginkgo biloba", "streets": ["银杏路"], "between": [[30.664, 104.0345], [30.684, 104.0365]], "rows": true, "count": 100, "tall": 12, "source": "https://cbgc.scol.com.cn/news/8211739", "checked": "2026-12-30"},
+    {"species": "Ginkgo biloba", "parks": [[30.659, 104.0545]], "share": 0.2, "source": "https://cbgc.scol.com.cn/news/8211739", "checked": "2026-12-30"}
   ]
 }

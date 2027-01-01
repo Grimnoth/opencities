@@ -6,7 +6,9 @@ import { join } from "node:path";
 import { airfieldGeometry } from "../src/engine/airfield.ts";
 import { groundOf } from "../src/engine/hills.ts";
 import { downloadOfPlace, isAirfield } from "../src/check.mjs";
+import { weightOfPlace } from "../src/weight.mjs";
 import { airports, airportsFrom, coverage, records, runwayEnds } from "../src/builder/airports.mjs";
+import { dueLayers, LAYERS, layersOfNew } from "../src/builder/layers.mjs";
 import { airportPaving } from "../src/builder/pavement.mjs";
 import { METERS } from "../src/builder/geo.mjs";
 
@@ -98,11 +100,30 @@ test("runway segments beyond the map edge still locate the real end, but a path 
   }
 });
 
+test("new cities reuse mapped ways and remember empty airports, but retry failed layers", async (t) => {
+  const folder = mkdtempSync(join(tmpdir(), "airport-layer-")), file = join(folder, "airports.json");
+  t.after(() => rmSync(folder, { recursive: true, force: true }));
+  const layers = LAYERS.filter((l) => l.id === "airports"), quiet = () => {};
+  const save = (kind) => writeFileSync(join(folder, "place.json"), JSON.stringify({ ...place, kind }));
+  save("park");
+  assert.deepEqual(dueLayers(folder, layers), []);
+  save("city");
+  const ways = [{ ...way(8, strip.ends), type: "relation" }, { ...way(9, strip.ends), type: "way" }];
+  assert.deepEqual(await layersOfNew(folder, quiet, { catalog: [], ways }, layers), []);
+  assert.deepEqual(JSON.parse(readFileSync(file)).runways[0].ways, ["w9"]);
+  assert.deepEqual(await layersOfNew(folder, quiet, { extract: join(folder, "missing.pbf") }, layers), ["airports"]);
+  assert.equal(dueLayers(folder, layers).length, 1);
+  assert.ok(existsSync(file));
+  assert.deepEqual(await layersOfNew(folder, quiet, { catalog: [], ways: [] }, layers), []);
+  assert.ok(!existsSync(file));
+  assert.deepEqual(dueLayers(folder, layers), []);
+});
+
 test("refreshing a city records both sources, counts the prepared paint and removes obsolete pavement", async (t) => {
   const folder = mkdtempSync(join(tmpdir(), "airports-")), file = join(folder, "airports.json");
   t.after(() => rmSync(folder, { recursive: true, force: true }));
-  writeFileSync(join(folder, "place.json"), JSON.stringify({ ...place, kind: "city" }));
-  writeFileSync(join(folder, "scene.json"), "{}");
+  writeFileSync(join(folder, "place.json"), JSON.stringify({ ...place, kind: "city", style: "city" }));
+  writeFileSync(join(folder, "scene.json"), JSON.stringify({ buildings: [] }));
   const empty = downloadOfPlace(folder), messages = [], say = (line) => messages.push(line);
   const options = { catalog: [airport], ways: [way(7, strip.ends, { aeroway: "taxiway" })] };
   await airports(folder, say, options);
@@ -117,6 +138,9 @@ test("refreshing a city records both sources, counts the prepared paint and remo
   assert.deepEqual(readFileSync(file), saved);
   assert.equal(data.taxiways[0].id, "w7");
   assert.ok(downloadOfPlace(folder) > empty);
+  assert.throws(() => downloadOfPlace(folder, { airfield: [] }), /drawn already/);
+  const g = airfieldGeometry(airportPaving(data, place).layers, groundOf());
+  assert.equal(weightOfPlace(folder), g.index.array.byteLength + g.attributes.position.array.byteLength + g.attributes.aPaint.array.byteLength);
   for (const source of data.sources) {
     writeFileSync(file, JSON.stringify({ ...data, sources: [source] }));
     assert.throws(() => downloadOfPlace(folder), /source/);

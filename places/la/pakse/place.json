@@ -1,0 +1,200 @@
+{
+  "id": "la/pakse",
+  "name": "Pakse",
+  "region": "Champasak Province",
+  "country": "Laos",
+  "names": {
+    "zh": {
+      "name": "巴色",
+      "region": "占巴塞省"
+    },
+    "fr": {
+      "name": "Pakse",
+      "region": "Province de Champasak"
+    },
+    "ja": {
+      "name": "パークセー",
+      "region": "チャンパーサック"
+    },
+    "it": {
+      "name": "Pakse",
+      "region": "Provincia di Champasak"
+    },
+    "ru": {
+      "name": "Паксе",
+      "region": "Тямпасак"
+    },
+    "he": {
+      "name": "פאקסה"
+    },
+    "vi": {
+      "name": "Paksé",
+      "region": "Chăm-pa-sắc"
+    },
+    "th": {
+      "name": "ปากเซ",
+      "region": "แขวงจำปาศักดิ์"
+    }
+  },
+  "kind": "city",
+  "center": [
+    15.119,
+    105.803
+  ],
+  "reach": 3500,
+  "population": 120000,
+  "populationSource": "https://www.openstreetmap.org/relation/5831745",
+  "qualifies": "Pakse has about 120,000 people.",
+  "osm": "relation/5831745",
+  "wikidata": "Q383622",
+  "within": null,
+  "alone": {
+    "source": "https://www.openstreetmap.org/relation/5831745",
+    "checked": "2026-12-31"
+  },
+  "style": "pakse",
+  "maintainers": [
+    "dickinsonre"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 6121,
+    "drawn": 26000,
+    "recorded": 0,
+    "floors": 1,
+    "guessed": 25999,
+    "sections": 23,
+    "bridges": 10,
+    "trees": 44329,
+    "mappedTrees": 191
+  },
+  "relief": 146,
+  "built": "2026-12-31",
+  "added": "2026-12-31",
+  "view": {
+    "at": [
+      15.1124,
+      105.8124
+    ],
+    "facing": 163,
+    "distance": 800,
+    "rise": 0.27
+  },
+  "walk": {
+    "at": [
+      15.1115,
+      105.8122
+    ],
+    "facing": 165,
+    "rise": 0.05
+  },
+  "landmarks": [
+    {
+      "id": "w62370785",
+      "name": "Lao-Nippon Bridge",
+      "wikidata": "Q1692509",
+      "shape": [
+        {
+          "ends": [
+            [
+              15.107195,
+              105.814602
+            ],
+            [
+              15.099552,
+              105.811727
+            ]
+          ],
+          "width": 16,
+          "low": 28,
+          "high": 46
+        },
+        {
+          "ends": [
+            [
+              15.11026,
+              105.815714
+            ],
+            [
+              15.107195,
+              105.814602
+            ]
+          ],
+          "width": 16,
+          "low": 26,
+          "high": 37
+        },
+        {
+          "ends": [
+            [
+              15.10158,
+              105.812518
+            ],
+            [
+              15.101494,
+              105.812486
+            ]
+          ],
+          "width": 18,
+          "low": 26,
+          "high": 56
+        },
+        {
+          "ends": [
+            [
+              15.100369,
+              105.812068
+            ],
+            [
+              15.100283,
+              105.812036
+            ]
+          ],
+          "width": 18,
+          "low": 26,
+          "high": 56
+        }
+      ],
+      "names": {
+        "de": "Lao-Nippon-Brücke",
+        "it": "Ponte di Pakse"
+      }
+    },
+    {
+      "id": "r17934020",
+      "name": "Champasak Grand Hotel"
+    },
+    {
+      "id": "w1308117126",
+      "name": "Mysai Market"
+    },
+    {
+      "id": "w661752294",
+      "name": "Khangkeung Temple"
+    },
+    {
+      "id": "w512129379",
+      "name": "Bangyo Nonsavang Temple"
+    }
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Overture Maps Foundation, from Microsoft Global ML Building Footprints and Google Open Buildings",
+      "license": "ODbL-1.0 (Microsoft); CC BY 4.0, also offered under ODbL-1.0 (Google)",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Houses that OpenStreetMap doesn't have"
+    }
+  ]
+}

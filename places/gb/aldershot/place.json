@@ -102,13 +102,15 @@
     "drawn": 29247,
     "sections": 61579,
     "bridges": 101,
-    "trees": 90000,
+    "trees": 89937,
     "mappedTrees": 1541,
     "measured": 28424,
     "notMeasured": 980,
     "scanned": 3247,
     "chimneys": 18870,
-    "guessed": 980
+    "guessed": 980,
+    "joined": 2784,
+    "blocks": 1742
   },
   "relief": 102,
   "built": "2026-12-26",

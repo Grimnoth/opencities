@@ -95,8 +95,9 @@ export function airportsFrom(place, catalog, ways) {
       runways.push({ airport: airport.id, record: row.id, ends, width: row.width, labels: row.labels, offsets: row.offsets });
     }
   }
-  for (const { id, tags: t, geometry: g } of [...ways].sort((a, b) => a.id - b.id)) {
-    if (!t?.aeroway || !g?.every(Boolean) || g.length < 2 || t.disused === "yes" || t.abandoned === "yes" || t.construction || t.proposed) continue;
+  const aeroways = ways.filter((w) => w.tags?.aeroway && (!w.type || w.type === "way"));
+  for (const { id, tags: t, geometry: g } of aeroways.sort((a, b) => a.id - b.id)) {
+    if (!g?.every(Boolean) || g.length < 2 || t.disused === "yes" || t.abandoned === "yes" || t.construction || t.proposed) continue;
     // A runway can cross the square without a node inside it. Join all its
     // available segments before testing the extent, even those past an edge.
     if (t.aeroway !== "runway" && !g.some(here)) continue;
@@ -222,9 +223,11 @@ export async function allAirports(folders, say, report) {
     for (const { folder } of group) refreshed.add(folder);
   }
   const ways = [...known.values()];
+  const { noteLayers } = await import("./layers.mjs");
   for (const { folder } of cities) {
     // Still cover new maps from the catalog, but never erase existing detail on a failed request.
     if (refreshed.has(folder) || !existsSync(join(folder, "airports.json"))) await airports(folder, say, { ways, catalog });
+    if (refreshed.has(folder)) noteLayers(folder, ["airports"]);
   }
   if (refreshed.size < cities.length) throw new Error(`OpenStreetMap detail incomplete for ${cities.length - refreshed.size} cities. Rerun npm run airports -- all later.`);
 }

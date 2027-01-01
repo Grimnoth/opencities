@@ -57,6 +57,18 @@ test("a model never hides behind a building someone already shaped", async () =>
   await assert.rejects(addLandmark(folder, glb, { ...about, building: "w9" }), /isn't on this map/);
   await assert.rejects(addLandmark(folder, glb, { ...about, license: undefined }), /--license/);
 });
+test("paving takes the id of its street, never of a house beside it", async () => {
+  const folder = town(), glb = join(folder, "street.glb"), paving = { ...about, name: "Example Street", paving: true, partly: true, at: [41, -87] }, facts = () => JSON.parse(readFileSync(join(folder, "facts.json")));
+  writeFileSync(glb, await boxGlb());
+  // w1 is a plain block, and w2 has parts.
+  for (const building of ["w1", "w2"]) await assert.rejects(addLandmark(folder, glb, { ...paving, building }), /is a building/);
+  assert.deepEqual(facts(), { w2: { height: 30 } });
+  await addLandmark(folder, glb, { ...paving, building: "w9" });
+  assert.equal(facts().w9.name, "Example Street");
+  // A square may be known by the monument on it, which has that name already.
+  writeFileSync(join(folder, "facts.json"), JSON.stringify({ w2: { name: "Example Street" } }));
+  await addLandmark(folder, glb, { ...paving, building: "w2" });
+});
 test("a stadium's model takes the place of the plain bowl under it", async () => {
   const folder = town(), glb = join(folder, "tower.glb"), file = join(folder, "scene.json"), bowl = (x) => [26, x, -40, x + 100, -40, x + 100, 60, x, 60], read = () => JSON.parse(readFileSync(file));
   writeFileSync(glb, await boxGlb());

@@ -52,8 +52,6 @@
   "Sapium sebiferum",
   "Syringa reticulata",
   "Syringa reticulata - Japanese tree lilac",
-  "Ulmus americana",
-  "Ulmus americana - American elm",
   "Ulmus parvifolia",
   "Ulmus parvifolia - Chinese elm",
   "Ulmus species",
@@ -61,6 +59,8 @@
   "Zelkova serrata - Japanese zelkova"
  ],
  "spreading": [
+  "Ulmus americana",
+  "Ulmus americana - American elm",
   "Platanus",
   "Platanus PLATANOR®",
   "Platanus acerifolia",

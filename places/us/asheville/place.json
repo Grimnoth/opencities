@@ -1,0 +1,189 @@
+{
+  "id": "us/asheville",
+  "name": "Asheville",
+  "region": "North Carolina",
+  "country": "United States",
+  "names": {
+    "zh": {
+      "name": "Asheville",
+      "region": "北卡罗来纳州"
+    },
+    "es": {
+      "name": "Asheville",
+      "region": "Carolina del Norte"
+    },
+    "fr": {
+      "name": "Asheville",
+      "region": "Caroline du Nord"
+    },
+    "ja": {
+      "name": "Asheville",
+      "region": "ノースカロライナ州"
+    },
+    "de": {
+      "name": "Asheville",
+      "region": "Nord-Carolina"
+    },
+    "pt": {
+      "name": "Asheville",
+      "region": "Carolina do Norte"
+    },
+    "it": {
+      "name": "Asheville",
+      "region": "Carolina del Nord"
+    },
+    "ko": {
+      "name": "Asheville",
+      "region": "노스캐롤라이나"
+    },
+    "hi": {
+      "name": "Asheville",
+      "region": "उत्तर केरोलाइना"
+    },
+    "pl": {
+      "name": "Asheville",
+      "region": "Karolina Północna"
+    },
+    "ru": {
+      "name": "Эшвилл",
+      "region": "Северная Каролина"
+    },
+    "he": {
+      "name": "Asheville",
+      "region": "קרוליינה הצפונית"
+    },
+    "fi": {
+      "name": "Asheville",
+      "region": "Pohjois-Carolina"
+    },
+    "ar": {
+      "name": "Asheville",
+      "region": "كارولاينا الشمالية"
+    },
+    "id": {
+      "name": "Asheville",
+      "region": "Carolina Utara"
+    },
+    "tr": {
+      "name": "Asheville",
+      "region": "Kuzey Karolina"
+    },
+    "vi": {
+      "name": "Asheville",
+      "region": "Bắc Carolina"
+    },
+    "ne": {
+      "name": "Asheville",
+      "region": "North Carolina"
+    },
+    "th": {
+      "name": "Asheville",
+      "region": "รัฐนอร์ทแคโรไลนา"
+    }
+  },
+  "kind": "city",
+  "center": [
+    35.575,
+    -82.552
+  ],
+  "reach": 6000,
+  "population": 72789,
+  "populationSource": "https://www.openstreetmap.org/relation/180348",
+  "qualifies": "Asheville has about 72,789 people.",
+  "osm": "relation/180348",
+  "wikidata": "Q648501",
+  "style": "asheville",
+  "maintainers": [
+    "groundscoreapp2"
+  ],
+  "view": {
+    "at": [
+      35.5955,
+      -82.5485
+    ],
+    "facing": 65,
+    "distance": 340,
+    "rise": 0.25
+  },
+  "walk": {
+    "at": [
+      35.5951,
+      -82.55
+    ],
+    "facing": 75,
+    "rise": 0.05
+  },
+  "landmarks": [
+    {"id":"w225453264","name":"Biltmore House","wikidata":"Q585521","names":{"zh":"比尔特摩庄园","es":"Biltmore Estate","fr":"Domaine Biltmore","ja":"ビルトモア・エステート","de":"Biltmore Estate","pt":"Casa Biltmore","it":"Biltmore Estate","pl":"Biltmore Estate","ru":"Билтмор","he":"אחוזת בילטמור","fi":"Biltmore Estate","ar":"عقار بيلتمور","tr":"Biltmore Malikanesi","vi":"Biltmore Estate"}},
+    {"id":"w486273042","name":"Cathedral of All Souls","wikidata":"Q5052305","names":{"ja":"オール・ソウルズ主教座聖堂"}},
+    {"id":"w380236113","name":"Asheville City Hall","wikidata":"Q4804910","names":{"es":"Ayuntamiento de Asheville","fr":"Hôtel de ville d'Asheville"}},
+    {"id":"w381235788","name":"Basilica of Saint Lawrence","wikidata":"Q4867387","names":{"es":"Basílica de San Lorenzo","fr":"Basilique Saint-Laurent d'Asheville","de":"Basilika St. Laurentius","id":"Basilika Santo Laurensius, Asheville"}},
+    {"id":"w456113421","name":"The Omni Grove Park Inn","wikidata":"Q5611436","names":{"es":"Grove Park Inn","fr":"The Omni Grove Park Inn","ja":"オムニ・グローブ・パーク・イン"}}
+  ],
+  "photos": [
+    1200,
+    2760,
+    6300
+  ],
+  "photoSpots": {
+    "near": [
+      35.5951,
+      -82.5515
+    ]
+  },
+  "counts": {
+    "mapped": 40585,
+    "drawn": 26000,
+    "recorded": 1,
+    "floors": 215,
+    "guessed": 25784,
+    "sections": 295,
+    "bridges": 356,
+    "trees": 79566,
+    "mappedTrees": 525,
+    "joined": 14585,
+    "blocks": 11146,
+    "canopy": 56899,
+    "measured": 29962,
+    "notMeasured": 7174
+  },
+  "relief": 325,
+  "built": "2026-12-30",
+  "added": "2026-12-30",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "USDA NAIP through USGS",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+      "used": "Aerial photos, and where trees stand in parks"
+    },
+    {
+      "name": "US Geological Survey 3DEP",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "used": "Building heights, ground heights and trees from the 2017 laser scan"
+    }
+  ],
+  "measured": "2026-12-30",
+  "heights": "Measured by the 2017 laser scan where possible, otherwise from OpenStreetMap or estimated",
+  "private": [
+    "w686880913",
+    "w1475160841",
+    "w686880912",
+    "w1329604965",
+    "w948020322",
+    "w446477362"
+  ]
+}

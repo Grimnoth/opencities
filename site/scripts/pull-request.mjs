@@ -1,6 +1,6 @@
 // What `npm run ready` and `npm run review` share: running checks side by side, a site to look at, and pictures of the landmarks.
 import { execFile, spawn } from "node:child_process";
-import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { createServer } from "node:net";
 import { totalmem } from "node:os";
 import { join } from "node:path";
@@ -204,7 +204,17 @@ export async function onlyHere(cwd, tips, kept) {
   }
   return own;
 }
+/** Whether `tree` holds only a part of the project. */
+const isLight = async (tree) => (await run("git", ["config", "--bool", "core.sparseCheckout"], { cwd: tree })).said === "true";
+/** Leaves the places out of `tree`, which are over 4 GB, except each `place.json` and what differs between `main` and `head`. None of a pull request's code runs for a train, so nothing there needs the rest, and git still has it.
+ *  A `*` stands for everything unusual in a name, so no name can be read as a rule. It can only bring in more. */
+async function light(tree, main, head) {
+  const changed = (await must("git", ["diff", "--no-renames", "--name-only", "-z", main, head, "--", "places"], { cwd: tree })).split("\0").filter(Boolean);
+  const rules = ["/*", "!/places/*/*/*", "/places/*/*/place.json", ...changed.map((f) => `/${f.replace(/[^\w./-]+/g, "*")}`)];
+  await must("git", ["sparse-checkout", "set", "--no-cone", "--stdin"], { cwd: tree, input: `${rules.join("\n")}\n` });
+}
 /** The files a person reads for a train in `tree`: pull request `number`'s own commit `sha` joined with `base` by git alone, never a review's branch or what anybody added here.
+ *  A new worktree holds only the places' files that the pull request changes, see `light`. One from an ordinary review stays whole.
  *  Refuses a worktree with changes, or with commits that are neither the pull request's nor main's. Gives `{ main, tree, head }`, the files as a git tree, or `why` not. */
 export async function readForTrain(root, tree, number, sha, base) {
   const at = { cwd: tree }, branch = `refs/heads/review-${number}`, other = `A train is read from the pull request itself. Remove ${tree}, or push what it has to the pull request's branch, then run this again.`;
@@ -217,8 +227,18 @@ export async function readForTrain(root, tree, number, sha, base) {
   const joined = await run("git", ["merge-tree", "--write-tree", base, sha], { cwd: root }), main = await must("git", ["rev-parse", base], { cwd: root });
   if (!joined.ok) return { why: `#${number} doesn't join main cleanly. The contributor brings in the newest main first, and pushes.` };
   const files = joined.said.split("\n")[0], head = await must("git", ["-c", "user.name=OpenCities review", "-c", "user.email=review@opencities.dev", "commit-tree", files, "-p", main, "-p", sha, "-m", `#${number} joined with main, as read for a train`], { cwd: root });
-  if (!existsSync(tree)) { if (!(await run("git", ["rev-parse", "-q", "--verify", branch], { cwd: root })).ok) await must("git", ["branch", `review-${number}`, sha], { cwd: root }); await must("git", [...NO_HOOKS, "worktree", "add", "-q", "--detach", tree, head], { cwd: root }); }
-  else if (!(await gently(tree, "checkout", "-q", "--detach", head)).ok) return { why: `Git wouldn't put what is read in ${tree} without overwriting files that it ignores. ${other}` };
+  if (!existsSync(tree)) {
+    if (!(await run("git", ["rev-parse", "-q", "--verify", branch], { cwd: root })).ok) await must("git", ["branch", `review-${number}`, sha], { cwd: root });
+    await must("git", [...NO_HOOKS, "worktree", "add", "-q", "--detach", "--no-checkout", tree, head], { cwd: root });
+    // A copy that was only half made would look like somebody's changes the next time.
+    try { await light(tree, main, head); await must("git", [...NO_HOOKS, "checkout", "-q", "--detach", head], at); }
+    catch (e) { await run("git", ["worktree", "remove", "--force", tree], { cwd: root }); throw e; }
+  } else {
+    if (await isLight(tree)) await light(tree, main, head);
+    if (!(await gently(tree, "checkout", "-q", "--detach", head)).ok) return { why: `Git wouldn't put what is read in ${tree} without overwriting files that it ignores. ${other}` };
+  }
+  const gone = (await must("git", ["diff", "--no-renames", "--name-only", "--diff-filter=d", "-z", main, head], at)).split("\0").filter((f) => f && !lstatSync(join(tree, f), { throwIfNoEntry: false }));
+  if (gone.length) return { why: `${tree} lacks ${gone[0]}, which the pull request changes. ${other}` };
   return { main, tree: files, head };
 }
 /** Puts a review's worktree `tree` that a train review left without a branch back on `review-NUMBER` at the pull request's commit `sha`, so that an ordinary review and finish go on there.
@@ -230,6 +250,11 @@ export async function backToPull(root, tree, number, sha, base) {
   if (await must("git", ["status", "--porcelain"], at)) return why;
   const mine = await run("git", ["rev-parse", "-q", "--verify", `refs/heads/review-${number}`], { cwd: root }), own = await onlyHere(root, [await must("git", ["rev-parse", "HEAD"], at), ...(mine.ok ? [mine.said] : [])], [sha, base]).catch(() => null);
   if (own === null || own.length) return why;
+  // An ordinary review runs the checks, which need every place.
+  if (await isLight(tree)) {
+    const all = await run("git", ["sparse-checkout", "disable"], at);
+    if (!all.ok || await must("git", ["status", "--porcelain"], at)) return `Git couldn't bring the rest of the project into ${tree}. Is the disk full? Remove that worktree, then run this again.\n${all.out}`;
+  }
   return (await gently(tree, "checkout", "-q", "-B", `review-${number}`, sha)).ok ? null : `Git wouldn't put ${tree} back on review-${number} without overwriting files that it ignores. Remove that worktree, then run this again.`;
 }
 /** Why what `read` says a person read for a train isn't commit `read.sha` joined with `read.main` by git, or isn't what `tree` holds now, or null. */

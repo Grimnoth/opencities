@@ -8,10 +8,11 @@ import { useText } from "./text";
 import type { Time } from "opencities/engine";
 import type { Hour, Sky } from "./scene";
 
-const NAMES: Record<Moment, Key> = { cherry: "blossoms", jacaranda: "jacarandas", christmas: "christmas" };
+const NAMES: Record<Moment, Key> = { cherry: "blossoms", jacaranda: "jacarandas", ipe: "ipes", christmas: "christmas" };
 const Bell = ({ at, color }: { at: string; color: string }) => <g transform={at}><path d="M-1.6-4.6C-2-1.5-3.6-.2-4.4 2.6L-2.2 2 0 3.6 2.2 2 4.4 2.6C3.6-.2 2-1.5 1.6-4.6Z" fill={color} /><path d="M-1.7 1.6Q0 2.9 1.7 1.6" stroke="#fff" strokeWidth=".8" fill="none" opacity=".7" /></g>;
+const Trumpet = ({ at }: { at: string }) => <g transform={at}>{[0, 72, 144, 216, 288].map((a) => <circle key={a} cx={3 * Math.sin((a * Math.PI) / 180)} cy={-3 * Math.cos((a * Math.PI) / 180)} r="2.5" fill="#ffd02e" stroke="#e09a00" strokeWidth=".5" />)}<circle r="2.6" fill="#ffd02e" /><circle r="1.4" fill="#c96a00" /></g>;
 const Bulb = ({ at, color }: { at: string; color: string }) => <g transform={at}><path d="M0-1.6C-4-.4-3.8 4.4 0 8.4 3.8 4.4 4-.4 0-1.6Z" fill={color} /><rect x="-1.3" y="-2.9" width="2.6" height="2" rx=".5" fill="#39573f" /></g>;
-/** A blossom, two jacaranda bells above a third, or three bulbs on a string. */
+/** A blossom, two jacaranda bells above a third, a ball of ipê flowers, or three bulbs on a string. */
 const Art = ({ kind, size }: { kind: Moment; size: number }) => (
   <svg width={size} height={size} viewBox={kind === "christmas" ? "2 2.5 20 20" : "0 0 24 24"} aria-hidden className="shrink-0">
     {kind === "cherry" && <>
@@ -21,6 +22,10 @@ const Art = ({ kind, size }: { kind: Moment; size: number }) => (
     {kind === "jacaranda" && <>
       <path d="M12 2Q12.5 7 12 11M12 5L7 8M12 5L17 8" stroke="#6f8a4c" strokeWidth="1.2" fill="none" />
       <Bell at="translate(6.6 12) rotate(14)" color="#a98bf0" /><Bell at="translate(17.4 12) rotate(-14)" color="#a98bf0" /><Bell at="translate(12 16.6)" color="#8b67e0" />
+    </>}
+    {kind === "ipe" && <>
+      <path d="M12 23V13" stroke="#8a6a45" strokeWidth="1.8" strokeLinecap="round" />
+      <Trumpet at="translate(6.8 13.4) rotate(-24)" /><Trumpet at="translate(17.2 13.4) rotate(24)" /><Trumpet at="translate(12 7.2)" />
     </>}
     {kind === "christmas" && <>
       <path d="M1.5 5Q12 11 22.5 5" stroke="#5f8f69" strokeWidth="1.3" fill="none" />
