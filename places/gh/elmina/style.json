@@ -1,0 +1,10 @@
+{
+  "about": "Whitewashed, cream and faded plaster and bare blocks, with rusty and gray metal roofs around a lagoon and a sandy beach.",
+  "walls": ["#eae2cc", "#dccfae", "#efeadf", "#cdbfa4", "#e0c98f", "#c9a287", "#b9c4bd"],
+  "roofs": ["#a3725b", "#8f908d", "#aba599", "#845f50"],
+  "ground": "#ab9f78",
+  "road": "#69686a",
+  "green": "#69864a",
+  "tiles": ["#a35f45", "#8d4f40", "#64808d", "#7b817c"],
+  "glass": 0.3
+}
