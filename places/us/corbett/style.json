@@ -1,0 +1,32 @@
+{
+  "about": "Painted clapboard, sandstone, dark shingle roofs and mixed evergreen forest along the Historic Columbia River Highway. Colors are estimates from the listed photography.",
+  "walls": [
+    "#cbbea8",
+    "#bab9ae",
+    "#899e93",
+    "#956f5b",
+    "#9daba8",
+    "#b6987f",
+    "#dad2bd"
+  ],
+  "roofs": [
+    "#a19d8e",
+    "#b5b4ae",
+    "#c5c1b6",
+    "#888384"
+  ],
+  "ground": "#9a958a",
+  "road": "#66696c",
+  "green": "#597648",
+  "tiles": [
+    "#5a5c5a",
+    "#5e6165",
+    "#74685c",
+    "#675f59",
+    "#545756"
+  ],
+  "wild": "#395635",
+  "close": 1250,
+  "glass": 0.61,
+  "conifers": true
+}

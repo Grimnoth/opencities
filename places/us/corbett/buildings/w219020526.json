@@ -1,0 +1,19 @@
+{
+  "id": "w219020526",
+  "name": "Corbett Country Market",
+  "by": "ericksoa",
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/219020526",
+    "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?bbox=-122.28568%2C45.53195%2C-122.28452%2C45.53279&bboxSR=4326&imageSR=3857&adjustAspectRatio=false&size=1090%2C1127&format=jpg&f=image",
+    "https://gis.dogami.oregon.gov/arcgis/rest/services/lidar/CANOPY_HEIGHT_MODEL_MOSAIC/ImageServer/exportImage?bbox=-122.28568%2C45.53195%2C-122.28452%2C45.53279&bboxSR=4326&imageSR=4326&adjustAspectRatio=false&size=272%2C281&format=tiff&f=json&pixelType=F32",
+    "https://gis.dogami.oregon.gov/arcgis/rest/services/lidar/DIGITAL_TERRAIN_MODEL_MOSAIC/ImageServer/exportImage?bbox=-122.28568%2C45.53195%2C-122.28452%2C45.53279&bboxSR=4326&imageSR=4326&adjustAspectRatio=false&size=272%2C281&format=tiff&f=json&pixelType=F32"
+  ],
+  "notes": "West ridge and perpendicular east gable from the Oregon height mosaic, with a lower roof sloping toward the highway. The west ridge rises about 8.2 m above the street. The land falls behind it, so heights above the terrain raster alone vary along that one ridge. The tree at the southeast corner obscures the near roof edge. Eaves, coping, colors and ordinary windows are estimates.",
+  "sections": [
+    {"outline":[[45.53249114,-122.28517161],[45.53247369,-122.28500288],[45.53228307,-122.28504306],[45.53230052,-122.28521179]],"top":8.2,"wall":"#b4a993","roofColor":"#797873","windows":"separate","roof":"gable","roofHeight":4.56},
+    {"outline":[[45.53247795,-122.28506161],[45.53246433,-122.28492993],[45.53238533,-122.28494658],[45.53239895,-122.28507826]],"top":6.94,"wall":"#ada695","roofColor":"#898b8a","windows":"separate","roof":"gable","roofHeight":2.9},
+    {"outline":[[45.5324009,-122.28506204],[45.53238888,-122.28494583],[45.53229308,-122.28496603],[45.5323051,-122.28508223]],"top":5.82,"wall":"#b6af9e","roofColor":"#888b8e","windows":"separate","roof":"slope","roofHeight":2.55,"slopeToward":188},
+    {"outline":[[45.53232977,-122.28520485],[45.53231253,-122.28503815],[45.5322808,-122.28504484],[45.53229805,-122.28521153]],"base":2.98,"top":3.9,"wall":"#998e79","roofColor":"#898b8a","windows":"none","roof":"slope","roofHeight":0.72,"slopeToward":188},
+    {"outline":[[45.53239864,-122.285034],[45.53238984,-122.284949],[45.53238442,-122.28495014],[45.53239321,-122.28503514]],"base":5.51,"top":5.96,"wall":"#635952","roofColor":"#685e57","windows":"none"}
+  ]
+}

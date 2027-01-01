@@ -1,0 +1,30 @@
+{
+  "id": "w368868828",
+  "name": "Historic Springdale Pub",
+  "by": "ericksoa",
+  "facts": {
+    "height": {
+      "value": 5.6,
+      "source": "https://www.openstreetmap.org/way/368868828",
+      "checked": "2027-01-01"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/368868828",
+    "https://gis.dogami.oregon.gov/arcgis/rest/services/lidar/CANOPY_HEIGHT_MODEL_MOSAIC/ImageServer/exportImage?bbox=-122.33130%2C45.51820%2C-122.32880%2C45.51996&bboxSR=4326&adjustAspectRatio=false&imageSR=4326&size=640%2C644&format=tiff&pixelType=F32&f=json",
+    "https://gis.dogami.oregon.gov/arcgis/rest/services/lidar/DIGITAL_TERRAIN_MODEL_MOSAIC/ImageServer/exportImage?bbox=-122.33130%2C45.51820%2C-122.32880%2C45.51996&bboxSR=4326&adjustAspectRatio=false&imageSR=4326&size=640%2C644&format=tiff&pixelType=F32&f=json",
+    "https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer/exportImage?bbox=-122.33130%2C45.51820%2C-122.32880%2C45.51996&bboxSR=4326&adjustAspectRatio=false&imageSR=3857&size=1320%2C1328&format=jpg&f=image"
+  ],
+  "notes": "Use the 5.6 m mapped height. Lidar profiles show a north–south ridge about 8.7 m west of the eastern wall, a lower western addition and a small canopy. Trees overhang the eastern end. The Oregon aerial shows a dark pitched roof beside a pale roof with a jog on its southwest corner. Wall tone, eaves and roof junctions are estimates. The windows use the standard layout. Omit storefront and lettering until a licensed street reference is available.",
+  "sections": [
+    {"outline":[[45.51875983,-122.33042977],[45.51876201,-122.33054118],[45.51889676,-122.33054657],[45.51889457,-122.33043516]],"top":5.6,"wall":"#a48a73","roofColor":"#797c80","windows":"auto","roof":"slope","roofHeight":2.31,"slopeToward":90},
+    {"outline":[[45.5187621,-122.33054119],[45.51876307,-122.33059042],[45.51889772,-122.3305958],[45.51889676,-122.33054657]],"top":5.6,"wall":"#a48a73","roofColor":"#797c80","windows":"auto","roof":"slope","roofHeight":1.95,"slopeToward":270},
+    {"outline":[[45.51876397,-122.33059045],[45.5187646,-122.33062302],[45.51889827,-122.33062836],[45.51889763,-122.3305958]],"top":3.69,"wall":"#a48a73","roofColor":"#d9d3c3","windows":"auto","roof":"slope","roofHeight":0.32,"slopeToward":270},
+    {"outline":[[45.51889827,-122.33062836],[45.51889991,-122.33071195],[45.51877289,-122.33070688],[45.51877244,-122.33068393],[45.51876391,-122.33068359],[45.51876272,-122.33062294]],"top":3.39,"wall":"#a48a73","roofColor":"#dfdacc","windows":"auto"},
+    {"outline":[[45.51889557,-122.33059559],[45.51889785,-122.33071213],[45.51890082,-122.33071224],[45.51889853,-122.3305957]],"base":3.38,"top":3.58,"wall":"#e5e0d6","roofColor":"#e5e0d6","windows":"none"},
+    {"outline":[[45.51889808,-122.33062746],[45.51889969,-122.33070977],[45.51891918,-122.33071054],[45.51891757,-122.33062823]],"base":2.72,"top":2.91,"wall":"#9d978b","roofColor":"#9d978b","windows":"none"},
+    {"outline":[[45.51891445,-122.33062926],[45.5189145,-122.33063183],[45.51891629,-122.3306319],[45.51891624,-122.33062933]],"top":2.74,"wall":"#968571","roofColor":"#968571","windows":"none"},
+    {"outline":[[45.51891517,-122.33066632],[45.51891522,-122.33066888],[45.51891702,-122.33066895],[45.51891697,-122.33066639]],"top":2.74,"wall":"#968571","roofColor":"#968571","windows":"none"},
+    {"outline":[[45.51891597,-122.3307067],[45.51891602,-122.33070926],[45.51891781,-122.33070934],[45.51891776,-122.33070677]],"top":2.74,"wall":"#968571","roofColor":"#968571","windows":"none"}
+  ]
+}
