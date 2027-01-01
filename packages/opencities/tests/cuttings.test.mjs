@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { sunkPlatforms, treesBeside } from "../src/builder/cuttings.mjs";
 import { dug, packed, unpacked } from "../src/builder/trains.mjs";
-import { cuttings } from "../src/engine/cuttings.ts";
+import { cuttings, openGround } from "../src/engine/cuttings.ts";
 import { footingOf } from "../src/engine/footing.ts";
 import { worldOf } from "../src/engine/explore/collide.ts";
 import { Corners } from "../src/engine/rails.ts";
@@ -165,6 +165,19 @@ test("people walk on the floor of a cutting, and past a wall on the ground", () 
   const feet = footingOf(dug(rails(track(0, 0, 600)), mapped, place, scene), flat);
   assert.ok(feet.cut(10, 0).deep > 3);
   assert.equal(feet.cut(10, 8), null);
+});
+test("both stencil passes share an opening and release its CPU copy after upload", async () => {
+  const dig = cuttings(flat, () => new Corners()), edge = { wide: 2.3, up: 0, shared: false };
+  const line = Array.from({ length: 101 }, (_, x) => ({ x, y: -5, z: 0 }));
+  dig.add({ line, edges: line.map(() => [edge, edge]), sides: line.map(() => [0, 1]), dark: [], gravel: 20 });
+  await dig.finish(async () => {});
+  const [found, gone] = openGround(dig.lids, false), position = found.geometry.attributes.position;
+  assert.equal(found.geometry, gone.geometry);
+  assert.equal(position.count, 100 * 12);
+  assert.equal(position.getX(0), 0);
+  assert.equal(position.getX(position.count - 2), 100);
+  position.onUploadCallback();
+  assert.equal(position.array, null);
 });
 test("the openings in the ground face up, so from a cutting people see the sky", () => {
   const p = (x) => ({ x, y: -5, z: 0 }), dig = cuttings(() => 0, () => ({ quad() {} })), edge = { wide: 2.3, up: 0, shared: false };

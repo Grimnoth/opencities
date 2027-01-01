@@ -1,5 +1,6 @@
 import * as THREE from "three";
 import { OPENED } from "./paved.ts";
+import { letGo } from "./corners.ts";
 import type { Ground } from "./hills.ts";
 import type { Footing } from "./footing.ts";
 import type { Corners, Point } from "./rails.ts";
@@ -27,7 +28,7 @@ export const roofAt = (y: number, land: number) => { const free = land - 0.35; r
 export type Edge = { wide: number; up: number; shared: boolean };
 type Four = [number, number, number, number];
 /** A piece of the floor of a cutting: the track it belongs to, its corners, and how high it is. */
-type Bed = { of: Point[]; box: number[]; sides: number[]; y: number };
+type Bed = { of: number; box: number[]; sides: number[]; y: number };
 const ROOM = 16;
 const cell = (x: number, z: number) => Math.floor(x / ROOM) * 1e5 + Math.floor(z / ROOM);
 /** Ground this narrow between two tracks in a cutting goes, in meters. */
@@ -42,9 +43,18 @@ export function darkness(line: Point[], mouths: [boolean, boolean]) {
 
 export function cuttings(ground: Ground, solid: (p: Point) => Corners) {
   /** The spots where the ground is open, as triangles just over it that face up. From below nothing of the ground is drawn, so there is no need to open it. */
-  const lids: number[] = [], beds = new Map<number, Bed[]>(), walls: (() => void)[] = [];
+  let lids = new Float32Array(0), used = 0, track = 0;
+  const vertex = (p: Point) => {
+    if (used === lids.length) {
+      const more = new Float32Array(used ? used * 2 : 768);
+      more.set(lids);
+      lids = more;
+    }
+    lids[used++] = p.x; lids[used++] = ground(p.x, p.z) + 0.18; lids[used++] = p.z;
+  };
+  const beds = new Map<number, Bed[]>(), walls: Float64Array[] = [];
   /** The highest bed of another track over a spot, or -Infinity where the ground is. */
-  const bedAt = (x: number, z: number, own?: Point[]) => {
+  const bedAt = (x: number, z: number, own?: number) => {
     let top = -Infinity;
     for (const { of, box, sides, y } of beds.get(cell(x, z)) ?? []) {
       if (y <= top || x < box[0] || x > box[1] || z < box[2] || z > box[3] || of === own) continue;
@@ -54,7 +64,7 @@ export function cuttings(ground: Ground, solid: (p: Point) => Corners) {
     return top;
   };
   /** Opens the ground over four corners. */
-  const open4 = (four: Point[]) => { const [a, b, c] = four, up = (b.z - a.z) * (c.x - a.x) - (b.x - a.x) * (c.z - a.z) > 0; for (const k of up ? [0, 1, 2, 0, 2, 3] : [0, 2, 1, 0, 3, 2]) lids.push(four[k].x, ground(four[k].x, four[k].z) + 0.18, four[k].z); };
+  const open4 = (four: Point[]) => { const [a, b, c] = four, up = (b.z - a.z) * (c.x - a.x) - (b.x - a.x) * (c.z - a.z) > 0; for (const k of up ? [0, 1, 2, 0, 2, 3] : [0, 2, 1, 0, 3, 2]) vertex(four[k]); };
   // A platform can run through a tunnel mouth or under a short street between two open ends.
   const platform = (a: Point, b: Point, c: Point, covered: (x: number, y: number, z: number) => boolean,
     roofs = [a, b, c].map((p) => covered(p.x, p.y, p.z))) => {
@@ -82,11 +92,44 @@ export function cuttings(ground: Ground, solid: (p: Point) => Corners) {
       return;
     }
     if ([a, b, c].every((p) => p.y >= ground(p.x, p.z))) return;
-    for (const p of (b.z - a.z) * (c.x - a.x) > (b.x - a.x) * (c.z - a.z) ? [a, b, c] : [a, c, b]) lids.push(p.x, ground(p.x, p.z) + 0.18, p.z);
+    for (const p of (b.z - a.z) * (c.x - a.x) > (b.x - a.x) * (c.z - a.z) ? [a, b, c] : [a, c, b]) vertex(p);
   };
-  let platformAt: Ground | undefined;
+  function drawWall(wall: Float64Array, platformAt?: Ground) {
+    const [own, gravel, start, length, ax, az, ay, aw, au, av, ae, ah, bx, bz, by, bw, bu, bv, be, bh] = wall;
+    const c = solid({ x: ax, y: ay + 0.2, z: az }), bed4 = [ay, by], low = [ay - 0.1, by - 0.1], edge = [ae, be], high = [ah, bh];
+    const out: [number, number, number] = [au, 0, av], back: [number, number, number] = [-au, 0, -av], none: Four = [0, 0, 0, 0];
+    const STEP = 1, parts = Math.max(1, Math.round(length / STEP)), mix = (v: number[], t: number) => v[0] + (v[1] - v[0]) * t;
+    const spot = (t: number, more: number, y: number): Point => {
+      const x = ax + au * (aw + more), z = az + av * (aw + more);
+      return { x: x + (bx + bu * (bw + more) - x) * t, y, z: z + (bz + bv * (bw + more) - z) * t };
+    };
+    /** What lies beyond the wall at a part of it: the height of another bed, or how far away the next bed is if only a sliver of ground stands between the two. */
+    const look = (k: number) => { const t = (k + 0.5) / parts, near = spot(t, 0.6, 0), top = bedAt(near.x, near.z, own); if (top > -Infinity) return { top, gap: 0, far: 0 }; for (let gap = 1.5; gap <= SLIVER; gap++) { const p = spot(t, gap, 0), far = bedAt(p.x, p.z, own); if (far > -Infinity) return Math.abs(far - mix(bed4, t)) < 1 ? { top, gap, far } : { top, gap: 0, far: 0 }; } return { top, gap: 0, far: 0 }; };
+    const seen = Array.from({ length: parts + 2 }, (_, k) => look(k - 1));
+    if (platformAt) for (let k = 0; k < parts; k++) {
+      const t = (k + 0.5) / parts, p = spot(t, 0, 0), y = platformAt(p.x, p.z);
+      if (Math.abs(y - mix(bed4, t)) < 2) seen[k + 1] = { top: y - 0.15, gap: 0, far: 0 };
+    }
+    for (let from = 0; from < parts; ) {
+      const { top, gap, far } = seen[from + 1], open = top > -Infinity; let to = from + 1;
+      while (!gap && to < parts && !seen[to + 1].gap && (seen[to + 1].top === top || Math.abs(seen[to + 1].top - top) < 0.3)) to++;
+      const first = from, [s, e] = [from / parts, to / parts], y = [s, e].map((t) => mix(low, t)), up = [s, e].map((t) => (open ? top + 0.15 : mix(high, t))), ground = [s, e].map((t) => mix(edge, t) - 0.4); from = to;
+      if (gap) {
+        // A sliver of ground between two tracks goes, and the gravel goes on to the next bed. Where the sliver gets wider, a wall closes it.
+        const past = gap + 0.5, floor = [s, e].map((t) => mix(bed4, t)), l = 0.15 / (length || 1), four = [spot(s - l, -0.15, floor[0] - 0.03), spot(e + l, -0.15, floor[1] - 0.03), spot(e + l, past, far - 0.03), spot(s - l, past, far - 0.03)], u: Four = [1.6, 1.6, 1.6, 1.6];
+        c.quad(four[0], four[1], four[2], four[3], [0, 1, 0], u, [start, start + STEP, start + STEP, start], gravel); open4([spot(s, 0, 0), spot(e, 0, 0), spot(e, past - 0.2, 0), spot(s, past - 0.2, 0)]);
+        for (const [k, t] of [[first - 1, s], [first + 1, e]]) if (!seen[k + 1].gap && seen[k + 1].top === -Infinity) { const h = mix(high, t); c.quad(spot(t, 0, mix(low, t)), spot(t, past, mix(low, t)), spot(t, past, h), spot(t, 0, h), [(bx - ax) / (length || 1) * (t === s ? 1 : -1), 0, (bz - az) / (length || 1) * (t === s ? 1 : -1)], none, none, WALL); }
+        continue;
+      }
+      if (open && top - Math.min(...y) < 0.7) continue;
+      const quad = (a: number, b: number, l: number[], h: number[], normal: [number, number, number]) => c.quad(spot(s, a, l[0]), spot(e, a, l[1]), spot(e, b, h[1]), spot(s, b, h[0]), normal, none, l === h ? none : [l[0], l[1], h[1], h[0]], WALL);
+      quad(0, 0, y, up, back); quad(0, THICK, up, up, [0, 1, 0]);
+      if (!open) quad(THICK, THICK, ground, up, out);
+    }
+  }
   return {
-    lids, platform,
+    get lids() { return lids.subarray(0, used); },
+    platform,
     /** Close the exposed earth behind a lowered platform, never its boarding edge. */
     platformWall(a: Point, b: Point, out: [number, number, number], footing: Footing) {
       const steps = Math.ceil(Math.hypot(b.x - a.x, b.z - a.z) / 2);
@@ -103,8 +146,17 @@ export function cuttings(ground: Ground, solid: (p: Point) => Corners) {
       }
     },
     /** Builds the walls beside open tracks. It comes last, when the beds of all tracks are known, because no wall stands where another track lies. */
-    async finish(rest: () => Promise<void>, stands?: Ground) { platformAt = stands; for (const [i, wall] of walls.entries()) { if (i % 400 === 399) await rest(); wall(); } walls.length = 0; beds.clear(); },
+    async finish(rest: () => Promise<void>, stands?: Ground) {
+      for (const [i, wall] of walls.entries()) {
+        if (i % 400 === 399) await rest();
+        drawWall(wall, stands);
+      }
+      walls.length = 0;
+      beds.clear();
+      if (used !== lids.length) lids = lids.slice(0, used);
+    },
     add({ line, edges, sides, mouths, dark, gravel }: Piece) {
+      track++;
       const roofed = Boolean(mouths), n = line.length, at = [0]; for (let i = 1; i < n; i++) at.push(at[i - 1] + Math.hypot(line[i].x - line[i - 1].x, line[i].z - line[i - 1].z));
       const beside = (i: number, off: number, y: number): Point => ({ x: line[i].x + sides[i][0] * off, y, z: line[i].z + sides[i][1] * off });
       const land = (i: number, off: number) => ground(line[i].x + sides[i][0] * off, line[i].z + sides[i][1] * off);
@@ -133,7 +185,7 @@ export function cuttings(ground: Ground, solid: (p: Point) => Corners) {
         if (!roofed && !open) continue;
         if (!roofed) {
           const ring = [beside(i, -wide(i, -1), 0), beside(j, -wide(j, -1), 0), beside(j, wide(j, 1), 0), beside(i, wide(i, 1), 0)], xs = ring.map((p) => p.x), zs = ring.map((p) => p.z), box = [Math.min(...xs), Math.max(...xs), Math.min(...zs), Math.max(...zs)];
-          const floor: Bed = { of: line, box, sides: ring.flatMap((a, k) => { const b = ring[(k + 1) % 4], u = b.x - a.x, w = b.z - a.z; return [-w, u, w * a.x - u * a.z]; }), y: (bed[i] + bed[j]) / 2 };
+          const floor: Bed = { of: track, box, sides: ring.flatMap((a, k) => { const b = ring[(k + 1) % 4], u = b.x - a.x, w = b.z - a.z; return [-w, u, w * a.x - u * a.z]; }), y: (bed[i] + bed[j]) / 2 };
           for (let x = Math.floor(box[0] / ROOM); x <= Math.floor(box[1] / ROOM); x++) for (let z = Math.floor(box[2] / ROOM); z <= Math.floor(box[3] / ROOM); z++) { const key = x * 1e5 + z, list = beds.get(key); if (list) list.push(floor); else beds.set(key, [floor]); }
         }
         for (const way of [-1, 1]) {
@@ -156,33 +208,10 @@ export function cuttings(ground: Ground, solid: (p: Point) => Corners) {
           } else if (lone) {
             // The wall stands a little over the street, and is lower where the cutting begins. Beside a higher track it only reaches up to that one, and beside one as low as this there is none.
             const high = [i, j].map((k, m) => Math.max(bed[k], edge[m] + PARAPET * Math.min(1, under[k] / 1.2)));
-            walls.push(() => {
-              const STEP = 1, parts = Math.max(1, Math.round((at[j] - at[i]) / STEP)), mix = (v: number[], t: number) => v[0] + (v[1] - v[0]) * t;
-              const spot = (t: number, more: number, y: number): Point => { const p = beside(i, way * (wide(i, way) + more), y), q = beside(j, way * (wide(j, way) + more), y); return { x: p.x + (q.x - p.x) * t, y, z: p.z + (q.z - p.z) * t }; };
-              /** What lies beyond the wall at a part of it: the height of another bed, or how far away the next bed is if only a sliver of ground stands between the two. */
-              const look = (k: number) => { const t = (k + 0.5) / parts, near = spot(t, 0.6, 0), top = bedAt(near.x, near.z, line); if (top > -Infinity) return { top, gap: 0, far: 0 }; for (let gap = 1.5; gap <= SLIVER; gap++) { const p = spot(t, gap, 0), far = bedAt(p.x, p.z, line); if (far > -Infinity) return Math.abs(far - mix(bed4, t)) < 1 ? { top, gap, far } : { top, gap: 0, far: 0 }; } return { top, gap: 0, far: 0 }; };
-              const bed4 = [bed[i], bed[j]], seen = Array.from({ length: parts + 2 }, (_, k) => look(k - 1));
-              if (platformAt) for (let k = 0; k < parts; k++) {
-                const t = (k + 0.5) / parts, p = spot(t, 0, 0), y = platformAt(p.x, p.z);
-                if (Math.abs(y - mix(bed4, t)) < 2) seen[k + 1] = { top: y - 0.15, gap: 0, far: 0 };
-              }
-              for (let from = 0; from < parts; ) {
-                const { top, gap, far } = seen[from + 1], open = top > -Infinity; let to = from + 1;
-                while (!gap && to < parts && !seen[to + 1].gap && (seen[to + 1].top === top || Math.abs(seen[to + 1].top - top) < 0.3)) to++;
-                const first = from, [s, e] = [from / parts, to / parts], y = [s, e].map((t) => mix(low, t)), up = [s, e].map((t) => (open ? top + 0.15 : mix(high, t))), ground = [s, e].map((t) => mix(edge, t) - 0.4); from = to;
-                if (gap) {
-                  // A sliver of ground between two tracks goes, and the gravel goes on to the next bed. Where the sliver gets wider, a wall closes it.
-                  const past = gap + 0.5, floor = [s, e].map((t) => mix(bed4, t)), l = 0.15 / (at[j] - at[i] || 1), four = [spot(s - l, -0.15, floor[0] - 0.03), spot(e + l, -0.15, floor[1] - 0.03), spot(e + l, past, far - 0.03), spot(s - l, past, far - 0.03)], u: Four = [1.6, 1.6, 1.6, 1.6];
-                  c.quad(four[0], four[1], four[2], four[3], [0, 1, 0], u, [at[i], at[i] + STEP, at[i] + STEP, at[i]], gravel); open4([spot(s, 0, 0), spot(e, 0, 0), spot(e, past - 0.2, 0), spot(s, past - 0.2, 0)]);
-                  for (const [k, t] of [[first - 1, s], [first + 1, e]]) if (!seen[k + 1].gap && seen[k + 1].top === -Infinity) { const h = mix(high, t); c.quad(spot(t, 0, mix(low, t)), spot(t, past, mix(low, t)), spot(t, past, h), spot(t, 0, h), [(line[j].x - line[i].x) / (at[j] - at[i] || 1) * (t === s ? 1 : -1), 0, (line[j].z - line[i].z) / (at[j] - at[i] || 1) * (t === s ? 1 : -1)], none, none, WALL); }
-                  continue;
-                }
-                if (open && top - Math.min(...y) < 0.7) continue;
-                const quad = (a: number, b: number, l: number[], h: number[], normal: [number, number, number]) => c.quad(spot(s, a, l[0]), spot(e, a, l[1]), spot(e, b, h[1]), spot(s, b, h[0]), normal, none, l === h ? none : [l[0], l[1], h[1], h[0]], WALL);
-                quad(0, 0, y, up, back); quad(0, THICK, up, up, [0, 1, 0]);
-                if (!open) quad(THICK, THICK, ground, up, out);
-              }
-            });
+            // A closure here would keep the full track and both edges for just one wall.
+            walls.push(new Float64Array([track, gravel, at[i], at[j] - at[i],
+              line[i].x, line[i].z, bed[i], wide(i, way), sides[i][0] * way, sides[i][1] * way, edge[0], high[0],
+              line[j].x, line[j].z, bed[j], wide(j, way), sides[j][0] * way, sides[j][1] * way, edge[1], high[1]]));
           }
         }
       }
@@ -210,8 +239,8 @@ export function cuttings(ground: Ground, solid: (p: Point) => Corners) {
 }
 
 /** Opens the ground under the lids: where one can be seen, whatever was drawn there counts as far away, so what lies below shows. Those pixels keep the number `OPENED` in the stencil, so neither a shadow nor the paving of a street covers them. */
-export function openGround(lids: number[], flat: boolean) {
-  const shape = new THREE.BufferGeometry().setAttribute("position", new THREE.Float32BufferAttribute(lids, 3));
+export function openGround(lids: Float32Array, flat: boolean) {
+  const shape = letGo(new THREE.BufferGeometry().setAttribute("position", new THREE.BufferAttribute(lids, 3)));
   const ink = (code: string, more: THREE.ShaderMaterialParameters) => new THREE.ShaderMaterial({ vertexShader: "void main() { gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }", fragmentShader: `void main() { ${code} }`, stencilWrite: true, ...more });
   // The first pass finds where a lid can be seen. On a map without hills nothing hides one yet when it is drawn. The second one takes away what was drawn there, and turns the number in the stencil around, into `OPENED`.
   const found = ink("gl_FragColor = vec4(1.0);", { colorWrite: false, depthWrite: false, depthTest: !flat, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -4, stencilRef: 255 - OPENED, stencilZPass: THREE.ReplaceStencilOp });

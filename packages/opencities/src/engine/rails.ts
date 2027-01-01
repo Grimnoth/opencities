@@ -75,7 +75,9 @@ const RECENT = 20;
 /** How far across a corner is, in 256ths of a meter, and what it belongs to, in hundredths, are kept in two bytes each. `rail-shaders.ts` turns them back. */
 export const FINE = { across: 256, what: 100 };
 const whole = (v: number) => Math.max(-32767, Math.min(32767, Math.round(v)));
-/** Triangles collected for one square of the map, in lists of plain numbers that double when they are full. London has over a million corners. */
+/** London has over a million corners. Leave less spare room once a square has thousands. */
+const grow = (size: number) => size < 4096 ? size * 2 : Math.ceil(size * 1.25);
+/** Triangles collected for one square of the map. */
 export class Corners {
   private corners = 0; private many = 0; private place = new Float32Array(192); private facing = new Int8Array(256); private about = new Int16Array(128); private along = new Float32Array(64); private rises: Float32Array | null = null; private index = new Uint32Array(384);
   get empty() { return !this.many; }
@@ -87,7 +89,7 @@ export class Corners {
       if (this.place[q] === x && this.place[q + 2] === z && this.place[q + 1] === y && this.along[j] === t && this.about[j * 2] === across && this.about[j * 2 + 1] === what && this.facing[m] === nx && this.facing[m + 1] === ny && this.facing[m + 2] === nz && (this.rises?.[j] ?? 0) === Math.fround(rise)) return j;
     }
     const i = this.corners++, a = i * 3, b = i * 4;
-    if (a === this.place.length) { const place = new Float32Array(a * 2), about = new Int16Array(i * 4), along = new Float32Array(i * 2), facing = new Int8Array(b * 2); place.set(this.place); about.set(this.about); along.set(this.along); facing.set(this.facing); this.place = place; this.about = about; this.along = along; this.facing = facing; }
+    if (a === this.place.length) { const size = grow(i), place = new Float32Array(size * 3), about = new Int16Array(size * 2), along = new Float32Array(size), facing = new Int8Array(size * 4); place.set(this.place); about.set(this.about); along.set(this.along); facing.set(this.facing); this.place = place; this.about = about; this.along = along; this.facing = facing; }
     const { place, about, along, facing } = this;
     place[a] = p.x; place[a + 1] = p.y; place[a + 2] = p.z; about[i * 2] = across; about[i * 2 + 1] = what; along[i] = v;
     if (rise && !this.rises) this.rises = new Float32Array(place.length / 3);
@@ -96,7 +98,7 @@ export class Corners {
     return i;
   }
   private side(i: number, j: number, k: number) {
-    if (this.many + 3 > this.index.length) { const more = new Uint32Array(this.index.length * 2); more.set(this.index); this.index = more; }
+    if (this.many + 3 > this.index.length) { const more = new Uint32Array(grow(this.index.length)); more.set(this.index); this.index = more; }
     this.index[this.many++] = i; this.index[this.many++] = j; this.index[this.many++] = k;
   }
   private open: number[] = [];
@@ -356,6 +358,7 @@ export async function buildRails(data: Rails, ground: Ground, skin: Skin, rest: 
     const line = track[0] === STREET ? [] : lineOf(track, 1), whole = line.reduce((l, p, i) => (i ? l + Math.hypot(p.x - line[i - 1].x, p.z - line[i - 1].z) : 0), 0), ends = line.length ? [joined(i, line, 0), joined(i, line, 1)] : [[], []], [first, last] = ends.map((e) => e.at(-1)?.gone ?? 0);
     laidOut.push({ ends, whole, first, clear: Math.max(first, whole - last), carries: [], under: [], near: [] });
   }
+  rests.clear();
   for (const { ends } of laidOut) for (const list of ends) for (let i = 0; i + 1 < list.length; i++) { const [a, b] = [list[i], list[i + 1]]; if (a.on === b.on) laidOut[a.on].carries.push([Math.min(a.along, b.along), Math.max(a.along, b.along)]); }
   const inside = (list: Span[], at: number) => list.some(([from, to]) => at >= from && at <= to);
   /** Where other tracks cross a piece of this one, which starts so many meters along: `under` is where the ties of the other one carry both, and `near` is where the ties of one reach the rails of the other. The longer track keeps its ties. */
@@ -397,7 +400,10 @@ export async function buildRails(data: Rails, ground: Ground, skin: Skin, rest: 
   /** Whether a track on a bridge goes on from the end of another one. */
   const bridged = (own: number, p: Point) => others(own, p.x, p.z, 0.3, (_, __, y, low) => !low && Math.abs(y - p.y) < 1);
   /** The rails at switches, which go over all the ties. */
+  // Keep only the finished quads, not closures over whole tracks and their beds.
   const later: (() => void)[] = [];
+  const strip = (over: Corners, a: Point, b: Point, c: Point, d: Point, from: number, to: number, kind: number | [number, number, number, number]) =>
+    over.quad(a, b, c, d, [0, 1, 0], [-1.35, 1.35, 1.35, -1.35], [from, from, to, to], kind);
   // A long stretch through a crowded yard costs much more than a short siding.
   let since = performance.now();
   for (const [index, track] of data.tracks.entries()) {
@@ -407,6 +413,7 @@ export async function buildRails(data: Rails, ground: Ground, skin: Skin, rest: 
     const carried = track[0] === 6, roofed = track[0] >= ROOFED, bridge = track[0] > 1 && !carried && !roofed, posted = track[0] < 4, laid = onGround(track[0]) ? beds(index, lineOf(track, 1), roofed) : null, line = laid?.line ?? lineOf(track, 1);
     let gone = 0, post = 9;
     const { ends, whole, under: held, near } = laidOut[index], joint = ends.map((e) => e.at(-1)?.gone ?? 0), clear = Math.max(joint[0], whole - joint[1]);
+    delete laidOut[index];
     // At a switch the ties of the main track are long enough to carry both.
     // A short crossover lies on ties all the way, so each end has its part of them.
     if (joint[0] + joint[1] > whole) ends.forEach((list, k) => { const to = Math.max(whole / 2, whole - joint[1 - k]), last = list.findIndex((e) => e.gone >= to); if (last < 1) return; const a = list[last - 1], b = list[last], t = (to - a.gone) / (b.gone - a.gone || 1), mix = (u: number, v: number) => u + (v - u) * t; list.length = last; list.push({ ...a, gone: to, p: { x: mix(a.p.x, b.p.x), y: mix(a.p.y, b.p.y), z: mix(a.p.z, b.p.z) }, along: mix(a.along, b.along), off: mix(a.off, b.off) }); });
@@ -439,15 +446,17 @@ export async function buildRails(data: Rails, ground: Ground, skin: Skin, rest: 
       const lay = (from: number, to: number, only: number) => {
         if (to - from < 0.01) return;
         const at = (off: number, d: number): Point => { const a = beside(i, off, 0), b = beside(i + 1, off, 0), t = (d - v[0]) / (long || 1); return { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t, z: a.z + (b.z - a.z) * t }; };
-        over.quad(at(-1.35, from), at(1.35, from), at(1.35, to), at(-1.35, to), [0, 1, 0], [-1.35, 1.35, 1.35, -1.35], [from, from, to, to], shade(BED + only));
+        const a = at(-1.35, from), b = at(1.35, from), c = at(1.35, to), d = at(-1.35, to), kind = shade(BED + only);
+        if (only === RAILS) later.push(strip.bind(null, over, a, b, c, d, from, to, kind));
+        else strip(over, a, b, c, d, from, to, kind);
       };
       const start = Math.max(gone, joint[0]), stop = Math.min(gone + long, clear); let done = start;
       for (const [from, to] of held) if (to > start && from < stop) { lay(done, Math.min(stop, from), 0); done = Math.max(done, to); }
       lay(done, stop, 0);
       // The rails of both go over the ties of both.
-      let bare = start; for (const [from, to] of near) if (to > start && from < stop) { const p = Math.max(bare, from), q = Math.min(stop, to); later.push(() => lay(p, q, RAILS)); bare = Math.max(bare, q); }
-      if (gone < joint[0]) { const to = Math.min(gone + long, joint[0]); later.push(() => lay(v[0], to, RAILS)); }
-      if (gone + long > clear) { const from = Math.max(gone, clear); later.push(() => lay(from, v[2], RAILS)); }
+      let bare = start; for (const [from, to] of near) if (to > start && from < stop) { const p = Math.max(bare, from), q = Math.min(stop, to); lay(p, q, RAILS); bare = Math.max(bare, q); }
+      if (gone < joint[0]) lay(v[0], Math.min(gone + long, joint[0]), RAILS);
+      if (gone + long > clear) lay(Math.max(gone, clear), v[2], RAILS);
       /** A bar along the track: how far from its middle, how wide, and its height over the rails. */
       const bar = (off: number, wide: number, low: number, high: number, kind: number, from = 0, to = 1) => {
         const at = (k: number, t: number, up: number): Point => { const a = beside(i, off + k * wide / 2, -up), b = beside(i + 1, off + k * wide / 2, -up); return { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t, z: a.z + (b.z - a.z) * t }; };
@@ -492,10 +501,14 @@ export async function buildRails(data: Rails, ground: Ground, skin: Skin, rest: 
       gone += long;
     }
   }
+  crossing.clear();
+  met.clear();
+  laidOut.length = 0;
   for (const lay of later) {
     if (performance.now() - since > 12) { await rest(); since = performance.now(); }
     lay();
   }
+  later.length = 0;
   await rest();
   const viaducts = data.viaducts?.length ? drawViaducts(data.viaducts.map((v) => ({ ...v, path: lineOf(v.line) })), ground, squareAt) : null;
   await rest();
