@@ -1,0 +1,176 @@
+{
+  "id": "kz/baikonur",
+  "name": "Baikonur",
+  "region": "Kyzylorda Region",
+  "country": "Kazakhstan",
+  "names": {
+    "zh": {
+      "name": "拜科努爾",
+      "region": "克孜勒奥尔达州"
+    },
+    "es": {
+      "name": "Baikonur",
+      "region": "Provincia de Kyzylorda"
+    },
+    "fr": {
+      "name": "Baïkonour",
+      "region": "Oblys de Kyzylorda"
+    },
+    "ja": {
+      "name": "バイコヌール",
+      "region": "クズロルダ州"
+    },
+    "de": {
+      "name": "Baikonur",
+      "region": "Gebiet Qysylorda"
+    },
+    "pt": {
+      "name": "Baikonur",
+      "region": "Qyzylorda"
+    },
+    "it": {
+      "name": "Baıqońyr",
+      "region": "Regione di Qyzylorda"
+    },
+    "ko": {
+      "name": "바이코누르",
+      "region": "키질로르다주"
+    },
+    "hi": {
+      "name": "बायकोनूर",
+      "region": "किज़िलओरदा प्रांत"
+    },
+    "pl": {
+      "name": "Bajkonur",
+      "region": "Obwód kyzyłordyński"
+    },
+    "ru": {
+      "name": "Байконур",
+      "region": "Кызылординская область"
+    },
+    "he": {
+      "name": "בייקונור"
+    },
+    "fi": {
+      "name": "Baikonur",
+      "region": "Qızılordan alue"
+    },
+    "ar": {
+      "name": "بايكونور",
+      "region": "أوبليس كيزيلوردا"
+    },
+    "id": {
+      "name": "Baykonur",
+      "region": "Provinsi Kyzylorda"
+    },
+    "tr": {
+      "name": "Baykonur",
+      "region": "Kızılorda Eyaleti"
+    },
+    "vi": {
+      "name": "Baikonur",
+      "region": "Kyzylorda"
+    }
+  },
+  "kind": "city",
+  "center": [
+    45.624,
+    63.318
+  ],
+  "reach": 3500,
+  "population": 33817,
+  "populationSource": "https://www.openstreetmap.org/relation/5295657",
+  "qualifies": "Baikonur has about 33,817 people.",
+  "osm": "relation/5295657",
+  "wikidata": "Q165413",
+  "within": null,
+  "alone": {
+    "source": "https://www.openstreetmap.org/relation/5295657",
+    "checked": "2027-01-01"
+  },
+  "style": "baikonur",
+  "maintainers": [
+    "dickinsonre"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 7747,
+    "drawn": 7747,
+    "recorded": 29,
+    "floors": 115,
+    "guessed": 7603,
+    "sections": 5,
+    "bridges": 1,
+    "trees": 10205,
+    "mappedTrees": 2
+  },
+  "relief": 25,
+  "built": "2027-01-01",
+  "added": "2027-01-01",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "dickinsonre",
+      "license": "CC0-1.0",
+      "url": "https://github.com/dickinsonre/opencities",
+      "used": "Shape of Soyuz Rocket Monument"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "n687004063",
+      "name": "Soyuz Rocket Monument"
+    },
+    {
+      "id": "w1292073070",
+      "name": "Church of St George",
+      "wikidata": "Q97664618",
+      "names": {
+        "ru": "Храм Святого Великомученика Георгия Победоносца"
+      }
+    },
+    {
+      "id": "w173310491",
+      "name": "City Palace of Culture"
+    },
+    {
+      "id": "w173258060",
+      "name": "Hotel Baikonur"
+    },
+    {
+      "id": "w172581148",
+      "name": "Gagarin's Summer House"
+    }
+  ],
+  "view": {
+    "at": [
+      45.6281,
+      63.32059
+    ],
+    "facing": 55,
+    "distance": 60,
+    "rise": 0.26
+  },
+  "walk": {
+    "at": [
+      45.62807,
+      63.32071
+    ],
+    "facing": 40,
+    "rise": 0.1
+  },
+  "private": [
+    "n9725602497"
+  ]
+}

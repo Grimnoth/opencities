@@ -1,0 +1,22 @@
+{
+  "id": "w64913239",
+  "name": "Chai à vin",
+  "by": "omartineau",
+  "facts": {
+    "height": {
+      "value": 16.58,
+      "source": "https://data.geopf.fr/telechargement/download/LiDARHD-NUALID/NUALHD_1-0__LAZ_LAMB93_ID_2024-12-20/LHD_FXX_0559_6930_PTS_LAMB93_IGN69.copc.laz",
+      "checked": "2026-12-29"
+    }
+  },
+  "shapeSources": [
+    "https://api.openstreetmap.org/api/0.6/way/64913239/full.json",
+    "https://data.geopf.fr/telechargement/download/LiDARHD-NUALID/NUALHD_1-0__LAZ_LAMB93_ID_2024-12-20/LHD_FXX_0559_6930_PTS_LAMB93_IGN69.copc.laz",
+    "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+    "https://www.data.gouv.fr/datasets/mnt-lidar-hd",
+    "https://geoservices.ign.fr/bdortho",
+    "https://commons.wikimedia.org/wiki/File:Ancien_chai_%C3%A0_vin_(Rouen).JPG",
+    "https://rouen.fr/swiz"
+  ],
+  "notes": "The original brickwork and projecting concrete canopy follow the Commons view. Roof lights follow the laser profiles and orthophoto. Colours, vents and loading openings are estimates. The mural is omitted."
+}

@@ -42,6 +42,8 @@ export function signStyle({ center, id, kind, contains }, at) {
     return at && contains && !contains(at) ? "generic" : own;
   }
   if (!own || (at && styleFor({ lat: at[0], lon: at[1], country }) !== own)) return "generic";
+  // The regional box also covers independent cities, including Culver City and West Hollywood.
+  if (own === "los-angeles" && (id !== "us/los-angeles" || (at && contains && !contains(at)))) return "generic";
   return own;
 }
 

@@ -345,7 +345,8 @@ A job lets Claude read every new version, and shows the answer as the check `cla
 - **You still review and decide.** When Claude is wrong, say so in a comment and go on. It reads only text, and a long pull request in parts, so look at the map yourself, and for mistakes between two parts.
 - **A city or a building that it stops comes off your list,** unless you started on it or claimed it. It comes back with a new version that passes, when Claude isn't sure, or when the contributor answers that Claude is wrong.
 - **The map of a new place is looked at too,** by `scene-check.mjs`. A likely fault stops the pull request, and warnings stand in the comment under "For the reviewer". If it couldn't run, start it yourself.
-- **To run Claude again,** open "Claude review" under Actions and type the number.
+- **William's own pull requests aren't read.** They show a yellow dot, "William's own, so Claude doesn't read it and a person decides". None of them lands by itself, also no small one. He clears them, and for anybody else's Go Claude has to read it first.
+- **To run Claude again,** or on one of William's, open "Claude review" under Actions and type the number.
 - **It also writes [decision cards](decision-cards.md#cards-by-claude)** while the repository variable `DECISION_CARDS` is `on`. The [deeper reader](deep-reader.md) is off.
 
 ### The second read
@@ -459,7 +460,7 @@ Scripts sort every pull request by its files, and neither lane waits for the oth
 
 `release` is the newest version of `main` whose checks passed. The live site follows it only while the repository variable `SLIM_RELEASE` is `on`. Otherwise it follows the newest `main`, passed or not. `site/scripts/release.mjs` has the rules, and [shared-map.md](shared-map.md#publish-only-versions-that-passed) says how to switch it on and back.
 
-- **It moves while the repository variable `RELEASE` is `on`,** at most once every `RELEASE_MINUTES` minutes, and only forward, to a version that passed. Never push to it by hand. Vercel builds `slim`, a small copy of it.
+- **It moves while the repository variable `RELEASE` is `on`,** at most once every `RELEASE_MINUTES` minutes, or at the times of day in `RELEASE_TIMES` when that is set (such as `07:00,19:00`, in New York), and only forward, to a version that passed. Never push to it by hand. Vercel builds `slim`, a small copy of it.
 - **Before each move, "Full check" builds every place from nothing,** in about 20 minutes. To see its result sooner, start it on GitHub by hand.
 - **When a version fails,** `release` stays where it is. If nothing passes for an hour, or no full check gives an answer twice, an issue names the first version that failed. Fix or revert that one on `main`, unless the job [does it by itself](#when-a-change-breaks-main). If somebody stopped the check, start it again. If somebody stopped the check, start it again.
 

@@ -1,0 +1,29 @@
+{
+ "id": "w26385436",
+ "name": "Christie Corporate Centre",
+ "by": "jernejk",
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/26385436"
+ ],
+ "notes": "The outline and height follow the map. The colour and the kind of windows are estimated from street photos.",
+ "sections": [
+  {
+   "outline": [
+    [-27.4649666, 153.0293037],
+    [-27.4647734, 153.0291164],
+    [-27.4647151, 153.0291873],
+    [-27.4644995, 153.0289747],
+    [-27.4645938, 153.0288532],
+    [-27.4646342, 153.0288937],
+    [-27.4647734, 153.0287115],
+    [-27.4649845, 153.028919],
+    [-27.4649217, 153.029],
+    [-27.4650789, 153.0291519]
+   ],
+   "top": 50,
+   "wall": "#c4bba9",
+   "roofColor": "#a5a6a2",
+   "windows": "separate"
+  }
+ ]
+}

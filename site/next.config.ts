@@ -26,6 +26,8 @@ const RENAMED = { Fatmanzbx: "zhou-boxuan" };
 
 const config: NextConfig = {
   devIndicators: false,
+  // Pages that are open during a release go on with the version they have. Vercel names its own builds, but not one made on GitHub: https://vercel.com/docs/skew-protection#custom-deployment-id
+  deploymentId: process.env.DEPLOYMENT_ID || undefined,
   env: {
     // The version of main that this build is made from, for /api/version. The slim copy has a commit of its own.
     LIVE_COMMIT: slimOf(join(import.meta.dirname, ".."))?.commit ?? process.env.VERCEL_GIT_COMMIT_SHA ?? "",

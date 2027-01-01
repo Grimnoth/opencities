@@ -50,7 +50,9 @@ export async function addAbout(folder, say, { extract } = {}) {
   const [lat, lon] = place.center, half = scene.reach / 111320, wide = half / Math.cos((lat * Math.PI) / 180), box = [lat - half, lon - wide, lat + half, lon + wide].map((n) => Number(n.toFixed(5)));
   const kinds = ['["addr:housenumber"]', '["opening_hours"]', '["fee"]', '["ref:GB:nhle"]', '["HE_ref"]', '["ref:nrhp"]', '["building:material"]'], buildings = {};
   const homes = new Set(place.private), add = (id, more) => { if (drawn.has(id) && !homes.has(id) && Object.keys(more).length) buildings[id] = { ...buildings[id], ...more }; };
-  if (extract) { const [found] = (await import("./extract.mjs")).readExtract(extract, [['way["building"]', 'relation["building"]']], box); for (const e of found) add(`${e.type[0]}${e.id}`, fromMap(e.tags)); }
+  // The map also draws the buildings that stand across its edge. A city that says `acrossEdge` reads their addresses too, a little beyond the edge. The site bundles this file, so the builder's records are only loaded here.
+  const { readsAcrossEdge } = await import("./records.mjs"), more = readsAcrossEdge([lat, lon]) ? 0.1 : 0, wider = [box[0] - half * more, box[1] - wide * more, box[2] + half * more, box[3] + wide * more];
+  if (extract) { const [found] = (await import("./extract.mjs")).readExtract(extract, [['way["building"]', 'relation["building"]']], wider); for (const e of found) add(`${e.type[0]}${e.id}`, fromMap(e.tags)); }
   else {
     // A big city's addresses are too much for one question.
     const rows = Math.max(1, Math.round(scene.reach / 2000));

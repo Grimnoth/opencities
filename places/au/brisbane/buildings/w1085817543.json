@@ -1,0 +1,45 @@
+{
+ "id": "w1085817543",
+ "name": "Ciao Papi",
+ "by": "jernejk",
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/1085817543",
+  "https://commons.wikimedia.org/wiki/File:Howard_Smith_Wharves,_Brisbane_in_Oct_2019,_02.jpg"
+ ],
+ "notes": "The plan follows OpenStreetMap. The low flat roof and the colors are estimated from a photo from the cliff.",
+ "sections": [
+  {
+   "outline": [
+    [-27.463781, 153.038598],
+    [-27.4637675, 153.0386183],
+    [-27.4636103, 153.0385221],
+    [-27.4636867, 153.0384057],
+    [-27.4638439, 153.0385069],
+    [-27.4638304, 153.0385272],
+    [-27.4638528, 153.0385474],
+    [-27.4638034, 153.0386183]
+   ],
+   "top": 4,
+   "wall": "#d8d3c6",
+   "roofColor": "#8d9491",
+   "windows": "glass"
+  },
+  {
+   "outline": [
+    [-27.4637816, 153.0386023],
+    [-27.4637672, 153.038624],
+    [-27.463599, 153.0385211],
+    [-27.4636807, 153.0383965],
+    [-27.4638489, 153.0385048],
+    [-27.4638345, 153.0385265],
+    [-27.4638585, 153.0385481],
+    [-27.4638056, 153.038624]
+   ],
+   "base": 4,
+   "top": 4.45,
+   "wall": "#eceae2",
+   "roofColor": "#b9beba",
+   "windows": "none"
+  }
+ ]
+}

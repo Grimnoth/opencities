@@ -26,7 +26,9 @@ test("a kind of file or setting that five places have is built, without anybody 
   assert.deepEqual(kindsLeft(five, ["us/a", "x/e"]), [], "the sample has it");
   const both = five.map((p) => (p.id === "x/b" ? { ...p, kinds: [...p.kinds, "tallGrass"] } : p)), more = ["e", "f", "g", "h"].map((n) => place(`y/${n}`, ["tallGrass"]));
   assert.deepEqual(kindsLeft([...both, ...more], ["us/a"]), ["x/b"], "one place for two kinds");
-  assert.deepEqual(kindsLeft([place("us/a", []), ...four, place("x/e", ["paths.json"])].map((p) => ({ ...p, kinds: p.kinds.map((k) => (k === "paths.json" ? "LESSONS.md" : k)) })), ["us/a"]), [], "the site doesn't read it");
+  for (const file of ["LESSONS.md", "layers.json"]) {
+    assert.deepEqual(kindsLeft(five.map((p) => ({ ...p, kinds: p.kinds.map((k) => (k === "paths.json" ? file : k)) })), ["us/a"]), [], `the site doesn't read ${file}`);
+  }
 });
 
 test("the sample is nearly complete by itself, so builds stay quick", () => {

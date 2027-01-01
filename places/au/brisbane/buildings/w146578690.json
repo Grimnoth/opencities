@@ -1,0 +1,24 @@
+{
+ "id": "w146578690",
+ "name": "Queensland Rail Rail Centre 1",
+ "by": "jernejk",
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/146578690"
+ ],
+ "notes": "The outline and height follow the map. The colour and the kind of windows are estimated from street photos.",
+ "sections": [
+  {
+   "outline": [
+    [-27.4664757, 153.0253906],
+    [-27.4665611, 153.0254716],
+    [-27.4663545, 153.0257348],
+    [-27.4661209, 153.025507],
+    [-27.466323, 153.0252387]
+   ],
+   "top": 55,
+   "wall": "#ab9a86",
+   "roofColor": "#a5a6a2",
+   "windows": "bands"
+  }
+ ]
+}

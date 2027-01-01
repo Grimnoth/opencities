@@ -1,7 +1,8 @@
-import { clearedBy, clearWords, heldBy, keepersOf, MARK, forPlaces, mayClear, mergersOf, objection, openHeads, pullUrl, RELEASED, same, twinsOf, UNLISTED, UNSURE } from "../../scripts/clearing.mjs";
+import { clearedBy, clearWords, heldBy, keepersOf, MARK, forPlaces, mayClear, mergersOf, objection, openHeads, pullUrl, RELEASED, REPO, same, twinsOf, UNLISTED, UNSURE } from "../../scripts/clearing.mjs";
 import { SITE } from "./brand.ts";
 import { cardKeyOf, claudeCardOf, newestCard, optionsOf, recordOf, shaOf, type Choice, type Comment, type Item, type RawPull } from "./decisions.ts";
 import { lastHold, MOVING, PROJECT, REQUIRED, standing, type Moving } from "./queue.ts";
+const OWNER = REPO.split("/")[0];
 
 // What Submit on /dev/approvals-queue does with somebody's decisions. Everything is written on GitHub in that person's own name, and nothing is kept here.
 // A Go is the same `train` mark that `npm run finish -- 31 --train` writes, on the very commit that the person saw. The next merge train then asks everything again, and lands it. The site itself never merges.
@@ -211,7 +212,8 @@ export function whyNot(d: Said, p: Pull | undefined, l: Pick<Look, "main" | "peo
   if (p.tags.nodes.some((t) => t.name === "hold")) return { why: "hold" };
   if (REQUIRED.some((name) => stands.checks.find((c) => c.name === name)?.result !== "pass")) return { why: "checks" };
   if (stands.claude === "fail") return { why: "claude" };
-  if (stands.claude !== "pass" && !unsure(p)) return { why: "waiting" };
+  // As in auto-merge.mjs: William's own, cleared by himself, doesn't wait for Claude.
+  if (stands.claude !== "pass" && !unsure(p) && !(same(p.author.login, me) && same(me, OWNER))) return { why: "waiting" };
   const blocked = objections(p, me, read);
   if (blocked) return blocked;
   const held = heldBy((p.assignees?.nodes ?? []).map((a) => a.login), me, forPlaces(files, l.places), keepersOf(p.said.nodes));

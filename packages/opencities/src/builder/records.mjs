@@ -59,6 +59,16 @@ export const finerIn = (center) => cityAt(center)?.finer ?? null;
 /** Whether tall trees lean over this city's homes, and its scan doesn't tell them from roofs. */
 export const isWooded = (center) => Boolean(cityAt(center)?.wooded);
 
+/** How large a building's low sections may be to be left out as light wells: `most` square meters, and `under` that share of its full height. Undefined keeps them all. */
+export const lightWells = (center) => cityAt(center)?.wells;
+/** How far, in half meters, a corner of a building's section may stand out from a straight wall and still be left out. 0 keeps every corner. */
+export const slightCorners = (center) => cityAt(center)?.slight ?? 0;
+/** Whether outlines of whole blocks go where the map also has each of their houses. */
+export const leavesOldBlocks = (center) => Boolean(cityAt(center)?.oldBlocks);
+/** Whether a downloaded map gives this city the addresses of buildings that stand across the map's edge. */
+export const readsAcrossEdge = (center) => Boolean(cityAt(center)?.acrossEdge);
+/** Whether the map already holds most of this city's street trees, so a treetop in the scan beside one is the same tree. */
+export const matchesTrees = (center) => Boolean(cityAt(center)?.trees?.matched);
 /** Buildings that a scan only sees as branches, by map id, where the map's own height is better. Only `npm run measure` uses it. */
 export const underTreesIn = (center) => new Set(cityAt(center)?.underTrees);
 
@@ -170,6 +180,8 @@ export const lighterBlocks = (center) => cityAt(center)?.lighter;
 
 /** How many mapped trees are drawn, where that is more than usual. */
 export const mostTreesIn = (center) => cityAt(center)?.mostTrees;
+/** The same for the trees that a photo or a satellite adds. */
+export const mostCanopyIn = (center) => cityAt(center)?.mostCanopy;
 
 /** Whether a city's list of trees holds every tree there is, so none are made up for its parks and woods. */
 export const everyTreeIn = (center) => Boolean(cityAt(center)?.trees?.every);
@@ -325,7 +337,7 @@ export async function addRecords(buildings, center, box, country, say, drawn = [
     // Where the map draws a whole block as one building, a city may know the houses in it.
     const split = await city.split?.(buildings, center, box, say);
     const extra = { sections: city.sections?.(pieces, buildings, drawn) ?? [], houses: city.houses?.(pieces, buildings.filter((b) => !isUndrawn(b.tags)).map(lineOf).filter((l) => l.length > 3), { center, ground }) ?? [] };
-    return added || split?.houses || extra.houses.length ? { added, source: city.source, ...(split?.source && { also: [split.source] }), ...extra, differ: differ.sort((a, b) => b[0] - a[0]).map(([, d]) => d) } : null;
+    return added || split?.houses || extra.houses.length ? { added, source: city.source, ...((split?.source || city.also) && { also: [...(split?.source ? [split.source] : []), ...(city.also ?? [])] }), ...extra, differ: differ.sort((a, b) => b[0] - a[0]).map(([, d]) => d) } : null;
   }
   if (!city.read) return null;
   // Numbers ending in 000000 stand for "not known" and are shared by many buildings.

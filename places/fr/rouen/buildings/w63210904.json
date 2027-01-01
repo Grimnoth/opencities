@@ -1,0 +1,26 @@
+{
+  "id": "w63210904",
+  "name": "Théâtre des Arts",
+  "by": "omartineau",
+  "facts": {
+    "height": {
+      "value": 31.7,
+      "source": "https://data.geopf.fr/telechargement/download/LiDARHD-NUALID/NUALHD_1-0__LAZ_LAMB93_ID_2024-12-20/LHD_FXX_0561_6929_PTS_LAMB93_IGN69.copc.laz",
+      "checked": "2026-12-29"
+    }
+  },
+  "notes": "IGN LiDAR HD reaches 31.67 m at the roof lights over the stage, relative to local ground at 10.55 m above sea level. The rouen-theatre model uses simple volumes and generic bays. The depth of the recess, openings, columns and colours are estimated.",
+  "shapeSources": [
+    "https://api.openstreetmap.org/api/0.6/way/63210904/full.json",
+    "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+    "https://www.data.gouv.fr/datasets/mnt-lidar-hd",
+    "https://geoservices.ign.fr/bdortho",
+    "https://www.operaorchestrenormandierouen.fr/wp-content/uploads/2025/03/FALC-Je-vais-au-Theatre-des-arts-grande-salle-V3.pdf#page=2",
+    "https://commons.wikimedia.org/wiki/File:Theatre_des_Arts_de_Rouen.jpg",
+    "https://commons.wikimedia.org/wiki/File:Parvis_th%C3%A9%C3%A2tre_des_Arts_Rouen.JPG",
+    "https://panoramax.xyz/#pic=c0318cc9-e3ba-4a63-8fa7-7b7896784fc4",
+    "https://panoramax.xyz/#pic=5e68aa73-0786-4622-9c61-edde5dc0f211",
+    "https://panoramax.xyz/#pic=dc0b4e41-8d28-417e-823b-de93241cee1d",
+    "https://panoramax.xyz/#pic=3167b9d4-c274-41cc-8575-768d9d255d9c"
+  ]
+}

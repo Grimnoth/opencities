@@ -282,6 +282,14 @@ export function cardIn(answer, { unread, sha, review, number }) {
 /** A pending check is being read, which this says, is read again soon, or waits for a person. */
 export const READING = "Claude is reading it";
 /** Two reviews that answer in the same moment cancel each other, so the next round reads that version once more. */
+/** What a round says instead of a review on William's own pull requests, which don't wait for one (William, January 1, 2027). Never a pass: nothing lands by itself unread. It ends like every answer that leaves it to a person. */
+export const OWN = "William's own, so Claude doesn't read it and a person decides";
+/** Whether a round leaves this pull request unread, and then says so on its newest version. */
+export async function leavesAlone(pull, status) {
+  if (pull.user?.login?.toLowerCase() !== REPO.split("/")[0]) return false;
+  await status("pending", OWN);
+  return true;
+}
 export const TWICE = "Two reviews answered at once, so Claude reads it again";
 export { UNSURE };
 /** What GitHub shows. Only a clear pass counts as one: a doubt, or a file that Claude couldn't read, goes to a person. A doubt shows as waiting, because nothing has failed. */
@@ -525,6 +533,8 @@ async function main(number, look, dry = false, tools, again = true) {
   const pull = await read(`pulls/${number}`), sha = pull.head.sha;
   if (pull.state !== "open" || pull.draft) return console.log(`#${number} is ${pull.draft ? "a draft" : pull.state}, so there is nothing to review`);
   const id = randomUUID(), status = statusOn(api, sha, CONTEXT, reviewUrl(number, id));
+  // Started by hand with its number, it gets a review like any other.
+  if (!again && await leavesAlone(pull, status)) return console.log(`#${number} is William's own, so Claude doesn't read it`);
   // An older answer stops counting before anything else, so nothing merges on it while Claude reads this version again.
   const mine = look || dry ? null : (await status("pending", READING)).id;
   /** Whether any other review of this version has said something since this one's `id`. */

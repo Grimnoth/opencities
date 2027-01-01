@@ -1,0 +1,88 @@
+{
+ "id": "w140998705",
+ "name": "T&G Building",
+ "by": "jernejk",
+ "facts": {
+  "height": {
+   "value": 88,
+   "source": "https://www.skyscrapercenter.com/building/tg-building/35935",
+   "checked": "2026-12-31"
+  }
+ },
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/140998705",
+  "https://commons.wikimedia.org/wiki/File:Brisbane_CBD_seen_from_Mount_Coot-tha_Lookout,_2026,_02.jpg"
+ ],
+ "notes": "The height is published and the outline follows the map. The setbacks and colours are estimates.",
+ "sections": [
+  {
+   "outline": [
+    [-27.4694357, 153.0257045],
+    [-27.4696737, 153.0254007],
+    [-27.4699432, 153.0256589],
+    [-27.4697142, 153.0259677],
+    [-27.4694626, 153.0257298]
+   ],
+   "top": 10,
+   "wall": "#7d736a",
+   "roofColor": "#7d736a",
+   "windows": "glass"
+  },
+  {
+   "outline": [
+    [-27.4694462, 153.0257039],
+    [-27.4696723, 153.0254153],
+    [-27.4699284, 153.0256606],
+    [-27.4697107, 153.0259539],
+    [-27.4694718, 153.0257279]
+   ],
+   "base": 10,
+   "top": 83,
+   "wall": "#c0b0a7",
+   "roofColor": "#c0b0a7",
+   "windows": "bands"
+  },
+  {
+   "outline": [
+    [-27.4694408, 153.0257043],
+    [-27.469672, 153.0254094],
+    [-27.4699337, 153.0256601],
+    [-27.4697112, 153.0259599],
+    [-27.4694694, 153.0257312]
+   ],
+   "base": 8.94,
+   "top": 10.1,
+   "wall": "#bac5c8",
+   "roofColor": "#bac5c8",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [-27.4694408, 153.0257043],
+    [-27.469672, 153.0254094],
+    [-27.4699337, 153.0256601],
+    [-27.4697112, 153.0259599],
+    [-27.4694694, 153.0257312]
+   ],
+   "base": 80.84,
+   "top": 82,
+   "wall": "#bac5c8",
+   "roofColor": "#bac5c8",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [-27.4694901, 153.0257013],
+    [-27.4696665, 153.0254762],
+    [-27.4698662, 153.0256676],
+    [-27.4696965, 153.0258964],
+    [-27.4695101, 153.0257201]
+   ],
+   "base": 83,
+   "top": 88,
+   "wall": "#57626b",
+   "roofColor": "#57626b",
+   "windows": "bands"
+  }
+ ]
+}

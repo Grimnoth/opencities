@@ -108,3 +108,9 @@ test("the site's words and pages aren't a part of any place, so changing them ma
   const { metafile: { inputs } } = await bundled({ entryPoints: [join(root, "site/scripts/place.mjs")], absWorkingDir: root, bundle: true, format: "esm", platform: "node", write: false, metafile: true });
   assert.deepEqual(Object.keys(inputs).filter((f) => f.startsWith("site/")).sort(), ["site/scripts/parts.mjs", "site/scripts/place.mjs", "site/scripts/shared-decks.mjs", "site/src/lib/shops.ts"]);
 });
+
+test("what makes a place still loads as one bundle, as prepare.mjs uses it", async () => {
+  const { outputFiles: [maker] } = await bundled({ entryPoints: [fileURLToPath(new URL("../scripts/place.mjs", import.meta.url))], bundle: true, minify: true, format: "esm", platform: "node", write: false });
+  const { makePlace } = await import(`data:text/javascript;base64,${Buffer.from(maker.contents).toString("base64")}`);
+  assert.equal(typeof makePlace, "function");
+});
