@@ -7,4 +7,7 @@ export default {
   source: SPAIN_TOPS,
   ground: spainGround,
   groundSource: SPAIN,
+  // As in Seville, which this map overlaps: ground every 16 m keeps the cuttings and banks under the bridges, and the river is leveled.
+  calm: true,
+  step: 16,
 };
