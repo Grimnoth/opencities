@@ -52,7 +52,7 @@ function pitchedLine(part, neighbors, ground, outline) {
   });
 }
 
-function grade(edges, ground, half, stopEarly = false) {
+function grade(edges, ground, half, covered = () => false) {
   let length = 0, buried = 0, deep = 0, worst = null;
   for (const [a, b, interior] of edges) {
     const dx = b[0] - a[0], dz = b[2] - a[2], len = Math.hypot(dx, dz);
@@ -65,21 +65,23 @@ function grade(edges, ground, half, stopEarly = false) {
       const t = (i + 0.5) / count, x = a[0] + dx * t, z = a[2] + dz * t;
       if (Math.max(Math.abs(x), Math.abs(z), Math.abs(x + ox), Math.abs(z + oz)) >= half) continue;
       const roof = a[1] + (b[1] - a[1]) * t;
-      const grade = stopEarly ? ground(x, z) : Math.min(ground(x, z), ground(x + ox, z + oz)), depth = grade - roof;
+      if (covered(x + ox / 15, z + oz / 15, roof)) continue;
+      const grade = Math.min(ground(x, z), ground(x + ox, z + oz)), depth = grade - roof;
       if (!Number.isFinite(depth)) throw new Error("Non-finite ground or roof height");
       length += weight;
       if (depth < DEPTH) continue;
-      if (stopEarly) return true;
       buried += weight;
       if (depth >= 1) deep += weight;
       if (!worst || depth > worst.depth) worst = { x, z, depth, roof, grade };
     }
   }
-  if (!stopEarly && buried >= MIN_CONTACT && (buried / length >= WIDESPREAD || deep >= MIN_CONTACT)) {
+  if (buried >= MIN_CONTACT && (buried / length >= WIDESPREAD || deep >= MIN_CONTACT)) {
     return { kind: buried / length >= WIDESPREAD ? "widespread" : "localized", length, buried, worst };
   }
   return null;
 }
+
+const flatRoof = (roof) => !roof || roof === ROOF.arcade || roof === ROOF.terrace;
 
 export function auditTerrain({ scene, place, buildings = {}, buried = [] }) {
   if (!Array.isArray(scene.buildings) || !Array.isArray(place.center) || place.center.length !== 2 || !place.center.every(Number.isFinite)) {
@@ -127,22 +129,25 @@ export function auditTerrain({ scene, place, buildings = {}, buried = [] }) {
     // Match partGeometry: elevated contributed sections do not move the base.
     const feet = rings.filter((_, i) => group < CONTRIBUTED || !rows[i][1]);
     const { foot, rise } = footing(ground, feet.length ? feet.flat() : rings[0]), level = foot + rise;
+    const flat = rows.flatMap(([top, base, roof, , , , , , , id], i) =>
+      flatRoof(roof) && !underground.has(id) && !(base < 0 && top <= 0)
+        ? [{ i, top: level + top / 2, base: base ? level + base / 2 : foot, ring: rings[i].map(({ x, y }) => [x, -y]) }]
+        : []);
     for (const [i, p] of rows.entries()) {
-      const [top, base, roof, rise] = p, id = p[9];
+      const [top, base, roof] = p, id = p[9];
       const source = partRows.has(p) ? { layer: "parts", row: partRows.get(p) } : { layer: "sections", row: editRows.get(id) ?? 0 };
       if (source.layer === "sections") editRows.set(id, source.row + 1);
       if (underground.has(id) || (base < 0 && top <= 0)) { skippedUnderground++; continue; }
       const ring = rings[i], height = level + top / 2;
+      const covered = rows.length > 1 ? (x, z, y) =>
+        flat.some((side) => side.i !== i && y >= side.base - 0.01 && y <= side.top + 0.01 && inside([x, z], side.ring)) : undefined;
       // Flat wall tops and the outer coping of a terrace are the roofline, not the recessed deck.
-      const flat = !roof || roof === ROOF.arcade || roof === ROOF.terrace;
-      if (flat) record(grade(roofLine(ring, height), ground, half), { ...source, group, id: id || null });
-      // Only build a roof mesh where the nominal low edge could reach grade. Use a
-      // margin for overhangs; the mesh then resolves the actual ridge and slopes.
-      else if (grade(roofLine(ring, height - rise / 2 - 0.75), ground, half, true)) {
+      if (flatRoof(roof)) record(grade(roofLine(ring, height), ground, half, covered), { ...source, group, id: id || null });
+      else {
         // Renderer uses the first available ring if a contributed group has no base section.
         const neighbors = rows.filter((_, j) => j !== i);
         const floor = feet.length ? ground : () => level;
-        record(grade(pitchedLine(p, neighbors, floor, ring), ground, half), { ...source, group, id: id || null });
+        record(grade(pitchedLine(p, neighbors, floor, ring), ground, half, covered), { ...source, group, id: id || null });
       }
     }
   }

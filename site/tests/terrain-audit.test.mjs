@@ -53,6 +53,24 @@ test("a shed roof uses its actual downhill eave, not its ridge or a flat low roo
   assert.ok(hit.depthMeters >= 3 && hit.depthMeters < 4);
 });
 
+test("a bank beyond the wall can bury the rendered roof overhang", () => {
+  const shed = part(5, 0, ROOF.slope, 3, 90, "w1");
+  const [hit] = audit((x) => x > 10 ? 10 : 0, { parts: [shed] }).findings;
+  assert.equal(hit.id, "w1");
+  assert.ok(hit.depthMeters > 2);
+});
+
+test("a shared roof seam is not exterior, but a stepped edge above a lower section is", () => {
+  const west = part(2, 0, 0, 0, 0, "w1", box(-20, -10, 0, 10));
+  const east = part(2, 0, 0, 0, 0, "w1", box(0, -10, 20, 10));
+  const bank = (x, z) => Math.abs(x) < 2 && Math.abs(z) < 8 ? 7 : 0;
+  assert.deepEqual(audit(bank, { parts: [west, east] }).findings, []);
+  const high = [...east];
+  high[0] = 8;
+  const { findings } = audit(bank, { parts: [west, high] });
+  assert.deepEqual(findings.map((hit) => hit.row), [1]);
+});
+
 test("sections share a footing, but underground rows and marked IDs are not reported", () => {
   const parts = [
     part(20, 0, 0, 0, 0, "w1", box(-20, -4, -10, 4)),
