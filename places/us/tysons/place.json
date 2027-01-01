@@ -1,0 +1,330 @@
+{
+  "id": "us/tysons",
+  "name": "Tysons",
+  "region": "Virginia",
+  "country": "United States",
+  "names": {
+    "zh": {
+      "name": "Tysons",
+      "region": "弗吉尼亚州"
+    },
+    "es": {
+      "name": "Tysons",
+      "region": "Virginia"
+    },
+    "fr": {
+      "name": "Tysons",
+      "region": "Virginie"
+    },
+    "ja": {
+      "name": "Tysons",
+      "region": "バージニア州"
+    },
+    "de": {
+      "name": "Tysons",
+      "region": "Virginia"
+    },
+    "pt": {
+      "name": "Tysons",
+      "region": "Virgínia"
+    },
+    "it": {
+      "name": "Tysons",
+      "region": "Virginia"
+    },
+    "ko": {
+      "name": "Tysons",
+      "region": "버지니아"
+    },
+    "hi": {
+      "name": "Tysons",
+      "region": "Virginia"
+    },
+    "pl": {
+      "name": "Tysons",
+      "region": "Wirginia"
+    },
+    "ru": {
+      "name": "Tysons",
+      "region": "Виргиния"
+    },
+    "he": {
+      "name": "Tysons",
+      "region": "וירג'יניה"
+    },
+    "fi": {
+      "name": "Tysons",
+      "region": "Virginia"
+    },
+    "ar": {
+      "name": "Tysons",
+      "region": "فيرجينيا"
+    },
+    "id": {
+      "name": "Tysons",
+      "region": "Virginia"
+    },
+    "tr": {
+      "name": "Tysons",
+      "region": "Virginia"
+    },
+    "vi": {
+      "name": "Tysons",
+      "region": "Virginia"
+    },
+    "ne": {
+      "name": "Tysons",
+      "region": "Virginia"
+    },
+    "th": {
+      "name": "Tysons",
+      "region": "รัฐเวอร์จิเนีย"
+    }
+  },
+  "kind": "city",
+  "center": [
+    38.92,
+    -77.21
+  ],
+  "reach": 5000,
+  "population": 26374,
+  "populationSource": "https://www.openstreetmap.org/node/158656348",
+  "qualifies": "Tysons has about 26,374 people.",
+  "osm": "node/158656348",
+  "wikidata": "Q1374864",
+  "within": null,
+  "alone": {
+    "source": "https://en.wikipedia.org/wiki/Tysons,_Virginia",
+    "checked": "2027-01-01"
+  },
+  "style": "washington",
+  "maintainers": [
+    "william-wei-zhu"
+  ],
+  "photos": [
+    1000,
+    2300,
+    5250
+  ],
+  "photoSpots": {
+    "near": [
+      38.9205,
+      -77.2225
+    ],
+    "mid": [
+      38.9235,
+      -77.215
+    ]
+  },
+  "counts": {
+    "mapped": 39312,
+    "drawn": 26000,
+    "recorded": 38,
+    "floors": 1898,
+    "guessed": 24064,
+    "sections": 833,
+    "bridges": 573,
+    "trees": 44349,
+    "mappedTrees": 1132,
+    "joined": 13312,
+    "blocks": 11524,
+    "canopy": 193448,
+    "measured": 36626,
+    "notMeasured": 895
+  },
+  "relief": 88,
+  "built": "2027-01-01",
+  "added": "2027-01-01",
+  "view": {
+    "at": [
+      38.9168,
+      -77.2192
+    ],
+    "facing": 12,
+    "distance": 1250,
+    "rise": 0.35
+  },
+  "walk": {
+    "at": [
+      38.91425,
+      -77.22038
+    ],
+    "facing": 64,
+    "rise": -0.14
+  },
+  "landmarks": [
+    {
+      "id": "w598207837",
+      "name": "Capital One Tower",
+      "names": {}
+    },
+    {
+      "id": "w39385925",
+      "name": "Tysons Corner Center",
+      "wikidata": "Q3546388",
+      "names": {
+        "zh": "泰森中心",
+        "fr": "Tysons Corner Center"
+      }
+    },
+    {
+      "id": "w171848919",
+      "name": "8000 Towers Crescent",
+      "names": {}
+    },
+    {
+      "id": "w91089166",
+      "name": "Tysons Galleria",
+      "names": {
+        "zh": "泰森斯广场"
+      },
+      "wikidata": "Q7861807"
+    },
+    {
+      "id": "w174405972",
+      "name": "Filene Center at Wolf Trap",
+      "names": {},
+      "wikidata": "Q105967366"
+    }
+  ],
+  "unfinished": [
+    {
+      "id": "w443687981",
+      "why": "The laser scan of 2022 shows open ground here, and the map was last changed before the scan.",
+      "source": "https://www.openstreetmap.org/way/443687981",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w776549160",
+      "why": "The laser scan of 2022 shows open ground here, and the map was last changed before the scan.",
+      "source": "https://www.openstreetmap.org/way/776549160",
+      "checked": "2027-01-01"
+    },
+    {
+      "id": "w856481319",
+      "why": "The laser scan of 2022 shows open ground here, and the map was last changed before the scan.",
+      "source": "https://www.openstreetmap.org/way/856481319",
+      "checked": "2027-01-01"
+    }
+  ],
+  "private": [
+    "w207123293",
+    "w207123296",
+    "w207123301",
+    "w207123347",
+    "w207124365",
+    "w207124374",
+    "w207124383",
+    "w208001368",
+    "w208001376",
+    "w208504405",
+    "w208504410",
+    "w208504418",
+    "w208504461",
+    "w208504469",
+    "w208504485",
+    "w208504525",
+    "w208504532",
+    "w208504594",
+    "w208504618",
+    "w208569488",
+    "w208569982",
+    "w208569990",
+    "w208570174",
+    "w208570177",
+    "w208571606",
+    "w208571611",
+    "w208571619",
+    "w208571621",
+    "w208571630",
+    "w208571631",
+    "w208571632",
+    "w208571634",
+    "w208571646",
+    "w208572146",
+    "w208572149",
+    "w208572168",
+    "w208572170",
+    "w208575874",
+    "w439247877",
+    "w62324497",
+    "w206777346",
+    "w207123584",
+    "w207124368",
+    "w207124542",
+    "w207943065",
+    "w208001142",
+    "w208500468",
+    "w208500488",
+    "w208504598",
+    "w208504615",
+    "w208674564",
+    "w208674567",
+    "w208780213",
+    "w208781270",
+    "w208781717",
+    "w208781721",
+    "w265635589",
+    "w310698205",
+    "w439252844",
+    "w439252856",
+    "w440125091",
+    "w440271316",
+    "w440537983",
+    "w465913864",
+    "w470056652",
+    "w497766556",
+    "w807823580",
+    "w847607328",
+    "w849193233",
+    "w856454750",
+    "w887388710",
+    "w890883766"
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "USDA NAIP through USGS",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+      "used": "Aerial photos, and where trees stand in parks"
+    },
+    {
+      "name": "World Bank Climate Change Knowledge Portal, ERA5 0.25 degree (contains modified Copernicus Climate Change Service information)",
+      "license": "CC BY 4.0",
+      "url": "https://datacatalog.worldbank.org/search/dataset/0065626/climate-change-knowledge-portal-observed-climate-data-era5-0-25-degree",
+      "used": "Average rain and warmth, for how wild grass looks"
+    },
+    {
+      "name": "US Geological Survey 3DEP",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "used": "Building heights, ground heights and trees from the 2022 laser scan"
+    },
+    {
+      "name": "william-wei-zhu",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/tysons-tycon-tower.mjs",
+      "used": "Shape of 8000 Towers Crescent"
+    },
+    {
+      "name": "william-wei-zhu",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/tysons-filene-center.mjs",
+      "used": "Shape of Filene Center at Wolf Trap"
+    }
+  ],
+  "measured": "2027-01-01",
+  "heights": "Measured by the 2022 laser scan where possible, otherwise from OpenStreetMap or estimated"
+}

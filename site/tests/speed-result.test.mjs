@@ -20,6 +20,9 @@ test("the comment names what is slower, and the commit for the decision card", (
   const fine = comment(clean(good()));
   assert.match(fine, /^<!-- speed-test -->\n\*\*No slowdown found\.?\*\*/);
   assert.ok(fine.includes(`head \`${sha}\``));
+  const late = comment(clean(good()), base);
+  assert.match(late, /\*\*No slowdown found, in an earlier version\.\*\*/);
+  assert.ok(late.includes(`head \`${sha}\``) && !late.includes(`head \`${base}\``), "a decision card must not take it for the newest version");
   assert.match(comment(clean(good({ low: { a: five(8), b: five(12) } }))), /\*\*Slower in us\/miami \(frame, low\)/);
   assert.match(comment(clean(good({ freeze: { a: [0, 0, 0, 0, 0], b: [0, 0, 0, 0, 0] } }))), /No slowdown/);
   assert.match(comment(clean({ ...good(), places: [{ place: "us/new", parts: { opens: { b: five(900) } } }] })), /\| us\/new \| Opens \| new \| 900 \|/);

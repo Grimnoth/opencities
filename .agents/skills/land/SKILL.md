@@ -112,6 +112,7 @@ To take it back, run `npm run finish -- 31 --not`.
 
 ## 4. Stay with it
 
+- [Read the queues](../../../docs/queues.md) before reporting a wait. Merge trains run on GitHub, not on the Mac mini.
 - Don't push to the pull request or comment on it while it waits. Both mean that it has to be cleared again.
 - Wait in the background if your tool can, or end your turn and say what you wait for. "Ask GitHub sparingly" says how often to look.
 - **It merged:** go to step 5.
