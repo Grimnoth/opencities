@@ -1,0 +1,117 @@
+{
+ "id": "w224754523",
+ "name": "Southover Grange",
+ "by": "andyszy",
+ "shapeSources": [
+  "https://api.openstreetmap.org/api/0.6/way/224754523/full.json",
+  "https://commons.wikimedia.org/wiki/File:Southover_Grange,_Southover_High_Street,_Lewes_(NHLE_Code_1192300)_(June_2023)_(1).jpg",
+  "https://commons.wikimedia.org/wiki/File:Southover_Grange_-_geograph.org.uk_-_2092756.jpg"
+ ],
+ "notes": "Footprint is the OpenStreetMap outline, split into four stepped blocks. Each block's shape is a guess from two photos showing gabled stone wings, a hipped bay and a tall chimney; which wing matches which step is unclear, so roof ridges follow the default. No page we could open gives a height: heights are estimated by counting storeys (two and an attic), with the lowest step at the map's laser-scan height of 7.4 m. Colours are estimated from photos. Chimneys, dormers, bays and porch are left out.",
+ "sections": [
+  {
+   "outline": [
+    [
+     50.87076,
+     0.006863
+    ],
+    [
+     50.87078,
+     0.00701
+    ],
+    [
+     50.870574,
+     0.00708
+    ],
+    [
+     50.870554,
+     0.006932
+    ]
+   ],
+   "top": 10.5,
+   "roof": "gable",
+   "roofHeight": 4.2,
+   "wall": "#bfb391",
+   "roofColor": "#6f685f",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     50.870781,
+     0.007016
+    ],
+    [
+     50.87079,
+     0.007084
+    ],
+    [
+     50.870615,
+     0.007143
+    ],
+    [
+     50.870606,
+     0.007075
+    ]
+   ],
+   "top": 9.0,
+   "roof": "gable",
+   "roofHeight": 3.2,
+   "wall": "#bfb391",
+   "roofColor": "#6f685f",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     50.870791,
+     0.00709
+    ],
+    [
+     50.870801,
+     0.007162
+    ],
+    [
+     50.870697,
+     0.007197
+    ],
+    [
+     50.870688,
+     0.007125
+    ]
+   ],
+   "top": 9.6,
+   "roof": "gable",
+   "roofHeight": 3.6,
+   "wall": "#bfb391",
+   "roofColor": "#6f685f",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     50.870802,
+     0.007168
+    ],
+    [
+     50.870815,
+     0.007268
+    ],
+    [
+     50.870759,
+     0.007287
+    ],
+    [
+     50.870746,
+     0.007186
+    ]
+   ],
+   "top": 7.4,
+   "roof": "gable",
+   "roofHeight": 2.6,
+   "wall": "#bfb391",
+   "roofColor": "#6f685f",
+   "windows": "separate"
+  }
+ ]
+}
