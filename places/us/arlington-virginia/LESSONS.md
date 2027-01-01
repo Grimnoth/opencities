@@ -7,3 +7,4 @@
 - **Houses in Falls Church carry their owners' names.** The map names many old homes after a row of families, and the last one may still live there. Those that no register or museum names are under `private`.
 - **Old drawings are not the house of today.** The drawings of 1940 give Arlington House a rail on the roofs of its wings. A photo of May 2024 shows none, so the model has none.
 - **Its portico is a building of its own on the map.** The model replaces `w1500304896` too. Without that, a block of brick stands between the columns.
+- **The aerial photo is from autumn.** The survey flew here between October 11 and November 13, 2023, with a low sun, so shade was deep blue and turned the ground teal. `openShade` in `builder/virginia.mjs` gives only that shade a plain color, also for Tysons and Alexandria.
