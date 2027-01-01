@@ -65,7 +65,7 @@ for (const w of [-1, 1]) {
 
 console.log(k.count());
 await put(k.save(), place, {
-  id: "ilm-bridge", building: "w888284097", name: "Ilmbrücke", at: spot(long / 2), by: "Soachkatzl", source: "https://www.mapillary.com/app/?pKey=1141935051205841", license: "ODbL-1.0", credit: "Bridge over the Ilm: measured on Mapillary photos by Crotaro",
+  id: "ilm-bridge", building: "w888284097", name: "Ilmbrücke", at: spot(long / 2), by: "Soachkatzl", source: "https://www.openstreetmap.org/way/888284097", license: "ODbL-1.0", credit: "Ilmbrücke in Geisenfeld, a model drawn for OpenCities",
   road: { height: TOP, width: 13, ends: [spot(FIRST), spot(LAST)], along: HEIGHTS.map(([u, h]) => [...spot(u), h]) },
-  notes: "Drawn in site/scripts/art/geisenfeld-bridge.mjs. The line is from OpenStreetMap and the height of the banks from the survey office's ground model. Sidewalks, railings, flower boxes and the statue are measured on street photos. The underside is estimated, and the statue is only a plain figure.",
+  notes: "Drawn in site/scripts/art/geisenfeld-bridge.mjs. The line is from OpenStreetMap and the height of the banks from the survey office's ground model. Sizes and colors of the sidewalks, railings, flower boxes and statue are measured on street photos by Crotaro on Mapillary (CC BY-SA 4.0), and no part of a photo is in the model. The underside is estimated, and the statue is only a plain figure.",
 });
