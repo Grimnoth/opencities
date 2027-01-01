@@ -59,6 +59,9 @@ export function underside(t, top) {
   return base >= 2.5 && base < top - 0.5 ? base : 0;
 }
 
+/** Too narrow or too low for rows of windows, in square meters and meters. A narrow section is a chimney or a pillar, but a narrow building with three floors, a `home`, has windows. */
+export const slim = (size, tall, home = false) => (size < 45 && !home) || tall < 2.6;
+
 /** One section: [top, base, roof shape, roof height, slope bearing or 1 for a ridge across, look, wall color, roof color]. Heights are half meters. */
 export function rowOf(t, ring, top, base = 0, bare = solemn(t)) {
   const roof = ROOFS[t["roof:shape"]] ?? 0, size = area(ring);
@@ -68,9 +71,8 @@ export function rowOf(t, ring, top, base = 0, bare = solemn(t)) {
   rise = Math.min(rise, top - base);
   const turn = roof === 4 ? Math.round(number(t["roof:direction"]) ?? 0) : t["roof:orientation"] === "across" ? 1 : 0;
   // 0 picks a facade by height, 1 glass, 2 ribbon windows, 3 no windows, 4 separate windows, which a city's own file asks for with `windows`.
-  // A narrow section is a chimney or a pillar, but a narrow building with three floors has windows.
-  const m = (t["building:material"] ?? "").toLowerCase(), home = !t["building:part"] && number(t["building:levels"]) >= 3, slim = (size < 45 && !home) || top - base < 2.6 || /monument|memorial|obelisk/i.test(`${t.name} ${t.historic} ${t.man_made}`);
+  const m = (t["building:material"] ?? "").toLowerCase(), home = !t["building:part"] && number(t["building:levels"]) >= 3, thin = slim(size, top - base, home) || /monument|memorial|obelisk/i.test(`${t.name} ${t.historic} ${t.man_made}`);
   // Metal with floors is the cladding of a tower or an office with windows. Without them it is a spire or a roof, and a tank or a silo never has any.
-  const look = slim || bare || (/metal|bronze|copper/.test(m) && (/storage_tank|silo/.test(`${t.man_made} ${t.building}`) || !(number(t["building:levels"]) >= 4 && top - base > 8))) ? 3 : t.windows === "separate" ? 4 : /concrete.*glass|glass.*concrete/.test(m) ? 2 : /glass/.test(m) ? 1 : 0;
+  const look = thin || bare || (/metal|bronze|copper/.test(m) && (/storage_tank|silo/.test(`${t.man_made} ${t.building}`) || !(number(t["building:levels"]) >= 4 && top - base > 8))) ? 3 : t.windows === "separate" ? 4 : /concrete.*glass|glass.*concrete/.test(m) ? 2 : /glass/.test(m) ? 1 : 0;
   return [Math.round(top * 2), Math.round(base * 2), roof, Math.round(rise * 2), turn, look, color(t["building:colour"]) || material(m) || (bare ? STONE : ""), roofColor(t["roof:colour"]) || material(t["roof:material"])];
 }

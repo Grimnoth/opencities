@@ -6,10 +6,10 @@ import { join } from "node:path";
 import { test } from "node:test";
 import { area, project } from "../src/builder/geo.mjs";
 import { knownBridges, shapeBridge } from "../src/builder/bridges.mjs";
-import { belowTrees, cells, fromScan, greenOf, isRoof, liftDecks, marksTrees, measure, roofsOf, stoodBefore, towersOf } from "../src/builder/measure.mjs";
+import { belowTrees, cells, factsAfter, fromScan, greenOf, isRoof, liftDecks, lookAgain, marksTrees, measure, roofsOf, stoodBefore, towersOf } from "../src/builder/measure.mjs";
 import { depthOf, EMPTY, fillScan, LOFTY, pickScans, readScan, withHigh } from "../src/builder/scan.mjs";
 import { buildScene } from "../src/builder/scene.mjs";
-import { color } from "../src/builder/sections.mjs";
+import { color, rowOf } from "../src/builder/sections.mjs";
 
 // A 40 by 40 meter block, in half meters, with a 20 by 20 meter tower in one corner.
 const ring = [[0, 0], [80, 0], [80, 80], [0, 80]], points = [];
@@ -332,6 +332,77 @@ test("an unnamed 50 m tower without a facts entry keeps its height above an olde
   write("scene.json", scene);
   const { newer } = await measure(folder, () => {}, survey);
   assert.deepEqual(newer, [["tower", 50, 8]]);
+});
+
+test("stored heights follow the scan, and a recorded highest point isn't lost", () => {
+  const block = (id, top) => [id, top * 2, 0, 0, 20, 0, 20, 20], part = (id, top) => [top * 2, 0, 0, 0, 0, 0, "", "", 1, id, 0, 0, 20, 0, 20, 20];
+  const buildings = [["floors", 16], ["none", 9], ["near", 97], ["spire", 45], ["unseen", 60], ["nameless", 12], ["lobby", 20], ["gone", 2.5]].map(([id, top]) => block(id, top));
+  // The scan missed the last section of both: a thin one on the roof, and a tower that is newer.
+  const parts = [part("lobby", 134.5), part("lobby", 137), part("newer", 12), part("newer", 90)], seen = new Set([...buildings.filter((b) => b[0] !== "unseen"), parts[0], parts[2]]);
+  // 10.8 m is three floors. Nobody recorded it.
+  const facts = { floors: { name: "Hall", height: 10.8 }, none: { name: "House" }, near: { height: 100 }, spire: { height: 58 }, unseen: { height: 10.8 }, lobby: { height: 19.3 }, gone: {}, newer: { height: 10.8 } };
+  assert.equal(factsAfter(facts, { buildings, parts }, seen), 3);
+  assert.deepEqual(facts, { floors: { name: "Hall", height: 16 }, none: { name: "House", height: 9 }, near: { height: 100 }, spire: { height: 58 }, unseen: { height: 10.8 }, lobby: { height: 134.5 }, gone: {}, newer: { height: 10.8 } });
+  // From the scan's year, or far below its floors: it may have been a building site.
+  const late = { floors: { year: "2021-05", height: 10.8 }, none: { year: "2020" }, near: { height: 173.4 } };
+  assert.equal(factsAfter(late, { buildings, parts }, seen, 2021), 1);
+  assert.deepEqual(late, { floors: { year: "2021-05", height: 10.8 }, none: { year: "2020", height: 9 }, near: { height: 173.4 } });
+});
+
+test("a low section that turns out to be a wall gets windows, and what is bare for a reason stays bare", () => {
+  const at = (t, top, base) => [...rowOf(t, ring, top, base), 1, "w1", ...ring.flat()], glass = { "building:material": "glass" };
+  const after = (p, top, others = []) => { const was = (p[0] - p[1]) / 2; p[0] = top * 2; lookAgain(p, was, [p, ...others]); return p[5]; };
+  const wide = at(glass, 122, 16);
+  // The floor between REN's shops and its tower in Seattle, which the scan made 80 m tall.
+  assert.equal(after(at(glass, 9.83, 8.18), 92.5, [wide]), 1);
+  assert.equal(after(at({}, 2.5), 14.5), 0);
+  assert.equal(after(at(glass, 9.83, 8.18), 10, [wide]), 3, "still too low");
+  assert.equal(after(at({ "building:material": "metal" }, 2.5), 14.5), 3, "metal");
+  assert.equal(after(at({ historic: "monument" }, 2.5), 14.5), 3, "a monument");
+  assert.equal(after(at({ "roof:shape": "pyramidal" }, 2.5), 14.5), 3, "a spire");
+  assert.equal(after(at({}, 2.5), 14.5, [at({ building: "church" }, 20)]), 3, "a church's low section");
+});
+
+test("measuring writes the scan's heights into the facts, and gives a stretched section its windows", async (t) => {
+  const { folder, survey, scan, write } = block(t), box = (x, y, w) => [x, y, x + w, y, x + w, y + w, x, y + w];
+  const stand = (x, y, w, up) => cells([[x, y], [x + w, y], [x + w, y + w], [x, y + w]], 64, scan.n, (k) => { scan.roof[k] = up * 10; });
+  const part = (top, base, look, f) => [top * 2, base * 2, 0, 0, 0, look, "", "", 1, "glass", ...f];
+  // A tower with a thin floor between its shops and its glass, where the scan sees a wall of 60 m.
+  stand(-100, -110, 90, 13); stand(-100, -110, 80, 60); stand(-90, -100, 56, 90);
+  const scene = JSON.parse(readFileSync(join(folder, "scene.json")));
+  write("scene.json", { ...scene, parts: [part(8, 0, 1, box(-100, -110, 90)), part(10, 8, 3, box(-100, -110, 80)), part(88, 10, 1, box(-90, -100, 56))] });
+  write("facts.json", { guess: { name: "Guess", height: 10.8 }, tower: { year: "2024", height: 32 }, glass: { name: "Glass", height: 19.3 } });
+  const { save, counts } = await measure(folder, () => {}, survey);
+  save();
+  assert.equal(counts.facts, 2);
+  // The tower is newer than the scan, so its height stays.
+  assert.deepEqual(JSON.parse(readFileSync(join(folder, "facts.json"))), { guess: { name: "Guess", height: 8 }, tower: { year: "2024", height: 32 }, glass: { name: "Glass", height: 90 } });
+  assert.deepEqual(JSON.parse(readFileSync(join(folder, "scene.json"))).parts.map((p) => [p[0] / 2, p[5]]), [[13, 1], [60, 1], [90, 1]]);
+});
+
+for (const [year, height] of [["2011", 8], ["2015", 10.8]]) test(`where scans of 2018 and 2012 were read, a building from ${year} has ${height} m in the facts`, async (t) => {
+  const { folder, survey, scan, write } = block(t), fill = structuredClone(scan);
+  for (const grid of [scan.ground, scan.roof]) for (let r = 0; r < 32; r++) grid.fill(EMPTY, r * scan.n, r * scan.n + 32);
+  survey.scansFor = async () => [{ year: 2018 }, { year: 2012 }];
+  survey.readScan = async (from) => from.year === 2018 ? scan : fill;
+  write("facts.json", { guess: { year, height: 10.8 } });
+  (await measure(folder, () => {}, survey)).save();
+  assert.equal(JSON.parse(readFileSync(join(folder, "facts.json"))).guess.height, height);
+});
+
+test("a home whose roof hides under trees keeps its stored height", async (t) => {
+  const { folder, survey, scan, write } = block(t), home = (id, x) => [id, 22, x, 0, x + 40, 0, x + 40, 40, x, 40];
+  const place = JSON.parse(readFileSync(join(folder, "place.json"))), scene = JSON.parse(readFileSync(join(folder, "scene.json")));
+  // Santa Cruz, with a scan that marks no roofs. Leaves are all it sees of the first home, and branches rise from the roof of the second. The third stands free.
+  write("place.json", { ...place, center: [37, -122] });
+  write("scene.json", { ...scene, buildings: [home("leaves", -100), home("some", -20), home("free", 60)] });
+  write("facts.json", { leaves: { height: 10.8 }, some: { height: 10.8 }, free: { height: 10.8 } });
+  scan.roof.fill(EMPTY);
+  scan.other.forEach((_, k) => { const c = k % scan.n, leaf = 300 + ((k * 37) % 11) * 12; scan.other[k] = c < 48 ? leaf : c < 88 && k % 5 > 1 ? leaf : 70; });
+  const { save, scene: { buildings }, counts } = await measure(folder, () => {}, survey);
+  save();
+  assert.deepEqual([counts.kept, ...buildings.map((b) => b[1] / 2)], [1, 11, 7, 7]);
+  assert.deepEqual(JSON.parse(readFileSync(join(folder, "facts.json"))), { leaves: { height: 10.8 }, some: { height: 10.8 }, free: { height: 7 } });
 });
 
 function canopyBlock(t, mixed, photo) {
