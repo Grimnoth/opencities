@@ -14,17 +14,30 @@ const inputs = new Set([
 ]);
 const needs = (why) => ({ state: "needs a reason", why });
 const timestamp = (s) => typeof s === "string" && /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/.test(s) ? Date.parse(s) : NaN;
+const pending = (status) => ["queued", "in_progress", "waiting", "pending", "requested"].includes(status);
+
+function newest(runs) {
+  if (!Array.isArray(runs) || !runs.length) return;
+  for (const entry of runs) {
+    const run = entry?.run;
+    if (!Number.isFinite(timestamp(run?.created_at)) || !Number.isSafeInteger(run.run_attempt) || run.run_attempt < 1) return;
+  }
+  const order = (a, b) => timestamp(b.run.created_at) - timestamp(a.run.created_at) || b.run.run_attempt - a.run.run_attempt;
+  const [first, second] = runs.toSorted(order);
+  if (!second || order(first, second)) return first;
+}
 
 /**
  * For one validated opening job. The caller supplies the current PR, all files,
- * latest Frames run for B, its current attempt's jobs and the answer's annotations.
+ * and all Frames pull_request runs for B as { run, jobs, checkId, annotations }.
+ * Only the newest needs job and notice data; never fall back to an older answer.
  * openHeads counts all open PRs with head B across branches and forks.
- * lastBaseChange is the latest BaseRefChangedEvent timestamp, null only when
- * GitHub confirmed there was none. Missing history cannot prove a skip.
+ * lastBaseChange is the latest timestamp across BaseRefChangedEvent and
+ * AutomaticBaseChangeSucceededEvent, null only when GitHub confirmed neither.
  * Frames selects work for B, not evidence about the requested baseline A.
  * A decision is not permission to run: writer and fork approval apply to every kind.
  */
-export function timing({ pr, b }, job, { pull, openHeads, lastBaseChange, files, run, jobs, checkId, annotations } = {}) {
+export function timing({ pr, b }, job, { pull, openHeads, lastBaseChange, files, runs } = {}) {
   if (job.kind !== "opening") throw Error("Expected an opening job");
   if (job.reason) return { state: "time", measure: job.measure, places: job.places, walk: job.walk ?? false, night: job.night ?? false, reason: job.reason.trim() };
   if (!pr || pull?.number !== pr || pull.state !== "open" || pull.base?.ref !== "main" || pull.head?.sha !== b) return needs("Not the current pull request head");
@@ -35,27 +48,35 @@ export function timing({ pr, b }, job, { pull, openHeads, lastBaseChange, files,
         ((file.status === "renamed" || file.previous_filename !== undefined) && (!file.previous_filename || typeof file.previous_filename !== "string"))) return needs("Incomplete changed files");
     if (inputs.has(file.filename) || inputs.has(file.previous_filename)) return needs("The pull request changes the speed check");
   }
-  if (run?.path !== workflow || run.event !== "pull_request" || run.head_sha !== b || !Number.isSafeInteger(run.id) ||
-      !Number.isSafeInteger(run.run_attempt) || !pull.head.repo?.id || run.head_repository?.id !== pull.head.repo.id ||
+  const latest = newest(runs);
+  if (!latest) return needs("No unique newest Frames run");
+  const { run, jobs, checkId, annotations } = latest;
+  if (run.path !== workflow || run.event !== "pull_request" || run.head_sha !== b || !Number.isSafeInteger(run.id) ||
+      !pull.head.repo?.id || run.head_repository?.id !== pull.head.repo.id ||
       !pull.head.ref || run.head_branch !== pull.head.ref || !Array.isArray(run.pull_requests) ||
       run.pull_requests.length > 1 || (run.pull_requests.length && run.pull_requests[0]?.number !== pr)) return needs("No matching Frames run");
-  const answers = Array.isArray(jobs) ? jobs.filter((j) => j?.name === "Speed test needed?") : [];
+  if (!Array.isArray(jobs)) return needs("Missing jobs for the newest run");
+  const answers = jobs.filter((j) => j?.name === "Speed test needed?");
+  // GitHub may not list the answer until plan and counts have finished.
+  if (!answers.length && pending(run.status)) return { state: "waiting for the check", run: run.id };
   const [answer] = answers;
   if (answers.length !== 1 || answer.head_sha !== b || answer.run_id !== run.id || answer.run_attempt !== run.run_attempt ||
       !Number.isSafeInteger(answer.id)) return needs("No unique speed check");
-  if (["queued", "in_progress", "waiting", "pending", "requested"].includes(answer.status)) return { state: "waiting for the check", run: run.id };
+  if (pending(answer.status)) return { state: "waiting for the check", run: run.id };
   if (answer.status !== "completed" || answer.conclusion !== "success" || answer.id !== checkId) return needs("No successful speed check");
   const notices = Array.isArray(annotations) ? annotations.filter((a) => a?.title === "Speed test" && a.annotation_level === "notice") : [];
   if (notices.length !== 1 || typeof notices[0].message !== "string") return needs("No unique speed notice");
   const { message } = notices[0];
   if (message === "No speed test needed") {
-    const record = run.pull_requests[0], created = timestamp(run.created_at);
-    if (record?.base?.ref !== "main" || record.base.repo?.id !== pull.head.repo.id || record.head?.sha !== b ||
-        !Number.isFinite(created) || !(lastBaseChange === null || timestamp(lastBaseChange) < created)) {
-      return needs("Cannot prove the check compared this pull request with main");
+    // GitHub rebuilds pull_requests at read time. It checks current association
+    // only, not what ran. Until Frames records the comparison, never skip forks.
+    const record = run.pull_requests[0];
+    if (pull.base.repo?.id !== pull.head.repo.id || record?.base?.ref !== "main" || record.base.repo?.id !== pull.head.repo.id ||
+        record.head?.sha !== b || !(lastBaseChange === null || timestamp(lastBaseChange) < timestamp(run.created_at))) {
+      return needs("Missing same-repository association or unchanged base history");
     }
-    // Independent but partial: draws cannot see a jump in counts. The base
-    // proof above is what makes a negative answer about this diff trustworthy.
+    // Rely on base history and a unique open head, plus this partial guard:
+    // draws cannot see a jump in counts.
     if (files.some((f) => draws(f.filename) || (f.previous_filename && draws(f.previous_filename)))) return needs("Drawing code changed");
     return { state: "skipped", run: run.id };
   }
