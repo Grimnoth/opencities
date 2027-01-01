@@ -119,9 +119,27 @@
     "facing": 60
   },
   "heights": "Measured by the 2023 laser scan where possible, otherwise from OpenStreetMap or estimated",
+  "private": [
+    "w256024188",
+    "w256481181",
+    "w258127172",
+    "w258791045",
+    "w260127278",
+    "w264634786",
+    "w274258359",
+    "w274278545",
+    "w274278551",
+    "w274362605",
+    "w274362641",
+    "w617990576"
+  ],
   "counts": {
-    "drawn": 13511,
-    "named": 1550
+    "drawn": 27010,
+    "named": 2571,
+    "joined": 53324,
+    "blocks": 17172,
+    "ownHouses": 13499,
+    "trees": 29951
   },
   "wildGrass": {
     "parks": [
@@ -403,6 +421,36 @@
       "license": "MIT",
       "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/sutro-tower.mjs",
       "used": "Shape of Sutro Tower"
+    },
+    {
+      "name": "3D drawings from the USGS 3D Elevation Program, OpenStreetMap and photos on Wikimedia Commons",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/san-francisco-mission-high.mjs",
+      "used": "Shape of Mission High School"
+    },
+    {
+      "name": "3D drawings from the USGS 3D Elevation Program, OpenStreetMap and photos on Wikimedia Commons",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/san-francisco-mission-high-field.mjs",
+      "used": "Athletic field of Mission High School"
+    },
+    {
+      "name": "3D drawings from the USGS 3D Elevation Program, OpenStreetMap and photos on Wikimedia Commons",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/san-francisco-light-house.mjs",
+      "used": "Shape of The Light House"
+    },
+    {
+      "name": "3D drawings from the USGS 3D Elevation Program, OpenStreetMap and photos on Wikimedia Commons",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/san-francisco-mission-dolores.mjs",
+      "used": "Shapes of Mission Dolores and its basilica"
+    },
+    {
+      "name": "Overture Maps Foundation, from Microsoft Global ML Building Footprints",
+      "license": "ODbL-1.0",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Outlines of a few hundred houses that OpenStreetMap doesn't have"
     }
   ],
   "mosaics": [

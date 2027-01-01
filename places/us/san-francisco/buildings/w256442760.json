@@ -1,0 +1,13 @@
+{
+  "id": "w256442760",
+  "name": "Mission Dolores Basilica",
+  "by": "andyszy",
+  "facts": {
+    "height": {
+      "value": 43.1,
+      "source": "https://www.usgs.gov/3d-elevation-program",
+      "checked": "2026-12-30"
+    }
+  },
+  "notes": "The height was measured from the ground in the laser scan CA_SanFrancisco_1_B23 of 2023. It includes the cross."
+}

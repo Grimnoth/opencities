@@ -27,7 +27,7 @@ export function need(kind, files) {
   throw new Error("Use places, build or these");
 }
 /** What only the commands that make a place read, so the site is built the same with and without it. */
-const UNSEEN = /\.md$|^(?:\.DS_Store|completed|unfinished|private|elevation|most|heights|photoSpots)$/;
+const UNSEEN = /\.md$|^(?:\.DS_Store|completed|unfinished|private|elevation|most|heights|photoSpots|layers\.json)$/;
 /** The places to build besides `whole`, so each kind of file and setting that `COMMON` places or more have is built at least once. `all` holds the `id` of each place, its `kinds`, and its `size` in files. A place with several missing kinds comes first, then a small one. */
 export function kindsLeft(all, whole) {
   const by = new Map(), added = [];
