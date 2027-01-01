@@ -913,8 +913,7 @@ export async function buildCity(data: SceneData, look: Look, extras: Extras & { 
     walkways,
     /** Adds the footpaths of a place that has them, after the first view. */
     async addFootpaths(file: FootpathFile, center: [number, number], rest: () => Promise<void>, ready: (what: THREE.Object3D) => Promise<void>) {
-      const { buildFootpaths } = await import("./footpaths.ts"), made = await buildFootpaths(file, center, ground, this.skin, detail.small, data.hills?.pits ?? [], rest);
-      if (!closed) await ready(made.group);
+      const { buildFootpaths } = await import("./footpaths.ts"), made = await buildFootpaths(file, center, ground, this.skin, detail.small, data.hills?.pits ?? [], rest, async (what) => { if (!closed) await ready(what); });
       if (closed || footpaths) return made.dispose();
       footpaths = made;
       paveWalks(made.follows);
