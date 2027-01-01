@@ -1,0 +1,106 @@
+{
+  "id": "np/rara-national-park",
+  "name": "Rara National Park",
+  "region": "Karnali Province",
+  "country": "Nepal",
+  "names": {
+    "zh": {
+      "name": "拉拉国家公园",
+      "region": "格尔纳利省"
+    },
+    "hi": {
+      "name": "रारा राष्ट्रिय निकुञ्‍ज",
+      "region": "कर्णाली प्रदेश"
+    },
+    "ne": {
+      "name": "रारा राष्ट्रिय निकुञ्‍ज",
+      "region": "कर्णाली प्रदेश"
+    }
+  },
+  "kind": "park",
+  "center": [
+    29.5289,
+    82.0833
+  ],
+  "reach": 6000,
+  "population": null,
+  "populationSource": null,
+  "qualifies": "Rara National Park is a protected national or major park.",
+  "osm": "relation/4467188",
+  "wikidata": "Q3505873",
+  "style": "park",
+  "maintainers": [
+    "meravi"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 1515,
+    "drawn": 1515,
+    "recorded": 0,
+    "floors": 2,
+    "guessed": 1513,
+    "sections": 3,
+    "bridges": 0,
+    "trees": 42661,
+    "mappedTrees": 0
+  },
+  "relief": 1912,
+  "built": "2027-01-01",
+  "added": "2027-01-01",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "World Bank Climate Change Knowledge Portal, ERA5 0.25 degree (contains modified Copernicus Climate Change Service information)",
+      "license": "CC BY 4.0",
+      "url": "https://datacatalog.worldbank.org/search/dataset/0065626/climate-change-knowledge-portal-observed-climate-data-era5-0-25-degree",
+      "used": "Average rain and warmth, for how wild grass looks"
+    }
+  ],
+  "private": [
+    "w392236858",
+    "w583118917",
+    "w1138057030"
+  ],
+  "view": {
+    "at": [
+      29.5289,
+      82.0833
+    ],
+    "facing": 35,
+    "distance": 900,
+    "rise": 0.35
+  },
+  "landmarks": [
+    {
+      "id": "w392236854",
+      "name": "Rara Campus"
+    },
+    {
+      "id": "w582857057",
+      "name": "Ward Office Pina"
+    },
+    {
+      "id": "w755106274",
+      "name": "Ward Office Ruma"
+    },
+    {
+      "id": "w750429239",
+      "name": "Rara Shangri-La Resort"
+    },
+    {
+      "id": "w1108442341",
+      "name": "Rara Shangri-La Hospitality"
+    }
+  ]
+}
