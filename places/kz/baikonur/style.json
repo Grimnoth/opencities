@@ -1,0 +1,10 @@
+{
+  "about": "White and cream panels and plaster of a planned town, with flat gray roofs, in a dry steppe beside the Syr Darya.",
+  "walls": ["#e5dfcf", "#d6d0c1", "#dcc8a2", "#c9b18c", "#ece8dd", "#bcb5a6", "#b0b4b4"],
+  "roofs": ["#a5a29a", "#8f9394", "#bbb6aa"],
+  "ground": "#bdb08f",
+  "road": "#69696a",
+  "green": "#778258",
+  "tiles": ["#8c5c48", "#67798a", "#787c7b", "#a07159"],
+  "glass": 0.3
+}
