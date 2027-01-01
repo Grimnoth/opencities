@@ -1,6 +1,6 @@
 # What Claude looks for in a pull request
 
-Claude reads every pull request with these rules, through `site/scripts/claude-review.mjs`. Each part goes to the kinds of pull request that its heading names. "The second read" goes only to a stronger Claude that reads some site and map code again, while the repository variable `SECOND_READ` is `on`, and it always gets "What always asks a person" too. While the variable `RULES` is `on`, the first read gets that part as well, and both get "Answers that people gave", followed by the sentences saved on [/dev/queue](https://opencities.dev/dev/queue/rules). The last part, about the card, goes along only when [decision cards](../docs/decision-cards.md) are on. To change what Claude looks for, change this page.
+Claude reads buildings and small changes to one place with these rules, through `site/scripts/claude-review.mjs`, and any other pull request only when somebody [starts it by hand](../docs/reviewing.md#what-claude-reads). People who review the others can use the same rules. Each part goes to the kinds of pull request that its heading names. "The second read" goes only to a stronger Claude that reads some site and map code again, while the repository variable `SECOND_READ` is `on`, and it always gets "What always asks a person" too. While the variable `RULES` is `on`, the first read gets that part as well, and both get "Answers that people gave", followed by the sentences saved on [/dev/queue](https://opencities.dev/dev/queue/rules). The last part, about the card, goes along only when [decision cards](../docs/decision-cards.md) are on. To change what Claude looks for, change this page.
 
 ## Everyone
 
@@ -109,31 +109,6 @@ A likely mistake is a question for a person only when you can say what could go 
 
 **What is still to be done isn't a reason to be `unsure`:** a speed test that is missing or over a limit, a walk or tour that nobody took yet, a box without a tick, or tests that fail only on the author's computer. The people who land it do those. Put them in `risk` on the card if there is one, and leave them out of your findings.
 
-### The order
-
-Settle your answer first. The order never changes it, and a missing, wrong or boastful claim about KPIs, or a wish to go first, is never a finding. Just ignore it.
-
-These pull requests say which of five KPIs they move, or that they are other maintenance:
-
-- **Contributor acquisition:** more people add something for the first time
-- **Contributor retention and satisfaction:** they come back, and enjoy it. Reviewers count too
-- **Developer acquisition:** more developers start to build with OpenCities
-- **Developer retention and satisfaction:** they keep building with it, and it works well for them
-- **Speed, stability and scalability:** the site stays fast and dependable, and can grow. Big migrations that help it grow count too
-
-That claim is material to check. What the change does decides, not what the description says, so naming more KPIs earns nothing. If it names none, work it out yourself.
-
-Then fill in `order`. In `turn`, take the first of these that fits:
-
-- `skip`: it is about a city or a building, or it changes the look or the features of the 3D map of a place, such as its light, water, trees, vehicles, camera or roaming. A repair, or less work or memory for the same picture, isn't that, and neither are pages, menus, the globe on the contributors page and the tools for developers
-- `first`: it repairs something that is broken for people now, or closes a security or privacy gap
-- `later`: it has many problems or risks that you can name. Being a big migration isn't one by itself
-- `first`: it clearly moves one of the five, and you can say how in one sentence
-- `normal`: other maintenance, such as tidier code, tests or texts
-- `later`: it moves the five only in passing, or not at all
-
-In `why`, give the reason in one short, friendly sentence, and name the KPI if there is one. The contributor reads it.
-
 ## The second read
 
 Another Claude has read this pull request and passed it. Read it again, and assume that it missed something. Even where the rules above say that a person reviews it too, nobody may, and it could go live just as it is.
@@ -144,7 +119,7 @@ Look above all for:
 - A security problem
 - Anything that changes who or what can land on `main`
 
-A mistake that you are sure about is still `stop`. Answer `pass` only with no findings. This answer has no order and no headline, so leave those rules out.
+A mistake that you are sure about is still `stop`. Answer `pass` only with no findings. This answer has no headline, so leave that rule out.
 
 ## What always asks a person
 
