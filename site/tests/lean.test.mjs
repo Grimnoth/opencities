@@ -21,7 +21,7 @@ test("each check gets the places that it needs, and all of them when shared code
 test("the sample has every kind of file and setting that five places or more have", () => {
   const folders = readdirSync(join(root, "places")).flatMap((c) => (c.startsWith(".") ? [] : readdirSync(join(root, "places", c)).map((n) => `${c}/${n}`))).filter((id) => existsSync(join(root, "places", id, "place.json")));
   // Only the commands that make a place read these.
-  const same = /\.md$|^(?:\.DS_Store|completed|unfinished|private|elevation|most|heights|photoSpots)$/, by = {};
+  const same = /\.md$|^(?:\.DS_Store|completed|unfinished|private|elevation|most|heights|photoSpots|layers\.json)$/, by = {};
   for (const id of folders) for (const k of [...readdirSync(join(root, "places", id)), ...Object.keys(JSON.parse(readFileSync(join(root, "places", id, "place.json"), "utf8")))]) if (!same.test(k)) (by[k] ??= []).push(id);
   const missing = Object.entries(by).filter(([, ids]) => ids.length >= 5 && !ids.some((id) => SAMPLE.includes(id))).map(([k, ids]) => `${k}, as in ${ids[0]}`);
   assert.deepEqual(missing, [], "Add a place with it to SAMPLE in site/scripts/lean.mjs");
