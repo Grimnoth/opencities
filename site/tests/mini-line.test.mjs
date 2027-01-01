@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
-import { automatic, manual } from "../scripts/mini/line.mjs";
+import { automatic, header, manual } from "../scripts/mini/line.mjs";
 
 test("the hand-run list leaves out comments, finished jobs and spacers", () => {
   const text = `
@@ -63,16 +63,41 @@ test("only a confirmed conflict is called a conflict", () => {
   assert.deepEqual(automatic([pack(1)], [fork], [], () => true, live, now), { ready: [1], waiting: [] });
 });
 
-test("the default stays offline and a refused lookup never prints a count", (t) => {
+test("only the latest turn's header identifies the running test", () => {
+  const log = `2027-01-01T11:00:00Z\nThe daily round, ${"b".repeat(40)}\n2027-01-01T12:00:00Z\n`;
+  assert.match(header(log), /don't count it twice/);
+  const active = `Pull request 7, ${"a".repeat(40)}`;
+  assert.equal(header(`${log}${active}\nDownloading\n`), active);
+});
+
+function cli(t, gh, input = '{"done":[]}') {
   const home = mkdtempSync(join(tmpdir(), "mini-line-"));
   t.after(() => rmSync(home, { recursive: true, force: true }));
   mkdirSync(join(home, "opencities/tools"), { recursive: true });
   writeFileSync(join(home, "opencities/tools/queue.txt"), "test waiting check.sh\n");
-  writeFileSync(join(home, "gh"), '#!/bin/sh\nif [ "$1" = auth ]; then exit 0; fi\nexit 1\n', { mode: 0o755 });
+  writeFileSync(join(home, "gh"), `#!/bin/sh\nif [ "$1" = auth ]; then exit 0; fi\n${gh}\n`, { mode: 0o755 });
   const script = join(home, "line.mjs");
   symlinkSync(fileURLToPath(new URL("../scripts/mini/line.mjs", import.meta.url)), script);
-  const run = (...args) => spawnSync(process.execPath, [script, ...args],
-    { env: { HOME: home, PATH: home }, encoding: "utf8", input: '{"done":[]}' });
+  return (...args) => spawnSync(process.execPath, [script, ...args],
+    { env: { HOME: home, PATH: home }, encoding: "utf8", input });
+}
+
+test("a snapshot excludes the running head even before its bundle is marked done", (t) => {
+  const artifacts = [1, 2].map((id) => pack(id, { created_at: new Date(Date.now() - 3600000).toISOString() }));
+  const run = cli(t, `case "$2" in
+    */actions/artifacts*) echo '${JSON.stringify({ artifacts })}' ;;
+    */pulls\\?*) echo '${JSON.stringify([pull(1), pull(2)])}' ;;
+    */pulls/1) echo '${JSON.stringify(pull(1))}' ;;
+    */pulls/2) echo '${JSON.stringify(pull(2))}' ;;
+    *) exit 1 ;;
+  esac`, '{"done":[],"head":"1"}');
+  const result = run("--automatic");
+  assert.equal(result.status, 0, result.stderr);
+  assert.match(result.stdout, /Automatic tests that can run: 1\n  #2\nNot in line yet: 0/);
+});
+
+test("the default stays offline and a refused lookup never prints a count", (t) => {
+  const run = cli(t, "exit 1");
   const local = run();
   assert.equal(local.status, 0);
   assert.match(local.stdout, /Jobs added by hand: 1/);

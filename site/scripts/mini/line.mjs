@@ -93,14 +93,19 @@ function optional(path) {
   catch (error) { if (error.code !== "ENOENT") throw error; }
 }
 
+export function header(log) {
+  const turn = log?.split(/^\d{4}-\d\d-\d\dT/m).at(-1);
+  return turn?.match(/^(?:Pull request \d+|The daily round), [a-f0-9]{40}$/m)?.[0]
+    ?? "automatic test starting (the same pull request may still appear under tests that can run; don't count it twice)";
+}
+
 function running() {
   if (!existsSync(join(TOOLS, "lock"))) return "nothing";
   const pid = optional(join(TOOLS, "lock/fetch-pid"));
   if (!pid) return `a job added by hand; last log entry: ${optional(join(TOOLS, "logs/order.txt"))?.trim().split("\n").at(-1) || "unknown"}`;
   try { process.kill(Number(pid), 0); }
   catch (error) { if (error.code === "ESRCH") return "nothing (stale automatic lock)"; throw error; }
-  const turn = optional(join(BOX, "log.txt"))?.split(/^\d{4}-\d\d-\d\dT/m).at(-1);
-  return turn?.match(/^(?:Pull request \d+|The daily round), [a-f0-9]{40}$/m)?.[0] ?? "automatic test starting";
+  return header(optional(join(BOX, "log.txt")));
 }
 
 function local() {

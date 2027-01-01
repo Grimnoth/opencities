@@ -36,10 +36,10 @@ Don't add the four numbers together. A job added by hand stays on the list until
 
 GitHub keeps only one waiting Slow lane run. When a newer one takes its place, the old one says `cancelled` with no jobs. That's not a failed train.
 
-To see who is aboard, replace `RUN` with the run number from its Actions URL. Find the `databaseId` of `train / compose`, then use it for `ID`:
+To see who is aboard, replace `RUN` with the run ID from its Actions URL, not the `#` number on the page. Find the `databaseId` of `train / compose`, then use it for `ID`:
 
 ```sh
-gh run view RUN --json jobs
+gh run view RUN --repo william-wei-zhu/opencities --json jobs
 gh api repos/william-wei-zhu/opencities/check-runs/ID/annotations -q '.[].message'
 ```
 
