@@ -1,5 +1,6 @@
 // Where tracks go down into the ground: under a street, or into a tunnel. The map says where a tunnel begins, and how steep the way down is follows from how much room a train needs under what lies over it.
 import { footingOf } from "../engine/footing.ts";
+import { Pieces } from "./track-levels.mjs";
 import { packed, thin, unpacked } from "./trains.mjs";
 
 const { max, min, abs, hypot, ceil, floor } = Math;
@@ -120,15 +121,106 @@ export function afloat(rails, ground, linkAt) {
   return { ...rails, tracks, ...(rails.of && { of }), platforms, ...(routes && { routes }) };
 }
 const mod = (p, q) => hypot(p.x - q.x, p.y - q.y);
-/** A platform corner just out of reach of the track follows the slope between its two lowered neighbors. */
-function lowerPlatform(ring, by) {
-  const lowered = ring.map((p, i) => ({ ...p, up: p.up - by[i] }));
-  return lowered.map((p, i) => {
-    const before = (i + ring.length - 1) % ring.length, after = (i + 1) % ring.length;
-    if (by[i] || by[before] <= SUNK || by[after] <= SUNK) return p;
-    const a = lowered[before], b = lowered[after], left = mod(a, p), right = mod(p, b);
-    if (p.up <= max(a.up, b.up) + SUNK || !left || !right) return p;
-    return { ...p, up: a.up + (b.up - a.up) * left / (left + right) };
+/** Match the long sides of a platform to tracks at their original level, then follow those tracks through the cutting. */
+export function sunkPlatforms(rails, tracks) {
+  const index = (lines) => {
+    const pieces = new Pieces();
+    for (const [kind, ...flat] of lines) {
+      const line = unpacked(flat);
+      for (let i = 1; i < line.length; i++) {
+        const a = line[i - 1], b = line[i], length = mod(a, b);
+        if (length) pieces.add({ a, b, kind, start: line[0], u: (b.x - a.x) / length, v: (b.y - a.y) / length });
+      }
+    }
+    return pieces;
+  };
+  const before = index(rails.tracks), after = index(tracks);
+  const height = ({ a, b }, t) => a.up + (b.up - a.up) * t;
+  return rails.platforms.map((flat) => {
+    const ring = unpacked(flat);
+    // Average edge directions modulo half a turn so that the two long sides count together.
+    let x = 0, y = 0;
+    ring.forEach((p, i) => {
+      const q = ring.at(i - 1), u = p.x - q.x, v = p.y - q.y, d = mod(p, q) || 1;
+      x += (u * u - v * v) / d; y += 2 * u * v / d;
+    });
+    const angle = Math.atan2(y, x) / 2, dx = Math.cos(angle), dy = Math.sin(angle);
+    const along = (p) => p.x * dx + p.y * dy;
+    const beside = (p) => {
+      let best = Infinity, rail;
+      after.near(p.x, p.y, BESIDE, (piece, d, t) => {
+        if (d >= best || abs(dx * piece.u + dy * piece.v) < 0.94) return;
+        const { a, b, start, kind } = piece, up = height(piece, t);
+        // A new tunnel lead has no old track inside the tunnel. Use its mouth.
+        let was, source, off = 0.5;
+        const match = (old, distance, at) => {
+          if (kind < 8 && (old.kind > 1) !== (kind > 1)) return;
+          if (distance >= off || abs(old.u * piece.u + old.v * piece.v) < 0.9) return;
+          was = height(old, at); source = old.start; off = distance;
+        };
+        before.near(a.x + (b.x - a.x) * t, a.y + (b.y - a.y) * t, off, match);
+        const lead = was === undefined && kind >= 8;
+        if (lead) before.near(start.x, start.y, off, match);
+        if (was === undefined || abs(p.up - was - 0.76) > 1.5) return;
+        const score = d + (lead ? BESIDE : 0);
+        if (score >= best) return;
+        best = score;
+        rail = { up, was, d, at: along(p), lead, p, source };
+      });
+      return rail;
+    };
+    // Sample both edges, including long straight stretches with no intermediate corners.
+    const samples = dense([...ring, ring[0]]).map(beside).filter((r) => r && !r.lead);
+    if (!samples.some((r) => r.was - r.up > 0.05)) return flat;
+    const boarding = new Set(samples.filter((r) => r.d < 2.3).map((r) => r.source));
+    // Beyond the last mapped rail, carry the boarding edge's grade across
+    // the platform to the lead, but not up a ramp to the street.
+    const matched = ring.map((p) => {
+      const at = along(p);
+      const own = beside(p);
+      let rail = own;
+      if (!own || !boarding.has(own.source)) {
+        let best = Infinity;
+        if (own?.lead) rail = undefined;
+        for (const r of samples) {
+          const distance = abs(r.at - at);
+          if (own && !own.lead && (distance > 8 || !boarding.has(r.source))) continue;
+          const score = mod(p, r.p) + r.d;
+          if (distance > INSIDE || score >= best) continue;
+          if (own && !own.lead) {
+            if (p.up - r.p.up > 1.5 || r.p.up - p.up > 2.5) continue;
+          } else if (abs(p.up - r.was - 0.76) > 1.5) continue;
+          rail = r;
+          best = score;
+        }
+        if (own && rail && abs(own.up - rail.up) < 2) rail = own;
+      }
+      if (!rail) return null;
+      // Between diverging tracks on a broad island, neither grade alone
+      // describes the surface. Interpolate between its boarding edges.
+      if (rail.d > 6 && samples.some((r) => r.d > 6 && r.source !== rail.source && boarding.has(r.source)
+        && mod(r.p, p) < BESIDE && abs(r.was - rail.was) < 1 && abs(r.up - rail.up) > 2)) return null;
+      if (rail.was - rail.up <= 0.05) return p;
+      return { ...p, up: min(p.up, rail.up + 0.76) };
+    });
+    if (!matched.some(Boolean)) return flat;
+    // Beyond the modeled length of a tunnel, interpolate between the two
+    // boarding edges. Don't extend a cutting onto a higher access ramp.
+    const end = (i, step) => {
+      let distance = 0;
+      do {
+        const j = (i + step + ring.length) % ring.length;
+        distance += mod(ring[i], ring[j]);
+        i = j;
+      } while (!matched[i]);
+      return { distance, was: ring[i].up, up: matched[i].up };
+    };
+    return packed(ring.map((p, i) => {
+      if (matched[i]) return matched[i];
+      const a = end(i, -1), b = end(i, 1);
+      if (abs(a.was - p.up) > 1.5 || abs(b.was - p.up) > 1.5 || a.up === a.was && b.up === b.was) return p;
+      return { ...p, up: min(p.up, a.up + (b.up - a.up) * a.distance / (a.distance + b.distance || 1)) };
+    }));
   });
 }
 const dense = (line) => line.flatMap((b, i) => { if (!i) return [{ ...b }]; const a = line[i - 1], n = max(1, ceil(mod(a, b) / 4)); return Array.from({ length: n }, (_, k) => { const t = (k + 1) / n; return { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t, up: a.up + (b.up - a.up) * t }; }); });
@@ -179,10 +271,7 @@ export function sink(rails, net, ground, linkAt) {
     line.forEach((p, i) => { const q = line[i + 1] ?? line[i - 1], l = linkAt(p, i + 1 < line.length ? p : q, i + 1 < line.length ? q : p, true); if (!l) return; const cap = l.tunnel ? insideAt(l, p) ?? capAt(l, p) : capAt(l, p); if (p.up - cap > 0.03) { p.up = cap; any = true; } });
     return any ? { ...r, line: packed(thin(line, 0.07)) } : r;
   });
-  const platforms = rails.platforms.map((flat) => {
-    const ring = unpacked(flat), by = ring.map((p) => down(p.x, p.y, 7));
-    return by.some((d) => d > 0.05) ? packed(lowerPlatform(ring, by)) : flat;
-  });
+  const platforms = sunkPlatforms(rails, tracks);
   let masts = rails.masts;
   if (masts) { const out = []; let x = 0, y = 0, up = 0, last = [0, 0, 0]; for (let i = 0; i < masts.length; i += 4) { x += masts[i]; y += masts[i + 1]; up += masts[i + 2]; const by = down(x / 10, y / 10, 6); if (by > SUNK) continue; const now = up - Math.round(by * 10); out.push(x - last[0], y - last[1], now - last[2], masts[i + 3]); last = [x, y, now]; } masts = out; }
   return { ...rails, tracks, ...(rails.systems && { systems: systems.map((s) => JSON.parse(s)), of }), platforms, ...(rails.routes && { routes }), ...(masts && { masts }) };

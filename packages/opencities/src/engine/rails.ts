@@ -6,7 +6,7 @@ import type { Deck, Ground } from "./hills.ts";
 import { overheadOf } from "./overhead.ts";
 import { type Look, type System, trackLook } from "./rail-kinds.mjs";
 import { railFragment, railVertex, trainFragment, trainVertex, wireFragment, wireVertex } from "./rail-shaders.ts";
-import { footingOf, platformOf } from "./footing.ts";
+import { footingOf } from "./footing.ts";
 import type { Lifts } from "./gondolas.ts";
 import type { Mover } from "./explore/carry.ts";
 import { type Crossing, gatesOf } from "./gates.ts";
@@ -500,10 +500,10 @@ export async function buildRails(data: Rails, ground: Ground, skin: Skin, rest: 
   const viaducts = data.viaducts?.length ? drawViaducts(data.viaducts.map((v) => ({ ...v, path: lineOf(v.line) })), ground, squareAt) : null;
   await rest();
   const footing = footingOf(data, ground);
-  let count = 0;
-  for (const flat of data.platforms) {
-    if (++count % 60 === 0) await rest();
-    const { ring, faces } = platformOf(flat), { bed } = squareAt(ring[0]), k = THREE.ShapeUtils.area(ring.map((p) => new THREE.Vector2(p.x, p.z))) < 0 ? -1 : 1, down = (p: Point, by: number): Point => ({ ...p, y: p.y - by });
+  for (let index = 0; index < data.platforms.length; index++) {
+    if ((index + 1) % 60 === 0) await rest();
+    const { ring, faces } = footing.platform(index), { bed } = squareAt(ring[0]), k = THREE.ShapeUtils.area(ring.map((p) => new THREE.Vector2(p.x, p.z))) < 0 ? -1 : 1, down = (p: Point, by: number): Point => ({ ...p, y: p.y - by });
+    if (footing.below(index)) for (const [a, b, c] of faces) dug.platform(ring[a], ring[b], ring[c]);
     for (const t of faces) for (const i of t) bed.add(ring[i], [0, 1, 0], 0, 0, EDGE);
     let hollow = false;
     ring.forEach((a, i) => {
@@ -543,7 +543,7 @@ export async function buildRails(data: Rails, ground: Ground, skin: Skin, rest: 
     for (let i = 0; i < posts; i++) { const s = ((i + 0.5) * far) / posts; box(bed, { x: a.x + dx * s - dz * middle, y: 0, z: a.z + dz * s + dx * middle }, dx, dz, 0.16, 0.16, a.y - 4, a.y - thick, STEEL); }
   }
   await rest();
-  await dug.finish(rest);
+  await dug.finish(rest, footing.platformAt);
   // Each look takes two rows of four numbers.
   const table = looks.length ? looks.flatMap((l) => [new THREE.Vector4(l.half, l.inner, l.tie, l.every), new THREE.Vector4(l.bed, l.middle, l.tires, 0)]) : [new THREE.Vector4(), new THREE.Vector4()];
   skin = { ...skin, defines: { ...skin.defines, LOOKS: table.length } };
@@ -653,7 +653,8 @@ export async function buildRails(data: Rails, ground: Ground, skin: Skin, rest: 
   };
   const fore = new THREE.Vector3(), aft = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0), z = new THREE.Vector3(), x = new THREE.Vector3(), y = new THREE.Vector3(), matrix = new THREE.Matrix4(), none = new THREE.Matrix4().makeScale(0, 0, 0);
   const lifts = data.gondolas?.length ? (await import("./gondolas.ts")).gondolas(data.gondolas, ground, skin) : null;
-  inTurn.push(Object.values(meshes));
+  const coaches = Object.values(meshes);
+  inTurn.push(coaches);
   if (chicago) inTurn.push([chicago.buffers.group], [chicago.signals.group], [chicago.platforms.group]);
   const pickable = chicago ? running.flatMap((r) => r.cars.map(({ kind, mover }) => ({ name: r.way.name, mover, shape: meshes[kind].geometry.attributes.position }))) : [];
   if (lifts) { group.add(lifts.group); disposable.push(lifts); inTurn.push([lifts.group]); }
@@ -698,7 +699,7 @@ export async function buildRails(data: Rails, ground: Ground, skin: Skin, rest: 
     /** Everything but the beds, in the groups that can come one after another. Ask once the crossings are known, because their lights are one of them. */
     get inTurn() { return [...inTurn, ...(lights ? [[lights.group]] : [])].filter((parts) => parts.length); },
     trains: seen,
-    pickTrain: (ray: THREE.Ray) => chicago?.pickTrain(ray, pickable),
+    pickTrain: (ray: THREE.Ray) => coaches[0]?.parent === group ? chicago?.pickTrain(ray, pickable) : undefined,
     /** What people can stand on. */
     footing,
     /** What moves under people who stand on it: the cars of trains, and the cabins of aerial lifts. */

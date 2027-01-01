@@ -61,8 +61,8 @@ export function worldOf(solids: Solid[], earth: Ground, decks: Deck[], roof: Roo
   };
   const at = <T>(from: Map<string, T[]>, x: number, z: number): T[] => from.get(`${Math.floor(x / CELL)},${Math.floor(z / CELL)}`) ?? [];
   /** What lies on the ground: the banks and platforms of the railways, the decks of piers, and the dirt of building sites. */
-  const laid = (x: number, z: number) => {
-    let up = Math.max(railway()?.ground(x, z) ?? -Infinity, pier()?.(x, z) ?? -Infinity);
+  const laid = (x: number, z: number, y = Infinity) => {
+    let up = Math.max(railway()?.ground(x, z, y) ?? -Infinity, pier()?.(x, z) ?? -Infinity);
     if (yards.size) for (const yard of at(yards, x, z)) up = Math.max(up, yard.up(x, z));
     return up;
   };
@@ -137,7 +137,7 @@ export function worldOf(solids: Solid[], earth: Ground, decks: Deck[], roof: Roo
         // Some road decks leave a gap between the paving and the tunnel wall.
         if (bore.along >= 0 && bore.along <= bore.length) return bore.floor;
       }
-      let up = Math.max(below(x, y, z), laid(x, z));
+      let up = Math.max(below(x, y, z), laid(x, z, y));
       for (const s of at(walls, x, z)) {
         // Far below or above this roof.
         if (s.low > y + CLIMB || !inside(s, x, z)) continue;

@@ -54,10 +54,24 @@ export function cuttings(ground: Ground, solid: (p: Point) => Corners) {
   };
   /** Opens the ground over four corners. */
   const open4 = (four: Point[]) => { const [a, b, c] = four, up = (b.z - a.z) * (c.x - a.x) - (b.x - a.x) * (c.z - a.z) > 0; for (const k of up ? [0, 1, 2, 0, 2, 3] : [0, 2, 1, 0, 3, 2]) lids.push(four[k].x, ground(four[k].x, four[k].z) + 0.18, four[k].z); };
+  // Split long platform faces where a crest would hide the stencil.
+  const platform = (a: Point, b: Point, c: Point) => {
+    const edges = [[a, b, c], [b, c, a], [c, a, b]];
+    const length = ([p, q]: Point[]) => Math.hypot(p.x - q.x, p.z - q.z);
+    const longest = edges.reduce((p, q) => length(p) > length(q) ? p : q);
+    if (length(longest) > 2 && edges.some(([p, q]) => ground((p.x + q.x) / 2, (p.z + q.z) / 2) > (ground(p.x, p.z) + ground(q.x, q.z)) / 2 + 0.12)) {
+      const [p, q, r] = longest, mid = { x: (p.x + q.x) / 2, y: (p.y + q.y) / 2, z: (p.z + q.z) / 2 };
+      platform(p, mid, r); platform(mid, q, r);
+      return;
+    }
+    if ([a, b, c].every((p) => p.y >= ground(p.x, p.z))) return;
+    for (const p of (b.z - a.z) * (c.x - a.x) > (b.x - a.x) * (c.z - a.z) ? [a, b, c] : [a, c, b]) lids.push(p.x, ground(p.x, p.z) + 0.18, p.z);
+  };
+  let platformAt: Ground | undefined;
   return {
-    lids,
+    lids, platform,
     /** Builds the walls beside open tracks. It comes last, when the beds of all tracks are known, because no wall stands where another track lies. */
-    async finish(rest: () => Promise<void>) { for (const [i, wall] of walls.entries()) { if (i % 400 === 399) await rest(); wall(); } walls.length = 0; beds.clear(); },
+    async finish(rest: () => Promise<void>, stands?: Ground) { platformAt = stands; for (const [i, wall] of walls.entries()) { if (i % 400 === 399) await rest(); wall(); } walls.length = 0; beds.clear(); },
     add({ line, edges, sides, mouths, dark, gravel }: Piece) {
       const roofed = Boolean(mouths), n = line.length, at = [0]; for (let i = 1; i < n; i++) at.push(at[i - 1] + Math.hypot(line[i].x - line[i - 1].x, line[i].z - line[i - 1].z));
       const beside = (i: number, off: number, y: number): Point => ({ x: line[i].x + sides[i][0] * off, y, z: line[i].z + sides[i][1] * off });
@@ -116,6 +130,10 @@ export function cuttings(ground: Ground, solid: (p: Point) => Corners) {
               /** What lies beyond the wall at a part of it: the height of another bed, or how far away the next bed is if only a sliver of ground stands between the two. */
               const look = (k: number) => { const t = (k + 0.5) / parts, near = spot(t, 0.6, 0), top = bedAt(near.x, near.z, line); if (top > -Infinity) return { top, gap: 0, far: 0 }; for (let gap = 1.5; gap <= SLIVER; gap++) { const p = spot(t, gap, 0), far = bedAt(p.x, p.z, line); if (far > -Infinity) return Math.abs(far - mix(bed4, t)) < 1 ? { top, gap, far } : { top, gap: 0, far: 0 }; } return { top, gap: 0, far: 0 }; };
               const bed4 = [bed[i], bed[j]], seen = Array.from({ length: parts + 2 }, (_, k) => look(k - 1));
+              if (platformAt) for (let k = 0; k < parts; k++) {
+                const t = (k + 0.5) / parts, p = spot(t, 0, 0), y = platformAt(p.x, p.z);
+                if (Math.abs(y - mix(bed4, t)) < 2) seen[k + 1] = { top: y - 0.15, gap: 0, far: 0 };
+              }
               for (let from = 0; from < parts; ) {
                 const { top, gap, far } = seen[from + 1], open = top > -Infinity; let to = from + 1;
                 while (!gap && to < parts && !seen[to + 1].gap && (seen[to + 1].top === top || Math.abs(seen[to + 1].top - top) < 0.3)) to++;

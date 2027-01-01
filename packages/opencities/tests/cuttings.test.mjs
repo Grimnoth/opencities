@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { treesBeside } from "../src/builder/cuttings.mjs";
+import { sunkPlatforms, treesBeside } from "../src/builder/cuttings.mjs";
 import { dug, packed, unpacked } from "../src/builder/trains.mjs";
 import { cuttings } from "../src/engine/cuttings.ts";
 import { footingOf } from "../src/engine/footing.ts";
@@ -22,11 +22,54 @@ test("tracks go down into their tunnel, and are level again farther away", () =>
   assert.ok(Math.abs(upAt(out.tracks, 500, 0) - 0.3) < 0.1);
   assert.ok(out.tracks.some((t) => t[0] >= 8), "a few meters of the tunnel are drawn");
 });
-test("a platform corner beyond the track search follows its lowered neighbors, not the street", () => {
+test("the far edge follows the same stretch of track as the near edge", () => {
   const data = rails(track(0, 0, 600));
   data.platforms = [packed([[10, 8], [10, 3], [40, 3], [40, 6]].map(([x, y]) => ({ x, y, up: 1 })))];
   const [a, b, , d] = unpacked(dug(data, mapped, place, scene).platforms[0]);
-  assert.ok(b.up < a.up && a.up < d.up && d.up < 0);
+  assert.ok(Math.abs(b.up - a.up) < 0.2 && a.up < d.up && d.up < 0);
+});
+
+test("both corners past a tunnel mouth follow the lead", () => {
+  const data = rails(track(0, 0, 600));
+  data.platforms = [packed([[-25, 2], [-25, 6], [25, 6], [25, 2]].map(([x, y]) => ({ x, y, up: 1.1 })))];
+  const [a, b, c, d] = unpacked(dug(data, mapped, place, scene).platforms[0]);
+  assert.ok(a.up < -4 && b.up === a.up && c.up === d.up && c.up < 0);
+});
+
+test("an upper platform stays on its viaduct above a lowered track", () => {
+  const data = rails(track(0, 0, 600), [3, ...packed([{ x: 0, y: 6, up: 8 }, { x: 600, y: 6, up: 8 }])]);
+  data.platforms = [packed([[5, 1], [5, 4], [45, 4], [45, 1]].map(([x, y]) => ({ x, y, up: 8.8 })))];
+  assert.deepEqual(dug(data, mapped, place, scene).platforms, data.platforms);
+});
+
+test("a cutting behind a platform does not pull its back edge off the boarding track", () => {
+  const data = rails(track(0, 0, 100), track(10, 0, 100));
+  data.platforms = [packed([[10, 1.7], [10, 6], [80, 6], [80, 1.7]].map(([x, y]) => ({ x, y, up: 1.1 })))];
+  const lowered = [1, ...packed([{ x: 0, y: 10, up: -6 }, { x: 100, y: 10, up: -6 }])];
+  assert.deepEqual(sunkPlatforms(data, [data.tracks[0], lowered]), data.platforms);
+});
+
+test("a ramp tip above the platform stays at street height", () => {
+  const data = rails(track(0, 0, 600));
+  data.platforms = [packed([[-5, 4, 4], [10, 2, 1], [45, 2, 1], [45, 6, 1], [10, 6, 1]].map(([x, y, up]) => ({ x, y, up })))];
+  const [tip, near, , , far] = unpacked(dug(data, mapped, place, scene).platforms[0]);
+  assert.equal(tip.up, 4);
+  assert.ok(near.up < 0 && far.up < 0);
+});
+
+test("a wide sunken platform opens the ground and supports walking to its outer edge", () => {
+  const data = rails([1, 0, 0, -60, 400, 0, 0], [9, 400, 0, -60, 400, 0, 0]);
+  data.platforms = [packed([[0, 2], [0, 8], [40, 8], [40, 2]].map(([x, y]) => ({ x, y, up: -5.2 })))];
+  const f = footingOf(data, flat), dig = cuttings(flat, () => new Corners());
+  const { ring, faces } = f.platform(0);
+  assert.ok(f.below(0));
+  for (const [a, b, c] of faces) dig.platform(ring[a], ring[b], ring[c]);
+  assert.equal(dig.lids.length, 18);
+  for (const x of [0, 20, 40]) {
+    assert.equal(f.cut(x, -8).y, -5.2);
+    assert.equal(f.ground(x, -8), -5.2);
+    assert.equal(f.cut(x, -8.1), null);
+  }
 });
 
 test("a bridge that ends at a tunnel comes down to its mouth without a step", () => {

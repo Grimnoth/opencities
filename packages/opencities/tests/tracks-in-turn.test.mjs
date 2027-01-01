@@ -108,4 +108,11 @@ test("Chicago's own signals, platforms and crossing lights come in turn too", as
   const later = new Set(made.inTurn.flat());
   assert.deepEqual(made.group.children.filter((o) => !later.has(o) && o.renderOrder !== 7), []);
   assert.ok(made.group.children.filter((o) => o.isGroup).length >= 4);
+  made.clock(542.51);
+  const ray = new THREE.Ray(new THREE.Vector3(-949.73, 100, 3002.44), new THREE.Vector3(0, -1, 0));
+  assert.equal(made.pickTrain(ray)?.name, "Red");
+  made.group.remove(...later);
+  assert.equal(made.pickTrain(ray), undefined);
+  for (const turn of made.inTurn) made.group.add(...turn);
+  assert.equal(made.pickTrain(ray)?.name, "Red");
 });
