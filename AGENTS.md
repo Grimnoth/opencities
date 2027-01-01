@@ -101,7 +101,7 @@ OpenCities takes no side on which country a place belongs to. The same rule hold
 | `node --experimental-strip-types packages/opencities/tests/crowns.mjs` | Compare trees at 6 and 15 m in `.cache/crowns.png` and all versions at 30, 60 and 120 m in `.cache/middle.png`. No browser needed |
 | `npm run languages -- places/us/boston` | Add names in languages the site has learned since the place was built, and name its five landmarks in every language |
 | `npm run areas -- places/jp/tokyo` | Find the neighborhood of each named building again, in countries where streets have no names. `npm run new` already does this |
-| `npm run speed -- fr/paris` | Measure how fast a place opens and how much memory it takes, with the site running. Says when it is over a number in "Speed" in `BUILDING.md`. A place doesn't need it, and a change to code that every place uses does. With `WALK=1` in front, it measures only the freeze when someone starts to walk 1.5 seconds after a place opened. That needs `avatars/a.glb` and its clips in `site/public` |
+| `npm run speed -- fr/paris` | Investigate a slow opening or high memory use, with the site running. Say why you measured. For a pull request, follow [the opening-time rule](docs/reviewing.md#3-speed). With `WALK=1` in front, it measures only the freeze when someone starts to walk 1.5 seconds after a place opened. That needs `avatars/a.glb` and its clips in `site/public` |
 | `npm run border -- places/us/camden` | Read a city's border again. `npm run new` already does this |
 | `npm run elevation -- places/us/chicago` | Work out how high above the sea a map's zero is, when its ground heights don't say. `npm run new` already does this |
 | `npm run neighbors -- us/camden` | Check that a place lines up with the maps it overlaps |
@@ -640,7 +640,7 @@ This shows two of Tokyo's five.
 
 Read `STYLE.md` first. A change to the engine affects every city, so show before and after pictures of three cities. `node site/scripts/shots.mjs OUT_FOLDER` takes them while the site is running. It needs a browser, so run `npx playwright-core install chromium` once, or set `CHANNEL=chrome` to use your own Chrome.
 
-Keep it light for every place: read "Speed" in `BUILDING.md`, run `npm run speed -- fr/paris gb/london` before and after, and compare pictures of both. A speed change must not change how a place looks.
+Keep it light for every place: read "Speed" in `BUILDING.md` and compare pictures of Paris and London before and after. A speed change must not change how a place looks.
 
 A change to walls, trees, cars or the ground is also seen from the street. Press "Roam around" and look at it from there too.
 
@@ -680,7 +680,7 @@ A change to walls, trees, cars or the ground is also seen from the street. Press
 For a place, `npm run ready -- us/portland` does steps 1, 2 and 5 and tells you what is left.
 
 1. Your branch has the newest `main`, because every pull request follows the newest rules. `npm run check`, `npm run neighbors` and `npm test` all pass.
-2. If you changed code that other places use, such as the engine or the builder, you measured the load speed. With the site running, run `npm run speed -- fr/paris gb/london`. Show your person the table it prints, and put it in the pull request. If a place is over a limit, fix that first. A city or a building needs no speed test.
+2. For shared code, **let GitHub's "Speed test needed?" decide whether to time the opening and where.** The Mac mini runs the test and posts the times in a comment. Don't time it on your computer for the pull request or paste a table. If the change touches the check itself, [don't count its own "No speed test needed"](docs/reviewing.md#3-speed). Anyone can still time an opening to investigate a problem. Say why.
 3. You looked at the result on the running site and compared it with your sources. You also reviewed the whole change yourself, as "Review it before anybody else does" in `.agents/skills/submit-pr/SKILL.md` says, and each mistake that you fixed in the code has a test.
 4. The person you are helping has seen it and agrees.
 5. The pull request has a picture and lists the sources. An app-level one says [which KPI it moves](CONTRIBUTING.md#what-happens-to-your-pull-request).

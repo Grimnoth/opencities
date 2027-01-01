@@ -25,7 +25,7 @@ You take the person's finished work to an open pull request on `william-wei-zhu/
 3. Read every name in `.cache/ready/us-portland/names.txt` yourself, and take out each home that says who lives there. "Keep private homes out" in `AGENTS.md` says how. This is the fault that our reviews miss most often. Then commit and run `npm run ready` again.
 4. It writes the description to `.cache/ready/us-portland/pull-request.md`.
 
-**Anything else,** such as the engine, the site or a translation: run the checks that the pull request template lists, and make the pictures and speed table that it asks for.
+**Anything else,** such as the engine, the site or a translation: run the checks that the pull request template lists and make the pictures it asks for. Leave opening times to [GitHub's "Speed test needed?" and the Mac mini](../../../docs/reviewing.md#3-speed).
 
 Never change a limit or a check to get through. If something still fails and you can't fix it, stop and tell the person what it is.
 
