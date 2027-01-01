@@ -1,0 +1,198 @@
+{
+  "id": "kz/oral",
+  "name": "Oral",
+  "region": "West Kazakhstan Region",
+  "country": "Kazakhstan",
+  "names": {
+    "zh": {
+      "name": "乌拉尔",
+      "region": "西哈萨克斯坦州"
+    },
+    "es": {
+      "name": "Oral",
+      "region": "Provincia de Kazajistán Occidental"
+    },
+    "fr": {
+      "name": "Oural",
+      "region": "Kazakhstan-Occidental"
+    },
+    "ja": {
+      "name": "オラル",
+      "region": "西カザフスタン州"
+    },
+    "de": {
+      "name": "Oral",
+      "region": "Gebiet Westkasachstan"
+    },
+    "pt": {
+      "name": "Oral",
+      "region": "Cazaquistão Ocidental"
+    },
+    "it": {
+      "name": "Oral",
+      "region": "Regione del Kazakistan Occidentale"
+    },
+    "ko": {
+      "name": "오랄",
+      "region": "서카자흐스탄주"
+    },
+    "hi": {
+      "name": "ओराल",
+      "region": "पश्चिम क़ज़ाख़स्तान प्रांत"
+    },
+    "pl": {
+      "name": "Uralsk",
+      "region": "Obwód południowokazachstański"
+    },
+    "ru": {
+      "name": "Уральск",
+      "region": "Западно-Казахстанская область"
+    },
+    "he": {
+      "name": "אורל",
+      "region": "מחוז מערב קזחסטן"
+    },
+    "fi": {
+      "name": "Oral",
+      "region": "Länsi-Kazakstanin alue"
+    },
+    "ar": {
+      "name": "أورال",
+      "region": "كازاخستان الغربية"
+    },
+    "id": {
+      "name": "Oral",
+      "region": "Provinsi Kazakhstan Barat"
+    },
+    "tr": {
+      "name": "Oral",
+      "region": "Batı Kazakistan Eyaleti"
+    },
+    "vi": {
+      "name": "Oral",
+      "region": "Tây Kazakhstan"
+    },
+    "th": {
+      "name": "โวรัล"
+    }
+  },
+  "kind": "city",
+  "center": [
+    51.21,
+    51.372
+  ],
+  "reach": 5000,
+  "elevation": 30,
+  "population": 256960,
+  "populationSource": "https://www.openstreetmap.org/relation/3388710",
+  "qualifies": "Oral has about 256,960 people.",
+  "osm": "relation/3388710",
+  "wikidata": "Q487439",
+  "within": null,
+  "alone": {
+    "source": "https://www.openstreetmap.org/relation/3388710",
+    "checked": "2027-01-01"
+  },
+  "style": "oral",
+  "maintainers": [
+    "dickinsonre"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 20363,
+    "drawn": 20363,
+    "recorded": 39,
+    "floors": 4433,
+    "guessed": 15891,
+    "sections": 396,
+    "bridges": 32,
+    "trees": 52199,
+    "mappedTrees": 240
+  },
+  "relief": 16,
+  "built": "2027-01-01",
+  "added": "2027-01-01",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "w229667319",
+      "name": "Cathedral of St Michael the Archangel",
+      "wikidata": "Q1365936",
+      "names": {
+        "de": "Erzengel-Michael-Kathedrale",
+        "pl": "Sobór św. Michała Archanioła w Uralsku",
+        "ru": "Михайло-Архангельский собор"
+      }
+    },
+    {
+      "id": "w1222592462",
+      "name": "Cathedral of Christ the Savior",
+      "wikidata": "Q1077937",
+      "names": {
+        "es": "Catedral de Cristo Salvador",
+        "de": "Christ-Erlöser-Kathedrale",
+        "pl": "Cerkiew Chrystusa Zbawiciela w Uralsku",
+        "ru": "Храм Христа Спасителя"
+      }
+    },
+    {
+      "id": "w232866846",
+      "name": "Red Mosque"
+    },
+    {
+      "id": "w223660368",
+      "name": "Karev's House",
+      "wikidata": "Q20484345",
+      "names": {
+        "ru": "Дом Карева"
+      }
+    },
+    {
+      "id": "w224484505",
+      "name": "Regional History Museum",
+      "wikidata": "Q12534102",
+      "names": {
+        "de": "Heimatmuseum Oral",
+        "ru": "Здание историко-краеведческого музея"
+      }
+    }
+  ],
+  "view": {
+    "at": [
+      51.21091,
+      51.36757
+    ],
+    "facing": 75,
+    "distance": 110,
+    "rise": 0.28
+  },
+  "walk": {
+    "at": [
+      51.21095,
+      51.36778
+    ],
+    "facing": 75,
+    "rise": 0.06
+  },
+  "private": [
+    "n2934498681",
+    "n3759045330",
+    "n4526283292",
+    "n4620235190",
+    "w252426130",
+    "w353675810"
+  ]
+}
