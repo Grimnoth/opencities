@@ -22,4 +22,4 @@
 
 A change to the engine or the builder also needs pictures of three cities before and after.
 
-**For shared code, GitHub's "Speed test needed?" decides whether to time the opening and where.** The Mac mini posts the times in a comment. No table from your computer is needed. If you changed the check itself, its own "No speed test needed" doesn't count. If you timed an opening to investigate a problem, say why.
+**For shared code, GitHub's "Speed test needed?" decides whether to time the opening and where.** The Mac mini posts a comparison with `main`. A maintainer's agent queues a separate check of the limits on the mini. No table from your computer is needed. If you changed the check itself, its own "No speed test needed" doesn't count. If you timed an opening to investigate a problem, say why.

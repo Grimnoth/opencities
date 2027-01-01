@@ -21,7 +21,7 @@ You take the person's finished work to an open pull request on `william-wei-zhu/
 **A place, or something in a place:**
 
 1. Commit your work, then run `npm run ready -- us/portland`, with your place.
-2. Fix what it names, commit, and run it again until it says "Ready".
+2. Fix what it names, commit, and run it again until it says "Ready". If only the local speed run failed on a slow or busy computer, say so in the pull request and go on.
 3. Read every name in `.cache/ready/us-portland/names.txt` yourself, and take out each home that says who lives there. "Keep private homes out" in `AGENTS.md` says how. This is the fault that our reviews miss most often. Then commit and run `npm run ready` again.
 4. It writes the description to `.cache/ready/us-portland/pull-request.md`.
 
