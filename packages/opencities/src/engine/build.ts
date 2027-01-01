@@ -1,7 +1,7 @@
 import { darkens } from "./tunnel-light.ts";
 import * as THREE from "three";
 import { inSeason } from "./season.ts";
-import { type Drive, driveOf, type Car, copyTraffic, fitBuses, joined, laneCenter, lanesOf, moveCars, type Road, type Rules } from "./traffic.ts";
+import { type Drive, driveOf, type Car, copyTraffic, fitBuses, busy, carLane, mapCarScale, laneShift, motorLanes, type OneWay, joined, laneCenter, lanesOf, moveCars, type Road, type Rules } from "./traffic.ts";
 import { kindOf, MAP_CAR_HALF, seedOf } from "./fleet-kinds.ts";
 import { placement, spotOf } from "./lanes.ts";
 import { buildLight, type Hour, HOURS } from "./light.ts";
@@ -88,7 +88,7 @@ export type SceneData = {
   /** Which raised roads are ramps of earth, solid down to the ground. */
   banks?: number[];
   /** Which of the main roads, and of the raised ones, are one-way. Their lines run the way the traffic goes. Places built before this have none. */
-  oneWay?: { roads: number[]; decks: number[] };
+  oneWay?: OneWay;
   /** Roads too narrow for cars that have them anyway, such as a freeway with two lanes each way. Each is one drive of one-way pieces of `roads` and `decks`, in the order of the traffic. */
   drives?: Drive[];
   /** Freeways with a sidewalk. */
@@ -666,7 +666,8 @@ export async function buildCity(data: SceneData, look: Look, extras: Extras & { 
   };
 
   // Traffic on the main roads.
-  const busy = (r: Road) => r[0] >= 9 && Math.hypot(r[1], r[2]) < 5000, single = new Set(data.oneWay?.roads), both = joined(data.roads.filter((r, i) => busy(r) && !single.has(i))), streets = [...both, ...joined(data.roads.filter((r, i) => busy(r) && single.has(i)), true)], routes = streets.map(([, ...r]) => pairs(r));
+  const single = new Set(data.oneWay?.roads), both = joined(data.roads.filter((r, i) => busy(r) && !single.has(i))), directed = joined(data.roads.filter((r, i) => busy(r) && single.has(i)), true), streets = [...both, ...directed], routes = streets.map(([, ...r]) => pairs(r));
+  const marked = Array.isArray(data.oneWay?.lanes) ? motorLanes(data.roads, data.oneWay, directed).byRoute : undefined;
   /** The routes where all traffic goes one way. */
   const oneWay = new Set(routes.slice(both.length)), singleDecks = new Set(data.oneWay?.decks);
   const raised = new Map<THREE.Vector2[], number[]>(), widths = streets.map((s) => s[0]), country = extras.country ?? "";
@@ -699,7 +700,8 @@ export async function buildCity(data: SceneData, look: Look, extras: Extras & { 
     while (r < room.length - 1 && (pick > room[r] || !room[r])) pick -= room[r++];
     const at = rand() * totals[r], way = rand() > 0.5 ? 1 : -1, speed = 9 + rand() * 7, one = oneWay.has(routes[r]);
     const seed = seedOf(cars.length, r, at), kind = kindOf(country, (seed * 997) % 1, widths[r] >= 13 && totals[r] >= 400);
-    cars.push({ points: routes[r], heights: raised.get(routes[r]), lengths: weights[r], total: totals[r], at, speed: one ? speed : way * speed, now: 9, route: r, offset: laneCenter(widths[r]), ...(one && { lane: way }), kind, seed, rolled: 0, brake: 0 });
+    const lanes = marked?.get(r - both.length);
+    cars.push({ points: routes[r], heights: raised.get(routes[r]), lengths: weights[r], total: totals[r], at, speed: one ? speed : way * speed, now: 9, route: r, ...(lanes ? carLane(lanes, way, !!extras.left) : { offset: laneCenter(widths[r]), ...(one && { lane: way }) }), kind, seed, rolled: 0, brake: 0 });
   }
   fitBuses(cars, country);
   const body: THREE.BufferGeometry = new THREE.BoxGeometry(3.8, 3, 2 * MAP_CAR_HALF).translate(0, 1.6, 0);
@@ -773,7 +775,7 @@ export async function buildCity(data: SceneData, look: Look, extras: Extras & { 
       let rest = c.at, s = 0;
       while (s < c.lengths.length - 1 && rest > c.lengths[s]) rest -= c.lengths[s++];
       const a = c.points[s], b = c.points[s + 1], t = c.lengths[s] ? rest / c.lengths[s] : 0;
-      const side = (c.lane ?? Math.sign(c.speed)) * (extras.left ? -c.offset : c.offset), dx = (b.x - a.x) / (c.lengths[s] || 1), dy = (b.y - a.y) / (c.lengths[s] || 1);
+      const side = (c.lane ?? Math.sign(c.speed)) * (extras.left ? -c.offset : c.offset) + laneShift(c, s, t), dx = (b.x - a.x) / (c.lengths[s] || 1), dy = (b.y - a.y) / (c.lengths[s] || 1);
       const x = a.x + (b.x - a.x) * t + dy * side, z = -(a.y + (b.y - a.y) * t - dx * side);
       const climb = c.heights ? (c.heights[s + 1] - c.heights[s]) / (c.lengths[s] || 1) : (ground(x + dx * 6, z - dy * 6) - ground(x - dx * 6, z + dy * 6)) / 12;
       seat.position.set(x, c.heights ? c.heights[s] + (c.heights[s + 1] - c.heights[s]) * t : ground(x, z), z);
@@ -781,7 +783,7 @@ export async function buildCity(data: SceneData, look: Look, extras: Extras & { 
       const way = Math.sign(c.speed);
       seat.rotation.set(-Math.atan(climb) * way, Math.atan2(dx * way, -dy * way), 0, "YXZ");
       // Map boxes are already oversized. Narrow them only where 3.8 m would crowd the lane edges.
-      seat.scale.set(Math.min(1, c.offset / 2), 1, 1);
+      seat.scale.set(mapCarScale(c), 1, 1);
       seat.updateMatrix();
       traffic.setMatrixAt(i, seat.matrix);
     }

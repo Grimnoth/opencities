@@ -1,7 +1,7 @@
 import type { Ground } from "./hills.ts";
 import { KINDS, topOf } from "./fleet-kinds.ts";
 import type { Mover } from "./explore/carry.ts";
-import { type Body, type Car, clearAhead } from "./traffic.ts";
+import { type Body, type Car, clearAhead, laneShift } from "./traffic.ts";
 
 export type VehicleSpot = Mover & {
   tall: number; kind: number; seed: number; rolled: number; brake: number;
@@ -18,7 +18,7 @@ export function spotOf(c: Car): VehicleSpot {
 type Point = { at: number; x: number; y: number; z: number; turn: number; tx: number; tz: number };
 /** Keep distances along the road, even where the outside lane takes a longer way round. */
 function lineOf(c: Car, side: number) {
-  const line: Point[] = [], offset = side * c.offset;
+  const line: Point[] = [], center = side * c.offset;
   const add = (at: number, x: number, y: number, z: number) => line.push({ at, x, y, z, turn: 0, tx: 0, tz: 0 });
   let at = 0, last = 0, ux = 0, uz = 0;
   for (let i = 0; i < c.lengths.length; i++) {
@@ -26,21 +26,28 @@ function lineOf(c: Car, side: number) {
     if (!length) continue;
     const a = c.points[i], b = c.points[i + 1], dx = (b.x - a.x) / length, dz = (a.y - b.y) / length;
     const y = c.heights?.[i] ?? 0, end = c.heights?.[i + 1] ?? 0;
+    const offset = center + (c.shifts?.[i] ?? 0);
     if (!last) add(0, a.x - dz * offset, y, -a.y + dx * offset);
     else {
       // Rounding the inside corner takes the axles toward the curb. Leave room for that.
-      const dot = ux * dx + uz * dz, cross = ux * dz - uz * dx, inside = cross * side > 0;
-      const across = c.offset - (inside ? Math.max(0, c.offset - 2) * Math.abs(cross) : 0);
+      const dot = ux * dx + uz * dz, cross = ux * dz - uz * dx, inside = cross * offset > 0;
+      const width = Math.abs(offset), across = width - (inside ? Math.max(0, width - 2) * Math.abs(cross) : 0);
       // Leave a wheelbase between inside joins, or most of the piece on a tight hairpin.
       const short = Math.min(last, length);
       const limit = inside ? Math.max(0.12 * short, (short - 3) / 2) / Math.abs(cross) : Infinity;
-      const k = side * Math.min(Math.min(across, limit) / Math.max(1, 1 + dot), 2.9);
+      const k = Math.sign(offset) * Math.min(Math.min(across, limit) / Math.max(1, 1 + dot), 2.9);
       add(at, a.x - (uz + dz) * k, y, -a.y + (ux + dx) * k);
     }
     // A turn should not move a stop farther along the street.
-    if (length > 20) for (const d of [10, length - 10]) add(at + d, a.x + d * dx - dz * offset, y + (end - y) * d / length, -a.y + d * dz + dx * offset);
+    if (length > 20) for (const d of [10, length - 10]) {
+      const across = center + laneShift(c, i, d / length);
+      add(at + d, a.x + d * dx - dz * across, y + (end - y) * d / length, -a.y + d * dz + dx * across);
+    }
     at += length; last = length; ux = dx; uz = dz;
-    if (at === c.total) add(at, b.x - dz * offset, end, -b.y + dx * offset);
+    if (at === c.total) {
+      const across = center + (c.shifts?.[i + 1] ?? 0);
+      add(at, b.x - dz * across, end, -b.y + dx * across);
+    }
   }
   for (let i = 1; i + 1 < line.length; i++) {
     const a = line[i - 1], p = line[i], b = line[i + 1], before = p.at - a.at, after = b.at - p.at;
