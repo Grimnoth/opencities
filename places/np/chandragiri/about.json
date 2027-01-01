@@ -1,0 +1,42 @@
+{
+  "source": "OpenStreetMap contributors and Wikidata",
+  "license": "ODbL",
+  "read": "2027-01-01",
+  "buildings": {
+    "w1086760799": {
+      "hours": "Su-Fr 06:00-17:00"
+    },
+    "w1282849763": {
+      "hours": "24/7"
+    },
+    "w1534962516": {
+      "hours": "24/7"
+    },
+    "w210206513": {
+      "address": "3 Tyanglaphat Road",
+      "hours": "08:00-21:00"
+    },
+    "w210990097": {
+      "address": "12 Khadkagaun"
+    },
+    "w244356330": {
+      "address": "56 Sitapaila Marg"
+    },
+    "w341506980": {
+      "address": "Hariyali Satungal, Chandragiri-12"
+    },
+    "w342447421": {
+      "address": "Gurjudhara Tribhuvan Rajpath"
+    },
+    "w342958947": {
+      "address": "Chandragiri-10 Satungal"
+    },
+    "w444376845": {
+      "address": "19 Way to Nagdhunga",
+      "hours": "07:00-20:00"
+    },
+    "w577658893": {
+      "hours": "Mo-Sa 07:00-20:00"
+    }
+  }
+}
