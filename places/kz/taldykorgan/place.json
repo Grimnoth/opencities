@@ -1,0 +1,160 @@
+{
+  "id": "kz/taldykorgan",
+  "name": "Taldykorgan",
+  "region": "Jetisu Region",
+  "country": "Kazakhstan",
+  "names": {
+    "zh": {
+      "name": "塔爾迪庫爾干",
+      "region": "杰特苏州"
+    },
+    "es": {
+      "name": "Taldykorgan"
+    },
+    "fr": {
+      "name": "Taldykourgan",
+      "region": "Oblys de Jetyssou"
+    },
+    "ja": {
+      "name": "タルディコルガン"
+    },
+    "de": {
+      "name": "Taldyqorghan",
+      "region": "Gebiet Schetissu"
+    },
+    "pt": {
+      "name": "Taldykorgan"
+    },
+    "it": {
+      "name": "Taldıqorğan"
+    },
+    "ko": {
+      "name": "탈디코르간"
+    },
+    "hi": {
+      "name": "ताल्दिकोरगान"
+    },
+    "pl": {
+      "name": "Tałdykorgan",
+      "region": "obwód żetyski"
+    },
+    "ru": {
+      "name": "Талдыкорган",
+      "region": "Жетысуская область"
+    },
+    "he": {
+      "name": "טלדיקורגן"
+    },
+    "fi": {
+      "name": "Taldyqorghan"
+    },
+    "ar": {
+      "name": "تالديكورغان",
+      "region": "مقاطعة جيتيسو"
+    },
+    "id": {
+      "name": "Taldykorgan"
+    },
+    "tr": {
+      "name": "Taldıkorgan",
+      "region": "Yedisu Eyaleti"
+    },
+    "vi": {
+      "name": "Taldykorgan"
+    },
+    "th": {
+      "name": "ตัลเดอโกร์ฆัน"
+    }
+  },
+  "kind": "city",
+  "center": [
+    45.012,
+    78.38
+  ],
+  "reach": 4500,
+  "population": 169462,
+  "populationSource": "https://www.openstreetmap.org/relation/3392135",
+  "qualifies": "Taldykorgan has about 169,462 people.",
+  "osm": "relation/3392135",
+  "wikidata": "Q491102",
+  "within": null,
+  "alone": {
+    "source": "https://www.openstreetmap.org/relation/3392135",
+    "checked": "2027-01-01"
+  },
+  "style": "taldykorgan",
+  "maintainers": [
+    "dickinsonre"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 23773,
+    "drawn": 23773,
+    "recorded": 2,
+    "floors": 255,
+    "guessed": 23516,
+    "sections": 11,
+    "bridges": 14,
+    "trees": 7090,
+    "mappedTrees": 23
+  },
+  "relief": 96,
+  "built": "2027-01-01",
+  "added": "2027-01-01",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "w250550273",
+      "name": "Central Mosque Iman"
+    },
+    {
+      "id": "w245580099",
+      "name": "Zhansugurov Palace of Culture"
+    },
+    {
+      "id": "w378232320",
+      "name": "Taldykorgan Railway Station"
+    },
+    {
+      "id": "w503499588",
+      "name": "Drama Theater"
+    },
+    {
+      "id": "w241015139",
+      "name": "Zhetysu University"
+    }
+  ],
+  "view": {
+    "at": [
+      45.01604,
+      78.38256
+    ],
+    "facing": 345,
+    "distance": 220,
+    "rise": 0.28
+  },
+  "walk": {
+    "at": [
+      45.01641,
+      78.3825
+    ],
+    "facing": 340,
+    "rise": 0.06
+  },
+  "private": [
+    "n9592138276"
+  ]
+}

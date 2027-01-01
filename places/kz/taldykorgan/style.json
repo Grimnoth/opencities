@@ -1,0 +1,10 @@
+{
+  "about": "White and cream plaster, pale panels and tan brick, with gray, red and brown metal roofs among many trees on a plain below the Dzungarian Alatau.",
+  "walls": ["#e5e0d3", "#d4cfc2", "#d3bd97", "#c19a72", "#ece8de", "#b9b09f", "#a9b0b1"],
+  "roofs": ["#9b9a94", "#868c8d", "#b2aea4"],
+  "ground": "#a5a27d",
+  "road": "#646668",
+  "green": "#5f7d45",
+  "tiles": ["#8d5744", "#6a7f88", "#737a79", "#a1644f"],
+  "glass": 0.3
+}
