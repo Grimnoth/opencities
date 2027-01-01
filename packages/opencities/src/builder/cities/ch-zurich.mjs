@@ -18,5 +18,5 @@ export default {
     { up: 405.7, corners: [[47.371, 8.54192], [47.3714, 8.54191], [47.3718, 8.54188], [47.3722, 8.5419], [47.3726, 8.54188], [47.373, 8.54186], [47.3734, 8.5419], [47.3738, 8.54199], [47.3742, 8.54182], [47.3746, 8.5419], [47.375, 8.54197], [47.375, 8.54307], [47.3746, 8.54293], [47.3742, 8.54287], [47.3738, 8.54276], [47.3734, 8.54271], [47.373, 8.54264], [47.3726, 8.54268], [47.3722, 8.54248], [47.3718, 8.54251], [47.3714, 8.54259], [47.371, 8.54282]] },
     { up: 405.7, corners: [[47.367, 8.542], [47.3673, 8.54191], [47.3676, 8.54189], [47.3679, 8.5419], [47.3682, 8.54192], [47.3682, 8.54366], [47.3679, 8.54381], [47.3676, 8.54396], [47.3673, 8.54401], [47.367, 8.54385]] },
   ] },
-  trees: { whole: true, every: true, read: (box) => swissTrees(box, { summer: SUMMER, winter: WINTER, say: console.log }), source: { ...SURFACE, used: "Positions and heights of trees" } }, mostTrees: 110000,
+  trees: { positionsOnly: true, whole: true, every: true, read: (box) => swissTrees(box, { summer: SUMMER, winter: WINTER, say: console.log }), source: { ...SURFACE, used: "Positions and heights of trees" } }, mostTrees: 110000,
 };

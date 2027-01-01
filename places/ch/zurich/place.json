@@ -210,5 +210,8 @@
       "url": "https://www.swisstopo.admin.ch/en/orthoimage-swissimage-10",
       "used": "Aerial photos"
     }
+  ],
+  "famousTrees": [
+    {"species": "Aesculus hippocastanum", "streets": ["Utoquai"], "only": true, "source": "https://www.stadt-zuerich.ch/content/dam/web/de/stadtleben/sport-und-erholung/dokumente/parkanlagen/gartendenkmal-rechtes-zuerichseeufer.pdf", "checked": "2026-12-31"}
   ]
 }

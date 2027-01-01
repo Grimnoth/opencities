@@ -66,7 +66,7 @@ const day = (v) => (DAY.test(v ?? "") && !Number.isNaN(Date.parse(v)) && Date.pa
 const noDay = (s) => ["from", "to"].filter((k) => !/^\d\d-\d\d$/.test(s?.[k] ?? "") || Number.isNaN(Date.parse(`2024-${s[k]}`)) || new Date(`2024-${s[k]}`).getUTCDate() !== Number(s[k].slice(3)));
 /** What is wrong with the days a place's cherry trees flower. */
 export const checkBlossoms = (b) => [
-  ...(b?.tree === undefined || ["cherry", "jacaranda"].includes(b.tree) ? [] : ['"blossoms" needs a "tree" that flowers on the map: "cherry" or "jacaranda"']),
+  ...(b?.tree === undefined || ["cherry", "jacaranda", "ipe"].includes(b.tree) ? [] : ['"blossoms" needs a "tree" that flowers on the map: "cherry", "jacaranda" or "ipe"']),
   ...noDay(b).map((k) => `"blossoms" needs "${k}", a day such as "03-22"`),
   ...[link(b?.source, "the source of \"blossoms\""), day(b?.checked) && `"blossoms" ${day(b?.checked)}`].filter(Boolean),
 ];
@@ -84,9 +84,10 @@ export const checkFamousTrees = (list) => (!Array.isArray(list) || !list.length 
   const what = `famous tree ${i + 1}`, spots = (v, least) => Array.isArray(v) && v.length >= least && v.every(spot), over = (v, most) => v !== undefined && !(Number.isFinite(v) && v > 0 && v <= most);
   return [
     t?.listed !== true && !plantOf(t?.species) && `${what} needs a "species" that the catalog of plants knows, or "listed": true for every tree on the city's own list`,
-    !(Array.isArray(t?.streets) && t.streets.length && t.streets.every((n) => typeof n === "string" && n)) && !spots(t?.parks, 1) && `${what} needs "streets", a list of names, or "parks", a list of spots inside them such as [[35.7147, 139.7738]]`,
+    !(Array.isArray(t?.streets) && t.streets.length && t.streets.every((n) => typeof n === "string" && n)) && !spots(t?.parks, 1) && !(Array.isArray(t?.walks) && t.walks.length && t.walks.every((w) => spots(w?.line, 2) && (w.wide === undefined || (w.wide > 0 && w.wide <= 1000)))) && `${what} needs "streets", a list of names, "walks", each with a "line" of spots and a "wide" in meters, or "parks", a list of spots inside them such as [[35.7147, 139.7738]]`,
     t?.rows !== undefined && ![true, "middle"].includes(t.rows) && `${what} has "rows" that is neither true, for both sides, nor "middle"`,
-    t?.rows && !t.streets && `${what} has "rows" but no "streets"`,
+    t?.rows && !t.streets && !t.walks && `${what} has "rows" but no "streets" or "walks"`,
+    t?.only !== undefined && t.only !== true && `${what} has "only" that is not true`,
     t?.between !== undefined && !(spots(t.between, 2) && t.between.length === 2) && `${what} needs two spots in "between"`,
     over(t?.count, 30000) && `${what} has a "count" that is not a number of trees`, over(t?.share, 1) && `${what} has a "share" that is not between 0 and 1`,
     over(t?.apart, 40) && `${what} has an "apart" that is not in meters`, over(t?.tall, 99) && `${what} has a "tall" that is not in meters`,
