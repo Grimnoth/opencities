@@ -1,93 +1,21 @@
 {
-  "w226058160": {
-    "height": 4,
-    "year": "1960-1990",
-    "use": "school"
-  },
-  "w226058162": {
-    "height": 4,
-    "year": "2000-2013",
-    "use": "school"
-  },
-  "w226058165": {
-    "height": 7.4,
-    "year": "1960-1990",
-    "use": "school"
-  },
-  "w226058967": {
-    "height": 4,
-    "year": "2000-2013",
-    "use": "school"
-  },
-  "w226058969": {
-    "height": 7.4,
-    "year": "1960-1990",
-    "use": "school"
-  },
-  "w226058970": {
-    "height": 4,
-    "year": "1990-2000",
-    "use": "school"
-  },
-  "w226058971": {
-    "height": 4,
-    "year": "2000-2013",
-    "use": "school"
-  },
-  "w226058972": {
-    "height": 7.4,
-    "year": "2000-2013",
-    "use": "school"
-  },
-  "w226058973": {
-    "height": 4,
-    "year": "1990-2000",
-    "use": "clinic"
-  },
-  "w226058974": {
-    "height": 4,
-    "year": "2000-2013",
-    "use": "school"
-  },
-  "w226058975": {
-    "height": 7.4,
-    "year": "1960-1990",
-    "use": "school"
-  },
-  "w226058976": {
-    "height": 4,
-    "year": "2000-2013",
-    "use": "school"
-  },
-  "w226058977": {
-    "height": 7.4,
-    "year": "1990-2000",
-    "use": "school"
-  },
-  "w342046084": {
-    "name": "Bldg4"
-  },
-  "w342046085": {
-    "name": "Bldg3"
-  },
-  "w342046098": {
-    "name": "Bldg2"
-  },
-  "w342046111": {
-    "name": "Bldg6"
-  },
-  "w342046121": {
-    "name": "Bldg1"
-  },
-  "w343011917": {
-    "name": "camp_site=spontaneous_camp",
-    "use": "house"
-  },
-  "w906958755": {
-    "name": "Konjyosom Gaunpalika office",
-    "website": "https://www.konjyosommun.gov.np/"
-  },
   "w1066289839": {
     "name": "Manikhel Ward office"
+  },
+  "w342723784": {
+    "name": "Mahankal Gaunpalika Office",
+    "use": "government"
+  },
+  "w342134866": {
+    "name": "Manikhel Hospital",
+    "use": "hospital"
+  },
+  "n14385726074": {
+    "name": "Kaleshwor Mahadev Temple",
+    "use": "place_of_worship"
+  },
+  "w511441498": {
+    "name": "Shree Bhairab Secondary School",
+    "use": "school"
   }
 }
