@@ -1448,6 +1448,7 @@ async function start(el: HTMLElement, { place: id, base = "https://opencities.de
   if (place.rails || place.lifts) { void railways(); view.addEventListener("webglcontextrestored", () => void railways()); }
   if (place.footpaths) void get<import("./footpaths.ts").FootpathFile>("footpaths.json").then((file) => city.addFootpaths(file, place.center, breath, prepare)).then(wake, () => {});
   if (place.piers) void get<import("./piers.ts").PierFile>("piers.json").then((file) => city.addPiers(file, place.center, breath, prepare)).then(async () => { wake(); if (place.boats) await city.addBoats(await get<import("./boats.ts").BoatFile>("boats.json"), prepare); }).then(wake, () => {});
+  if (place.ports) void get<import("./ports.ts").YardFile>("yards.json").then((file) => city.addPorts(file, prepare)).then(wake, () => {});
   // Splash pools too, with the water that moves around people's feet.
   if (place.pools) void get<import("./pools.ts").PoolFile>("pools.json").then((file) => city.addPools(file, (a) => { const [x, y] = flat(a); return [x / 2, -y / 2]; }, still, prepare)).then(wake, () => {});
   // Solar panels wait for all of the roofs that they lie on.

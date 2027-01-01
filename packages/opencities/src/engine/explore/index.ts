@@ -93,7 +93,7 @@ export async function explorer({ under, mappedSidewalks, cobbles, fineGround, fu
   });
   const avatar = await loadAvatar(folder, name, renderer, city.light);
   if (cancelled()) { avatar.dispose(); return null; }
-  const ground = pavedOn(under ? (x, z) => under(x, z, city.ground(x, z)) : city.ground, floors), laid = pavedOn(() => -Infinity, floors), walls = worldOf(solids, ground, decks, roofsNear(street ? [] : city.pieces()), tunnels, pits, deckPaths, () => city.rails()?.footing ?? null, () => city.afloat());
+  const ground = pavedOn(under ? (x, z) => under(x, z, city.ground(x, z)) : city.ground, floors), laid = pavedOn(() => -Infinity, floors), walls = worldOf(solids, ground, decks, roofsNear(street ? [] : city.pieces()), tunnels, pits, deckPaths, () => city.rails()?.footing ?? null, () => city.afloat(), () => city.cargo());
   const pauseEntry = async () => {
     await streetFrame();
     if (!cancelled()) return false;
