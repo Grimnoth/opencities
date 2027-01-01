@@ -9,6 +9,6 @@ const MEASURED = {
 };
 
 export default {
-  box: [38.8, -77.1, 38.825, -77.065],
+  box: [38.8, -77.1, 38.825, -77.082],
   trueFloors: MEASURED, underTrees: Object.keys(MEASURED),
 };
