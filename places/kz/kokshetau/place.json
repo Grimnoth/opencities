@@ -1,0 +1,164 @@
+{
+  "id": "kz/kokshetau",
+  "name": "Kokshetau",
+  "region": "Akmola Region",
+  "country": "Kazakhstan",
+  "names": {
+    "zh": {
+      "name": "科克舍套",
+      "region": "阿克莫拉州"
+    },
+    "es": {
+      "name": "Kokshetau",
+      "region": "Provincia de Akmola"
+    },
+    "fr": {
+      "name": "Kökchetaou",
+      "region": "Oblys d'Aqmola"
+    },
+    "ja": {
+      "name": "コクシェタウ",
+      "region": "アクモラ州"
+    },
+    "de": {
+      "name": "Kökschetau",
+      "region": "Gebiet Aqmola"
+    },
+    "pt": {
+      "name": "Kokshetau",
+      "region": "Aqmola"
+    },
+    "it": {
+      "name": "Kökşetau",
+      "region": "Regione di Aqmola"
+    },
+    "ko": {
+      "name": "콕셰타우",
+      "region": "아크몰라주"
+    },
+    "hi": {
+      "name": "कोकशेताऊ",
+      "region": "अकमोला प्रांत"
+    },
+    "pl": {
+      "name": "Kokczetaw",
+      "region": "Obwód akmolski"
+    },
+    "ru": {
+      "name": "Кокшетау",
+      "region": "Акмолинская область"
+    },
+    "he": {
+      "name": "קוקשטאו",
+      "region": "מחוז אקמולה"
+    },
+    "fi": {
+      "name": "Kökşetaw",
+      "region": "Aqmolan alue"
+    },
+    "ar": {
+      "name": "كوكشيتو",
+      "region": "أوبليس أكمولا"
+    },
+    "id": {
+      "name": "Koksetau",
+      "region": "Provinsi Akmola"
+    },
+    "tr": {
+      "name": "Kökşetau",
+      "region": "Akmola Eyaleti"
+    },
+    "vi": {
+      "name": "Kokshetau",
+      "region": "Akmola"
+    }
+  },
+  "kind": "city",
+  "center": [
+    53.288,
+    69.39
+  ],
+  "reach": 5000,
+  "population": 176849,
+  "populationSource": "https://www.openstreetmap.org/relation/3388744",
+  "qualifies": "Kokshetau has about 176,849 people.",
+  "osm": "relation/3388744",
+  "wikidata": "Q490643",
+  "within": null,
+  "alone": {
+    "source": "https://www.openstreetmap.org/relation/3388744",
+    "checked": "2027-01-01"
+  },
+  "style": "kokshetau",
+  "maintainers": [
+    "dickinsonre"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 16176,
+    "drawn": 16176,
+    "recorded": 2,
+    "floors": 7326,
+    "guessed": 8848,
+    "sections": 29,
+    "bridges": 18,
+    "trees": 37709,
+    "mappedTrees": 0
+  },
+  "relief": 93,
+  "built": "2027-01-01",
+  "added": "2027-01-01",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "w435002757",
+      "name": "Nauan Hazrat Mosque"
+    },
+    {
+      "id": "w1071445359",
+      "name": "Resurrection Cathedral"
+    },
+    {
+      "id": "w125740669",
+      "name": "Kokshetau Railway Station"
+    },
+    {
+      "id": "w178762576",
+      "name": "Kusainov Kazakh Drama Theater"
+    },
+    {
+      "id": "w260231284",
+      "name": "Regional History Museum"
+    }
+  ],
+  "view": {
+    "at": [
+      53.2935,
+      69.38417
+    ],
+    "facing": 320,
+    "distance": 170,
+    "rise": 0.3
+  },
+  "walk": {
+    "at": [
+      53.2937,
+      69.3839
+    ],
+    "facing": 320,
+    "rise": 0.06
+  }
+}
