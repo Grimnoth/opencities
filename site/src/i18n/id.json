@@ -828,6 +828,7 @@
   "dev.claude.reading": "membaca",
   "dev.claude.fail": "menemukan masalah",
   "dev.claude.none": "belum",
+  "dev.claude.unread": "tidak membaca jenis ini, manusia yang memutuskan",
   "dev.assigned": "Ditugaskan:",
   "dev.main.pass": "Pemeriksaan terbaru di main lulus:",
   "dev.main.fail": "Pemeriksaan terbaru di main gagal:",

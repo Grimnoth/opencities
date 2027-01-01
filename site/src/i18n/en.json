@@ -828,6 +828,7 @@
   "dev.claude.reading": "reading",
   "dev.claude.fail": "found a problem",
   "dev.claude.none": "not yet",
+  "dev.claude.unread": "doesn't read this kind, a person decides",
   "dev.assigned": "Assigned:",
   "dev.main.pass": "The latest checks on main passed:",
   "dev.main.fail": "The latest checks on main failed:",

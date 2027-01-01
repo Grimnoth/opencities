@@ -9,9 +9,10 @@ import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { closed } from "./buildings-lane.mjs";
 import { byRule, rulesOnce, worthReading } from "./by-rule.mjs";
-import { READING, SECOND_CONTEXT } from "./claude-review.mjs";
+import { NOT_READ, READING, SECOND_CONTEXT } from "./claude-review.mjs";
 import { clearedBy, MAINTAINER, MARK, mergersOf, objection, openHeads as headsOf, RELEASED, twinsOf, UNLISTED, UNSURE } from "./clearing.mjs";
 import { privateIn } from "./findings.mjs";
+import { waitsForClaude } from "./kinds.mjs";
 import { must, REPO, run } from "./pull-request.mjs";
 import { after, apartOf, buildsOn, changed, noteOf } from "./take-back.mjs";
 import { thank, thanked } from "./thank.mjs";
@@ -38,6 +39,9 @@ export async function twinsFor(number, sha, asks = ask, heads = openHeads) {
 /** William's own pull requests, when he cleared them himself, don't wait for Claude's review (William, December 31, 2026). GitHub's checks and every other rule stay. */
 const ownersOwn = (cleared, author) => [cleared?.login, author].every((l) => l?.toLowerCase() === OWNER);
 
+/** Whether a person's Go is enough without Claude: for everything that Claude doesn't read, such as a new city or code (William, January 1, 2027), and for William's own. `files` are all that it changes, or null when nobody knows, and `places` those on main. */
+const goAlone = (cleared, author, files, places) => !!cleared && (ownersOwn(cleared, author) || !waitsForClaude(files, places));
+
 /** Why a person has to look at this pull request first, or null when it can go in by itself. `files` have a path, change, mode and text.
  *  A person who `cleared` it for a train has looked at its files, so the limits for small changes don't count then. Nor do they when it was `ruled` by what somebody chose for its kind, because by-rule.mjs has looked at them. Everything else does. */
 export function reasonFor({ state = "OPEN", base = "main", draft, conflicts, labels, touched, checks, review, answer, cleared, unasked, ruled, files, back }) {
@@ -53,6 +57,7 @@ export function reasonFor({ state = "OPEN", base = "main", draft, conflicts, lab
   const missing = CHECKS.find((name) => { const all = checks.filter((c) => c.name === name && c.app === "github-actions" && c.from === FROM); return !all.length || all.some((c) => c.result !== "SUCCESS"); });
   if (missing) return `the check "${missing}" hasn't passed`;
   if (cleared && unasked) return null;
+  if (answer?.text === NOT_READ) return "Claude hasn't read it";
   // Whoever cleared it can decide where Claude read it all and wasn't sure, but only after that answer. A no, a review that failed or one that is missing always stops it.
   if (review === "SUCCESS" || (cleared && review === "PENDING" && answer?.text === UNSURE && Date.parse(answer.at) < cleared.at)) return null;
   return review === "FAILURE" ? "Claude found something to change" : "Claude hasn't passed it";
@@ -162,7 +167,7 @@ export async function readPull(number, { quick = false, trains = false, table = 
   const twins = mark && await twinsFor(pr.number, pr.headRefOid, asks, heads);
   if (twins) return { ...found, why: `${twins}, so the mark can't count` };
   const paths = changed ? changed.map((c) => c.path) : list.length === pr.files?.totalCount ? found.files : null;
-  const cleared = mark && !found.back && clearedBy(mark, { number: pr.number, author: login, files: paths }, await table(), await placesAt(main, cwd)), unasked = ownersOwn(cleared, login);
+  const places = mark && !found.back ? await placesAt(main, cwd) : [], cleared = mark && !found.back && clearedBy(mark, { number: pr.number, author: login, files: paths }, await table(), places), unasked = goAlone(cleared, login, paths, places);
   /** Whose checks and review these are, unless there is a reason already. Where a person cleared it, Claude's doubt counts as an answer. */
   const own = async (why) => why ?? (quick ? null : await ownRuns(pr) ?? (unasked ? null : await ownReview(pr, get, !!cleared)));
   const judge = (more) => reasonFor({

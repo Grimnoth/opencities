@@ -828,6 +828,7 @@
   "dev.claude.reading": "liest",
   "dev.claude.fail": "hat ein Problem gefunden",
   "dev.claude.none": "noch nicht",
+  "dev.claude.unread": "liest diese Art nicht, ein Mensch entscheidet",
   "dev.assigned": "Zugewiesen:",
   "dev.main.pass": "Die letzten Prüfungen auf main sind bestanden:",
   "dev.main.fail": "Die letzten Prüfungen auf main sind fehlgeschlagen:",

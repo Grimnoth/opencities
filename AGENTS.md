@@ -702,7 +702,7 @@ See [Ground, photos and trees](BUILDING.md#ground-photos-and-trees) to tell a re
 
 **There are no Vercel previews.** Vercel builds only `slim`, which is what goes live. GitHub's `build` check already builds every pull request, so you don't need a preview to know that it builds. To see a change on the running site, use `npm run dev`.
 
-**Claude reads every new version** by the rules in [.github/claude-review.md](.github/claude-review.md), usually within the hour, and leaves one comment with what it found. Read that page before you open the pull request. If it asks for a change, push a fix, and it reads the new version by itself. If it is wrong, say so in a comment, and a person decides. Until then, nobody else looks at a city or a building that it stopped.
+**Claude reads every new version of a building or a small change to one place** by the rules in [.github/claude-review.md](.github/claude-review.md), usually within the hour, and leaves one comment with what it found. New cities, code and everything else go to a person instead, by the same rules, and the check `claude-review` says so. Read that page before you open the pull request. If it asks for a change, push a fix, and it reads the new version by itself. If it is wrong, say so in a comment, and a person decides. Until then, nobody else looks at a building that it stopped.
 
 For a place, `npm run ready -- us/portland` does steps 1 and 5 and tells you what is left. For shared code it can still add a "Load speed" table. That's a rough first look on your own computer, not the test in step 2. If it says "Not ready yet" only because of speed on a slow or busy computer, say so in the pull request and go on.
 

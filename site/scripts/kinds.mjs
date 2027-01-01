@@ -68,6 +68,14 @@ export function byAuthor(kinds, author, people) {
  *  @returns {Kind[]} */
 export const kindsOf = (files, { author, people, live }) => byAuthor(kindsIf(files ?? [], !!files, live), author, people);
 
+/** What Claude reads before it goes in: buildings, detailed models, and the map and facts of one place that is already live (William, January 1, 2027). Everything else has a person who decides, so reading it too would only cost money. */
+const READ = ["small", "models", "map"];
+/** Whether Claude reads a pull request of these kinds. Also one whose kind somebody chose to let land by itself, so that nothing ever does unread. */
+export const claudeReads = (kinds, rules = null) => kinds.length > 0 && kinds.every((k) => READ.includes(k) || !!rules?.kinds[k]?.on);
+/** The same from the files alone, for whoever asks whether a person's Go has to wait for Claude. `files` are all paths, also old names, or null when they aren't all known, and `places` those on main. Without `places` every one counts as live, so that Claude is asked for.
+ *  @param {string[] | null | undefined} files @param {string[]} places */
+export const waitsForClaude = (files, places) => claudeReads(kindsIf(files ?? [], !!files, (id) => !places.length || places.includes(id)));
+
 /** The context of a rule about a kind, and what its status has to say, word for word. */
 export const ruleContext = (kind) => `rule/${kind}`;
 export const ruleWords = (kind, on, login) => `${kind}: ${on ? "lands by itself" : "asks a person"}, says ${login}`;

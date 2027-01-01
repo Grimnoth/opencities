@@ -876,6 +876,7 @@
   "dev.claude.reading": "يقرأ",
   "dev.claude.fail": "وجد مشكلة",
   "dev.claude.none": "ليس بعد",
+  "dev.claude.unread": "لا يقرأ هذا النوع، يقرر شخص",
   "dev.assigned": "مُسند إلى:",
   "dev.main.pass": "نجحت آخر الفحوصات على main:",
   "dev.main.fail": "فشلت آخر الفحوصات على main:",

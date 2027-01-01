@@ -26,8 +26,8 @@ start a second timer.
 The picker from [#1951](https://github.com/william-wei-zhu/opencities/pull/1951)
 is on `main`. It waits ten minutes from the newest bundle for a head.
 It skips conflicts and unknown mergeability for that turn. Ready pull
-requests go before drafts, with `hold` last. Within each group `goes-first`
-leads, then oldest first. Putting the daily round first is a separate change.
+requests go before drafts, with `hold` last. Within each group the
+oldest goes first. Putting the daily round first is a separate change.
 
 Also on `main`: [#1952](https://github.com/william-wei-zhu/opencities/pull/1952)
 documents [the speed rule](reviewing.md#3-speed).

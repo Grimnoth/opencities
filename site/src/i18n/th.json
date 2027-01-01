@@ -828,6 +828,7 @@
   "dev.claude.reading": "กำลังอ่าน",
   "dev.claude.fail": "พบปัญหา",
   "dev.claude.none": "ยังไม่มี",
+  "dev.claude.unread": "ไม่อ่านประเภทนี้ ให้คนตัดสิน",
   "dev.assigned": "มอบหมายให้:",
   "dev.main.pass": "การตรวจสอบล่าสุดบน main ผ่านแล้ว:",
   "dev.main.fail": "การตรวจสอบล่าสุดบน main ไม่ผ่าน:",

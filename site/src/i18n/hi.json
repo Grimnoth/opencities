@@ -828,6 +828,7 @@
   "dev.claude.reading": "पढ़ रहा है",
   "dev.claude.fail": "समस्या मिली",
   "dev.claude.none": "अभी नहीं",
+  "dev.claude.unread": "इस तरह के बदलाव नहीं पढ़ता, कोई व्यक्ति तय करेगा",
   "dev.assigned": "सौंपा गया:",
   "dev.main.pass": "main पर ताज़ा जाँचें सफल रहीं:",
   "dev.main.fail": "main पर ताज़ा जाँचें विफल रहीं:",

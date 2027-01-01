@@ -828,6 +828,7 @@
   "dev.claude.reading": "正在阅读",
   "dev.claude.fail": "发现问题",
   "dev.claude.none": "还没有",
+  "dev.claude.unread": "不阅读此类更改，由人来决定",
   "dev.assigned": "已分配：",
   "dev.main.pass": "main 上最新的检查已通过：",
   "dev.main.fail": "main 上最新的检查未通过：",

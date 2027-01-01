@@ -1,4 +1,5 @@
 // Lets Claude read a pull request, and writes what it found as a check named "claude-review" and as one comment. The rules are in .github/claude-review.md.
+// A round reads only buildings and changes to one place that is live. `claudeReads` in kinds.mjs decides, for each new version, and the others get a check that says so.
 //   node site/scripts/claude-review.mjs 663 --look   says which kind it is and what it would send, without asking Claude
 //   node site/scripts/claude-review.mjs --new --look  lists the versions that no review has read yet
 //   node site/scripts/claude-review.mjs 663 --card   asks Claude, prints its answer with the card for /dev/queue, and writes nothing on GitHub
@@ -12,7 +13,7 @@ import { join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { mergersOf, UNSURE } from "./clearing.mjs";
 import { couldBe, headlineMark, headlineOf, nameOk } from "./headline.mjs";
-import { CHOICES, kindsOf, readRules } from "./kinds.mjs";
+import { CHOICES, claudeReads, kindsOf, readRules } from "./kinds.mjs";
 import { mapRead, withMap } from "./map-read.mjs";
 import { must, REPO, run } from "./pull-request.mjs";
 
@@ -187,30 +188,6 @@ export const WITH_CARD = {
   ...SCHEMA, required: [...SCHEMA.required, "card"],
   properties: { ...SCHEMA.properties, card: { type: "object", additionalProperties: false, required: ["does", "glance", "question", "fact", "risk", "recommend", "why", "draft"], properties: { does: words("What changes when it goes in"), glance: words("The same for a glance on a phone: what changes, in plain words, in one line of at most 90 characters. Leave out what the title says already"), question: words("When your verdict is unsure, the one question that a person has to answer, in at most 120 characters, so that yes means Go. Empty otherwise"), fact: words("What the answer hangs on, as you read it, in one plain sentence of at most 140 characters. Empty without a question"), risk: words("What could go wrong"), recommend: { type: "string", enum: ["Go", "Not yet", "No"] }, why: words("Why you recommend that"), draft: words("A draft of a comment to the author, or nothing") } } },
 };
-/** Changes to the whole site also get a turn, for the order in which people review them. It comes after the verdict, so it can't change it. */
-const ORDER = { type: "object", additionalProperties: false, required: ["turn", "why"], properties: { turn: { type: "string", enum: ["first", "normal", "later", "skip"] }, why: words("One short sentence for the contributor") } };
-export function schemaFor(kind, card = false) {
-  const schema = card ? WITH_CARD : SCHEMA;
-  if (kind !== "app") return schema;
-  const { findings, summary, verdict, ...rest } = schema.properties;
-  return { ...schema, required: [...SCHEMA.required, "order", ...(card ? ["card"] : [])], properties: { findings, summary, verdict, order: ORDER, ...rest } };
-}
-/** The label for each turn. Any other turn has none. docs/reviewing.md says what they mean, and no script that merges reads them. */
-export const LABELS = { first: "goes-first", later: "goes-later" };
-/** The label and the line for the comment, both null without a usable turn. What Claude stopped waits for its contributor, so it never goes first. */
-export function orderOf({ order, verdict }, kind) {
-  const none = { label: null, line: null };
-  if (kind !== "app" || !["first", "normal", "later"].includes(order?.turn) || typeof order.why !== "string") return none;
-  const turn = order.turn === "first" && verdict === "stop" ? "normal" : order.turn;
-  return { label: LABELS[turn] ?? null, line: `**Order of review:** ${turn}. ${plain(order.why.replace(/\s+/g, " ").trim().slice(0, 300))}` };
-}
-/** Puts the one label on and takes the other off. Only the order depends on them, so a failure is only printed. */
-export async function setLabel(label, has, api, number) {
-  for (const l of Object.values(LABELS)) try {
-    if (l === label && !has.includes(l)) await api(`issues/${number}/labels`, "-X", "POST", "-f", `labels[]=${l}`);
-    if (l !== label && has.includes(l)) await api(`issues/${number}/labels/${l}`, "-X", "DELETE");
-  } catch (e) { console.error(`The label ${l} didn't change: ${e.message}`); }
-}
 /**
  * The answer to a question with a card in it. The card comes last, so when it was cut off or is broken, the review before it is whole, and counts as it would without cards.
  * Null when the review itself isn't whole.
@@ -282,13 +259,26 @@ export function cardIn(answer, { unread, sha, review, number }) {
 /** A pending check is being read, which this says, is read again soon, or waits for a person. */
 export const READING = "Claude is reading it";
 /** Two reviews that answer in the same moment cancel each other, so the next round reads that version once more. */
-/** What a round says instead of a review on William's own pull requests, which don't wait for one (William, January 1, 2027). Never a pass: nothing lands by itself unread. It ends like every answer that leaves it to a person. */
+/** What a round says on everything that Claude doesn't read. It is green, because nothing is missing, but never a pass: its link goes to the guide, and only the link of a review counts as one. */
+export const NOT_READ = "Not read by Claude, a person decides";
+const GUIDE = `https://github.com/${REPO}/blob/main/docs/reviewing.md#what-claude-reads`;
+/** What a round says instead of a review on William's own small ones, which don't wait for one (William, January 1, 2027). Never a pass: nothing lands by itself unread. It ends like every answer that leaves it to a person. */
 export const OWN = "William's own, so Claude doesn't read it and a person decides";
-/** Whether a round leaves this pull request unread, and then says so on its newest version. */
-export async function leavesAlone(pull, status) {
-  if (pull.user?.login?.toLowerCase() !== REPO.split("/")[0]) return false;
-  await status("pending", OWN);
+/** Whether a round leaves this pull request unread, and then says so on its newest version. `reads` says whether Claude reads what it changes, and `status` writes a state, words and a link. */
+export async function leavesAlone(pull, reads, status) {
+  if (!reads) await status("success", NOT_READ, GUIDE);
+  else if (pull.user?.login?.toLowerCase() === REPO.split("/")[0]) await status("pending", OWN);
+  else return false;
   return true;
+}
+/** Says for a pull request's paths, or null when they aren't all known, and its author whether Claude reads it. `places` gives those on main. While the rules can't be read, only what Claude always reads counts.
+ *  @returns {Promise<(paths: string[] | null, author?: string) => boolean>} */
+export async function sorter({ asks, reviewing, places }, on = process.env.RULES) {
+  const live = new Set(await places());
+  if (!live.size) throw new Error("Nobody can say which places are on main");
+  let people = new Map(), rules = null;
+  if (on === "on") try { people = mergersOf(await reviewing()); rules = await readRules(asks, people); } catch (e) { console.log(`Without the rules that people chose: ${e.message}`); }
+  return (paths, author) => claudeReads(kindsOf(paths, { author, people, live: (id) => live.has(id) }), rules);
 }
 export const TWICE = "Two reviews answered at once, so Claude reads it again";
 export { UNSURE };
@@ -314,12 +304,12 @@ export async function namesOf(files, read) {
 
 /** At most this many in one round, and this many at the same time. The rest wait for the next round. */
 const ROUND = 25, TOGETHER = 5;
-/** The pull requests whose newest version still needs a review, the longest waiting first. A review that has said "reading" for half an hour was cut off. */
-export function waiting(pulls, now = Date.now()) {
+/** The pull requests whose newest version still needs an answer, the longest waiting first. A review that has said "reading" for half an hour was cut off. `reads` says whether Claude reads one now: its place may have come onto the map, or somebody chose about its kind, after a round left it unread. */
+export function waiting(pulls, now = Date.now(), reads = (_) => false) {
   const since = (p) => [p.createdAt, p.commits.nodes[0]?.commit.checkSuites.nodes[0]?.createdAt, p.timelineItems.nodes[0]?.createdAt].filter(Boolean).sort().at(-1);
   return pulls.filter((p) => {
     const seen = p.commits.nodes[0]?.commit.status?.contexts.find((c) => c.context === CONTEXT);
-    return !p.isDraft && (!seen || (seen.state === "PENDING" && (seen.description === TWICE || (seen.description === READING && now - Date.parse(seen.createdAt) > 30 * 60_000))));
+    return !p.isDraft && (!seen || (seen.state === "SUCCESS" && seen.description === NOT_READ && reads(p)) || (seen.state === "PENDING" && (seen.description === TWICE || (seen.description === READING && now - Date.parse(seen.createdAt) > 30 * 60_000))));
   }).sort((a, b) => since(a).localeCompare(since(b))).map((p) => p.number);
 }
 
@@ -355,10 +345,12 @@ export async function inTurns(numbers, read, late = tooLate) {
   }
 }
 
+/** All paths of an open pull request in that answer, or null when GitHub doesn't list them all or one had another name before. */
+export const listedOf = ({ files }) => (files?.nodes.length === files?.totalCount && files?.nodes.every((f) => !/^(renamed|copied)$/i.test(f.changeType)) ? files.nodes.map((f) => f.path) : null);
 /** The question about the open pull requests. With `second`, also what a second read is chosen by. */
 export function openQuery(second = false) {
   const [owner, name] = REPO.split("/");
-  return `query($after:String){repository(owner:"${owner}",name:"${name}"){pullRequests(first:50,after:$after,states:OPEN){pageInfo{hasNextPage endCursor} nodes{number isDraft createdAt ${second ? "baseRefName author{login} files(first:100){totalCount nodes{path changeType}} " : ""}timelineItems(last:1,itemTypes:READY_FOR_REVIEW_EVENT){nodes{... on ReadyForReviewEvent{createdAt}}} commits(last:1){nodes{commit{status{contexts{context state description createdAt${second ? " targetUrl creator{login}" : ""}}} checkSuites(first:1){nodes{createdAt}}}}}}}}}`;
+  return `query($after:String){repository(owner:"${owner}",name:"${name}"){pullRequests(first:50,after:$after,states:OPEN){pageInfo{hasNextPage endCursor} nodes{number isDraft createdAt author{login} files(first:100){totalCount nodes{path changeType}} ${second ? "baseRefName " : ""}timelineItems(last:1,itemTypes:READY_FOR_REVIEW_EVENT){nodes{... on ReadyForReviewEvent{createdAt}}} commits(last:1){nodes{commit{status{contexts{context state description createdAt${second ? " targetUrl creator{login}" : ""}}} checkSuites(first:1){nodes{createdAt}}}}}}}}}`;
 }
 async function allOpen(second = false) {
   const query = openQuery(second), pulls = [];
@@ -370,10 +362,9 @@ async function allOpen(second = false) {
   }
 }
 async function everyNew(look) {
-  const numbers = waiting(await allOpen());
-  console.log(numbers.length ? `To read: ${numbers.map((n) => `#${n}`).join(" ")}` : "Every new version has been read");
+  const tools = await github(), reads = await tools.sorts(), numbers = waiting(await allOpen(), Date.now(), (p) => reads(listedOf(p), p.author?.login));
+  console.log(numbers.length ? `New: ${numbers.map((n) => `#${n}`).join(" ")}` : "Every new version has been read");
   if (look) return;
-  const tools = await github();
   // One that fails doesn't stop the others.
   const each = async (n, does) => { try { return await does(); } catch (e) { console.error(`#${n}: ${e.message}`); process.exitCode = 1; return true; } };
   const read = (n) => each(n, () => main(String(n), false, false, tools, false));
@@ -399,7 +390,7 @@ async function question({ model, effort }, schema, rules, text, end) {
 }
 
 export async function askClaude(kind, rules, text, card = false) {
-  const { reply, said } = await question(MODELS[kind], schemaFor(kind, card), rules, text, ", and suggest a headline for its certificate as the answer's format says.");
+  const { reply, said } = await question(MODELS[kind], (card ? WITH_CARD : SCHEMA), rules, text, ", and suggest a headline for its certificate as the answer's format says.");
   // Only for these two: with any other reason, such as a refusal, nothing that Claude wrote counts, as without cards.
   const answer = card && ["end_turn", "max_tokens"].includes(reply.stop_reason) ? answerIn(said) : null;
   if (answer) { if (!answer.card) console.log("The review is whole, but its card isn't, so there is no card"); return answer; }
@@ -463,8 +454,9 @@ async function github() {
   const api = async (path, ...more) => JSON.parse(await must("gh", ["api", `repos/${REPO}/${path}`, ...more]));
   const token = process.env.GH_TOKEN || (await must("gh", ["auth", "token"])).trim(), read = (path, ...more) => readGitHub(path, { token, pages: more.includes("--paginate") });
   const reviewing = () => readGitHub("contents/docs/reviewing.md?ref=refs/heads/main", { raw: true, token });
-  let said;
-  return { api, read, reviewing, blob: (sha) => readGitHub(`git/blobs/${sha}`, { raw: true, token }), said: () => (said ??= peopleSaid({ asks, reviewing })) };
+  const places = async () => (await must("git", ["ls-tree", "-r", "-d", "--name-only", "HEAD", "--", "places/"], { cwd: join(fileURLToPath(import.meta.url), "../../..") })).split("\n").flatMap((f) => /^places\/([a-z]{2}\/[a-z0-9-]+)$/.exec(f)?.[1] ?? []);
+  let said, sorts;
+  return { sorts: () => (sorts ??= sorter({ asks, reviewing, places })), api, read, reviewing, blob: (sha) => readGitHub(`git/blobs/${sha}`, { raw: true, token }), said: () => (said ??= peopleSaid({ asks, reviewing })) };
 }
 const statusOn = (api, sha, context, url) => (state, description) => api(`statuses/${sha}`, "-X", "POST", "-f", `state=${state}`, "-f", `context=${context}`, "-f", `description=${description.slice(0, 140)}`, "-f", `target_url=${url}`);
 const statusesOf = async (api, sha, context) => (await api(`commits/${sha}/statuses?per_page=100`)).filter((s) => s.context === context);
@@ -529,20 +521,25 @@ export async function secondRead(number, { api, read, blob, reviewing, said, ask
 async function main(number, look, dry = false, tools, again = true) {
   if (!/^[1-9]\d{0,6}$/.test(number ?? "")) throw new Error(`${dry ? "A card is printed for one pull request only. " : ""}Say which pull request, such as 663`);
   tools ??= await github();
-  const { api, read, blob, said } = tools;
+  const { api, read, blob, said, sorts } = tools;
   const pull = await read(`pulls/${number}`), sha = pull.head.sha;
   if (pull.state !== "open" || pull.draft) return console.log(`#${number} is ${pull.draft ? "a draft" : pull.state}, so there is nothing to review`);
-  const id = randomUUID(), status = statusOn(api, sha, CONTEXT, reviewUrl(number, id));
-  // Started by hand with its number, it gets a review like any other.
-  if (!again && await leavesAlone(pull, status)) return console.log(`#${number} is William's own, so Claude doesn't read it`);
+  const id = randomUUID(), own = reviewUrl(number, id), status = statusOn(api, sha, CONTEXT, own), listed = await filesOf(pull, read);
+  // Started by hand with its number, it gets a review, whatever it changes.
+  if (!again) {
+    const reads = (await sorts())(listed.all ? pathsOf(listed.files) : null, pull.user?.login);
+    // GitHub's two lists can disagree for a while, and then every round would say the same again.
+    if (!reads && (await statusesOf(api, sha, CONTEXT))[0]?.description === NOT_READ) return;
+    if (await leavesAlone(pull, reads, (state, says, url = own) => statusOn(api, sha, CONTEXT, url)(state, says))) return console.log(`#${number} isn't read: ${reads ? OWN : NOT_READ}`);
+  }
   // An older answer stops counting before anything else, so nothing merges on it while Claude reads this version again.
   const mine = look || dry ? null : (await status("pending", READING)).id;
   /** Whether any other review of this version has said something since this one's `id`. */
   const last = async (id, nth = 0) => (await statusesOf(api, sha, CONTEXT))[nth]?.id === id;
   const say = (state, says) => answerOnce({ status, last }, mine, state, says);
-  const listed = await filesOf(pull, read), { files } = listed, { text, unread } = await textFor(pull, listed, blob);
+  const { files } = listed, { text, unread } = await textFor(pull, listed, blob);
   const kind = kindOf(pathsOf(files)), card = dry || process.env.DECISION_CARDS === "on", rules = rulesFor(kind, rulesPage(), card, await said());
-  if (look) return console.log(JSON.stringify({ number: pull.number, kind, model: MODELS[kind].model, files: files.length, characters: rules.length + text.length, parts: inParts(text).length, unread }));
+  if (look) return console.log(JSON.stringify({ number: pull.number, kind, read: (await sorts())(listed.all ? pathsOf(files) : null, pull.user?.login), model: MODELS[kind].model, files: files.length, characters: rules.length + text.length, parts: inParts(text).length, unread }));
   let answer, seen;
   try {
     const [reviewed, map] = await Promise.all([Promise.all(inParts(text).map((part) => askClaude(kind, rules, part, card))).then(together), mapRead(number, sha, files, listed.all)]);
@@ -563,11 +560,10 @@ async function main(number, look, dry = false, tools, again = true) {
   console.log(`Headline: ${headline ? JSON.stringify(headline) : "none"}`);
   let hidden = "";
   try { if (card) hidden = cardIn(answer, { unread, sha, review: id, number }); } catch (e) { console.error(`No card: ${e.message}`); }
-  const order = orderOf(answer, kind);
   if (dry) {
     const now = (await api(`commits/${sha}/statuses?per_page=100`)).find((s) => s.context === CONTEXT)?.description ?? null;
     // GitHub reads "##[" in a job's log as a command.
-    return console.log(JSON.stringify({ number: pull.number, kind, now, says: resultOf(answer, unread).says, order, card: hidden ? JSON.parse(hidden.slice(CARD.length, -4)) : null, headline }, null, 2).replaceAll("##[", "# #["));
+    return console.log(JSON.stringify({ number: pull.number, kind, now, says: resultOf(answer, unread).says, card: hidden ? JSON.parse(hidden.slice(CARD.length, -4)) : null, headline }, null, 2).replaceAll("##[", "# #["));
   }
   // Somebody pushed meanwhile: that version gets a review of its own.
   if ((await api(`pulls/${number}`)).head.sha !== sha) { await say("error", "There is a newer version"); return console.log("There is a newer version, so this answer doesn't count"); }
@@ -575,12 +571,11 @@ async function main(number, look, dry = false, tools, again = true) {
   if (!await last(mine)) return console.log("Another review of this version started later, so this answer doesn't count");
   const { state, says } = resultOf(answer, unread);
   // The headline is hidden, for the certificate, which checks it again with what the merged pull request shows. Claude's card stays last.
-  const body = [MARK, headline && headlineMark(headline), `**${says}.** ${plain(answer.summary)}`, findingsOf(answer), seen.notes.length && `**For the reviewer:**\n${seen.notes.map((n) => `- ${plain(n)}`).join("\n")}`, order.line, "_Written by an AI, which can be wrong. If it is, say so here, and a person decides._", hidden].filter(Boolean).join("\n\n");
+  const body = [MARK, headline && headlineMark(headline), `**${says}.** ${plain(answer.summary)}`, findingsOf(answer), seen.notes.length && `**For the reviewer:**\n${seen.notes.map((n) => `- ${plain(n)}`).join("\n")}`, "_Written by an AI, which can be wrong. If it is, say so here, and a person decides._", hidden].filter(Boolean).join("\n\n");
   // Also when all is well, so everybody sees that Claude was here (William, December 27, 2026). A newer version changes the same comment, which sends no new email.
   await comment(api, number, MARK, body);
   if (!await say(state, says)) return console.log("Another review of this version started later, so this answer doesn't count");
-  await setLabel(order.label, pull.labels.map((l) => l.name), api, number);
-  console.log(`#${number} ${kind}: ${says}${order.label ? `, ${order.label}` : ""}`);
+  console.log(`#${number} ${kind}: ${says}`);
   // A round gives the second reads after all of its first reviews. See `everyNew`.
   if (again) await secondRead(number, tools);
 }

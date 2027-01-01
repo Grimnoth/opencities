@@ -828,6 +828,7 @@
   "dev.claude.reading": "읽는 중",
   "dev.claude.fail": "문제를 찾았습니다",
   "dev.claude.none": "아직 없음",
+  "dev.claude.unread": "이런 종류는 읽지 않으므로 사람이 결정합니다",
   "dev.assigned": "담당:",
   "dev.main.pass": "main의 최근 검사가 통과했습니다:",
   "dev.main.fail": "main의 최근 검사가 실패했습니다:",
