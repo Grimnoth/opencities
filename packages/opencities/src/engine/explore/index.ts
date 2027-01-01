@@ -21,7 +21,7 @@ import { ontoDock, pavedOn, worldOf } from "./collide.ts";
 import { roofsNear } from "./roofs.ts";
 import { frontageBays, takesShops, type WallSign } from "./frontage.ts";
 import { driveOf } from "./drive.ts";
-import { ceilingOf, CITY, diveOf, FALL, HIGH, hoverOf, launch, liftOf, RUN, steerOf, WALK } from "./jump.ts";
+import { ceilingOf, CITY, diveOf, HIGH, hoverOf, launch, liftOf, pullOf, RUN, steerOf, WALK } from "./jump.ts";
 import { clearSight } from "./sight.ts";
 import { PLATED } from "./plate-styles.ts";
 import type { platesOf } from "./plates.ts";
@@ -57,7 +57,7 @@ import type { MapData, walkers } from "./walkers.ts";
 import { takesTrim, trimOf } from "./trim.ts";
 import type { homesOf } from "./homes.ts";
 import { PACE, type Roam, strideOf } from "./headset.ts";
-import { backOf, EYES, pulled, type Spin, spinFrom, tilted, turned, type View } from "./views.ts";
+import { backOf, EYES, pulled, roomy, type Spin, spinFrom, tilted, turned, type View } from "./views.ts";
 
 export type StreetLoading = {
   /** Prepare the whole neighborhood at a snapped destination before moving there. */
@@ -130,10 +130,12 @@ export async function explorer({ under, mappedSidewalks, cobbles, fineGround, fu
   let high = false, diving = false;
   /** The speed while hovering. It starts from how fast someone was already going, and changes gently. */
   let pace = 0;
-  /** How long someone has been going forward, which builds up speed. */
+  /** How long someone has been going, which builds up speed: any way on foot, and forward on a ride. */
   let onward = 0;
   /** How fast they really get ahead, in meters per second, so the map can load far enough in front of them. */
   let swift = 0;
+  /** Which way they really get ahead, counted as `yaw` is. */
+  let heading = start.facing;
   let pack = false, carry = false, driving = false, car: Ride | null = null, ride: RideName | null = null, coat: PaintName = "red", now: Way = "walk", asked = 0, gone = false, alone = 0, tell: (d: Doing) => void = () => {};
   /** Someone with a headset, who sees through the person's own eyes. */
   let roam: Roam | null = null;
@@ -176,13 +178,20 @@ export async function explorer({ under, mappedSidewalks, cobbles, fineGround, fu
     const list = city.trees();
     if (list !== planted) { things.plant(list, city.streamTrees); planted = list; }
   };
+  /** How far the camera can move back from the person before it meets a wall, up to 4.6 m. */
+  const roomBehind = (facing: number) => {
+    aim.set(at.x, at.y + 1.5, at.z);
+    const back = new THREE.Vector3(...backOf(facing, 0.12)), sight = new THREE.Ray(aim, back);
+    const wall = pick(sight, world.between(at.x, at.z, at.x + back.x * 5, at.z + back.z * 5).filter((s) => !s.site && !s.rough));
+    return Math.min(4.6, Math.max(0, Math.min(wall ? distanceTo(sight, wall) : Infinity, world.reach(aim, back, 5)) - 0.4));
+  };
   /** Puts the person beside the nearest street or on the nearest bridge, never inside a building. */
   const placeAt = (px: number, pz: number, side: ReturnType<typeof streetNear>) => {
     refresh(side?.x ?? px, side?.z ?? pz);
     const facing = yaw;
     if (side) { at.set(side.x, side.y ?? world.ground(side.x, side.z), side.z); yaw = Math.cos(side.along - facing) < 0 ? side.along + Math.PI : side.along; }
     else at.set(px, world.ground(px, pz), pz);
-    if (!driving) world.push(at, RADIUS, TALL);
+    if (!driving) { world.push(at, RADIUS, TALL); yaw = roomy(yaw, roomBehind, 4.6); }
     if (skis) { skis.run = skis.kit.start(at.x, at.y, at.z, yaw + Math.PI); skis.ball = null; skis.climb = 0; skis.snow.hide(); }
     // Looking down the street, whichever way is closer to where they looked before.
     pitch = 0.12; turn = yaw + Math.PI; away = driving ? 8 : 4.6; rising = 0; above = 0; air = false;
@@ -558,6 +567,8 @@ export async function explorer({ under, mappedSidewalks, cobbles, fineGround, fu
     facing: () => yaw,
     /** How fast they really move over the ground, in meters per second. */
     speed: () => swift,
+    /** Which way they move over the ground, counted as `facing` is. Someone who stands goes where they look. */
+    heading: () => (swift > 3 ? heading : yaw),
     /** A thumb stick, from -1 to 1 each way. */
     push(x: number, y: number) { sideways = x; forward = y; },
     /** Again and again without landing, on the way up, falling or hovering. The first one turns hovering on. */
@@ -876,7 +887,7 @@ export async function explorer({ under, mappedSidewalks, cobbles, fineGround, fu
         who.push({ x: at.x, y: at.y, z: at.z, r: s.ball?.radius ?? RADIUS });
       } else if (safe && dt > 0) {
         // A ride that a wall has stopped builds up its speed again.
-        onward = heldFor(driving && !hovering && drive.along(turn) < 5 ? Math.min(onward, 0.5) : onward, ahead > 0.5, dt);
+        onward = heldFor(driving && !hovering && drive.along(turn) < 5 ? Math.min(onward, 0.5) : onward, (driving ? ahead : Math.hypot(ahead, side)) > 0.5, dt);
         const rush = rushOf(onward), gear = gearOf(onward), run = fast * (1 + (ON_FOOT - 1) * rush) * gear;
         if (going) {
           const way = Math.atan2(-Math.sin(yaw) * ahead + Math.cos(yaw) * side, -Math.cos(yaw) * ahead - Math.sin(yaw) * side), off = Math.atan2(Math.sin(way - turn), Math.cos(way - turn));
@@ -917,7 +928,7 @@ export async function explorer({ under, mappedSidewalks, cobbles, fineGround, fu
         floor = driving ? drive.floor(at, turn) : world.floor(at.x, at.y, at.z);
         // Small drops, such as a slope, are walked down instead of fallen.
         if (!air && at.y > floor + 0.5) { air = true; from = at.y; jumps = 0; speed = 1; }
-        if (air) { if (diving) rising = diveOf(rising, dt, ceilingOf(highest, from)); else if (!hovering) rising -= FALL * dt; at.y = liftOf(at.y, rising, floor, dt); if (rising <= 0 && at.y <= floor) { at.y = floor; air = false; if (driving) car!.land(-rising); else if (!pressed) avatar.land(); if (pack) { pack = false; say(); } } } else at.y = floor;
+        if (air) { if (diving) rising = diveOf(rising, dt, ceilingOf(highest, from)); else if (!hovering) rising -= pullOf(rising) * dt; at.y = liftOf(at.y, rising, floor, dt); if (rising <= 0 && at.y <= floor) { at.y = floor; air = false; if (driving) car!.land(-rising); else if (!pressed) avatar.land(); if (pack) { pack = false; say(); } } } else at.y = floor;
         if (!air) { rising = 0; drift.x = drift.z = 0; }
         // Under a hill, the roof of the tunnel stops them.
         const bore = tunnels.length ? tunnelLevel(tunnels, at.x, before, at.z, 0) : null;
@@ -947,6 +958,7 @@ export async function explorer({ under, mappedSidewalks, cobbles, fineGround, fu
         poseAvatar(0);
       }
       if (dt > 0) swift += (Math.min(1000, Math.hypot(at.x - wasX, at.z - wasZ) / dt) - swift) * Math.min(1, dt * 4);
+      if (dt > 0 && Math.hypot(at.x - wasX, at.z - wasZ) > 0.01) heading = Math.atan2(wasX - at.x, wasZ - at.z);
       leaves.follow(at, dt);
       lines?.follow(at.x, at.z, contact);
       posts.follow(at.x, at.z, dt);

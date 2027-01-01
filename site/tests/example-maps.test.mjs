@@ -14,7 +14,7 @@ test("a second map of a city, in examples/<name>/map, passes the checks for plac
     const map = join(examples, name, "map");
     if (!existsSync(join(map, "scene.json"))) continue;
     // It belongs to a city, so it isn't a place with a folder of its own, a maintainer and a tour.
-    const city = /^place\.json: ("id" must match|"maintainers" must list|"landmarks" must list the place's top five)/;
+    const city = /^place\.json: ("id" must match|"maintainers" must list|"landmarks" must list one to five)/;
     assert.deepEqual(checkPlace(map).bad.filter((m) => !city.test(m)), [], name);
     for (const f of ["facts.json", "street.json", "about.json"]) if (existsSync(join(map, f))) assert.deepEqual(privateIn(JSON.parse(readFileSync(join(map, f), "utf8"))), [], `${name}/${f}`);
   }

@@ -1,4 +1,5 @@
 import { clearedBy, clearWords, heldBy, keepersOf, MARK, forPlaces, mayClear, mergersOf, objection, openHeads, pullUrl, RELEASED, REPO, same, twinsOf, UNLISTED, UNSURE } from "../../scripts/clearing.mjs";
+import { waitsForClaude } from "../../scripts/kinds.mjs";
 import { SITE } from "./brand.ts";
 import { cardKeyOf, claudeCardOf, newestCard, optionsOf, recordOf, shaOf, type Choice, type Comment, type Item, type RawPull } from "./decisions.ts";
 import { lastHold, MOVING, PROJECT, REQUIRED, standing, type Moving } from "./queue.ts";
@@ -209,13 +210,13 @@ export function whyNot(d: Said, p: Pull | undefined, l: Pick<Look, "main" | "peo
   if (!files || !p.author || [p.tags, p.said, p.judged].some((x) => x.nodes.length !== x.totalCount) || (commitOf(p)?.statusCheckRollup?.contexts.totalCount ?? 0) > 100 || p.body?.startsWith("<!-- take-back ") || p.headRefName.startsWith("take-back/")) return { why: "look" };
   if (!mayClear(l.people, me, p.author.login, files, l.places)) return { why: "role" };
   if (files.some((f) => f.startsWith(".github/"))) return { why: "github" };
-  const read = since(d.read, now), stands = standing(p, false, new Date(read));
+  const read = since(d.read, now), stands = standing(p, false, new Date(read), waitsForClaude(files, l.places));
   if (p.isDraft) return { why: "draft" };
   if (p.tags.nodes.some((t) => t.name === "hold")) return { why: "hold" };
   if (REQUIRED.some((name) => stands.checks.find((c) => c.name === name)?.result !== "pass")) return { why: "checks" };
   if (stands.claude === "fail") return { why: "claude" };
-  // As in auto-merge.mjs: William's own, cleared by himself, doesn't wait for Claude.
-  if (stands.claude !== "pass" && !unsure(p) && !(same(p.author.login, me) && same(me, OWNER))) return { why: "waiting" };
+  // As in auto-merge.mjs: what Claude doesn't read waits only for a person, and William's own, cleared by himself, doesn't wait for Claude either.
+  if (!["pass", "unread"].includes(stands.claude) && !unsure(p) && !(same(p.author.login, me) && same(me, OWNER))) return { why: "waiting" };
   const blocked = objections(p, me, read);
   if (blocked) return blocked;
   const held = heldBy((p.assignees?.nodes ?? []).map((a) => a.login), me, forPlaces(files, l.places), keepersOf(p.said.nodes));

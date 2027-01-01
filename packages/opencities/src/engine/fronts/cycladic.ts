@@ -2,7 +2,7 @@ import { type House, type Kit, rgb, shade } from "./kit.ts";
 import { pick } from "./parts.ts";
 
 /** Doors, shutters and frames, as they are painted most often: blues first, then greens, browns and a dark red. */
-const PAINT = ["#2a5c9f", "#2a5c9f", "#3d7fbd", "#5f93b8", "#3f6f5c", "#6b3c26", "#6b3c26", "#7c2d27", "#8a97a0", "#f1efe8"], DARK = rgb("#272b30"), WHITE = rgb("#fbfaf6"), STEP = rgb("#e6e2d8"), WOOD = rgb("#8d7355"), PARASOL = ["#f6f1e4", "#f6f1e4", "#e9dcc0", "#c9c2b2"], FLOWERS = rgb("#c0286e"), LEAVES = rgb("#4c6b34");
+const PAINT = ["#2a5c9f", "#2a5c9f", "#3d7fbd", "#5f93b8", "#3f6f5c", "#6b3c26", "#6b3c26", "#7c2d27", "#8a97a0", "#f1efe8"], DARK = rgb("#272b30"), PANE = rgb("#4a5a68"), WHITE = rgb("#fbfaf6"), STEP = rgb("#e6e2d8"), WOOD = rgb("#8d7355"), PARASOL = ["#f6f1e4", "#f6f1e4", "#e9dcc0", "#c9c2b2"], FLOWERS = rgb("#c0286e"), LEAVES = rgb("#4c6b34");
 
 /** A door under a round top, set in the thick wall. */
 function door(k: Kit, u: number, h: number, w: number, high: number, v: number, paint: readonly number[], fine: boolean) {
@@ -16,7 +16,8 @@ function door(k: Kit, u: number, h: number, w: number, high: number, v: number, 
 /** A small window with a painted frame, sometimes with shutters or a round top. */
 function pane(k: Kit, u: number, h: number, w: number, high: number, v: number, paint: readonly number[], shut: boolean, arched: boolean) {
   k.window(u, w, h, h + high, v, paint, "upright");
-  if (arched) k.arch(u, w, h + high, v + 0.03, DARK);
+  // The round top keeps the frame's color all around, or it looks like a loose piece above the window.
+  if (arched) { k.arch(u, w + 0.18, h + high + 0.09, v + 0.06, paint); k.arch(u, w - 0.04, h + high + 0.09, v + 0.07, PANE); }
   if (shut) for (const s of [-1, 1]) k.panel(u + s * (w * 0.75 + 0.1) - w * 0.25, u + s * (w * 0.75 + 0.1) + w * 0.25, h - 0.03, h + high + 0.03, v + 0.05, paint);
 }
 

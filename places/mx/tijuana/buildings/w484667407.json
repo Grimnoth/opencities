@@ -1,0 +1,57 @@
+{
+  "id": "w484667407",
+  "name": "Grand Hotel Tijuana",
+  "by": "chekos",
+  "facts": {
+    "height": {
+      "value": 89.9,
+      "source": "https://www.skyscrapercenter.com/building/grand-hotel-tijuana/49076",
+      "checked": "2026-12-30"
+    }
+  },
+  "shapeSources": [
+    "https://github.com/chekos/baja-california-3d/blob/6f4181b0a9718dc08b2d3de2b0494592d437437f/review/opencities-revision/osm/tijuana.json"
+  ],
+  "notes": "One extrusion per mapped tower above the 20 m OSM podium. The published architectural height of 89.9 m takes precedence over the 110 m OSM tag. Window styling is symbolic.",
+  "sections": [
+    {
+      "outline": [
+        [
+          32.5128237,
+          -117.0079037
+        ],
+        [
+          32.5126466,
+          -117.007747
+        ],
+        [
+          32.5126433,
+          -117.007711
+        ],
+        [
+          32.512771,
+          -117.0075043
+        ],
+        [
+          32.5128041,
+          -117.0074935
+        ],
+        [
+          32.512974,
+          -117.007637
+        ],
+        [
+          32.5129797,
+          -117.0076714
+        ],
+        [
+          32.512848,
+          -117.0078929
+        ]
+      ],
+      "top": 89.9,
+      "base": 20,
+      "windows": "bands"
+    }
+  ]
+}

@@ -90,6 +90,8 @@ export function Status({ i }: { i: Pick<QueuePull, "state" | "why" | "slow" | "c
   if (i.slow) return <Dot tone="unsure">{t("dev.status.slow")}</Dot>;
   if (i.checks.some((c) => c.result !== "pass")) return <Dot tone="go">{t("dev.status.checks")}</Dot>;
   if (i.claude === "unsure") return <Dot tone="unsure">{t("dev.status.unsure")}</Dot>;
+  // Claude doesn't read it, so only a person is missing.
+  if (i.claude === "unread") return <Dot tone="unsure">{t("dev.tab.person")}</Dot>;
   return i.claude === "pass" ? <Dot tone="good">{t("dev.status.ready")}</Dot> : <Dot tone="go">{t("dev.status.claude")}</Dot>;
 }
 export const Pull = ({ n }: { n: number }) => <a className="text-link no-underline hover:underline" href={`${REPO}/pull/${n}`} target="_blank" rel="noopener noreferrer" dir="ltr">#{n}</a>;

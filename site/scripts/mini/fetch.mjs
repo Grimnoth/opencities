@@ -35,9 +35,9 @@ export function next(artifacts, pulls, done, read, latest, now = Date.now()) {
     const has = (name) => pull.labels.some((l) => l.name === name);
     if (pull.head.repo.full_name !== REPO && !has("speed-test")) continue;
     const rank = has("hold") ? 2 : pull.draft ? 1 : 0;
-    queue.push({ id: a.id, pull, rank, first: has("goes-first"), created });
+    queue.push({ id: a.id, pull, rank, created });
   }
-  queue.sort((a, b) => a.rank - b.rank || b.first - a.first || a.created - b.created || a.id - b.id);
+  queue.sort((a, b) => a.rank - b.rank || a.created - b.created || a.id - b.id);
   for (const { id, pull } of queue) {
     let live;
     try { live = latest(pull); } catch {

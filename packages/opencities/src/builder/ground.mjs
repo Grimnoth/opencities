@@ -580,16 +580,29 @@ export async function fillGaps(photo, { onLand = () => false, wooded = () => fal
   return sharp(out, { raw: { width, height, channels: 3 } }).png({ compressionLevel: 1 }).toBuffer();
 }
 
-/** Aerial photos of the ground, where a country shares them openly. `at` can move the middle of the `near` and `mid` photos to another spot, as [lat, lon]. `closer` holds the sizes of a sharper `near` photo, for computers and phones. */
-export async function photosFor([lat0, lon0], reach, folder, { country = "us", year, beyond = null, onLand, wooded, at = {}, roads = [], paths = [], closer = null, lakes = false, lawns = null } = {}) {
-  const kx = METERS * Math.cos((lat0 * Math.PI) / 180), widths = [reach * 0.2, reach * 0.46, reach * 1.05].map(Math.round);
+/** How far the ground past the border of a city that draws only its own buildings is blurred, in meters. */
+const SOFT = 16;
+
+/** Blurs what lies outside a city's border, with its `rings` in pixels, so a map that draws only the city's own buildings spends its photo's bytes on the city. The photo stays sharp for `edge` pixels past the border. */
+export async function softOutside(png, rings, { blur, edge }) {
+  // Without its own transparency first: sharp would otherwise drop the border's again.
+  const plain = await sharp(png).removeAlpha().png({ compressionLevel: 1 }).toBuffer(), { width, height } = await sharp(plain).metadata(), path = rings.map((r) => `M${r.map((q) => q.map((v) => v.toFixed(1)).join(" ")).join("L")}Z`).join("");
+  const city = await sharp(Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}"><rect width="100%" height="100%"/><path d="${path}" fill="#fff" fill-rule="evenodd" stroke="#fff" stroke-width="${edge * 2}"/></svg>`)).blur(Math.max(1, edge / 3)).extractChannel(0).toBuffer();
+  const cut = await sharp(plain).joinChannel(city).png({ compressionLevel: 1 }).toBuffer(), soft = await sharp(plain).blur(blur).png({ compressionLevel: 1 }).toBuffer();
+  return sharp(await sharp(soft).composite([{ input: cut }]).png({ compressionLevel: 1 }).toBuffer()).removeAlpha().png({ compressionLevel: 1 }).toBuffer();
+}
+
+/** Aerial photos of the ground, where a country shares them openly. `border` holds the rings of [lat, lon] of a city that draws only its own buildings. A photo's `plan` can set how far each of the three reaches, its sizes in pixels and how tightly it is packed. `at` can move the middle of the `near` and `mid` photos to another spot, as [lat, lon]. `closer` holds the sizes of a sharper `near` photo, for computers and phones. */
+export async function photosFor([lat0, lon0], reach, folder, { country = "us", year, beyond = null, onLand, wooded, at = {}, roads = [], paths = [], border = null, closer = null, lakes = false, lawns = null } = {}) {
+  const plan = PHOTOS[country].plan?.(reach);
+  const kx = METERS * Math.cos((lat0 * Math.PI) / 180), widths = plan?.widths ?? [reach * 0.2, reach * 0.46, reach * 1.05].map(Math.round);
   // Meters east and north of the map's center.
   const middles = ["near", "mid", "far"].map((name) => (at[name] ? [(at[name][1] - lon0) * kx, (at[name][0] - lat0) * METERS] : [0, 0]));
   const { snowy = false, sharp: fine = false } = PHOTOS[country];
   let brighter = 1;
   const shots = await Promise.all(["near", "mid", "far"].map(async (name, k) => {
     // The widest photo of a large map needs more detail.
-    const wide = PHOTOS[country].fine || (name === "near" && Boolean(closer)) || (name === "far" && (reach > 6000 || country === "fr" || fine)) || (name === "mid" && Boolean(beyond)), size = wide ? 4096 : 2048;
+    const wide = plan ? plan.sizes[k] > 2048 : PHOTOS[country].fine || (name === "near" && Boolean(closer)) || (name === "far" && (reach > 6000 || country === "fr" || fine)) || (name === "mid" && Boolean(beyond)), size = wide ? 4096 : 2048;
     // x and y count pieces from the left and the top, when the photo is asked for in several.
     const w = widths[k], [mx, my] = middles[k], ask = (net, size, across = 1, x = 0, y = 0) => photoOf(country, [lon0 + (mx - w + (2 * w * x) / across) / kx, lat0 + (my + w - (2 * w * (y + 1)) / across) / METERS, lon0 + (mx - w + (2 * w * (x + 1)) / across) / kx, lat0 + (my + w - (2 * w * y) / across) / METERS], size, { year }, net);
     const get = (tries, ...what) => ask({ timeout: 45_000, tries }, ...what);
@@ -606,7 +619,8 @@ export async function photosFor([lat0, lon0], reach, folder, { country = "us", y
     const lift = own || snowy ? 1 : Math.min(1.25, 118 / ((channels[0].mean + channels[1].mean + channels[2].mean) / 3));
     if (name === "far") brighter = lift;
     const lit = own || snowy ? photo : photo.linear([lift * 1.03, lift, lift * 0.95], [4, 3, 0]);
-    const plain = await lit.removeAlpha().png({ compressionLevel: 1 }).toBuffer();
+    let plain = await lit.removeAlpha().png({ compressionLevel: 1 }).toBuffer();
+    if (border) { const px = (await sharp(plain).metadata()).width / (2 * w); plain = await softOutside(plain, border.map((r) => r.map(([lat, lon]) => [((lon - lon0) * kx - mx + w) * px, (w - (lat - lat0) * METERS + my) * px])), { blur: SOFT * px, edge: 100 * px }); }
     // `lawns` is the scene and the color of its lawns.
     if (PHOTOS[country].lawns && lawns?.color) return { name, wide, lit: await paintLawns(plain, lawns.scene, { half: w, middle: [mx, my], color: lawns.color }) };
     return { name, wide, lit: PHOTOS[country].roads ? await paintRoads(plain, roads, { half: w, middle: [mx, my], paths, ...PHOTOS[country].roads }) : plain };
@@ -616,8 +630,8 @@ export async function photosFor([lat0, lon0], reach, folder, { country = "us", y
   const toned = async (png, across, even, off) => { const { data, info } = await raw(png); return sharp(even(data, info.width, across, off), { raw: { width: info.width, height: info.height, channels: 3 } }); };
   const saved = await Promise.all(shots.map(async ({ name, wide, lit: png }, k) => {
     const lit = tone ? await toned(png, widths[k] / widths[2], tone, [middles[k][0] / (2 * widths[2]), -middles[k][1] / (2 * widths[2])]) : sharp(png);
-    const [full, small] = (name === "far" && PHOTOS[country].farSize) || (name === "mid" && PHOTOS[country].midSize) || (name === "near" && closer) || [3584, wide ? 2048 : 1024];
-    return [name, await lit.clone().resize({ width: full, withoutEnlargement: true }).webp({ quality: wide ? 60 : 68 }).toBuffer(), await lit.clone().resize({ width: small, withoutEnlargement: true }).webp({ quality: 66 }).toBuffer()];
+    const [full, small] = plan ? [plan.sizes[k], plan.small[k]] : (name === "far" && PHOTOS[country].farSize) || (name === "mid" && PHOTOS[country].midSize) || (name === "near" && closer) || [3584, wide ? 2048 : 1024];
+    return [name, await lit.clone().resize({ width: full, withoutEnlargement: true }).webp({ quality: plan?.quality[k] ?? (wide ? 60 : 68), effort: plan ? 6 : 4 }).toBuffer(), await lit.clone().resize({ width: small, withoutEnlargement: true }).webp({ quality: 66 }).toBuffer()];
   }));
   if (beyond && !endsAtBorder(PHOTOS[country])) {
     // As bright as the far photo, so the map's edge doesn't show.

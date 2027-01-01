@@ -40,6 +40,7 @@ import { heightOf, isRuin, number, ROOFS, rowOf, solemn, STONE, underside } from
 import { cut, slits, piecesOf, roofRow, sharedWalls } from "./mansard.mjs";
 import { cornersOf, coverOf, heightsAlong, heldBy, isOpen, overModels, placeModel, replacedBy, roadsOver, toMiddle } from "./models.mjs";
 import { clip, clipLine, coastReach, join, landFrom } from "./shapes.mjs";
+import { distantCoast } from "./shapes.mjs";
 import { measuredPaths, pathsAlong } from "./records.mjs";
 import { pavedWalkIn } from "./records.mjs";
 import { asWalked } from "./paved.mjs";
@@ -83,6 +84,8 @@ export const halfOf = (reach) => Math.round(reach * 1.05);
 
 /** How much further than the map the coastline is drawn. */
 const BEYOND = 2;
+/** Half meters that the coastline beyond the edge may be off by. */
+const ROUGH = 12;
 
 /** Everything a place is made from, asked of the free service, or read from a downloaded `extract` when there is one. */
 export async function readMap(center, reach, kind, { trees = true, extract, lush = false, leafy = false, access = false } = {}) {
@@ -315,6 +318,20 @@ export function includeCompleted(map, ids) {
   }
 }
 
+/** Keeps only the buildings and sections whose middle is inside a city's border, whose `rings` are lists of [lat, lon]. A second ring inside the first is a hole. */
+export function keepInside(map, rings) {
+  const lines = rings.map((r) => insideOf(r.map(([lat, lon]) => [lon, lat]), 0.002));
+  const here = (b) => {
+    const line = (b.geometry ?? b.members?.find((m) => m.role === "outer")?.geometry ?? []).filter(Boolean).map((q) => [q.lon, q.lat]);
+    return line.length > 0 && lines.filter((on) => on(middle(line))).length % 2 === 1;
+  };
+  map.buildings = map.buildings.filter(here);
+  map.parts = map.parts.filter(here);
+}
+
+/** Whether a building's sections leave out its tall part, as where only the low wings of a hospital tower are drawn. The map then records it far taller than any section, and some of its ground has none. */
+export const unfinished = (b, sections, share) => Boolean(b.how) && share < 0.9 && b.height > 15 && b.height > Math.max(...sections.map((m) => m.top)) * 1.6;
+
 /** Meters from the ground to the top of a mapped tree. Few have a height on the map, so the rest get a usual one for a street. */
 export const treeHeight = (e) => Math.min(30, Math.max(3, number(e.tags.height) ?? 6 + 5 * roll(e.id, 2)));
 
@@ -334,7 +351,8 @@ export function buildScene({ center, reach, kind, map, hills = null, bridges = [
 
   const coasts = map.ground.filter((e) => e.tags?.natural === "coastline").map((e) => line(e.geometry));
   if (!coasts.length) coasts.push(...(lakeShoreIn(center)?.(map.ground, line) ?? []));
-  const wide = map.beyond ? coastReach(coasts, h, h * BEYOND) : h, land = landFrom(coasts, wide);
+  const wide = map.beyond ? coastReach(coasts, h, h * BEYOND) : h, shore = landFrom(coasts, wide);
+  const land = shore && map.beyond ? distantCoast(shore, h, ROUGH) : shore;
   // A mountain city by the sea. Past what the download holds of the coast, the heights alone say where the sea is.
   const craggy = Boolean(beyond), shores = beyond && map.beyond && land?.map((r) => [boxOf(r), insideOf(r)]);
   if (shores?.length) beyond = sinkSea(beyond, hills.low, (q) => (Math.max(...q.map(Math.abs)) > wide ? null : shores.some(([b, on]) => q[0] >= b[0] && q[0] <= b[2] && q[1] >= b[1] && q[1] <= b[3] && on(q))), saltIn(center));
@@ -530,7 +548,9 @@ export function buildScene({ center, reach, kind, map, hills = null, bridges = [
         all++;
         if (mine.some((m) => (m.base < 6 || m.row[3] > 120) && inside(q, m.ring))) covered++;
       }
-      whole = covered >= all * 0.65;
+      // A tower that is mapped as a building of its own, such as Hong Kong's Hopewell Centre on its podium, isn't missing.
+      const drawn = () => found.some((o) => o !== b && o.how && o.size < b.size && o.height > b.height * 0.8 && inside(middle(o.ring), ring));
+      whole = covered >= all * 0.65 && (!unfinished(b, mine, covered / all) || drawn());
       // Some cities map every light well inside a block. A well is a hole there anyway, so leaving it out changes little and saves a lot of memory.
       if (wells) { const kept = withoutWells(mine, wells); for (const m of mine) if (!kept.includes(m)) m.used = true; mine = kept; }
       for (const m of mine) { m.used = true; if (b.clay && m.row[2]) m.row[7] ||= b.clay.color; if (solemn(t) && !m.row[5]) { m.row[5] = 3; m.row[6] ||= STONE; } if (whole || wing || m.top > b.height + 1) parts.push([...m.row, group, id, ...m.ring.flat()]); }

@@ -212,7 +212,7 @@ function sectionOf(p: QueuePull, own: Shown | null, card: Shown | null, over: Ov
   return p.claude === "pass" && (!card?.claude || card.recommendation === "Go") ? "go" : "decide";
 }
 /** What the files of a pull request say about it. New commits can bring other files, so none of it counts for them until the whole list has been read again. */
-const filesOf = (p: QueuePull, head: string): Pick<QueuePull, "small" | "kinds"> => (p.head === head ? { small: p.small, kinds: p.kinds } : { small: false, kinds: undefined });
+const filesOf = (p: QueuePull, head: string): Pick<QueuePull, "small" | "kinds" | "reads"> => (p.head === head ? { small: p.small, kinds: p.kinds, reads: p.reads } : { small: false, kinds: undefined, reads: undefined });
 export function canRelease(i: Item, me: string | null, full: string[]): boolean {
   if (!me) return false;
   const login = me.toLowerCase(), places = i.reach === "places";
@@ -276,7 +276,7 @@ export type Review = Board & { queue: Omit<Queue, "pulls">; /** Who may merge ev
 /** An item as GitHub says it is now. Its card stays, with a word that it is older when new commits came, but Claude's goes once Claude answered again. */
 export function refreshed(i: Item, l: LiveAnswer["pulls"][number] | undefined): Item {
   if (!l) return i;
-  const { landing: _, closed: __, ...now } = l, p = { ...i, ...now, kinds: filesOf(i, l.head).kinds }, card = i.card?.claude && l.head === i.card.sha && (l.review !== i.card.review || l.claude !== i.card.says) ? null : i.card;
+  const { landing: _, closed: __, ...now } = l, { kinds, reads } = filesOf(i, l.head), p = { ...i, ...now, kinds, reads }, card = i.card?.claude && l.head === i.card.sha && (l.review !== i.card.review || l.claude !== i.card.says) ? null : i.card;
   return { ...p, card, ...placed(p, card, i.over) };
 }
 /** The pull requests as they stand this minute, so that the question before a choice names the right ones. Without an answer, as the page has them. */

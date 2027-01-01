@@ -1,5 +1,5 @@
 import { forPlaces } from "../../scripts/clearing.mjs";
-import { kindsIf, type FileKind } from "../../scripts/kinds.mjs";
+import { kindsIf, waitsForClaude, type FileKind } from "../../scripts/kinds.mjs";
 import { type Listed, REPO } from "./brand.ts";
 import { titled } from "./titled.ts";
 
@@ -12,7 +12,8 @@ export type State = (typeof STATES)[number];
 /** The kinds of docs/reviewing.md, from the names of the files alone. When in doubt, the slower one. */
 export type Kind = "building" | "place" | "site";
 export type Result = "pass" | "fail" | "wait" | "none";
-export type Claude = "pass" | "unsure" | "reading" | "fail" | "none";
+/** "unread" is what Claude doesn't read, so nobody waits for it. */
+export type Claude = "pass" | "unsure" | "reading" | "fail" | "none" | "unread";
 /** Why it is in its state, for the words beside it. */
 export type Why = { k: "draft" | "conflicts" | "claude" | "small" } | { k: "check"; name: string } | { k: "approved" | "train"; who: string } | { k: "changes"; who: string; /** When they said Not yet on the review queue. */ at?: string };
 /** The newest word of a maintainer about the newest commit that its author hasn't answered, or null. `yes` says that it approved. */
@@ -20,7 +21,7 @@ export type Spoke = { who: string; at: string; yes: boolean } | null;
 /** What its files need: only places with their own scripts, more than that, or `.github`, which no merge train takes. */
 export type Reach = "places" | "site" | "github";
 /** `review` is the link of Claude's check, which no other review of any version has. */
-export type QueuePull = { hold?: Hold | null; number: number; head: string; review: string | null; title: string; author: string | null; created: string; kind: Kind; /** What its files are, for the rules of lib/rules.ts, which know who can merge. */ kinds?: FileKind[]; state: State; why: Why[]; checks: { name: string; result: Result }[]; claude: Claude; labels: string[]; assigned: string[]; draft: boolean; /** The job for small changes may land it by itself. */ small: boolean; /** Its checks, Claude's review or a merge train haven't come for over an hour, so somebody has to look. */ slow: boolean; /** Somebody else wrote on it or reviewed it, or took it off a train, so the job for small changes leaves it to them. */ helper: string | null; /** When its last check ended. */ since?: number | null; /** The second read left it to a person. */ second?: boolean; spoke?: Spoke; reach?: Reach; /** Those of "assigned" whom it is assigned to, and not only asked for a review. */ owners?: string[]; /** Who approved the newest commit for a merge train, and when, also when something else keeps it off. */ cleared?: { who: string; at: string } | null };
+export type QueuePull = { hold?: Hold | null; number: number; head: string; review: string | null; title: string; author: string | null; created: string; kind: Kind; /** What its files are, for the rules of lib/rules.ts, which know who can merge. */ kinds?: FileKind[]; /** Claude reads what it changes, as far as its files were known. */ reads?: boolean; state: State; why: Why[]; checks: { name: string; result: Result }[]; claude: Claude; labels: string[]; assigned: string[]; draft: boolean; /** The job for small changes may land it by itself. */ small: boolean; /** Its checks, Claude's review or a merge train haven't come for over an hour, so somebody has to look. */ slow: boolean; /** Somebody else wrote on it or reviewed it, or took it off a train, so the job for small changes leaves it to them. */ helper: string | null; /** When its last check ended. */ since?: number | null; /** The second read left it to a person. */ second?: boolean; spoke?: Spoke; reach?: Reach; /** Those of "assigned" whom it is assigned to, and not only asked for a review. */ owners?: string[]; /** Who approved the newest commit for a merge train, and when, also when something else keeps it off. */ cleared?: { who: string; at: string } | null };
 /** How a pull request got into main: by itself, on somebody's Go with a merge train, or merged by hand. `commit` is when its merge commit was made, to tell whether the live site has it. */
 export type Landing = { at: string; how: "itself" | "go" | "hand"; by: string | null; commit: string | null };
 export type Merged = { number: number; title: string; author: string | null; kinds?: FileKind[] } & Landing;
@@ -125,11 +126,11 @@ const WAITING = "waiting-on-contributor";
 /** Checks and Claude's review usually take under half an hour together. In December 2026 half of the merge trains came within 26 minutes, and the slowest of 60 after 2 hours. */
 const LONG = 3600_000;
 export const TRAINS = 2 * LONG;
-/** Where a pull request stands. `small` says whether its files alone make it a small change. */
-export function standing(pr: Moving, small: boolean, now: Date): Live {
+/** Where a pull request stands. `small` says whether its files alone make it a small change, and `reads` whether Claude reads it. An old answer about one that it doesn't read any more stops nothing. */
+export function standing(pr: Moving, small: boolean, now: Date, reads = true): Live {
   const commit = list(pr.commits)[0]?.commit, contexts = list(commit?.statusCheckRollup?.contexts), labels = list(pr.labels).map((l) => l.name);
   const checks = CHECKS.map(([name, workflow]) => ({ name, result: checkOf(contexts, name, workflow) }));
-  const claude = claudeOf(contexts, pr.number), mark = commit?.status?.context;
+  const said0 = claudeOf(contexts, pr.number), claude = reads || said0 === "pass" ? said0 : "unread", mark = commit?.status?.context;
   // The latest say of each maintainer who isn't the author, as auto-merge.mjs reads it.
   const said = new Map<string, string>(), about = new Map<string, string | undefined>();
   const reviews = list(pr.reviews);
@@ -178,8 +179,9 @@ export function pullOf(pr: PullNode, live: (id: string) => boolean, places: List
   // What the page can see of the job's rules: small files of one place that is on the map, only added or changed. The job reads more before it lands one.
   const ids = new Set(files.map((f) => SMALL.exec(f)?.[1]));
   const small = files.length > 0 && files.length === total && files.length <= MOST && ids.size === 1 && !ids.has(undefined) && live([...ids][0]!) && list(pr.files).every((f) => f.changeType === "ADDED" || f.changeType === "MODIFIED");
+  const reads = waitsForClaude(files.length === total && !list(pr.files).some((f) => f.changeType === "RENAMED" || f.changeType === "COPIED") ? files : null, [...new Set(files.flatMap((f) => PLACE.exec(f)?.[1] ?? []))].filter(live).concat("main"));
   const reach = files.some((f) => f.startsWith(".github/")) ? "github" : files.length > 0 && files.length >= total && forPlaces(files, places.map((p) => p.id)) ? "places" : "site";
-  return { number: pr.number, title: titled(pr.title, placesOf(files), places, files.length >= total), author: pr.author?.login ?? null, created: pr.createdAt, kind: kindOf(list(pr.files), total, live), kinds: kindsIf(files, files.length === total && list(pr.files).every((f) => f.changeType === "ADDED" || f.changeType === "MODIFIED"), live), reach, ...standing(pr, small, now) };
+  return { number: pr.number, title: titled(pr.title, placesOf(files), places, files.length >= total), author: pr.author?.login ?? null, created: pr.createdAt, kind: kindOf(list(pr.files), total, live), kinds: kindsIf(files, files.length === total && list(pr.files).every((f) => f.changeType === "ADDED" || f.changeType === "MODIFIED"), live), reads, reach, ...standing(pr, small, now, reads) };
 }
 /** How one landed. A merge train pushes as whoever runs it, so its mark says whose Go it was, and the label says that nobody had to say anything. */
 export function landingOf(n: Pick<Landed, "mergedAt" | "mergedBy" | "mergeCommit" | "labels" | "commits">): Landing {
@@ -330,7 +332,7 @@ export async function readLive(ask: (query: string) => Promise<unknown>, q: Pick
   for (const { repository: { main, site, ...found } } of answers) for (const pr of Object.values(found)) {
     const was = pr && small.get(pr.number);
     // New commits can bring other files, so a small change is one again only when the whole list has been read.
-    if (pr && was) out.pulls[pr.number] = { ...standing(pr, was.small && was.head === pr.headRefOid, now), landing: pr.state === "MERGED" ? landingOf(pr) : null, closed: pr.state === "CLOSED" };
+    if (pr && was) out.pulls[pr.number] = { ...standing(pr, was.small && was.head === pr.headRefOid, now, was.head !== pr.headRefOid || was.reads !== false), landing: pr.state === "MERGED" ? landingOf(pr) : null, closed: pr.state === "CLOSED" };
   }
   const oids = (p?: Past | null) => list(p?.history).map((c) => c.oid), { main, site } = answers[0]?.repository ?? {}, onMain = oids(main?.target), onSite = new Set(oids(site));
   // One that landed after main was read counts as waiting too. A site that runs something else than one of main's newest commits says nothing.

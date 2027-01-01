@@ -1,0 +1,211 @@
+{
+  "id": "us/corbett",
+  "name": "Corbett",
+  "region": "Oregon",
+  "country": "United States",
+  "names": {
+    "zh": {
+      "name": "Corbett",
+      "region": "俄勒冈州"
+    },
+    "es": {
+      "name": "Corbett",
+      "region": "Oregón"
+    },
+    "fr": {
+      "name": "Corbett",
+      "region": "Oregon"
+    },
+    "ja": {
+      "name": "Corbett",
+      "region": "オレゴン州"
+    },
+    "de": {
+      "name": "Corbett",
+      "region": "Oregon"
+    },
+    "pt": {
+      "name": "Corbett",
+      "region": "Oregon"
+    },
+    "it": {
+      "name": "Corbett",
+      "region": "Oregon"
+    },
+    "ko": {
+      "name": "Corbett",
+      "region": "오리건"
+    },
+    "hi": {
+      "name": "Corbett",
+      "region": "औरिगन"
+    },
+    "pl": {
+      "name": "Corbett",
+      "region": "Oregon"
+    },
+    "ru": {
+      "name": "Corbett",
+      "region": "Орегон"
+    },
+    "he": {
+      "name": "Corbett",
+      "region": "אורגון"
+    },
+    "fi": {
+      "name": "Corbett",
+      "region": "Oregon"
+    },
+    "ar": {
+      "name": "Corbett",
+      "region": "أوريغون"
+    },
+    "id": {
+      "name": "Corbett",
+      "region": "Oregon"
+    },
+    "tr": {
+      "name": "Corbett",
+      "region": "Oregon"
+    },
+    "vi": {
+      "name": "Corbett",
+      "region": "Oregon"
+    },
+    "ne": {
+      "name": "Corbett",
+      "region": "Oregon"
+    },
+    "th": {
+      "name": "Corbett",
+      "region": "รัฐออริกอน"
+    }
+  },
+  "kind": "city",
+  "center": [
+    45.533,
+    -122.3005
+  ],
+  "reach": 5200,
+  "population": 3947,
+  "populationSource": "https://www.openstreetmap.org/node/150971214",
+  "qualifies": "Corbett has about 3,947 people.",
+  "osm": "node/150971214",
+  "wikidata": "Q3459593",
+  "style": "corbett",
+  "maintainers": [
+    "ericksoa"
+  ],
+  "photos": [
+    1040,
+    2392,
+    5460
+  ],
+  "photoSpots": {
+    "near": [
+      45.539567,
+      -122.244378
+    ],
+    "mid": [
+      45.53,
+      -122.302
+    ]
+  },
+  "counts": {
+    "mapped": 4954,
+    "drawn": 4954,
+    "recorded": 2184,
+    "floors": 4,
+    "guessed": 2766,
+    "sections": 4,
+    "bridges": 21,
+    "trees": 60075,
+    "mappedTrees": 75,
+    "canopy": 221271
+  },
+  "relief": 304,
+  "built": "2027-01-01",
+  "added": "2027-01-01",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "USDA NAIP through USGS",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+      "used": "Aerial photos, and where trees stand in parks"
+    },
+    {
+      "name": "ESA WorldCover project / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium, edited by OpenCities",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.org/en/data-access",
+      "used": "Where wild grass grows on the hills"
+    },
+    {
+      "name": "World Bank Climate Change Knowledge Portal, ERA5 0.25 degree (contains modified Copernicus Climate Change Service information)",
+      "license": "CC BY 4.0",
+      "url": "https://datacatalog.worldbank.org/search/dataset/0065626/climate-change-knowledge-portal-observed-climate-data-era5-0-25-degree",
+      "used": "Average rain and warmth, for how wild grass looks"
+    },
+    {
+      "name": "Oregon Department of Geology and Mineral Industries",
+      "license": "Oregon Lidar Consortium public lidar",
+      "url": "https://gis.dogami.oregon.gov/arcgis/rest/services/lidar/DIGITAL_TERRAIN_MODEL_MOSAIC/ImageServer",
+      "used": "Finer ground around the five landmarks and height estimates"
+    }
+  ],
+  "view": {
+    "at": [
+      45.539567,
+      -122.244378
+    ],
+    "facing": 329,
+    "distance": 64,
+    "rise": 0.36,
+    "lookUp": 88.6
+  },
+  "walk": {
+    "at": [
+      45.539364,
+      -122.244368
+    ],
+    "facing": 358,
+    "rise": -0.15
+  },
+  "landmarks": [
+    {"id":"w145892556","name":"Vista House","wikidata":"Q14709314","facing":347,"names":{"es":"Casa Vista","fr":"Vista House"}},
+    {"id":"w219020526","name":"Corbett Country Market","facing":12},
+    {"id":"w219011079","name":"Corbett High School","facing":309},
+    {"id":"w368868833","name":"Springdale School","facing":354},
+    {"id":"w368868828","name":"Historic Springdale Pub","facing":173}
+  ],
+  "private": [
+    "w360031056"
+  ],
+  "within": null,
+  "alone": {
+    "source": "https://en.wikipedia.org/wiki/Corbett,_Oregon",
+    "checked": "2027-01-01"
+  },
+  "woods": [
+    {
+      "mix": {
+        "Pseudotsuga menziesii": 0.53,
+        "Tsuga heterophylla": 0.18,
+        "Acer macrophyllum": 0.29
+      },
+      "source": "https://en.wikipedia.org/wiki/Columbia_River_Gorge#Ecology",
+      "checked": "2027-01-01"
+    }
+  ]
+}

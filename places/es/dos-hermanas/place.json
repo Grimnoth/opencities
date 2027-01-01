@@ -1,0 +1,184 @@
+{
+  "id": "es/dos-hermanas",
+  "name": "Dos Hermanas",
+  "region": "Andalusia",
+  "country": "Spain",
+  "names": {
+    "zh": {
+      "name": "多斯埃尔马纳斯",
+      "region": "安达鲁西亚"
+    },
+    "es": {
+      "name": "Dos Hermanas",
+      "region": "Andalucía"
+    },
+    "fr": {
+      "name": "Dos Hermanas",
+      "region": "Andalousie"
+    },
+    "ja": {
+      "name": "Dos Hermanas",
+      "region": "アンダルシア州"
+    },
+    "de": {
+      "name": "Dos Hermanas",
+      "region": "Andalusien"
+    },
+    "pt": {
+      "name": "Dos Hermanas",
+      "region": "Andaluzia"
+    },
+    "it": {
+      "name": "Dos Hermanas",
+      "region": "Andalusia"
+    },
+    "ko": {
+      "name": "Dos Hermanas",
+      "region": "안달루시아"
+    },
+    "hi": {
+      "name": "Dos Hermanas",
+      "region": "Andalucía"
+    },
+    "pl": {
+      "name": "Dos Hermanas",
+      "region": "Andaluzja"
+    },
+    "ru": {
+      "name": "Дос-Эрманас",
+      "region": "Андалусия"
+    },
+    "he": {
+      "name": "Dos Hermanas",
+      "region": "אנדלוסיה"
+    },
+    "fi": {
+      "name": "Dos Hermanas",
+      "region": "Andalucia"
+    },
+    "ar": {
+      "name": "دوس إيرماناس",
+      "region": "أندلوسيا"
+    },
+    "id": {
+      "name": "Dos Hermanas",
+      "region": "Andalucía"
+    },
+    "tr": {
+      "name": "Dos Hermanas",
+      "region": "Andalucía"
+    },
+    "vi": {
+      "name": "Dos Hermanas",
+      "region": "Andalucía"
+    },
+    "ne": {
+      "name": "Dos Hermanas",
+      "region": "Andalucía"
+    },
+    "th": {
+      "name": "Dos Hermanas",
+      "region": "Andalucía"
+    }
+  },
+  "kind": "city",
+  "center": [
+    37.28369,
+    -5.92267
+  ],
+  "reach": 6000,
+  "population": 142463,
+  "populationSource": "https://www.openstreetmap.org/relation/341615",
+  "qualifies": "Dos Hermanas has about 142,463 people.",
+  "osm": "relation/341615",
+  "wikidata": "Q489205",
+  "style": "dos-hermanas",
+  "maintainers": [
+    "sotnasnebur"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 2303,
+    "drawn": 11686,
+    "recorded": 11363,
+    "floors": 91,
+    "guessed": 232,
+    "sections": 885,
+    "bridges": 440,
+    "trees": 28415,
+    "mappedTrees": 2402
+  },
+  "relief": 70,
+  "built": "2027-01-01",
+  "added": "2027-01-01",
+  "view": {
+    "at": [
+      37.2833,
+      -5.9223
+    ],
+    "facing": 35,
+    "distance": 900,
+    "rise": 0.35
+  },
+  "walk": {
+    "at": [
+      37.2833,
+      -5.9223
+    ],
+    "facing": 35,
+    "rise": 0.05
+  },
+  "landmarks": [
+    {
+      "id": "w385042808",
+      "name": "Palacio de Alpériz"
+    },
+    {
+      "id": "w409622342",
+      "name": "Hacienda la Almona",
+      "also": [
+        "w1597018124"
+      ]
+    },
+    {
+      "id": "w1597018121",
+      "name": "Torre Entrenaranjos"
+    },
+    {
+      "id": "w236942390",
+      "name": "Estación de Dos Hermanas"
+    },
+    {
+      "id": "w1597018125",
+      "name": "Torre del Lanero"
+    }
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights along the water"
+    },
+    {
+      "name": "Instituto Geográfico Nacional, PNOA-LiDAR, CC BY 4.0 scne.es, through Mapterhorn",
+      "license": "CC BY 4.0",
+      "url": "https://centrodedescargas.cnig.es/CentroDescargas/",
+      "used": "Ground heights on land"
+    },
+    {
+      "name": "Instituto Geográfico Nacional, MDSn Edificación (PNOA-LiDAR, first coverage), CC BY 4.0 scne.es, edited by OpenCities",
+      "license": "CC BY 4.0",
+      "url": "https://wcs-mds.idee.es/mds?service=WCS&request=GetCapabilities",
+      "used": "Heights of buildings that the map has no height for, and rough outlines of buildings that it lacks"
+    },
+    {"name":"ESA WorldCover project / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium, edited by OpenCities","license":"CC BY 4.0","url":"https://esa-worldcover.org/en/data-access","used":"Where wild grass grows on the hills"},
+    {"name":"World Bank Climate Change Knowledge Portal, ERA5 0.25 degree (contains modified Copernicus Climate Change Service information)","license":"CC BY 4.0","url":"https://datacatalog.worldbank.org/search/dataset/0065626/climate-change-knowledge-portal-observed-climate-data-era5-0-25-degree","used":"Average rain and warmth, for how wild grass looks"}
+  ]
+}

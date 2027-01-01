@@ -13,7 +13,7 @@ What we have learned so far about building cities, towns and national parks, and
 5. **Set the opening view** on the landmark people know best.
 6. **Fix the skyline first.** The tallest and best-known buildings matter more than a hundred ordinary ones.
 7. **Get each shape right in this order:** height, setbacks, roof, wall color, windows.
-8. **List its five landmarks** for the tour, as "List its five landmarks" in `AGENTS.md` describes. `npm run check` fails without them. Make sure a click opens each one: a bridge needs a `shape`, and in a landmark made of several buildings, the click may land on another one, so list those in `also`.
+8. **List its top landmarks** for the tour, five or fewer, as "List its landmarks" in `AGENTS.md` describes. `npm run check` fails without them. Make sure a click opens each one: a bridge needs a `shape`, and in a landmark made of several buildings, the click may land on another one, so list those in `also`.
 9. **Compare it with openly licensed photos**, from far away, up close and from four sides. Then look at it on a phone.
 10. **Check its neighbors.** If its map overlaps another, run `npm run neighbors`, then cross the border both ways, as in "When people can't get from one city to the next".
 11. **Go through the rules once more,** in "The rules for every new place" in `AGENTS.md`.
@@ -391,6 +391,7 @@ What we have learned so far about building cities, towns and national parks, and
 - **A photo can fill the gaps of a height survey.** For Wilanów Park, half of the surface model wouldn't download. The half that did taught a simple color and texture rule which parts of the aerial photo are trees. It was right on 82% of points it hadn't seen.
 - **Photos can fail at full size.** The builder then asks for quarters. If `far.webp` and `far-small.webp` are nearly the same size, the photo came back small, so run the command again later.
 
+- **On a wide map, count how many buildings stand inside the city's border.** Other towns can take the places of the city's own. `own: true` in its file in `builder/cities/` draws only the city's. A scan that a city made ends at that border too, so look along it for cliffs and missing trees after `npm run measure`. `places/fi/turku/LESSONS.md` has the details.
 - **When a laser scan has found every tree, say so.** Otherwise the builder fills parks and woods with made-up ones, and Arthur's Seat, which is bare grass, became a forest. `every: true` beside `trees` in the place's file in `builder/cities/` keeps only the real ones, up to 90,000, and takes out the wires over a railway, which look like leaves to a laser.
 - **Look at the country beyond the edge too.** The world's free ground heights have single wrong ones: 884 m on the flat coast across from Edinburgh stood there as a green cone. `noSpikes` in `builder/ground.mjs` now takes out a height that is 400 m above everything around it.
 - **A cliff needs its own shape.** The map has a ground height every 13 m at best, so a rock face turns into a grassy slope. `site/scripts/art/crags.mjs` draws one from a 1 m laser scan as a 3D model and lowers the map's ground beneath it. `edinburgh-castle.mjs` and `salisbury-crags.mjs` show how to use it. Run such a script once after each `npm run new`, or the ground sinks twice.

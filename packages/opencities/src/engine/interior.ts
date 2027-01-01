@@ -2,7 +2,7 @@
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { loadAvatar } from "./explore/avatar.ts";
-import { CEILING, CITY, diveOf, FALL, hoverOf, launch, liftOf, RUN, steerOf, WALK } from "./explore/jump.ts";
+import { CEILING, CITY, diveOf, hoverOf, launch, liftOf, pullOf, RUN, steerOf, WALK } from "./explore/jump.ts";
 import { backOf, EYES, pulled, type Spin, spinFrom, turned, type View } from "./explore/views.ts";
 import type { buildLight } from "./light.ts";
 import { cameraAt, ceilingAt, keepIn, keepOver, lightsOf, type RoomFile, tiltedIn, upward } from "./room.ts";
@@ -117,7 +117,7 @@ export async function interiorOf(room: RoomFile, url: string, folder: string, av
         for (let i = 0; i < n; i++) { at.x += (Math.sin(way) * pace * dt) / n; at.z += (Math.cos(way) * pace * dt) / n; keepIn(room, at, RADIUS); if (air) keepOver(room, at, at.y + TALL, RADIUS); }
         if (air) {
           if (hovering && !diving) rising += (-hoverOf(lean).sink - rising) * Math.min(1, dt * 5);
-          if (diving) rising = diveOf(rising, dt); else if (!hovering) rising -= FALL * dt;
+          if (diving) rising = diveOf(rising, dt); else if (!hovering) rising -= pullOf(rising) * dt;
           at.y = liftOf(at.y, rising, 0, dt);
           const top = Math.max(0, ceilingAt(room, at.x, at.z) - TALL);
           if (at.y > top) { at.y = top; rising = Math.min(0, rising); }

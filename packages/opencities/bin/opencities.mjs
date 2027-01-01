@@ -164,6 +164,11 @@ async function create(query) {
   if (old?.completed?.length) includeCompleted(map, old.completed.map((c) => c.id));
   // Towers the map draws before they are finished, listed by hand in place.json.
   if (old?.unfinished) leaveOut(map, old.unfinished.map((u) => u.id));
+  // Only the city's own buildings, on a wide map whose neighbors would take their places.
+  const { onlyOwn } = await import("../src/builder/records.mjs"), { borderOf } = await import("../src/builder/places.mjs"), { keepInside } = await import("../src/builder/scene.mjs");
+  const border = onlyOwn(center) ? (await borderOf(place.osm, { center, reach }))?.rings : null;
+  if (onlyOwn(center) && !border) throw new Error(`OpenStreetMap has no border for ${place.name}, which its buildings are chosen by.`);
+  if (border) { const all = map.buildings.length; keepInside(map, border); say(`Left out ${all - map.buildings.length} buildings outside ${place.name}.`); }
   say(summary);
 
   mkdirSync(folder, { recursive: true });
@@ -225,7 +230,7 @@ async function create(query) {
   const paths = same || !aerial?.paths ? [] : await aerial.paths(center, reach * 1.05).catch((e) => (say(`Paths couldn't be read, so the photos show them as they are: ${e.message}`), []));
   // Lawns among the houses keep the green that the viewer gives them, where a photo is too coarse to show them.
   if (aerial?.lawns) photo.lawns = { scene, color: (await import("../src/look.mjs")).withLook(folder, {}).look?.green };
-  if (!same && aerial) photos = await photosFor(center, reach, folder, { ...photo, country: photoKey(place.code, center), beyond, onLand, wooded, roads: scene.roads, paths }).catch((e) => (say(`No aerial photo: ${e.message}`), null));
+  if (!same && aerial) photos = await photosFor(center, reach, folder, { ...photo, country: photoKey(place.code, center), beyond, onLand, wooded, roads: scene.roads, paths, border }).catch((e) => (say(`No aerial photo: ${e.message}`), null));
   const names = old?.names ?? (await namesOf(place.osm).catch(() => null));
   const today = new Date().toISOString().slice(0, 10);
   const about = {
@@ -265,7 +270,7 @@ async function create(query) {
   say(`Built ${folder}: ${counts.drawn} buildings (${counts.recorded} with a recorded height, ${counts.floors} from their floors, ${counts.guessed} estimated)${counts.blocks ? `, ${counts.joined} small houses joined into ${counts.blocks} blocks` : ""}, ${counts.trees} trees, ${Math.round(relief)} m from low to high ground.`);
   // The streets are still here from reading the map, so nothing is asked twice.
   await (await import("../src/builder/layers.mjs")).layersOfNew(folder, say, { extract: values.extract, ways: map.ground });
-  if (!old?.landmarks) say(`Next, list its top five landmarks for the tour, as "landmarks" in ${folder}/place.json. AGENTS.md says how, under "List its five landmarks".`);
+  if (!old?.landmarks) say(`Next, list its top five landmarks for the tour, or fewer if it has fewer, as "landmarks" in ${folder}/place.json. AGENTS.md says how, under "List its landmarks".`);
   if (hung.length) say(`Drew the towers and cables of ${hung.map((b) => b.name || b.id).join(", ")}. Heights that the map doesn't have are estimated, so check them, and correct one by writing it in ${folder}/bridges.`);
   if (unhung.length) say(`These bridges hang from cables, but the map doesn't say where their towers stand, so they are still plain roads: ${unhung.map(([bridge, name]) => name || bridge).join(", ")}. Describe the well-known ones in ${folder}/bridges, then run: npm run bridges -- ${folder}`);
   say("See it with: npm run dev");

@@ -4,7 +4,7 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
-import { answerIn, answerOnce, leavesAlone, OWN, askClaude, askSecond, cardIn, filesOf, inParts, inTurns, PART, kindOf, MODELS, openQuery, orderOf, peopleSaid, plain, readGitHub, resultOf, rulesFor, schemaFor, SECOND, SECOND_CONTEXT, secondFor, secondRead, secondRules, secondWaiting, setLabel, shorter, textOf, together, TWICE, waiting, WITH_CARD, withMapLinks } from "../scripts/claude-review.mjs";
+import { answerIn, answerOnce, leavesAlone, listedOf, NOT_READ, OWN, sorter, askClaude, askSecond, cardIn, filesOf, inParts, inTurns, PART, kindOf, MODELS, openQuery, peopleSaid, plain, readGitHub, resultOf, rulesFor, SECOND, SECOND_CONTEXT, secondFor, secondRead, secondRules, secondWaiting, shorter, textOf, together, TWICE, waiting, WITH_CARD, withMapLinks } from "../scripts/claude-review.mjs";
 import { REPO } from "../scripts/clearing.mjs";
 import { RULES_AT, RULES_URL } from "../scripts/kinds.mjs";
 
@@ -164,9 +164,7 @@ test("without decision cards, Claude is asked exactly what it was asked before",
   const [without, withCard] = [await askClaude("app", "R", "T"), await askClaude("app", "R", "T", true)], schemaOf = (asked) => asked.output_config.format.schema;
   if (before === undefined) delete process.env.ANTHROPIC_SDK; else process.env.ANTHROPIC_SDK = before;
   rmSync(folder, { recursive: true });
-  const { order, ...before_ } = schemaOf(without).properties;
-  assert.deepEqual(before_, rest);
-  assert.ok(order);
+  assert.deepEqual(schemaOf(without).properties, rest);
   assert.equal(Object.keys(schemaOf(withCard).properties).at(-1), "card", "it comes after the verdict");
   assert.deepEqual({ ...withCard, output_config: null }, { ...without, output_config: null }, "nothing else differs");
 });
@@ -211,33 +209,6 @@ test("a whole review counts, also when the card after it was cut off or is broke
   }
   assert.equal(cardIn(review, { unread: [], sha: "a".repeat(40), review: "r1", number: 7 }), "", "and then there is no card");
 });
-test("only a change to the whole site gets a turn, after the verdict", () => {
-  for (const kind of ["small", "city"]) for (const card of [false, true]) {
-    assert.ok(!schemaFor(kind, card).properties.order);
-    assert.doesNotMatch(rulesFor(kind, read(".github/claude-review.md"), card), /KPI/);
-    assert.deepEqual(orderOf({ verdict: "pass", order: { turn: "first", why: "x" } }, kind), { label: null, line: null });
-  }
-  assert.match(rulesFor("app", read(".github/claude-review.md")), /never a finding/);
-  assert.deepEqual(Object.keys(schemaFor("app", true).properties), ["findings", "summary", "verdict", "order", "headline", "card"]);
-  assert.deepEqual(schemaFor("app", true).required, ["findings", "summary", "verdict", "order", "card"]);
-  const labelOf = (turn, verdict = "pass") => orderOf({ verdict, order: { turn, why: "x" } }, "app").label;
-  assert.deepEqual(["first", "normal", "later", "skip", "now"].map((t) => labelOf(t)), ["goes-first", null, "goes-later", null, null]);
-  assert.equal(labelOf("first", "stop"), null, "what it stopped waits for its contributor");
-  assert.equal(orderOf({ verdict: "pass" }, "app").line, null, "an answer without a turn still counts");
-  assert.equal(orderOf({ verdict: "pass", order: { turn: "later", why: "Ask @bob\n# <b>" } }, "app").line, "**Order of review:** later. Ask @\u200bbob # &lt;b&gt;");
-  // The turn never changes the review, and a review that is cut off inside it still counts.
-  const review = { findings: [], summary: "x", verdict: "stop" }, text = JSON.stringify({ ...review, order: { turn: "first", why: "x" }, card: CARD });
-  assert.deepEqual(resultOf(JSON.parse(text), []), resultOf(review, []));
-  assert.deepEqual(answerIn(text.slice(0, text.indexOf('"why"'))), review);
-});
-test("a pull request has one label for its turn at most, and a label that fails stops nothing", async () => {
-  const asked = async (label, has, fail) => { const said = []; await setLabel(label, has, async (path, ...more) => { said.push([path, ...more].join(" ")); if (fail) throw new Error("403"); }, 7); return said; };
-  const add = "issues/7/labels -X POST -f labels[]=goes-first", remove = "issues/7/labels/goes-later -X DELETE";
-  assert.deepEqual(await asked("goes-first", ["hold", "goes-later"]), [add, remove]);
-  assert.deepEqual(await asked("goes-first", ["goes-first"]), []);
-  assert.deepEqual(await asked(null, ["hold", "goes-later"]), [remove]);
-  assert.deepEqual(await asked("goes-first", ["goes-later"], true), [add, remove]);
-});
 test("only printing a card needs a number, and never takes the place of a review that waits", () => {
   assert.match(read(".github/workflows/claude-review.yml"), /\n  group: claude-review-\$\{\{ inputs\.card && 'card-' \|\| '' \}\}\$\{\{ inputs\.number \|\| 'new' \}\}\n/);
   const ran = spawnSync(process.execPath, ["site/scripts/claude-review.mjs", "--new"], { cwd: new URL("../../", import.meta.url), encoding: "utf8", env: { PATH: "", ONLY_CARD: "true" } });
@@ -261,14 +232,42 @@ test("a version that two reviews answered at once is read again in the next roun
 });
 test("a round leaves William's own unread, says so once, and never as a pass", async () => {
   const said = [], status = async (...s) => { said.push(s); };
-  assert.equal(await leavesAlone({ user: { login: "William-Wei-Zhu" } }, status), true);
+  assert.equal(await leavesAlone({ user: { login: "William-Wei-Zhu" } }, true, status), true);
   assert.deepEqual(said, [["pending", OWN]]);
-  for (const user of [{ login: "andyszy" }, { login: "william-wei-zhu-2" }, null]) assert.equal(await leavesAlone({ user }, status), false);
+  for (const user of [{ login: "andyszy" }, { login: "william-wei-zhu-2" }, null]) assert.equal(await leavesAlone({ user }, true, status), false);
   assert.equal(said.length, 1);
   assert.match(OWN, /a person decides$/); // site/src/lib/queue.ts shows only those as a person's
   assert.ok(OWN.length <= 140); // GitHub cuts off the rest
   const own = { number: 1, isDraft: false, createdAt: "2026-12-20T00:00:00Z", timelineItems: { nodes: [] }, commits: { nodes: [{ commit: { status: { contexts: [{ context: "claude-review", state: "PENDING", description: OWN, createdAt: "2026-12-28T10:00:00Z" }] }, checkSuites: { nodes: [] } } }] } };
   assert.deepEqual(waiting([own], Date.parse("2026-12-29T10:00:00Z")), []);
+});
+test("a round says at once that a person decides about what Claude doesn't read, whoever it is by, and never as a pass", async () => {
+  for (const login of ["cat", "william-wei-zhu"]) {
+    const said = [];
+    assert.equal(await leavesAlone({ user: { login } }, false, async (...s) => { said.push(s); }), true);
+    assert.equal(said.length, 1);
+    assert.deepEqual(said[0].slice(0, 2), ["success", NOT_READ]);
+    assert.doesNotMatch(said[0][2], /#review-/, "only the link of a review can pass anything");
+    const section = /docs\/reviewing\.md#([a-z-]+)$/.exec(said[0][2])[1];
+    assert.ok(read("docs/reviewing.md").split("\n").some((l) => /^#+ /.test(l) && l.replace(/^#+ /, "").toLowerCase().replaceAll(" ", "-") === section), section);
+  }
+  const passed = (status) => secondWaiting([{ number: 1, isDraft: false, baseRefName: "main", author: { login: "ann" }, files: { totalCount: 1, nodes: [{ path: APP, changeType: "MODIFIED" }] }, commits: { nodes: [{ commit: { status: { contexts: [{ context: "claude-review", creator: { login: "github-actions" }, ...status }] }, checkSuites: { nodes: [] } } }] } }], PEOPLE);
+  assert.deepEqual(passed({ state: "SUCCESS", description: NOT_READ, targetUrl: "https://github.com/x" }), []);
+});
+test("Claude reads buildings, models and one live place's map, and nothing else until somebody lets it land by itself", async () => {
+  const places = async () => ["pl/krakow", "us/boston"], tools = { places, reviewing: async () => MERGERS, asks: async () => assert.fail("without RULES nobody asks") }, reads = await sorter(tools, "off");
+  const at = (f) => `places/pl/krakow/${f}`;
+  for (const files of [[at("buildings/w1.json")], [at("scene.json"), at("place.json")], [at("buildings/w1.json"), at("SOURCES.md")]]) assert.equal(reads(files, "cat"), true, files.join());
+  for (const files of [null, [], ["places/us/quincy/place.json"], [at("scene.json"), "places/us/boston/scene.json"], [at("scene.json"), APP], [APP], ["site/src/app/page.tsx"], ["docs/reviewing.md"], [".github/claude-review.md"], ["AGENTS.md"]]) for (const author of ["ann", "cat", undefined]) assert.equal(reads(files, author), false, `${files} ${author}`);
+  await assert.rejects(sorter({ ...tools, places: async () => [] }, "off"), /places/, "without the places every new city would look like a live one's map");
+});
+test("a version that was left unread is read once it counts as small, and is sorted by all of its files", () => {
+  const pull = (number, description, state = "SUCCESS") => ({ number, isDraft: false, createdAt: "2026-12-20T00:00:00Z", timelineItems: { nodes: [] }, commits: { nodes: [{ commit: { status: { contexts: [{ context: "claude-review", state, description, createdAt: "2026-12-28T10:00:00Z" }] }, checkSuites: { nodes: [] } } }] } });
+  const pulls = [pull(1, NOT_READ), pull(2, "Claude found nothing to stop it"), pull(3, "Claude found something to change", "FAILURE")], now = Date.parse("2026-12-29T10:00:00Z");
+  assert.deepEqual([waiting(pulls, now), waiting(pulls, now, () => false), waiting(pulls, now, () => true)], [[], [], [1]]);
+  const files = (totalCount, ...nodes) => ({ files: { totalCount, nodes } }), one = { path: "a", changeType: "ADDED" };
+  assert.deepEqual(listedOf(files(1, one)), ["a"]);
+  for (const cut of [files(2, one), files(1, { ...one, changeType: "RENAMED" }), files(1, { ...one, changeType: "COPIED" }), {}]) assert.equal(listedOf(cut) ?? null, null);
 });
 test("a version that waits for a person isn't read again", () => {
   const as = ({ state, says }) => ({ context: "claude-review", state: state.toUpperCase(), description: says, createdAt: "2026-12-28T10:00:00Z" });
@@ -417,7 +416,7 @@ test("a round gives at most 10 second reads, 5 at once, and none when it is late
   assert.equal(await run(numbers), 0);
 });
 test("with the switches off, GitHub and Claude are asked exactly what they were asked before", async () => {
-  assert.equal(openQuery(), `query($after:String){repository(owner:"william-wei-zhu",name:"opencities"){pullRequests(first:50,after:$after,states:OPEN){pageInfo{hasNextPage endCursor} nodes{number isDraft createdAt timelineItems(last:1,itemTypes:READY_FOR_REVIEW_EVENT){nodes{... on ReadyForReviewEvent{createdAt}}} commits(last:1){nodes{commit{status{contexts{context state description createdAt}} checkSuites(first:1){nodes{createdAt}}}}}}}}}`);
+  assert.equal(openQuery(), `query($after:String){repository(owner:"william-wei-zhu",name:"opencities"){pullRequests(first:50,after:$after,states:OPEN){pageInfo{hasNextPage endCursor} nodes{number isDraft createdAt author{login} files(first:100){totalCount nodes{path changeType}} timelineItems(last:1,itemTypes:READY_FOR_REVIEW_EVENT){nodes{... on ReadyForReviewEvent{createdAt}}} commits(last:1){nodes{commit{status{contexts{context state description createdAt}} checkSuites(first:1){nodes{createdAt}}}}}}}}}`);
   assert.match(openQuery(true), /author\{login\} files\(first:100\)\{totalCount[\s\S]*createdAt targetUrl creator\{login\}/);
   const page = read(".github/claude-review.md"), part = (name) => page.split(`\n## ${name}\n`)[1].split("\n## ")[0].trim();
   for (const [kind, { rules }] of Object.entries(MODELS)) assert.equal(rulesFor(kind, page, true), `${part("Everyone")}\n\n## This pull request: ${rules}\n\n${part(rules)}\n\n## The card\n\n${part("The card")}`);

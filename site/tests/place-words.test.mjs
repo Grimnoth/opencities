@@ -6,10 +6,11 @@ const add = (path, text) => ({ path, change: "ADDED", mode: "100644", text });
 const landmarks = Array.from({ length: 5 }, (_, i) => ({ id: `w${i}`, name: `L${i}` }));
 const place = (more = {}) => JSON.stringify({ name: "Turku", center: [60.45, 22.27], maintainers: ["ann"], landmarks, ...more });
 
-test("data: five landmarks, its author as maintainer and credit, no private or closed things", () => {
+test("data: one to five landmarks, its author as maintainer and credit, no private or closed things", () => {
   const ctx = { id: "fi/turku", fresh: true, author: "ann", country: "fi" };
   assert.deepEqual(dataReasons([add("places/fi/turku/place.json", place())], ctx), []);
-  assert.match(dataReasons([add("places/fi/turku/place.json", place({ landmarks: landmarks.slice(1) }))], ctx).join(), /five/);
+  assert.deepEqual(dataReasons([add("places/fi/turku/place.json", place({ landmarks: landmarks.slice(0, 1) }))], ctx), []);
+  for (const wrong of [[], [...landmarks, ...landmarks]]) assert.match(dataReasons([add("places/fi/turku/place.json", place({ landmarks: wrong }))], ctx).join(), /one to five/);
   assert.match(dataReasons([add("places/fi/turku/place.json", place({ maintainers: ["bob"] }))], ctx).join(), /maintainers/);
   assert.match(dataReasons([add("places/fi/turku/buildings/w1.json", '{"by":"bob"}')], ctx).join(), /"by" in .* isn.t the pull request.s author/);
   assert.match(dataReasons([add("places/fi/turku/buildings/w1.json", '{"by":"ann","shapeSources":["https://www.google.com/maps/x"]}')], ctx).join(), /closed/);

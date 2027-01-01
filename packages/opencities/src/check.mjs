@@ -434,9 +434,9 @@ export function checkPrivate(ids, { facts, about, shops, landmarks } = {}) {
   return bad;
 }
 
-/** `landmarks` in `place.json` is the place's tour: its five best-known landmarks. `known` holds every id people can click. */
+/** `landmarks` in `place.json` is the place's tour: its best-known landmarks, one to five of them. `known` holds every id people can click. */
 export function checkLandmarks(landmarks, known) {
-  if (!Array.isArray(landmarks) || landmarks.length !== 5) return ["\"landmarks\" must list the place's top five landmarks for its tour. See \"List its five landmarks\" in AGENTS.md"];
+  if (!Array.isArray(landmarks) || landmarks.length < 1 || landmarks.length > 5) return ["\"landmarks\" must list one to five of the place's best-known landmarks for its tour. See \"List its landmarks\" in AGENTS.md"];
   const bad = [], seen = new Set();
   landmarks.forEach((l, i) => {
     const say = (m) => bad.push(`landmark ${i + 1} (${l?.name ?? l?.id ?? "empty"}) ${m}`), ids = [l?.id, ...(Array.isArray(l?.also) ? l.also : [])];

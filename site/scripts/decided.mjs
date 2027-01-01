@@ -9,6 +9,7 @@ import { parseArgs } from "node:util";
 import { claudeCardOf, clean, newestCard, trustedOf } from "../src/lib/decisions.ts";
 import { MARK, ask, clearWords, mayClear, mergersOf, placesAt, pullUrl, ranOn, readPull, still } from "./auto-merge.mjs";
 import { UNSURE, forPlaces, heldBy, keepersOf } from "./clearing.mjs";
+import { waitsForClaude } from "./kinds.mjs";
 import { REPO, handedOver, mainRemote, must, run } from "./pull-request.mjs";
 import { changes, sinceRead } from "./train.mjs";
 
@@ -74,12 +75,12 @@ const ABOUT = `number state headRefOid author { login } assignees(first: 20) { n
   commits(last: 1) { nodes { commit { oid status { claude: context(name: "claude-review") { state description targetUrl creator { __typename login } } } } } }`;
 
 /** The comment that says on the pull request whose Go it was, before the mark, as the `land` skill asks. Everything in it was checked right before. */
-export const wordsOf = ({ number, sha }, { me, read, unsure }) => `${me} said Go to commit ${sha} in the review queue, /dev/queue, as it was at ${new Date(read).toISOString()}. So this commit is being cleared for the next merge train.
+export const wordsOf = ({ number, sha }, { me, read, unsure, unread = false }) => `${me} said Go to commit ${sha} in the review queue, /dev/queue, as it was at ${new Date(read).toISOString()}. So this commit is being cleared for the next merge train.
 
 - It is the newest commit, it joins \`main\` without conflicts, and it isn't on hold
 - The change was read, joined with \`main\`, after \`npm run review -- ${number} --train\`
 - The checks \`places\`, \`tests\` and \`build\` ran on it and passed
-- ${unsure ? `Claude read it all and wasn't sure. ${me} says in a comment here why it may go in` : "Claude's review passed"}
+- ${unread ? "Claude doesn't read this kind of change, so a person decides" : unsure ? `Claude read it all and wasn't sure. ${me} says in a comment here why it may go in` : "Claude's review passed"}
 - No maintainer wrote anything else since the board was read
 
 Posted by \`npm run decided\`, with the login of ${me}. A new commit or another comment from a maintainer stops it, and so does \`npm run finish -- ${number} --not\`.`;
@@ -120,9 +121,9 @@ export async function look({ number, sha, card: decided }, { read, me, main, pag
   if (card && !card.options.includes("Go")) return leave("its card has no plain Go. Read its choices, then do this one by hand");
   if (card?.first) return leave("its card names something that has to happen first. Once that is done, clear it by hand, or change the card and decide again");
   // Where Claude isn't sure, whoever clears it says why before. That comment has a fixed start, so no other word of theirs passes for it, such as one that takes the Go back.
-  const unsure = claude?.state === "PENDING" && claude.description === UNSURE;
+  const unread = !waitsForClaude(paths, places), unsure = !unread && claude?.state === "PENDING" && claude.description === UNSURE;
   const whys = unsure ? comments.filter((c) => same(c.author?.login, me) && (!c.editor || same(c.editor.login, me)) && c.body.startsWith(`Clearing ${sha}: `) && /\p{L}/u.test(c.body.slice(51))) : [];
-  const say = wordsOf({ number, sha }, { me, read, unsure }), ours = comments.filter((c) => same(c.author?.login, me) && !c.lastEditedAt && c.body.replace(/\r/g, "").trim() === say);
+  const say = wordsOf({ number, sha }, { me, read, unsure, unread }), ours = comments.filter((c) => same(c.author?.login, me) && !c.lastEditedAt && c.body.replace(/\r/g, "").trim() === say);
   if (said && !ours.length) return leave("the comment that says whose Go it was is gone or changed");
   const known = (c) => [...whys, ...ours].some((w) => !!w.id && w.id === c.id && (w.lastEditedAt ?? null) === (c.lastEditedAt ?? null));
   // Dated when the board was read: whatever anybody said after that stops it, as it does after a real clearing.

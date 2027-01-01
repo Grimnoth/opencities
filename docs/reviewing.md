@@ -24,19 +24,19 @@ Decide which kind it is before you start. When in doubt, take the slower kind.
 | Kind | What it changes | How it is reviewed |
 | --- | --- | --- |
 | **A building** | One building, landmark model or business in a place that is already live, with no effect on anything else | Most [merge by themselves](#small-changes-merge-by-themselves). The others get [a short review](#the-fast-lane-for-buildings) |
-| **A city** | A new place, or a large change to a live one that doesn't merge by itself | Claude reads it first. Then it gets [the review of a city](#the-review-of-a-city) |
-| **The whole site** | Code, or anything else that other places can feel | Claude reads it too. Then it gets [the full review](#the-full-review), on your own computer, never in a cloud session |
+| **A city** | A new place, or a large change to a live one that doesn't merge by itself | A person gives it [the review of a city](#the-review-of-a-city) |
+| **The whole site** | Code, or anything else that other places can feel | A person gives it [the full review](#the-full-review), on your own computer, never in a cloud session |
 
 **For a city or a building, nothing runs on your computer,** and a cloud session can review it.
 
 ### The review of a city
 
-GitHub's checks and [Claude's review](#claude-reads-every-pull-request) have to pass, or leave it to a person. A person decides about every new place.
+GitHub's checks have to pass, and [Claude's review](#what-claude-reads) too where Claude reads it, unless it leaves it to a person. A person decides about every new place.
 
 | What it changes | What you do |
 | --- | --- |
 | Only files in `places/` | Decide from its card on `/dev/approvals-queue` |
-| Also its own file for the builder, that file's data, its test or its drawing scripts | Decide from its card too, because Claude's review read the code. **Only from a first-time contributor,** with nothing merged yet, read that code yourself before you approve it. Without a card, `npm run review -- 31 --train` shows it to you and runs none of it |
+| Also its own file for the builder, that file's data, its test or its drawing scripts | Read that code before you approve it, because Claude doesn't. `npm run review -- 31 --train` shows it to you and runs none of it |
 | Also [shared code for building maps](#shared-code) | Read every line of it, and clear it with the city when it meets the conditions there |
 | Also anything else that other places use, such as the engine | That part gets the full review of a change to the whole site |
 
@@ -90,7 +90,7 @@ When the contributor doesn't allow maintainers to edit the branch, open a pull r
 1. **See whether the contributor has already fixed it,** and start from the newest version.
 2. **Change only what is needed.** Take a part out rather than make a new one.
 3. **Look at the older commits of the branch too.** If one holds something that may not be in the project, such as private details or something without an open license, [replace the branch](#when-you-replace-the-branch). Otherwise add an ordinary commit.
-4. **Push to the contributor's branch.** The new version needs its own checks and Claude's review. Then clear it.
+4. **Push to the contributor's branch.** The new version needs its own checks, and Claude's review where Claude reads it. Then clear it.
 5. **Never merge over a failed check or another maintainer's open "changes requested".** When you did what they asked for, show it to them, or to somebody with "Everything", to settle it.
 
 **A reviewer writes only these comments:**
@@ -135,7 +135,7 @@ GitHub lets everyone in this table push to `main`, so keeping to it is up to us.
 - **Land it yourself when your row allows it,** and don't ask for a second yes. Hand one over only for what your row leaves out, and say which file or question that is. If it is only a drawing script that doesn't start with the place's name, rename it yourself.
 - **Never merge your own.** Ask one of the others. Only Andy, Sze and William may.
 - **Decide about [licenses and privacy](#licenses-and-privacy) too** in what your row lets you merge.
-- **Read every line of code before you run it on your computer or merge it yourself,** because the build of `main` can read the site's secrets. A Go on the [review queue](decision-cards.md#submit-on-the-page) relies on Claude's review instead, also for a city's own code, except from a first-time contributor. Shared code is always read by a person.
+- **Read every line of code before you run it on your computer or merge it yourself,** because the build of `main` can read the site's secrets. A Go on the [review queue](decision-cards.md#submit-on-the-page) doesn't ask whether you did, and Claude doesn't read a city's own code or shared code, so read it first.
 - **If a merge breaks something,** revert it on `main`.
 
 **Whose turn it is**
@@ -241,7 +241,7 @@ They are, in this order: openness, working and breaking nothing, speed, staying 
 - [ ] Each height sounds plausible and has a source. Open one only when a number looks plainly wrong, such as a church as tall as a skyscraper
 - [ ] No facts are filled in ahead of time, as "What a building's page says" in [AGENTS.md](../AGENTS.md) explains. `npm run check` finds them
 - [ ] **Simplicity:** the change doesn't overwhelm the screen
-- [ ] **Delight:** the opening view shows the best-known landmark, the skyline looks right, and the five landmarks look good, with the most famous first, spread over the map. Suggest what would add more, but don't hold the merge for it
+- [ ] **Delight:** the opening view shows the best-known landmark, the skyline looks right, and the landmarks of its tour look good, with the most famous first, spread over the map. Suggest what would add more, but don't hold the merge for it
 
 ### 3. Speed
 
@@ -335,31 +335,40 @@ Choose Go on `/dev/approvals-queue` and press Submit, or use two commands. Neith
 A Go counts in spite of a conflict with `main`.
 
 - **The train solves the small ones:** where both sides only added lines at the same spot in code or a guide, it keeps both.
-- **For every other conflict, an agent merges `main` into the branch,** keeps both sides' intent, runs the checks it touches and pushes to the contributor's branch, if they allow that. The new commit needs its checks and Claude's review again.
+- **For every other conflict, an agent merges `main` into the branch,** keeps both sides' intent, runs the checks it touches and pushes to the contributor's branch, if they allow that. The new commit needs its checks again, and Claude's review where Claude reads it.
 - **The Go goes along to that commit** when nothing but the conflict changed. The agent comments whose Go it was, for which commit, and what it solved. If it changed anything else, a person decides again.
 
-## Claude reads every pull request
+## What Claude reads
 
-A job lets Claude read every new version, and shows the answer as the check `claude-review`. To change what it looks for, change [.github/claude-review.md](../.github/claude-review.md).
+A job lets Claude read **buildings and small changes to one place**, and shows the answer as the check `claude-review`. It sorts every new version again by all of its files (William, January 1, 2027).
+
+| What a pull request changes | Who looks at it |
+| --- | --- |
+| Buildings, detailed 3D models, or the map and facts of one place that is already live | Claude, and a person where the kind [asks for one](#when-to-ask-a-person) |
+| A new city or park, several places at once, code, the site, guides, `.github/`, or a list of files that GitHub cuts off | A person. No train takes it before somebody cleared it, and then it needs GitHub's checks but no review by Claude |
+
+When somebody chooses that another kind lands by itself, Claude reads that kind too, so nothing ever lands that neither a person nor Claude looked at. To change what Claude looks for, change [.github/claude-review.md](../.github/claude-review.md).
 
 | What the check shows | What it means |
 | --- | --- |
-| Green tick | Claude found nothing to stop it |
+| Green tick, "Claude found nothing to stop it" | It passed |
+| Green tick, "Not read by Claude, a person decides" | Nobody has looked at it yet. Claude won't, so don't wait for it |
 | Red cross, "Claude found something to change" | [Fix it yourself](#fix-it-and-merge-it), or reject it clearly. The contributor may also change it, or answer that Claude is wrong |
 | Yellow dot, "Claude isn't sure, so a person decides" | Answer the question in its first finding. The dot stays until there is a new version |
 | Yellow dot, "Claude is reading it" or "Two reviews answered at once, so Claude reads it again" | Wait for the next round |
 | Red cross, "Claude couldn't …" | A person decides, and merges it with `npm run finish -- 31`. Clearing it for a train doesn't count |
 
 - **You still review and decide.** When Claude is wrong, say so in a comment and go on. It reads only text, and a long pull request in parts, so look at the map yourself, and for mistakes between two parts.
-- **A city or a building that it stops comes off your list,** unless you started on it or claimed it. It comes back with a new version that passes, when Claude isn't sure, or when the contributor answers that Claude is wrong.
-- **The map of a new place is looked at too,** by `scene-check.mjs`. A likely fault stops the pull request, and warnings stand in the comment under "For the reviewer". If it couldn't run, start it yourself.
-- **William's own pull requests aren't read.** They show a yellow dot, "William's own, so Claude doesn't read it and a person decides". None of them lands by itself, also no small one. He clears them, and for anybody else's Go Claude has to read it first.
-- **To run Claude again,** or on one of William's, open "Claude review" under Actions and type the number.
-- **It also writes [decision cards](decision-cards.md#cards-by-claude)** while the repository variable `DECISION_CARDS` is `on`. The [deeper reader](deep-reader.md) is off.
+- **A building that it stops comes off your list,** unless you started on it or claimed it. It comes back with a new version that passes, when Claude isn't sure, or when the contributor answers that Claude is wrong.
+- **An older answer on a pull request that Claude doesn't read any more** stays on its check, but stops nothing. Read it before you clear that one.
+- **`scene-check.mjs` looks at the map of a place** when Claude reads a pull request. For a new place, start it yourself.
+- **William's own small ones aren't read either.** They show a yellow dot, "William's own, so Claude doesn't read it and a person decides". None of them lands by itself. He clears them, and for anybody else's Go Claude has to read it first.
+- **To let Claude read any pull request,** open "Claude review" under Actions and type the number.
+- **It also writes [decision cards](decision-cards.md#cards-by-claude)** for what it reads, while the repository variable `DECISION_CARDS` is `on`. The [deeper reader](deep-reader.md) is off.
 
 ### The second read
 
-While `SECOND_READ` is `on`, in the repository's variables and in Vercel, a stronger Claude reads site and map code by people who can merge everything again after the first read, as the check `claude-second-read`. Such code [lands by itself](#when-to-ask-a-person) only when both passed the same version. It costs up to about $0.72 a version, also while nobody has chosen that such code lands by itself.
+While `SECOND_READ` is `on`, in the repository's variables and in Vercel, a stronger Claude reads site and map code by people who can merge everything again after the first read, as the check `claude-second-read`. Such code [lands by itself](#when-to-ask-a-person) only when both passed the same version. It costs up to about $0.72 a version, and starts only once somebody has chosen that such code lands by itself, because Claude doesn't read code before that.
 
 ## A pull request that waits for its contributor
 
@@ -373,18 +382,7 @@ While `SECOND_READ` is `on`, in the repository's variables and in Vercel, a stro
 
 ## The order of app-level pull requests
 
-Claude checks which of [our five KPIs](../CONTRIBUTING.md#what-happens-to-your-pull-request) an app-level pull request moves, and puts a label on it. Take them in this order, the oldest first in each group:
-
-| Label | What it is |
-| --- | --- |
-| `goes-first` | It clearly moves a KPI, repairs something that is broken for people now, or closes a security or privacy gap |
-| No label | Other maintenance, and everything that Claude hasn't read yet |
-| `goes-later` | It hardly moves a KPI, or has many problems or risks. Being a big migration isn't one by itself |
-
-- **First-time contributors still go first.** Among several of them the label decides.
-- **It changes only the order,** never what may merge, and a wrong claim never stops a pull request.
-- **Cities, buildings and the look of the map** get no label. Andy takes the look of the map.
-- **To see them:** `gh pr list -R william-wei-zhu/opencities --label goes-first`. When Claude is wrong, change the label. It stays until there is a new version.
+First-time contributors go first, then the oldest. The labels `goes-first` and `goes-later` stopped on January 1, 2027, because Claude set them and no longer reads app-level pull requests. Ignore them where they are still on one.
 
 ## Ask GitHub sparingly
 
@@ -401,7 +399,7 @@ Everything that uses your account shares about 5,000 requests an hour.
 Single buildings, and small features that touch only one place, go in by themselves once GitHub's checks and Claude's review pass. Nobody looks at them afterwards. A job does it while the repository variable `AUTO_MERGE` is `on`, by [merge train](#merge-trains), or hourly while trains don't land. All of this has to be true:
 
 - It changes only files in `buildings/`, `bridges/` and `businesses/`, `postboxes.json`, `SOURCES.md` or `LESSONS.md`, at most 40, in one place that is already live, and deletes none
-- All three checks and Claude's review passed on its newest version, for this very pull request. If two reviews overlapped, ask for [a new one](#claude-reads-every-pull-request)
+- All three checks and Claude's review passed on its newest version, for this very pull request. If two reviews overlapped, ask for [a new one](#what-claude-reads)
 - It joins `main` cleanly, and `main` hasn't changed one of its files since it last took in `main`. Taking in the newest `main` clears this
 - It isn't a draft and isn't on `hold`. Somebody's first contribution goes in like everyone else's
 - Nothing in it links to a closed map or site, has a phone number or an email address, or says that it is a private home

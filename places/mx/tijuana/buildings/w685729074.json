@@ -1,0 +1,48 @@
+{
+  "id": "w685729074",
+  "name": "Museo de las Californias",
+  "by": "chekos",
+  "shapeSources": [
+    "https://github.com/chekos/baja-california-3d/blob/6f4181b0a9718dc08b2d3de2b0494592d437437f/review/opencities-revision/osm/tijuana.json"
+  ],
+  "notes": "Mapped museum outline. Height and finish are schematic.",
+  "sections": [
+    {
+      "outline": [
+        [
+          32.5307985,
+          -117.0230982
+        ],
+        [
+          32.530779,
+          -117.0231011
+        ],
+        [
+          32.530418,
+          -117.0231549
+        ],
+        [
+          32.530208,
+          -117.0231861
+        ],
+        [
+          32.5297218,
+          -117.0232585
+        ],
+        [
+          32.5296779,
+          -117.0228429
+        ],
+        [
+          32.529668,
+          -117.022749
+        ],
+        [
+          32.5307447,
+          -117.022589
+        ]
+      ],
+      "top": 8.5
+    }
+  ]
+}

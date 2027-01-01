@@ -4,9 +4,9 @@ import { type Listed, NAME, placeIn } from "./brand";
 import { EDGE, file, INK, LOGO, PAPER, picture, SIZE, u } from "./certificate";
 import { type Language, LANGUAGES, pathOf, textIn } from "./language";
 import { allPlaces, landmarksOf } from "./places";
-import { landmarkIn, readBadge } from "./tour";
+import { landmarkIn, readBadge, saying } from "./tour";
 
-export type Badge = { place: Listed; language: Language; landmarks: string[]; title: string; five: string; told: string; /** Asks whoever opens it to find all five. */ dare: string };
+export type Badge = { place: Listed; language: Language; landmarks: string[]; title: string; five: string; told: string; /** Asks whoever opens it to find them all. */ dare: string };
 
 /** The badge at an address such as `boston` or `tokyo/ja`. It says nothing about who earned it. */
 export async function findBadge(path: string[]): Promise<Badge | null> {
@@ -15,7 +15,7 @@ export async function findBadge(path: string[]): Promise<Badge | null> {
   const language = at.language as Language, { t } = textIn((await import(`../i18n/${language}.json`)).default, language), shown = placeIn(place, language);
   const landmarks = await landmarksOf(place.id);
   if (!landmarks.length) return null;
-  return { place: shown, language, landmarks: landmarks.map((l) => landmarkIn(l, language)), title: t("tour.toured", { place: shown.name }), five: t("tour.five"), told: t("tour.told", { place: shown.name }), dare: t("tour.dare", { place: shown.name }) };
+  return { place: shown, language, landmarks: landmarks.map((l) => landmarkIn(l, language)), title: t("tour.toured", { place: shown.name }), five: t(saying("tour.five", landmarks.length)), told: t(saying("tour.told", landmarks.length), { place: shown.name }), dare: t(saying("tour.dare", landmarks.length), { place: shown.name }) };
 }
 
 const near = (...path: string[]) => join(/*turbopackIgnore: true*/ process.cwd(), ...path);
@@ -40,7 +40,7 @@ async function fitting(text: string, font: string[], sizes: number[], width: num
   throw new Error("No size to try");
 }
 
-/** The badge as JPEG, in the style of the contributors' certificates: the place in 3D, and the five landmarks. */
+/** The badge as JPEG, in the style of the contributors' certificates: the place in 3D, and its landmarks. */
 export async function badge(b: Badge): Promise<Buffer> {
   // Loaded once here, so a name in Latin letters has a font beside Hindi or Korean.
   await words("a", SANS, 10);
@@ -48,7 +48,7 @@ export async function badge(b: Badge): Promise<Buffer> {
   const [art, logo, name, site, title, five, stops] = await Promise.all([
     picture({ picture: b.place.picture ? b.place.id : null }), file("public/brand/logo-large.webp").then((l) => sharp(l).resize(u(LOGO), u(LOGO)).png().toBuffer()),
     words(NAME, BOLD, 36), words("opencities.dev", SANS, 20), fitting(b.title, serif, [76, 68, 60, 54, 48, 42], 590, 125), words(b.five, sans, 22),
-    // One picture for all five, so their lines are evenly spaced.
+    // One picture for all of them, so their lines are evenly spaced.
     fitting(b.landmarks.map((l, i) => `${i + 1}.  ${l}`).join("\n"), sans, [27, 24, 21, 18], 580, 195, false),
   ]);
   // The words sit in the middle, between the logo and the address.

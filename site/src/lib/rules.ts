@@ -52,8 +52,8 @@ export function stopped(p: Pick<QueuePull, "author" | "since" | "second"> & { ki
   return leftBySecond(p, kinds) ? "second" : at - Math.max(p.since ?? at, ...chosen) > TRAINS ? "slow" : null;
 }
 const leftBySecond = (p: Pick<QueuePull, "second">, kinds: Kind[]) => !!p.second && kinds.includes("code");
-/** Which of these would land by themselves right away if somebody chose these kinds, and don't now. */
-export const letsIn = (list: Item[], now: RulesNow, plus: Choice[]): number[] => list.filter((i) => !["hold", "author", "train"].includes(i.state ?? "") && !conflicts(i) && i.claude === "pass" && REQUIRED.every((name) => i.checks.find((c) => c.name === name)?.result === "pass")
+/** Which of these would land by themselves if somebody chose these kinds, and don't now. Those that Claude doesn't read today are read first then. */
+export const letsIn = (list: Item[], now: RulesNow, plus: Choice[]): number[] => list.filter((i) => !["hold", "author", "train"].includes(i.state ?? "") && !conflicts(i) && ["pass", "unread"].includes(i.claude) && REQUIRED.every((name) => i.checks.find((c) => c.name === name)?.result === "pass")
   && !byItself(i, now) && byItself(i, now, plus) && !leftBySecond(i, kindsBy(i, now))).map((i) => i.number);
 /** The same for a list that somebody reads before anything is on: code counts too, as if it had its second read. */
 export const wouldLetIn = (list: Item[], now: RulesNow, plus: readonly Choice[]): Item[] => { const all = new Set(letsIn(list, now.off ? { ...now, secondRead: true } : now, [...plus])); return list.filter((i) => all.has(i.number)); };
