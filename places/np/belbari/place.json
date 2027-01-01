@@ -1,0 +1,93 @@
+{
+  "id": "np/belbari",
+  "name": "Belbari",
+  "region": "Koshi Province",
+  "country": "Nepal",
+  "kind": "city",
+  "center": [
+    26.6667,
+    87.4167
+  ],
+  "reach": 4000,
+  "population": 81771,
+  "populationSource": "https://www.citypopulation.de/en/nepal/mun/admin/morang/0501__belbari/",
+  "qualifies": "Belbari has about 81,771 people.",
+  "osm": "relation/10433480",
+  "style": "nepal",
+  "maintainers": [
+    "meravi"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 19379,
+    "drawn": 19379,
+    "recorded": 0,
+    "floors": 4,
+    "guessed": 19375,
+    "sections": 0,
+    "bridges": 8,
+    "trees": 47385,
+    "mappedTrees": 21
+  },
+  "relief": 77,
+  "built": "2027-01-01",
+  "added": "2027-01-01",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "World Bank Climate Change Knowledge Portal, ERA5 0.25 degree (contains modified Copernicus Climate Change Service information)",
+      "license": "CC BY 4.0",
+      "url": "https://datacatalog.worldbank.org/search/dataset/0065626/climate-change-knowledge-portal-observed-climate-data-era5-0-25-degree",
+      "used": "Average rain and warmth, for how wild grass looks"
+    }
+  ],
+  "private": [
+    "w524679934",
+    "w524680005",
+    "w524680040",
+    "w524680114",
+    "w524680366"
+  ],
+  "view": {
+    "at": [
+      26.6667,
+      87.4167
+    ],
+    "facing": 35,
+    "distance": 600,
+    "rise": 0.35
+  },
+  "landmarks": [
+    {
+      "id": "w524711690",
+      "name": "Belbari Municipality"
+    },
+    {
+      "id": "w522237187",
+      "name": "Mount Everest English Boarding School"
+    },
+    {
+      "id": "w1277757777",
+      "name": "Aadarsha Secondary English Boarding School"
+    },
+    {
+      "id": "w956452824",
+      "name": "Niriv"
+    },
+    {
+      "id": "w525195484",
+      "name": "Genesa Education Services(GES)"
+    }
+  ]
+}
