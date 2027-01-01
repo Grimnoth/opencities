@@ -58,7 +58,7 @@
       18.406393,
       103.568044
     ],
-    "facing": 320,
+    "facing": 115,
     "distance": 620,
     "rise": 0.25
   },
@@ -74,8 +74,8 @@
     {"id":"w1560872253","name":"Fifth Thai–Lao Friendship Bridge","wikidata":"Q22123584","names":{"ja":"第5タイ＝ラオス友好橋","de":"Fünfte Thailändisch-Laotische Freundschaftsbrücke","th":"สะพานมิตรภาพไทย–ลาว แห่งที่ 5"},"shape":[{"ends":[[18.403852,103.566962],[18.408934,103.569126]],"width":18,"low":24,"high":30},{"ends":[[18.39882,103.56482],[18.403852,103.566962]],"width":18,"low":11,"high":27},{"ends":[[18.408934,103.569126],[18.41155,103.57024]],"width":18,"low":15,"high":27},{"ends":[[18.404494,103.567236],[18.404544,103.567257]],"width":20,"low":8,"high":46},{"ends":[[18.405743,103.567768],[18.405793,103.567789]],"width":20,"low":8,"high":46},{"ends":[[18.406993,103.5683],[18.407043,103.568321]],"width":20,"low":8,"high":46},{"ends":[[18.408243,103.568832],[18.408293,103.568853]],"width":20,"low":8,"high":46}]},
     {"id":"n912503746","name":"Wat Photharam","names":{"th":"วัดโพธาราม"}},
     {"id":"n11415718110","name":"Wat Bupphapharat Samoson","names":{"th":"วัดบุพพราชสโมสร"}},
-    {"id":"n13934931474","name":"Chao Mae Song Nang Shrine","names":{"th":"ศาลเจ้าแม่สองนาง"}},
-    {"id":"w1528963987","name":"Bueng Kan Fresh Market","names":{"th":"ตลาดสดบึงกาฬ"}}
+    {"id":"w1528963987","name":"Bueng Kan Fresh Market","names":{"th":"ตลาดสดบึงกาฬ"}},
+    {"id":"n13934931474","name":"Chao Mae Song Nang Shrine","names":{"th":"ศาลเจ้าแม่สองนาง"}}
   ],
   "sources": [
     {
