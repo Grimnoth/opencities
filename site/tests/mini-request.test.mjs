@@ -1,4 +1,6 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { dirname, join } from "node:path/posix";
 import { test } from "node:test";
 import { request } from "../scripts/mini/request.mjs";
 import { timing } from "../scripts/mini/timing.mjs";
@@ -68,16 +70,43 @@ test("only bounded data, never a builder, a local probe or caller-supplied autho
   assert.throws(() => read([frames], { windows: [foot, foot] }), /Duplicate/);
   assert.throws(() => read([{ ...frames, repeat: 10 }], { windows: [foot] }), /repeat/);
   assert.throws(() => read([{ ...frames, profile: "trace" }], { windows: [foot] }), /profile/);
-  assert.throws(() => read([{ ...pictures, repeat: 9 }], { windows: [{ ...foot, shots: Array.from({ length: 15 }, (_, i) => i) }] }), /Too many pictures/);
+  assert.throws(() => read([{ ...pictures, repeat: 9 }], { windows: [{ ...foot, shots: Array.from({ length: 15 }, (_, i) => i) }] }), /Too much work/);
+  assert.throws(() => read([opening], { unused: [foot] }), /unused/);
+  assert.throws(() => read([{ ...frames, profile: "walk-start", moves: undefined }], { windows: [air] }), /frame spot/);
+  for (const key of ["__proto__", "constructor"]) {
+    assert.throws(() => read([opening], {}, { [key]: {} }));
+    assert.throws(() => read([pictures], { [key]: [foot] }));
+  }
+  assert.throws(() => request(JSON.stringify({ v: 1, a, b, jobs: [pictures] }), JSON.stringify({ windows: [air] }).replace('"height":45', '"height":1e400')), /map view/);
+  for (const c of ["\n", "\u0000", "\u009f", "\u061c", "\u200f", "\u202e", "\u2067"]) {
+    assert.throws(() => read([{ ...opening, places, reason: `test${c}again` }]), /reason/);
+  }
+});
+
+test("bound the whole request, including automatic places, both sides and all kinds of work", () => {
+  assert.throws(() => read([opening, { measure: "both", kind: "opening" }]), /Duplicate job/);
+  assert.throws(() => read([{ ...frames, sizes: ["phone", "phone"] }], { windows: [foot] }), /sizes/);
+  assert.throws(() => read([{ ...opening, places: [places[0], places[0]] }]), /places/);
+  const many = Array.from({ length: 12 }, (_, i) => `us/place-${i}`);
+  const manual = { ...opening, places: many, reason: "Round" };
+  read([manual, opening]);
+  assert.throws(() => read([manual, opening, pictures], { windows: [foot] }), /Too many places/);
+  const windows = Array.from({ length: 39 }, (_, i) => ({ ...foot, id: `spot-${i}` }));
+  // 39 * 3 movements * 2 sizes * 2 sides + 4 * 5 visits * 2 sides + 4 captures.
+  const jobs = [frames, opening, { ...pictures, spots: "still" }];
+  read(jobs, { windows, still: [foot] });
+  assert.throws(() => read(jobs, { windows, still: [foot, air] }), /Too much work/);
+  assert.throws(() => read([{ ...frames, repeat: 9 }], { windows }), /Too much work/);
 });
 
 function evidence(message = "No speed test needed") {
   return {
+    openHeads: 1, lastBaseChange: null,
     pull: { number: 1873, state: "open", base: { ref: "main" }, head: { sha: b, ref: "rooms", repo: { id: 1 } }, changed_files: 1 },
     files: [{ filename: "places/us/boston/scene.json", status: "modified" }],
     run: { id: 42, run_attempt: 2, path: ".github/workflows/frames.yml", event: "pull_request", head_sha: b, head_branch: "rooms",
-      head_repository: { id: 1 }, pull_requests: [{ number: 1873 }], status: "completed", conclusion: "success" },
-    jobs: [{ name: "Speed test needed?", head_sha: b, run_id: 42, run_attempt: 2, id: 37, conclusion: "success" }],
+      created_at: "2026-12-31T12:00:00Z", head_repository: { id: 1 }, pull_requests: [{ number: 1873, base: { ref: "main", repo: { id: 1 } }, head: { sha: b } }], status: "completed", conclusion: "success" },
+    jobs: [{ name: "Speed test needed?", head_sha: b, run_id: 42, run_attempt: 2, id: 37, status: "completed", conclusion: "success" }],
     checkId: 37, annotations: [{ title: "Speed test", annotation_level: "notice", message }],
   };
 }
@@ -85,8 +114,8 @@ const r = read([opening]);
 
 test("wait for this attempt, skip only a definite no, use exactly the check's places and modes", () => {
   const pending = evidence();
-  pending.run.status = "in_progress";
-  pending.run.conclusion = null;
+  pending.jobs[0].status = "in_progress";
+  pending.jobs[0].conclusion = null;
   assert.deepEqual(timing(r, opening, pending), { state: "waiting for the check", run: 42 });
   assert.deepEqual(timing(r, opening, evidence()), { state: "skipped", run: 42 });
   for (const walk of [false, true]) for (const night of [false, true]) {
@@ -102,26 +131,70 @@ test("wait for this attempt, skip only a definite no, use exactly the check's pl
   }
 });
 
+test("only the answer job matters, even if pack is running or failed", () => {
+  for (const status of ["queued", "in_progress", "completed"]) {
+    const e = evidence("Speed test needed in fr/paris, after dark");
+    const conclusion = status === "completed" ? "failure" : null;
+    Object.assign(e.run, { status, conclusion });
+    e.jobs.push({ name: "pack", status, conclusion });
+    assert.deepEqual(timing(r, opening, e), { state: "time", measure: "both", places: ["fr/paris"], walk: false, night: true, run: 42 });
+    Object.assign(e.jobs[0], { status, conclusion });
+    assert.equal(timing(r, opening, e).state, conclusion ? "needs a reason" : "waiting for the check");
+  }
+});
+
+test("skip requires an unambiguous main comparison, unchanged target and no drawing changes", () => {
+  const e = evidence(), [record] = e.run.pull_requests;
+  for (const change of [{ lastBaseChange: undefined }, { lastBaseChange: e.run.created_at }, { lastBaseChange: "2026-12-31T13:00:00Z" },
+    { run: { ...e.run, created_at: undefined } },
+    ...[[], [record, { number: 2 }], [{ number: 1873 }], [{ ...record, base: { ...record.base, ref: "topic" } }]].map((pull_requests) => ({ run: { ...e.run, pull_requests } }))]) {
+    assert.equal(timing(r, opening, { ...e, ...change }).state, "needs a reason");
+  }
+  assert.equal(timing(r, opening, { ...e, lastBaseChange: "2026-12-31T11:59:59Z" }).state, "skipped");
+  const fork = evidence();
+  fork.pull.head.repo.id = fork.run.head_repository.id = 2;
+  fork.run.pull_requests = [];
+  assert.equal(timing(r, opening, fork).state, "needs a reason");
+  assert.equal(timing(r, opening, { ...evidence("Speed test needed in fr/paris"), openHeads: 2 }).state, "needs a reason");
+  const drawing = "packages/opencities/src/engine/rails.ts";
+  for (const file of [{ filename: drawing }, { filename: "other", status: "renamed", previous_filename: drawing }]) {
+    assert.equal(timing(r, opening, { ...e, files: [file] }).state, "needs a reason");
+    assert.equal(timing(r, opening, { ...evidence("Speed test needed in pl/warsaw"), files: [file] }).state, "time");
+  }
+  for (const filename of ["site/scripts/prepare.mjs", "site/scripts/place.mjs", "packages/opencities/src/builder/scene.mjs"]) {
+    assert.equal(timing(r, opening, { ...e, files: [{ filename }] }).state, "skipped");
+  }
+});
+
 test("no skip or timing from missing, failed, stale, ambiguous or unrelated evidence", () => {
   const e = evidence();
   for (const bad of [{}, { ...e, run: null }, { ...e, files: [] }, { ...e, files: [{ filename: "elsewhere", status: "renamed" }] },
     { ...e, checkId: 38 }, { ...e, jobs: [...e.jobs, ...e.jobs] }, { ...e, jobs: {} }, { ...e, annotations: [] },
     { ...e, annotations: [...e.annotations, ...e.annotations] }, { ...e, pull: { ...e.pull, head: { ...e.pull.head, sha: a } } },
     ...[{ conclusion: "failure" }, { head_sha: a }, { run_attempt: 1 }, { run_id: 12 }].map((change) => ({ ...e, jobs: [{ ...e.jobs[0], ...change }] })),
-    ...[{ conclusion: "failure" }, { head_sha: a }, { path: "other" }, { event: "push" }, { head_repository: { id: 2 } },
+    { ...e, openHeads: 2 }, { ...e, openHeads: undefined }, { ...e, annotations: [{ ...e.annotations[0], annotation_level: "warning" }] },
+    ...[{ state: "closed" }, { base: { ref: "feature" } }, { number: 1 }].map((change) => ({ ...e, pull: { ...e.pull, ...change } })),
+    ...[{ head_sha: a }, { path: "other" }, { event: "push" }, { head_repository: { id: 2 } },
       { head_branch: "other" }, { pull_requests: [{ number: 9 }] }].map((change) => ({ ...e, run: { ...e.run, ...change } })),
+    evidence("Speed test needed in us/boston, gb/london, fr/paris, au/sydney, pl/warsaw"),
     evidence("Decide by hand: not every place could be counted"), evidence("Speed test needed in ../test"), evidence("Speed test needed in us/boston, us/boston")]) {
     assert.equal(timing(r, opening, bad).state, "needs a reason");
   }
 });
 
 test("a change to either name of a check input cannot decide for itself, even with a positive notice", () => {
-  for (const path of [".github/workflows/frames.yml", "site/scripts/speed-plan.mjs", "site/scripts/frames-bundle.mjs",
-    "site/scripts/prepare-both.sh", "site/scripts/frame-sandbox.mjs", "site/scripts/lean.mjs", "package-lock.json"]) {
+  const tools = new Set(["site/scripts/frames-bundle.mjs", "site/scripts/frames.mjs", "site/scripts/lean.mjs"]);
+  for (const path of tools) {
+    const text = readFileSync(new URL(`../../${path}`, import.meta.url), "utf8");
+    for (const [, file] of text.matchAll(/(?:\b(?:import|export)\b[^;'"`]*?\bfrom|\bimport\s*\(?|\brequire\s*\()\s*["'`](\.{1,2}\/[^"'`]+)["'`]/g)) {
+      tools.add(join(dirname(path), file));
+    }
+  }
+  for (const path of [".github/workflows/frames.yml", "site/scripts/prepare-both.sh", "npm-shrinkwrap.json", "package-lock.json", ...tools]) {
     for (const file of [{ filename: path }, { filename: "elsewhere", status: "renamed", previous_filename: path }]) {
       for (const e of [evidence(), evidence("Speed test needed in fr/paris")]) {
         e.files = [file];
-        assert.equal(timing(r, opening, e).state, "needs a reason");
+        assert.equal(timing(r, opening, e).why, "The pull request changes the speed check", path);
         const job = { ...opening, places, walk: true, reason: "Investigate a reporting change" };
         assert.deepEqual(timing(r, job, e), { state: "time", measure: "both", places, reason: job.reason, walk: true, night: false });
       }
