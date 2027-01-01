@@ -1,0 +1,10 @@
+{
+  "about": "Whitewashed and cream houses, adobe brown and pale panels, with gray slate and metal roofs among gardens around a bare limestone mountain.",
+  "walls": ["#e6dfcf", "#d7cab0", "#c4a67f", "#cfcac0", "#ece8de", "#b7ab97", "#b8c6c8"],
+  "roofs": ["#a09d95", "#8b8f8f", "#b6b0a3"],
+  "ground": "#aba280",
+  "road": "#646668",
+  "green": "#647d48",
+  "tiles": ["#895745", "#6a8089", "#777b78", "#a06a54"],
+  "glass": 0.3
+}

@@ -1,0 +1,180 @@
+{
+  "id": "kg/osh",
+  "name": "Osh",
+  "region": null,
+  "country": "Kyrgyzstan",
+  "names": {
+    "zh": {
+      "name": "奧什"
+    },
+    "es": {
+      "name": "Osh"
+    },
+    "fr": {
+      "name": "Och"
+    },
+    "ja": {
+      "name": "オシ"
+    },
+    "de": {
+      "name": "Osch"
+    },
+    "pt": {
+      "name": "Osh"
+    },
+    "it": {
+      "name": "Oš"
+    },
+    "ko": {
+      "name": "오시"
+    },
+    "hi": {
+      "name": "ओश"
+    },
+    "pl": {
+      "name": "Osz"
+    },
+    "ru": {
+      "name": "Ош"
+    },
+    "he": {
+      "name": "אוש"
+    },
+    "fi": {
+      "name": "Oš"
+    },
+    "ar": {
+      "name": "أوش"
+    },
+    "id": {
+      "name": "Osh"
+    },
+    "tr": {
+      "name": "Oş"
+    },
+    "vi": {
+      "name": "Osh"
+    },
+    "th": {
+      "name": "ออช"
+    }
+  },
+  "kind": "city",
+  "center": [
+    40.528,
+    72.796
+  ],
+  "reach": 5000,
+  "population": 270347,
+  "populationSource": "https://www.openstreetmap.org/relation/8496351",
+  "qualifies": "Osh has about 270,347 people.",
+  "osm": "relation/8496351",
+  "wikidata": "Q47282",
+  "within": null,
+  "alone": {
+    "source": "https://www.openstreetmap.org/relation/8496351",
+    "checked": "2027-01-01"
+  },
+  "style": "osh",
+  "maintainers": [
+    "dickinsonre"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 7382,
+    "drawn": 7382,
+    "recorded": 17,
+    "floors": 753,
+    "guessed": 6612,
+    "sections": 52,
+    "bridges": 28,
+    "trees": 9710,
+    "mappedTrees": 15,
+    "joined": 53371,
+    "blocks": 33915
+  },
+  "relief": 251,
+  "built": "2027-01-01",
+  "added": "2026-12-31",
+  "view": {
+    "at": [
+      40.52681,
+      72.78528
+    ],
+    "facing": 20,
+    "distance": 140,
+    "rise": 0.28
+  },
+  "walk": {
+    "at": [
+      40.52703,
+      72.78539
+    ],
+    "facing": 20,
+    "rise": 0.06
+  },
+  "landmarks": [
+    {
+      "id": "w173484468",
+      "name": "Sulaiman-Too Mosque"
+    },
+    {
+      "id": "w1155187911",
+      "name": "Sulaiman-Too Museum"
+    },
+    {
+      "id": "w71129151",
+      "name": "Babur Uzbek Drama Theater",
+      "wikidata": "Q19670589",
+      "names": {
+        "es": "Osh Music and Drama Theatre lleva el nombre de Babur",
+        "fr": "Och académique d'État ouzbek musique et théâtre dramatique nommé d'après Babur",
+        "de": "Osch Akademisches Theater",
+        "pt": "Osh Estado academic uzbek music and drama theater nomeado após Babur",
+        "it": "Oš Uzbek Music and Drama Theatre il nome da Babur",
+        "hi": "ऑश उज़्बेक संगीत नाटक रंगमंच के नाम पर बाबर",
+        "pl": "Osz Uzbecki Teatr Muzyczny i Dramatyczny im. Babura",
+        "ru": "Ошский музыкально-драматический театр имени Бабура",
+        "fi": "Oš-musiikki- ja draamateatteri",
+        "tr": "Oş devlet akademik Özbek müzikal drama Tiyatrosu",
+        "vi": "Nhà hát Nhạc kịch và Âm nhạc Osh Uzbek có tên Babur"
+      }
+    },
+    {
+      "id": "w168109162",
+      "name": "Ibraimov National Drama Theater"
+    },
+    {
+      "id": "w168108723",
+      "name": "Church of St Michael the Archangel"
+    }
+  ],
+  "private": [
+    "n12115526749",
+    "n12118645367",
+    "n5337137425",
+    "w167468776",
+    "w518574013",
+    "w71723320"
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Overture Maps Foundation, from Microsoft Global ML Building Footprints",
+      "license": "ODbL-1.0",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Houses that OpenStreetMap doesn't have"
+    }
+  ]
+}
