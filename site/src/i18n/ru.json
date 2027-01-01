@@ -852,6 +852,7 @@
   "dev.claude.reading": "читает",
   "dev.claude.fail": "нашёл проблему",
   "dev.claude.none": "пока нет",
+  "dev.claude.unread": "не читает такие изменения, решит человек",
   "dev.assigned": "Назначено:",
   "dev.main.pass": "Последние проверки на main пройдены:",
   "dev.main.fail": "Последние проверки на main не пройдены:",

@@ -124,9 +124,15 @@ test("a person is asked only about what nothing else will move", () => {
   assert.equal(tab({ ...SITE, labels: { nodes: [{ name: "hold" }] } }), "author");
   assert.equal(tab({ ...SITE, isDraft: true }), "author");
   assert.equal(tab({ ...SITE, mark: { state: "SUCCESS", creator: { login: "andyszy" } } }), "auto");
-  assert.equal(tab({ ...SITE, contexts: done }, 0.9), "auto", "Claude still has time");
-  assert.equal(tab({ ...SITE, contexts: done }, 1.1), "person, slow", "no word from Claude for an hour");
-  assert.equal(tab({ ...SITE, contexts: [...done, claude("PENDING", "Claude is reading it")] }, 1.1), "person, slow");
+  assert.equal(tab({ contexts: done }, 0.9), "auto", "Claude still has time");
+  assert.equal(tab({ contexts: done }, 1.1), "person, slow", "no word from Claude for an hour");
+  assert.equal(tab({ contexts: [...done, claude("PENDING", "Claude is reading it")] }, 1.1), "person, slow");
+  const NEW = { files: { totalCount: 1, nodes: [{ path: "places/us/quincy/place.json", changeType: "ADDED" }] } };
+  for (const kind of [SITE, NEW]) for (const said of [[], [claude("PENDING", "Claude is reading it")], [claude("FAILURE")], [claude("SUCCESS", "Not read by Claude, a person decides", "github-actions", "https://github.com/x")]]) for (const hours of [0.1, 9]) {
+    assert.equal(tab({ ...kind, contexts: [...done, ...said] }, hours), "person", "Claude doesn't read it, so nobody waits for that");
+    assert.equal(pullOf(node({ ...kind, contexts: [...done, ...said] }), live).claude, "unread");
+  }
+  assert.equal(pullOf(node({ contexts: [...done, claude("SUCCESS", "Not read by Claude, a person decides", "github-actions", "https://github.com/x")] }), live).claude, "none", "a building that wasn't read yet waits");
   const cleared = (hours) => tab({ ...SITE, contexts: done, mark: { state: "SUCCESS", createdAt: "2026-05-01T12:00:00Z", creator: { login: "andyszy" } } }, hours);
   assert.deepEqual([cleared(1.9), cleared(2.1)], ["auto", "person, slow"], "a mark that no train has taken for two hours asks a person again");
   assert.equal(tab({ ...SITE, contexts: [done[0], done[1], run("build", null)] }, 9), "auto", "a check that still runs isn't slow: GitHub stops it");

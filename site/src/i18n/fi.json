@@ -828,6 +828,7 @@
   "dev.claude.reading": "lukee",
   "dev.claude.fail": "löysi ongelman",
   "dev.claude.none": "ei vielä",
+  "dev.claude.unread": "ei lue tällaisia, ihminen päättää",
   "dev.assigned": "Osoitettu:",
   "dev.main.pass": "Viimeisimmät tarkistukset main-haarassa läpäistiin:",
   "dev.main.fail": "Viimeisimmät tarkistukset main-haarassa epäonnistuivat:",

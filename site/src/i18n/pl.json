@@ -852,6 +852,7 @@
   "dev.claude.reading": "czyta",
   "dev.claude.fail": "znalazł problem",
   "dev.claude.none": "jeszcze nie",
+  "dev.claude.unread": "nie czyta tego rodzaju, decyduje człowiek",
   "dev.assigned": "Przypisane do:",
   "dev.main.pass": "Ostatnie sprawdzenia na main zakończyły się powodzeniem:",
   "dev.main.fail": "Ostatnie sprawdzenia na main nie powiodły się:",

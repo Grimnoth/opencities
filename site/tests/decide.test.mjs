@@ -119,9 +119,10 @@ test("release refuses stale evidence, permissions, assignments, changed heads an
   assert.equal((await lift(hub([held()], { me: "mia" }))).blocked.why, "role");
   assert.deepEqual(h.wrote, []);
 });
+const BUILDING = ["places/us/boston/buildings/w1.json"];
 test("release and approve checks Go before deleting, then runs a fresh Go after removal", async () => {
   const approve = { approve: true };
-  for (const change of [{ draft: true }, { checks: checks("FAILURE") }, { claude: ["FAILURE", "No"] }, { files: [".github/workflows/check.yml"] }]) {
+  for (const change of [{ draft: true }, { checks: checks("FAILURE") }, { files: BUILDING, claude: ["FAILURE", "No"] }, { files: [".github/workflows/check.yml"] }]) {
     const h = hub([{ ...held(), ...change }]);
     assert.ok((await lift(h, approve)).blocked);
     assert.deepEqual(h.wrote, []);
@@ -180,7 +181,7 @@ test("sending the same again writes nothing twice", async () => {
 
 test("a dry run says what can't be sent, and writes nothing", async () => {
   const cases = {
-    moved: { head: "b".repeat(40) }, closed: { state: "CLOSED" }, merged: { state: "MERGED" }, draft: { draft: true }, hold: { labels: ["hold"] }, checks: { checks: checks("FAILURE") }, claude: { claude: ["FAILURE", "Found something"] }, waiting: { claude: ["PENDING", "Claude is reading it"] },
+    moved: { head: "b".repeat(40) }, closed: { state: "CLOSED" }, merged: { state: "MERGED" }, draft: { draft: true }, hold: { labels: ["hold"] }, checks: { checks: checks("FAILURE") }, claude: { files: BUILDING, claude: ["FAILURE", "Found something"] }, waiting: { files: BUILDING, claude: ["PENDING", "Claude is reading it"] },
     github: { files: [".github/workflows/check.yml"] }, assigned: { assigned: ["mia"] }, card: { comments: [card(11)] },
   };
   const list = Object.values(cases).map((c, i) => ({ number: i + 1, ...c, ...(c.comments && { comments: [card(i + 1)] }) }));
@@ -649,12 +650,17 @@ test("reading many marks never uses up the time for the last look", async () => 
 });
 
 test("William's Go on his own pull request needs no review by Claude, and nobody else's Go on it, nor his on another, does without", async () => {
-  const unread = { claude: ["PENDING", "William's own, so Claude doesn't read it and a person decides"] }, go = async (author, me, more = {}) => (await send(hub([{ number: 1, author, ...unread, ...more }], { me }), [said(1)]))[1];
+  const unread = { files: BUILDING, claude: ["PENDING", "William's own, so Claude doesn't read it and a person decides"] }, go = async (author, me, more = {}) => (await send(hub([{ number: 1, author, ...unread, ...more }], { me }), [said(1)]))[1];
   assert.equal((await go("william-wei-zhu", "william-wei-zhu")).ok, "train");
   assert.equal((await go("william-wei-zhu", "andyszy")).why, "waiting");
   assert.equal((await go("andyszy", "andyszy")).why, "waiting");
   assert.equal((await go("ana", "william-wei-zhu")).why, "waiting");
   assert.equal((await go("william-wei-zhu", "william-wei-zhu", { checks: checks("FAILURE") })).why, "checks");
+});
+test("a Go on a new city or code needs no review by Claude, and one on a live place still does", async () => {
+  const go = async (files, claude) => (await send(hub([{ number: 1, files, claude }]), [said(1)]))[1], answers = [["SUCCESS", "Not read by Claude, a person decides"], ["PENDING", "Claude is reading it"], ["FAILURE", "Found something"]];
+  for (const files of [["places/us/quincy/place.json"], ["places/us/boston/scene.json", "places/us/bath/scene.json"], ["site/src/lib/a.ts"]]) for (const answer of answers) assert.equal((await go(files, answer)).ok, "train", `${files} ${answer}`);
+  for (const files of [BUILDING, ["places/us/boston/scene.json"]]) for (const answer of answers.slice(1)) assert.match((await go(files, answer)).why, /^(waiting|claude)$/, `${files} ${answer}`);
 });
 test("a pull request that changed since is never closed, and Claude's new answer never makes a note go out twice", async () => {
   const h = hub([{ number: 1 }], { refuse: (_, path) => { if (path.endsWith("/comments")) h.state.get(1).head = "b".repeat(40); return 0; } });

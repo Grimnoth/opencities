@@ -828,6 +828,7 @@
   "dev.claude.reading": "đang đọc",
   "dev.claude.fail": "tìm thấy vấn đề",
   "dev.claude.none": "chưa",
+  "dev.claude.unread": "không đọc loại này, một người sẽ quyết định",
   "dev.assigned": "Giao cho:",
   "dev.main.pass": "Các bước kiểm tra mới nhất trên main đã đạt:",
   "dev.main.fail": "Các bước kiểm tra mới nhất trên main không đạt:",

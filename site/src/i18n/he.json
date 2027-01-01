@@ -840,6 +840,7 @@
   "dev.claude.reading": "קורא",
   "dev.claude.fail": "מצא בעיה",
   "dev.claude.none": "עדיין לא",
+  "dev.claude.unread": "לא קורא שינויים מסוג זה, אדם יחליט",
   "dev.assigned": "מוקצה ל:",
   "dev.main.pass": "הבדיקות האחרונות ב-main עברו:",
   "dev.main.fail": "הבדיקות האחרונות ב-main נכשלו:",

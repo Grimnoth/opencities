@@ -828,6 +828,7 @@
   "dev.claude.reading": "okuyor",
   "dev.claude.fail": "bir sorun buldu",
   "dev.claude.none": "henüz değil",
+  "dev.claude.unread": "bu türü okumaz, bir kişi karar verir",
   "dev.assigned": "Atanan:",
   "dev.main.pass": "main üzerindeki son kontroller geçti:",
   "dev.main.fail": "main üzerindeki son kontroller başarısız oldu:",

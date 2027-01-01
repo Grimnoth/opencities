@@ -828,6 +828,7 @@
   "dev.claude.reading": "पढ्दै",
   "dev.claude.fail": "समस्या भेट्टायो",
   "dev.claude.none": "अझै भएको छैन",
+  "dev.claude.unread": "यस्तो प्रकार पढ्दैन, मान्छेले निर्णय गर्छ",
   "dev.assigned": "खटाइएको:",
   "dev.main.pass": "main मा पछिल्ला जाँच सफल भए:",
   "dev.main.fail": "main मा पछिल्ला जाँच असफल भए:",

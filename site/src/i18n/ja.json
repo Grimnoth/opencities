@@ -828,6 +828,7 @@
   "dev.claude.reading": "読み込み中",
   "dev.claude.fail": "問題を発見",
   "dev.claude.none": "まだ",
+  "dev.claude.unread": "この種類は読まないので、人が決めます",
   "dev.assigned": "担当：",
   "dev.main.pass": "main の最新のチェックは成功しました：",
   "dev.main.fail": "main の最新のチェックは失敗しました：",

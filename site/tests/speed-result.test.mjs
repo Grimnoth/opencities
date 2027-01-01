@@ -31,10 +31,10 @@ const noon = Date.parse("2026-12-31T12:00:00Z");
 const art = (id, head_sha, more) => ({ id, name: "speed-test", expired: false, size_in_bytes: 1e8, created_at: new Date(noon - 3600000 + id * 1000).toISOString(), workflow_run: { head_sha }, ...more });
 const pull = (number, head, repo = "william-wei-zhu/opencities", labels = []) => ({ number, state: "open", head: { sha: head, repo: repo && { full_name: repo } }, base: { ref: "main" }, labels: labels.map((name) => ({ name })) });
 const current = (p) => ({ ...p, mergeable: true });
-test("ready before drafts before holds, goes-first within each group, then longest waiting", () => {
-  const pulls = [pull(1, "a", undefined, ["hold", "goes-first"]), { ...pull(2, "b"), draft: true }, pull(3, "c"), pull(4, "d"), pull(5, "e", undefined, ["goes-first"])];
+test("ready before drafts before holds, and the longest waiting first within each group", () => {
+  const pulls = [pull(1, "a", undefined, ["hold"]), { ...pull(2, "b"), draft: true }, pull(3, "c"), pull(4, "d"), pull(5, "e")];
   const packs = pulls.map((p) => art(p.number, p.head.sha)).reverse(), done = [];
-  for (const id of [5, 3, 4, 2, 1]) {
+  for (const id of [3, 4, 5, 2, 1]) {
     assert.equal(next(packs, pulls, done, assert.fail, current, noon).id, id);
     done.push(id);
   }
@@ -110,7 +110,7 @@ const lines = (date = "2026-12-31") => PLACES.flatMap((place) => ["open", "freez
 const run = { path: ".github/workflows/daily-round.yml", event: "schedule" };
 const pack = (id, more, from) => ({ id, name: "daily-round", expired: false, size_in_bytes: 1e8, created_at: "2026-12-31T10:30:00Z", workflow_run: { id: 1, head_branch: "main", head_sha: sha, repository_id: 1, head_repository_id: 1, ...from }, ...more });
 test("the daily round goes first, then the usual pull request order resumes", () => {
-  const pulls = [pull(1, "a"), pull(2, "b", undefined, ["goes-first"])];
+  const pulls = [pull(1, "a"), pull(2, "b")];
   let looked = false;
   const api = (path) => {
     if (path.includes("name=daily-round")) return { artifacts: [pack(3)] };
@@ -122,9 +122,9 @@ test("the daily round goes first, then the usual pull request order resumes", ()
   };
   assert.deepEqual(nextJob([], api, noon), { id: 3, round: true, head: sha });
   assert.equal(looked, false);
-  assert.equal(nextJob([3], api, noon).pr, 2);
-  assert.equal(nextJob([], api, noon + 12 * 3600000).pr, 2);
-  assert.equal(nextJob([3, 2], api, noon).pr, 1);
+  assert.equal(nextJob([3], api, noon).pr, 1);
+  assert.equal(nextJob([], api, noon + 12 * 3600000).pr, 1);
+  assert.equal(nextJob([3, 1], api, noon).pr, 2);
 });
 test("only a pack that the daily run on main made is timed, once and on its own day", () => {
   const now = noon;

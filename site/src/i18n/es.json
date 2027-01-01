@@ -828,6 +828,7 @@
   "dev.claude.reading": "leyendo",
   "dev.claude.fail": "encontró un problema",
   "dev.claude.none": "todavía no",
+  "dev.claude.unread": "no lee este tipo, decide una persona",
   "dev.assigned": "Asignado a:",
   "dev.main.pass": "Las últimas comprobaciones en main pasaron:",
   "dev.main.fail": "Las últimas comprobaciones en main fallaron:",
