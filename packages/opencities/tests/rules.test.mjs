@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import sharp from "sharp";
-import { FURTHEST, kindOf, qualifies, reachOf, slug, townIn } from "../src/builder/places.mjs";
+import { aboutPlace, bestOf, copyOf, FURTHEST, kindOf, reachOf, slug, townIn } from "../src/builder/places.mjs";
 import { clearHaze, stepFor } from "../src/builder/ground.mjs";
 import { buildScene, halfOf, includeCompleted } from "../src/builder/scene.mjs";
 import { clip, coastReach, join, landFrom } from "../src/builder/shapes.mjs";
@@ -12,20 +12,46 @@ import { shapeBridge } from "../src/builder/bridges.mjs";
 import { meaning } from "../src/engine/gesture.ts";
 import { checkBridge, checkBuilding, checkBusiness, downloadOf } from "../src/check.mjs";
 
-test("a protected area that isn't a national park becomes a park only when a maintainer approves it", () => {
-  const petra = { type: "archaeological_site", extratags: { boundary: "protected_area", protect_class: "22" } };
-  assert.equal(kindOf(petra, false, false), "other");
-  assert.equal(kindOf(petra, false, true), "park");
-  assert.equal(kindOf({ extratags: { historic: "ruins" } }, false, true), "other");
-  assert.equal(kindOf({ extratags: { boundary: "national_park" } }, false, false), "park");
+test("every real place gets the nearer of the engine's two kinds, and none is refused", () => {
+  const park = (r) => assert.equal(kindOf(r, false), "park", JSON.stringify(r)), city = (r) => assert.equal(kindOf(r, false), "city", JSON.stringify(r));
+  park({ extratags: { boundary: "national_park" } });
+  // Petra, Mount Etna's reserve, the Annapurna Conservation Area, a regional park, an island and a mountain.
+  park({ category: "tourism", type: "attraction", extratags: { boundary: "protected_area", protect_class: "22" } });
+  park({ category: "leisure", type: "nature_reserve", extratags: { boundary: "protected_area", protect_class: "4" } });
+  park({ category: "boundary", type: "protected_area", extratags: { protect_class: "5" } });
+  park({ category: "place", type: "island", addresstype: "island" });
+  park({ category: "natural", type: "volcano" });
+  city({ category: "place", type: "village", addresstype: "village" });
+  city({ category: "place", type: "island", addresstype: "island", extratags: { population: "73,777" } });
+  city({ category: "amenity", type: "university" });
+  city({ category: "boundary", type: "administrative", addresstype: "region" });
 });
 
-test("every city, town and village belongs on the map, however small", () => {
-  assert.ok(qualifies({ name: "A", kind: "city", population: 5000 }).ok);
-  assert.ok(qualifies({ name: "A", kind: "city", population: 40 }).ok);
-  assert.ok(qualifies({ name: "A", kind: "city" }).ok);
-  assert.ok(qualifies({ name: "A", kind: "park" }).ok);
-  assert.ok(!qualifies({ name: "A", kind: "other", population: 1e6 }).ok);
+test("a mountain isn't mistaken for a far village of its name, and a town still goes before the nature beside it", () => {
+  const etna = { name: "Mount Etna", category: "leisure", type: "nature_reserve", address: { country_code: "it" } }, village = { name: "Mount Etna", category: "boundary", type: "administrative", addresstype: "village", extratags: { population: "106" }, address: { country_code: "us" } };
+  assert.equal(bestOf([etna, village], false), etna);
+  const falls = { name: "Niagara Falls", category: "waterway", type: "waterfall", address: { country_code: "us" } }, town = { ...village, name: "Niagara Falls" };
+  assert.equal(bestOf([falls, town], false), town);
+  const street = { name: "Balmaceda", category: "highway", type: "residential", address: { country_code: "cl" } };
+  assert.equal(bestOf([street, village], false), village);
+  assert.equal(bestOf([street], false), street);
+  assert.equal(bestOf([], false), undefined);
+});
+
+test("a second copy of a place is found under another name, and another part of a large park isn't one", () => {
+  const all = [["places/us/yosemite", { osm: "relation/1643367", center: [37.74, -119.59], reach: 7000 }]];
+  assert.equal(copyOf(all, "relation/1643367")[0], "places/us/yosemite");
+  assert.equal(copyOf(all, "relation/1643367", [37.75, -119.6])[0], "places/us/yosemite");
+  assert.equal(copyOf(all, "relation/1643367", [37.88, -119.35]), null);
+  assert.equal(copyOf(all, "relation/1"), null);
+});
+
+test("a place says what it is, and maps grow with their people", () => {
+  assert.equal(aboutPlace({ name: "A", kind: "city", population: 5000 }), "A has about 5,000 people.");
+  assert.equal(aboutPlace({ name: "A", kind: "city" }), "A is a city, a town or a village.");
+  assert.equal(aboutPlace({ name: "A", kind: "park", national: true }), "A is a protected national or major park.");
+  assert.equal(aboutPlace({ name: "A", kind: "park", town: false }), "A is a real place on OpenStreetMap.");
+  assert.equal(aboutPlace({ name: "A", kind: "city", town: false }), "A is a real place on OpenStreetMap.");
   assert.equal(reachOf({ kind: "city", population: 3e6 }), 6000);
   assert.equal(reachOf({ kind: "city", population: 5000 }), 1500);
   assert.equal(reachOf({ kind: "city", population: 40 }), 1500);

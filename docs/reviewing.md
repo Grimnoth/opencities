@@ -73,7 +73,7 @@ For cities and buildings, by reviewers who may merge them under [Who can merge](
 
 - most of it is copied or traced from a closed map such as Google, or its main data has no open license
 - its code is unsafe
-- it doesn't qualify as a place, or it is already on the map
+- it isn't real. Anybody can build any real place, and improve any place that is already on the map (William, January 1, 2027). If a new folder is a second copy of a place that is there, move its work into the existing one yourself
 - it is broken so badly that it has to be built again
 - the contributor doesn't allow maintainers to edit the branch. Then ask for everything in one comment
 
