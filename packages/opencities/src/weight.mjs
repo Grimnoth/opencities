@@ -14,6 +14,8 @@ import { housesOf } from "./houses.mjs";
 import { withLook } from "./look.mjs";
 import { STREAMED } from "./streamed.mjs";
 import { addSites } from "./builder/sites.mjs";
+import { airportPaving } from "./builder/pavement.mjs";
+import { airfieldGeometry } from "./engine/airfield.ts";
 
 /** The most a place's shapes may take. Phones have little to spare, and Safari reloads a page that takes too much. */
 export const MOST = 250e6;
@@ -55,10 +57,19 @@ function drawnOf(folder, scene) {
   const read = (f) => JSON.parse(readFileSync(join(folder, f), "utf8")), place = withLook(folder, read("place.json")), own = existsSync(join(folder, "buildings")) ? readdirSync(join(folder, "buildings")).filter((f) => f.endsWith(".json")).map((f) => read(`buildings/${f}`)) : [];
   scene = scene ? { ...scene, models: [...(scene.models ?? [])] } : read("scene.json");
   addSites(folder, place, scene, groundOf);
+  if (!scene.airfield && existsSync(join(folder, "airports.json"))) scene.airfield = airportPaving(read("airports.json"), place, groundOf(scene.hills).folds).layers;
   return [applyEdits(scene, { buildings: Object.fromEntries(own.map((b) => [b.id, b])), businesses: [] }, place.center), place.center, lookOf(place), STREAMED.has(place.id), housesOf(folder, place)];
 }
-/** The bytes that a place's buildings, landmarks and raised roads take. */
-export const weightOfPlace = (folder) => weightOf(...drawnOf(folder));
+/** The place check counts airport pavement too. In sizeOf, buildCity already draws it. */
+export function weightOfPlace(folder) {
+  const drawn = drawnOf(folder), [scene] = drawn;
+  let bytes = weightOf(...drawn);
+  if (scene.airfield?.length) {
+    const g = airfieldGeometry(scene.airfield, groundOf(scene.hills));
+    for (const a of [g.index, ...Object.values(g.attributes)]) bytes += a.array.byteLength;
+  }
+  return bytes;
+}
 /** All shapes of a place in megabytes with its tracks and trains, or what they would take with this `scene`. */
 export const sizeOfPlace = (folder, scene) => {
   const read = (f) => (existsSync(join(folder, f)) ? JSON.parse(readFileSync(join(folder, f), "utf8")) : null), rails = [read("rails.json"), read("lifts.json")];

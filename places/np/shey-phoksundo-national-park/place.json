@@ -1,0 +1,95 @@
+{
+  "id": "np/shey-phoksundo-national-park",
+  "name": "Shey Phoksundo National Park",
+  "region": "Karnali Province",
+  "country": "Nepal",
+  "names": {
+    "zh": {
+      "name": "希-佛克桑多国家公园",
+      "region": "格尔纳利省"
+    },
+    "hi": {
+      "name": "शे-फोकसुण्डो राष्ट्रिय निकुञ्‍ज",
+      "region": "कर्णाली प्रदेश"
+    },
+    "ne": {
+      "name": "शे-फोकसुण्डो राष्ट्रिय निकुन्ज",
+      "region": "कर्णाली प्रदेश"
+    }
+  },
+  "kind": "park",
+  "center": [
+    29.2053,
+    82.9489
+  ],
+  "reach": 6000,
+  "population": null,
+  "populationSource": null,
+  "qualifies": "Shey Phoksundo National Park is a protected national or major park.",
+  "osm": "relation/4464442",
+  "wikidata": "Q3236458",
+  "style": "park",
+  "maintainers": [
+    "meravi"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 104,
+    "drawn": 104,
+    "recorded": 0,
+    "floors": 0,
+    "guessed": 104,
+    "sections": 1,
+    "bridges": 0,
+    "trees": 41779,
+    "mappedTrees": 0
+  },
+  "relief": 2054,
+  "built": "2027-01-01",
+  "added": "2027-01-01",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "view": {
+    "at": [
+      29.2053,
+      82.9489
+    ],
+    "facing": 35,
+    "distance": 900,
+    "rise": 0.35
+  },
+  "landmarks": [
+    {
+      "id": "w684435292",
+      "name": "Shey Phoksundo Gaunpalika Office"
+    },
+    {
+      "id": "w242122206",
+      "name": "National Park Office"
+    },
+    {
+      "id": "w684435323",
+      "name": "Himalayan Hotel & Lodge"
+    },
+    {
+      "id": "w1447107779",
+      "name": "Rest stop"
+    },
+    {
+      "id": "w1471478889",
+      "name": "Roof - half walls"
+    }
+  ]
+}

@@ -73,6 +73,13 @@ export function spacesOn(a: THREE.Vector2, b: THREE.Vector2, foot: number, shops
 const side = (ring: THREE.Vector2[], i: number) => (i < 0 ? undefined : ring[(i + 1) % ring.length].clone().sub(ring[i]).normalize());
 
 type Wall = [a: THREE.Vector2, b: THREE.Vector2];
+const warned = new Set<string>();
+function warnOnce(style: string) {
+  if (warned.has(style)) return;
+  warned.add(style);
+  console.warn(`Skipping ${style} house front: non-finite position.`);
+}
+
 /** Draws the fronts of the houses near a spot, nearest first. Give it the squares around the view. It yields each finished batch, and nothing after a step without one. In the end it returns how far away the last house with a front is. */
 export function* houseFronts(squares: Rows[], ground: Ground, x: number, z: number, walking: boolean, small: boolean, shops: readonly ShopSpace[] = [], /** Collects the walls that got a front. */ walls: Wall[] = []): Generator<THREE.BufferGeometry | undefined, number> {
   const near: { away: number; style: string; mark: Mark; part: Part; all: Part[] }[] = [], reach = walking ? REACH.walking : REACH.above;
@@ -94,6 +101,7 @@ export function* houseFronts(squares: Rows[], ground: Ground, x: number, z: numb
   for (const { away, style, mark, part, all } of near) {
     yield;
     const [group, , front, free, gap, shop, walk] = mark, ring = pairs(part.slice(10) as number[]), { foot, rise } = footing(ground, all.flatMap((p) => pairs(p.slice(10) as number[]))), eaves = (part[0] - part[3]) / 2 + rise, seed = (group * 7.31) % 97;
+    if (!Number.isFinite(foot) || !Number.isFinite(eaves)) { warnOnce(style); continue; }
     const draw = FRONTS[style], way = side(ring, front);
     const sides = ring.map((a, i) => {
       const b = ring[(i + 1) % ring.length], len = a.distanceTo(b), street = !!way && (b.x - a.x) * way.x + (b.y - a.y) * way.y > len * 0.9;
@@ -101,6 +109,7 @@ export function* houseFronts(squares: Rows[], ground: Ground, x: number, z: numb
     });
     // Where the front steps back, only its widest other wall can have the door.
     const beside = sides.reduce((best, w, i) => (i !== front && w.street && w.free && w.len > (sides[best]?.len ?? 0) ? i : best), -1);
+    const keepIfFinite = mesh.checkpoint(), before = walls.length;
     for (let i = 0; i < ring.length; i++) {
       const { a, b, len, street, free: open } = sides[i];
       if (len < 0.4 || (i !== front && (!(HOUSES[style].around || (HOUSES[style].wings && street)) || !open))) continue;
@@ -109,6 +118,7 @@ export function* houseFronts(squares: Rows[], ground: Ground, x: number, z: numb
       const dx = (b.x - a.x) / len, dy = (b.y - a.y) / len, k = kit(mesh, { a, dx, dy, len, foot }, seed, spaces);
       draw({ k, len, eaves, wall: rgb(part[6] || HOUSES[style].walls[0]), roof: rgb(part[7] || HOUSES[style].roofs[0]), roll: (salt) => rollOf(group, salt), front: i === front, street, beside: i === beside ? sides[front].len : 0, gap: gap / 10, shop: shop === 1 || spaces.length > 0, fine: away < FINE, base: part[1] ? part[1] / 2 + rise : 0, lift: rise, under: (u, v) => ground(a.x + dx * u + dy * v, -(a.y + dy * u - dx * v)) - foot, round: part[2] === ROOF.vault, nth: mark[1] * 9 + i, walk: walk / 10, gable: gableOn(ring, part, i, eaves) });
     }
+    if (!keepIfFinite()) { walls.length = before; warnOnce(style); continue; }
     if (mesh.used() < Math.min(left, BATCH * 3)) continue;
     left -= mesh.used();
     yield mesh.done(true);

@@ -4,11 +4,13 @@ import { mergeHouses } from "./blocks.mjs";
 import { area, boxOf, inside, insideOf, middle, project, simplify, tidy } from "./geo.mjs";
 import { groundFrom, knownBridges, roadHeights, roadWidths, shapeBridge } from "./bridges.mjs";
 import { readExtract, wholeWater } from "./extract.mjs";
+import { AEROWAYS } from "./airports.mjs";
 // What only some cities ask for is looked up here, so a new option never touches the long lines below.
 import { arcadesIn, drawsPaths, everyTreeIn, joinsHouses, lawnsIn, mostTreesIn, raisesRails, serviceStreetsIn, squareBlocks, stonesIn, stonyGraves, treePlacementIn } from "./records.mjs";
 import { lighterBlocks } from "./records.mjs";
 import { lighter } from "./blocks.mjs";
 import { floodedIn, roofedIn, saltIn } from "./records.mjs";
+import { clearsWalls } from "./records.mjs";
 import { curbsTreesIn } from "./records.mjs";
 import { keepOffRoads } from "./curbs.mjs";
 import { comparesKinds, trueFloorsIn } from "./records.mjs";
@@ -98,6 +100,7 @@ export async function readMap(center, reach, kind, { trees = true, extract, lush
   // Harbor docks are often mapped without being called water.
   questions[3].push('way["waterway"="dock"]', 'relation["waterway"="dock"]');
   questions[3].push(...HUNG);
+  if (kind === "city") questions[3].push(AEROWAYS);
   if (inLagoon(center)) questions[3].push(...FIELDS);
   if (lawnsIn(center)) questions[3].push('relation["landuse"~"^(grass|recreation_ground|meadow)$"]');
   if (saltIn(center)) questions[3].push('way["landuse"="salt_pond"]', 'relation["landuse"="salt_pond"]');
@@ -216,6 +219,8 @@ export const isDome = (t) => /dome\b/i.test(t["name:en"] ?? t.name ?? "");
 
 /** Whether the ground at a spot is a rock wall, steeper than about 48 degrees, where no tree stands. `up` takes half meters and gives meters. */
 export const tooSteep = ([x, y], up) => Math.hypot(up([x + 20, y]) - up([x - 20, y]), up([x, y + 20]) - up([x, y - 20])) > 22;
+/** Whether the ground anywhere within 10 m of a spot is steeper than about 40 degrees. It looks closer than `tooSteep`, for a map with a height every 10 m. */
+export const besideWall = ([x, y], up) => [-20, 0, 20].some((i) => [-20, 0, 20].some((j) => Math.hypot(up([x + i + 8, y + j]) - up([x + i - 8, y + j]), up([x + i, y + j + 8]) - up([x + i, y + j - 8])) > 7));
 
 /** Meters from the nearest road, plus two for each meter above the lowest ground. */
 export function nearRoads(roads, up) {
@@ -754,6 +759,7 @@ export function buildScene({ center, reach, kind, map, hills = null, bridges = [
     if (kind !== "park") spread(green, 22, 9, 9000);
   }
   if (curbsTreesIn(center)) trees = keepOffRoads(trees, roads, decks, [...found, ...blocks]);
+  if (clearsWalls(center)) trees = trees.filter((q) => !besideWall(q, up));
   const list = new Int16Array(trees.length * 3);
   const palms = palmsIn(center);
   if (palms) trees = trees.map(([x, y, t, shape], i) => { const q = p.from([x, y]); return [x, y, t, shape || (roll(i, 9) < palms(q.lat, q.lon) ? PALM : shape)]; });

@@ -567,6 +567,11 @@ export function streetsOf(scene: THREE.Scene, roads: Road[], green: number[][], 
     materials: () => layers.map((m) => m.material),
     /** Leaves out the streets that are only for walking, where the footpaths draw their paving. Otherwise a plaza would get asphalt and curbs. */
     walking(is: (road: Road) => boolean) { walked = is; again(); },
+    hasSidewalk(road: Road, side: "left" | "right") {
+      if (country || walked?.(road) || beside(road)?.[side] === false) return false;
+      const mid = 1 + 2 * (road.length >> 2);
+      return !inPark(new THREE.Vector2(road[mid] / 2, road[mid + 1] / 2));
+    },
     sidewalks(read: (i: number) => Sidewalk | undefined) {
       sidewalks = new Map();
       for (const [i, road] of roads.entries()) {
