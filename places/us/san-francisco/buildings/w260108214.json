@@ -1,0 +1,13 @@
+{
+  "id": "w260108214",
+  "name": "The Light House",
+  "by": "andyszy",
+  "facts": {
+    "height": {
+      "value": 22.5,
+      "source": "https://www.usgs.gov/3d-elevation-program",
+      "checked": "2026-12-30"
+    }
+  },
+  "notes": "The height was measured from the ground in the laser scan CA_SanFrancisco_1_B23 of 2023."
+}

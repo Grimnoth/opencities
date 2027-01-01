@@ -1,0 +1,26 @@
+{
+  "id": "r3493117",
+  "name": "Mission High School",
+  "by": "andyszy",
+  "facts": {
+    "height": {
+      "value": 52,
+      "source": "https://www.usgs.gov/3d-elevation-program",
+      "checked": "2026-12-30"
+    }
+  },
+  "shapeSources": [
+    "https://www.usgs.gov/3d-elevation-program",
+    "https://www.openstreetmap.org/relation/3493117",
+    "https://commons.wikimedia.org/wiki/File:San_Francisco_Mission_High_School_January_2026_1.jpg",
+    "https://commons.wikimedia.org/wiki/File:Mission_High_School.jpg",
+    "https://commons.wikimedia.org/wiki/File:Football_field,_Mission_High_School,_San_Francisco_(July_2020).jpg",
+    "https://commons.wikimedia.org/wiki/File:Mission_High_School_-_San_Francisco_(20316956190).jpg",
+    "https://commons.wikimedia.org/wiki/File:Mission_High_School_-_San_Francisco_-_panoramio.jpg",
+    "https://commons.wikimedia.org/wiki/File:Mission_Hight_School_Tower.jpg",
+    "https://commons.wikimedia.org/wiki/File:Mission_High_School,_The_Architect_and_Engineer_(1930)_(14589906049).jpg",
+    "https://commons.wikimedia.org/wiki/File:Dolores_Park,_Mission_District,_San_Francisco,_with_Mission_High_School.jpg",
+    "https://commons.wikimedia.org/wiki/File:Mission_High_School_San_Francisco_1.jpg"
+  ],
+  "notes": "The height is the top of the flagpole over the average ground, measured in the 2023 USGS laser scan. The top of the dome is 9 m lower. The city's landmark ordinance gives 127 ft for the bell tower, less than the scan. The shape is a 3D model, models/mission-high-school.json. SOURCES.md says what is measured and what is estimated."
+}
