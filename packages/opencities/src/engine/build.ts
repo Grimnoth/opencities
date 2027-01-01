@@ -863,8 +863,11 @@ export async function buildCity(data: SceneData, look: Look, extras: Extras & { 
       }
       return false;
     },
-    /** Adds the tracks, trains and aerial lifts of a place that has them. They come after the first view, in a file of their own. */
-    async addRails(tracks: Rails | null, lifts: Lifts | null, center: [lat: number, lon: number], rest: () => Promise<void>, ready: (what: THREE.Object3D) => Promise<void>, id?: string) {
+    /**
+     * Adds the tracks, trains and aerial lifts of a place that has them. They come after the first view, in a file of their own.
+     * The graphics chip finishes a program only when it first draws with it, up to 0.1 s each on a phone. So the beds come first, and each other part once the chip is `free`, not all in one picture.
+     */
+    async addRails(tracks: Rails | null, lifts: Lifts | null, center: [lat: number, lon: number], rest: () => Promise<void>, ready: (what: THREE.Object3D) => Promise<void>, id?: string, free: () => Promise<void> = rest) {
       const { buildRails, withLifts } = await import("./rails.ts"), made = await buildRails(withLifts(tracks, lifts, center), ground, this.skin, rest, extras.country, { color: look.ground, paint: hills?.paint }, { id, center, roads: data.roads, decks: data.decks });
       // Prepare the barriers and lights along with the rest of the railway.
       const streets: { points: THREE.Vector2[]; heights?: number[] }[] = [];
@@ -874,9 +877,17 @@ export async function buildCity(data: SceneData, look: Look, extras: Extras & { 
       if (closed || rails) return made.dispose();
       rails = made;
       if (railClock) made.clock(railClock);
+      const turns = made.inTurn;
+      made.group.remove(...turns.flat());
       scene.add(made.group);
       gates = found;
       if (gates) lanes = lanesOf(cars);
+      for (const parts of turns) {
+        await free();
+        if (closed || rails !== made) return;
+        made.group.add(...parts);
+      }
+      await free();
     },
     /** Adds the solar panels of a place that has them. They come after the first view too. */
     async addSolar(data: SolarFile, bySquare: boolean, ready: (what: THREE.Object3D) => Promise<void>) {
@@ -969,7 +980,7 @@ export async function buildCity(data: SceneData, look: Look, extras: Extras & { 
     /** The sun as it stands now, for its flare in the lens. */
     sun: () => ({ disc: light.uniforms.uDisc.value as THREE.Vector3, tint: light.uniforms.uGlare.value as THREE.Vector3, much: (1 - light.uniforms.uNight.value) * (1 - storm.value) }),
     /** What a new surface needs to share the city's light, shadows and weather. */
-    skin: { defines: extra.defines, uniforms: { uTime: time, ...extra.uniforms, ...sun } },
+    skin: { defines: extra.defines, uniforms: { uTime: time, ...extra.uniforms, ...sun }, localPaving: extras.style === "islamabad" },
     terrain: data.hills?.level ? undefined : hills?.material,
     /** The businesses whose names hang on an upper floor. */
     upstairs: () => upstairs,

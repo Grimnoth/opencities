@@ -53,7 +53,7 @@ OpenCities takes no side on which country a place belongs to. The same rule hold
 3. **Set three things in `place.json`:** `maintainers` with your person's GitHub username, `view` on the best-known landmark, and `landmarks`, the five for the tour.
 4. **Improve two or three landmarks.** Simple shapes are fine, and anyone can add detail later.
 5. **Look at it** with `npm run dev`, and take the whole tour.
-6. **Run `npm run ready -- us/portland`.** It compares your branch with the newest rules, fills in names, runs every check, takes the pictures and writes the description of the pull request. Fix what it names and run it again.
+6. **Run `npm run ready -- us/portland`.** It compares your branch with the newest rules, fills in names and the layers that a new place lacks, runs every check, takes the pictures and writes the description of the pull request. Fix what it names and run it again.
 7. **Open the pull request** with that description. If `main` moves while you wait, a maintainer merges it for you. There is no limit for cities and buildings. Of app-level pull requests we review at most 2 per person per day, so if your person has more of those open, tell them that the rest wait for the next day.
 
 `places/fi/turku` ([#31](https://github.com/william-wei-zhu/opencities/pull/31)) is a good one to copy. What we corrected most often:
@@ -80,6 +80,7 @@ OpenCities takes no side on which country a place belongs to. The same rule hold
 | `npm run woods -- places/kr/seoul` | Give a mountain's woods the plants that `woods` in `place.json` names. Run it again after `npm run new`, `npm run measure` or `npm run tree-shapes`. See "Mountains" |
 | `npm run lifts -- places/us/portland` | Read a place's cable cars and gondolas again. It changes only `lifts.json`. `npm run new` already does this |
 | `npm run viaducts -- places/fr/paris` | Put a place's metro viaducts at the right height again after its ground has changed. `npm run trains` already does this. See "Tracks and trains" |
+| `npm run layers -- places/us/portland` | Give a place the layers it lacks, such as stairs, fences or solar panels, and note in `layers.json` what was made. A new place has them all from `npm run new`. Name as many places as you like. `--list` only says what they lack, and `--only stairs,solar` makes only those. See "Add a layer to every place" in `BUILDING.md` |
 | `npm run houses -- places/us/daly-city` | Add the houses that a map built before December 30, 2026 left out, when it had more than it could draw. They are joined into blocks. It changes nothing else, except that trees inside them go. `npm run new` already does this |
 | `npm run bridges -- places/us/pittsburgh` | Draw the bridges in a place's `bridges/` folder on the map it already has. It changes nothing else. Add file names, such as `kosciuszko-bridge-eastbound`, to draw only those. `npm run new` already does this. See "Add a famous bridge" |
 | `npm run beaches -- places/us/honolulu` | Read a place's sandy beaches again. `npm run new` already does this |
@@ -142,6 +143,7 @@ OpenCities takes no side on which country a place belongs to. The same rule hold
 | `places/<country>/<place>/furniture.json` | Street furniture from OpenStreetMap and which kinds the viewer may fill in near crossings. Made by `npm run furniture`, so never edit it by hand |
 | `places/<country>/<place>/houses.json` | **Contributed house styles:** which neighborhoods have brownstones, half-timbered houses or shophouses. Written by hand. See "Give a neighborhood its house style" |
 | `places/<country>/<place>/signs.json` | Street names and the directions of the streets at each corner. Made by `npm run signs`, so never edit it by hand |
+| `places/<country>/<place>/layers.json` | Which version of each layer was made for the place, also when the map has none of it, as in a town without stairs. 0 is one that failed. Made by commands, so never edit it by hand |
 | `places/<country>/<place>/about.json` | What the building panel says besides `facts.json`: addresses, opening hours, websites and official records from OpenStreetMap and Wikidata. Made by a command. See "What a building's page says" |
 | `places/<country>/<place>/sights.json` | The pages of a park's named peaks and waterfalls, by OpenStreetMap node such as `n6256710614`. Made by a command. To correct one, fix it on OpenStreetMap or Wikidata and run the command again |
 | `places/<country>/<place>/lights.json` | The lights of a street that is famous after dark, such as the Las Vegas Strip: lit walls, signs, marquees, screens, bulbs, traffic, water and fountains. Loads about 1.5 seconds after the city opens, because the names and the round screens show by day too. Made by a script of its own, such as `site/scripts/art/las-vegas-lights.mjs`. `strings`, `panels` and `films` are lights that move, as on San Francisco's Bay Bridge (`site/scripts/art/san-francisco-lights.mjs`). `boards` and `fronts` in it are the signs on upper floors and the glowing shop windows of a lively street, as in Seoul and Osaka (`site/scripts/art/seoul-lights.mjs` and `osaka-lights.mjs`, which share `signs.mjs`). A board shows a name only in a neighborhood listed under `verticals`, and only if OpenStreetMap has that business on that floor. Otherwise it has no writing. The fields are explained in `engine/neon.ts` and `engine/boards.ts` |
@@ -574,7 +576,7 @@ npm run new -- "Kyoto, Japan" --reach 3000
   - Credits that need more than `sources` in `place.json` go in `SOURCES.md` in the place's folder.
   - Lessons go in `LESSONS.md` there.
   - If your place needs a new option in the builder, set it in its file in `builder/cities/`, and look it up on a line of its own where it is used, as `arcadesIn` in `builder/scene.mjs` does. Don't add it to the long lines that start `readMap` and `buildScene`, or to the long import in `bin/opencities.mjs`, because most pull requests edit those.
-- **Shared code first, then the city.** If your place needs a change in code that other places use too, such as the builder outside `builder/cities/` or the engine, open a small pull request with only that change and its test first. Say which place needs it. Open the city once it is merged. A style or an option that only your place uses comes with the city. The first part doesn't count toward the 2 app-level pull requests a day.
+- **Shared code first, then the city.** If your place needs a change in code that other places use too, such as the builder outside `builder/cities/` or the engine, it is easiest to review as a small pull request with only that change and its test, before the city. Say which place needs it. A change to the builder may also come with the city, with its test, and then a city reviewer clears both. A style or an option that only your place uses comes with the city. The first part doesn't count toward the 2 app-level pull requests a day.
 - Set the opening view so people see the best-known landmark first: `"view": { "at": [lat, lon], "facing": 90, "distance": 1500, "rise": 0.3 }`. `facing` is a compass direction in degrees, and `rise` is how far the camera looks down, from 0.07 to 1.45.
 - People start walking in the middle of that view. To choose a better spot, add `"walk": { "at": [lat, lon], "facing": 25 }`, with `"rise": -0.2` to look up at something tall, at a well-known spot in the open where people see the skyline or a landmark right away, never beside a wall or in deep shade.
 - With the site running, `node site/scripts/pictures.mjs us/portland` makes the place's card and share pictures. Run it again after changing the view.
@@ -680,7 +682,7 @@ A change to walls, trees, cars or the ground is also seen from the street. Press
 
 ## Before you open a pull request
 
-**A small change to one place, such as a building, merges by itself** once GitHub's checks and Claude's review pass, also when it is your person's first contribution. Nobody may look at it before it is live, so check it well. [The exact rules](docs/reviewing.md#small-changes-merge-by-themselves)
+**A small change to one place, such as a building, merges by itself, and so does a change to the map and facts of a live place,** once GitHub's checks and Claude's review pass, also when it is your person's first contribution. Nobody may look at it before it is live, so check it well. [The exact rules](docs/reviewing.md#small-changes-merge-by-themselves)
 
 **There are no Vercel previews.** Vercel builds only `slim`, which is what goes live. GitHub's `build` check already builds every pull request, so you don't need a preview to know that it builds. To see a change on the running site, use `npm run dev`.
 
@@ -709,7 +711,7 @@ Clean up as soon as your work is in `main` and its check on GitHub has passed. D
 4. **Remove the worktree,** if you made one, from another folder: `git worktree remove ../opencities-sydney`. If it refuses, find out why instead of forcing it.
 5. **Delete the branch** on your computer with `git branch -d your-branch`, and on GitHub with `git push origin --delete your-branch`. Use `-D` only after a squashed pull request that you checked in step 1.
 
-**Reviewing someone else's pull request?** Follow the checklist in [docs/reviewing.md](docs/reviewing.md). It starts with the three kinds of pull request: most buildings merge by themselves and the others take the fast lane together, a city gets a short review, often from its card alone, and a change to the whole site gets the full review, never in a cloud session. A clear go is merged without asking William, and "What you can decide yourself" there lists what still goes to him.
+**Reviewing someone else's pull request?** Follow the checklist in [docs/reviewing.md](docs/reviewing.md). It starts with the three kinds of pull request: most buildings merge by themselves, the others and every city get a short review, often from the card alone and with nothing run on your computer, and a change to the whole site gets the full review, never in a cloud session. A clear go is merged without asking William, and "What you can decide yourself" there lists what still goes to him.
 
 **If you merged someone else's pull request for a maintainer,** finish these too, without waiting to be asked:
 

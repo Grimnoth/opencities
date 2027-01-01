@@ -3,6 +3,7 @@ import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
+import { byLand, frontOf as bostonFront } from "../src/builder/cities/us-boston.mjs";
 import { frontOf } from "../src/builder/cities/us-new-york.mjs";
 import { doubtful, matchRecords, outlinesOf } from "../src/builder/years.mjs";
 import { mappedYears, recordsOf } from "../src/builder/years-file.mjs";
@@ -62,4 +63,16 @@ test("a city's record comes before the map's year", () => {
   const { years } = recordsOf(folder, facts);
   assert.deepEqual([years.get("w1").year, years.get("w1").by, years.get("w2")], [1884, "City", { year: 1891 }]);
   rmSync(folder, { recursive: true });
+});
+
+test("Boston's assessors: unknown years are left out, and flats that disagree give none", () => {
+  const row = { type: "RM - Row Middle", outside: "B - Brick/Stone" }, of = (...years) => byLand(years.map((year) => ({ land: "1", year, ...row }))).get("1");
+  assert.deepEqual(of("1890"), { year: 1890, front: "brick" });
+  for (const y of ["1899", "1900", "1999", null]) assert.equal(of(y).year, 0);
+  assert.equal(of("1890", "1900").year, 1890);
+  assert.equal(of("1890", "1920").year, 0);
+  assert.equal(bostonFront("RE - Row End", "M - Vinyl"), "wood");
+  assert.equal(bostonFront("111 - APT 4-6 UNITS", "01 - Brick"), "flats");
+  assert.equal(bostonFront("NoBld", ""), undefined);
+  assert.equal(bostonFront("MR - Mid Rise", "B - Brick/Stone"), "other");
 });

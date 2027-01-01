@@ -44,9 +44,9 @@ export function trainInView(ray: THREE.Ray, distance: number, solids: Solid[], g
   const ring = [box.min.x, box.max.x].flatMap((x, i) => (i ? [box.max.z, box.min.z] : [box.min.z, box.max.z]).map((z) => new THREE.Vector2(x, -z)));
   const car: Solid = { id: "", ring, box, low: box.min.y, high: box.max.y };
   if (pick(ray, [...solids, car], ground) !== car) return false;
-  // Railway bridges, station roofs and platforms keep their triangles. The trains themselves are instances.
+  // Railway bridges, station roofs and platforms keep their triangles. The trains themselves are instances, and so are the track beds, which `rails.ts` draws at 7.
   const caster = new THREE.Raycaster(ray.origin, ray.direction, 0, distance);
-  return !rails.children.some((o) => o.visible && o instanceof THREE.Mesh && !(o instanceof THREE.InstancedMesh) && o.material.depthWrite && caster.intersectObject(o, false).length);
+  return !rails.children.some((o) => o.visible && o instanceof THREE.Mesh && (!(o instanceof THREE.InstancedMesh) || o.renderOrder === 7) && o.material.depthWrite && caster.intersectObject(o, false).length);
 }
 
 /** Stay on one coach, even when several trains on the same line pass each other. */

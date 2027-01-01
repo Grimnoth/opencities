@@ -16,7 +16,7 @@ const pairs = (f) => Array.from({ length: f.length >> 1 }, (_, i) => [f[i * 2], 
 const holds = (ring, [x, y]) => { let is = false; for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) { const [ax, ay] = ring[i], [bx, by] = ring[j]; if (ay > y !== by > y && x < ((bx - ax) * (y - ay)) / (by - ay) + ax) is = !is; } return is; };
 
 /** The ground in meters at a point in half meters. */
-function groundOf(hills) {
+export function groundOf(hills) {
   if (!hills?.steps) return () => 0;
   const { half, across, steps } = hills, up = new Float64Array(across * across), cell = (2 * half) / (across - 1), at = (v) => max(0, min(across - 1, v));
   let h = 0;
@@ -50,15 +50,18 @@ function roadIn({ ring, base, top }, points, ground) {
   return ups.length ? { low: min(...ups), high: max(...ups) } : null;
 }
 
-/** Whether roads cover nearly all of a block, so nothing but the bridge stands there. */
-function isBridge(ring, points) {
+/** How much of a block roads cover, from 0 to 1, with `edge` half meters more on each side of them. */
+function coverOf(ring, points, edge) {
   const xs = ring.map(([x]) => x), ys = ring.map(([, y]) => y), x0 = min(...xs), x1 = max(...xs), y0 = min(...ys), y1 = max(...ys);
-  const near = points.filter(([x, y, , w]) => x > x0 - w - 4 && x < x1 + w + 4 && y > y0 - w - 4 && y < y1 + w + 4);
-  // Half a road's width in meters is its whole width in half meters, with 2 m more for its edge.
+  const near = points.filter(([x, y, , w]) => x > x0 - w - edge && x < x1 + w + edge && y > y0 - w - edge && y < y1 + w + edge);
+  // Half a road's width in meters is its whole width in half meters.
   let all = 0, under = 0;
-  for (let x = x0 + 1; x < x1; x += 4) for (let y = y0 + 1; y < y1; y += 4) if (holds(ring, [x, y])) { all++; if (near.some((p) => hypot(p[0] - x, p[1] - y) < p[3] + 4)) under++; }
-  return all > 0 && under / all > WHOLE;
+  for (let x = x0 + 1; x < x1; x += 4) for (let y = y0 + 1; y < y1; y += 4) if (holds(ring, [x, y])) { all++; if (near.some((p) => hypot(p[0] - x, p[1] - y) < p[3] + edge)) under++; }
+  return all ? under / all : 0;
 }
+
+/** Whether roads cover nearly all of a block, so nothing but the bridge stands there. A road has 2 m more for its edges. */
+const isBridge = (ring, points) => coverOf(ring, points, 4) > WHOLE;
 
 /** Ends the plain blocks under a bridge below its road. Answers how many. */
 export function clearRoads(scene, bridges, center) {
@@ -90,6 +93,43 @@ export function blockedRoads(scene, bridges, center, built = []) {
   for (const r of scene.parts ?? []) if (!own.has(r[9])) look(r[9], r[1] / 2, r[0] / 2, pairs(r.slice(10)));
   for (const b of built) for (const s of b.sections ?? []) look(b.name ?? b.id, s.base ?? 0, s.top, s.outline.map(([lat, lon]) => p.to({ lat, lon })));
   return [...found];
+}
+
+/** Roads of at least this width carry cars. Narrower decks are often footbridges, which do lead into buildings. In meters. */
+const CARS = 6;
+/** A plain block is taken for a house under the road if the road covers at least this much of it, and it isn't larger than a hall, in square meters. A road does run through some large buildings. */
+const COVERED = 0.2, HALL = 3000;
+/** How wide the squares are that sort the roads, in half meters. */
+const SQUARE = 80;
+
+/** Ends the plain blocks that stand up through any raised road of the map below it. The map only guesses how high a road is, and often how high a house is, so the two can meet in the air. `own` holds the ids of buildings that somebody drew, which stay as they are. Changes the scene and answers how many. */
+export function clearRaised(scene, own = new Set()) {
+  const { decks = [], banks = [], deckPaths = {} } = scene, flat = new Set(banks), squares = new Map(), ground = groundOf(scene.hills);
+  decks.forEach(([width, ...f], n) => {
+    if (width < CARS || flat.has(n) || deckPaths[n]) return;
+    for (let i = 0; i + 5 < f.length; i += 3) for (let l = hypot(f[i + 3] - f[i], f[i + 4] - f[i + 1]), k = 0; k < l; k += 4) {
+      const t = k / l, p = [f[i] + (f[i + 3] - f[i]) * t, f[i + 1] + (f[i + 4] - f[i + 1]) * t, (f[i + 2] + (f[i + 5] - f[i + 2]) * t) / 2, width], key = `${floor(p[0] / SQUARE)},${floor(p[1] / SQUARE)}`, list = squares.get(key);
+      if (list) list.push(p); else squares.set(key, [p]);
+    }
+  });
+  if (!squares.size) return 0;
+  let count = 0;
+  const cut = (row, base, from, id) => {
+    if (own.has(id)) return;
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    for (let i = from; i + 1 < row.length; i += 2) { x0 = min(x0, row[i]); x1 = max(x1, row[i]); y0 = min(y0, row[i + 1]); y1 = max(y1, row[i + 1]); }
+    const near = [];
+    for (let i = floor((x0 - 40) / SQUARE); i <= floor((x1 + 40) / SQUARE); i++) for (let j = floor((y0 - 40) / SQUARE); j <= floor((y1 + 40) / SQUARE); j++) near.push(...(squares.get(`${i},${j}`) ?? []));
+    if (!near.length) return;
+    const ring = pairs(row.slice(from)), k = from === 2 ? 1 : 0, top = row[k] / 2, hit = roadIn({ ring, base, top }, near, ground);
+    if (!hit || top > hit.high + TOWER || hit.low - ROOM < max(3, base + 1)) return;
+    const size = abs(ring.reduce((s, [x, y], i) => { const [a, b] = ring[(i + 1) % ring.length]; return s + x * b - a * y; }, 0)) / 8;
+    if (size > HALL || coverOf(ring, near, 0) < COVERED) return;
+    row[k] = floor((hit.low - ROOM) * 2); count++;
+  };
+  for (const r of scene.buildings ?? []) cut(r, 0, 2, r[0]);
+  for (const r of scene.parts ?? []) cut(r, r[1] / 2, 10, r[9]);
+  return count;
 }
 
 /** The rows of `buildings` that leave every raised road of the scene open. Bridge towers and piers are on the map as buildings too, and as plain blocks they would close the road that runs through them. A block with room under the road ends below it, and any other goes. */

@@ -5,6 +5,7 @@ import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { piecesOf } from "../../packages/opencities/src/builder/about.mjs";
+import { clearRaised } from "../../packages/opencities/src/builder/blocked.mjs";
 import { boatsOf } from "../../packages/opencities/src/builder/boats.mjs";
 import { seamOf } from "../../packages/opencities/src/builder/meet.mjs";
 import { smoothPlace } from "../../packages/opencities/src/builder/smooth.mjs";
@@ -76,9 +77,11 @@ export async function makePlace({ id, folder, shared: whole, near, spans, touche
   // The files keep the heights that were measured or worked out. What people see and drive on has no lumps.
   const seam = beside.length && data.hills ? seamOf({ ...area, zero: zeroOf(data.hills, place) }, beside.map((o) => ({ ...o.area, ...(o.scene && groundBeside(json(scenes[o.area.id]), o)) }))) : undefined;
   const smoothed = smoothPlace(data, place, { groundOf, rails: existsSync(join(folder, "rails.json")) && json(join(folder, "rails.json")), models: read("models"), bridges: read("bridges"), spans, seam });
+  // No house stands up through a raised road, wherever the two heights come from.
+  const cleared = clearRaised(data, new Set(Object.values(edits.buildings).map((b) => b.id)));
   if (id === "us/chicago") clearGreenStreet(data, place.center);
   const sites = addSites(folder, place, data, groundOf);
-  const scene = shared || smoothed || sites || calm || walks.length || buried.length || blank.length ? JSON.stringify(data) : raw;
+  const scene = shared || smoothed || cleared || sites || calm || walks.length || buried.length || blank.length ? JSON.stringify(data) : raw;
   if (scene !== raw) files.set("scene.json", scene);
   if (near.length) {
     const here = new Set([...data.buildings.map((b) => b[0]), ...(data.parts ?? []).map((p) => p[9])]);

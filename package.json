@@ -9,6 +9,7 @@
   ],
   "scripts": {
     "new": "node packages/opencities/bin/opencities.mjs new",
+    "layers": "node packages/opencities/bin/opencities.mjs layers",
     "measure": "node packages/opencities/bin/opencities.mjs measure",
     "guesses": "node packages/opencities/bin/opencities.mjs guesses",
     "houses": "node packages/opencities/bin/opencities.mjs houses",
