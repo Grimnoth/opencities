@@ -1,7 +1,7 @@
 // Brings speed tests to the Mac mini and their numbers back. It runs every ten minutes in the account that is signed in to GitHub, so it never
 // opens, unpacks or runs what it brings: that is run.mjs, in an account of its own. setup.sh installs a copy that only an
 // administrator can change, so a merge to main can't change what runs here.
-//   node fetch.mjs            one turn: the newest pull request that waits for a test, or else the daily round of main
+//   node fetch.mjs            one turn: the next pull request that waits for a test, or else the daily round of main
 //   node fetch.mjs --check    says whether everything it needs works, and times nothing
 import { execFileSync, spawn, spawnSync } from "node:child_process";
 import { chmodSync, closeSync, existsSync, mkdirSync, openSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
@@ -21,15 +21,29 @@ export function labeledSince(head, events, pushes) {
   return pushes[0]?.after === head && Math.max(...labels) > Date.parse(pushes[0].timestamp);
 }
 
-/** The bundle to time now, or null. `artifacts` are GitHub's, `pulls` the open pull requests and `done` the ids that were tried. `read` says whether a maintainer read this version of a fork's. */
-export function next(artifacts, pulls, done, read) {
+/** The bundle to time now, or null. Only the individual pull request from `latest` says whether it conflicts with main. */
+export function next(artifacts, pulls, done, read, latest, now = Date.now()) {
+  const queue = [], seen = new Set();
   for (const a of [...artifacts].sort((x, y) => y.id - x.id)) {
-    if (a.expired || a.name !== "speed-test" || done.includes(a.id) || a.size_in_bytes > LARGEST) continue;
+    if (a.expired || a.name !== "speed-test") continue;
     const pull = pulls.find((p) => p.head.sha === a.workflow_run?.head_sha && p.base.ref === "main");
-    if (!pull) continue;
+    if (!pull || seen.has(pull.number) || !pull.head.repo) continue;
+    // A rerun or a push back to the same commit can leave an older pack behind.
+    seen.add(pull.number);
+    const created = Date.parse(a.created_at);
+    if (done.includes(a.id) || a.size_in_bytes > LARGEST || !Number.isFinite(created) || now - created < 10 * 60_000) continue;
+    const has = (name) => pull.labels.some((l) => l.name === name);
+    if (pull.head.repo.full_name !== REPO && !has("speed-test")) continue;
+    const rank = has("hold") ? 2 : pull.draft ? 1 : 0;
+    queue.push({ id: a.id, pull, rank, first: has("goes-first"), created });
+  }
+  queue.sort((a, b) => a.rank - b.rank || b.first - a.first || a.created - b.created || a.id - b.id);
+  for (const { id, pull } of queue) {
+    const live = latest(pull);
+    if (live.mergeable !== true || live.state !== "open" || live.base.ref !== "main" || live.head.sha !== pull.head.sha) continue;
     // Somebody who can write here made the branch, or a maintainer read this version and added the label.
-    if (pull.head.repo?.full_name !== REPO && !(pull.head.repo && pull.labels.some((l) => l.name === "speed-test") && read(pull))) continue;
-    return { id: a.id, pr: pull.number, head: pull.head.sha };
+    if (live.head.repo?.full_name !== REPO && !(live.head.repo && live.labels.some((l) => l.name === "speed-test") && read(live))) continue;
+    return { id, pr: live.number, head: live.head.sha };
   }
   return null;
 }
@@ -93,9 +107,14 @@ function locked() {
 function turn() {
   const kept = (name, none) => { try { return JSON.parse(readFileSync(join(STATE, name), "utf8")); } catch { return none; } }, keep = (name, what) => writeFileSync(join(STATE, name), JSON.stringify(what));
   const done = kept("done.json", []), starts = kept("starts.json", {}), finish = (id) => keep("done.json", [...done, id].slice(-500));
-  const packs = (name) => gh(`repos/${REPO}/actions/artifacts?name=${name}&per_page=50`).artifacts, tests = packs("speed-test"), pulls = [];
+  const packs = (name, page = 1) => gh(`repos/${REPO}/actions/artifacts?name=${name}&per_page=100&page=${page}`).artifacts, tests = [], pulls = [];
+  for (let page = 1; page <= 5; page++) {
+    const list = packs("speed-test", page);
+    tests.push(...list);
+    if (list.length < 100 || list.every((a) => a.expired)) break;
+  }
   if (tests.some((a) => !a.expired && !done.includes(a.id))) for (let page = 1; page <= 10; page++) { const list = gh(`repos/${REPO}/pulls?state=open&per_page=100&page=${page}`); pulls.push(...list); if (list.length < 100) break; }
-  const job = next(tests, pulls, done, read) ?? nextRound(packs("daily-round"), done, (id) => gh(`repos/${REPO}/actions/runs/${id}`));
+  const job = next(tests, pulls, done, read, (p) => gh(`repos/${REPO}/pulls/${p.number}`)) ?? nextRound(packs("daily-round"), done, (id) => gh(`repos/${REPO}/actions/runs/${id}`));
   if (!job) return;
   if (!locked()) return console.log("Another test is running");
   try {
