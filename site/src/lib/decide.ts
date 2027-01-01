@@ -152,6 +152,9 @@ export async function release(r: Release, tools: Tools, canWrite: () => Promise<
       const tags = p.tags.nodes.filter((t) => t.name !== "hold");
       const blocked = whyNot(d, { ...p, tags: { nodes: tags, totalCount: tags.length } }, l, files, { me, id, now: now() });
       if (blocked) return { released, blocked };
+    } else {
+      const blocked = objections(p, me, since(d.read, now()));
+      if (blocked) return { released, blocked };
     }
     if (!r.confirmed) return { released };
     // GitHub has no conditional label deletion. Never retry a lost response, or act on a later application.
@@ -209,6 +212,16 @@ export function whyNot(d: Said, p: Pull | undefined, l: Pick<Look, "main" | "peo
   if (REQUIRED.some((name) => stands.checks.find((c) => c.name === name)?.result !== "pass")) return { why: "checks" };
   if (stands.claude === "fail") return { why: "claude" };
   if (stands.claude !== "pass" && !unsure(p)) return { why: "waiting" };
+  const blocked = objections(p, me, read);
+  if (blocked) return blocked;
+  const held = heldBy((p.assignees?.nodes ?? []).map((a) => a.login), me, forPlaces(files, l.places), keepersOf(p.said.nodes));
+  if (held.length) return { why: "assigned", who: held.join(", ") };
+  const twin = twinsOf(l.heads, p.number, d.sha);
+  return !twin ? null : twin.startsWith("#") ? { why: "twin", who: twin.split(" ")[0] } : { why: twin === UNLISTED ? "down" : "moved" };
+}
+
+function objections(p: Pull, me: string, read: number): No | null {
+  if (!p.author || p.judged.nodes.length !== p.judged.totalCount) return { why: "look" };
   // The person's own words are part of the decision. What anybody else said since that page was read may change it.
   // A train leaves aside what somebody without write access says. A person may not know of it yet, so it stops the Go here, and "See it" lets the next one through. So does a mark that takes an earlier Go back. What a bot says never does.
   const others = <T extends { author: Who }>(some: T[]) => some.filter((x) => !same(x.author?.login, me));
@@ -216,10 +229,7 @@ export function whyNot(d: Said, p: Pull | undefined, l: Pick<Look, "main" | "peo
   if (speaker) return { why: "spoke", who: speaker.author?.login ?? "somebody" };
   const word = objection({ author: p.author.login, comments: others(p.said.nodes), reviews: others(p.judged.nodes), released: p.released }, { login: me, at: Infinity });
   if (word) return { why: word.endsWith("asked for changes") ? "changes" : "spoke", who: word.split(" ")[0] };
-  const held = heldBy((p.assignees?.nodes ?? []).map((a) => a.login), me, forPlaces(files, l.places), keepersOf(p.said.nodes));
-  if (held.length) return { why: "assigned", who: held.join(", ") };
-  const twin = twinsOf(l.heads, p.number, d.sha);
-  return !twin ? null : twin.startsWith("#") ? { why: "twin", who: twin.split(" ")[0] } : { why: twin === UNLISTED ? "down" : "moved" };
+  return null;
 }
 
 /** Sends a batch, and calls `tell` once for each decision as soon as it is known what became of it, and `wrote` when a Go is marked, which is only looked at again at the end. Sending the same again writes only what is missing. */

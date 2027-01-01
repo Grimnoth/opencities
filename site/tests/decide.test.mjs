@@ -81,7 +81,7 @@ test("a hold belongs to its latest label event and only the applying actor's own
   assert.equal(lastHold(events), null);
 });
 test("release compares the same 30 comments as the queue, while still checking all assignments", async () => {
-  const note = { author: { login: "ana" }, createdAt: iso(START), body: "Hold: Verify source", url: "url", updatedAt: iso(START) };
+  const note = { author: { login: "ana" }, createdAt: iso(START - 1000), lastEditedAt: null, body: "Hold: Verify source", url: "url", updatedAt: iso(START - 1000) };
   const comments = [note, ...Array(30).fill({ ...note, body: "Update" })];
   assert.deepEqual(await lift(hub([{ ...held(), comments }])), { released: true });
   assert.equal((await lift(hub([{ ...held(), comments: comments.slice(0, 30) }]))).blocked.why, "moved");
@@ -95,6 +95,16 @@ test("only explicit confirmed release removes the one label, with no approval", 
   assert.deepEqual(await lift(h), { released: true });
   assert.deepEqual(h.state.get(1).labels, ["other"]);
   assert.equal(h.wrote.length, 1);
+});
+test("plain release rechecks comments at confirmation and respects outstanding change requests", async () => {
+  const h = hub([held()]);
+  assert.deepEqual(await lift(h, { confirmed: false }), { released: false });
+  h.say(1, "mia", "Still blocked, don't release.");
+  assert.deepEqual(await lift(h), { released: false, blocked: { why: "spoke", who: "mia" } });
+  assert.deepEqual(h.wrote, []);
+  const asked = hub([{ ...held(), reviews: [{ author: { __typename: "User", login: "mia" }, authorAssociation: "MEMBER", state: "CHANGES_REQUESTED", submittedAt: iso(START - 1000), lastEditedAt: null }] }]);
+  assert.deepEqual(await lift(asked), { released: false, blocked: { why: "changes", who: "mia" } });
+  assert.deepEqual(asked.wrote, []);
 });
 test("release refuses stale evidence, permissions, assignments, changed heads and existing clearances", async () => {
   for (const change of [{ head: MAIN }, { holds: all([]) }, { assigned: ["other"] }, { mark: { state: "SUCCESS" } }, { labels: [] }]) {

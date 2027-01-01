@@ -33,7 +33,8 @@ function Holds({ items, b, me, since, again }: { items: Item[]; b: Review; me: s
     const choice = approve ? goOf(i) : "Go";
     if (!choice) return;
     const n = i.number, sha = i.head, decision = { number: n, head: sha, sha, read: b.at, main: b.queue.tip ?? "", card: cardKeyOf(i), choice, note: "" };
-    const release: Release = { decision, approve, event: i.hold.id, record: i.record?.event === i.hold.id ? i.record.key : "", confirmed: false };
+    const note = i.record?.event === i.hold.id ? i.record : null;
+    const release: Release = { decision, approve, event: i.hold.id, record: note?.key ?? "", confirmed: false };
     const send = async (): Promise<Outcome> => {
       const r = await request({ release });
       if (r?.ok) return r.json();
@@ -46,7 +47,8 @@ function Holds({ items, b, me, since, again }: { items: Item[]; b: Review; me: s
       if (check.blocked) return setResult({ n, sha, out: check });
       const action = t(approve ? "dev.hold.approve" : "dev.hold.release");
       const first = approve && i.card?.first ? `\n${t("dev.decisions.first")} ${i.card.first}` : "";
-      if (!window.confirm(`${action} #${n} · ${i.head}\n${i.title}\n${approve ? decision.choice : ""}${first}\n${t("dev.hold.warn")}\n${t("dev.submit.public", { who: `@${me}` })}`)) return;
+      const details = [note?.reason || t("dev.hold.none"), note?.owner && `${t("dev.hold.owner")} ${note.owner}`, note?.condition && `${t("dev.hold.when")} ${note.condition}`].filter(Boolean).join("\n");
+      if (!window.confirm(`${action} #${n} · ${i.head}\n${i.title}\n${details}\n${approve ? decision.choice : ""}${first}\n${t("dev.hold.warn")}\n${t("dev.submit.public", { who: `@${me}` })}`)) return;
       release.confirmed = true;
       setResult({ n, sha, out: await alone(send) });
     } catch {
