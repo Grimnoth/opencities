@@ -181,7 +181,8 @@
       "url": "https://avoindata.suomi.fi/data/en_GB/dataset/turun-kaupungin-kaupunkitietomalli",
       "used": "Building heights, ground heights and trees from the 2021 laser scan"
     },
-    {"name":"World Bank Climate Change Knowledge Portal, ERA5 0.25 degree (contains modified Copernicus Climate Change Service information)","license":"CC BY 4.0","url":"https://datacatalog.worldbank.org/search/dataset/0065626/climate-change-knowledge-portal-observed-climate-data-era5-0-25-degree","used":"Average rain and warmth, for how wild grass looks"}
+    {"name":"World Bank Climate Change Knowledge Portal, ERA5 0.25 degree (contains modified Copernicus Climate Change Service information)","license":"CC BY 4.0","url":"https://datacatalog.worldbank.org/search/dataset/0065626/climate-change-knowledge-portal-observed-climate-data-era5-0-25-degree","used":"Average rain and warmth, for how wild grass looks"},
+    {"name":"OurAirports","license":"Public domain","url":"https://ourairports.com/data/","used":"Where the airport's runway lies"}
   ],
   "measured": "2026-12-27",
   "heights": "Measured by the 2021 laser scan where possible, otherwise from OpenStreetMap or estimated"
