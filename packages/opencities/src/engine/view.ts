@@ -17,7 +17,7 @@ import { boxesOf } from "./own-lines.ts";
 import { bringIn, cut, listed, turnOf, type Rows, type Spot, type Squares } from "./squares.ts";
 import { type Framed, framedOn } from "./summit.ts";
 import type { Part } from "./parts.ts";
-import { applyEdits, type Business, type Edits, type Facts, flatten, howKnown, type Landmark, type Place, type Sight, sightAt } from "./data.ts";
+import { applyEdits, type Business, type Edits, type Facts, flatten, howKnown, type Landmark, type Place, type Sight, sightAt, useOf } from "./data.ts";
 import { readFacts } from "./facts.ts";
 import { HOURS, type Time } from "./light.ts";
 import { hourAt, moonAt, moved, nameOf, nightAt, type Sun, sunAt } from "./sun.ts";
@@ -228,7 +228,7 @@ async function start(el: HTMLElement, { place: id, base = "https://opencities.de
   const fromWhole = async (streaming = false) => {
     const [scene, edits] = await Promise.all([prefetched ?? canonical(streaming ? plan?.sceneIntegrity : undefined), allEdits(), factsLoaded()]);
     life.signal.throwIfAborted();
-    return cut(applyEdits(scene, edits, place.center), place.center, tiles, (b) => howKnown(b, facts, edits), streaming);
+    return cut(applyEdits(scene, edits, place.center), place.center, tiles, (b) => howKnown(b, facts, edits), streaming, undefined, (b) => useOf(facts[b]));
   };
   const localSquares = () => (local ??= fromWhole());
   let spare: ReturnType<typeof fromWhole> | null = null;

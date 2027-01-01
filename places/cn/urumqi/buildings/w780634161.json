@@ -1,0 +1,145 @@
+{
+ "id": "w780634161",
+ "name": "Fortune Plaza",
+ "by": "dickinsonre",
+ "facts": {
+  "height": {
+   "value": 230,
+   "source": "https://www.skyscrapercenter.com/city/urumqi/buildings",
+   "checked": "2026-12-31"
+  }
+ },
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/780634161",
+  "https://www.skyscrapercenter.com/city/urumqi/buildings"
+ ],
+ "notes": "Kept plain. The outline of the base is from OpenStreetMap. The narrower tower, its steps near the top and the mast are estimated. Also called Zhongtian Plaza. Wikipedia gives 229 m.",
+ "sections": [
+  {
+   "outline": [
+    [
+     43.7985907,
+     87.6052004
+    ],
+    [
+     43.7982547,
+     87.60545
+    ],
+    [
+     43.798427,
+     87.6058953
+    ],
+    [
+     43.798763,
+     87.6056457
+    ]
+   ],
+   "top": 24,
+   "wall": "#c9c4ba",
+   "windows": "bands",
+   "roofColor": "#a19e98"
+  },
+  {
+   "outline": [
+    [
+     43.7985678,
+     87.6052977
+    ],
+    [
+     43.7983259,
+     87.6054774
+    ],
+    [
+     43.7984499,
+     87.605798
+    ],
+    [
+     43.7986918,
+     87.6056183
+    ]
+   ],
+   "top": 178,
+   "wall": "#9db4c4",
+   "windows": "glass",
+   "base": 24,
+   "roofColor": "#7f8c94"
+  },
+  {
+   "outline": [
+    [
+     43.7985547,
+     87.6053533
+    ],
+    [
+     43.7983665,
+     87.6054931
+    ],
+    [
+     43.798463,
+     87.6057424
+    ],
+    [
+     43.7986512,
+     87.6056026
+    ]
+   ],
+   "top": 194,
+   "wall": "#9db4c4",
+   "windows": "glass",
+   "base": 178,
+   "roofColor": "#7f8c94"
+  },
+  {
+   "outline": [
+    [
+     43.79854,
+     87.6054158
+    ],
+    [
+     43.7984123,
+     87.6055107
+    ],
+    [
+     43.7984777,
+     87.6056799
+    ],
+    [
+     43.7986054,
+     87.605585
+    ]
+   ],
+   "top": 206,
+   "wall": "#9db4c4",
+   "windows": "glass",
+   "base": 194,
+   "roof": "pointed",
+   "roofHeight": 9,
+   "roofColor": "#8fa3b0"
+  },
+  {
+   "outline": [
+    [
+     43.7985129,
+     87.6055305
+    ],
+    [
+     43.7984961,
+     87.605543
+    ],
+    [
+     43.7985048,
+     87.6055652
+    ],
+    [
+     43.7985216,
+     87.6055527
+    ]
+   ],
+   "top": 230,
+   "wall": "#c9ced2",
+   "windows": "none",
+   "base": 204,
+   "roofColor": "#c9ced2"
+  }
+ ]
+}

@@ -139,6 +139,11 @@ export function measuredPaths(center, ways) {
 
 /** Whether walking streets and squares get paving where the map says they are paved with stones, and only there. */
 export const pavesWalks = (center) => Boolean(cityAt(center)?.paved);
+/** Adds the paving that a city's file gives in `surfaces`, by way id, where the map gives none or only says "paved". What the map says otherwise counts. */
+export function surfacedIn(center) {
+  const surfaces = cityAt(center)?.surfaces;
+  return (way) => (surfaces?.[way.id] && way.type !== "relation" && /^(paved)?$/.test(way.tags?.surface ?? "") ? { ...way, tags: { ...way.tags, surface: surfaces[way.id] } } : way);
+}
 
 /** Tells which ways are no streets for cars there, because `street.json` paves them. It only tells, and the ways stay in the map, so the houses on the two sides of such a street stay apart.
  * They also stay among the roads, marked with `asWalked`, so a bridge over one is worked out as before.
@@ -146,8 +151,8 @@ export const pavesWalks = (center) => Boolean(cityAt(center)?.paved);
  * One that the roads raise as a bridge is still a street, also where only a contributed bridge says so. `known` are those bridges, and `p` is the map's projection. */
 export function pavedWalkIn(center, known = [], p) {
   if (!pavesWalks(center)) return () => false;
-  const bridged = overBridge(known, p), { paved } = cityAt(center), inside = new Set(Array.isArray(paved) ? paved : []);
-  return (way) => (leavesStreets(way.tags) || inside.has(way.id)) && !bridged(way);
+  const bridged = overBridge(known, p), surfaced = surfacedIn(center), { paved } = cityAt(center), inside = new Set(Array.isArray(paved) ? paved : []);
+  return (way) => (leavesStreets(surfaced(way).tags) || inside.has(way.id)) && !bridged(way);
 }
 
 /** The same footbridges for `heightsAlong`, as if each were a model with a measured road. `low` is the map's zero above the sea. */
@@ -184,6 +189,9 @@ export const walkedBridgesIn = (center) => cityAt(center)?.walkedBridges ?? [];
 
 /** Whether a building without a height is compared only with its own kind, as `towers` in `LOCAL` does for a whole country. */
 export const comparesKinds = (center) => Boolean(cityAt(center)?.towers);
+
+/** Whether trees also keep clear of the edges of rock walls. On a height every 10 m, a tree on the brink of a tall cliff would throw its shadow far up into the sky. */
+export const clearsWalls = (center) => Boolean(cityAt(center)?.clearWalls);
 
 /** The satellite picture that shows how green a city without open aerial photos is, or undefined. */
 export const greeneryIn = (center) => cityAt(center)?.greenery;

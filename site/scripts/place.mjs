@@ -14,7 +14,7 @@ import { settleWater } from "../../packages/opencities/src/builder/water.mjs";
 import { withoutWindows } from "../../packages/opencities/src/builder/windowless.mjs";
 import { placeLandmarks } from "../../packages/opencities/src/builder/tour.mjs";
 import { clearGreenStreet } from "../../packages/opencities/src/engine/chicago-crossings.ts";
-import { applyEdits, flatten, howKnown, withoutBuildings } from "../../packages/opencities/src/engine/data.ts";
+import { applyEdits, flatten, howKnown, useOf, withoutBuildings } from "../../packages/opencities/src/engine/data.ts";
 import { walksOf } from "../../packages/opencities/src/engine/freeways.ts";
 import { smallOnes } from "../../packages/opencities/src/engine/heavy.ts";
 import { groundOf } from "../../packages/opencities/src/engine/hills.ts";
@@ -101,7 +101,7 @@ export async function makePlace({ id, folder, shared: whole, near, spans, touche
   // The map in squares, so the first view opens before the rest arrives.
   const stream = preview || STREAMED.has(place.id);
   const drawn = applyEdits(data, edits, place.center);
-  const { base, spots, rows, details } = cut(drawn, place.center, tilesOf(lookOf(place)), (id) => howKnown(id, facts, edits), stream, housesOf(folder, place));
+  const { base, spots, rows, details } = cut(drawn, place.center, tilesOf(lookOf(place)), (id) => howKnown(id, facts, edits), stream, housesOf(folder, place), (id) => useOf(facts[id]));
   // Solar panels lie on the roofs as they are drawn, so they are laid here, before the squares are taken apart.
   const sunny = existsSync(join(folder, "solar.json")) ? json(join(folder, "solar.json")) : { panels: [] }, share = shareOf(place)?.share;
   let solar = false;

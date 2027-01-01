@@ -1,4 +1,4 @@
-{"source":"OpenStreetMap contributors","license":"ODbL","read":"2026-12-31","timeZone":"America/New_York","raised":{},"buried":[],"shops":[
+{"source":"OpenStreetMap contributors","license":"ODbL","read":"2027-01-01","timeZone":"America/New_York","raised":{},"buried":[],"shops":[
 {"id":"n10181498264","name":"Nordstrom Rack","kind":"clothes","at":[27.92126,-82.32628],"address":"11201 Causeway Boulevard","website":"https://stores.nordstromrack.com/us/fl/brandon/11201-causeway-boulevard"},
 {"id":"n10181498265","name":"Total Wine","kind":"alcohol","at":[27.92141,-82.32599],"address":"11211 Causeway Boulevard","website":"https://www.totalwine.com/store-info/928","hours":"Mo-Th 09:00-22:00; Fr-Sa 09:00-23:00; Su 11:00-22:00"},
 {"id":"n10181498267","name":"Cadillac","kind":"car","at":[27.92376,-82.32786],"address":"11020 Causeway Boulevard"},
