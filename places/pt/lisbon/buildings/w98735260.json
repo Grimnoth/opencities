@@ -1,0 +1,75 @@
+{
+  "id": "w98735260",
+  "name": "Building in Arroios",
+  "by": "ee02217",
+  "shapeSources": [
+    "https://dados.gov.pt/pt/datasets/ortofotos-25-cm-portugal-continental-2025/",
+    "https://www.openstreetmap.org/way/98735260"
+  ],
+  "notes": "Clay tiles, in the color of the official aerial photo of 2025. The real roof is pitched around a small terrace and is drawn flat. The outline is OpenStreetMap's and the height is from the national laser scan. The corner is rounded as in that photo.",
+  "sections": [
+    {
+      "outline": [
+        [
+          38.7329134,
+          -9.1356556
+        ],
+        [
+          38.7329135,
+          -9.1356629
+        ],
+        [
+          38.7329126,
+          -9.1356702
+        ],
+        [
+          38.7329108,
+          -9.1356772
+        ],
+        [
+          38.7329082,
+          -9.1356837
+        ],
+        [
+          38.7329047,
+          -9.1356896
+        ],
+        [
+          38.7329005,
+          -9.1356947
+        ],
+        [
+          38.7328958,
+          -9.1356988
+        ],
+        [
+          38.7328277,
+          -9.1357479
+        ],
+        [
+          38.7327828,
+          -9.1356558
+        ],
+        [
+          38.7328052,
+          -9.135604
+        ],
+        [
+          38.7328232,
+          -9.135604
+        ],
+        [
+          38.7328187,
+          -9.1354773
+        ],
+        [
+          38.7328996,
+          -9.1354658
+        ]
+      ],
+      "top": 21.0,
+      "roof": "flat",
+      "roofColor": "#b0837c"
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "id": "w98735356",
+  "name": "Low building inside the block",
+  "by": "ee02217",
+  "shapeSources": [
+    "https://dados.gov.pt/pt/datasets/ortofotos-25-cm-portugal-continental-2025/",
+    "https://www.openstreetmap.org/way/98735356"
+  ],
+  "notes": "A low building inside the block with a flat gray roof, as in the official aerial photo of 2025. The outline is OpenStreetMap's. The scan has no roof for it, so it has the height of the building it is attached to.",
+  "sections": [
+    {
+      "outline": [
+        [
+          38.7323022,
+          -9.1357881
+        ],
+        [
+          38.7322663,
+          -9.1358284
+        ],
+        [
+          38.7322393,
+          -9.1356961
+        ],
+        [
+          38.7322663,
+          -9.135673
+        ],
+        [
+          38.7323785,
+          -9.13565
+        ],
+        [
+          38.7323516,
+          -9.1356673
+        ],
+        [
+          38.7322887,
+          -9.1357363
+        ]
+      ],
+      "top": 3.5,
+      "roof": "flat",
+      "windows": "none",
+      "roofColor": "#7e848a"
+    }
+  ]
+}
