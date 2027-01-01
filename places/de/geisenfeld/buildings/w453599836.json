@@ -1,0 +1,139 @@
+{
+ "id": "w453599836",
+ "name": "Regensburger Straße 53",
+ "by": "Soachkatzl",
+ "shapeSources": [
+  "https://download1.bayernwolke.de/a/lod2/citygml/692_5396.gml"
+ ],
+ "notes": "Walls, eaves and roofs follow the state's 3D model (LoD2). No open photo shows it from the street, so windows are estimated. The roof color is from the public aerial photo, the wall color is estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     48.6874864,
+     11.622214
+    ],
+    [
+     48.6874863,
+     11.6222109
+    ],
+    [
+     48.68748,
+     11.6222113
+    ],
+    [
+     48.6874803,
+     11.6222195
+    ],
+    [
+     48.6874821,
+     11.6222193
+    ],
+    [
+     48.6874838,
+     11.6222662
+    ],
+    [
+     48.6874978,
+     11.6222651
+    ],
+    [
+     48.6874979,
+     11.6222677
+    ],
+    [
+     48.6875991,
+     11.6222601
+    ],
+    [
+     48.6875973,
+     11.6222056
+    ]
+   ],
+   "top": 7.86,
+   "roofColor": "#6a5b51",
+   "roof": "slope",
+   "roofHeight": 3.37,
+   "slopeToward": 267,
+   "wall": "#efe9d6",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     48.6874979,
+     11.6222677
+    ],
+    [
+     48.6875,
+     11.6223257
+    ],
+    [
+     48.6876011,
+     11.6223173
+    ],
+    [
+     48.6875991,
+     11.6222601
+    ]
+   ],
+   "top": 7.86,
+   "roofColor": "#6a5b51",
+   "roof": "slope",
+   "roofHeight": 3.39,
+   "slopeToward": 87,
+   "wall": "#efe9d6",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     48.6875421,
+     11.6222583
+    ],
+    [
+     48.6875421,
+     11.6222692
+    ],
+    [
+     48.6875475,
+     11.6222692
+    ],
+    [
+     48.6875475,
+     11.6222583
+    ]
+   ],
+   "base": 7.09,
+   "top": 8.79,
+   "wall": "#9a5f45",
+   "roofColor": "#9a5f45",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     48.6875415,
+     11.6222573
+    ],
+    [
+     48.6875415,
+     11.6222702
+    ],
+    [
+     48.6875482,
+     11.6222702
+    ],
+    [
+     48.6875482,
+     11.6222573
+    ]
+   ],
+   "base": 8.79,
+   "top": 8.89,
+   "wall": "#4a4440",
+   "roofColor": "#4a4440",
+   "windows": "none"
+  }
+ ]
+}

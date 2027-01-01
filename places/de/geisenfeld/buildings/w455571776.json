@@ -1,0 +1,65 @@
+{
+ "id": "w455571776",
+ "name": "Gisostraße 21",
+ "by": "Soachkatzl",
+ "shapeSources": [
+  "https://download1.bayernwolke.de/a/lod2/citygml/692_5394.gml"
+ ],
+ "notes": "Walls, eaves and roofs follow the state's 3D model (LoD2). No open photo shows it from the street, so windows are estimated. The roof color is from the public aerial photo, the wall color is estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     48.6867293,
+     11.6215491
+    ],
+    [
+     48.6870546,
+     11.6215767
+    ],
+    [
+     48.6870595,
+     11.621441
+    ],
+    [
+     48.6867341,
+     11.6214133
+    ]
+   ],
+   "top": 7.9,
+   "roofColor": "#6a5b51",
+   "roof": "slope",
+   "roofHeight": 1.77,
+   "slopeToward": 273,
+   "wall": "#efe9d6",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     48.6867245,
+     11.621685
+    ],
+    [
+     48.6870497,
+     11.6217123
+    ],
+    [
+     48.6870546,
+     11.6215767
+    ],
+    [
+     48.6867293,
+     11.6215491
+    ]
+   ],
+   "top": 7.9,
+   "roofColor": "#6a5b51",
+   "roof": "slope",
+   "roofHeight": 1.77,
+   "slopeToward": 93,
+   "wall": "#efe9d6",
+   "windows": "separate"
+  }
+ ]
+}

@@ -1,0 +1,150 @@
+{
+ "id": "w453599808",
+ "name": "Regensburger Straße 45",
+ "by": "Soachkatzl",
+ "shapeSources": [
+  "https://download1.bayernwolke.de/a/lod2/citygml/692_5396.gml"
+ ],
+ "notes": "Walls, eaves and roofs follow the state's 3D model (LoD2). No open photo shows it from the street, so windows are estimated. The roof color is from the public aerial photo, the wall color is estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     48.6874981,
+     11.6202893
+    ],
+    [
+     48.6875454,
+     11.6204301
+    ],
+    [
+     48.6875688,
+     11.620412
+    ],
+    [
+     48.6875685,
+     11.6204112
+    ],
+    [
+     48.6875853,
+     11.6203982
+    ],
+    [
+     48.6875384,
+     11.6202582
+    ]
+   ],
+   "top": 9.48,
+   "roofColor": "#6a5b51",
+   "roof": "slope",
+   "roofHeight": 2.87,
+   "slopeToward": 333,
+   "wall": "#ece6d8",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     48.6874579,
+     11.6203202
+    ],
+    [
+     48.6875051,
+     11.6204602
+    ],
+    [
+     48.6875451,
+     11.6204293
+    ],
+    [
+     48.6874981,
+     11.6202893
+    ]
+   ],
+   "top": 9.48,
+   "roofColor": "#6a5b51",
+   "roof": "slope",
+   "roofHeight": 2.87,
+   "slopeToward": 153,
+   "wall": "#ece6d8",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     48.6875454,
+     11.6204301
+    ],
+    [
+     48.6875498,
+     11.6204433
+    ],
+    [
+     48.6875732,
+     11.6204252
+    ],
+    [
+     48.6875688,
+     11.620412
+    ]
+   ],
+   "top": 3.78,
+   "roofColor": "#6a5b51",
+   "roof": "slope",
+   "roofHeight": 0.25,
+   "slopeToward": 63,
+   "wall": "#ece6d8",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     48.68752,
+     11.6203557
+    ],
+    [
+     48.68752,
+     11.6203666
+    ],
+    [
+     48.6875254,
+     11.6203666
+    ],
+    [
+     48.6875254,
+     11.6203557
+    ]
+   ],
+   "base": 8.71,
+   "top": 10.41,
+   "wall": "#9a5f45",
+   "roofColor": "#9a5f45",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     48.6875193,
+     11.6203547
+    ],
+    [
+     48.6875193,
+     11.6203676
+    ],
+    [
+     48.6875261,
+     11.6203676
+    ],
+    [
+     48.6875261,
+     11.6203547
+    ]
+   ],
+   "base": 10.41,
+   "top": 10.51,
+   "wall": "#4a4440",
+   "roofColor": "#4a4440",
+   "windows": "none"
+  }
+ ]
+}

@@ -1,0 +1,328 @@
+{
+ "id": "w255591321",
+ "name": "Nordendstraße 10",
+ "by": "Soachkatzl",
+ "shapeSources": [
+  "https://download1.bayernwolke.de/a/lod2/citygml/692_5396.gml"
+ ],
+ "notes": "Walls, eaves and roofs follow the state's 3D model (LoD2). No open photo shows it from the street, so windows are estimated. The roof color is from the public aerial photo, the wall color is estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     48.6899158,
+     11.6123862
+    ],
+    [
+     48.6899681,
+     11.6123946
+    ],
+    [
+     48.6899758,
+     11.6122867
+    ],
+    [
+     48.6899235,
+     11.6122784
+    ]
+   ],
+   "top": 8.84,
+   "roofColor": "#826551",
+   "roof": "slope",
+   "roofHeight": 3.91,
+   "slopeToward": 6,
+   "wall": "#e6e3da",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     48.689914,
+     11.6122966
+    ],
+    [
+     48.6898671,
+     11.612289
+    ],
+    [
+     48.6898608,
+     11.6123773
+    ],
+    [
+     48.6899158,
+     11.6123862
+    ],
+    [
+     48.6899235,
+     11.6122784
+    ],
+    [
+     48.6899154,
+     11.6122772
+    ]
+   ],
+   "top": 8.84,
+   "roofColor": "#826551",
+   "roof": "slope",
+   "roofHeight": 4.12,
+   "slopeToward": 186,
+   "wall": "#e6e3da",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     48.6899092,
+     11.6124962
+    ],
+    [
+     48.6899365,
+     11.6125005
+    ],
+    [
+     48.6899375,
+     11.612486
+    ],
+    [
+     48.6899102,
+     11.6124816
+    ]
+   ],
+   "top": 3.73,
+   "roofColor": "#826551",
+   "roof": "slope",
+   "roofHeight": 0.12,
+   "slopeToward": 276,
+   "wall": "#e6e3da",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     48.6898568,
+     11.6124339
+    ],
+    [
+     48.6898772,
+     11.6124371
+    ],
+    [
+     48.6898745,
+     11.6124757
+    ],
+    [
+     48.6899091,
+     11.6124811
+    ],
+    [
+     48.6899157,
+     11.6123862
+    ],
+    [
+     48.6898608,
+     11.6123773
+    ]
+   ],
+   "top": 8.84,
+   "roofColor": "#826551",
+   "roof": "slope",
+   "roofHeight": 4.12,
+   "slopeToward": 186,
+   "wall": "#e6e3da",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     48.6899091,
+     11.6124811
+    ],
+    [
+     48.6899614,
+     11.612489
+    ],
+    [
+     48.6899681,
+     11.6123946
+    ],
+    [
+     48.6899157,
+     11.6123862
+    ]
+   ],
+   "top": 8.84,
+   "roofColor": "#826551",
+   "roof": "slope",
+   "roofHeight": 3.92,
+   "slopeToward": 6,
+   "wall": "#e6e3da",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     48.6899596,
+     11.612284
+    ],
+    [
+     48.6899758,
+     11.6122867
+    ],
+    [
+     48.6899817,
+     11.6122024
+    ],
+    [
+     48.6899656,
+     11.6121998
+    ]
+   ],
+   "top": 4.66,
+   "roofColor": "#826551",
+   "roof": "slope",
+   "roofHeight": 1.25,
+   "slopeToward": 6,
+   "wall": "#e6e3da",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     48.6899419,
+     11.6122812
+    ],
+    [
+     48.6899596,
+     11.612284
+    ],
+    [
+     48.6899656,
+     11.6121998
+    ],
+    [
+     48.6899478,
+     11.6121969
+    ]
+   ],
+   "top": 4.66,
+   "roofColor": "#826551",
+   "roof": "slope",
+   "roofHeight": 1.37,
+   "slopeToward": 186,
+   "wall": "#e6e3da",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     48.6899614,
+     11.612489
+    ],
+    [
+     48.689959,
+     11.6124886
+    ],
+    [
+     48.6899582,
+     11.6125041
+    ],
+    [
+     48.6899954,
+     11.6125098
+    ],
+    [
+     48.6899982,
+     11.6124715
+    ],
+    [
+     48.6899631,
+     11.6124662
+    ]
+   ],
+   "top": 4.01,
+   "roofColor": "#826551",
+   "roof": "slope",
+   "roofHeight": 1.21,
+   "slopeToward": 96,
+   "wall": "#e6e3da",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     48.6899631,
+     11.6124662
+    ],
+    [
+     48.6899982,
+     11.6124715
+    ],
+    [
+     48.6900009,
+     11.6124333
+    ],
+    [
+     48.6899658,
+     11.6124279
+    ]
+   ],
+   "top": 4.01,
+   "roofColor": "#826551",
+   "roof": "slope",
+   "roofHeight": 1.21,
+   "slopeToward": 276,
+   "wall": "#e6e3da",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     48.6899267,
+     11.6123711
+    ],
+    [
+     48.6899267,
+     11.612382
+    ],
+    [
+     48.6899321,
+     11.612382
+    ],
+    [
+     48.6899321,
+     11.6123711
+    ]
+   ],
+   "base": 7.09,
+   "top": 9.74,
+   "wall": "#9a5f45",
+   "roofColor": "#9a5f45",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     48.689926,
+     11.6123701
+    ],
+    [
+     48.689926,
+     11.612383
+    ],
+    [
+     48.6899328,
+     11.612383
+    ],
+    [
+     48.6899328,
+     11.6123701
+    ]
+   ],
+   "base": 9.74,
+   "top": 9.84,
+   "wall": "#4a4440",
+   "roofColor": "#4a4440",
+   "windows": "none"
+  }
+ ]
+}

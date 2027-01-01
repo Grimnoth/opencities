@@ -1,0 +1,143 @@
+{
+ "id": "w453599832",
+ "name": "Regensburger Straße 51",
+ "by": "Soachkatzl",
+ "shapeSources": [
+  "https://download1.bayernwolke.de/a/lod2/citygml/692_5396.gml"
+ ],
+ "notes": "Walls, eaves and roofs follow the state's 3D model (LoD2). No open photo shows it from the street, so windows are estimated. The roof color is from the public aerial photo, the wall color is estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     48.6875489,
+     11.6214727
+    ],
+    [
+     48.6875466,
+     11.6216395
+    ],
+    [
+     48.6875077,
+     11.6216405
+    ],
+    [
+     48.6875082,
+     11.6214726
+    ]
+   ],
+   "top": 11.04,
+   "roofColor": "#907d5e",
+   "roof": "slope",
+   "roofHeight": 3.52,
+   "slopeToward": 181,
+   "wall": "#efe9d6",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     48.6875466,
+     11.6216395
+    ],
+    [
+     48.6875489,
+     11.6214727
+    ],
+    [
+     48.6875818,
+     11.6214729
+    ],
+    [
+     48.6875809,
+     11.621554
+    ],
+    [
+     48.6875809,
+     11.6216386
+    ]
+   ],
+   "top": 11.04,
+   "roofColor": "#907d5e",
+   "roof": "slope",
+   "roofHeight": 2.96,
+   "slopeToward": 1,
+   "wall": "#efe9d6",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     48.68749,
+     11.621539
+    ],
+    [
+     48.6874897,
+     11.6216334
+    ],
+    [
+     48.6875077,
+     11.6216336
+    ],
+    [
+     48.6875082,
+     11.6215391
+    ]
+   ],
+   "top": 3.87,
+   "roofColor": "#907d5e",
+   "wall": "#efe9d6",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     48.6875362,
+     11.6215543
+    ],
+    [
+     48.6875362,
+     11.6215652
+    ],
+    [
+     48.6875416,
+     11.6215652
+    ],
+    [
+     48.6875416,
+     11.6215543
+    ]
+   ],
+   "base": 9.48,
+   "top": 11.94,
+   "wall": "#9a5f45",
+   "roofColor": "#9a5f45",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     48.6875355,
+     11.6215533
+    ],
+    [
+     48.6875355,
+     11.6215662
+    ],
+    [
+     48.6875422,
+     11.6215662
+    ],
+    [
+     48.6875422,
+     11.6215533
+    ]
+   ],
+   "base": 11.94,
+   "top": 12.04,
+   "wall": "#4a4440",
+   "roofColor": "#4a4440",
+   "windows": "none"
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+{"source":"OpenStreetMap contributors","license":"ODbL","read":"2027-01-01","style":"generic",
+"names":[
+["View Tower Road"],
+["महेन्द्र राज्मार्ग्","Mahendra Highway"],
+["IBR48 Road"],
+["Urlabari-Madhumalla Road"],
+["Village Cinema Line"],
+["Kashi Marga"]
+],
+"nodes":[
+1947356792,
+2670008455,
+3369569832,
+5049284715
+],
+"corners":[
+[26.662941,87.654190,0,48.8,1,94],
+[26.675950,87.636956,2,99.2,3,1.9],
+[26.663712,87.641081,4,5.9,1,91.3],
+[26.662970,87.653611,5,169.1,1,99.2]
+]}

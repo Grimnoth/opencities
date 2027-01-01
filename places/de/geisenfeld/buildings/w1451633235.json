@@ -1,0 +1,185 @@
+{
+ "id": "w1451633235",
+ "name": "Regensburger Straße 51a",
+ "by": "Soachkatzl",
+ "shapeSources": [
+  "https://download1.bayernwolke.de/a/lod2/citygml/692_5396.gml"
+ ],
+ "notes": "Walls, eaves and roofs follow the state's 3D model (LoD2). No open photo shows it from the street, so windows are estimated. The roof color is from the public aerial photo, the wall color is estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     48.6874841,
+     11.6220532
+    ],
+    [
+     48.6875286,
+     11.6219704
+    ],
+    [
+     48.6874737,
+     11.6219033
+    ]
+   ],
+   "top": 9.63,
+   "roofColor": "#8d7a57",
+   "roof": "slope",
+   "roofHeight": 2.3,
+   "slopeToward": 174,
+   "wall": "#e6e3da",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     48.6875286,
+     11.6219704
+    ],
+    [
+     48.6874841,
+     11.6220532
+    ],
+    [
+     48.6875925,
+     11.6220364
+    ],
+    [
+     48.6875376,
+     11.621969
+    ]
+   ],
+   "top": 9.63,
+   "roofColor": "#8d7a57",
+   "roof": "slope",
+   "roofHeight": 2.3,
+   "slopeToward": 84,
+   "wall": "#e6e3da",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     48.6874737,
+     11.6219033
+    ],
+    [
+     48.6875286,
+     11.6219704
+    ],
+    [
+     48.6875376,
+     11.621969
+    ],
+    [
+     48.6875822,
+     11.6218858
+    ]
+   ],
+   "top": 9.63,
+   "roofColor": "#8d7a57",
+   "roof": "slope",
+   "roofHeight": 2.3,
+   "slopeToward": 264,
+   "wall": "#e6e3da",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     48.6875871,
+     11.6219581
+    ],
+    [
+     48.6875925,
+     11.6220364
+    ],
+    [
+     48.6876072,
+     11.622034
+    ],
+    [
+     48.6876016,
+     11.6219559
+    ]
+   ],
+   "top": 3.53,
+   "roofColor": "#8d7a57",
+   "wall": "#e6e3da",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     48.6875376,
+     11.621969
+    ],
+    [
+     48.6875925,
+     11.6220364
+    ],
+    [
+     48.6875822,
+     11.6218858
+    ]
+   ],
+   "top": 9.63,
+   "roofColor": "#8d7a57",
+   "roof": "slope",
+   "roofHeight": 2.3,
+   "slopeToward": 354,
+   "wall": "#e6e3da",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     48.6875347,
+     11.621966
+    ],
+    [
+     48.6875347,
+     11.6219768
+    ],
+    [
+     48.68754,
+     11.6219768
+    ],
+    [
+     48.68754,
+     11.621966
+    ]
+   ],
+   "base": 8.76,
+   "top": 10.53,
+   "wall": "#9a5f45",
+   "roofColor": "#9a5f45",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     48.687534,
+     11.6219649
+    ],
+    [
+     48.687534,
+     11.6219779
+    ],
+    [
+     48.6875407,
+     11.6219779
+    ],
+    [
+     48.6875407,
+     11.6219649
+    ]
+   ],
+   "base": 10.53,
+   "top": 10.63,
+   "wall": "#4a4440",
+   "roofColor": "#4a4440",
+   "windows": "none"
+  }
+ ]
+}

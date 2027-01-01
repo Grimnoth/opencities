@@ -1,0 +1,98 @@
+{
+  "id": "np/dakshinkali",
+  "name": "Dakshinkali",
+  "region": "Bagmati Province",
+  "country": "Nepal",
+  "kind": "city",
+  "center": [
+    27.61,
+    85.2611
+  ],
+  "reach": 4000,
+  "population": 26372,
+  "populationSource": "https://www.citypopulation.de/en/nepal/mun/admin/kathmandu/2703__dakshinkali/",
+  "qualifies": "Dakshinkali has about 26,372 people.",
+  "osm": "node/2365554101",
+  "within": {
+    "city": "Kathmandu",
+    "wikidata": "Q3037",
+    "source": "https://en.wikipedia.org/wiki/Dakshinkali",
+    "checked": "2027-01-01"
+  },
+  "style": "nepal",
+  "maintainers": [
+    "meravi"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 11492,
+    "drawn": 11492,
+    "recorded": 0,
+    "floors": 275,
+    "guessed": 11217,
+    "sections": 79,
+    "bridges": 2,
+    "trees": 44500,
+    "mappedTrees": 1
+  },
+  "relief": 1118,
+  "built": "2027-01-01",
+  "added": "2027-01-01",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "World Bank Climate Change Knowledge Portal, ERA5 0.25 degree (contains modified Copernicus Climate Change Service information)",
+      "license": "CC BY 4.0",
+      "url": "https://datacatalog.worldbank.org/search/dataset/0065626/climate-change-knowledge-portal-observed-climate-data-era5-0-25-degree",
+      "used": "Average rain and warmth, for how wild grass looks"
+    }
+  ],
+  "private": [
+    "w206807573",
+    "w341197823",
+    "w964913471",
+    "w964913472"
+  ],
+  "view": {
+    "at": [
+      27.61,
+      85.2611
+    ],
+    "facing": 35,
+    "distance": 600,
+    "rise": 0.35
+  },
+  "landmarks": [
+    {
+      "id": "w342235371",
+      "name": "dukuchhap health post"
+    },
+    {
+      "id": "w517508238",
+      "name": "Kevin Rohan Memorial Eco Foundation (library building)"
+    },
+    {
+      "id": "w342341544",
+      "name": "Healthclinik of Kevin Rohan Memorial Eco Foundation"
+    },
+    {
+      "id": "w341338686",
+      "name": "Dolphin Magic School"
+    },
+    {
+      "id": "w344309570",
+      "name": "shrada vakti academy"
+    }
+  ]
+}
