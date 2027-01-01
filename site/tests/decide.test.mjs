@@ -3,6 +3,9 @@ import test from "node:test";
 import { alone, ask, decide } from "../src/lib/ask.ts";
 import { aged, BATCH, batchOf, closedSince, doesOf, isSent, LATEST, saidOf, SPARE, submit, undo, undoOf, withoutGo } from "../src/lib/decide.ts";
 import { leave } from "../src/lib/one.ts";
+import { release, releaseOf } from "../src/lib/decide.ts";
+import { lastHold } from "../src/lib/queue.ts";
+import { recordOf } from "../src/lib/decisions.ts";
 import { clearedBy, mergersOf, objection } from "../scripts/auto-merge.mjs";
 import { answers, keptOf, MARKER, restore } from "../src/lib/decisions.ts";
 
@@ -21,7 +24,7 @@ function hub(pulls, { me = "andyszy", main = [MAIN], before = () => {}, refuse =
     const c = claude(s.number, ...s.claude), status = { mark: s.mark, claude: c, context: s.mark };
     return { number: s.number, headRefOid: s.head, isDraft: !!s.draft, mergeable: s.mergeable, author: { login: s.author }, labels: all(s.labels.map((name) => ({ name }))), assignees: all(s.assigned.map((login) => ({ login }))), reviewRequests: all([]), reviews: all(s.reviews), comments: all(s.comments),
       commits: { nodes: [{ commit: { committedDate: iso(START - 1e7), status, statusCheckRollup: { contexts: { nodes: [...s.checks, c] } } } }] }, state: s.state, baseRefName: s.base ?? "main", headRefName: s.branch, body: s.body, tags: all(s.labels.map((name) => ({ name }))), said: { ...all(s.comments), ...s.said }, judged: { ...all(s.reviews), ...s.judged }, released: all(s.released), shut: { nodes: s.shut ? [{ actor: { login: s.shut } }] : [] },
-      changed: s.changed ?? all(s.files.map((path) => ({ path, changeType: "MODIFIED" }))), newest: { nodes: [{ commit: { oid: s.head, status, statusCheckRollup: { contexts: { totalCount: 4 } } } }] } };
+      holds: s.holds, changed: s.changed ?? all(s.files.map((path) => ({ path, changeType: "MODIFIED" }))), newest: { nodes: [{ commit: { oid: s.head, status, statusCheckRollup: { contexts: { totalCount: 4 } } } }] } };
   };
   /** A mark on a commit, as a train and this page write it. The commit keeps all of them. */
   const history = [], put = (sha, body, login, from = at.now) => { const m = { context: body.context ?? "train", state: body.state, description: body.description, createdAt: iso(from), creator: { __typename: "User", login } }; history.unshift({ sha, context: m.context, state: m.state, created_at: m.createdAt, creator: { login } }); for (const p of state.values()) if (p.head === sha) p.mark = { ...m, state: m.state.toUpperCase(), targetUrl: body.target_url }; };
@@ -42,7 +45,10 @@ function hub(pulls, { me = "andyszy", main = [MAIN], before = () => {}, refuse =
       wrote.push(`${method} ${path} ${body.body ?? body.state}`);
       const n = +/(?:issues|pulls)\/(\d+)/.exec(path)?.[1], s = state.get(n);
       let url;
-      if (path.endsWith("/comments")) url = say(n, me, body.body).url;
+      if (method === "DELETE" && path.endsWith("/labels/hold")) {
+        s.labels = s.labels.filter((l) => l !== "hold");
+        s.holds.nodes.push({ __typename: "UnlabeledEvent", id: "off", label: { name: "hold" }, createdAt: iso(at.now), actor: { login: me } });
+      } else if (path.endsWith("/comments")) url = say(n, me, body.body).url;
       else if (path.endsWith("/reviews")) { url = `${PR}/${n}#pullrequestreview-1`; s.reviews.push(word(me, { state: "CHANGES_REQUESTED", body: body.body, url, submittedAt: iso(at.now), commit: { oid: body.commit_id } })); }
       else if (path.startsWith("statuses/")) put(path.slice(9), body, me);
       else { s.state = body.state.toUpperCase(); if (s.state === "CLOSED") s.shut = me; }
@@ -63,6 +69,92 @@ async function send(h, decisions, more = {}) {
 }
 const card = (number, more = {}) => ({ author: { __typename: "User", login: "william-wei-zhu" }, editor: null, authorAssociation: "OWNER", lastEditedAt: null, id: "k", url: `${PR}/${number}#issuecomment-9`, createdAt: iso(START - 5e6), updatedAt: iso(START - 5e6), body: `${MARKER}\n**OpenCities decision card** for /dev/queue\n\n\`\`\`json\n${JSON.stringify({ sha: headOf(number), kind: "engine", summary: "Remembers roofs.", evidence: [], risk: "Memory.", recommendation: "Go", options: ["Go", "Not yet", "No"], ...more })}\n\`\`\`\n` });
 const cardKey = (number) => `${PR}/${number}#issuecomment-9@${iso(START - 5e6)}`;
+
+const held = () => ({ number: 1, labels: ["hold", "other"], holds: all([{ __typename: "LabeledEvent", id: "event", label: { name: "hold" }, createdAt: iso(START - 5000), actor: { login: "ana" } }]) });
+const lift = (h, more = {}, permission = true) => release({ decision: said(1), event: "event", record: "", confirmed: true, approve: false, ...more }, h.tools, async () => permission);
+test("a hold belongs to its latest label event and only the applying actor's own note", () => {
+  const events = held().holds, hold = lastHold(events);
+  const note = { createdAt: iso(START), author: { login: "ana" }, body: "Hold: Verify source\nOwner: @ana\nRelease when: confirmed", url: "url", updatedAt: "date" };
+  assert.deepEqual(recordOf(hold, [note]), { event: "event", key: "url@date", reason: "Verify source", owner: "@ana", condition: "confirmed" });
+  assert.equal(recordOf(hold, [{ ...note, createdAt: iso(START - 6000) }, { ...note, editor: { login: "other" } }, { ...note, author: { login: "other" } }]), undefined);
+  events.nodes.push({ ...events.nodes[0], __typename: "UnlabeledEvent" });
+  assert.equal(lastHold(events), null);
+});
+test("release compares the same 30 comments as the queue, while still checking all assignments", async () => {
+  const note = { author: { login: "ana" }, createdAt: iso(START - 1000), lastEditedAt: null, body: "Hold: Verify source", url: "url", updatedAt: iso(START - 1000) };
+  const comments = [note, ...Array(30).fill({ ...note, body: "Update" })];
+  assert.deepEqual(await lift(hub([{ ...held(), comments }])), { released: true });
+  assert.equal((await lift(hub([{ ...held(), comments: comments.slice(0, 30) }]))).blocked.why, "moved");
+});
+test("only explicit confirmed release removes the one label, with no approval", async () => {
+  const h = hub([held()]);
+  assert.equal(releaseOf({ release: { decision: said(1), event: "", confirmed: true, approve: false, record: "" } }), null);
+  assert.equal((await send(h, [said(1)]))[1].why, "hold");
+  assert.deepEqual(await lift(h, { confirmed: false }), { released: false });
+  assert.deepEqual(h.wrote, []);
+  assert.deepEqual(await lift(h), { released: true });
+  assert.deepEqual(h.state.get(1).labels, ["other"]);
+  assert.equal(h.wrote.length, 1);
+});
+test("plain release rechecks comments at confirmation and respects outstanding change requests", async () => {
+  const h = hub([held()]);
+  assert.deepEqual(await lift(h, { confirmed: false }), { released: false });
+  h.say(1, "mia", "Still blocked, don't release.");
+  assert.deepEqual(await lift(h), { released: false, blocked: { why: "spoke", who: "mia" } });
+  assert.deepEqual(h.wrote, []);
+  const asked = hub([{ ...held(), reviews: [{ author: { __typename: "User", login: "mia" }, authorAssociation: "MEMBER", state: "CHANGES_REQUESTED", submittedAt: iso(START - 1000), lastEditedAt: null }] }]);
+  assert.deepEqual(await lift(asked), { released: false, blocked: { why: "changes", who: "mia" } });
+  assert.deepEqual(asked.wrote, []);
+});
+test("release refuses stale evidence, permissions, assignments, changed heads and existing clearances", async () => {
+  for (const change of [{ head: MAIN }, { holds: all([]) }, { assigned: ["other"] }, { mark: { state: "SUCCESS" } }, { labels: [] }]) {
+    const h = hub([held()], { before: (n, s) => { if (n === 2) Object.assign(s.get(1), change); } });
+    assert.ok((await lift(h)).blocked);
+    assert.deepEqual(h.wrote, []);
+  }
+  const h = hub([held()]);
+  assert.ok((await lift(h, {}, false)).blocked);
+  assert.ok((await lift(h, { event: "previous" })).blocked);
+  assert.ok((await lift(h, { record: "edited" })).blocked);
+  assert.equal((await lift(hub([held()], { me: "mia" }))).blocked.why, "role");
+  assert.deepEqual(h.wrote, []);
+});
+test("release and approve checks Go before deleting, then runs a fresh Go after removal", async () => {
+  const approve = { approve: true };
+  for (const change of [{ draft: true }, { checks: checks("FAILURE") }, { claude: ["FAILURE", "No"] }, { files: [".github/workflows/check.yml"] }]) {
+    const h = hub([{ ...held(), ...change }]);
+    assert.ok((await lift(h, approve)).blocked);
+    assert.deepEqual(h.wrote, []);
+  }
+  const h = hub([held()]);
+  assert.deepEqual(await lift(h, approve), { released: true, approval: { number: 1, ok: "train" } });
+  assert.equal(h.train(1), "takes it");
+  assert.ok(h.state.get(1).mark.createdAt > h.state.get(1).holds.nodes.at(-1).createdAt);
+  const changed = hub([held()], { before: (n, s) => { if (n === 3) s.get(1).head = MAIN; } });
+  assert.deepEqual(await lift(changed, approve), { released: true, approval: { number: 1, why: "moved" } });
+  assert.equal(changed.wrote.length, 1);
+  const lost = hub([held()], { refuse: () => "lost" });
+  assert.equal((await lift(lost, approve)).released, null);
+  assert.equal(lost.wrote.length, 1);
+});
+
+test("a returning hold, a lost permission or refused approval is never reported as a successful Go", async () => {
+  const h = hub([held()], { before: (n, s) => {
+    if (n === 3) {
+      const p = s.get(1);
+      p.labels.push("hold");
+      p.holds.nodes.push({ ...p.holds.nodes[0], id: "replacement" });
+    }
+  } });
+  assert.deepEqual(await lift(h, { approve: true }), { released: null });
+  assert.equal(h.wrote.length, 1);
+  const refused = hub([held()], { refuse: (method) => method === "POST" ? 403 : 0 });
+  assert.deepEqual(await lift(refused, { approve: true }), { released: true, approval: { number: 1, why: "look" } });
+  const dropped = hub([held()]);
+  let calls = 0;
+  assert.deepEqual(await release({ decision: said(1), event: "event", record: "", confirmed: true, approve: true }, dropped.tools, async () => ++calls === 1), { released: true, blocked: { why: "role" } });
+  assert.equal(dropped.wrote.length, 1);
+});
 
 test("each choice is carried out on GitHub in the person's own name, and a merge train takes the Go", async () => {
   const h = hub([{ number: 1 }, { number: 2 }, { number: 3 }, { number: 4 }]);

@@ -1,0 +1,115 @@
+{
+ "id": "w452764171",
+ "name": "Ingolstädter Straße 1",
+ "by": "Soachkatzl",
+ "shapeSources": [
+  "https://download1.bayernwolke.de/a/lod2/citygml/690_5394.gml"
+ ],
+ "notes": "Walls, eaves and roofs follow the state's 3D model (LoD2). No open photo shows it from the street, so windows are estimated. The roof color is from the public aerial photo, the wall color is estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     48.6835507,
+     11.5982404
+    ],
+    [
+     48.6836043,
+     11.5982595
+    ],
+    [
+     48.6836394,
+     11.5980348
+    ],
+    [
+     48.6835857,
+     11.5980157
+    ]
+   ],
+   "top": 10.04,
+   "roofColor": "#9c7b64",
+   "roof": "slope",
+   "roofHeight": 5.48,
+   "slopeToward": 193,
+   "wall": "#e6e3da",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     48.6836043,
+     11.5982595
+    ],
+    [
+     48.6836557,
+     11.5982778
+    ],
+    [
+     48.6836908,
+     11.598053
+    ],
+    [
+     48.6836394,
+     11.5980348
+    ]
+   ],
+   "top": 10.04,
+   "roofColor": "#9c7b64",
+   "roof": "slope",
+   "roofHeight": 5.23,
+   "slopeToward": 13,
+   "wall": "#e6e3da",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     48.683618,
+     11.5981413
+    ],
+    [
+     48.683618,
+     11.5981521
+    ],
+    [
+     48.6836234,
+     11.5981521
+    ],
+    [
+     48.6836234,
+     11.5981413
+    ]
+   ],
+   "base": 9.12,
+   "top": 10.94,
+   "wall": "#9a5f45",
+   "roofColor": "#9a5f45",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     48.6836174,
+     11.5981402
+    ],
+    [
+     48.6836174,
+     11.5981532
+    ],
+    [
+     48.6836241,
+     11.5981532
+    ],
+    [
+     48.6836241,
+     11.5981402
+    ]
+   ],
+   "base": 10.94,
+   "top": 11.04,
+   "wall": "#4a4440",
+   "roofColor": "#4a4440",
+   "windows": "none"
+  }
+ ]
+}

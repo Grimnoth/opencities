@@ -4,8 +4,8 @@ import { treeVariation } from "../scenery-format.mjs";
 import { OPEN, shapeIn, PALM, SPREADING, tallOf } from "../tree-shapes.mjs";
 import type { Roads } from "./roads.ts";
 
-/** An upright post: a trunk, a lamp, a traffic light, a postbox or a street sign. */
-export type Post = { x: number; z: number; r: number; tall: number; to?: { x: number; z: number }; /** A tree's whole height, the shape of its crown, and which way it is turned. */ high?: number; shape?: number; turn?: number };
+/** An upright post: a trunk, a lamp, a traffic light, a utility pole, a postbox or a street sign. */
+export type Post = { x: number; z: number; r: number; tall: number; utility?: boolean; to?: { x: number; z: number }; /** A tree's whole height, the shape of its crown, and which way it is turned. */ high?: number; shape?: number; turn?: number };
 /** A hydrant, bin, bench, planter or Wallace fountain. Before it turns, its front faces -z. */
 export type Furnishing = { kind: "hydrant" | "bin" | "bench" | "planter" | "wallace"; x: number; y: number; z: number; turn: number; posts: Post[] };
 /** A car in traffic. `sin` and `cos` point where it goes. */
@@ -18,7 +18,8 @@ export const CAR = { wide: 0.95, long: 2.2, tall: 1.4 };
 /** The things in the street that stop people and cars, besides buildings. */
 export function thingsOf(ground: Ground, roads: Roads) {
   const trees = new Map<number, Post[]>(), posts = new Map<number, Post[]>(), boxes = new Map<number, Post[]>(), signs = new Map<number, Post[]>(), hedges = new Map<number, Post[]>(), fences = new Map<number, Post[]>(), onRoad = new Map<Post, boolean>();
-  const furniture = new Map<number, Post[]>();
+  const furniture = new Map<number, Post[]>(), power = new Map<number, Post[]>();
+  let poles: Post[] = [];
   const cars: Block[] = [];
   let lamps: Post[] = [], mail: Post[] = [], named: Post[] = [], furnishings: Furnishing[] = [], revision = 0, changes = 0, planting = 0;
   /** One number for each square. Text took twice as long, and Warsaw has 178,000 trees to sort when someone starts to walk. */
@@ -57,6 +58,12 @@ export function thingsOf(ground: Ground, roads: Roads) {
     },
     /** The postboxes that stand now. Where they stand is real, so street signs and furniture keep out of their way. */
     box(list: Post[]) { mail = list; revision++; changes++; boxes.clear(); for (const p of list) put(boxes, p); },
+    power(list: Post[]) { poles = list; revision++; changes++; power.clear(); for (const p of list) put(power, p); },
+    nearPole(x: number, z: number) {
+      for (let i = Math.floor((x - 1) / CELL); i <= Math.floor((x + 1) / CELL); i++) for (let j = Math.floor((z - 1) / CELL); j <= Math.floor((z + 1) / CELL); j++)
+        for (const p of power.get(square(i, j)) ?? []) if (Math.hypot(p.x - x, p.z - z) < 1) return true;
+      return false;
+    },
     /** The hedges and shrubs close by, each as a row of posts. */
     hedge(list: Post[]) { hedges.clear(); for (const p of list) put(hedges, p); },
     /** The fences and walls close by, each as short straight pieces. A piece is listed at both of its ends, so it is found from either. */
@@ -66,14 +73,14 @@ export function thingsOf(ground: Ground, roads: Roads) {
     /** Goes up when anything in `standing` may have changed, street signs too. */
     get changes() { return changes; },
     get planting() { return planting; },
-    get standing() { return [...lamps, ...mail, ...named]; },
+    get standing() { return [...lamps, ...mail, ...named, ...poles]; },
     /** The street furniture within about 150 m, farther than it is drawn, so people can plan their way around it. */
     furnish(list: Furnishing[]) { furnishings = list; furniture.clear(); for (const { posts } of list) for (const p of posts) put(furniture, p); },
     get furniture() { return furnishings; },
     /** Leave room for lamps, signals, street plate posts, postboxes and tree trunks, and with `names` for street signs too. */
     clear(x: number, z: number, half = 0, names = false) {
       const room = 1.2 + half;
-      for (let i = Math.floor((x - room) / CELL); i <= Math.floor((x + room) / CELL); i++) for (let j = Math.floor((z - room) / CELL); j <= Math.floor((z + room) / CELL); j++) for (const from of names ? [trees, posts, boxes, signs] : [trees, posts, boxes]) {
+      for (let i = Math.floor((x - room) / CELL); i <= Math.floor((x + room) / CELL); i++) for (let j = Math.floor((z - room) / CELL); j <= Math.floor((z + room) / CELL); j++) for (const from of names ? [trees, posts, boxes, power, signs] : [trees, posts, boxes, power]) {
         for (const p of from.get(square(i, j)) ?? []) if (Math.hypot(x - p.x, z - p.z) < room) return false;
       }
       return true;
@@ -89,7 +96,7 @@ export function thingsOf(ground: Ground, roads: Roads) {
     /** Moves a round body out of anything it is in. Returns whether it touched something. */
     push(p: Spot, radius: number, tall: number) {
       let touched = false;
-      for (let i = Math.floor((p.x - 2) / CELL); i <= Math.floor((p.x + 2) / CELL); i++) for (let j = Math.floor((p.z - 2) / CELL); j <= Math.floor((p.z + 2) / CELL); j++) for (const from of [trees, posts, boxes, signs, furniture, hedges, fences]) for (const t of from.get(square(i, j)) ?? []) {
+      for (let i = Math.floor((p.x - 2) / CELL); i <= Math.floor((p.x + 2) / CELL); i++) for (let j = Math.floor((p.z - 2) / CELL); j <= Math.floor((p.z + 2) / CELL); j++) for (const from of [trees, posts, boxes, power, signs, furniture, hedges, fences]) for (const t of from.get(square(i, j)) ?? []) {
         let { x, z } = t;
         // A railing spans the gap between its posts.
         const ex = t.to ? t.to.x - x : 0, ez = t.to ? t.to.z - z : 0, long = Math.hypot(ex, ez);

@@ -1,0 +1,28 @@
+{"source":"OpenStreetMap contributors","license":"ODbL","read":"2027-01-01","style":"generic",
+"names":[
+["1989 Yala Jala Sadak"],
+["Godavari Phulchoki Marg"],
+["Godawari - Bisankhunarayan Road"],
+["Siddhipur Thaiba Road"],
+["Kare Road"],
+["Phulchoki Road"],
+["ग्वार्को-लामाटार","Gwarko-Lamatar"],
+["ग्वार्को-लामाटार सडक","Gwarko-Lamatar"],
+["Satdobato-Godawari Road"]
+],
+"nodes":[
+1667083890,
+1667088608,
+3478173947,
+3637165387,
+11045791134,
+11045791152
+],
+"corners":[
+[27.594119,85.378313,0,133.9,1,160.3],
+[27.624840,85.348128,2,88.5,3,25],
+[27.622917,85.348493,4,34,5,127.2],
+[27.628029,85.395325,6,132.1,7,136],
+[27.594474,85.377871,0,128.9,2,29.4],
+[27.624820,85.348022,2,78.3,8,130.8]
+]}

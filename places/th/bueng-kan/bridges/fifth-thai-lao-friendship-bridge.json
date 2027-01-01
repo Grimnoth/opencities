@@ -1,0 +1,69 @@
+{
+ "id": "fifth-thai-lao-friendship-bridge",
+ "name": "Fifth Thai–Lao Friendship Bridge",
+ "by": "MrBigleg",
+ "type": "stayed",
+ "facts": {},
+ "deck": 28,
+ "width": 14,
+ "towerWidth": 17.4,
+ "color": "#dad8d0",
+ "towerColor": "#cfccc2",
+ "stays": 8,
+ "backStays": "sides",
+ "crossbars": [
+  24.5
+ ],
+ "legThickness": 1,
+ "attach": [
+  36,
+  44
+ ],
+ "towers": [
+  {
+   "at": [
+    18.404519,
+    103.567246
+   ],
+   "top": 46
+  },
+  {
+   "at": [
+    18.405768,
+    103.567778
+   ],
+   "top": 46
+  },
+  {
+   "at": [
+    18.407018,
+    103.56831
+   ],
+   "top": 46
+  },
+  {
+   "at": [
+    18.408268,
+    103.568842
+   ],
+   "top": 46
+  }
+ ],
+ "ends": [
+  [
+   18.403852,
+   103.566962
+  ],
+  [
+   18.408934,
+   103.569126
+  ]
+ ],
+ "shapeSources": [
+  "https://www.vientianetimes.org.la/freeContent/FreeConten211_Fifthlao.php",
+  "https://kpl.gov.la/En/detail.aspx?id=91802",
+  "https://www.openstreetmap.org/way/1560872253",
+  "https://planetarycomputer.microsoft.com/dataset/sentinel-2-l2a"
+ ],
+ "notes": "Plain towers and cables on purpose, because the design is recent. The type and the 17.4 m width are published. No page gives the heights. The towers' spots, and about 20 m from the river to the road and 37 m to their tops, are measured from shadows in 15 clear Sentinel-2 pictures of late 2026. Two legs per tower and 8 cables a side are guesses. Heights count from the map's lowest ground, 8.5 m under the river here."
+}

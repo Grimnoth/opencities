@@ -6,9 +6,9 @@ import test from "node:test";
 import { addFootpaths, kindOf, pathsFrom, squaresFrom } from "../src/builder/footpaths.mjs";
 import { project } from "../src/builder/geo.mjs";
 import { checkFootpaths } from "../src/check.mjs";
-import { cellsOf, layCell, walkingIn } from "../src/engine/footpaths.ts";
+import { buildFootpaths, cellsOf, layCell, walkingIn } from "../src/engine/footpaths.ts";
 import { FROM } from "../src/engine/footpath-kinds.mjs";
-import { unpack } from "../src/engine/garden-kinds.mjs";
+import { pack, unpack } from "../src/engine/garden-kinds.mjs";
 
 const place = { center: [37.87, -122.26], reach: 1000 }, { from, exact } = project(place.center);
 const spot = ([x, y]) => { const p = from([x * 2, y * 2]); return [p.lon, p.lat]; };
@@ -106,4 +106,14 @@ test("the outline of a square is no street for cars, and a path that only people
   assert.equal(walkingIn(run(cellsOf(fileOf([], squares), place.center)))([5, -60, -60, 60, -60]), true);
   const closed = { access_type: "denied", when: null, between: null }, foot = (recognized) => ({ access_restrictions: [closed, { access_type: "allowed", when: { mode: ["foot"], recognized } }] });
   assert.deepEqual([foot(null), foot(["as_private"]), { access_restrictions: [closed] }].map((a) => pathsFrom([row("w1", [[0, 0], [50, 0]], a)], place).length), [1, 0, 0]);
+});
+
+test("the graphics chip gets ready with the paint of the paths before the first one is drawn", async () => {
+  const file = { paths: [["w1", "stone", pack([[0, 0], [0, 0.001]]), 2]], squares: [] }, asked = [];
+  const ready = async (what) => what.traverse((o) => { if (o.isMesh && o.geometry.getAttribute("position").count > 0) asked.push(o.material); });
+  const made = await buildFootpaths(file, [0, 0], () => 0, { defines: {}, uniforms: {} }, false, [], async () => {}, ready);
+  while (made.follow(0, 0, 100)) ;
+  assert.ok(made.group.children.length > 0);
+  for (const mesh of made.group.children) assert.ok(asked.includes(mesh.material));
+  made.dispose();
 });
