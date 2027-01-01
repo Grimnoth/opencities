@@ -33,10 +33,13 @@ These five pull requests are **open**, not on `main`:
 | [#1957](https://github.com/william-wei-zhu/opencities/pull/1957) | Step 1: define requests and check the “Speed comparison” notice in `site/scripts/mini/timing.mjs` before deciding whether to time an opening. No dispatch or execution. |
 | [#1958](https://github.com/william-wei-zhu/opencities/pull/1958) | Step 2, independent of step 1: install in standby. Keep #1951's picker and pagination when bringing the two together. |
 
-1. **Step 1a is prepared, not open.** After #1957, change only
-   [frames.yml](../.github/workflows/frames.yml) so its `answer` job emits
-   the “Speed comparison” notice described below. The change cannot vouch
-   for itself because it edits the check. A maintainer merges it by hand.
+1. **Step 1a must land before any worker uses either check answer to
+   dispatch or skip an opening.** Have the `answer` job in
+   [frames.yml](../.github/workflows/frames.yml) emit the “Speed comparison”
+   notice described below. Keep artifact output from creating notices,
+   validate the planned place IDs and test that duplicate notices are
+   rejected. The change edits the check and cannot vouch for itself.
+   A maintainer merges it by hand.
 2. **Try standby** on a clean second Mac after #1958, as below.
 3. **Share claims and show who is working.** Bring in #1940 and #1951.
    Test two workers racing, sleeping and losing replies. Drain the old
@@ -167,12 +170,14 @@ William can change it.
   Discard interrupted timings. Pictures can run under load. The Mac's owner
   reviews and posts them, not the worker.
 
-For **openings**, wait for the newest Frames run. Attempt numbers order
+For **openings**, no honest run writes the record today. Until 1a lands,
+every opening needs explicit places and a public reason from a writer.
+
+After 1a, wait for the newest Frames run. Attempt numbers order
 only retries of the same run ID. Before accepting either answer, #1957
 requires exactly one “Speed comparison” notice from the `answer` job.
 It must match the pull request number, `main`, the independently resolved
-merge base of `main` and the head, and the head commit itself. Frames emits
-no such notice today, so #1957 cannot skip any opening yet.
+merge base of `main` and the head, and the head commit itself.
 
 On yes use the check's places, walk and night settings. On a verified no,
 skip with a link only for a branch in this repository. **Forks still cannot
