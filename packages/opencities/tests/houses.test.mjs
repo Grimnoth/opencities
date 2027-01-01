@@ -121,6 +121,28 @@ test("fronts have real corners and stay within the limit of triangles", () => {
   }
 });
 
+test("a tall Georgian front on Beacon Hill has finite windows all the way up", () => {
+  const part = [40, 0, 0, 0, 0, 4, "", "", 116077, "w405903337", 1869, 123, 1853, 121, 1859, 94, 1876, 96];
+  const rows = [{ b: [], p: [part], t: [], h: { georgian: [[116077, 0, 2, 5, 145, 0, 0]] } }];
+  for (const small of [true, false]) {
+    const meshes = [...houseFronts(rows, () => 0, 930, -60, true, small)].filter(Boolean);
+    assert.ok(meshes.length);
+    for (const g of meshes) assert.ok(g.attributes.position.array.every(Number.isFinite));
+  }
+});
+
+test("an invalid front leaves the underlying wall and its neighbors intact", () => {
+  const styled = dress("georgian"), marks = marksOf(styled, "georgian");
+  const draw = (m, ground) => [...houseFronts([{ b: [], p: styled.whole, t: [], h: { georgian: m } }], ground, 12, 0, true, false)].filter(Boolean);
+  const expected = draw(marks.slice(1), () => 0);
+  assert.ok(expected.length);
+  for (const height of [NaN, 1e40]) {
+    const actual = draw(marks, (x) => x < 1 ? height : 0);
+    assert.deepEqual(actual.map((g) => g.attributes.position.array), expected.map((g) => g.attributes.position.array));
+    assert.deepEqual(actual.map((g) => g.index.array), expected.map((g) => g.index.array));
+  }
+});
+
 test("upright pieces count as wall, so lamps light them and snow stays off", () => {
   for (const name of DRAWN) {
     const styled = dress(name, row(18)), h = {};
