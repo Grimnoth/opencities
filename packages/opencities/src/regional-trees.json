@@ -1,0 +1,106 @@
+{
+  "about": "The usual trees of each region, for places whose own lists and the map don't say which trees they have. `npm run new` and `npm run woods` give them to every tree without a species, as `woods` in place.json does, and a place's own `woods` comes first. The first region in the list that holds a place's center, for its country and kind, counts. Every page listed as a source was opened, and shares that no page gives are estimates.",
+  "regions": [
+    {
+      "id": "th-north-park",
+      "name": "the forests of northern Thailand's hills",
+      "country": "Thailand",
+      "kind": "park",
+      "about": "Doi Inthanon's study names the forest of each height. Above 850 m its transition forest has chestnut-oaks, needlewood and the Khasi pine. Below that, mixed deciduous forest with teak, ironwood and crape myrtle, and dry dipterocarp forest. Burmese padauk grows in the north's mixed forest too. The shares are estimates.",
+      "area": [[20.6,97.2],[20.6,101.5],[18.3,101.5],[17.9,102.2],[17,102.2],[17.1,101.4],[17.3,100.5],[17.3,99.3],[15,99],[15,97.2]],
+      "woods": [
+        {"mix":{"Castanopsis":0.4,"Schima wallichii":0.3,"Pinus kesiya":0.3},"above":850,"source":"https://www.jstage.jst.go.jp/article/tropics/12/2/12_2_85/_article","checked":"2026-12-31"},
+        {"mix":{"Tectona grandis":0.3,"Xylia xylocarpa":0.25,"Lagerstroemia calyculata":0.2,"Pterocarpus macrocarpus":0.15,"Dipterocarpus tuberculatus":0.1},"source":["https://www.jstage.jst.go.jp/article/tropics/12/2/12_2_85/_article","https://kuojs.lib.ku.ac.th/index.php/tferj/article/view/6135","https://kuojs.lib.ku.ac.th/index.php/tferj/article/view/6070"],"checked":"2026-12-31"}
+      ]
+    },
+    {
+      "id": "th-khao-yai",
+      "name": "Khao Yai's evergreen forest",
+      "country": "Thailand",
+      "kind": "park",
+      "about": "The park's own page and the ForestGEO plot at Mo Singto name these trees and palms. The weights are estimates for this mix, not stem counts from the plot.",
+      "area": [[14.65,100.95],[14.65,101.85],[14.05,101.85],[14.05,100.95]],
+      "woods": [
+        {"mix":{"Hopea odorata":0.2,"Dipterocarpus gracilis":0.2,"Tetrameles nudiflora":0.15,"Lagerstroemia calyculata":0.15,"Areca triandra":0.08,"Corypha lecomtei":0.02},"source":["https://khaoyainationalpark.com/en/about/forests","https://forestgeo.si.edu/sites/asia/mo-singto"],"checked":"2026-12-31"}
+      ]
+    },
+    {
+      "id": "th-khao-sok",
+      "name": "Khao Sok's rain forest",
+      "country": "Thailand",
+      "kind": "park",
+      "about": "The ASEAN Centre for Biodiversity names the trees with the highest importance in its moist evergreen forest. Their shares are estimates.",
+      "area": [[9.35,98.35],[9.35,99.05],[8.7,99.05],[8.7,98.35]],
+      "woods": [
+        {"mix":{"Hopea griffithii":0.5,"Dipterocarpus grandiflorus":0.5},"source":"https://www.aseanbiodiversity.org/asean-heritage-parks/khao-sok-national-park/","checked":"2026-12-31"}
+      ]
+    },
+    {
+      "id": "th-north",
+      "name": "the towns of northern Thailand's hills",
+      "country": "Thailand",
+      "kind": "city",
+      "about": "Teak, flame of the forest and golden shower are the shares that Chiang Mai University's tree survey counted. Mango and coconut are what home gardens there grow, and ironwood, Burmese padauk and crape myrtle grow in the forest around. Their shares, and those of the hills above 850 m, are estimates.",
+      "area": [[20.6,97.2],[20.6,101.5],[18.3,101.5],[17.9,102.2],[17,102.2],[17.1,101.4],[17.3,100.5],[17.3,99.3],[15,99],[15,97.2]],
+      "woods": [
+        {"mix":{"Castanopsis":0.4,"Schima wallichii":0.3,"Pinus kesiya":0.3},"above":850,"source":"https://www.jstage.jst.go.jp/article/tropics/12/2/12_2_85/_article","checked":"2026-12-31"},
+        {"mix":{"Tectona grandis":0.247,"Butea monosperma":0.114,"Cassia fistula":0.07,"Mangifera indica":0.2,"Xylia xylocarpa":0.1,"Pterocarpus macrocarpus":0.1,"Lagerstroemia":0.1,"Cocos nucifera":0.05},"source":["https://cmuj.cmu.ac.th/en/articles/1165","https://link.springer.com/article/10.1007/s12145-020-00557-3","https://kuojs.lib.ku.ac.th/index.php/tferj/article/view/6070"],"checked":"2026-12-31"}
+      ]
+    },
+    {
+      "id": "th-northeast",
+      "name": "the Khorat Plateau",
+      "country": "Thailand",
+      "kind": "city",
+      "about": "No survey of the trees in its towns was found, so these are its dry dipterocarp forest, as at Sakaerat, and the river red gums planted across the lower northeast. The shares are estimates.",
+      "area": [[18.6,101.6],[18.6,105.9],[14.1,105.9],[14.1,101.6]],
+      "woods": [
+        {"mix":{"Shorea siamensis":0.3,"Shorea obtusa":0.25,"Dipterocarpus intricatus":0.1,"Shorea roxburghii":0.1,"Eucalyptus camaldulensis":0.25},"source":["https://www.mdpi.com/1999-4907/8/10/368","https://li01.tci-thaijo.org/index.php/tjf/article/download/255773/174644/934927"],"checked":"2026-12-31"}
+      ]
+    },
+    {
+      "id": "th-west-gulf",
+      "name": "the coconut and sugar palm country west of Bangkok",
+      "country": "Thailand",
+      "kind": "city",
+      "about": "The trees of Bangkok's survey, as on the central plain, with the sugar palms that Phetchaburi plants in its fields, and the coconut orchards of Ratchaburi and Samut Songkhram. The palms' shares are estimates.",
+      "area": [[13.65,99.55],[13.65,100.12],[12.95,100.12],[12.95,99.55]],
+      "woods": [
+        {"mix":{"Polyalthia longifolia":0.157,"Mangifera indica":0.13,"Pithecellobium dulce":0.054,"Ficus benjamina":0.041,"Cassia fistula":0.033,"Syzygium":0.03,"Pterocarpus indicus":0.12,"Samanea saman":0.04,"Tamarindus indica":0.03,"Ficus religiosa":0.02,"Lagerstroemia speciosa":0.015,"Tabebuia rosea":0.015,"Dypsis lutescens":0.01,"Borassus flabellifer":0.08,"Cocos nucifera":0.08},"source":["https://minds.wisc.edu/items/80b692f1-0dbf-4634-ae08-59a31c8a814c","https://scispace.com/pdf/urban-forest-assessment-in-bangkok-thailand-1gqnhbn8w3.pdf","https://digitalcommons.usu.edu/psc_facpub/617/","https://arit.pbru.ac.th/green2/index.php?q=detail&j=news&d=63f327207853e","https://li01.tci-thaijo.org/index.php/tjf/article/view/269914"],"checked":"2026-12-31"}
+      ]
+    },
+    {
+      "id": "th-east-coast",
+      "name": "Thailand's east coast",
+      "country": "Thailand",
+      "kind": "city",
+      "about": "The shares follow the importance of each tree on the dry ground of Rayong's urban mangrove forest. Coconut is one of the most common palms in Thailand, and its share here is an estimate.",
+      "area": [[13.45,100.8],[13.45,103],[11.5,103],[11.5,100.8]],
+      "woods": [
+        {"mix":{"Acacia auriculiformis":0.26,"Casuarina equisetifolia":0.21,"Thespesia populnea":0.14,"Hibiscus tiliaceus":0.14,"Acacia mangium":0.09,"Cocos nucifera":0.1},"source":["https://www.mdpi.com/1999-4907/17/11/1343","https://li01.tci-thaijo.org/index.php/ThaiForestBulletin/article/download/24356/20724"],"checked":"2026-12-31"}
+      ]
+    },
+    {
+      "id": "th-south",
+      "name": "the southern peninsula",
+      "country": "Thailand",
+      "kind": "city",
+      "about": "Southern Thailand had about 2.2 million hectares of rubber in 2019, and grows over 80% of the country's oil palm fruit. She-oak leads the beach forest of Phang Nga, with Indian almond and Syzygium grande. Coconut is one of the most common palms in Thailand. The shares are estimates.",
+      "area": [[12.8,97.5],[12.8,100.4],[7.5,100.9],[6.8,102.2],[5.5,102.2],[5.5,97.5]],
+      "woods": [
+        {"mix":{"Hevea brasiliensis":0.2,"Cocos nucifera":0.2,"Elaeis guineensis":0.08,"Casuarina equisetifolia":0.2,"Terminalia catappa":0.07,"Syzygium grande":0.05},"source":["https://core.ac.uk/download/524859884.pdf","https://li01.tci-thaijo.org/index.php/anres/article/download/272520/182188/1158864","https://www.scienceasia.org/2016.42.n3/scias42_159.pdf","https://li01.tci-thaijo.org/index.php/ThaiForestBulletin/article/download/24356/20724"],"checked":"2026-12-31"}
+      ]
+    },
+    {
+      "id": "th-central",
+      "name": "Thailand's central plain",
+      "country": "Thailand",
+      "kind": "city",
+      "about": "Bangkok's survey of 184 plots gives the shares of Indian mast tree, mango, Manila tamarind, weeping fig, golden shower and Syzygium, and about 4% for queen's crape myrtle, pink trumpet tree and golden cane palm together. Pterocarpus indicus is 1.5% of all trees there but 42% of the street trees, so its share is an estimate between the two. Rain tree, tamarind and sacred fig are named without a share, so theirs are estimates.",
+      "area": [[17.4,98.9],[17.4,102.6],[12.9,102.6],[12.9,98.9]],
+      "woods": [
+        {"mix":{"Polyalthia longifolia":0.157,"Mangifera indica":0.13,"Pithecellobium dulce":0.054,"Ficus benjamina":0.041,"Cassia fistula":0.033,"Syzygium":0.03,"Pterocarpus indicus":0.12,"Samanea saman":0.04,"Tamarindus indica":0.03,"Ficus religiosa":0.02,"Lagerstroemia speciosa":0.015,"Tabebuia rosea":0.015,"Dypsis lutescens":0.01},"source":["https://minds.wisc.edu/items/80b692f1-0dbf-4634-ae08-59a31c8a814c","https://scispace.com/pdf/urban-forest-assessment-in-bangkok-thailand-1gqnhbn8w3.pdf","https://digitalcommons.usu.edu/psc_facpub/617/"],"checked":"2026-12-31"}
+      ]
+    }
+  ]
+}
