@@ -1,0 +1,81 @@
+{
+  "id": "np/garuda",
+  "name": "Garuda",
+  "region": "Madhesh Province",
+  "country": "Nepal",
+  "kind": "city",
+  "center": [
+    26.95,
+    85.3167
+  ],
+  "reach": 4000,
+  "elevation": 88.8,
+  "population": 60857,
+  "populationSource": "https://www.citypopulation.de/en/nepal/mun/admin/rautahat/3207__garuda/",
+  "qualifies": "Garuda has about 60,857 people.",
+  "osm": "relation/10529693",
+  "style": "nepal",
+  "maintainers": [
+    "meravi"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 18353,
+    "drawn": 18353,
+    "recorded": 0,
+    "floors": 0,
+    "guessed": 18353,
+    "sections": 0,
+    "bridges": 2,
+    "trees": 28626,
+    "mappedTrees": 12
+  },
+  "relief": 13,
+  "built": "2027-01-01",
+  "added": "2027-01-01",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "view": {
+    "at": [
+      26.95,
+      85.3167
+    ],
+    "facing": 35,
+    "distance": 600,
+    "rise": 0.35
+  },
+  "landmarks": [
+    {
+      "id": "w912425770",
+      "name": "Garuda Municipality"
+    },
+    {
+      "id": "w333301692",
+      "name": "Shivnagar Mandir"
+    },
+    {
+      "id": "w946391757",
+      "name": "brick"
+    },
+    {
+      "id": "w1304507413",
+      "name": "GEDAHIGUTHI"
+    },
+    {
+      "id": "w1004372117",
+      "name": "Krishi Sakha"
+    }
+  ]
+}
