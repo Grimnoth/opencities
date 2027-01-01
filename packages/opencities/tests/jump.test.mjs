@@ -1,15 +1,16 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { ASIDE, CEILING, ceilingOf, CITY, DIVE, diveOf, FALL, hoverOf, HIGH, JUMPS, launch, reachOf, steerOf } from "../src/engine/explore/jump.ts";
+import { ASIDE, CEILING, ceilingOf, CITY, DIVE, diveOf, FALL, hoverOf, HIGH, JUMPS, launch, pullOf, reachOf, RISE, steerOf } from "../src/engine/explore/jump.ts";
 
 test("every jump reaches its full height, whenever it is pressed", () => {
   for (const wait of [0.2, 1, 1.9, 3]) {
     let y = 0, top = 0;
     for (let n = 1; n <= JUMPS; n++) {
       const v = launch(y, n);
-      top = y + (v * v) / (2 * FALL);
+      top = y + (v * v) / (2 * RISE);
       assert.ok(Math.abs(top - reachOf(n)) < 1e-9, `jump ${n} after ${wait} s reached ${top}`);
-      y += v * wait - (FALL * wait * wait) / 2;
+      const up = Math.min(wait, v / RISE), down = wait - up;
+      y += v * up - (RISE * up * up) / 2 - (FALL * down * down) / 2;
     }
   }
 });
@@ -25,7 +26,7 @@ test("hovering stays still in midair until someone leans forward, and hardly fal
   assert.ok(hoverOf(1).ahead > hoverOf(0.5).ahead && hoverOf(-1).ahead < 0 && hoverOf(-1).ahead > -20);
 });
 test("jumps never run out, even for someone who has fallen a long way, and stop at the ceiling", () => {
-  const top = (up, n) => up + launch(up, n) ** 2 / (2 * FALL);
+  const top = (up, n) => up + launch(up, n) ** 2 / (2 * RISE);
   for (const n of [11, 25, 200]) {
     assert.ok(top(3, n) >= reachOf(JUMPS) - 1e-9);
     assert.ok(top(600, n) > 650);
@@ -52,7 +53,7 @@ test("places without big mountains keep the usual ceiling", () => {
 });
 test("from the foot of a mountain, ten jumps get about halfway, more clear the top, and diving still takes about ten seconds", () => {
   for (const [highest, from] of [[2700, 1200], [8849, 5364]]) {
-    const ceiling = ceilingOf(highest, from), top = (up, n) => up + launch(up, n, ceiling) ** 2 / (2 * FALL);
+    const ceiling = ceilingOf(highest, from), top = (up, n) => up + launch(up, n, ceiling) ** 2 / (2 * RISE);
     assert.equal(ceiling, highest + 300 - from);
     assert.deepEqual([1, 2, 3].map((n) => reachOf(n, ceiling)), [HIGH, 2 * HIGH, 3 * HIGH]);
     let y = 0, n = 0;
@@ -69,11 +70,11 @@ test("from the foot of a mountain, ten jumps get about halfway, more clear the t
 });
 
 test("one jump in a city is lower and shorter than in nature, and ten still get just as high", () => {
-  const top = (up, n, high) => up + launch(up, n, CEILING, high) ** 2 / (2 * FALL);
+  const top = (up, n, high) => up + launch(up, n, CEILING, high) ** 2 / (2 * RISE);
   assert.ok(CITY < HIGH && CITY >= 12);
   assert.ok(Math.abs(top(0, 1, CITY) - CITY) < 1e-9);
   assert.ok(Math.abs(top(0, 1) - HIGH) < 1e-9);
-  assert.ok(launch(0, 1, CEILING, CITY) / FALL < 1.5, "seconds to the top");
+  assert.ok(launch(0, 1, CEILING, CITY) / RISE < 0.8 && launch(0, 1) / RISE < 1, "seconds to the top");
   assert.equal(reachOf(JUMPS, CEILING, CITY), reachOf(JUMPS));
   let y = 0;
   for (let n = 1; n < 300; n++) y = top(y, n, CITY);
@@ -99,7 +100,21 @@ test("a jump keeps the speed of a flight, and on the first way up nobody goes fa
   assert.ok(flight({ turn: Math.PI, pace: 85 }, { ahead: 1 }, 1, { rising: true }).pace > 84);
   assert.ok(flight({ turn: Math.PI, pace: 0 }, { ahead: 1 }, 1, { rising: true }).pace <= 16);
   assert.ok(flight({ turn: Math.PI, pace: 16 }, { ahead: 1 }, 2).pace > 80);
-  assert.ok(flight({ turn: Math.PI, pace: 85 }, { side: 1 }, 0.6).pace < ASIDE + 5);
+});
+test("a person flies as fast any way, never faster diagonally, and a ride stays slower sideways and back", () => {
+  for (const press of [{ ahead: 1 }, { ahead: -1 }, { side: 1 }, { side: -1 }, { ahead: 1, side: 1 }, { ahead: -1, side: -1 }]) {
+    const { pace, vx, vz } = flight({ turn: Math.PI, pace: 0 }, press, 3);
+    assert.ok(pace > 84 && pace <= 85, `${JSON.stringify(press)}: ${pace}`);
+    assert.ok(vx * (press.side ?? 0) >= 0 && -vz * (press.ahead ?? 0) >= 0);
+  }
+  // Turning to another way keeps the speed.
+  assert.ok(flight({ turn: Math.PI, pace: 85 }, { side: 1 }, 0.3).pace > 84);
+  assert.ok(flight({ turn: Math.PI, pace: 0 }, { side: 1 }, 3, { ride: true }).pace <= ASIDE);
+});
+test("a jump is pulled harder on the way up than on the way down", () => {
+  assert.equal(pullOf(5), RISE);
+  assert.equal(pullOf(-5), FALL);
+  assert.ok(RISE > FALL);
 });
 test("with nothing pressed someone glides to a stop, and a ride backs up without turning around", () => {
   const left = flight({ turn: 1, pace: 85 }, {}, 3);

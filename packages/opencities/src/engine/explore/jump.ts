@@ -12,18 +12,23 @@ const OVER = 300;
 export const ceilingOf = (highest: number, from: number) => Math.max(CEILING, highest + OVER - from);
 /** How quickly people come down, in meters per second, every second. */
 export const FALL = 13.5;
+/** How quickly a jump loses its speed on the way up. Four times as much as coming down takes half the time to the same height, so nobody waits for the top. */
+export const RISE = 54;
+/** What pulls on someone in the air right now, going up or coming down. */
+export const pullOf = (rising: number) => (rising > 0 ? RISE : FALL);
 
 /** Hovering, in meters per second. `nose` goes from -1, slowly backward, through 0, still in midair, to 1, fast forward. It is almost level, so people cross a whole city. Turning it off falls, and diving is the quick way down. */
 export const hoverOf = (nose: number) => nose > 0 ? { ahead: 85 * nose, sink: 0.6 * nose } : { ahead: 15 * nose, sink: 0 };
 
-/** How fast people fly sideways, in meters per second, and how quickly they turn to a new direction: most of the way in 0.2 seconds. */
+/** How fast a ride flies sideways, in meters per second, and how quickly they turn to a new direction: most of the way in 0.2 seconds. */
 export const ASIDE = 40, QUICK = 14;
-/** Which way someone in the air goes, and how fast. `turn` is where the body points and `pace` the speed that way. `ahead` and `side` go from -1 to 1 as seen from behind, where `yaw` looks. A pressed direction counts right away, also on the way up. With nothing pressed they glide to a stop. `run` is the speed that they have at once, `top` what flying forward builds up to, and `rising` holds that back until the top of a jump. A ride goes backward without turning around. */
+/** Which way someone in the air goes, and how fast. `turn` is where the body points and `pace` the speed that way. `ahead` and `side` go from -1 to 1 as seen from behind, where `yaw` looks. A pressed direction counts right away, also on the way up. With nothing pressed they glide to a stop. `run` is the speed that they have at once, `top` what flying any way builds up to, and `rising` holds that back until the top of a jump. A ride goes backward without turning around. */
 export function steerOf({ turn, pace }: { turn: number; pace: number }, { yaw, ahead, side, run, top, rising, ride }: { yaw: number; ahead: number; side: number; run: number; top: number; rising: boolean; ride: boolean }, dt: number) {
   if (Math.hypot(ahead, side) <= 0.15) return { turn, pace: pace - pace * Math.min(1, dt * 2.5) };
   const back = ride && ahead < -0.15, on = ahead > 0 ? ahead * top : ahead * (back ? 15 : ASIDE), across = side * ASIDE, sign = back ? -1 : 1;
   const way = Math.atan2(sign * (-Math.sin(yaw) * on + Math.cos(yaw) * across), sign * (-Math.cos(yaw) * on - Math.sin(yaw) * across)), off = Math.atan2(Math.sin(way - turn), Math.cos(way - turn));
-  let to = sign * Math.hypot(on, across);
+  // A person flies as fast any way that is pressed, and a ride is made for going forward.
+  let to = ride ? sign * Math.hypot(on, across) : top * Math.min(1, Math.hypot(ahead, side));
   if (rising && !back) to = Math.min(to, Math.max(run, pace));
   // Up to a run at once, and faster than that little by little. Whoever turns or goes back loses the old speed quickly.
   const start = Math.min(to, run), brakes = pace > to && (ahead <= 0 || Math.abs(off) > 0.5);
@@ -39,7 +44,7 @@ export const reachOf = (n: number, ceiling = CEILING, high = HIGH) => { const mo
 /** The speed that takes the nth jump to its full height, whenever it is pressed. `up` is how far above the first jump's start someone already is. */
 export const launch = (up: number, n: number, ceiling = CEILING, high = HIGH) => {
   const last = reachOf(JUMPS, ceiling, high), to = n <= JUMPS ? reachOf(n, ceiling, high) : Math.max(last, up + last - reachOf(JUMPS - 1, ceiling, high));
-  return Math.sqrt(2 * FALL * Math.max(0.1, Math.min(ceiling - up, Math.max(high / 5, to - up))));
+  return Math.sqrt(2 * RISE * Math.max(0.1, Math.min(ceiling - up, Math.max(high / 5, to - up))));
 };
 
 /** How fast diving comes down under the usual ceiling, in meters per second. A higher ceiling makes it faster, so coming down from any of them takes about ten seconds. */
