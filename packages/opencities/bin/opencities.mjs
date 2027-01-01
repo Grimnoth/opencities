@@ -164,6 +164,11 @@ async function create(query) {
   if (old?.completed?.length) includeCompleted(map, old.completed.map((c) => c.id));
   // Towers the map draws before they are finished, listed by hand in place.json.
   if (old?.unfinished) leaveOut(map, old.unfinished.map((u) => u.id));
+  // Only the city's own buildings, on a wide map whose neighbors would take their places.
+  const { onlyOwn } = await import("../src/builder/records.mjs"), { borderOf } = await import("../src/builder/places.mjs"), { keepInside } = await import("../src/builder/scene.mjs");
+  const border = onlyOwn(center) ? (await borderOf(place.osm, { center, reach }))?.rings : null;
+  if (onlyOwn(center) && !border) throw new Error(`OpenStreetMap has no border for ${place.name}, which its buildings are chosen by.`);
+  if (border) { const all = map.buildings.length; keepInside(map, border); say(`Left out ${all - map.buildings.length} buildings outside ${place.name}.`); }
   say(summary);
 
   mkdirSync(folder, { recursive: true });
@@ -225,7 +230,7 @@ async function create(query) {
   const paths = same || !aerial?.paths ? [] : await aerial.paths(center, reach * 1.05).catch((e) => (say(`Paths couldn't be read, so the photos show them as they are: ${e.message}`), []));
   // Lawns among the houses keep the green that the viewer gives them, where a photo is too coarse to show them.
   if (aerial?.lawns) photo.lawns = { scene, color: (await import("../src/look.mjs")).withLook(folder, {}).look?.green };
-  if (!same && aerial) photos = await photosFor(center, reach, folder, { ...photo, country: photoKey(place.code, center), beyond, onLand, wooded, roads: scene.roads, paths }).catch((e) => (say(`No aerial photo: ${e.message}`), null));
+  if (!same && aerial) photos = await photosFor(center, reach, folder, { ...photo, country: photoKey(place.code, center), beyond, onLand, wooded, roads: scene.roads, paths, border }).catch((e) => (say(`No aerial photo: ${e.message}`), null));
   const names = old?.names ?? (await namesOf(place.osm).catch(() => null));
   const today = new Date().toISOString().slice(0, 10);
   const about = {

@@ -47,6 +47,9 @@ export const namesPeaks = (center) => Boolean(cityAt(center)?.peaks);
 /** Whether this city's waterfalls are drawn, as a park's are. */
 export const drawsFalls = (center) => Boolean(cityAt(center)?.falls);
 
+/** Whether only the buildings inside this city's border are drawn, for a wide map whose neighboring towns would take their places. The ground goes on past the border, where the photo is blurred. */
+export const onlyOwn = (center) => Boolean(cityAt(center)?.own);
+
 /** How far apart this city's ground heights are, in meters, where a cliff needs them closer than usual. */
 export const groundStep = (center) => cityAt(center)?.step ?? null;
 /** How far the country around a mountain map is drawn, in meters from its middle, for a place that is known for a summit farther away than usual, such as Etna seen from Taormina. */
