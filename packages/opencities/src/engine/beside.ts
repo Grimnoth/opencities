@@ -3,7 +3,7 @@ import { buildCity, type SceneData } from "./build.ts";
 import { type Edits, flatten, type Place } from "./data.ts";
 import { type Area, blendAt, drawerOf, mapFor, maskGrid, neighborX, ownerOf } from "./area-window.ts";
 import { zeroOf } from "./sea.mjs";
-import { squaresFrom, unpack } from "./pack.ts";
+import { baseOf, squaresFrom, unpack } from "./pack.ts";
 import { bringIn, type Rows, type Spot } from "./squares.ts";
 import { lookOf } from "./styles.ts";
 import { drivesLeft } from "./traffic.ts";
@@ -226,7 +226,7 @@ export function besides({ place, low, ground, renderer, base, get, rest, gone, e
     const area = near[i], folder = `${base}/${area.id}`, { x, z } = boxes[i], quit = () => over() || open[i] !== null;
     const theirPlace = await get<Place>(`${folder}/place.json`), plan = theirPlace.squares;
     if (!plan) throw new Error(`${area.id} has no squares.`);
-    const large = theirPlace.files ?? folder, files = `${large}/squares/${plan.made}`, data = unpack(await get<SceneData>(`${files}/${plan.packed ? "base-packed" : "base"}.json`));
+    const large = theirPlace.files ?? folder, files = `${large}/squares/${plan.made}`, data = unpack(await get<SceneData>(`${files}/${baseOf(plan)}.json`));
     const square = squaresFrom(plan.spots, (name) => get<Rows>(`${files}/${name}.json`));
     await rest();
     if (quit()) return;

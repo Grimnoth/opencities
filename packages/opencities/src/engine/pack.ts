@@ -1,11 +1,35 @@
 import type { SceneData } from "./build.ts";
-import type { Rows, Spot } from "./squares.ts";
+import type { Deck } from "./hills.ts";
+import type { Rows, Spot, Squares } from "./squares.ts";
 
 /** Lists of outlines and lines, and how many numbers each row has before its first corner. */
 const LISTS = { green: 0, fields: 1, water: 0, roads: 1 } as const;
 type Name = keyof typeof LISTS;
 /** A map whose corners in these lists are written as changes from the one before. */
-export type Packed<T> = T & { packed?: Name[] };
+export type Packed<T> = T & { packed?: Name[]; floorSteps?: true };
+
+/** Older viewers still read base-packed or base. Preload, main map and neighbors must ask for the same file. */
+export const baseOf = (plan: Pick<Squares, "packed" | "floorSteps">) => plan.floorSteps ? "base-steps" : plan.packed ? "base-packed" : "base";
+
+// Walkable strips start with a width, then triples of east, north and height.
+// Subtract only integers. Five decimal places cover the finest Portland strips.
+const SCALE = 100_000;
+export function floorSteps(floors: Deck[]): Deck[] | undefined {
+  if (!floors.length) return;
+  const last = [0, 0, 0], steps: Deck[] = [];
+  for (const row of floors) {
+    if (row.length < 7 || (row.length - 1) % 3) return;
+    const step: Deck = [row[0]];
+    for (let i = 1; i < row.length; i++) {
+      const axis = (i - 1) % 3, value = Math.round(row[i] * SCALE), change = value - last[axis];
+      if (!Number.isSafeInteger(value) || !Number.isSafeInteger(change) || value / SCALE !== row[i]) return;
+      step.push(change);
+      last[axis] = value;
+    }
+    steps.push(step);
+  }
+  return steps;
+}
 
 const walk = (rows: number[][], from: number, back: boolean) => {
   let x = 0, y = 0;
@@ -32,10 +56,17 @@ export function pack<T extends Partial<Pick<SceneData, Name>>>(data: T): Packed<
 }
 
 /** The map as it was before `pack`. */
-export function unpack<T extends Partial<Pick<SceneData, Name>>>(data: Packed<T>): T {
-  if (!data?.packed) return data;
-  const { packed, ...rest } = data, out = rest as unknown as T;
-  for (const name of packed) if (name in LISTS) (out as Record<Name, unknown>)[name] = walk(data[name] as number[][], LISTS[name], true);
+export function unpack<T extends Partial<Pick<SceneData, Name | "floors">>>(data: Packed<T>): T {
+  if (!data?.packed && !data?.floorSteps) return data;
+  const { packed, floorSteps, ...rest } = data, out = rest as unknown as T;
+  if (floorSteps && data.floors) {
+    const last = [0, 0, 0];
+    out.floors = data.floors.map(([width, ...steps]): Deck => {
+      for (let i = 0; i < steps.length; i++) steps[i] = (last[i % 3] += steps[i]) / SCALE;
+      return [width, ...steps];
+    });
+  }
+  for (const name of packed ?? []) if (name in LISTS) (out as Record<Name, unknown>)[name] = walk(data[name] as number[][], LISTS[name], true);
   return out;
 }
 

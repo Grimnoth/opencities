@@ -23,7 +23,7 @@ import { smallOnes } from "../../packages/opencities/src/engine/heavy.ts";
 import { groundOf } from "../../packages/opencities/src/engine/hills.ts";
 import { tilesOf } from "../../packages/opencities/src/engine/house-roofs.ts";
 import { planLights } from "../../packages/opencities/src/engine/open-plan.ts";
-import { pack, packRows } from "../../packages/opencities/src/engine/pack.ts";
+import { floorSteps, pack, packRows } from "../../packages/opencities/src/engine/pack.ts";
 import { roadFactsOf } from "../../packages/opencities/src/engine/road-facts.ts";
 import { zeroOf } from "../../packages/opencities/src/engine/sea.mjs";
 import { planSolar } from "../../packages/opencities/src/engine/solar-plan.ts";
@@ -134,8 +134,12 @@ export async function makePlace({ id, folder, shared: whole, near, spans, touche
     if (small.length) { Object.assign(own, { p: big, s: true }); later.push([`${key}-small`, JSON.stringify({ b: [], p: small, t: [] })]); }
   }
   const baseText = JSON.stringify(base), hash = createHash("sha256");
-  // Pages still open from before a new version read `base`. Everyone else reads the smaller copy.
-  const parts = [["base", baseText], ...(stream ? [] : [["base-packed", JSON.stringify(pack(base))]]), ...spots.flatMap((spot) => {
+  // Keep both older formats for pages already open. Only write another copy for a substantial saving.
+  const older = !stream && pack(base), packed = older && JSON.stringify(older);
+  const steps = older && base.floors && floorSteps(base.floors);
+  const smaller = steps && JSON.stringify({ ...older, floors: steps, floorSteps: true });
+  const packedWalks = smaller && smaller.length < packed.length - 40_000;
+  const parts = [["base", baseText], ...(packed ? [["base-packed", packed]] : []), ...(packedWalks ? [["base-steps", smaller]] : []), ...spots.flatMap((spot) => {
     const text = JSON.stringify(rows.get(spot.key));
     if (stream) { spot.integrity = integrity(text); return [[spot.key, text]]; }
     // Pages still open from before a new version read the first file. The second is kept only where it is clearly smaller.
@@ -162,7 +166,7 @@ export async function makePlace({ id, folder, shared: whole, near, spans, touche
   // The viewer draws as much of its neighbors as fits into its memory limit, so it has to know how large they and their squares are before it loads them.
   const mb = new Map(), size = touches && await sizeOf(drawn, place.center, lookOf(place), stream, housesOf(folder, place), (key, bytes) => mb.set(key, Math.round(bytes / 1e5) / 10));
   for (const spot of spots) if (mb.has(spot.key)) spot.mb = mb.get(spot.key);
-  const squares = { made, spots, ...(!stream && { packed: true }), ...(stream && { stream, baseIntegrity: integrity(baseText), sceneIntegrity: integrity(scene), scenery }) };
+  const squares = { made, spots, ...(!stream && { packed: true }), ...(packedWalks && { floorSteps: true }), ...(stream && { stream, baseIntegrity: integrity(baseText), sceneIntegrity: integrity(scene), scenery }) };
   const landmarks = placeLandmarks(place, drawn, existsSync(join(folder, "sights.json")) ? json(join(folder, "sights.json")).sights : {});
   // Only what the search needs: roaming still reads the whole street.json.
   if (existsSync(join(folder, "street.json"))) files.set("shops.json", JSON.stringify(shopList(json(join(folder, "street.json")).shops)));

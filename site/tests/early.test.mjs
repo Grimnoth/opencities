@@ -70,3 +70,8 @@ test("the home page asks only for the city of the day, the same one the page ope
   }
   assert.equal(open(true, { files: [null] }).links.length, 0, "a city that chooses its files itself");
 });
+
+test("preload the same base as the viewer when walks use steps", () => {
+  const squares = { ...place.squares, floorSteps: true };
+  assert.equal(firstFiles({ ...place, squares }, "/places").names[0], "base-steps");
+});
