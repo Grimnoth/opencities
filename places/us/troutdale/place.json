@@ -1,0 +1,191 @@
+{
+  "id": "us/troutdale",
+  "name": "Troutdale",
+  "region": "Oregon",
+  "country": "United States",
+  "names": {
+    "zh": {
+      "name": "Troutdale",
+      "region": "俄勒冈州"
+    },
+    "es": {
+      "name": "Troutdale",
+      "region": "Oregón"
+    },
+    "fr": {
+      "name": "Troutdale",
+      "region": "Oregon"
+    },
+    "ja": {
+      "name": "Troutdale",
+      "region": "オレゴン州"
+    },
+    "de": {
+      "name": "Troutdale",
+      "region": "Oregon"
+    },
+    "pt": {
+      "name": "Troutdale",
+      "region": "Oregon"
+    },
+    "it": {
+      "name": "Troutdale",
+      "region": "Oregon"
+    },
+    "ko": {
+      "name": "Troutdale",
+      "region": "오리건"
+    },
+    "hi": {
+      "name": "Troutdale",
+      "region": "औरिगन"
+    },
+    "pl": {
+      "name": "Troutdale",
+      "region": "Oregon"
+    },
+    "ru": {
+      "name": "Troutdale",
+      "region": "Орегон"
+    },
+    "he": {
+      "name": "Troutdale",
+      "region": "אורגון"
+    },
+    "fi": {
+      "name": "Troutdale",
+      "region": "Oregon"
+    },
+    "ar": {
+      "name": "Troutdale",
+      "region": "أوريغون"
+    },
+    "id": {
+      "name": "Troutdale",
+      "region": "Oregon"
+    },
+    "tr": {
+      "name": "Troutdale",
+      "region": "Oregon"
+    },
+    "vi": {
+      "name": "Troutdale",
+      "region": "Oregon"
+    },
+    "ne": {
+      "name": "Troutdale",
+      "region": "Oregon"
+    },
+    "th": {
+      "name": "Troutdale",
+      "region": "รัฐออริกอน"
+    }
+  },
+  "kind": "city",
+  "center": [
+    45.533,
+    -122.395
+  ],
+  "reach": 3300,
+  "population": 16300,
+  "populationSource": "https://www.openstreetmap.org/relation/186715",
+  "qualifies": "Troutdale has about 16,300 people.",
+  "osm": "relation/186715",
+  "wikidata": "Q426942",
+  "style": "troutdale",
+  "maintainers": [
+    "ericksoa"
+  ],
+  "photos": [
+    660,
+    1518,
+    3465
+  ],
+  "counts": {
+    "mapped": 13563,
+    "drawn": 13563,
+    "recorded": 10422,
+    "floors": 81,
+    "guessed": 3060,
+    "sections": 41,
+    "bridges": 50,
+    "trees": 56646,
+    "mappedTrees": 524,
+    "canopy": 51079,
+    "measured": 3482,
+    "notMeasured": 10081
+  },
+  "relief": 164,
+  "built": "2027-01-01",
+  "added": "2027-01-01",
+  "measured": "2027-01-01",
+  "heights": "USGS 2010 Sandy River lidar where covered. Elsewhere heights come from the open map or estimates. Landmark refinements are described in SOURCES.md.",
+  "within": null,
+  "alone": {
+    "source": "https://en.wikipedia.org/wiki/Troutdale,_Oregon",
+    "checked": "2027-01-01"
+  },
+  "view": {
+    "at": [
+      45.537067,
+      -122.406521
+    ],
+    "facing": 157,
+    "distance": 205,
+    "rise": 0.49,
+    "lookUp": 5
+  },
+  "walk": {
+    "at": [
+      45.537309,
+      -122.406826
+    ],
+    "facing": 179,
+    "rise": -0.1
+  },
+  "landmarks": [
+    {"id":"w171440446","name":"McMenamins Edgefield","wikidata":"Q6935178","facing":157,"names":{"fr":"Multnomah County Poor Farm","ja":"マルトノマ郡救貧農場"}},
+    {"id":"w368808998","name":"Troutdale Rail Depot","facing":325},
+    {"id":"w368874174","name":"Harlow House Museum","wikidata":"Q5495374","facing":163,"names":{"es":"Casa Fred Harlow","fr":"Fred Harlow House"}},
+    {"id":"w80676489","name":"Reynolds High School","wikidata":"Q7319647","facing":208,"names":{"zh":"雷諾茲高中","fr":"Reynolds High School"}},
+    {"id":"w266948586","name":"Troutdale Airport Control Tower","facing":83}
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "USDA NAIP through USGS",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+      "used": "Aerial photographs, roof and wing outlines, and tree positions outside the lidar coverage"
+    },
+    {
+      "name": "ESA WorldCover project / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium, edited by OpenCities",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.org/en/data-access",
+      "used": "Where wild grass grows on the hills"
+    },
+    {
+      "name": "World Bank Climate Change Knowledge Portal, ERA5 0.25 degree (contains modified Copernicus Climate Change Service information)",
+      "license": "CC BY 4.0",
+      "url": "https://datacatalog.worldbank.org/search/dataset/0065626/climate-change-knowledge-portal-observed-climate-data-era5-0-25-degree",
+      "used": "Average rain and warmth, for how wild grass looks"
+    },
+    {
+      "name": "US Geological Survey 3DEP",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "used": "Terrain, building and tree heights within the 2010 Sandy River survey extent"
+    }
+  ]
+}
