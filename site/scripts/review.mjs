@@ -74,7 +74,7 @@ if (links) stop(LINK);
 const unread = code.length && await readAs(root, read, sha, main, changed.map((path) => ({ path })));
 if (unread) {
   if (read) console.log(`\nShown again: ${unread}.`);
-  console.log(`\nCode lane: it changes ${code.length} files that can run on your computer. Nothing has run yet. Read them first:\n${code.map((f) => `  ${JSON.stringify(f).slice(1, -1)}`).join("\n")}${sharedList.length ? `\n\nThese can change every city, so the owner decides about them:\n${sharedList.map((f) => `  ${f}`).join("\n")}` : ""}\n\n  ${diffCommand(tree, main.slice(0, 12), code)}\n\nThen run: npm run review -- ${number}${train ? " --train" : ""} --read ${readWord(sha, main)}`);
+  console.log(`\nCode lane: it changes ${code.length} files that can run on your computer. Nothing has run yet. Read them first:\n${code.map((f) => `  ${JSON.stringify(f).slice(1, -1)}`).join("\n")}${sharedList.length ? `\n\nThese can change every city, so read every line of them:\n${sharedList.map((f) => `  ${f}`).join("\n")}` : ""}\n\n  ${diffCommand(tree, main.slice(0, 12), code)}\n\nThen run: npm run review -- ${number}${train ? " --train" : ""} --read ${readWord(sha, main)}`);
   process.exit(2);
 }
 console.log(code.length ? "Code lane: you have read its code." : "Data lane: it changes no code.");
@@ -121,7 +121,7 @@ ${pr.url}, by ${pr.author.login}, opened ${pr.createdAt}. Main ${main.slice(0, 8
 
 ## Shared by every city
 
-${sharedList.length ? `The owner decides about these before any of it is merged:\n\n${sharedList.map((f) => `- ${f}`).join("\n")}` : "Nothing. It changes only its own place."}
+${sharedList.length ? `These can change every city, so read every line of them before any of it is merged:\n\n${sharedList.map((f) => `- ${f}`).join("\n")}` : "Nothing. It changes only its own place."}
 
 ## Phone numbers and email addresses
 
