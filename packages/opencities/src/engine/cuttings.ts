@@ -1,6 +1,7 @@
 import * as THREE from "three";
 import { OPENED } from "./paved.ts";
 import type { Ground } from "./hills.ts";
+import type { Footing } from "./footing.ts";
 import type { Corners, Point } from "./rails.ts";
 
 /** Tracks in a cutting: the opening in the ground, its walls, and the mouths of tunnels. */
@@ -87,13 +88,13 @@ export function cuttings(ground: Ground, solid: (p: Point) => Corners) {
   return {
     lids, platform,
     /** Close the exposed earth behind a lowered platform, never its boarding edge. */
-    platformWall(a: Point, b: Point, out: [number, number, number], covered: (x: number, y: number, z: number) => boolean) {
+    platformWall(a: Point, b: Point, out: [number, number, number], footing: Footing) {
       const steps = Math.ceil(Math.hypot(b.x - a.x, b.z - a.z) / 2);
       const point = (t: number) => ({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t, z: a.z + (b.z - a.z) * t });
       let p = a, start = ground(a.x, a.z);
       for (let i = 1; i <= steps; i++) {
         const q = point(i / steps), end = ground(q.x, q.z), mid = point((i - 0.5) / steps);
-        if ((start > p.y || end > q.y) && !covered(mid.x, mid.y, mid.z) &&
+        if ((start > p.y || end > q.y) && !footing.covered(mid.x, mid.y, mid.z) && !footing.boardingEdge(mid, out) &&
           bedAt(mid.x, mid.z) === -Infinity && bedAt(mid.x + out[0] * THICK, mid.z + out[2] * THICK) === -Infinity) {
           const top = [Math.max(p.y, start), Math.max(q.y, end)];
           solid(p).quad(p, q, { ...q, y: top[1] }, { ...p, y: top[0] }, [-out[0], 0, -out[2]], [0, 0, 0, 0], [p.y, q.y, top[1], top[0]], WALL);
