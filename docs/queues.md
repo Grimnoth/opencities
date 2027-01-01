@@ -4,25 +4,33 @@ Merge trains run on GitHub. The Mac mini times one pull request at a time, never
 
 ## On the Mac mini
 
-Two lists take turns: automatic tests and jobs a maintainer's agent adds by hand. In the account that runs the timer, after `site/scripts/mini/setup.sh` has installed the tools, run:
+Two lists take turns: automatic tests and jobs a maintainer's agent adds by hand. **A job's place among the unfinished lines of `queue.txt` isn't its place in line.** An agent added a job, counted every line without a `done/` file and reported “currently 38th in line”. That included spacers, its own job and jobs for merged, draft, held and conflicting pull requests. None of those lines is a merge train.
+
+After `site/scripts/mini/setup.sh` installs the tools, run this as the account that runs the timer. It owns the tools folder and `state/done.json`:
 
 ```sh
-node /Library/OpenCitiesSpeed/fetch/mini/line.mjs
+/opt/homebrew/bin/node /Library/OpenCitiesSpeed/fetch/mini/line.mjs
 ```
 
-This reads local files only. It shows what is running and the jobs added by hand. **Don't ask GitHub from the mini**: the automatic picker needs its allowance.
+This reads local files only. It shows what is running and the jobs added by hand. The timer's session is signed in to GitHub (5,000 requests an hour). A plain SSH or `sudo` shell there isn't. It shares the anonymous limit of 60 requests an hour per address.
 
-For the automatic list, use a computer signed in to GitHub with `gh`, from the same version of the repository as the installed picker. Replace `MINI` with your SSH destination:
+For the automatic list, use a computer signed in to GitHub with `gh`, from the same version of the repository as the installed picker. Replace `MINI` with your SSH destination. If you log in as the timer account:
 
 ```sh
-ssh MINI 'node /Library/OpenCitiesSpeed/fetch/mini/line.mjs --snapshot' | node site/scripts/mini/line.mjs --automatic
+ssh MINI '/opt/homebrew/bin/node /Library/OpenCitiesSpeed/fetch/mini/line.mjs --snapshot' | node site/scripts/mini/line.mjs --automatic
+```
+
+If you log in as another administrator, replace `OPERATOR` with the timer account:
+
+```sh
+ssh MINI 'sudo -H -u OPERATOR /opt/homebrew/bin/node /Library/OpenCitiesSpeed/fetch/mini/line.mjs --snapshot' | node site/scripts/mini/line.mjs --automatic
 ```
 
 Only the IDs of bundles already tried and the commit being timed come through the pipe. The signed-in computer asks GitHub and uses the picker's own order. If GitHub refuses or you can't read the mini, report the missing count as unknown, never zero.
 
 Give four numbers separately: how many tests are running (zero or one), how many automatic pull request tests can run, how many jobs added by hand remain, and how many automatic tests have to wait, with their reasons.
 
-**Don't count lines in `queue.txt`.** It keeps finished jobs, comments and spacers. A job can belong to a pull request that already merged, and a job added by hand stays on the list until it ends. Don't add the four numbers together. A green **Speed test needed?** on GitHub means the question was answered, not that a test is waiting.
+Don't add the four numbers together. A job added by hand stays on the list until it ends. Its label doesn't tell you whether a pull request is open. A green **Speed test needed?** on GitHub means the question was answered, not that a test is waiting.
 
 ## On GitHub
 

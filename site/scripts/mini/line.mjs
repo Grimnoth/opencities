@@ -1,6 +1,6 @@
 // Read the two lists without taking the lock or starting a test. See docs/queues.md.
 import { execFileSync } from "node:child_process";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, realpathSync } from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -133,7 +133,7 @@ Not in line yet: ${waiting.length}${list(waiting.map(([number, why]) => `${named
 A green "Speed test needed?" only means the question was answered, not that a test waits here.`);
 }
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) {
+if (existsSync(process.argv[1]) && realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) {
   if (process.argv[2] !== "--automatic") local();
   else {
     try { remote(); }

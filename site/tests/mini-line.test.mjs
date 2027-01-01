@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
@@ -27,6 +27,11 @@ const pull = (number, more) => ({
 });
 const live = (p) => p;
 const failed = () => { throw new Error("timeout"); };
+
+test("an unfinished manual job can outlive its merged pull request without a place in the automatic line", () => {
+  assert.deepEqual(manual("wait one gap.sh\ntest 7x check.sh", () => false), ["test-7x"]);
+  assert.deepEqual(automatic([pack(7)], [], [], assert.fail, assert.fail, now), { ready: [], waiting: [] });
+});
 
 test("the line follows the picker and counts neither finished nor superseded packs", () => {
   const packs = [pack(1), pack(2), pack(3), pack(4, { workflow_run: { head_sha: "3" } }), pack(5)];
@@ -64,7 +69,9 @@ test("the default stays offline and a refused lookup never prints a count", (t) 
   mkdirSync(join(home, "opencities/tools"), { recursive: true });
   writeFileSync(join(home, "opencities/tools/queue.txt"), "test waiting check.sh\n");
   writeFileSync(join(home, "gh"), '#!/bin/sh\nif [ "$1" = auth ]; then exit 0; fi\nexit 1\n', { mode: 0o755 });
-  const run = (...args) => spawnSync(process.execPath, [fileURLToPath(new URL("../scripts/mini/line.mjs", import.meta.url)), ...args],
+  const script = join(home, "line.mjs");
+  symlinkSync(fileURLToPath(new URL("../scripts/mini/line.mjs", import.meta.url)), script);
+  const run = (...args) => spawnSync(process.execPath, [script, ...args],
     { env: { HOME: home, PATH: home }, encoding: "utf8", input: '{"done":[]}' });
   const local = run();
   assert.equal(local.status, 0);
