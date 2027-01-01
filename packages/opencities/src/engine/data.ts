@@ -6,7 +6,7 @@ import type { Squares } from "./squares.ts";
 export type Source = { name: string; license: string; url: string; used: string };
 /** A straight block to click, for a landmark that isn't a building on the map, such as a bridge: from one end to the other, with its width and its lowest and highest point in meters above the map's zero. Nothing is drawn, and people walk through it. */
 export type Block = { ends: [from: [lat: number, lon: number], to: [lat: number, lon: number]]; width: number; low: number; high: number };
-/** One of the five stops on a place's tour. */
+/** One of the stops, five at most, on a place's tour. */
 export type Landmark = { /** Preferred viewing direction in degrees clockwise from north for a one-sided facade. */ facing?: number; id: string; name: string; /** Where to click it, if the map has no building with its id. */ shape?: Block[]; names?: Record<string, string>; /** More ids that count as the same landmark. */ also?: string[]; wikidata?: string; /** Where it stands. The site works this out from the map. */ at?: [lat: number, lon: number] };
 /** The first and the last day that the cherry trees flower in an ordinary spring, as "03-22", and where that is from. */
 export type Blossoms = { /** Which of its trees flower then. Cherries, if it doesn't say. */ tree?: "cherry" | "jacaranda" | "ipe"; from: string; to: string; source: string; checked: string };

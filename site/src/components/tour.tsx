@@ -3,7 +3,7 @@ import { type RefObject, useEffect, useRef, useState, useSyncExternalStore } fro
 import Link from "next/link";
 import type { CityView, Landmark } from "opencities/engine";
 import { addressIn, distance, inMiles } from "@/lib/language";
-import { keeper, landmarkIn, nextOf, type Progress, seenOf, stopOf } from "@/lib/tour";
+import { keeper, landmarkIn, nextOf, type Progress, saying, seenOf, stopOf } from "@/lib/tour";
 import { BAR, Down, ICON } from "./bar";
 import { useText } from "./text";
 
@@ -28,7 +28,7 @@ function Onward({ place, stops, onAim, onBadge }: Omit<Shared, "aim">) {
   );
 }
 
-/** The five stops. Choosing one shows the way there, and only getting there checks it off. */
+/** The stops. Choosing one shows the way there, and only getting there checks it off. */
 function Stops({ place, stops, aim, onAim }: Omit<Shared, "onBadge">) {
   const { t, language } = useText(), all = useProgress(), seen = seenOf(all, place, stops);
   return (
@@ -87,7 +87,7 @@ export function TourButton({ city, roaming, onAgain, onEarly, ...props }: Shared
     return () => { removeEventListener("pointerdown", away, true); removeEventListener("keydown", key, true); };
   }, [open]);
   if (!stops && !onEarly) return null;
-  const says = seen ? t("tour.short", { seen, all: total }) : t("tour.see.long");
+  const says = seen ? t("tour.short", { seen, all: total }) : t(saying("tour.see.long", total));
   const said = goal && !all[place]?.seen[goal.id] ? landmarkIn(goal, language) : null;
   // On the map itself the button is the way in, until there is nothing left to visit.
   const next = nextOf(all, place, stops), more = stops ? next : seen < total, split = !roaming && more, goes = far && said, press = () => { if (onEarly && more) { setEarly(true); onEarly(); } else if (!roaming && next) { setOpen(false); props.onAim(next); } else setOpen(!open); };
@@ -101,16 +101,16 @@ export function TourButton({ city, roaming, onAgain, onEarly, ...props }: Shared
         {/* The way to the stop is as wide for every distance, so the buttons beside it stand still. */}
         {goes
           ? <><span className="min-w-0 truncate max-xl:hidden">{said}</span><span className="min-w-12 shrink-0 max-[359px]:min-w-0 text-center tabular-nums xl:min-w-14 xl:font-medium xl:opacity-85">{far}</span></>
-          : <span className="min-w-0 truncate leading-tight max-[359px]:hidden"><span className="xl:hidden">{seen ? `${seen}/${total}` : t("tour.see")}</span><span className="max-xl:hidden">{says}</span></span>}
+          : <span className="min-w-0 truncate leading-tight max-[359px]:hidden"><span className="xl:hidden">{seen || total !== 5 ? `${seen}/${total}` : t("tour.see")}</span><span className="max-xl:hidden">{says}</span></span>}
         {/* Phones have room for the distance or the arrow. */}
         {!split && <span className={goes ? "max-sm:hidden" : "contents"}><Down open={open} /></span>}
       </button>
         {/* The button flies on to the next stop, so the list has its own. It reaches a little under the name, to be easier to tap. */}
-        {split && <button onClick={() => setOpen(!open)} aria-expanded={open} aria-label={t("tour.five")} title={t("tour.five")} className="relative flex min-h-11 shrink-0 items-center ps-1.5 pe-2 before:absolute before:inset-y-0 before:-start-2 before:end-0 sm:ps-2 sm:pe-3.5"><Down open={open} /></button>}
+        {split && <button onClick={() => setOpen(!open)} aria-expanded={open} aria-label={t(saying("tour.five", total))} title={t(saying("tour.five", total))} className="relative flex min-h-11 shrink-0 items-center ps-1.5 pe-2 before:absolute before:inset-y-0 before:-start-2 before:end-0 sm:ps-2 sm:pe-3.5"><Down open={open} /></button>}
       </div>
       {open && stops && <section aria-label={t("tour")} className="absolute top-full left-0 mt-1.5 max-h-[min(30rem,70vh)] w-76 overflow-y-auto rounded-lg glass p-2 landscape:max-lg:max-h-[calc(100dvh-5.5rem)]">
         <h2 className="px-2 pt-1 text-xl">{t("tour")}</h2>
-        {seen < stops.length && <p className="px-2 pt-1 pb-1 text-[14px] leading-snug opacity-85">{t("tour.intro")}</p>}
+        {seen < stops.length && <p className="px-2 pt-1 pb-1 text-[14px] leading-snug opacity-85">{t(saying("tour.intro", stops.length))}</p>}
         <Stops {...props} onAim={(s) => { props.onAim(s); setOpen(false); }} />
         <Onward {...props} onAim={(s) => { props.onAim(s); setOpen(false); }} onBadge={() => { setOpen(false); props.onBadge(); }} />
         {seen === stops.length && <Link href={addressIn(language, "/passport")} className="mt-1 flex min-h-11 items-center justify-center rounded-lg px-4 font-medium hover:bg-black/6">{t("passport.see")}</Link>}

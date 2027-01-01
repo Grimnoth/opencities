@@ -1,4 +1,4 @@
-// The five landmarks of a place's tour: their names in every language, and where they stand.
+// The landmarks of a place's tour: their names in every language, and where they stand.
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { LANGUAGES, reads } from "./languages.mjs";

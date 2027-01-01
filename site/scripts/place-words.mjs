@@ -26,7 +26,7 @@ export function dataReasons(files, { id, fresh, author, country, before, old = n
   if (read.has(placePath) && !place) reasons.push("place.json can't be read");
   if (place) {
     if (fresh && !(Array.isArray(place.maintainers) && place.maintainers.length && place.maintainers.every((m) => m?.toLowerCase() === author?.toLowerCase()))) reasons.push(`"maintainers" isn't only the pull request's author`);
-    if (!Array.isArray(place.landmarks) || place.landmarks.length !== 5) reasons.push("place.json doesn't list five landmarks");
+    if (!Array.isArray(place.landmarks) || place.landmarks.length < 1 || place.landmarks.length > 5) reasons.push("place.json doesn't list one to five landmarks");
     reasons.push(...countryNames(place, country));
     // Another place that shares a style is checked against the places that use it, and "places" only checks the changed ones.
     if (!fresh && before && before.style !== place.style) reasons.push("it changes the place's style, which other places' checks depend on");

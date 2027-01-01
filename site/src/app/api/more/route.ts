@@ -38,7 +38,7 @@ export async function GET(request: Request) {
   if (!key) return no(503);
   const listed = (await read<Listed[]>("index.json")).find((p) => p.id === place);
   if (!listed) return no(404);
-  // A point is a park's sight, or one of a city's five landmarks, which are in facts.json like its buildings.
+  // A point is a park's sight, or one of a city's landmarks, which are in facts.json like its buildings.
   const point = building[0] === "n", [sights, facts, piece] = await Promise.all([point ? read<{ sights: Record<string, Known> }>(`${place}/sights.json`).then((s) => s.sights, () => ({} as Record<string, Known>)) : ({} as Record<string, Known>), read<Record<string, Known>>(`${place}/facts.json`), read<Record<string, About>>(`${place}/about/${pieceOf(building)}.json`)]);
   const wild = sights[building], fact = wild ?? facts[building], name = fact?.name, { address, near, area } = piece[building] ?? {};
   if (!name && !address) return no(404);

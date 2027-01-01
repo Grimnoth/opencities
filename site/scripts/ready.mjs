@@ -66,7 +66,7 @@ ${[place.name, place.region].filter(Boolean).join(", ")}: ${c.drawn ?? "?"} buil
 
 <!-- Drag in the pictures from ${out} -->
 
-## Five landmarks
+## Landmarks
 
 ${landmarks.map((l, i) => `${i + 1}. ${cell(l.name)}`).join("\n")}
 

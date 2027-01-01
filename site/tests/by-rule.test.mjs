@@ -77,7 +77,7 @@ test("what is inside the files of a place can ask a person", () => {
   const at = "places/us/boston/", place = { name: "Boston", style: "boston", landmarks: [1, 2, 3, 4, 5], maintainers: ["ann"], private: ["w1"], country: "us" }, says = (more) => inside(`${at}place.json`, JSON.stringify({ ...place, ...more }), JSON.stringify(place));
   assert.equal(says({ view: { rise: 0.3 } }), null);
   for (const [key, value] of [["private", []], ["private", undefined], ["maintainers", ["cat"]], ["approved", "x"], ["country", "ca"]]) assert.match(says({ [key]: value }), new RegExp(`changes "${key}"`));
-  assert.match(says({ style: "other" }), /style/); assert.match(says({ landmarks: [1] }), /five landmarks/);
+  assert.match(says({ style: "other" }), /style/); assert.match(says({ landmarks: [] }), /one to five landmarks/);
   assert.match(inside(`${at}place.json`, "{", JSON.stringify(place)), /changes "text"/);
   assert.match(inside(`${at}about.json`, JSON.stringify({ a: "me@example.org" }), "{}"), /email/);
   assert.match(inside(`${at}style.json`, JSON.stringify({ a: "https://www.google.com/maps/x" }), "{}"), /closed map/);
