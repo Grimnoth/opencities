@@ -10,6 +10,8 @@ import { area, inside, METERS, project } from "./builder/geo.mjs";
 import { KINDS as FURNITURE, mayFill, PAINTS } from "./builder/furniture.mjs";
 import { latin, signPlace, signStyle, twoLines } from "./builder/signs.mjs";
 import { addSites } from "./builder/sites.mjs";
+import { airportPaving } from "./builder/pavement.mjs";
+import { OSM, RUNWAYS } from "./builder/airports.mjs";
 import { groundOf } from "./engine/hills.ts";
 import { systemsIn } from "./builder/stations.mjs";
 import { checkPlants, plantOf } from "./builder/plants.mjs";
@@ -503,11 +505,25 @@ export const downloadOf = (name, bytes) => (/-small\.webp$|^preview\./.test(name
 const LATER = /^(years|street|furniture|signs|road-facts|about|sights|border|christmas|rails|lifts|postboxes|gardens|pools|windowless|stairs|footpaths|fences|power|solar|piers|lights)\.json$|^lights-/;
 /** All that a visitor downloads to open a place, in bytes. */
 export function downloadOfPlace(folder, map) {
-  const read = (f) => readFileSync(join(folder, f)), own = readdirSync(folder, { withFileTypes: true }).filter((f) => f.isFile() && f.name !== ".DS_Store" && f.name !== "sites.json" && !NOTES.test(f.name) && !LATER.test(f.name)).map((f) => f.name);
+  const read = (f) => readFileSync(join(folder, f)), own = readdirSync(folder, { withFileTypes: true }).filter((f) => f.isFile() && f.name !== ".DS_Store" && f.name !== "sites.json" && f.name !== "airports.json" && !NOTES.test(f.name) && !LATER.test(f.name)).map((f) => f.name);
   let size = own.reduce((sum, f) => sum + downloadOf(f, map && f === "scene.json" ? JSON.stringify(map) : read(f)), 0);
   if (existsSync(join(folder, "sites.json"))) { // The buildings under construction that it draws, and not the outlines in the file.
     const scene = map ?? JSON.parse(read("scene.json")), drawn = { ...scene, models: [...(scene.models ?? [])] }, count = addSites(folder, JSON.parse(read("place.json")), drawn, groundOf);
     if (count) size += downloadOf("sites.json", JSON.stringify(drawn.models.slice(-count)));
+  }
+  if (existsSync(join(folder, "airports.json"))) {
+    const scene = map ?? JSON.parse(read("scene.json")), data = JSON.parse(read("airports.json"));
+    if (scene.airfield) throw new Error("An airport is drawn already in scene.json");
+    if (day(data.read) || !Array.isArray(data.sources)) throw new Error("Airports need sources and a date");
+    const way = (id) => /^w\d+$/.test(id) && data.sources.includes(OSM);
+    for (const r of data.runways) {
+      if (r.record !== undefined && (!Number.isSafeInteger(r.record) || r.record <= 0 || !text(r.airport, 20) || !data.sources.includes(RUNWAYS))) throw new Error("Missing OurAirports runway source");
+      if ((!r.record && !r.ways?.length) || (r.ways && !r.ways.every(way))) throw new Error("Missing runway way");
+    }
+    if (![...data.taxiways, ...data.aprons].every((r) => way(r.id))) throw new Error("Missing OpenStreetMap pavement source");
+    const { layers } = airportPaving(data, JSON.parse(read("place.json")), groundOf(scene.hills).folds);
+    if (!isAirfield(layers)) throw new Error("Invalid airport pavement");
+    size += downloadOf("airports.json", JSON.stringify(layers));
   }
   return size;
 }
@@ -1004,12 +1020,12 @@ export function checkPlace(folder) {
     if (f === "buildings" || f === "businesses" || f === "bridges" || f === "models" || f === "near" || f === "interiors" || f === ".DS_Store") continue;
     // Written for people or for our commands, and never downloaded by the site.
     if (NOTES.test(f)) { if (statSync(join(folder, f)).size > 40_000) say(f, "is over 40 KB. Keep only what the next person needs"); continue; }
-    if (f === "sites.json") continue; // downloadOfPlace reads it.
+    if (f === "sites.json" || f === "airports.json") continue; // downloadOfPlace reads them.
     if (!FILES.test(f)) say(f, "isn't a file we use. Places hold data only, never code");
     else if (LATER.test(f)) { const { size: big } = statSync(join(folder, f)); if (big > 6 * MB) say("size", `${f} is ${(big / MB).toFixed(1)} MB, over its 6 MB limit`); }
   }
   try { place = read("place.json"); scene = read("scene.json"); if (existsSync(join(folder, "facts.json"))) read("facts.json"); } catch (e) { return { bad: [`${folder}: ${e.message}`], over, edits: 0 }; }
-  try { size = downloadOfPlace(folder); } catch (e) { say("sites.json", e.message); }
+  try { size = downloadOfPlace(folder); } catch (e) { say(existsSync(join(folder, "airports.json")) ? "airports.json" : "sites.json", e.message); }
   if (size > DOWNLOAD) over.push(`size: opening this place downloads ${(size / MB).toFixed(1)} MB, over the goal of ${DOWNLOAD / MB} MB. It can go in as it is, and anyone can make it lighter later`);
   const detailed = existsSync(join(folder, "models")) ? readdirSync(join(folder, "models")).filter((f) => f.endsWith(".json")).map((f) => read(`models/${f}`)).filter((m) => m.near).map((m) => m.id) : [], files = existsSync(join(folder, "near")) ? readdirSync(join(folder, "near")).filter((f) => f !== ".DS_Store") : [];
   for (const m of checkNear(detailed, files, (f) => readFileSync(join(folder, "near", f)))) say("near", m);

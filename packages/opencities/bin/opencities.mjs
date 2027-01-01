@@ -53,6 +53,10 @@ const HELP = `OpenCities: build our cities in 3D, together.
   opencities one-way places/us/portland  Find which of its main roads are one-way, without drawing them again ("new" and "roads" already do this)
       --extract city.osm.pbf              Read a downloaded map file instead of asking the free service
   opencities trains places/us/portland   Lay its railways again, with their platforms, lines and trains ("new" already does this)
+  opencities airports places/us/boise    Read paved runways, taxiways and aprons again ("new" already does this)
+      --extract city.osm.pbf              Read the pavement from a downloaded map file instead of asking the free service
+  opencities airports all                Refresh every city, in batches
+  opencities airports coverage           List 500 scheduled airports by total paved runway length and the maps they need
   opencities tracks places/us/portland   Read only what kind each track is again, such as its gauge ("trains" already does this)
   opencities woods places/kr/seoul       Give its mountain woods the plants that "woods" in place.json names
   opencities backdrop places/kr/seoul    Draw the mountains behind a city again, as its file in builder/cities/ describes them
@@ -263,6 +267,7 @@ async function refresh(folder) {
 }
 
 try {
+  const airportBatch = command === "airports" && (target === "all" || target === "coverage");
   if (values.help || !command) say(HELP);
   else if (command === "new" && target) await create(target);
   else if (command === "measure" && target) {
@@ -280,6 +285,11 @@ try {
   else if (command === "road-facts" && target) await (await import("../src/builder/road-facts.mjs")).addRoadFacts(target.replace(/\/$/, ""), say, { extract: values.extract });
   else if (command === "one-way" && target) await (await import("../src/builder/one-way.mjs")).addOneWay(target.replace(/\/$/, ""), say, { extract: values.extract });
   else if (command === "trains" && target) await (await import("../src/builder/trains.mjs")).addTrains(target.replace(/\/$/, ""), say, { extract: values.extract });
+  else if (command === "airports" && target) {
+    const { airports, allAirports } = await import("../src/builder/airports.mjs");
+    if (airportBatch) await allAirports((await import("../src/check.mjs")).placeFolders(), say, target === "coverage");
+    else await airports(target, say, { extract: values.extract });
+  }
   else if (command === "tracks" && target) await (await import("../src/builder/trains.mjs")).addTracks(target.replace(/\/$/, ""), say, { extract: values.extract });
   else if (command === "backdrop" && target) {
     const folder = target.replace(/\/$/, ""), { center } = JSON.parse(readFileSync(join(folder, "place.json"), "utf8")), options = (await import("../src/builder/records.mjs")).backdropIn(center);
@@ -334,7 +344,7 @@ try {
   else if (command === "layers" && target) process.exitCode = (await (await import("../src/builder/layers.mjs")).fillLayers([target, file, ...others].filter(Boolean).map((f) => f.replace(/\/$/, "")), say, { only: values.only, list: values.list, extract: values.extract })) ? 0 : 1;
   else { say(HELP); process.exitCode = 1; }
   // Only once it worked. These two read a part of the signs.
-  if (target && !values.areas && !values.stations) (await import("../src/builder/layers.mjs")).noteCommand(target.replace(/\/$/, ""), command);
+  if (target && !values.help && !airportBatch && !values.areas && !values.stations) (await import("../src/builder/layers.mjs")).noteCommand(target.replace(/\/$/, ""), command);
 } catch (e) {
   console.error(`\n${e.message}`);
   process.exitCode = 1;

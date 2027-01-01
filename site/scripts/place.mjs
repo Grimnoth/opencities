@@ -8,6 +8,7 @@ import { piecesOf } from "../../packages/opencities/src/builder/about.mjs";
 import { clearRaised } from "../../packages/opencities/src/builder/blocked.mjs";
 import { boatsOf } from "../../packages/opencities/src/builder/boats.mjs";
 import { clearTrees } from "../../packages/opencities/src/builder/curbs.mjs";
+import { airportPaving } from "../../packages/opencities/src/builder/pavement.mjs";
 import { seamOf } from "../../packages/opencities/src/builder/meet.mjs";
 import { smoothPlace } from "../../packages/opencities/src/builder/smooth.mjs";
 import { addSites } from "../../packages/opencities/src/builder/sites.mjs";
@@ -83,10 +84,20 @@ export async function makePlace({ id, folder, shared: whole, near, spans, touche
   if (id === "us/chicago") clearGreenStreet(data, place.center);
   // The folder keeps the spots that a list or a scan gave. What people see has no tree in a lane or on the stairs.
   const forest = existsSync(join(folder, "trees.bin")) ? readFileSync(join(folder, "trees.bin")) : null;
-  const trees = forest && clearTrees(forest, data, place, { stairs: existsSync(join(folder, "stairs.json")) && json(join(folder, "stairs.json")), ground: groundOf(data.hills) });
+  // Paving needs the original mapped-tree prefix, before road clearance can drop rows.
+  let unpaved = forest;
+  if (!data.airfield && existsSync(join(folder, "airports.json"))) {
+    const airports = json(join(folder, "airports.json"));
+    const { layers, trees } = airportPaving(airports, place, groundOf(data.hills).folds, forest);
+    data.airfield = layers;
+    if (trees) unpaved = trees;
+    if (airports.runways.some((r) => r.record)) place.sources.push({ name: "OurAirports", license: "Public domain", url: "https://ourairports.com/data/", used: "Runway ends, dimensions, designators and displaced thresholds" });
+  }
+  const trees = unpaved && clearTrees(unpaved, data, place, { stairs: existsSync(join(folder, "stairs.json")) && json(join(folder, "stairs.json")), ground: groundOf(data.hills) });
   if (trees && !trees.equals(forest)) files.set("trees.bin", trees);
+  if (unpaved !== forest) place.counts.trees = trees.length / 6;
   const sites = addSites(folder, place, data, groundOf);
-  const scene = shared || smoothed || cleared || sites || calm || walks.length || buried.length || blank.length ? JSON.stringify(data) : raw;
+  const scene = shared || smoothed || cleared || sites || calm || walks.length || buried.length || blank.length || data.airfield ? JSON.stringify(data) : raw;
   if (scene !== raw) files.set("scene.json", scene);
   if (near.length) {
     const here = new Set([...data.buildings.map((b) => b[0]), ...(data.parts ?? []).map((p) => p[9])]);
