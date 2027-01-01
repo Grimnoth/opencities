@@ -120,6 +120,17 @@ export function afloat(rails, ground, linkAt) {
   return { ...rails, tracks, ...(rails.of && { of }), platforms, ...(routes && { routes }) };
 }
 const mod = (p, q) => hypot(p.x - q.x, p.y - q.y);
+/** A platform corner just out of reach of the track follows the slope between its two lowered neighbors. */
+function lowerPlatform(ring, by) {
+  const lowered = ring.map((p, i) => ({ ...p, up: p.up - by[i] }));
+  return lowered.map((p, i) => {
+    const before = (i + ring.length - 1) % ring.length, after = (i + 1) % ring.length;
+    if (by[i] || by[before] <= SUNK || by[after] <= SUNK) return p;
+    const a = lowered[before], b = lowered[after], left = mod(a, p), right = mod(p, b);
+    if (p.up <= max(a.up, b.up) + SUNK || !left || !right) return p;
+    return { ...p, up: a.up + (b.up - a.up) * left / (left + right) };
+  });
+}
 const dense = (line) => line.flatMap((b, i) => { if (!i) return [{ ...b }]; const a = line[i - 1], n = max(1, ceil(mod(a, b) / 4)); return Array.from({ length: n }, (_, k) => { const t = (k + 1) / n; return { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t, up: a.up + (b.up - a.up) * t }; }); });
 /** Where two tracks cross or meet, a spot can be nearer to the other one. A track that leaves its own links for a few meters stays on them. */
 const steady = (on) => {
@@ -168,7 +179,10 @@ export function sink(rails, net, ground, linkAt) {
     line.forEach((p, i) => { const q = line[i + 1] ?? line[i - 1], l = linkAt(p, i + 1 < line.length ? p : q, i + 1 < line.length ? q : p, true); if (!l) return; const cap = l.tunnel ? insideAt(l, p) ?? capAt(l, p) : capAt(l, p); if (p.up - cap > 0.03) { p.up = cap; any = true; } });
     return any ? { ...r, line: packed(thin(line, 0.07)) } : r;
   });
-  const platforms = rails.platforms.map((flat) => { const ring = unpacked(flat); let most = 0; const by = ring.map((p) => { const d = down(p.x, p.y, 7); most = max(most, d); return d; }); return most > 0.05 ? packed(ring.map((p, i) => ({ ...p, up: p.up - by[i] }))) : flat; });
+  const platforms = rails.platforms.map((flat) => {
+    const ring = unpacked(flat), by = ring.map((p) => down(p.x, p.y, 7));
+    return by.some((d) => d > 0.05) ? packed(lowerPlatform(ring, by)) : flat;
+  });
   let masts = rails.masts;
   if (masts) { const out = []; let x = 0, y = 0, up = 0, last = [0, 0, 0]; for (let i = 0; i < masts.length; i += 4) { x += masts[i]; y += masts[i + 1]; up += masts[i + 2]; const by = down(x / 10, y / 10, 6); if (by > SUNK) continue; const now = up - Math.round(by * 10); out.push(x - last[0], y - last[1], now - last[2], masts[i + 3]); last = [x, y, now]; } masts = out; }
   return { ...rails, tracks, ...(rails.systems && { systems: systems.map((s) => JSON.parse(s)), of }), platforms, ...(rails.routes && { routes }), ...(masts && { masts }) };

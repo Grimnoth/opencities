@@ -22,6 +22,13 @@ test("tracks go down into their tunnel, and are level again farther away", () =>
   assert.ok(Math.abs(upAt(out.tracks, 500, 0) - 0.3) < 0.1);
   assert.ok(out.tracks.some((t) => t[0] >= 8), "a few meters of the tunnel are drawn");
 });
+test("a platform corner beyond the track search follows its lowered neighbors, not the street", () => {
+  const data = rails(track(0, 0, 600));
+  data.platforms = [packed([[10, 8], [10, 3], [40, 3], [40, 6]].map(([x, y]) => ({ x, y, up: 1 })))];
+  const [a, b, , d] = unpacked(dug(data, mapped, place, scene).platforms[0]);
+  assert.ok(b.up < a.up && a.up < d.up && d.up < 0);
+});
+
 test("a bridge that ends at a tunnel comes down to its mouth without a step", () => {
   const over = { ...way(2, 0, 0, 600, { bridge: "yes", layer: "1" }), nodes: [11, 21] }, bridge = [3, ...packed([{ x: 0, y: 0, up: 7 }, { x: 600, y: 0, up: 7 }])];
   const { tracks } = dug(rails(bridge), map(way(1, 0, -400, 0, { tunnel: "yes", layer: "-1" }), over), place, scene), [deck, lead] = [tracks.find((t) => t[0] === 3), tracks.find((t) => t[0] >= 8)].map((t) => unpacked(t.slice(1)));

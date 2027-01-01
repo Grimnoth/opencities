@@ -1217,7 +1217,7 @@ async function start(el: HTMLElement, { place: id, base = "https://opencities.de
     if (!rails) return false;
     const car = rails.pickTrain(ray);
     if (!car || car.distance > city.far.value * 1.25 || city.behindDeck(ray, car.distance)
-      || !trainInView(ray, car.distance, obstacles(), city.ground, rails.group)) return false;
+      || !trainInView(ray, car.distance, obstacles(), city.ground, rails.group, rails.footing.cut)) return false;
     select(null, false, true);
     focusHeight = undefined;
     // Look steeply along the tracks to keep the train visible between towers on the Loop.
