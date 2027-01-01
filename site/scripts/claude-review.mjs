@@ -35,7 +35,7 @@ export const PART = 240_000;
 const SMALL = /^places\/[a-z]{2}\/[a-z0-9-]+\/((buildings|bridges|businesses)\/[a-z0-9-]+\.json|postboxes\.json|SOURCES\.md|LESSONS\.md)$/;
 const APP = [/^packages\/opencities\/src\/engine\/(?!styles\.ts$)/, /^packages\/opencities\/src\/[^/]+$/, /(^|\/)package(-lock)?\.json$/, /^site\/(?!public\/|scripts\/art\/|scripts\/check-regions\.mjs$|tests\/)/, /^live\//, /^\.github\//, /^(LICENSE|SECURITY\.md|CLAUDE\.md)$/];
 /** Made by a command from open map data, or not text. They are far too large to read, and `npm run check` tests them. A map that belongs to a city, in `examples/<name>/map`, has the same files, and `site/tests/example-maps.test.mjs` tests those. */
-const MADE = /^(?:places\/[^/]+\/[^/]+|examples\/[^/]+\/map)\/((scene|facts|street|about|road-facts|rails|lifts|sights|postboxes|gardens|christmas|signs|furniture|piers|solar|fences|stairs|footpaths)\.json|(models|near|interiors)\/.*)$|\.(bin|webp|jpe?g|png|glb|gif|ico|woff2?|pbf)$|(^|\/)package-lock\.json$/;
+const MADE = /^(?:places\/[^/]+\/[^/]+|examples\/[^/]+\/map)\/((scene|facts|street|about|road-facts|rails|lifts|sights|postboxes|gardens|christmas|signs|furniture|piers|solar|fences|power|stairs|footpaths)\.json|(models|near|interiors)\/.*)$|\.(bin|webp|jpe?g|png|glb|gif|ico|woff2?|pbf)$|(^|\/)package-lock\.json$/;
 
 export const kindOf = (paths) => (paths.some((f) => APP.some((r) => r.test(f))) ? "app" : paths.length && paths.every((f) => SMALL.test(f)) && new Set(paths.map((f) => f.split("/").slice(0, 3).join("/"))).size === 1 ? "small" : "city");
 const partsOf = (page) => Object.fromEntries(page.split(/^## /m).slice(1).map((p) => [p.slice(0, p.indexOf("\n")).trim(), p.slice(p.indexOf("\n")).trim()]));

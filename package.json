@@ -33,6 +33,7 @@
     "street": "node packages/opencities/bin/opencities.mjs street",
     "postboxes": "node packages/opencities/bin/opencities.mjs postboxes",
     "fences": "node packages/opencities/bin/opencities.mjs fences",
+    "power": "node packages/opencities/bin/opencities.mjs power",
     "lifts": "node packages/opencities/bin/opencities.mjs lifts",
     "gardens": "node packages/opencities/bin/opencities.mjs gardens",
     "pools": "node packages/opencities/bin/opencities.mjs pools",

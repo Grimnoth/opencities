@@ -23,6 +23,7 @@ export const SEEN = [
   [/^(pit)\./, ["fr/rouen"]],
   [/^(interior|room)\./, ["it/rome"]],
   [/^(fence|fence-kinds)\.|^explore\/fences\./, ["gb/edinburgh"], WALK],
+  [/^explore\/power\./, ["ca/calgary"], WALK],
   [/^stair-kinds\.|^explore\/stairs\./, ["it/rome"], WALK],
   [/^garden-kinds\.|^explore\/(garden|meadow)\./, ["us/chicago", "gb/london"], WALK],
   [/^explore\/(furniture|furniture-shapes|street-furniture)\./, ["de/berlin"], WALK],
