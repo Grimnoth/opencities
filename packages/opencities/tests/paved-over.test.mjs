@@ -5,7 +5,7 @@ import { readFileSync } from "node:fs";
 import * as THREE from "three";
 import { packNear, soup } from "../src/builder/detail.mjs";
 import { readNear } from "../src/engine/near.ts";
-import { BESIDE, OWN_GROUND, PAVED, UNPAVED } from "../src/engine/paved.ts";
+import { BESIDE, OPENED, OWN_GROUND, PAVED, UNOPENED, UNPAVED } from "../src/engine/paved.ts";
 
 const read = (b) => { const all = gunzipSync(b); return readNear(all.buffer.slice(all.byteOffset, all.byteOffset + all.length)); };
 
@@ -23,6 +23,9 @@ test("asphalt leaves out the spots that paving marked, and nothing else", () => 
     assert.equal(passes(UNPAVED, own), true);
     assert.equal(own & ~64, other);
   }
+  // Nothing covers the opening over a railway's cutting, and sidewalks do lie on paving.
+  for (const m of [UNPAVED, UNOPENED]) assert.equal(passes(m, OPENED), false);
+  assert.equal(passes(UNOPENED, PAVED.stencilRef), true);
   assert.deepEqual([UNPAVED.stencilWriteMask, BESIDE.stencilWriteMask], [0, 0]);
 });
 

@@ -42,6 +42,22 @@ test("tracks, posts, trains and lifts come one after another, each once the grap
   assert.ok(seen[0].every((o) => o.renderOrder === 7), "the beds come first");
 });
 
+test("a cutting gets its floor and both stencil passes together before the overlays", async (t) => {
+  const city = await buildCity(empty, STYLES.city, { base: "", photos: null }, async () => {});
+  t.after(city.dispose);
+  const data = tracks();
+  data.tracks[0][3] = -50;
+  let group;
+  const turns = [];
+  await city.addRails(data, null, [0, 0], async () => {}, async (g) => { group = g; }, undefined, async () => {
+    turns.push(partsOf(group).filter((o) => o.material.depthWrite || o.material.stencilWrite || o.material.colorWrite).map((o) => o.renderOrder));
+  });
+  const opening = turns.findIndex((orders) => orders.some((n) => n < 7));
+  assert.ok(opening > 0);
+  assert.deepEqual(turns[opening].filter((n) => n < 7).sort(), [6.8, 6.9, 6.92]);
+  assert.ok(turns.findIndex((orders) => orders.includes(8)) > opening);
+});
+
 test("a map that closes meanwhile gets no more parts", async () => {
   const city = await buildCity(empty, STYLES.city, { base: "", photos: null }, async () => {});
   let group, steps = 0;
@@ -92,4 +108,11 @@ test("Chicago's own signals, platforms and crossing lights come in turn too", as
   const later = new Set(made.inTurn.flat());
   assert.deepEqual(made.group.children.filter((o) => !later.has(o) && o.renderOrder !== 7), []);
   assert.ok(made.group.children.filter((o) => o.isGroup).length >= 4);
+  made.clock(542.51);
+  const ray = new THREE.Ray(new THREE.Vector3(-949.73, 100, 3002.44), new THREE.Vector3(0, -1, 0));
+  assert.equal(made.pickTrain(ray)?.name, "Red");
+  made.group.remove(...later);
+  assert.equal(made.pickTrain(ray), undefined);
+  for (const turn of made.inTurn) made.group.add(...turn);
+  assert.equal(made.pickTrain(ray)?.name, "Red");
 });

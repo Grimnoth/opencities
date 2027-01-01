@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { buildRails } from "../src/engine/rails.ts";
+import { FINE, buildRails } from "../src/engine/rails.ts";
 import { BEDS, systemOf, trackLook } from "../src/engine/rail-kinds.mjs";
 
 const look = (country, tags, where) => trackLook(systemOf({ railway: "rail", ...tags }, country), country, where);
@@ -45,10 +45,40 @@ test("two branches that leave a track together never lie on each other's ties, w
     const p = o.geometry?.attributes.position, a = o.geometry?.attributes.aAbout;
     if (o.renderOrder !== 8 || !a) return;
     const at = o.geometry.index.array;
-    for (let i = 0; i < at.length; i += 6) if (a.getY(at[i]) > 195) (a.getY(at[i]) % 10 === 2 ? rails : ties).push([0, 1, 2, 5].map((k) => [p.getX(at[i + k]), p.getZ(at[i + k])]));
+    for (let i = 0; i < at.length; i += 6) if ((a.getY(at[i]) / FINE.what) >= 20) ((a.getY(at[i]) / FINE.what) > 100 && (a.getY(at[i]) / FINE.what) < 200 ? rails : ties).push([0, 1, 2, 5].map((k) => [p.getX(at[i + k]), p.getZ(at[i + k])]));
   });
   const inside = (c, [x, y]) => { const s = c.map((q, i) => { const r = c[(i + 1) % 4]; return (r[0] - q[0]) * (y - q[1]) - (r[1] - q[1]) * (x - q[0]); }); return s.every((v) => v > -1e-4) || s.every((v) => v < 1e-4); };
   assert.ok(rails.length > 1);
   for (const c of rails) for (const t of [0.1, 0.5, 0.9]) { const at = [0, 1].map((k) => ((c[0][k] + c[1][k]) * (1 - t) + (c[3][k] + c[2][k]) * t) / 2); assert.ok(ties.some((q) => inside(q, at)), `no ties at ${at}`); }
   made.dispose();
+});
+
+/** The four corners of each flat piece on the ties' layer, with what it is: 0 a whole track, 2 only rails, 4 only ties. */
+const layers = async (tracks) => {
+  const line = (points) => { let last = [0, 0, 0]; return points.flatMap((p) => { const v = p.map((q) => Math.round(q * 10)), d = v.map((q, i) => q - last[i]); last = v; return d; }); };
+  const made = await buildRails({ period: 600, cars: {}, trains: {}, platforms: [], routes: [], trips: [], tracks: tracks.map(([kind, ...points]) => [kind, ...line(points)]) }, () => 0, { defines: {}, uniforms: {} }, async () => {}, "us"), out = [], steel = [];
+  made.group.traverse((o) => {
+    const p = o.geometry?.attributes.position, a = o.geometry?.attributes.aAbout; if (!a || !o.geometry.index) return;
+    const at = o.geometry.index.array, c = (i) => [0, 1, 2, 5].map((k) => [p.getX(at[i + k]), p.getZ(at[i + k])]);
+    for (let i = 0; i + 5 < at.length; i += 6) if (o.renderOrder === 8 && (a.getY(at[i]) / FINE.what) >= 20) out.push({ what: 2 * Math.floor((a.getY(at[i]) / FINE.what) / 100), c: c(i) }); else if (o.renderOrder === 7 && (a.getY(at[i]) / FINE.what) === 2 && Math.abs(o.geometry.attributes.normal.getY(at[i])) < 0.1) steel.push(c(i));
+  });
+  made.dispose(); return { out, steel };
+};
+const covers = (c, [x, y]) => { const s = c.map((q, i) => { const r = c[(i + 1) % 4]; return (r[0] - q[0]) * (y - q[1]) - (r[1] - q[1]) * (x - q[0]); }); return s.every((v) => v > -1e-4) || s.every((v) => v < 1e-4); };
+
+test("where two tracks cross, only the longer one has ties, and the rails of both lie on top", async () => {
+  const { out } = await layers([[1, [-50, -10, 0], [50, 10, 0]], [1, [-200, 0, 0], [200, 0, 0]]]), here = out.filter((q) => covers(q.c, [0.7, 0.1]));
+  assert.equal(here.filter((q) => q.what === 0).length, 1); assert.equal(here.filter((q) => q.what === 2).length, 2);
+  assert.equal(out.filter((q) => q.what === 0 && covers(q.c, [40, -8])).length, 1);
+});
+
+test("a track that passes over another keeps its own ties", async () => {
+  const { out } = await layers([[2, [-50, -10, 6], [50, 10, 6]], [1, [-200, 0, 0], [200, 0, 0]]]);
+  assert.equal(out.filter((q) => q.what === 0 && covers(q.c, [0.7, 0.1])).length, 2); assert.equal(out.filter((q) => q.what === 2).length, 0);
+});
+
+test("a bridge of two tracks has girders at its sides, and none between them", async () => {
+  const sides = async (apart) => [...new Set((await layers([[2, [0, 0, 6], [60, 0, 6]], [2, [0, apart, 6], [60, apart, 6]]])).steel.flat().map(([, z]) => Math.round(-z * 10) / 10))].sort((a, b) => a - b);
+  const close = await sides(3.6), far = await sides(12);
+  assert.ok(close.every((z) => z < -1 || z > 4.6), String(close)); assert.ok(far.some((z) => z > 2 && z < 10));
 });

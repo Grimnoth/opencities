@@ -13,3 +13,7 @@ export const OWN_GROUND = { stencilWrite: true, stencilRef: OWN, stencilWriteMas
 export const BESIDE = { stencilWrite: true, stencilRef: OWN, stencilFuncMask: OWN, stencilWriteMask: 0, stencilFunc: THREE.NotEqualStencilFunc } as const;
 /** For asphalt, which reads the mark and leaves it as it is. */
 export const UNPAVED = { ...mark, stencilWriteMask: 0, stencilFunc: THREE.NotEqualStencilFunc } as const;
+/** Where the ground is open over a railway's cutting. It has the mark of paving, so asphalt leaves it out, and the 1 of a shadow, so no other shadow falls there. */
+export const OPENED = BIT + 1;
+/** For sidewalks, which lie on paving but not over an opening. */
+export const UNOPENED = { stencilWrite: true, stencilRef: 1, stencilFuncMask: 1, stencilWriteMask: 0, stencilFunc: THREE.NotEqualStencilFunc } as const;

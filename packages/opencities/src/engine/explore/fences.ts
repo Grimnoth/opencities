@@ -27,7 +27,20 @@ const lookOf = (kind: string) => LOOKS[KINDS[kind].look];
 export function fencesOf(file: FenceFile, spot: (at: [number, number]) => readonly [x: number, z: number], id = "", region = ""): Fence[] {
   return file.fences.map(([key, said, high, wide, paint, ...packed]) => {
     const kind = kindHere(said, id, region, file.usual), usual = KINDS[kind], seed = Number(key.slice(1)), area = wide < 0, thick = area ? 0 : wide || usual.wide, tones = TONES[kind];
-    const lines = packed.map((l) => unpack(l).map((p) => [...spot(p)] as Spot)), xs = lines.flat().map((p) => p[0]), zs = lines.flat().map((p) => p[1]), pad = thick + 1;
+    const lines = packed.map((l) => unpack(l).map((p) => [...spot(p)] as Spot));
+    // The middle of this retaining wall is the lintel drawn by Canal Street's
+    // railway portal, not another wall at street level across the tracks.
+    if (id === "us/chicago" && key === "w685519763") {
+      const west: Spot = [...spot([41.887097, -87.639735])], east: Spot = [...spot([41.887098, -87.639548])];
+      for (const line of lines) {
+        const i = line.findIndex(([x, z], j) => j && x <= west[0] && line[j - 1][0] >= east[0] && Math.abs(z - west[1]) < 1 && Math.abs(line[j - 1][1] - east[1]) < 1);
+        if (i < 0) continue;
+        lines.push([west, ...line.splice(i)]);
+        line.push(east);
+        break;
+      }
+    }
+    const xs = lines.flat().map((p) => p[0]), zs = lines.flat().map((p) => p[1]), pad = thick + 1;
     return { kind, lines, high: high || usual.high, wide: thick, area, paint: paint ? rgb(paint) : tones[seed % tones.length], seed, box: [Math.min(...xs) - pad, Math.min(...zs) - pad, Math.max(...xs) + pad, Math.max(...zs) + pad] };
   });
 }
