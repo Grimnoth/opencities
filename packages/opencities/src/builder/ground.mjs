@@ -28,6 +28,7 @@ import { paintLawns } from "./lawns.mjs";
 import { getBytes } from "./net.mjs";
 import { MILFORD, milfordPhoto, PHOTO } from "./newzealand.mjs";
 import { PUNALUR, PUNALUR_PHOTO, punalurPhoto } from "./punalur.mjs";
+import { VIRGINIA, virginiaPhoto } from "./virginia.mjs";
 import { MUNNAR, MUNNAR_PHOTO, munnarPhoto } from "./munnar.mjs";
 import { sentinelCredit, sentinelPhoto } from "./sentinel.mjs";
 import { NRW_PHOTO, nrwPaths } from "./nrw.mjs";
@@ -220,6 +221,8 @@ export const PHOTOS = {
   munnar: { country: "in", area: MUNNAR, snowy: true, fine: true, read: munnarPhoto, source: MUNNAR_PHOTO },
   // Only around Santorini, whose cliffs need a photo to be drawn as rock. June 15, 2026 had no cloud over the island, and the sun stood 70 degrees high, so the walls of the caldera have little shade.
   santorini: { country: "gr", area: [36.3, 25.28, 36.56, 25.56], snowy: true, fine: true, read: oneDay("S2C_35SLA_20260615_0_L2A", { deep: 2.6, saturation: 0.4, most: 0.74 }), source: sentinelCredit(2026) },
+  // Only around Arlington, Tysons and Alexandria, where a low autumn sun left long blue shade.
+  virginia: { country: "us", area: VIRGINIA, leaves: true, read: (box, size) => virginiaPhoto(box, size, PHOTOS.us.at), get source() { return PHOTOS.us.source; } },
   // Only around Dallas, where the photo above was taken in a drought.
   dallas: { country: "us", area: DALLAS, leaves: true, read: (box, size) => dallasPhoto(box, size, { space: satellite(DALLAS_DAY, { range: "1000,6000", gamma: 1, bands: ["B08", "B04", "B03"] }), air: PHOTOS.us.at }), source: DALLAS_PHOTO },
   // `year` picks an older photo, because the newest may show a building site or a passing event.
