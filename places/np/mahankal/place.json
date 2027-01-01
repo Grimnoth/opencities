@@ -1,0 +1,90 @@
+{
+  "id": "np/mahankal",
+  "name": "Mahankal",
+  "region": "Bagmati Province",
+  "country": "Nepal",
+  "kind": "city",
+  "center": [
+    27.5167,
+    85.3667
+  ],
+  "reach": 4000,
+  "population": 8122,
+  "populationSource": "https://citypopulation.de/en/nepal/mun/admin/lalitpur/2506__mahankal/",
+  "qualifies": "Mahankal has about 8,122 people.",
+  "osm": "node/2313807881",
+  "within": {
+    "city": "Lalitpur",
+    "wikidata": "Q6647",
+    "source": "https://en.wikipedia.org/wiki/Manikhel",
+    "checked": "2027-01-01"
+  },
+  "style": "nepal",
+  "maintainers": [
+    "meravi"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 5630,
+    "drawn": 5630,
+    "recorded": 0,
+    "floors": 16,
+    "guessed": 5614,
+    "sections": 14,
+    "bridges": 0,
+    "trees": 43947,
+    "mappedTrees": 0
+  },
+  "relief": 1101,
+  "built": "2027-01-01",
+  "added": "2027-01-01",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "private": [
+    "w1066289838",
+    "w1120951226"
+  ],
+  "view": {
+    "at": [
+      27.5167,
+      85.3667
+    ],
+    "facing": 35,
+    "distance": 600,
+    "rise": 0.35
+  },
+  "landmarks": [
+    {
+      "id": "w906958755",
+      "name": "Konjyosom Gaunpalika office"
+    },
+    {
+      "id": "w1066289839",
+      "name": "Manikhel Ward office"
+    },
+    {
+      "id": "w342046121",
+      "name": "Bldg1"
+    },
+    {
+      "id": "w342046098",
+      "name": "Bldg2"
+    },
+    {
+      "id": "w342046085",
+      "name": "Bldg3"
+    }
+  ]
+}
