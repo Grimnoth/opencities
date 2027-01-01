@@ -161,13 +161,14 @@ async function create(query) {
   say(rule.ok ? rule.why : `Approved in ${values.approved}.`);
 
   mkdirSync(folder, { recursive: true });
-  const records = await addRecords(map.buildings, center, box, place.code, say, map.parts, map.ground);
+  const contributed = (kind) => { const from = join(folder, kind); return existsSync(from) ? readdirSync(from).filter((f) => f.endsWith(".json")).sort().map((f) => JSON.parse(readFileSync(join(from, f), "utf8"))) : []; };
+  const { shapesOver } = await import("../src/builder/guesses.mjs"), over = shapesOver(center, { buildings: contributed("buildings"), models: contributed("models") }), plan = project(center);
+  const records = await addRecords(map.buildings, center, box, place.code, say, map.parts, map.ground, { hidden: (ring) => over(ring.map(([lon, lat]) => plan.exact({ lat, lon }))) > 0 });
   map.parts.push(...(records?.sections ?? []));
   const { everyTreeIn, greeneryIn, riversIn } = await import("../src/builder/records.mjs"), rivers = riversIn(center);
   map.ground.push(...(rivers?.ways ?? []));
   if (records?.added) say(`Added ${records.added} heights from official records.`);
   if (records?.differ?.length) say(`${records.differ.length} heights on the map are far from the official ones, so check these by hand: ${records.differ.slice(0, 25).join(", ")}`);
-  const contributed = (kind) => { const from = join(folder, kind); return existsSync(from) ? readdirSync(from).filter((f) => f.endsWith(".json")).sort().map((f) => JSON.parse(readFileSync(join(from, f), "utf8"))) : []; };
   if (looked.length) looked.push(...contributed("buildings").flatMap((b) => (b.sections?.length ? [b.sections[0].outline[0]] : [])));
   const bridges = contributed("bridges"), models = contributed("models");
   // People look at a landmark's surroundings too, so its woods stay full.

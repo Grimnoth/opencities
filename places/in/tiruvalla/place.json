@@ -100,9 +100,9 @@
   "counts": {
     "mapped": 25394,
     "drawn": 25394,
-    "recorded": 28,
+    "recorded": 21278,
     "floors": 436,
-    "guessed": 24930,
+    "guessed": 3680,
     "sections": 133,
     "bridges": 48,
     "trees": 60075,
@@ -276,6 +276,12 @@
       "license": "MIT",
       "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/tiruvalla.mjs",
       "used": "Shape of Sreevallabha Temple"
+    },
+    {
+      "name": "Google Research, Open Buildings 2.5D Temporal (2023)",
+      "license": "CC BY 4.0, also offered under ODbL-1.0",
+      "url": "https://sites.research.google/gr/open-buildings/temporal/",
+      "used": "Heights that nobody recorded"
     }
   ]
 }

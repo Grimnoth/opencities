@@ -36,9 +36,9 @@
   "counts": {
     "mapped": 85,
     "drawn": 85,
-    "recorded": 0,
+    "recorded": 63,
     "floors": 10,
-    "guessed": 75,
+    "guessed": 12,
     "sections": 0,
     "bridges": 0,
     "trees": 8145,
@@ -68,11 +68,40 @@
     "rise": 0.1
   },
   "landmarks": [
-    {"id":"w1340993941","name":"Phra Phuttha Maha Thammaracha"},
-    {"id":"n2322827369","name":"Phetchabun City Pillar Shrine","wikidata":"Q102185169","names":{}},
-    {"id":"w1456688283","name":"Wat Mahathat","wikidata":"Q60658802","names":{"zh":"瑪哈泰寺","th":"วัดมหาธาตุ"}},
-    {"id":"w570565038","name":"Wat Tung Sadiang"},
-    {"id":"w1464335062","name":"Phetchabun Rajabhat University","wikidata":"Q2128658","names":{"zh":"碧差汶皇家大学","de":"Rajabhat-Universität Phetchabun","hi":"फेतचाबुन राजभट विश्वविद्यालय","th":"มหาวิทยาลัยราชภัฏเพชรบูรณ์"}}
+    {
+      "id": "w1340993941",
+      "name": "Phra Phuttha Maha Thammaracha"
+    },
+    {
+      "id": "n2322827369",
+      "name": "Phetchabun City Pillar Shrine",
+      "wikidata": "Q102185169",
+      "names": {}
+    },
+    {
+      "id": "w1456688283",
+      "name": "Wat Mahathat",
+      "wikidata": "Q60658802",
+      "names": {
+        "zh": "瑪哈泰寺",
+        "th": "วัดมหาธาตุ"
+      }
+    },
+    {
+      "id": "w570565038",
+      "name": "Wat Tung Sadiang"
+    },
+    {
+      "id": "w1464335062",
+      "name": "Phetchabun Rajabhat University",
+      "wikidata": "Q2128658",
+      "names": {
+        "zh": "碧差汶皇家大学",
+        "de": "Rajabhat-Universität Phetchabun",
+        "hi": "फेतचाबुन राजभट विश्वविद्यालय",
+        "th": "มหาวิทยาลัยราชภัฏเพชรบูรณ์"
+      }
+    }
   ],
   "sources": [
     {
@@ -116,6 +145,12 @@
       "license": "ODbL-1.0",
       "url": "https://docs.overturemaps.org/attribution/",
       "used": "Which main roads are one-way"
+    },
+    {
+      "name": "Google Research, Open Buildings 2.5D Temporal (2023)",
+      "license": "CC BY 4.0, also offered under ODbL-1.0",
+      "url": "https://sites.research.google/gr/open-buildings/temporal/",
+      "used": "Heights that nobody recorded"
     }
   ]
 }

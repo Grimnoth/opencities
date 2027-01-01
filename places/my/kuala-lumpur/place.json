@@ -81,9 +81,9 @@
   "counts": {
     "mapped": 19371,
     "drawn": 19371,
-    "recorded": 582,
+    "recorded": 15804,
     "floors": 2461,
-    "guessed": 16328,
+    "guessed": 1106,
     "sections": 979,
     "bridges": 1436,
     "trees": 50232,
@@ -122,6 +122,12 @@
       "license": "ODbL-1.0",
       "url": "https://www.openstreetmap.org/way/122007489",
       "used": "Shape of National Mosque Minaret"
+    },
+    {
+      "name": "Google Research, Open Buildings 2.5D Temporal (2023)",
+      "license": "CC BY 4.0, also offered under ODbL-1.0",
+      "url": "https://sites.research.google/gr/open-buildings/temporal/",
+      "used": "Heights that nobody recorded"
     }
   ],
   "view": {

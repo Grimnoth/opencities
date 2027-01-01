@@ -101,9 +101,9 @@
   "counts": {
     "mapped": 145061,
     "drawn": 44200,
-    "recorded": 270,
+    "recorded": 41256,
     "floors": 430,
-    "guessed": 43500,
+    "guessed": 2514,
     "sections": 407,
     "bridges": 250,
     "trees": 60246,
@@ -193,6 +193,12 @@
       "license": "MIT",
       "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/trivandrum-padmanabhaswamy-temple.mjs",
       "used": "Shape of Padmanabhaswamy Temple"
+    },
+    {
+      "name": "Google Research, Open Buildings 2.5D Temporal (2023)",
+      "license": "CC BY 4.0, also offered under ODbL-1.0",
+      "url": "https://sites.research.google/gr/open-buildings/temporal/",
+      "used": "Heights that nobody recorded"
     }
   ]
 }

@@ -100,9 +100,9 @@
   "counts": {
     "mapped": 52929,
     "drawn": 26000,
-    "recorded": 223,
+    "recorded": 20869,
     "floors": 31,
-    "guessed": 25746,
+    "guessed": 5100,
     "sections": 50,
     "bridges": 99,
     "trees": 60009,
@@ -184,6 +184,12 @@
       "license": "MIT",
       "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/thalassery.mjs",
       "used": "Shape of Thalassery Fort"
+    },
+    {
+      "name": "Google Research, Open Buildings 2.5D Temporal (2023)",
+      "license": "CC BY 4.0, also offered under ODbL-1.0",
+      "url": "https://sites.research.google/gr/open-buildings/temporal/",
+      "used": "Heights that nobody recorded"
     }
   ]
 }

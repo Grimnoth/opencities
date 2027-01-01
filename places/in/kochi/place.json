@@ -102,9 +102,9 @@
   "counts": {
     "mapped": 50327,
     "drawn": 44200,
-    "recorded": 133,
+    "recorded": 35834,
     "floors": 1072,
-    "guessed": 42995,
+    "guessed": 7294,
     "sections": 777,
     "bridges": 311,
     "trees": 60139,
@@ -213,6 +213,12 @@
       "license": "MIT",
       "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/kochi.mjs",
       "used": "Shape of Santa Cruz Cathedral Basilica"
+    },
+    {
+      "name": "Google Research, Open Buildings 2.5D Temporal (2023)",
+      "license": "CC BY 4.0, also offered under ODbL-1.0",
+      "url": "https://sites.research.google/gr/open-buildings/temporal/",
+      "used": "Heights that nobody recorded"
     }
   ],
   "famousTrees": [

@@ -3,6 +3,8 @@ import { readdirSync } from "node:fs";
 import { isUndrawn } from "./undrawn.mjs";
 import { leavesStreets, overBridge } from "./paved.mjs";
 import { addFrance } from "./france.mjs";
+import { heightOf, LOCAL } from "./sections.mjs";
+import { addTops, corrected, GOOGLE_TOPS, topsHere, withTops } from "./openbuildings.mjs";
 import { boxOf, inside, METERS, middle } from "./geo.mjs";
 
 /** Every city's own entry, from its file in `cities/`. Each covers a box of [south, west, north, east], and gives heights in meters by the city's own building number, which the map records in `tag`. No two boxes overlap, so their order doesn't matter. */
@@ -312,8 +314,22 @@ export function towers(tags, line, m) {
   return floors > 0 && wide > 3000 && m > floors * 8 + 40;
 }
 
+/** Adds the city's own heights to buildings without one, and then Google's satellite heights where it has looked, unless the city's file reads those by itself. Returns whom to credit and what else the city has, or null if nothing was added. `tops` gives the satellite's height of a roof, by its outline. `hidden` says which outlines lie inside a contributed shape, where the satellite saw that shape instead. */
+export async function addRecords(buildings, center, box, country, say, drawn = [], ground = [], { look = topsHere, must = false, hidden = () => false } = {}) {
+  const own = await cityRecords(buildings, center, box, country, say, drawn, ground);
+  if (/2\.5D/.test(cityAt(center)?.source?.name)) return own;
+  // A new place can do without them, so a lost connection only says so, unless they `must` be there.
+  const at = await look(box).catch((e) => { if (must) throw e; say(`Google's satellite heights couldn't be read, so those buildings stay estimated: ${e.message}`); return null; });
+  if (!at) return own;
+  const known = buildings.flatMap((b) => { const [m, how] = heightOf(b.tags ?? {}, 0, LOCAL[country]?.home), ring = lineOf(b); return how && ring.length > 3 ? [{ ring, m }] : []; }), tops = corrected(known, at), added = addTops(buildings, at, (ring) => (hidden(ring) ? null : tops(ring)));
+  if (tops.by.some((k) => k !== 1)) say(`The satellite's heights are multiplied by ${tops.by.map((k) => k.toFixed(2)).join(", ")} for small, middle-sized and large buildings, to agree with what is known here.`);
+  if (added) say(`${added} more heights come from Google's satellite pictures of 2023.`);
+  if (!own) return added ? { added, source: GOOGLE_TOPS, tops } : null;
+  return { ...own, added: (own.added ?? 0) + added, also: [...(own.also ?? []), GOOGLE_TOPS], tops, ...(own.houses && { houses: own.houses.map((q) => (q.m || q.floors || q.official ? q : withTops([q], at, tops)[0])) }) };
+}
+
 /** Adds the city's height to buildings without one. Returns the city's credit line, or null if nothing was added. */
-export async function addRecords(buildings, center, box, country, say, drawn = [], ground = []) {
+async function cityRecords(buildings, center, box, country, say, drawn = [], ground = []) {
   const city = cityAt(center);
   // A French town that measures its own roofs asks for the national map itself.
   if (country === "fr" && !city?.roofs) { const got = await addFrance(buildings, center, box); city?.houseRoofs?.(buildings); return got; }

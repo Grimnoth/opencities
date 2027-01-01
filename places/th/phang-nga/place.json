@@ -54,9 +54,9 @@
   "counts": {
     "mapped": 5988,
     "drawn": 24832,
-    "recorded": 0,
+    "recorded": 17109,
     "floors": 0,
-    "guessed": 24832,
+    "guessed": 7723,
     "sections": 10,
     "bridges": 11,
     "trees": 90001,
@@ -127,6 +127,12 @@
       "license": "ODbL-1.0",
       "url": "https://commons.wikimedia.org/wiki/File:Panyee_Darussalam_Mosque_-_54556072485.jpg",
       "used": "Shape of Panyee Darussalam Mosque"
+    },
+    {
+      "name": "Google Research, Open Buildings 2.5D Temporal (2023)",
+      "license": "CC BY 4.0, also offered under ODbL-1.0",
+      "url": "https://sites.research.google/gr/open-buildings/temporal/",
+      "used": "Heights that nobody recorded"
     }
   ],
   "hillsInWater": [

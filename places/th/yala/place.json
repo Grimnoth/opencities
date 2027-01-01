@@ -48,9 +48,9 @@
   "counts": {
     "mapped": 26,
     "drawn": 26,
-    "recorded": 0,
+    "recorded": 9,
     "floors": 0,
-    "guessed": 26,
+    "guessed": 17,
     "sections": 0,
     "bridges": 30,
     "trees": 60013,
@@ -122,6 +122,12 @@
       "license": "Copernicus Sentinel data terms",
       "url": "https://dataspace.copernicus.eu",
       "used": "Where there are fields and trees. Contains modified Copernicus Sentinel data 2026"
+    },
+    {
+      "name": "Google Research, Open Buildings 2.5D Temporal (2023)",
+      "license": "CC BY 4.0, also offered under ODbL-1.0",
+      "url": "https://sites.research.google/gr/open-buildings/temporal/",
+      "used": "Heights that nobody recorded"
     }
   ]
 }

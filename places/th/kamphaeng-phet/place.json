@@ -45,9 +45,9 @@
   "counts": {
     "mapped": 644,
     "drawn": 644,
-    "recorded": 0,
+    "recorded": 597,
     "floors": 3,
-    "guessed": 641,
+    "guessed": 44,
     "sections": 10,
     "bridges": 33,
     "trees": 7605,
@@ -76,11 +76,46 @@
     "facing": 103
   },
   "landmarks": [
-    {"id":"n739820312","name":"Wat Chang Rop","wikidata":"Q2552258","names":{"de":"Wat Chang Rop","th":"วัดช้างรอบ"}},
-    {"id":"n739818593","name":"Wat Phra Si Iriyabot","wikidata":"Q1750655","names":{"de":"Wat Phra Si Iriyabot","th":"วัดพระสี่อิริยาบถ"}},
-    {"id":"n12784783296","name":"Wat Phra Kaeo","wikidata":"Q2552325","names":{"de":"Wat Phra Kaeo","th":"วัดพระแก้ว"}},
-    {"id":"n4133355890","name":"Wat Phra That","wikidata":"Q2552352","names":{"de":"Wat Phra That","th":"วัดพระธาตุ"}},
-    {"id":"w530434055","name":"Wat Phra Borommathat"}
+    {
+      "id": "n739820312",
+      "name": "Wat Chang Rop",
+      "wikidata": "Q2552258",
+      "names": {
+        "de": "Wat Chang Rop",
+        "th": "วัดช้างรอบ"
+      }
+    },
+    {
+      "id": "n739818593",
+      "name": "Wat Phra Si Iriyabot",
+      "wikidata": "Q1750655",
+      "names": {
+        "de": "Wat Phra Si Iriyabot",
+        "th": "วัดพระสี่อิริยาบถ"
+      }
+    },
+    {
+      "id": "n12784783296",
+      "name": "Wat Phra Kaeo",
+      "wikidata": "Q2552325",
+      "names": {
+        "de": "Wat Phra Kaeo",
+        "th": "วัดพระแก้ว"
+      }
+    },
+    {
+      "id": "n4133355890",
+      "name": "Wat Phra That",
+      "wikidata": "Q2552352",
+      "names": {
+        "de": "Wat Phra That",
+        "th": "วัดพระธาตุ"
+      }
+    },
+    {
+      "id": "w530434055",
+      "name": "Wat Phra Borommathat"
+    }
   ],
   "sources": [
     {
@@ -124,6 +159,12 @@
       "license": "ODbL-1.0",
       "url": "https://docs.overturemaps.org/attribution/",
       "used": "Which main roads are one-way"
+    },
+    {
+      "name": "Google Research, Open Buildings 2.5D Temporal (2023)",
+      "license": "CC BY 4.0, also offered under ODbL-1.0",
+      "url": "https://sites.research.google/gr/open-buildings/temporal/",
+      "used": "Heights that nobody recorded"
     }
   ]
 }

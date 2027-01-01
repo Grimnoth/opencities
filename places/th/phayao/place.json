@@ -40,9 +40,9 @@
   "counts": {
     "mapped": 319,
     "drawn": 319,
-    "recorded": 0,
+    "recorded": 284,
     "floors": 7,
-    "guessed": 312,
+    "guessed": 28,
     "sections": 14,
     "bridges": 4,
     "trees": 45432,
@@ -72,11 +72,46 @@
     "rise": -0.05
   },
   "landmarks": [
-    {"id":"w534387042","name":"Wat Si Khom Kham","wikidata":"Q13020844","names":{"th":"วัดศรีโคมคำ"}},
-    {"id":"n11235911872","name":"Wat Phra That Chom Thong","wikidata":"Q13020744","names":{"de":"Wat Phra That Chom Thong","th":"วัดพระธาตุจอมทอง"}},
-    {"id":"n6315215537","name":"Nagas of Phayao Lake"},
-    {"id":"w1212763493","name":"Wat Si Umong Kham","wikidata":"Q56598951","names":{"de":"Wat Si Umong Kham","th":"วัดศรีอุโมงค์คำ"}},
-    {"id":"n5230006780","name":"Wat Tilok Aram","wikidata":"Q16004173","names":{"de":"Wat Tilok Aram","it":"Wat Tilok Aram","th":"วัดติโลกอาราม"}}
+    {
+      "id": "w534387042",
+      "name": "Wat Si Khom Kham",
+      "wikidata": "Q13020844",
+      "names": {
+        "th": "วัดศรีโคมคำ"
+      }
+    },
+    {
+      "id": "n11235911872",
+      "name": "Wat Phra That Chom Thong",
+      "wikidata": "Q13020744",
+      "names": {
+        "de": "Wat Phra That Chom Thong",
+        "th": "วัดพระธาตุจอมทอง"
+      }
+    },
+    {
+      "id": "n6315215537",
+      "name": "Nagas of Phayao Lake"
+    },
+    {
+      "id": "w1212763493",
+      "name": "Wat Si Umong Kham",
+      "wikidata": "Q56598951",
+      "names": {
+        "de": "Wat Si Umong Kham",
+        "th": "วัดศรีอุโมงค์คำ"
+      }
+    },
+    {
+      "id": "n5230006780",
+      "name": "Wat Tilok Aram",
+      "wikidata": "Q16004173",
+      "names": {
+        "de": "Wat Tilok Aram",
+        "it": "Wat Tilok Aram",
+        "th": "วัดติโลกอาราม"
+      }
+    }
   ],
   "sources": [
     {
@@ -120,7 +155,15 @@
       "license": "ODbL-1.0",
       "url": "https://docs.overturemaps.org/attribution/",
       "used": "Which main roads are one-way"
+    },
+    {
+      "name": "Google Research, Open Buildings 2.5D Temporal (2023)",
+      "license": "CC BY 4.0, also offered under ODbL-1.0",
+      "url": "https://sites.research.google/gr/open-buildings/temporal/",
+      "used": "Heights that nobody recorded"
     }
   ],
-  "private": ["w669272987"]
+  "private": [
+    "w669272987"
+  ]
 }

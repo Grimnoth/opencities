@@ -44,9 +44,9 @@
   "counts": {
     "mapped": 10045,
     "drawn": 10045,
-    "recorded": 0,
+    "recorded": 8971,
     "floors": 512,
-    "guessed": 9533,
+    "guessed": 562,
     "sections": 49,
     "bridges": 143,
     "trees": 47425,
@@ -123,6 +123,12 @@
       "license": "ODbL-1.0",
       "url": "https://www.openstreetmap.org/relation/17719282",
       "used": "Shape of Wat Saen Suk Hell Garden"
+    },
+    {
+      "name": "Google Research, Open Buildings 2.5D Temporal (2023)",
+      "license": "CC BY 4.0, also offered under ODbL-1.0",
+      "url": "https://sites.research.google/gr/open-buildings/temporal/",
+      "used": "Heights that nobody recorded"
     }
   ]
 }

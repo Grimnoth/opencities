@@ -623,9 +623,9 @@ export function buildScene({ center, reach, kind, map, hills = null, bridges = [
   oneWay.roads = oneWay.roads.map((i) => i + roads.length);
   platforms(decks, deckPaths, models);
   roads.push(...paved);
-  // A guessed height never puts a house through the road above it.
+  // A guessed height never puts a house through the road above it. A satellite sees the road there, not the house.
   const plain = { buildings, parts, decks, hills };
-  lowerUnder(plain, new Set(found.filter((b) => !b.how).map((b) => b.id)));
+  lowerUnder(plain, new Set(found.filter((b) => !b.how || b.middle === "rough").map((b) => b.id)));
   const heightAt = roadHeights([...decks]);
   const deckColors = decks.map(() => ""), beams = [];
   for (const b of bridges) {

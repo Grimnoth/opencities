@@ -44,9 +44,9 @@
   "counts": {
     "mapped": 1990,
     "drawn": 1990,
-    "recorded": 0,
+    "recorded": 1698,
     "floors": 110,
-    "guessed": 1880,
+    "guessed": 182,
     "sections": 7,
     "bridges": 111,
     "trees": 49173,
@@ -135,6 +135,12 @@
       "license": "ODbL-1.0",
       "url": "https://www.openstreetmap.org/way/549397530",
       "used": "Shape of City Pillar Shrine"
+    },
+    {
+      "name": "Google Research, Open Buildings 2.5D Temporal (2023)",
+      "license": "CC BY 4.0, also offered under ODbL-1.0",
+      "url": "https://sites.research.google/gr/open-buildings/temporal/",
+      "used": "Heights that nobody recorded"
     }
   ]
 }

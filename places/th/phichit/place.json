@@ -37,9 +37,9 @@
   "counts": {
     "mapped": 156,
     "drawn": 40822,
-    "recorded": 0,
+    "recorded": 27473,
     "floors": 0,
-    "guessed": 40822,
+    "guessed": 13349,
     "sections": 2,
     "bridges": 35,
     "trees": 2445,
@@ -67,11 +67,55 @@
     "rise": -0.02
   },
   "landmarks": [
-    {"id":"n13686486804","name":"Phaya Chalawan Crocodile","shape":[{"ends":[[16.42705,100.3431],[16.42737,100.3431]],"width":14,"low":0,"high":6}]},
-    {"id":"n13703303308","name":"Wat Pho Prathap Chang","wikidata":"Q54398960","names":{"de":"Wat Pho Prathap Chang","th":"วัดโพธิ์ประทับช้าง"}},
-    {"id":"n13688336316","name":"Wat Mahathat, Old Phichit"},
-    {"id":"w236162747","name":"Bueng Si Fai Aquarium"},
-    {"id":"w886692073","name":"Phichit Railway Station","wikidata":"Q11331487","names":{"fr":"Phichit","ja":"ピチット駅","hi":"फ़िचित रेलवे स्टेशन","th":"พิจิตร"}}
+    {
+      "id": "n13686486804",
+      "name": "Phaya Chalawan Crocodile",
+      "shape": [
+        {
+          "ends": [
+            [
+              16.42705,
+              100.3431
+            ],
+            [
+              16.42737,
+              100.3431
+            ]
+          ],
+          "width": 14,
+          "low": 0,
+          "high": 6
+        }
+      ]
+    },
+    {
+      "id": "n13703303308",
+      "name": "Wat Pho Prathap Chang",
+      "wikidata": "Q54398960",
+      "names": {
+        "de": "Wat Pho Prathap Chang",
+        "th": "วัดโพธิ์ประทับช้าง"
+      }
+    },
+    {
+      "id": "n13688336316",
+      "name": "Wat Mahathat, Old Phichit"
+    },
+    {
+      "id": "w236162747",
+      "name": "Bueng Si Fai Aquarium"
+    },
+    {
+      "id": "w886692073",
+      "name": "Phichit Railway Station",
+      "wikidata": "Q11331487",
+      "names": {
+        "fr": "Phichit",
+        "ja": "ピチット駅",
+        "hi": "फ़िचित रेलवे स्टेशन",
+        "th": "พิจิตร"
+      }
+    }
   ],
   "sources": [
     {
@@ -97,6 +141,12 @@
       "license": "ODbL-1.0",
       "url": "https://docs.overturemaps.org/attribution/",
       "used": "Which main roads are one-way"
+    },
+    {
+      "name": "Google Research, Open Buildings 2.5D Temporal (2023)",
+      "license": "CC BY 4.0, also offered under ODbL-1.0",
+      "url": "https://sites.research.google/gr/open-buildings/temporal/",
+      "used": "Heights that nobody recorded"
     }
   ]
 }
