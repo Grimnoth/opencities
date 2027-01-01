@@ -27,7 +27,7 @@ test("picking a season goes to a day in the middle of it", () => {
 test("a place lists what is on now first, and then what comes next", () => {
   const place = { blossoms: spring, merry: winter }, order = (day) => momentsOf(place, day).map((m) => m.kind).join();
   assert.deepEqual(["12-26", "02-01", "04-01", "06-01"].map(order), ["christmas,cherry", "cherry,christmas", "cherry,christmas", "christmas,cherry"]);
-  assert.deepEqual(momentsOf({ blossoms: { ...spring, tree: "jacaranda" } }).map((m) => m.kind), ["jacaranda"]);
+  for (const tree of ["jacaranda", "ipe"]) assert.deepEqual(momentsOf({ blossoms: { ...spring, tree } }).map((m) => m.kind), [tree]);
   assert.deepEqual(momentsOf({}), []);
 });
 

@@ -214,5 +214,8 @@
       "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/kochi.mjs",
       "used": "Shape of Santa Cruz Cathedral Basilica"
     }
+  ],
+  "famousTrees": [
+    {"species": "Samanea saman", "streets": ["Parade Road", "Ridsdale Road"], "rows": true, "apart": 20, "tall": 20, "source": "https://dreamofacity.com/2017/12/11/a-stroll-through-fort-cochin/", "checked": "2026-12-30"}
   ]
 }

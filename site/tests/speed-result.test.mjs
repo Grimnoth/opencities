@@ -4,7 +4,7 @@ import { clean, comment } from "../scripts/speed-result.mjs";
 import { readFileSync } from "node:fs";
 import { fresh, save } from "../scripts/round-result.mjs";
 import { PLACES } from "../scripts/round.mjs";
-import { labeledSince, next, nextRound, roundOf } from "../scripts/mini/fetch.mjs";
+import { another, labeledSince, next, nextRound, roundOf } from "../scripts/mini/fetch.mjs";
 import { sizeOf, timesOf } from "../scripts/mini/run.mjs";
 
 const sha = "a".repeat(40), base = "b".repeat(40), five = (n) => [n, n + 0.1, n, n + 0.2, n];
@@ -24,16 +24,63 @@ test("the comment names what is slower, and the commit for the decision card", (
   assert.match(comment(clean(good({ freeze: { a: [0, 0, 0, 0, 0], b: [0, 0, 0, 0, 0] } }))), /No slowdown/);
   assert.match(comment(clean({ ...good(), places: [{ place: "us/new", parts: { opens: { b: five(900) } } }] })), /\| us\/new \| Opens \| new \| 900 \|/);
 });
-test("the newest bundle of an open pull request comes next, and a fork's only with the label", () => {
-  const art = (id, head_sha, more) => ({ id, name: "speed-test", expired: false, size_in_bytes: 1e8, workflow_run: { head_sha }, ...more });
-  const pull = (number, head, repo = "william-wei-zhu/opencities", labels = []) => ({ number, head: { sha: head, repo: repo && { full_name: repo } }, base: { ref: "main" }, labels: labels.map((name) => ({ name })) });
-  assert.deepEqual(next([art(1, "x"), art(2, "y")], [pull(5, "x"), pull(6, "y")], []), { id: 2, pr: 6, head: "y" });
+const noon = Date.parse("2026-12-31T12:00:00Z");
+const art = (id, head_sha, more) => ({ id, name: "speed-test", expired: false, size_in_bytes: 1e8, created_at: new Date(noon - 3600000 + id * 1000).toISOString(), workflow_run: { head_sha }, ...more });
+const pull = (number, head, repo = "william-wei-zhu/opencities", labels = []) => ({ number, state: "open", head: { sha: head, repo: repo && { full_name: repo } }, base: { ref: "main" }, labels: labels.map((name) => ({ name })) });
+const current = (p) => ({ ...p, mergeable: true });
+test("ready before drafts before holds, goes-first within each group, then longest waiting", () => {
+  const pulls = [pull(1, "a", undefined, ["hold", "goes-first"]), { ...pull(2, "b"), draft: true }, pull(3, "c"), pull(4, "d"), pull(5, "e", undefined, ["goes-first"])];
+  const packs = pulls.map((p) => art(p.number, p.head.sha)).reverse(), done = [];
+  for (const id of [5, 3, 4, 2, 1]) {
+    assert.equal(next(packs, pulls, done, assert.fail, current, noon).id, id);
+    done.push(id);
+  }
+});
+test("the oldest bundle goes by creation time, not id", () => {
+  const packs = [art(1, "a"), art(2, "b", { created_at: "2026-12-31T10:00:00Z" })];
+  assert.equal(next(packs, [pull(1, "a"), pull(2, "b")], [], assert.fail, current, noon).id, 2);
+});
+test("a failed lookup leaves the next candidate or the daily round free to run", () => {
+  const packs = [art(1, "a"), art(2, "b")], pulls = [pull(1, "a"), pull(2, "b")];
+  const latest = (p) => {
+    if (p.number === 1) throw new Error("timeout");
+    return current(p);
+  };
+  assert.equal(next(packs, pulls, [], assert.fail, latest, noon).id, 2);
+  assert.equal(next(packs, pulls, [2], assert.fail, latest, noon), null);
+  assert.equal(next(packs, pulls, [2], assert.fail, current, noon).id, 1);
+});
+test("a pull request closed or retargeted since listing is skipped", () => {
+  for (const change of [{ state: "closed" }, { base: { ref: "other" } }]) {
+    assert.equal(next([art(1, "a")], [pull(1, "a")], [], assert.fail, (p) => ({ ...current(p), ...change }), noon), null);
+  }
+});
+test("only ask about candidates in order, skipping conflicts, unknown answers and changed heads", () => {
+  const pulls = ["a", "b", "c", "d", "e"].map((head, i) => pull(i + 1, head)), asked = [];
+  const latest = (p) => {
+    asked.push(p.number);
+    if (p.number === 3) return current(pull(3, "changed"));
+    return { ...p, mergeable: [false, null, true, true, true][p.number - 1] };
+  };
+  const packs = pulls.map((p) => art(p.number, p.head.sha));
+  assert.deepEqual(next(packs, pulls, [], assert.fail, latest, noon), { id: 4, pr: 4, head: "d" });
+  assert.deepEqual(asked, [1, 2, 3, 4]);
+  assert.equal(next(packs, pulls, [], assert.fail, current, noon).id, 1);
+});
+test("wait ten minutes for the latest pack, even when the same commit was packed before", () => {
+  const packs = [art(1, "x"), art(2, "x", { created_at: new Date(noon).toISOString() })], pulls = [pull(1, "x")];
+  assert.equal(next(packs, pulls, [], assert.fail, current, noon + 599999), null);
+  assert.equal(next([packs[0], { ...packs[1], size_in_bytes: 2e9 }], pulls, [], assert.fail, current, noon), null);
+  assert.equal(next(packs, pulls, [], assert.fail, current, noon + 600000).id, 2);
+  assert.equal(next(packs, pulls, [2], assert.fail, current, noon + 600000), null);
+});
+test("only the current bundle of an open pull request, and a fork's only with the label", () => {
   assert.equal(next([art(2, "y")], [pull(6, "y")], [2]), null, "once only");
   assert.equal(next([art(2, "old")], [pull(6, "y")], []), null, "an older version");
   for (const repo of ["someone/opencities", null]) assert.equal(next([art(2, "y")], [pull(6, "y", repo)], [], () => true), null);
   const labeled = pull(6, "y", "someone/opencities", ["speed-test"]);
-  assert.equal(next([art(2, "y")], [labeled], [], (p) => p === labeled).pr, 6);
-  assert.equal(next([art(2, "y")], [labeled], [], () => false), null, "the label was for an older version");
+  assert.equal(next([art(2, "y")], [labeled], [], (p) => p.head.sha === "y", current, noon).pr, 6);
+  assert.equal(next([art(2, "y")], [labeled], [], () => false, current, noon), null, "the label was for an older version");
   assert.equal(next([art(2, "y")], [pull(6, "y", null, ["speed-test"])], [], () => true), null, "the fork is gone");
   assert.equal(next([art(2, "y", { size_in_bytes: 2e9 }), art(1, "y", { expired: true })], [pull(6, "y")], []), null);
 });
@@ -84,4 +131,11 @@ test("a round changes timings.json on its own branch and nothing else", async ()
 });
 test("the pack holds the places of the round", () => {
   assert.ok(readFileSync(new URL("../scripts/pack-round.sh", import.meta.url), "utf8").includes(`places="${PLACES.join(" ")}"`));
+});
+
+test("the mini gives a download that fails three chances, and no more", () => {
+  let starts = {};
+  const last = [1, 2, 3].map(() => { const a = another(starts, 7); starts = JSON.parse(JSON.stringify(a.starts)); return a.last; });
+  assert.deepEqual(last, [false, false, true]);
+  assert.equal(another(starts, 8).last, false, "another test starts from the beginning");
 });

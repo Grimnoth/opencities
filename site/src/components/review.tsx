@@ -186,9 +186,11 @@ const VOICE = { pass: "good", unsure: "unsure", fail: "bad", reading: "go", none
 /** What is in question or what changes, or else why a person is asked. */
 const Line = ({ i, now }: { i: RuleItem; now: RulesNow | null }) => { const says = i.section === "answered" || i.section === "again" ? "" : glanceOf(i); return says ? <span dir="auto">{says}</span> : <Asks i={i} now={now} />; };
 const Voice = ({ i }: { i: Item }) => { const { t } = useText(); return <span className="text-ink"><Spot tone={VOICE[i.claude]} /> {t("dev.claude")} {t(`dev.claude.${i.claude}`)}</span>; };
+/** Whom it is assigned to, where only the front of a card shows, so that nobody approves over somebody without knowing. */
+const Held = ({ i, me }: { i: Item; me: string | null }) => { const { t } = useText(), owners = i.owners ?? []; return owners.length > 0 && !owners.some((o) => o.toLowerCase() === me?.toLowerCase()) && <span>{t("dev.assigned")} <span dir="ltr">{owners.join(", ")}</span></span>; };
 const Chosen = ({ o }: { o: string }) => <span className="max-w-full truncate rounded-full border border-link px-2.5 font-medium text-link"><Label o={o} /></span>;
 /** One that needs a person: a short row with its picture, who made it, what Claude says and one reason, which opens to its card. */
-function Card({ i, at, open, turn, next, no, ...body }: One & { open: boolean; turn: () => void; next: () => void; no: No | null }) {
+function Card({ i, at, open, turn, next, no, me, ...body }: One & { open: boolean; turn: () => void; next: () => void; no: No | null; me: string | null }) {
   const { t } = useText(), picture = i.pictures[0], chosen = answers(body.c, i) && body.c.choice;
   return (
     <li id={`pr-${i.number}`} className="scroll-mt-20 border-b border-line last:border-0">
@@ -197,7 +199,7 @@ function Card({ i, at, open, turn, next, no, ...body }: One & { open: boolean; t
           {picture ? <img src={picture.url} alt="" loading="lazy" referrerPolicy="no-referrer" className="h-12 w-16 shrink-0 rounded-md border border-line object-cover lg:h-24 lg:w-36" /> : <span aria-hidden="true" className="h-12 w-16 shrink-0 rounded-md bg-line/50 lg:h-24 lg:w-36" />}
           <span className="grid min-w-0 flex-1 gap-0.5">
             <span className={`text-base font-medium ${open ? "" : "line-clamp-2"}`}><span className="text-muted" dir="ltr">#{i.number}</span> <span dir="auto">{i.title || t(`dev.kind.${i.kind}`)}</span></span>
-            <span className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5 text-sm text-muted">{chosen && <Chosen o={chosen} />}{i.author && <span dir="ltr">{i.author}</span>}<Voice i={i} /></span>
+            <span className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5 text-sm text-muted">{chosen && <Chosen o={chosen} />}{i.author && <span dir="ltr">{i.author}</span>}<Voice i={i} />{!open && no?.why !== "assigned" && <Held i={i} me={me} />}</span>
             {!open && <span className="truncate text-sm">{no ? <span className="text-ink"><Spot tone="unsure" /> <NoGo no={no} /></span> : <Line i={i} now={body.now} />}</span>}
           </span>
           <span aria-hidden="true" className={`mt-1 shrink-0 text-muted transition-transform ${open ? "rotate-180" : ""}`}>▾</span>
@@ -454,7 +456,7 @@ export function ReviewQueue({ b, first }: { b: Review; first: Trains | null }) {
   const box = "rounded-xl border border-line bg-surface px-5 py-2";
   const swipes = {
     order: deck, find: (n: number) => items.find((i) => i.number === n), choices, can: (i: Item) => (no(i) ? "no" as const : goOf(i) ? "yes" as const : "which" as const), set: mark, back,
-    line: (i: Item) => { const x = no(i); return x ? <><Spot tone="unsure" /> <NoGo no={x} /></> : frontOf(i) ? approvedBefore(choices[i.number], i) && <Before i={i} c={choices[i.number]} /> : <><Before i={i} c={choices[i.number]} /><Line i={i} now={rulesNow} /></>; }, word: (i: Item) => (frontOf(i) && i.card?.recommendation ? <Suggests i={i} /> : <Voice i={i} />), asks: (i: Item) => (frontOf(i) ? <Question i={i} /> : null), tells: (i: Item) => (may ? backOf(i) : null), mark: (i: Item) => (decided(i) ? <Chosen o={choices[i.number].choice} /> : null),
+    line: (i: Item) => { const x = no(i); return x ? <><Spot tone="unsure" /> <NoGo no={x} /></> : frontOf(i) ? approvedBefore(choices[i.number], i) && <Before i={i} c={choices[i.number]} /> : <><Before i={i} c={choices[i.number]} /><Line i={i} now={rulesNow} /></>; }, word: (i: Item) => (frontOf(i) && i.card?.recommendation ? <Suggests i={i} /> : <Voice i={i} />), asks: (i: Item) => (frontOf(i) ? <Question i={i} /> : null), tells: (i: Item) => (may ? backOf(i) : null), mark: (i: Item) => <>{decided(i) && <Chosen o={choices[i.number].choice} />}{!wide && no(i)?.why !== "assigned" && <Held i={i} me={me} />}</>,
     sheet: (i: Item, all: boolean, next: () => void) => <>{all && <><Facts i={i} at={at} /><Why i={i} now={rulesNow} /></>}<Body {...oneProps(i)} no={no(i)} next={next} brief={!all} />{all && <p><a className={LINK} href={`${REPO}/pull/${i.number}`} target="_blank" rel="noopener noreferrer">{t("dev.submit.see")}</a></p>}</>,
   };
   return (
@@ -494,7 +496,7 @@ export function ReviewQueue({ b, first }: { b: Review; first: Trains | null }) {
       {tab === "person" && (order.length ? parts.map(({ x, some }) => (
         <section key={x} className="grid grid-cols-1 gap-2">
           <h2 className="text-2xl font-semibold">{t(`dev.part.${x}`)} <span className="text-muted">{number(language, some.length)}</span></h2>
-          <ul className="rounded-xl border border-line bg-surface px-5 max-sm:px-3">{some.map((i) => <Card key={i.number} {...oneProps(i)} open={open === i.number} turn={() => turn(i)} next={() => next(i)} no={no(i)} />)}</ul>
+          <ul className="rounded-xl border border-line bg-surface px-5 max-sm:px-3">{some.map((i) => <Card key={i.number} {...oneProps(i)} open={open === i.number} turn={() => turn(i)} next={() => next(i)} no={no(i)} me={me} />)}</ul>
         </section>
       )) : nothing)}
       {tab === "author" && (inTab(tab).length ? <div className={box}>{rows(inTab(tab))}</div> : nothing)}

@@ -2,7 +2,7 @@
 // Nobody recorded the species of most trees on the map, so this names the ones that stand where the page says. A tree whose species is known keeps it.
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { shapeIn, tallOf, USUAL, withShape } from "../engine/tree-shapes.mjs";
+import { ROUND, shapeIn, tallOf, USUAL, withShape } from "../engine/tree-shapes.mjs";
 import { keepOffRoads } from "./curbs.mjs";
 import { boxOf, insideOf, project } from "./geo.mjs";
 import { shapeOf } from "./plants.mjs";
@@ -36,17 +36,24 @@ function beside([x, y], [dx, dy], lines) {
   return best;
 }
 
-/** The lines of an entry's streets. `between` holds two spots, and keeps only the stretch from one to the other. */
+/**
+ * The lines of an entry's streets and walks. `between` holds two spots, and keeps only the stretch from one to the other.
+ * A walk is a path that the map has no name for, such as an avenue inside a park, with its spots and its width in meters.
+ */
 export function linesOf(entry, map) {
-  const lines = (entry.streets ?? []).flatMap((name) => streetLines(name, map));
+  const lines = (entry.streets ?? []).flatMap((name) => streetLines(name, map)), p = project(map.center);
+  for (const { line, wide = 6 } of entry.walks ?? []) lines.push({ wide, walk: true, line: line.map(([lat, lon]) => p.to({ lat, lon })) });
   if (!entry.between) return lines;
   const [a, b] = entry.between.map(([lat, lon]) => project(map.center).to({ lat, lon })), dx = b[0] - a[0], dy = b[1] - a[1], at = ([x, y]) => ((x - a[0]) * dx + (y - a[1]) * dy) / (dx * dx + dy * dy);
-  return lines.flatMap(({ wide, line }) => {
+  // Another town on the map can have a street of the same name, so only what is within 1 km of the line between the two spots counts.
+  const beyond = ([x, y]) => Math.abs((x - a[0]) * dy - (y - a[1]) * dx) > 2000 * Math.hypot(dx, dy);
+  return lines.flatMap(({ wide, walk, line }) => {
     const parts = [];
+    if (line.every(beyond)) return parts;
     for (let i = 1; i < line.length; i++) {
       const s = at(line[i - 1]), t = at(line[i]), on = (k) => [0, 1].map((n) => Math.round(line[i - 1][n] + (line[i][n] - line[i - 1][n]) * k)), cut = (edge) => (s === t ? -1 : (edge - s) / (t - s));
       const ends = [s >= 0 && s <= 1 ? 0 : null, t >= 0 && t <= 1 ? 1 : null, cut(0), cut(1)].filter((k) => k !== null && k >= 0 && k <= 1);
-      if (Math.max(...ends) > Math.min(...ends)) parts.push({ wide, line: [on(Math.min(...ends)), on(Math.max(...ends))] });
+      if (Math.max(...ends) > Math.min(...ends)) parts.push({ wide, walk, line: [on(Math.min(...ends)), on(Math.max(...ends))] });
     }
     return parts;
   });
@@ -89,9 +96,21 @@ function between(lines, apart) {
   return spots;
 }
 
+/** Spots on a line, `apart` half meters from one another. */
+function along(line, apart) {
+  const spots = [];
+  let left = apart / 2;
+  for (let i = 1; i < line.length; i++) {
+    const [ax, ay] = line[i - 1], dx = line[i][0] - ax, dy = line[i][1] - ay, long = Math.hypot(dx, dy);
+    for (; left < long; left += apart) spots.push([ax + (dx * left) / long, ay + (dy * left) / long]);
+    left -= long;
+  }
+  return spots;
+}
+
 /** Spots along a street for a row on each side, or one down its middle, `apart` half meters from one another. */
 export function rowsAlong(lines, apart, middle = false) {
-  if (middle) return between(lines, apart);
+  if (middle) return [...between(lines.filter((l) => !l.walk), apart), ...lines.filter((l) => l.walk).flatMap(({ line }) => along(line, apart))];
   const spots = [];
   for (const { wide, line } of lines) for (const side of [-1, 1]) {
     let left = apart / 2;
@@ -148,6 +167,7 @@ const order = (x, y) => lot(Math.floor(x / 80), Math.floor(y / 80)) + lot(x, y) 
 
 /**
  * Names the trees that a place is known for. `count` is how many a page gives, where other trees stand among them. Without a number, `share` is an estimate, such as 0.5.
+ * `only` says that no other kind stands there, so a tree that the map just calls broad-leaved is one too.
  * An entry with `listed` instead of a species plants every tree that the city's own list has there.
  * `known` holds the city's own list as [east, north, shape, height in meters]. One of its famous trees that the map left out is planted.
  */
@@ -192,7 +212,7 @@ export function nameFamous(rows, entries, map, known = []) {
     }
     const have = there.filter((i) => shapeIn(out[i + 2]) === shape).length;
     // Where the city's own list has the place's famous trees, it knows better than a page which ones they are.
-    const nameless = known.some(([x, y, kind]) => kind === shape && on([x, y])) ? [] : there.filter((i) => shapeIn(out[i + 2]) === USUAL).sort((a, b) => order(out[a], out[a + 1]) - order(out[b], out[b + 1]));
+    const nameless = known.some(([x, y, kind]) => kind === shape && on([x, y])) ? [] : there.filter((i) => shapeIn(out[i + 2]) === USUAL || (entry.only && shapeIn(out[i + 2]) === ROUND)).sort((a, b) => order(out[a], out[a + 1]) - order(out[b], out[b + 1]));
     const named = nameless.slice(0, entry.count ? Math.max(0, entry.count - have) : Math.max(0, Math.round((nameless.length + have) * (entry.share ?? 1)) - have));
     for (const i of named) out[i + 2] = withShape(tallOf(out[i + 2]), shape);
     said.push({ entry, trees: there.length, named: named.length, planted, all: have + named.length });
@@ -212,6 +232,6 @@ export async function addFamousTrees(folder, say = () => {}, list) {
   const edge = place.reach * 2, known = list.filter((t) => t.shape && t.tall).map((t) => [...p.exact(t), t.shape, t.tall]).filter(([x, y]) => Math.max(Math.abs(x), Math.abs(y)) <= edge);
   const { rows: named, said } = nameFamous(rows, place.famousTrees, { center: place.center, scene: json("scene.json"), roadFacts: json("road-facts.json"), signs: json("signs.json") }, known);
   writeFileSync(join(folder, "trees.bin"), Buffer.from(named.buffer));
-  for (const { entry, missing, named: n, planted, all } of said) say(`${entry.species ?? "All listed trees"} ${entry.streets?.join(", ") ?? entry.parks.map((q) => q.join(", ")).join("; ")}: ${missing ? "the map has no such street or park." : `${all} in all, ${n} named and ${planted} planted.`}`);
+  for (const { entry, missing, named: n, planted, all } of said) say(`${entry.species ?? "All listed trees"} ${entry.streets?.join(", ") ?? [...(entry.parks ?? []), ...(entry.walks ?? []).map((w) => w.line[0])].map((q) => q.join(", ")).join("; ")}: ${missing ? "the map has no such street or park." : `${all} in all, ${n} named and ${planted} planted.`}`);
   return said;
 }

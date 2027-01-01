@@ -1,0 +1,95 @@
+{
+  "id": "np/amargadhi",
+  "name": "Amargadhi",
+  "region": "Sudurpashchim Province",
+  "country": "Nepal",
+  "names": {
+    "ne": {
+      "name": "अमरगढी",
+      "region": "सुदूरपश्चिम प्रदेश"
+    }
+  },
+  "kind": "city",
+  "center": [
+    29.3015,
+    80.5887
+  ],
+  "reach": 6000,
+  "population": 24149,
+  "populationSource": "https://www.citypopulation.de/en/nepal/mun/admin/dadeldhura/7303__amargadhi/",
+  "qualifies": "Amargadhi Municipality has about 24,149 people.",
+  "osm": "relation/10443717",
+  "wikidata": "Q3428727",
+  "style": "city",
+  "maintainers": [
+    "meravi"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 7950,
+    "drawn": 7950,
+    "recorded": 1,
+    "floors": 2,
+    "guessed": 7947,
+    "sections": 10,
+    "bridges": 0,
+    "trees": 44450,
+    "mappedTrees": 2
+  },
+  "relief": 1030,
+  "built": "2026-12-31",
+  "added": "2026-12-31",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "private": [
+    "w414464030",
+    "w616231868",
+    "w616233640",
+    "w842704664",
+    "w414559234",
+    "w842555328"
+  ],
+  "view": {
+    "at": [
+      29.3015,
+      80.5887
+    ],
+    "facing": 35,
+    "distance": 600,
+    "rise": 0.35
+  },
+  "landmarks": [
+    {
+      "id": "w899452915",
+      "name": "Bhimdutta Multiple Campus"
+    },
+    {
+      "id": "w414691656",
+      "name": "Chiranjeevi Hospital"
+    },
+    {
+      "id": "w414691634",
+      "name": "Dadeldhura District Court"
+    },
+    {
+      "id": "w844508573",
+      "name": "Paramedical college"
+    },
+    {
+      "id": "w644267012",
+      "name": "District Police Office Dadeldhura"
+    }
+  ]
+}

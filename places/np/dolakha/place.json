@@ -9,11 +9,11 @@
       "region": "バグマティ州"
     },
     "hi": {
-      "name": "दोलखा जिल्ला",
+      "name": "दोलखा",
       "region": "बागमती प्रदेश"
     },
     "ne": {
-      "name": "दोलखा जिल्ला",
+      "name": "दोलखा",
       "region": "बागमती प्रदेश"
     }
   },
@@ -23,11 +23,11 @@
     86.06
   ],
   "reach": 5000,
-  "population": 186557,
-  "populationSource": "https://www.openstreetmap.org/relation/4589411",
-  "qualifies": "Dolakha has about 186,557 people.",
-  "osm": "relation/4589411",
-  "wikidata": "Q28621",
+  "population": 22537,
+  "populationSource": "https://www.openstreetmap.org/node/3383645104",
+  "qualifies": "Dolakha has about 22,537 people.",
+  "osm": "node/3383645104",
+  "wikidata": "Q1590869",
   "style": "nepal",
   "maintainers": [
     "meravi"

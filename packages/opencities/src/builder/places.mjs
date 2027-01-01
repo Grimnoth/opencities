@@ -3,17 +3,11 @@ import { boxOf, METERS, simplify } from "./geo.mjs";
 import { LANGUAGES, reads } from "./languages.mjs";
 import { getJson } from "./net.mjs";
 
-export const MIN_PEOPLE = 5000;
-const count = (n) => n.toLocaleString("en-US");
-
-/** The size rule. Pass what is known about a place and get a yes or no, with the reason in plain words. */
-export function qualifies({ name, kind, population = null, colleges = 0 }) {
+/** Which places belong on the map: any city, town or village, however small, and any national or major protected park. Pass what is known about a place and get a yes or no, with the reason in plain words. */
+export function qualifies({ name, kind, population = null }) {
   if (kind === "park") return { ok: true, why: `${name} is a protected national or major park.` };
-  if (kind !== "city") return { ok: false, why: `${name} is not a city, a town or a major protected park. OpenCities doesn't take open countryside, single buildings or small local parks yet.` };
-  if (population >= MIN_PEOPLE) return { ok: true, why: `${name} has about ${count(population)} people.` };
-  if (colleges > 0) return { ok: true, why: `${name} is a college town.` };
-  if (population === null) return { ok: false, why: `No population figure was found for ${name}. Open an issue with an official source, and a maintainer can approve it.` };
-  return { ok: false, why: `${name} has about ${count(population)} people. The shared map takes towns of ${count(MIN_PEOPLE)} or more, college towns and major parks.` };
+  if (kind !== "city") return { ok: false, why: `${name} is not a city, a town, a village or a major protected park. OpenCities doesn't take open countryside, single buildings or small local parks yet.` };
+  return { ok: true, why: population ? `${name} has about ${population.toLocaleString("en-US")} people.` : `${name} is a city, a town or a village.` };
 }
 
 const TOWNS = new Set(["city", "town", "village", "borough", "suburb", "municipality", "hamlet", "quarter", "neighbourhood", "statistical", "city_district", "county"]);
@@ -126,5 +120,5 @@ export async function spot(text) {
 /** The furthest a map may reach from its center, in meters. Trees are saved as half meters in 16 bits, which end just past 16 km, and the ground is drawn 5% wider than the map. */
 export const FURTHEST = 15_000;
 /** Meters from the center to the edge of the map. Larger places get larger maps. */
-export const reachOf = ({ kind, population }) => (kind === "park" ? 6000 : Math.round(Math.min(6000, Math.max(1500, 1000 * Math.sqrt((population ?? MIN_PEOPLE) / 3000))) / 100) * 100);
+export const reachOf = ({ kind, population }) => (kind === "park" ? 6000 : Math.round(Math.min(6000, Math.max(1500, 1000 * Math.sqrt((population || 5000) / 3000))) / 100) * 100);
 export const slug = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");

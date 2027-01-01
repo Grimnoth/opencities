@@ -12,7 +12,6 @@ import { latin, signPlace, signStyle, twoLines } from "./builder/signs.mjs";
 import { addSites } from "./builder/sites.mjs";
 import { groundOf } from "./engine/hills.ts";
 import { systemsIn } from "./builder/stations.mjs";
-import { MIN_PEOPLE } from "./builder/places.mjs";
 import { checkPlants, plantOf } from "./builder/plants.mjs";
 import { BUSY } from "./builder/roads.mjs";
 import { LANGUAGES } from "./builder/languages.mjs";
@@ -21,6 +20,7 @@ import { EDGES } from "./engine/pit.ts";
 import { onFloor } from "./engine/room.ts";
 import { fingerprint } from "./engine/road-facts.ts";
 import { checkFences } from "./builder/fences.mjs";
+import { checkLayers, dueLayers, NOTED } from "./builder/layers.mjs";
 import { KINDS as PLANTS, LIMITS as SIZES, TALL, unpack, WILDS } from "./engine/garden-kinds.mjs";
 import { FLOORS, MOST as WATER, SIZES as POOL } from "./engine/pool-kinds.mjs";
 import { isArea, KINDS as PIERS, WIDE as PIER_WIDE } from "./engine/pier-kinds.mjs";
@@ -66,7 +66,7 @@ const day = (v) => (DAY.test(v ?? "") && !Number.isNaN(Date.parse(v)) && Date.pa
 const noDay = (s) => ["from", "to"].filter((k) => !/^\d\d-\d\d$/.test(s?.[k] ?? "") || Number.isNaN(Date.parse(`2024-${s[k]}`)) || new Date(`2024-${s[k]}`).getUTCDate() !== Number(s[k].slice(3)));
 /** What is wrong with the days a place's cherry trees flower. */
 export const checkBlossoms = (b) => [
-  ...(b?.tree === undefined || ["cherry", "jacaranda"].includes(b.tree) ? [] : ['"blossoms" needs a "tree" that flowers on the map: "cherry" or "jacaranda"']),
+  ...(b?.tree === undefined || ["cherry", "jacaranda", "ipe"].includes(b.tree) ? [] : ['"blossoms" needs a "tree" that flowers on the map: "cherry", "jacaranda" or "ipe"']),
   ...noDay(b).map((k) => `"blossoms" needs "${k}", a day such as "03-22"`),
   ...[link(b?.source, "the source of \"blossoms\""), day(b?.checked) && `"blossoms" ${day(b?.checked)}`].filter(Boolean),
 ];
@@ -84,9 +84,10 @@ export const checkFamousTrees = (list) => (!Array.isArray(list) || !list.length 
   const what = `famous tree ${i + 1}`, spots = (v, least) => Array.isArray(v) && v.length >= least && v.every(spot), over = (v, most) => v !== undefined && !(Number.isFinite(v) && v > 0 && v <= most);
   return [
     t?.listed !== true && !plantOf(t?.species) && `${what} needs a "species" that the catalog of plants knows, or "listed": true for every tree on the city's own list`,
-    !(Array.isArray(t?.streets) && t.streets.length && t.streets.every((n) => typeof n === "string" && n)) && !spots(t?.parks, 1) && `${what} needs "streets", a list of names, or "parks", a list of spots inside them such as [[35.7147, 139.7738]]`,
+    !(Array.isArray(t?.streets) && t.streets.length && t.streets.every((n) => typeof n === "string" && n)) && !spots(t?.parks, 1) && !(Array.isArray(t?.walks) && t.walks.length && t.walks.every((w) => spots(w?.line, 2) && (w.wide === undefined || (w.wide > 0 && w.wide <= 1000)))) && `${what} needs "streets", a list of names, "walks", each with a "line" of spots and a "wide" in meters, or "parks", a list of spots inside them such as [[35.7147, 139.7738]]`,
     t?.rows !== undefined && ![true, "middle"].includes(t.rows) && `${what} has "rows" that is neither true, for both sides, nor "middle"`,
-    t?.rows && !t.streets && `${what} has "rows" but no "streets"`,
+    t?.rows && !t.streets && !t.walks && `${what} has "rows" but no "streets" or "walks"`,
+    t?.only !== undefined && t.only !== true && `${what} has "only" that is not true`,
     t?.between !== undefined && !(spots(t.between, 2) && t.between.length === 2) && `${what} needs two spots in "between"`,
     over(t?.count, 30000) && `${what} has a "count" that is not a number of trees`, over(t?.share, 1) && `${what} has a "share" that is not between 0 and 1`,
     over(t?.apart, 40) && `${what} has an "apart" that is not in meters`, over(t?.tall, 99) && `${what} has a "tall" that is not in meters`,
@@ -493,18 +494,18 @@ export function checkWild({ hills, beyond, falls, reach }) {
 }
 
 /** What a visitor should download at most to open a place. A goal: over it, the check warns and still passes. */
-const DOWNLOAD = 10 * MB;
+export const DOWNLOAD = 10 * MB;
 /** How much of a file a visitor downloads. Data travels compressed, a phone gets the small photos instead of the full ones, and preview pictures aren't part of the map. */
 export const downloadOf = (name, bytes) => (/-small\.webp$|^preview\./.test(name) ? 0 : /\.webp$/.test(name) ? bytes.length : gzipSync(bytes).length);
 
 /** Files that load after the place opened: the shops when someone walks the streets, what the map says about a street when something asks for it, and the rest in small pieces, one building at a time. */
 const LATER = /^(years|street|furniture|signs|road-facts|about|sights|border|christmas|rails|lifts|postboxes|gardens|pools|windowless|stairs|footpaths|fences|solar|piers|lights)\.json$|^lights-/;
 /** All that a visitor downloads to open a place, in bytes. */
-export function downloadOfPlace(folder) {
+export function downloadOfPlace(folder, map) {
   const read = (f) => readFileSync(join(folder, f)), own = readdirSync(folder, { withFileTypes: true }).filter((f) => f.isFile() && f.name !== ".DS_Store" && f.name !== "sites.json" && !NOTES.test(f.name) && !LATER.test(f.name)).map((f) => f.name);
-  let size = own.reduce((sum, f) => sum + downloadOf(f, read(f)), 0);
+  let size = own.reduce((sum, f) => sum + downloadOf(f, map && f === "scene.json" ? JSON.stringify(map) : read(f)), 0);
   if (existsSync(join(folder, "sites.json"))) { // The buildings under construction that it draws, and not the outlines in the file.
-    const scene = JSON.parse(read("scene.json")), drawn = { ...scene, models: [...(scene.models ?? [])] }, count = addSites(folder, JSON.parse(read("place.json")), drawn, groundOf);
+    const scene = map ?? JSON.parse(read("scene.json")), drawn = { ...scene, models: [...(scene.models ?? [])] }, count = addSites(folder, JSON.parse(read("place.json")), drawn, groundOf);
     if (count) size += downloadOf("sites.json", JSON.stringify(drawn.models.slice(-count)));
   }
   return size;
@@ -563,9 +564,9 @@ export function checkLights(lights, { center, reach }) {
   const kinds = {
     // The neighborhoods that are known for signs stacked on many floors, each with a photo that shows it. Names hang only there.
     verticals: (v) => text(v.name, 60) && v.box?.length === 4 && here(v.box.slice(0, 2)) && here(v.box.slice(2)) && far(v.box.slice(0, 2), v.box.slice(2)).every((m) => m > 0 && m <= VERTICAL) && typeof v.source === "string" && /^https:\/\//.test(v.source),
-    washes: (w) => w.outline?.length > 2 && w.outline.every(here) && up(w.top) && (w.base === undefined || (up(w.base) && w.base < w.top)) && HEX.test(w.color) && (!w.crown || HEX.test(w.crown)) && (!w.look || ["wall", "lines", "floors", "glass"].includes(w.look)),
+    washes: (w) => w.outline?.length > 2 && w.outline.every(here) && up(w.top) && (w.base === undefined || (up(w.base) && w.base < w.top)) && HEX.test(w.color) && (!w.crown || HEX.test(w.crown)) && (!w.look || ["wall", "lines", "floors", "glass", "light"].includes(w.look)),
     screens: (s) => here(s.from) && here(s.to) && up(s.low) && up(s.high) && s.low < s.high && hues(s.colors),
-    bulbs: (b) => b.at?.length > 0 && b.at.every((p) => here(p) && up(p[2])) && hues(b.colors) && size(b.size),
+    bulbs: (b) => b.at?.length > 0 && b.at.every((p) => here(p) && up(p[2])) && hues(b.colors) && size(b.size) && (b.flash === undefined || between(b.flash, 1, 60)),
     streets: (s) => s.line?.length > 1 && s.line.every(here) && size(s.wide) && hues(s.colors),
     beams: (b) => here(b.at) && up(b.base) && size(b.high) && size(b.wide) && HEX.test(b.color),
     balls: (b) => here(b.at) && up(b.middle) && size(b.radius) && hues(b.colors) && (b.faces ?? []).length <= 12 && (b.faces ?? []).every((f) => FACES.includes(f)),
@@ -994,13 +995,13 @@ export function checkInterior(x, file, known, { use, homes = [] } = {}) {
 }
 
 /** Credits under other terms, and what was learned while building the place. */
-const NOTES = /^(SOURCES|LESSONS)\.md$/;
+const NOTES = /^((SOURCES|LESSONS)\.md|layers\.json)$/;
 export function checkPlace(folder) {
   const bad = [], over = [], say = (where, m) => bad.push(`${where}: ${m}`), read = (f) => JSON.parse(readFileSync(join(folder, f), "utf8"));
   let place, scene, size = 0;
   for (const f of readdirSync(folder)) {
     if (f === "buildings" || f === "businesses" || f === "bridges" || f === "models" || f === "near" || f === "interiors" || f === ".DS_Store") continue;
-    // Written for people, and never downloaded by the site.
+    // Written for people or for our commands, and never downloaded by the site.
     if (NOTES.test(f)) { if (statSync(join(folder, f)).size > 40_000) say(f, "is over 40 KB. Keep only what the next person needs"); continue; }
     if (f === "sites.json") continue; // downloadOfPlace reads it.
     if (!FILES.test(f)) say(f, "isn't a file we use. Places hold data only, never code");
@@ -1011,6 +1012,7 @@ export function checkPlace(folder) {
   if (size > DOWNLOAD) over.push(`size: opening this place downloads ${(size / MB).toFixed(1)} MB, over the goal of ${DOWNLOAD / MB} MB. It can go in as it is, and anyone can make it lighter later`);
   const detailed = existsSync(join(folder, "models")) ? readdirSync(join(folder, "models")).filter((f) => f.endsWith(".json")).map((f) => read(`models/${f}`)).filter((m) => m.near).map((m) => m.id) : [], files = existsSync(join(folder, "near")) ? readdirSync(join(folder, "near")).filter((f) => f !== ".DS_Store") : [];
   for (const m of checkNear(detailed, files, (f) => readFileSync(join(folder, "near", f)))) say("near", m);
+  if (existsSync(join(folder, NOTED))) try { for (const m of checkLayers(read(NOTED))) say(NOTED, m); } catch (e) { say(NOTED, e.message); }
   if (place.id !== relative("places", folder).replaceAll("\\", "/") && !folder.endsWith(place.id)) say("place.json", "\"id\" must match its folder");
   for (const m of checkAddress(place, placeFolders().map((f) => relative("places", f).replaceAll("\\", "/")))) say("place.json", m);
   if (Array.isArray(place.center)) for (const m of checkWithin(place, placesIn(placeFolders()), { day, link })) say("place.json", m);
@@ -1033,7 +1035,6 @@ export function checkPlace(folder) {
   if (place.cobbles !== undefined) for (const m of checkCobbles(place.cobbles)) say("place.json", m);
   if (place.mappedSidewalks !== undefined) for (const m of checkMappedSidewalks(place.mappedSidewalks)) say("place.json", m);
   if (!spot(place.center)) say("place.json", "\"center\" must be [latitude, longitude]");
-  if (place.kind === "city" && !(place.population >= MIN_PEOPLE) && !/college town|^Approved in /.test(place.qualifies ?? "")) say("place.json", `needs ${MIN_PEOPLE.toLocaleString("en-US")} people or more, a college, or a maintainer's approval`);
   if (!place.sources?.some((s) => /OpenStreetMap/.test(s.name))) say("place.json", "must credit OpenStreetMap in \"sources\"");
   for (const s of place.sources ?? []) { const m = link(s?.url, `the link of the source "${s?.name}"`); if (m) say("place.json", m); }
   if (!scene.buildings?.length && place.kind === "city") say("scene.json", "has no buildings");
@@ -1147,7 +1148,10 @@ export async function checkOne(folder, { base, files, touched }) {
   for (const m of [...over, ...look]) { say(null, `    ! ${m}`); say("warning", `${folder}: ${m}`); }
   if (size) { say(null, `    ${size}`); say("notice", `${folder}: ${size}`); }
   if (ideas.length) say(null, `    An idea for later, never required: give ${ideas.join(", ")} a shape of their own`);
-  return { said, ok: !bad.length };
+  // Never an error: a layer that lands in main while a city waits would stop that city. Only a new place gets the line on GitHub, because older ones are filled together.
+  const due = bad.length ? [] : dueLayers(folder).map((l) => l.id);
+  if (due.length && touched && !before(base, `${folder.replaceAll("\\", "/")}/place.json`)) say("notice", `${folder}: lacks ${due.join(", ")}. "npm run layers -- ${folder}" adds them`);
+  return { said, due, ok: !bad.length };
 }
 
 export async function check(target) {
@@ -1163,10 +1167,13 @@ export async function check(target) {
     for (const m of checkOtherStyles(left.size ? placeFolders() : [], touched, left, Object.keys(STYLES))) { console.log(`${strict ? "✗" : "!"} ${m}`); note(strict ? "error" : "warning", m); if (strict) ok = false; }
   }
   for (const m of checkPlants()) { console.log(`✗ ${m}`); note("error", m); ok = false; }
-  await inOrder(folders, { base, files, touched: !!touched }, checkOne, ({ said, ok: fine }) => {
+  const lacking = new Map();
+  await inOrder(folders, { base, files, touched: !!touched }, checkOne, ({ said, due, ok: fine }) => {
+    for (const id of due) lacking.set(id, (lacking.get(id) ?? 0) + 1);
     for (const [kind, m] of said) if (kind) note(kind, m); else console.log(m);
     if (!fine) ok = false;
   });
+  if (lacking.size) console.log(folders.length === 1 ? `    Lacks ${[...lacking.keys()].join(", ")}. To add them: npm run layers -- ${folders[0]}` : `\nPlaces without these layers, or without a note that they have none: ${[...lacking].map(([id, n]) => `${id} in ${n}`).join(", ")}. "npm run layers -- ${folders.length > 20 ? "PLACE" : folders.join(" ")} --list" says more.`);
   console.log(ok ? "\nEverything passes. Next, look at it on the running site and run npm test." : "\nFix the lines above, then run it again.");
   return ok;
 }
