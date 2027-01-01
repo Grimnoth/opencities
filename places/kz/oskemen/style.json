@@ -1,0 +1,10 @@
+{
+  "about": "Gray panels, cream and ochre plaster and red brick, with gray and green metal roofs, in a river valley below dry hills.",
+  "walls": ["#dcd6c8", "#c9c5bb", "#cdb591", "#a8654e", "#e8e3d8", "#b6ab9b", "#98a0a3"],
+  "roofs": ["#94938f", "#7b8586", "#aca9a1"],
+  "ground": "#a29b80",
+  "road": "#626467",
+  "green": "#5f7745",
+  "tiles": ["#84503f", "#5b7566", "#69737a", "#8d5f4b"],
+  "glass": 0.3
+}
