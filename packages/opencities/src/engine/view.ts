@@ -11,7 +11,7 @@ import { sceneryPlan } from "./scenery-plan.ts";
 import { demandFor, prepareDemand } from "./demand.ts";
 import { stream, type Mounted } from "./tiles.ts";
 import { zeroOf } from "./sea.mjs";
-import { squaresFrom, unpack } from "./pack.ts";
+import { baseOf, squaresFrom, unpack } from "./pack.ts";
 import { eyeOf, fovFor, homeOf } from "./opening.ts";
 import { boxesOf } from "./own-lines.ts";
 import { bringIn, cut, listed, turnOf, type Rows, type Spot, type Squares } from "./squares.ts";
@@ -246,7 +246,7 @@ async function start(el: HTMLElement, { place: id, base = "https://opencities.de
     early.clear();
     return all.base;
   };
-  const data = plan ? await large<SceneData>(`${within}/${plan.packed ? "base-packed" : "base"}.json`, undefined, plan.stream ? { integrity: plan.baseIntegrity } : undefined, askFirst).then(unpack).then((data) => {
+  const data = plan ? await large<SceneData>(`${within}/${baseOf(plan)}.json`, undefined, plan.stream ? { integrity: plan.baseIntegrity } : undefined, askFirst).then(unpack).then((data) => {
     if (plan.stream && (!data || data.reach !== place.reach || !["buildings", "stadiums", "roads", "green", "water", "land", "piers", "islands"].every((k) => Array.isArray(data[k as keyof SceneData])))) throw new Error("This map's base is invalid.");
     return data;
   }).catch((error) => {
