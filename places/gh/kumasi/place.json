@@ -1,0 +1,163 @@
+{
+  "id": "gh/kumasi",
+  "name": "Kumasi",
+  "region": "Ashanti Region",
+  "country": "Ghana",
+  "names": {
+    "zh": {
+      "name": "库马西",
+      "region": "阿散蒂大區"
+    },
+    "es": {
+      "name": "Kumasi",
+      "region": "Ashanti"
+    },
+    "fr": {
+      "name": "Kumasi",
+      "region": "Région Ashanti"
+    },
+    "ja": {
+      "name": "Kumasi",
+      "region": "アシャンティ州"
+    },
+    "de": {
+      "name": "Kumasi",
+      "region": "Ashanti Region"
+    },
+    "pt": {
+      "name": "Kumasi",
+      "region": "Ashanti"
+    },
+    "it": {
+      "name": "Kumasi",
+      "region": "Regione di Ashanti"
+    },
+    "ko": {
+      "name": "쿠마시",
+      "region": "아샨티주"
+    },
+    "hi": {
+      "name": "Kumasi",
+      "region": "Ashanti Region"
+    },
+    "pl": {
+      "name": "Kumasi",
+      "region": "Region Aszanti"
+    },
+    "ru": {
+      "name": "Кумаси",
+      "region": "Ашанти"
+    },
+    "he": {
+      "name": "קומאסי",
+      "region": "Ashanti Region"
+    },
+    "fi": {
+      "name": "Kumasi",
+      "region": "Ashantin hallintoalue"
+    },
+    "ar": {
+      "name": "كوماسي",
+      "region": "منطقة أشانتي"
+    },
+    "id": {
+      "name": "Kumasi",
+      "region": "Region Ashanti"
+    },
+    "tr": {
+      "name": "Kumasi",
+      "region": "Ashanti Bölgesi"
+    },
+    "vi": {
+      "name": "Kumasi",
+      "region": "Ashanti Region"
+    },
+    "ne": {
+      "name": "Kumasi",
+      "region": "Ashanti Region"
+    },
+    "th": {
+      "name": "Kumasi",
+      "region": "Ashanti Region"
+    }
+  },
+  "kind": "city",
+  "center": [
+    6.696,
+    -1.618
+  ],
+  "reach": 4500,
+  "population": 1517000,
+  "populationSource": "https://www.openstreetmap.org/node/261702404",
+  "qualifies": "Kumasi has about 1,517,000 people.",
+  "osm": "node/261702404",
+  "wikidata": "Q182059",
+  "within": null,
+  "alone": {
+    "source": "https://www.openstreetmap.org/node/261702404",
+    "checked": "2027-01-01"
+  },
+  "style": "kumasi",
+  "maintainers": [
+    "dickinsonre"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 86223,
+    "drawn": 26000,
+    "recorded": 1,
+    "floors": 203,
+    "guessed": 25796,
+    "sections": 231,
+    "bridges": 65,
+    "trees": 49023,
+    "mappedTrees": 3375,
+    "joined": 60223,
+    "blocks": 33391
+  },
+  "relief": 59,
+  "built": "2027-01-01",
+  "added": "2027-01-01",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "landmarks": [
+    {"id":"w351926830","name":"Kejetia Market","wikidata":"Q6385318","names":{"es":"Mercado de Kejetia","de":"Kejetia-Markt"}},
+    {"id":"w678379052","name":"Manhyia Palace Museum","wikidata":"Q16267974","names":{"de":"Manhyia-Palast","it":"Museo del Palazzo di Manhyia"}},
+    {"id":"w819917453","name":"St Peter's Cathedral Basilica","wikidata":"Q7595206","names":{"es":"Catedral Basílica de San Pedro","de":"Kathedralbasilika St. Peter","id":"Katedral Kumasi"}},
+    {"id":"w574762860","name":"Wesley Methodist Cathedral","wikidata":"Q386380","names":{"fr":"Cathédrale méthodiste de Wesley","ru":"Методистский собор Уэсли"}},
+    {"id":"w575697105","name":"Prempeh Assembly Hall"}
+  ],
+  "view": {
+    "at": [
+      6.69509,
+      -1.61797
+    ],
+    "facing": 18,
+    "distance": 150,
+    "rise": 0.34
+  },
+  "walk": {
+    "at": [
+      6.69501,
+      -1.61811
+    ],
+    "facing": 30,
+    "rise": 0.06
+  },
+  "private": [
+    "n4141388935",
+    "w648717279"
+  ]
+}

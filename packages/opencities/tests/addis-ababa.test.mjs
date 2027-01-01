@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { addRecords } from "../src/builder/records.mjs";
 import { coverFrom } from "../src/builder/greenery.mjs";
-import { addTops, filesIn, topOf, withTops } from "../src/builder/openbuildings.mjs";
+import { addTops, corrected, filesIn, manifestsFor, topIn, topOf, withTops } from "../src/builder/openbuildings.mjs";
 
 test("land cover from two squares fills the gap that each leaves at 9° north", () => {
   // Two channels in each pixel, as the server may send them. Zero means the square doesn't reach there.
@@ -38,4 +39,55 @@ test("only the files that reach the map are read", () => {
   const file = (name, translateX, translateY) => ({ uris: [name], affineTransform: { scaleX: 0.5, scaleY: -0.5, translateX, translateY }, dimensions: { width: 25000, height: 25000 } });
   const manifest = { uriPrefix: "gs://bucket/v1/geotiffs/16", tilesets: [{ sources: [file("4bc/a.tif", 460800, 1011324), file("4bc/far.tif", 560800, 1011324)] }] };
   assert.deepEqual(filesIn(manifest, [467000, 1000000, 470000, 1002000]), ["https://storage.googleapis.com/bucket/v1/geotiffs/164bc/a.tif"]);
+});
+
+test("a shed beside a tower doesn't get the tower's height, and a tower keeps its own", () => {
+  assert.equal(topIn(square(0, 0, 10), () => 80), 30);
+  assert.equal(topIn(square(0, 0, 20), () => 80), 80);
+  assert.equal(topIn(square(0, 0, 10), () => 6), 6);
+});
+
+test("the lists of files say by their names which zone they cover", () => {
+  const names = ["31_EPSG_32647_2023_06_30.json", "31_EPSG_32647_2022_06_30.json", "31_EPSG_32648_2023_06_30.json", "2f_EPSG_32747_2023_06_30.json"];
+  assert.deepEqual(manifestsFor(names, [13.7, 100.4, 13.8, 100.6]), [{ manifest: names[0], zone: "47" }]);
+  assert.deepEqual(manifestsFor(names, [-6, 101.9, -5.9, 102.1]), [{ manifest: names[3], zone: "47 +south" }]);
+  // One map may lie in two zones.
+  assert.equal(manifestsFor(names, [13, 101.9, 13.1, 102.1]).length, 2);
+});
+
+test("known heights correct a satellite that reads one size of building too low", () => {
+  const at = () => 6, houses = (n, side, m) => Array.from({ length: n }, (_, i) => ({ ring: square(i * 50, 0, side), m }));
+  const top = corrected([...houses(100, 12, 9), ...houses(99, 20, 12)], at);
+  assert.equal(top(square(0, 0, 12)), 9);
+  assert.equal(top(square(0, 0, 20)), 6, "99 known heights are too few");
+  assert.equal(corrected(houses(200, 12, 30), at)(square(0, 0, 12)), 9.9, "never by more than the limit");
+});
+
+test("a new place anywhere gets the satellite's heights, and one without them says so or stops", async () => {
+  const box = [LAT - 25, LON, LAT - 24.9, LON + 0.1], center = [LAT - 24.95, LON + 0.05], house = () => building(1, square(0, 0, 20)), said = [];
+  const got = await addRecords([house()], center, box, "xx", (l) => said.push(l), [], [], { look: async () => () => 7 });
+  assert.deepEqual([got.added, got.source.name.includes("Google"), got.tops(square(0, 0, 20))], [1, true, 7]);
+  assert.equal(await addRecords([house()], center, box, "xx", () => {}, [], [], { look: async () => () => 7, hidden: () => true }), null);
+  assert.equal(await addRecords([house()], center, box, "xx", () => {}, [], [], { look: async () => null }), null);
+  const lost = async () => { throw new Error("no answer"); };
+  assert.equal(await addRecords([house()], center, box, "xx", (l) => said.push(l), [], [], { look: lost }), null);
+  assert.match(said.at(-1), /stay estimated: no answer/);
+  await assert.rejects(addRecords([house()], center, box, "xx", () => {}, [], [], { look: lost, must: true }));
+});
+
+test("less than a floor says nothing about a building, and a correction keeps the limits", () => {
+  assert.equal(topIn(square(0, 0, 50), () => 2.8), null);
+  // Twice as high as the satellite says, so its heights are multiplied by the most that is allowed.
+  const known = Array.from({ length: 120 }, (_, i) => ({ ring: square(i * 40, 0, 12), m: 20 })), tops = corrected(known, (_, lon) => (lon > LON + 0.09 ? 30 : 10));
+  assert.equal(tops.by[0], 1.65);
+  // A house 12 m wide beside a tower still gets at most three times its width.
+  assert.ok(Math.abs(tops(square(11000, 0, 12)) - 36) < 0.2);
+  const low = Array.from({ length: 120 }, (_, i) => ({ ring: square(i * 80, 0, 50), m: 3 }));
+  assert.equal(corrected(low, () => 3.9)(square(0, 0, 50)), 3);
+});
+
+test("a block of apartments that reads one floor was still a building site", () => {
+  const list = [building(1, square(0, 0, 50), { building: "apartments" }), building(2, square(0, 0, 50), {})];
+  assert.equal(addTops(list, () => 4), 1);
+  assert.deepEqual(list.map((b) => b.tags.height), [undefined, "4"]);
 });

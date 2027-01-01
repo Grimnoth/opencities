@@ -931,10 +931,8 @@ export const flatFragment = /* glsl */ `
   void main() {
     // Before anything is left out, because a point's neighbors must still be there to compare with.
     float px = length(fwidth(vPos.xz));
-    #ifdef SUNKEN
-    // From the floor of a dry dock, which is below the sea, this layer would hide the sky.
+    // From below, such as the floor of a dry dock or the tracks in a cutting, this layer would hide the sky.
     if (cameraPosition.y < vPos.y) discard;
-    #endif
     vec3 c = uColor;
     #ifdef SHORE
     // Where the picture on the hills has a beach. Its edge fades into the empty sea, which is taken out.

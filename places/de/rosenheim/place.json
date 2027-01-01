@@ -1,0 +1,238 @@
+{
+  "id": "de/rosenheim",
+  "name": "Rosenheim",
+  "region": "Bavaria",
+  "country": "Germany",
+  "names": {
+    "zh": {
+      "name": "罗森海姆",
+      "region": "巴伐利亚"
+    },
+    "es": {
+      "name": "Rosenheim",
+      "region": "Baviera"
+    },
+    "fr": {
+      "name": "Rosenheim",
+      "region": "Bavière"
+    },
+    "ja": {
+      "name": "ローゼンハイム",
+      "region": "バイエルン州"
+    },
+    "de": {
+      "name": "Rosenheim",
+      "region": "Bayern"
+    },
+    "pt": {
+      "name": "Rosenheim",
+      "region": "Baviera"
+    },
+    "it": {
+      "name": "Rosenheim",
+      "region": "Baviera"
+    },
+    "ko": {
+      "name": "Rosenheim",
+      "region": "바이에른"
+    },
+    "hi": {
+      "name": "Rosenheim",
+      "region": "बायर्न"
+    },
+    "pl": {
+      "name": "Rosenheim",
+      "region": "Bawaria"
+    },
+    "ru": {
+      "name": "Розенхайм",
+      "region": "Бавария"
+    },
+    "he": {
+      "name": "Rosenheim",
+      "region": "בוואריה"
+    },
+    "fi": {
+      "name": "Rosenheim",
+      "region": "Baijeri"
+    },
+    "ar": {
+      "name": "روزنهايم",
+      "region": "بفاريا"
+    },
+    "id": {
+      "name": "Rosenheim",
+      "region": "Bayern"
+    },
+    "tr": {
+      "name": "Rosenheim",
+      "region": "Bavyera"
+    },
+    "vi": {
+      "name": "Rosenheim",
+      "region": "Bayern"
+    },
+    "ne": {
+      "name": "Rosenheim",
+      "region": "Bayern"
+    },
+    "th": {
+      "name": "Rosenheim",
+      "region": "รัฐไบเอิร์น"
+    }
+  },
+  "kind": "city",
+  "center": [
+    47.856,
+    12.1273
+  ],
+  "reach": 4000,
+  "population": 61512,
+  "populationSource": "https://www.openstreetmap.org/relation/2168233",
+  "qualifies": "Rosenheim has about 61,512 people.",
+  "osm": "relation/2168233",
+  "wikidata": "Q4007",
+  "within": null,
+  "alone": {
+    "source": "https://www.openstreetmap.org/relation/2168233",
+    "checked": "2027-01-01"
+  },
+  "style": "rosenheim",
+  "maintainers": [
+    "mschneider84"
+  ],
+  "photos": [
+    800,
+    1840,
+    4200
+  ],
+  "counts": {
+    "mapped": 19746,
+    "drawn": 19746,
+    "recorded": 19025,
+    "floors": 89,
+    "guessed": 632,
+    "sections": 27095,
+    "bridges": 117,
+    "trees": 40000,
+    "mappedTrees": 172758,
+    "canopy": 0
+  },
+  "relief": 65,
+  "built": "2027-01-01",
+  "added": "2027-01-01",
+  "view": {
+    "at": [
+      47.8559,
+      12.1275
+    ],
+    "facing": 62,
+    "distance": 200,
+    "rise": 0.34
+  },
+  "landmarks": [
+    {
+      "id": "w94420680",
+      "name": "St. Nikolaus",
+      "wikidata": "Q2327891",
+      "names": {
+        "de": "Stadtpfarrkirche St. Nikolaus",
+        "it": "San Nicola",
+        "hi": "पैरिश चर्च सेंट निकोलस, रोज़ेनहाइम"
+      },
+      "also": [
+        "w1200767137"
+      ]
+    },
+    {
+      "id": "w94544826",
+      "name": "Mittertor",
+      "wikidata": "Q1940622",
+      "names": {
+        "de": "Mittertor",
+        "tr": "Mittertor"
+      }
+    },
+    {
+      "id": "w83747811",
+      "name": "Lokschuppen",
+      "wikidata": "Q1237117",
+      "names": {
+        "de": "Lokschuppen Rosenheim"
+      }
+    },
+    {
+      "id": "w94437508",
+      "name": "Heilig-Geist-Kirche",
+      "wikidata": "Q41223768",
+      "names": {
+        "de": "Heilig Geist"
+      }
+    },
+    {
+      "id": "w122986225",
+      "name": "Inn-Museum",
+      "wikidata": "Q1534447",
+      "names": {
+        "de": "Inn-Museum"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Bayerische Vermessungsverwaltung – www.geodaten.bayern.de, terrain model DGM1, edited by OpenCities",
+      "license": "CC BY 4.0",
+      "url": "https://geodaten.bayern.de/opengeodata/OpenDataDetail.html?pn=dgm1",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Bayerische Vermessungsverwaltung – www.geodaten.bayern.de, 3D building models LoD2, edited by OpenCities",
+      "license": "CC BY 4.0",
+      "url": "https://geodaten.bayern.de/opengeodata/OpenDataDetail.html?pn=lod2",
+      "used": "Heights of buildings, and the shapes of roofs, with their colors from the aerial photo"
+    },
+    {
+      "name": "Bayerische Vermessungsverwaltung – www.geodaten.bayern.de, surface model DOM20, edited by OpenCities",
+      "license": "CC BY 4.0",
+      "url": "https://geodaten.bayern.de/opengeodata/OpenDataDetail.html?pn=dom20",
+      "used": "Positions and heights of trees"
+    },
+    {
+      "name": "Bayerische Vermessungsverwaltung – www.geodaten.bayern.de, aerial photo DOP40, edited by OpenCities",
+      "license": "CC BY 4.0",
+      "url": "https://geodaten.bayern.de/opengeodata/OpenDataDetail.html?pn=dop40",
+      "used": "Aerial photos"
+    }
+  ],
+  "private": [
+    "w114701873",
+    "w550727181",
+    "w331441499",
+    "w169310068",
+    "w666341623",
+    "w302939857",
+    "w128282401",
+    "w143412876",
+    "w157114626",
+    "w157301764",
+    "w169453088",
+    "w203929049",
+    "w101985295",
+    "w251834066",
+    "w659520526"
+  ],
+  "walk": {
+    "at": [
+      47.85588,
+      12.1272
+    ],
+    "facing": 48,
+    "rise": -0.12
+  }
+}

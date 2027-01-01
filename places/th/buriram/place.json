@@ -40,9 +40,9 @@
   "counts": {
     "mapped": 735,
     "drawn": 735,
-    "recorded": 2,
+    "recorded": 683,
     "floors": 2,
-    "guessed": 731,
+    "guessed": 50,
     "sections": 1,
     "bridges": 2,
     "trees": 60001,
@@ -166,6 +166,12 @@
       "license": "CC BY 4.0",
       "url": "https://esa-worldcover.org/en/data-access",
       "used": "Where there is farmland, and where wild trees stand"
+    },
+    {
+      "name": "Google Research, Open Buildings 2.5D Temporal (2023)",
+      "license": "CC BY 4.0, also offered under ODbL-1.0",
+      "url": "https://sites.research.google/gr/open-buildings/temporal/",
+      "used": "Heights that nobody recorded"
     }
   ]
 }

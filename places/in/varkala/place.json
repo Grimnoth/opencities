@@ -101,9 +101,9 @@
   "counts": {
     "mapped": 3283,
     "drawn": 44200,
-    "recorded": 0,
+    "recorded": 29777,
     "floors": 40,
-    "guessed": 44160,
+    "guessed": 14383,
     "sections": 82,
     "bridges": 4,
     "trees": 60050,
@@ -296,6 +296,12 @@
       "license": "CC BY-SA 3.0",
       "url": "https://commons.wikimedia.org/wiki/File:Cliff_at_Varkala_beach.jpeg",
       "used": "Photo that Varkala Cliff and South Cliff are drawn after"
+    },
+    {
+      "name": "Google Research, Open Buildings 2.5D Temporal (2023)",
+      "license": "CC BY 4.0, also offered under ODbL-1.0",
+      "url": "https://sites.research.google/gr/open-buildings/temporal/",
+      "used": "Heights that nobody recorded"
     }
   ]
 }

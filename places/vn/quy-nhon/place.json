@@ -100,9 +100,9 @@
   "counts": {
     "mapped": 566,
     "drawn": 566,
-    "recorded": 1,
+    "recorded": 519,
     "floors": 18,
-    "guessed": 547,
+    "guessed": 29,
     "sections": 7,
     "bridges": 73,
     "trees": 46002,
@@ -137,6 +137,12 @@
       "license": "MIT",
       "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/quy-nhon.mjs",
       "used": "Shapes of Tháp Đôi, Nhà thờ Nhọn and Chùa Long Khánh"
+    },
+    {
+      "name": "Google Research, Open Buildings 2.5D Temporal (2023)",
+      "license": "CC BY 4.0, also offered under ODbL-1.0",
+      "url": "https://sites.research.google/gr/open-buildings/temporal/",
+      "used": "Heights that nobody recorded"
     }
   ],
   "view": {

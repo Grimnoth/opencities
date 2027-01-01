@@ -42,9 +42,9 @@
   "counts": {
     "mapped": 6914,
     "drawn": 43688,
-    "recorded": 7,
+    "recorded": 32749,
     "floors": 328,
-    "guessed": 43353,
+    "guessed": 10611,
     "sections": 142,
     "bridges": 22,
     "trees": 90051,
@@ -69,13 +69,164 @@
     ],
     "facing": 330
   },
-  "rock": {"kind": "karst", "color": "#b9b2a4", "source": "https://en.wikipedia.org/wiki/Krabi", "checked": "2026-12-30"},
+  "rock": {
+    "kind": "karst",
+    "color": "#b9b2a4",
+    "source": "https://en.wikipedia.org/wiki/Krabi",
+    "checked": "2026-12-30"
+  },
   "landmarks": [
-    {"id":"r18543708","name":"Railay Beach","wikidata":"Q664877","shape":[{"ends":[[8.0092,98.8378],[8.0112,98.838]],"width":50,"low":0,"high":9},{"ends":[[8.0112,98.838],[8.0128,98.8372]],"width":50,"low":0,"high":9},{"ends":[[8.0128,98.8372],[8.0141,98.8362]],"width":50,"low":0,"high":9}],"names":{"zh":"萊莉海灘","es":"Playa Railay","fr":"Railay","de":"Railay Strand","hi":"रेले बीच","vi":"Railay Beach","th":"หาดไร่เลย์"}},
-    {"id":"w581600225","name":"Tiger Cave Temple","also":["w581600226","w581600227"],"wikidata":"Q6710654","names":{"zh":"虎窟寺","de":"Wat Tham Suea","th":"วัดถ้ำเสือ"}},
-    {"id":"n4467179689","name":"Khao Khanap Nam","wikidata":"Q13024492","shape":[{"ends":[[8.0783,98.92115],[8.0783,98.92175]],"width":70,"low":0,"high":102},{"ends":[[8.0803,98.9201],[8.0803,98.9207]],"width":70,"low":0,"high":88}],"names":{"de":"Khao Khanap Nam","th":"เขาขนาบน้ำ"}},
-    {"id":"r19738774","name":"Ao Nang Beach","wikidata":"Q49320921","shape":[{"ends":[[8.0305,98.8226],[8.0325,98.8204]],"width":60,"low":0,"high":9}],"names":{"ru":"Ао Нанг","th":"หาดอ่าวนาง"}},
-    {"id":"w472497393","name":"Wat Kaew Korawaram","wikidata":"Q16004283","names":{"de":"Wat Kaeo Korawaram","th":"วัดแก้วโกรวาราม"}}
+    {
+      "id": "r18543708",
+      "name": "Railay Beach",
+      "wikidata": "Q664877",
+      "shape": [
+        {
+          "ends": [
+            [
+              8.0092,
+              98.8378
+            ],
+            [
+              8.0112,
+              98.838
+            ]
+          ],
+          "width": 50,
+          "low": 0,
+          "high": 9
+        },
+        {
+          "ends": [
+            [
+              8.0112,
+              98.838
+            ],
+            [
+              8.0128,
+              98.8372
+            ]
+          ],
+          "width": 50,
+          "low": 0,
+          "high": 9
+        },
+        {
+          "ends": [
+            [
+              8.0128,
+              98.8372
+            ],
+            [
+              8.0141,
+              98.8362
+            ]
+          ],
+          "width": 50,
+          "low": 0,
+          "high": 9
+        }
+      ],
+      "names": {
+        "zh": "萊莉海灘",
+        "es": "Playa Railay",
+        "fr": "Railay",
+        "de": "Railay Strand",
+        "hi": "रेले बीच",
+        "vi": "Railay Beach",
+        "th": "หาดไร่เลย์"
+      }
+    },
+    {
+      "id": "w581600225",
+      "name": "Tiger Cave Temple",
+      "also": [
+        "w581600226",
+        "w581600227"
+      ],
+      "wikidata": "Q6710654",
+      "names": {
+        "zh": "虎窟寺",
+        "de": "Wat Tham Suea",
+        "th": "วัดถ้ำเสือ"
+      }
+    },
+    {
+      "id": "n4467179689",
+      "name": "Khao Khanap Nam",
+      "wikidata": "Q13024492",
+      "shape": [
+        {
+          "ends": [
+            [
+              8.0783,
+              98.92115
+            ],
+            [
+              8.0783,
+              98.92175
+            ]
+          ],
+          "width": 70,
+          "low": 0,
+          "high": 102
+        },
+        {
+          "ends": [
+            [
+              8.0803,
+              98.9201
+            ],
+            [
+              8.0803,
+              98.9207
+            ]
+          ],
+          "width": 70,
+          "low": 0,
+          "high": 88
+        }
+      ],
+      "names": {
+        "de": "Khao Khanap Nam",
+        "th": "เขาขนาบน้ำ"
+      }
+    },
+    {
+      "id": "r19738774",
+      "name": "Ao Nang Beach",
+      "wikidata": "Q49320921",
+      "shape": [
+        {
+          "ends": [
+            [
+              8.0305,
+              98.8226
+            ],
+            [
+              8.0325,
+              98.8204
+            ]
+          ],
+          "width": 60,
+          "low": 0,
+          "high": 9
+        }
+      ],
+      "names": {
+        "ru": "Ао Нанг",
+        "th": "หาดอ่าวนาง"
+      }
+    },
+    {
+      "id": "w472497393",
+      "name": "Wat Kaew Korawaram",
+      "wikidata": "Q16004283",
+      "names": {
+        "de": "Wat Kaeo Korawaram",
+        "th": "วัดแก้วโกรวาราม"
+      }
+    }
   ],
   "sources": [
     {
@@ -107,7 +258,17 @@
       "license": "ODbL-1.0",
       "url": "https://docs.overturemaps.org/attribution/",
       "used": "Which main roads are one-way"
+    },
+    {
+      "name": "Google Research, Open Buildings 2.5D Temporal (2023)",
+      "license": "CC BY 4.0, also offered under ODbL-1.0",
+      "url": "https://sites.research.google/gr/open-buildings/temporal/",
+      "used": "Heights that nobody recorded"
     }
   ],
-  "private": ["w472483033", "w472497291", "w1579241073"]
+  "private": [
+    "w472483033",
+    "w472497291",
+    "w1579241073"
+  ]
 }

@@ -44,9 +44,9 @@
   "counts": {
     "mapped": 1870,
     "drawn": 1870,
-    "recorded": 2,
+    "recorded": 1613,
     "floors": 148,
-    "guessed": 1720,
+    "guessed": 109,
     "sections": 40,
     "bridges": 25,
     "trees": 45932,
@@ -100,6 +100,12 @@
       "license": "ODbL-1.0",
       "url": "https://www.openstreetmap.org/way/106646063",
       "used": "Shape of Khon Kaen City Pillar Shrine"
+    },
+    {
+      "name": "Google Research, Open Buildings 2.5D Temporal (2023)",
+      "license": "CC BY 4.0, also offered under ODbL-1.0",
+      "url": "https://sites.research.google/gr/open-buildings/temporal/",
+      "used": "Heights that nobody recorded"
     }
   ],
   "view": {

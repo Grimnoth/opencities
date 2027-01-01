@@ -41,9 +41,9 @@
   "counts": {
     "mapped": 73788,
     "drawn": 30514,
-    "recorded": 2,
+    "recorded": 29600,
     "floors": 60,
-    "guessed": 30452,
+    "guessed": 854,
     "sections": 35,
     "bridges": 219,
     "trees": 42634,
@@ -106,6 +106,12 @@
       "license": "ODbL-1.0",
       "url": "https://www.openstreetmap.org/way/857734146",
       "used": "Shape of Ancient City"
+    },
+    {
+      "name": "Google Research, Open Buildings 2.5D Temporal (2023)",
+      "license": "CC BY 4.0, also offered under ODbL-1.0",
+      "url": "https://sites.research.google/gr/open-buildings/temporal/",
+      "used": "Heights that nobody recorded"
     }
   ]
 }

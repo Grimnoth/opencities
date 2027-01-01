@@ -101,9 +101,9 @@
   "counts": {
     "mapped": 6842,
     "drawn": 6842,
-    "recorded": 26,
+    "recorded": 6073,
     "floors": 133,
-    "guessed": 6683,
+    "guessed": 636,
     "sections": 107,
     "bridges": 167,
     "trees": 60018,
@@ -249,6 +249,12 @@
       "license": "MIT",
       "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/kozhikode.mjs",
       "used": "Shapes of six historic landmarks"
+    },
+    {
+      "name": "Google Research, Open Buildings 2.5D Temporal (2023)",
+      "license": "CC BY 4.0, also offered under ODbL-1.0",
+      "url": "https://sites.research.google/gr/open-buildings/temporal/",
+      "used": "Heights that nobody recorded"
     }
   ]
 }

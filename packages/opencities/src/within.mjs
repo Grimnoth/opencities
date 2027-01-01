@@ -72,6 +72,6 @@ export async function answerOf(said, place, old, { find, intro, today, all }) {
   if (!city?.wikidata) throw new Error(`No city called "${said}" was found. Write it as in --within "New York", or --within none if the place isn't part of a city.`);
   if (city.wikidata === place.wikidata) throw new Error(`${place.name} can't be within itself. Name the city around it, or use --within none.`);
   if (here?.within) throw new Error(`${here.name} is part of ${here.within.city} itself. Use --within "${here.within.city}", never a district in between.`);
-  if (!here && (city.kind !== "city" || city.district)) throw new Error(`${city.name} isn't a city. Name the city itself, never a district, county, state or country, or use --within none if there is none.`);
+  if (!here && (city.kind !== "city" || city.town === false || city.district)) throw new Error(`${city.name} isn't a city. Name the city itself, never a district, county, state or country, or use --within none if there is none.`);
   return { within: { city: here?.name ?? city.name, wikidata: city.wikidata, source, checked: today } };
 }

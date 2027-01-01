@@ -40,9 +40,9 @@
   "counts": {
     "mapped": 316,
     "drawn": 316,
-    "recorded": 3,
+    "recorded": 291,
     "floors": 3,
-    "guessed": 310,
+    "guessed": 22,
     "sections": 16,
     "bridges": 8,
     "trees": 44974,
@@ -72,11 +72,47 @@
     "rise": -0.1
   },
   "landmarks": [
-    {"id":"w540201653","name":"Wat Phra That Cho Hae","wikidata":"Q4926259","names":{"ja":"ワット・プラタートチョーヘー","de":"Wat Phra That Cho Hae","th":"วัดพระธาตุช่อแฮ"}},
-    {"id":"w1491381433","name":"Wat Phra That Chom Chaeng","wikidata":"Q16004221","names":{"de":"Wat Phra That Chom Chaeng","th":"วัดพระธาตุจอมแจ้ง"}},
-    {"id":"w1226068525","name":"Wat Chom Sawan","wikidata":"Q18330870","names":{"de":"Wat Chom Sawan","th":"วัดจอมสวรรค์"}},
-    {"id":"w433838558","name":"Khum Chao Luang"},
-    {"id":"w1491381436","name":"Wat Luang","wikidata":"Q102290954","names":{"de":"Wat Luang","th":"วัดหลวง"}}
+    {
+      "id": "w540201653",
+      "name": "Wat Phra That Cho Hae",
+      "wikidata": "Q4926259",
+      "names": {
+        "ja": "ワット・プラタートチョーヘー",
+        "de": "Wat Phra That Cho Hae",
+        "th": "วัดพระธาตุช่อแฮ"
+      }
+    },
+    {
+      "id": "w1491381433",
+      "name": "Wat Phra That Chom Chaeng",
+      "wikidata": "Q16004221",
+      "names": {
+        "de": "Wat Phra That Chom Chaeng",
+        "th": "วัดพระธาตุจอมแจ้ง"
+      }
+    },
+    {
+      "id": "w1226068525",
+      "name": "Wat Chom Sawan",
+      "wikidata": "Q18330870",
+      "names": {
+        "de": "Wat Chom Sawan",
+        "th": "วัดจอมสวรรค์"
+      }
+    },
+    {
+      "id": "w433838558",
+      "name": "Khum Chao Luang"
+    },
+    {
+      "id": "w1491381436",
+      "name": "Wat Luang",
+      "wikidata": "Q102290954",
+      "names": {
+        "de": "Wat Luang",
+        "th": "วัดหลวง"
+      }
+    }
   ],
   "sources": [
     {
@@ -114,7 +150,16 @@
       "license": "ODbL-1.0",
       "url": "https://docs.overturemaps.org/attribution/",
       "used": "Which main roads are one-way"
+    },
+    {
+      "name": "Google Research, Open Buildings 2.5D Temporal (2023)",
+      "license": "CC BY 4.0, also offered under ODbL-1.0",
+      "url": "https://sites.research.google/gr/open-buildings/temporal/",
+      "used": "Heights that nobody recorded"
     }
   ],
-  "private": ["w736403235", "w736403538"]
+  "private": [
+    "w736403235",
+    "w736403538"
+  ]
 }

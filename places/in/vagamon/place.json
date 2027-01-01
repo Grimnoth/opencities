@@ -104,9 +104,9 @@
   "counts": {
     "mapped": 737,
     "drawn": 6398,
-    "recorded": 6,
+    "recorded": 3762,
     "floors": 2,
-    "guessed": 6390,
+    "guessed": 2634,
     "sections": 101,
     "bridges": 1,
     "trees": 109156,
@@ -296,6 +296,12 @@
       "license": "ODbL-1.0",
       "url": "https://docs.overturemaps.org/attribution/",
       "used": "Which main roads are one-way"
+    },
+    {
+      "name": "Google Research, Open Buildings 2.5D Temporal (2023)",
+      "license": "CC BY 4.0, also offered under ODbL-1.0",
+      "url": "https://sites.research.google/gr/open-buildings/temporal/",
+      "used": "Heights that nobody recorded"
     }
   ]
 }

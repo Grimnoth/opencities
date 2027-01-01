@@ -55,9 +55,9 @@
   "counts": {
     "mapped": 14313,
     "drawn": 14313,
-    "recorded": 16,
+    "recorded": 11896,
     "floors": 1003,
-    "guessed": 13294,
+    "guessed": 1414,
     "sections": 155,
     "bridges": 54,
     "trees": 35129,
@@ -120,6 +120,12 @@
       "license": "ODbL-1.0",
       "url": "https://www.openstreetmap.org/way/445129636",
       "used": "Shape of Pattaya Park Tower"
+    },
+    {
+      "name": "Google Research, Open Buildings 2.5D Temporal (2023)",
+      "license": "CC BY 4.0, also offered under ODbL-1.0",
+      "url": "https://sites.research.google/gr/open-buildings/temporal/",
+      "used": "Heights that nobody recorded"
     }
   ],
   "view": {

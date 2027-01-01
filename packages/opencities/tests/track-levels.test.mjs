@@ -36,14 +36,14 @@ test("tracks don't climb a little more each time a command runs", () => {
   const rails = place([[0, ...line([0, 0, 0.4], [200, 0, 0.4])], [0, ...line([0, 4.5, 1], [200, 4.5, 1])], [0, ...line([0, 9, 1.6], [200, 9, 1.6])]]), once = level(rails, flat);
   assert.deepEqual(level(once, flat).tracks, once.tracks);
 });
-/** The corners that are drawn, each with its number: 20.x is a track of the first kind, with .2 for only its rails and .4 for only ties. */
+/** The corners that are drawn, each with its number: 20 is a track of the first kind, 120 only its rails and 220 only ties. */
 const drawn = async (tracks, more = {}) => {
   const { group } = await buildRails({ period: 60, cars: {}, trains: {}, routes: [], trips: [], platforms: [], tracks, ...more }, flat, { defines: {}, uniforms: {} }, async () => {}), out = [];
   group.traverse((m) => { const g = m.geometry; if (g?.attributes.aAbout && g.index) for (const i of g.index.array) out.push({ what: g.attributes.aAbout.getY(i) / FINE.what, x: g.attributes.position.getX(i), y: g.attributes.position.getY(i), n: -g.attributes.position.getZ(i), over: m.renderOrder === 8 }); });
   return out;
 };
 test("a track that branches off shares the ties of the one it leaves, and gets its own once it is clear", async () => {
-  const all = await drawn([[1, ...line([0, 0, 0], [100, 0, 0], [200, 0, 0])], [1, ...line([100, 0, 0], [200, 10, 0])]]), rails = all.filter((p) => p.what === 20.2), ties = all.filter((p) => p.what === 20.4), whole = all.filter((p) => p.what === 20 && p.over);
+  const all = await drawn([[1, ...line([0, 0, 0], [100, 0, 0], [200, 0, 0])], [1, ...line([100, 0, 0], [200, 10, 0])]]), rails = all.filter((p) => p.what === 120), ties = all.filter((p) => p.what === 220), whole = all.filter((p) => p.what === 20 && p.over);
   assert.ok(rails.length && ties.length);
   assert.ok(Math.max(...rails.map((p) => p.x)) < 135);
   // The main track keeps its own ties, and the long ones start at their ends.

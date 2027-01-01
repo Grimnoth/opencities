@@ -102,9 +102,9 @@
   "counts": {
     "mapped": 21011,
     "drawn": 44200,
-    "recorded": 0,
+    "recorded": 25576,
     "floors": 22,
-    "guessed": 44178,
+    "guessed": 18602,
     "sections": 163,
     "bridges": 12,
     "trees": 98450,
@@ -391,6 +391,12 @@
       "license": "MIT",
       "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/kumarakom.mjs",
       "used": "Shapes drawn in code"
+    },
+    {
+      "name": "Google Research, Open Buildings 2.5D Temporal (2023)",
+      "license": "CC BY 4.0, also offered under ODbL-1.0",
+      "url": "https://sites.research.google/gr/open-buildings/temporal/",
+      "used": "Heights that nobody recorded"
     }
   ]
 }

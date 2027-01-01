@@ -14,8 +14,7 @@ For maintainers and their AI agents. The daily work comes first, and what runs b
 
 Don't go looking for anything on the right side. If you notice something, mention it in the thank-you as an idea.
 
-- **In a city or a building, fix what has to be fixed yourself, and merge it.** That includes small privacy issues. See [Fix it and merge it](#fix-it-and-merge-it).
-- **In a change to the whole site, ask the contributor to fix what doesn't meet a requirement.** Say in one comment what to change and why.
+- **Never ask a contributor for a change, in any pull request.** Either fix it, test it and merge it yourself, or reject it clearly. That holds for cities, buildings and changes to the whole site, and for speed tests and small privacy issues too. See [Fix it and merge it](#fix-it-and-merge-it).
 - **Every pull request follows the newest rules.** Bring good work up to date with `main` yourself, and tell the contributor what you changed.
 
 ## Three kinds of pull request
@@ -59,7 +58,14 @@ Leave out the same things as for a city. A shape that looks odd is no reason to 
 
 ## Fix it and merge it
 
-For cities and buildings, by reviewers who may merge them under [Who can merge](#who-can-merge), with as little back and forth as possible. **When you aren't sure, take the doubtful part out and merge the rest.** Don't ask the contributor to find out. Anyone can add it back later, with a source.
+For every pull request, by reviewers who may merge it under [Who can merge](#who-can-merge). **A review ends in only two ways:**
+
+1. **We fix it, test it and merge it ourselves.**
+2. **A clear rejection,** when it can't be fixed. Say no and why in one friendly comment.
+
+Never ask the contributor to change, split, test or look up anything, never use "Request changes" for it, and never wait for their answer. Only an author who asked us to wait is left alone.
+
+**When you aren't sure, take the doubtful part out and merge the rest.** Anyone can add it back later, with a source.
 
 | What you find | What you do |
 | --- | --- |
@@ -69,13 +75,15 @@ For cities and buildings, by reviewers who may merge them under [Who can merge](
 | A landmark that is under the ground, can't be clicked or is in another town | Correct its height, or choose another well-known one that is on the map |
 | A wrong number, name or link, such as the population of the whole district | Correct it from an open source. If you find none, take it out where the checks allow that |
 
-**Send it back only for a clear rejection:**
+**Reject it only for one of these:**
 
 - most of it is copied or traced from a closed map such as Google, or its main data has no open license
 - its code is unsafe
-- it doesn't qualify as a place, or it is already on the map
+- it isn't real. Anybody can build any real place, and improve any place that is already on the map (William, January 1, 2027). If a new folder is a second copy of a place that is there, move its work into the existing one yourself
 - it is broken so badly that it has to be built again
-- the contributor doesn't allow maintainers to edit the branch. Then ask for everything in one comment
+- it is a change to the whole site that we decided against, such as a feature that we don't want
+
+When the contributor doesn't allow maintainers to edit the branch, open a pull request of ours with their commits, so they stay the author, and link it in theirs.
 
 **How to fix it**
 
@@ -85,7 +93,7 @@ For cities and buildings, by reviewers who may merge them under [Who can merge](
 4. **Push to the contributor's branch.** The new version needs its own checks and Claude's review. Then clear it.
 5. **Never merge over a failed check or another maintainer's open "changes requested".** When you did what they asked for, show it to them, or to somebody with "Everything", to settle it.
 
-**A reviewer writes only these comments on a city or a building:**
+**A reviewer writes only these comments:**
 
 - a clear rejection, with everything that is wrong in one comment
 - the note about a replaced branch
@@ -106,7 +114,7 @@ Take it out yourself and merge the rest. When in doubt, take it out too: the bui
 
 1. **Leave it alone while the contributor is still working on it,** such as when they pushed or wrote today that more is coming.
 2. **Make it one new commit on the newest `main`, with the contributor as its author.** Only your fix and what is new on `main` may differ from before. Keep the old commit on your own computer until the merge, and push with `--force-with-lease`, never with `--force`.
-3. **Keep their own pull request open.** Never close it and open one of yours instead, because their certificate and credit come from the merged pull request.
+3. **Keep their own pull request open.** Never close it and open one of yours instead while you may edit theirs, because their certificate and credit come from the merged pull request.
 4. **Post this note once,** after the push and before you clear it. Name only the kind of detail, never the detail itself:
 
 > Hi @USERNAME, PLACE is nearly ready to merge. An older version on this branch still held KIND OF DETAIL, so we replaced the branch with one clean version. You're still the author, and this is still your pull request, so you'll get your certificate once it's merged and live. There's nothing you need to do. Please don't push your old copy. If you'd like to change more, start from the new version here.
@@ -337,7 +345,7 @@ A job lets Claude read every new version, and shows the answer as the check `cla
 | What the check shows | What it means |
 | --- | --- |
 | Green tick | Claude found nothing to stop it |
-| Red cross, "Claude found something to change" | The contributor changes it, or answers that Claude is wrong. In a city or a building that you are on, [fix it yourself](#fix-it-and-merge-it) |
+| Red cross, "Claude found something to change" | [Fix it yourself](#fix-it-and-merge-it), or reject it clearly. The contributor may also change it, or answer that Claude is wrong |
 | Yellow dot, "Claude isn't sure, so a person decides" | Answer the question in its first finding. The dot stays until there is a new version |
 | Yellow dot, "Claude is reading it" or "Two reviews answered at once, so Claude reads it again" | Wait for the next round |
 | Red cross, "Claude couldn't …" | A person decides, and merges it with `npm run finish -- 31`. Clearing it for a train doesn't count |
@@ -355,11 +363,9 @@ While `SECOND_READ` is `on`, in the repository's variables and in Vercel, a stro
 
 ## A pull request that waits for its contributor
 
-A place stays claimed while its pull request is open, so first see whether you can [fix it yourself](#fix-it-and-merge-it).
+**Reviewers don't start this any more.** [Fix it and merge it](#fix-it-and-merge-it), or reject it clearly. Don't use `npm run back`, "Send back to author" on `/dev/approvals-queue` or the label `waiting-on-contributor`. The rest of this part is only for pull requests that already have the label. Take those over when you can.
 
-- **When the next step is the contributor's,** write what you need in a file outside the project and run `npm run back -- 31 note.md`, also from the cloud. It asks for changes and adds the label `waiting-on-contributor`, which starts the week. "Send back to author" on `/dev/approvals-queue` asks for changes without the label.
-- **Never only write a comment,** because the pull request then stays under "Needs a person". And don't send it back while the next step is yours, such as a speed test.
-- **Any answer takes the label off,** and so does a push by somebody else. Add it again when you wait again, and the week starts over. Remove it to stop the clock.
+- **Any answer takes the label off,** and so does a push by somebody else. Remove it to stop the clock.
 - **After 5 days** a comment reminds them. **After 7 days,** and at least 2 days after the reminder, the pull request is closed with a comment, and the place is free. They can reopen it if nobody else has started.
 - **Only a pull request of a city or building is ever closed:** one whose files are all in `places/`, `site/scripts/art/` or `packages/opencities/src/builder/cities/`. When the log says "unsure", a person decides.
 

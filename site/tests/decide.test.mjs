@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { alone, ask, decide } from "../src/lib/ask.ts";
-import { aged, BATCH, batchOf, closedSince, doesOf, isSent, LATEST, saidOf, SPARE, submit, undo, undoOf, withoutGo } from "../src/lib/decide.ts";
+import { aged, BATCH, batchOf, closedSince, doesOf, doneGo, isSent, LATEST, saidOf, SPARE, submit, undo, undoOf, withoutGo } from "../src/lib/decide.ts";
 import { leave } from "../src/lib/one.ts";
 import { release, releaseOf } from "../src/lib/decide.ts";
 import { lastHold } from "../src/lib/queue.ts";
@@ -770,4 +770,15 @@ test("nobody is signed in again by a renewal that answers after they left", asyn
   const renewal = ask({}, async () => { await new Promise((r) => { answer = r; }); did.push("renewed"); return new Response(""); }, locks), left = leave(async (path) => { did.push(path); return new Response(""); }, locks);
   await new Promise(setImmediate); answer(); await Promise.all([renewal, left]);
   assert.deepEqual(did, ["renewed", "/api/auth/sign-out"]); assert.equal(await leave(async () => { throw new Error("offline"); }, locks), null);
+});
+
+test("a Go kept for a commit that is cleared already is forgotten, not sent again", () => {
+  const head = headOf(1664), go = { sha: head, card: "", choice: "Go", note: "", head }, on = { head, state: "train", tab: "auto" };
+  assert.equal(doneGo(go, on), true);
+  assert.equal(doneGo(go, { ...on, tab: "person" }), false, "one that needs a person again, as after two hours or a change on main, keeps its Go");
+  assert.equal(doneGo(go, { ...on, state: "ready" }), false, "one that isn't cleared keeps it");
+  assert.equal(doneGo(go, { ...on, head: headOf(1665) }), false, "and so does a Go for an older commit");
+  assert.equal(doneGo({ ...go, note: "only after #1090" }, on), false, "words somebody wrote are never lost");
+  assert.equal(doneGo({ ...go, choice: "Not yet" }, on), false, "Not yet still takes it off the train");
+  assert.equal(doneGo(undefined, on), false);
 });

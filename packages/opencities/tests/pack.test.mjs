@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { pack, packRows, squaresFrom, unpack, unpackRows } from "../src/engine/pack.ts";
+import { baseOf, floorSteps, pack, packRows, squaresFrom, unpack, unpackRows } from "../src/engine/pack.ts";
 
 const map = { reach: 900, green: [[1, 2, 5, -7, 9, 9], [-40, 3, 2, 2]], water: [[0, 0, 10, 10]], roads: [[9, 1, 2, 3, 4], [6, -5, 0, 7, 7]], hills: [1, 2] };
 
@@ -52,4 +52,30 @@ test("a square is read from its smaller file only where it has one", async () =>
   assert.deepEqual([await read("a"), await read("b"), await read("a-small")], [square, square, square]);
   assert.deepEqual((await read("c")).b, [square.b[0]]);
   assert.deepEqual(asked, ["a-steps", "b", "a-small", "c-packed"]);
+});
+
+test("walkway steps keep widths and the exact coordinates across rows, even without packed roads", () => {
+  const floors = [[2.06, -524.48076, 686.28075, 33.77, -521.33835, 686.38539, 34.1], [2, -521.33835, 686.38539, 34.1, 0, 0, -1.002]];
+  const before = structuredClone(floors);
+  const steps = floorSteps(floors);
+  assert.deepEqual(steps[1].slice(0, 4), [2, 0, 0, 0]);
+  assert.deepEqual(floors, before);
+  for (const data of [{ floors }, { ...map, floors }]) {
+    const older = pack(data);
+    assert.deepEqual(older.floors, before);
+    const compact = { ...older, floors: steps, floorSteps: true };
+    assert.deepEqual(unpack(JSON.parse(JSON.stringify(compact))), data);
+    assert.deepEqual(unpack(older), data);
+  }
+});
+
+test("skip a whole set of walkways if a coordinate would change", () => {
+  const row = [2, -1, 0, 10, 20, 30, 40];
+  for (const floors of [[], [[1]], [row, [1, 2, 3]], [row, [2, 1.000001, 2, 3, 4, 5, 6]], [[1, 1e15, 2, 3, 4, 5, 6]]]) assert.equal(floorSteps(floors), undefined);
+});
+
+test("choose the new base only when it exists", () => {
+  assert.equal(baseOf({}), "base");
+  assert.equal(baseOf({ packed: true }), "base-packed");
+  assert.equal(baseOf({ packed: true, floorSteps: true }), "base-steps");
 });

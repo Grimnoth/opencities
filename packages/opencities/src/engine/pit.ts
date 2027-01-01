@@ -67,13 +67,17 @@ export function sunk(ground: Ground, pits: Pit[]): Ground {
 /** The floors of the pits, and a wall wherever the ground or the next piece of floor is higher. Corners are [x, up, z], three for each triangle. */
 export function pitWalls(pits: Pit[], ground: Ground, triangulate: (ring: [number, number][]) => number[][]) {
   const position: number[] = [], normal: number[] = [], under = sunk(ground, pits);
-  const tri = (n: number[], ...p: number[][]) => { for (const q of p) { position.push(...q); normal.push(...n); } };
+  const tri = (n: number[], a: number[], b: number[], c: number[]) => {
+    // Counterclockwise as seen from the open side, so it can be drawn from that side only, like the ground.
+    const [ux, uy, uz, vx, vy, vz] = [b[0] - a[0], b[1] - a[1], b[2] - a[2], c[0] - a[0], c[1] - a[1], c[2] - a[2]], faces = (uy * vz - uz * vy) * n[0] + (uz * vx - ux * vz) * n[1] + (ux * vy - uy * vx) * n[2] >= 0;
+    for (const q of faces ? [a, b, c] : [a, c, b]) { position.push(...q); normal.push(...n); }
+  };
   // Two pieces that share a side at the same heights need no wall between them. Looking there could find the street instead, where the side runs into a wall at a sharp angle.
   const key = (...ends: number[][]) => ends.map((c) => c.join()).sort().join(" "), sides = new Map<string, number>();
   for (const { floor } of pits) for (const ring of floor) ring.forEach((a, i) => { const k = key(a, ring[(i + 1) % ring.length]); sides.set(k, (sides.get(k) ?? 0) + 1); });
   for (const { floor } of pits) for (const ring of floor) {
     const level = levelOf(ring), up = [level(0, 0) - level(1, 0), 1, level(0, 0) - level(0, 1)], long = Math.hypot(...up);
-    for (const t of triangulate(ring.map(([x, z]) => [x, z]))) tri(up.map((v) => v / long), ...t.map((i) => [ring[i][0], ring[i][2], ring[i][1]]));
+    for (const t of triangulate(ring.map(([x, z]) => [x, z]))) { const [p, q, r] = t.map((i) => [ring[i][0], ring[i][2], ring[i][1]]); tri(up.map((v) => v / long), p, q, r); }
     ring.forEach((a, i) => {
       const b = ring[(i + 1) % ring.length], far = Math.hypot(b[0] - a[0], b[1] - a[1]);
       if (far < 0.01 || sides.get(key(a, b))! > 1) return;

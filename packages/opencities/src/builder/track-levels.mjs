@@ -15,7 +15,7 @@ const CELL = 8;
 /** A line with a point at least every few meters. */
 const dense = (line) => line.flatMap((b, i) => { if (!i) return [{ ...b }]; const a = line[i - 1], n = max(1, ceil(hypot(b.x - a.x, b.y - a.y) / EVERY)); return Array.from({ length: n }, (_, k) => { const t = (k + 1) / n; return { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t, up: a.up + (b.up - a.up) * t }; }); });
 /** Short pieces of track, by the squares they touch. */
-class Pieces {
+export class Pieces {
   map = new Map();
   add(piece) { const { a, b } = piece; for (let i = floor(min(a.x, b.x) / CELL); i <= floor(max(a.x, b.x) / CELL); i++) for (let j = floor(min(a.y, b.y) / CELL); j <= floor(max(a.y, b.y) / CELL); j++) { const k = i * 1e5 + j, list = this.map.get(k); if (list) list.push(piece); else this.map.set(k, [piece]); } }
   /** Calls `use` with each piece within `off` of a spot, how far away it is, and where along it. */

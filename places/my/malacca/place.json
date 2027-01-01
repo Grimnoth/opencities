@@ -100,9 +100,9 @@
   "counts": {
     "mapped": 6943,
     "drawn": 6943,
-    "recorded": 26,
+    "recorded": 3446,
     "floors": 3292,
-    "guessed": 3625,
+    "guessed": 205,
     "sections": 226,
     "bridges": 109,
     "trees": 60234,
@@ -270,6 +270,12 @@
       "license": "CC BY, CC BY-SA and others, listed for each photo",
       "url": "https://github.com/william-wei-zhu/opencities/blob/main/places/my/malacca/SOURCES.md",
       "used": "Photos that the landmarks are drawn after"
+    },
+    {
+      "name": "Google Research, Open Buildings 2.5D Temporal (2023)",
+      "license": "CC BY 4.0, also offered under ODbL-1.0",
+      "url": "https://sites.research.google/gr/open-buildings/temporal/",
+      "used": "Heights that nobody recorded"
     }
   ]
 }

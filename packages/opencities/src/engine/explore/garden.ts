@@ -393,7 +393,7 @@ async function spraysOf(small: boolean) {
 }
 
 /** Shadows on the ground. Only the first one on a spot is drawn, so two never add up to a darker one. */
-export const shadeOf = (uniforms: Record<string, THREE.IUniform>) => new THREE.ShaderMaterial({ vertexShader: castVertex, fragmentShader: castFragment, side: THREE.DoubleSide, transparent: true, depthWrite: false, stencilWrite: true, stencilRef: 1, stencilFunc: THREE.NotEqualStencilFunc, stencilZPass: THREE.ReplaceStencilOp, uniforms });
+export const shadeOf = (uniforms: Record<string, THREE.IUniform>) => new THREE.ShaderMaterial({ vertexShader: castVertex, fragmentShader: castFragment, side: THREE.DoubleSide, transparent: true, depthWrite: false, stencilWrite: true, stencilRef: 1, stencilFuncMask: 1, stencilFunc: THREE.NotEqualStencilFunc, stencilZPass: THREE.ReplaceStencilOp, uniforms });
 
 /** The hedges, shrubs and flower beds near a person. `solid` hears what people can bump into. */
 export function gardenOf(scene: THREE.Scene, roads: Roads, world: World, uniforms: Record<string, THREE.IUniform>, file: GardenFile, spot: (at: [number, number]) => readonly [x: number, z: number], small: boolean, solid: (list: Post[]) => void, more: Plant[] = []) {

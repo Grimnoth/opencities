@@ -101,9 +101,9 @@
   "counts": {
     "mapped": 34690,
     "drawn": 34690,
-    "recorded": 2220,
+    "recorded": 22080,
     "floors": 10891,
-    "guessed": 21579,
+    "guessed": 1719,
     "sections": 8199,
     "bridges": 909,
     "trees": 51152,
@@ -453,6 +453,12 @@
       "license": "CC BY-SA 4.0",
       "url": "https://commons.wikimedia.org/wiki/File:Singapore_Downtown_-_Telok_Ayer_Street_158_-_Thian_Hock_Keng_Temple_IMG_9968.jpg",
       "used": "Photo on Wikimedia Commons that Thian Hock Keng is drawn after"
+    },
+    {
+      "name": "Google Research, Open Buildings 2.5D Temporal (2023)",
+      "license": "CC BY 4.0, also offered under ODbL-1.0",
+      "url": "https://sites.research.google/gr/open-buildings/temporal/",
+      "used": "Heights that nobody recorded"
     }
   ]
 }
