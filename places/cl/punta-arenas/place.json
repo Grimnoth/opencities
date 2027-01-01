@@ -1,0 +1,186 @@
+{
+  "id": "cl/punta-arenas",
+  "name": "Punta Arenas",
+  "region": "Magallanes",
+  "country": "Chile",
+  "names": {
+    "zh": {
+      "name": "蓬塔阿雷纳斯",
+      "region": "麦哲伦—智利南极大区"
+    },
+    "es": {
+      "name": "Punta Arenas",
+      "region": "Región de Magallanes y de la Antártica Chilena"
+    },
+    "fr": {
+      "name": "Punta Arenas",
+      "region": "Région de Magallanes et de l'Antarctique chilien"
+    },
+    "ja": {
+      "name": "プンタ・アレーナス",
+      "region": "マガジャネス・イ・デ・ラ・アンタルティカ・チレーナ州"
+    },
+    "de": {
+      "name": "Punta Arenas",
+      "region": "Region von Magellan und der chilenischen Antarktis"
+    },
+    "pt": {
+      "name": "Punta Arenas",
+      "region": "Magalhães e Antártica Chilena"
+    },
+    "it": {
+      "name": "Punta Arenas",
+      "region": "Regione di Magellano e dell'Antartide Cilena"
+    },
+    "ko": {
+      "name": "푼타아레나스",
+      "region": "마가야네스이데라안타르티카칠레나주"
+    },
+    "hi": {
+      "name": "Punta Arenas",
+      "region": "Región de Magallanes y de la Antártica Chilena"
+    },
+    "pl": {
+      "name": "Punta Arenas",
+      "region": "Magallanes"
+    },
+    "ru": {
+      "name": "Пунта-Аренас",
+      "region": "Магальянес-и-ла-Антарктика-Чилена"
+    },
+    "he": {
+      "name": "פונטה ארנס",
+      "region": "מגאיאנס ואנטארקטיקה צ'ילנה"
+    },
+    "fi": {
+      "name": "Punta Arenas",
+      "region": "Magallanes y Antártica Chilena"
+    },
+    "ar": {
+      "name": "بونتا أريناس",
+      "region": "إقليم ماجلان"
+    },
+    "id": {
+      "name": "Punta Arenas",
+      "region": "Region Magallanes"
+    },
+    "tr": {
+      "name": "Punta Arenas",
+      "region": "Magallanes y la Antártica Chilena bölgesi"
+    },
+    "vi": {
+      "name": "Punta Arenas",
+      "region": "Magallanes và Địa Cực Chile"
+    },
+    "ne": {
+      "name": "Punta Arenas",
+      "region": "Región de Magallanes y de la Antártica Chilena"
+    },
+    "th": {
+      "name": "ปุนตาอาเรนัส",
+      "region": "แคว้นมากายาเนสและลาอันตาร์ตีกาชีเลนา"
+    }
+  },
+  "kind": "city",
+  "center": [
+    -53.155,
+    -70.911
+  ],
+  "reach": 3900,
+  "population": 123403,
+  "populationSource": "https://www.openstreetmap.org/node/181356942",
+  "qualifies": "Punta Arenas has about 123,403 people.",
+  "osm": "node/181356942",
+  "wikidata": "Q51599",
+  "style": "punta-arenas",
+  "maintainers": [
+    "FabsHazard"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 2950,
+    "drawn": 2950,
+    "recorded": 1,
+    "floors": 89,
+    "guessed": 2860,
+    "sections": 22,
+    "bridges": 4,
+    "trees": 21632,
+    "mappedTrees": 697,
+    "joined": 55175,
+    "blocks": 26589
+  },
+  "relief": 207,
+  "built": "2026-12-31",
+  "added": "2026-12-31",
+  "view": {
+    "at": [
+      -53.16249,
+      -70.9086
+    ],
+    "facing": 111,
+    "distance": 610,
+    "rise": 0.34
+  },
+  "walk": {
+    "at": [
+      -53.16265,
+      -70.90909
+    ],
+    "facing": 302,
+    "rise": -0.18
+  },
+  "landmarks": [
+    {
+      "id": "w172106391",
+      "name": "Catedral de Punta Arenas",
+      "wikidata": "Q21209387",
+      "names": {
+        "es": "Catedral de Punta Arenas",
+        "id": "Katedral Punta Arenas"
+      }
+    },
+    {
+      "id": "w231993101",
+      "name": "Palacio Braun Menéndez"
+    },
+    {
+      "id": "w231993095",
+      "name": "Santuario María Auxiliadora"
+    },
+    {
+      "id": "w221080869",
+      "name": "Iglesia Anglicana St. James"
+    },
+    {
+      "id": "w342661368",
+      "name": "Mercado Municipal de Punta Arenas"
+    }
+  ],
+  "private": [
+    "w1221452282",
+    "w1221457477",
+    "w582808377"
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Overture Maps Foundation, from Microsoft Global ML Building Footprints and Google Open Buildings",
+      "license": "ODbL-1.0 (Microsoft); CC BY 4.0, also offered under ODbL-1.0 (Google)",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Houses that OpenStreetMap doesn't have"
+    },
+    {"name":"World Bank Climate Change Knowledge Portal, ERA5 0.25 degree (contains modified Copernicus Climate Change Service information)","license":"CC BY 4.0","url":"https://datacatalog.worldbank.org/search/dataset/0065626/climate-change-knowledge-portal-observed-climate-data-era5-0-25-degree","used":"Average rain and warmth, for how wild grass looks"}
+  ]
+}

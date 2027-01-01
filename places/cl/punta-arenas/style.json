@@ -1,0 +1,32 @@
+{
+  "about": "Painted metal roofs seen from Cerro de la Cruz, pale stucco around Plaza Muñoz Gamero and muted grass on the slopes above the strait.",
+  "walls": [
+    "#e4d7ba",
+    "#cbbfae",
+    "#b2bfbc",
+    "#dadbd5",
+    "#bda48b",
+    "#c89a87",
+    "#a0afbf"
+  ],
+  "roofs": [
+    "#8a9092",
+    "#96978f",
+    "#757b80"
+  ],
+  "tiles": [
+    "#a44538",
+    "#667983",
+    "#7a887e",
+    "#b56d43",
+    "#557368",
+    "#929795",
+    "#963e35"
+  ],
+  "ground": "#9a9984",
+  "green": "#647946",
+  "road": "#66696b",
+  "wild": "#758056",
+  "clear": 21000,
+  "glass": 0.31
+}

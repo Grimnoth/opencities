@@ -1,0 +1,22 @@
+{
+  "id": "w1002265563",
+  "name": "Boggo Road Gaol hospital and offices",
+  "by": "jernejk",
+  "notes": "The plan is from OpenStreetMap. The gables, bands of cream brick, colour and height are estimated from the heritage register and its photos.",
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/1002265563",
+    "https://qhr.detsi.qld.gov.au/asset/?slug=qld-601033-boggo-road-ga-b32c82"
+  ],
+  "sections": [
+    {"outline":[[-27.495062,153.028508],[-27.4950799,153.0286163],[-27.4949141,153.0286512],[-27.4948961,153.028543]],"top":7.62,"wall":"#aa6549","windows":"separate","roofColor":"#aa6549"},
+    {"outline":[[-27.4950642,153.0285041],[-27.4950833,153.028619],[-27.4949122,153.028655],[-27.4948931,153.0285402]],"base":7.56,"top":10.23,"wall":"#a4aaac","windows":"none","roofColor":"#a4aaac","roof":"pointed","roofHeight":2.61},
+    {"outline":[[-27.4949493,153.028497],[-27.494955,153.0285315],[-27.4948973,153.0285437],[-27.4948915,153.0285092]],"top":5.2,"wall":"#aa6549","windows":"none","roofColor":"#a4aaac","roof":"gable","roofHeight":1.15},
+    {"outline":[[-27.4950796,153.0286145],[-27.4950833,153.0286364],[-27.4949175,153.0286713],[-27.4949138,153.0286494]],"base":3.35,"top":4.39,"wall":"#a4aaac","windows":"none","roofColor":"#a4aaac","roof":"slope","roofHeight":0.94,"slopeToward":100.60000000000002},
+    {"outline":[[-27.4950808,153.0286332],[-27.4950812,153.0286354],[-27.4950793,153.0286358],[-27.4950789,153.0286336]],"top":3.59,"wall":"#f1e6c9","windows":"none","roofColor":"#f1e6c9"},
+    {"outline":[[-27.4950488,153.0286399],[-27.4950492,153.0286421],[-27.4950472,153.0286425],[-27.4950469,153.0286403]],"top":3.59,"wall":"#f1e6c9","windows":"none","roofColor":"#f1e6c9"},
+    {"outline":[[-27.4950168,153.0286467],[-27.4950171,153.0286489],[-27.4950152,153.0286493],[-27.4950148,153.0286471]],"top":3.59,"wall":"#f1e6c9","windows":"none","roofColor":"#f1e6c9"},
+    {"outline":[[-27.4949847,153.0286534],[-27.4949851,153.0286556],[-27.4949832,153.028656],[-27.4949828,153.0286539]],"top":3.59,"wall":"#f1e6c9","windows":"none","roofColor":"#f1e6c9"},
+    {"outline":[[-27.4949527,153.0286602],[-27.4949531,153.0286624],[-27.4949511,153.0286628],[-27.4949508,153.0286606]],"top":3.59,"wall":"#f1e6c9","windows":"none","roofColor":"#f1e6c9"},
+    {"outline":[[-27.4949207,153.028667],[-27.494921,153.0286691],[-27.4949191,153.0286696],[-27.4949187,153.0286674]],"top":3.59,"wall":"#f1e6c9","windows":"none","roofColor":"#f1e6c9"}
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "about": "Pink-brown and gray volcanic tuff, cream sandstone, red-brown brick, white painted timber and pale concrete, with blue-green glass downtown and corrugated iron roofs in silver, red and green on the houses.",
+  "walls": [
+    "#d9cdb6",
+    "#9a6350",
+    "#e9e5da",
+    "#b79a86",
+    "#c4c1b8",
+    "#a9b4b6",
+    "#efece4",
+    "#b5836a"
+  ],
+  "roofs": [
+    "#b4b3ae",
+    "#96989a",
+    "#cbc9c3",
+    "#a7a49c"
+  ],
+  "ground": "#84887e",
+  "road": "#5d6065",
+  "green": "#627f45",
+  "tiles": [
+    "#b9bcbc",
+    "#a3a8a9",
+    "#8f4a3c",
+    "#c9cac6",
+    "#7f8a7e",
+    "#9c5a47",
+    "#8b9296"
+  ],
+  "wild": "#5d7446",
+  "water": "#554f38",
+  "glass": 0.6,
+  "photo": 0.5,
+  "clear": 22000
+}

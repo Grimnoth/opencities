@@ -1,0 +1,10 @@
+{
+  "about": "Pale panels, cream plaster and tan brick, with gray, green and blue metal roofs between a low hill and Lake Kopa.",
+  "walls": ["#dedacf", "#cac7be", "#cfb993", "#bb9270", "#ebe7dd", "#b5ac9c", "#9fa6a8"],
+  "roofs": ["#93938f", "#7d898b", "#aeaba3"],
+  "ground": "#a2a07c",
+  "road": "#626467",
+  "green": "#5f7849",
+  "tiles": ["#82503f", "#4f7662", "#64788a", "#8d5d4a"],
+  "glass": 0.3
+}

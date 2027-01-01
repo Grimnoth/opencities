@@ -1,0 +1,46 @@
+{
+  "id": "neville-bonner-bridge",
+  "name": "Neville Bonner Bridge",
+  "by": "jernejk",
+  "type": "stayed",
+  "facts": {
+    "height": {
+      "value": 77,
+      "source": "https://queenswharfbrisbane.com.au/explore/neville-bonner-bridge/",
+      "checked": "2026-12-31"
+    }
+  },
+  "deck": 19.5,
+  "width": 5.6,
+  "color": "#cdd0d2",
+  "towerColor": "#f4f1ea",
+  "towerWidth": 13,
+  "legThickness": 1.05,
+  "stays": 6,
+  "meet": 81,
+  "attach": [
+    77,
+    81
+  ],
+  "cableThickness": 0.14,
+  "towers": [
+    {
+      "at": [-27.4746818, 153.0225152],
+      "top": 82
+    }
+  ],
+  "ends": [
+    [-27.4750726, 153.0212142],
+    [-27.4742686, 153.0238871]
+  ],
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/956590153",
+    "https://www.openstreetmap.org/way/956590152",
+    "https://www.openstreetmap.org/way/1083637073",
+    "https://queenswharfbrisbane.com.au/explore/neville-bonner-bridge/",
+    "https://austroads.gov.au/publications/bridges/abc2025-114-25",
+    "https://commons.wikimedia.org/wiki/File:Neville_Bonner_Bridge,_2026.jpg",
+    "https://commons.wikimedia.org/wiki/File:Neville_Bonner_Bridge,_Brisbane_CBD_seen_from_South_Bank,_2025.jpg"
+  ],
+  "notes": "The mast reaches 77 m above sea level. Its lean, the arch and the stays are estimated from photos and drawn with straight bars by brisbane-bridges.mjs."
+}

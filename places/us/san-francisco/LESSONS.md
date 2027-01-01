@@ -6,6 +6,7 @@
 - **Lane lines go 0.12 m above the map's road.** The builder also lowers a bridge's model by 0.2 m, so the script adds that back.
 - **Some landmarks are models inside `scene.json` with no file in `models/`.** They came with Slop San Francisco: `painted-ladies`, `oracle-park` and a dozen more. A new model with the same id takes the old one's place without a word. The old Painted Ladies held their neighbors too, so `painted-ladies.mjs` keeps those as `alamo-square-neighbors`. They also stood about 5 m northwest of OpenStreetMap's outlines. Look at `scene.models` before you choose an id.
 - **A tall tree can be a roof.** The scan has no class for roofs here, so some roofs came back as trees. One stood 26 m tall inside the apartment block south of the Painted Ladies. Compare `trees.bin` with the outlines of buildings.
+- **On Bay Street, split a connected roof before estimating its height.** Galileo Gymnasium has a tall hall and a lower wing behind a small setback. A single height for the footprint flattened that difference. I turned the scan into the street's coordinate frame and compared cross sections through each wing, then used the same ground reference for both. On North Point Street the adjoining Chocolate and Cocoa buildings have ridges at right angles to each other.
 - **Highway 1 in the Presidio has a script of its own,** `site/scripts/art/san-francisco-highway-1.mjs`. The General Douglas MacArthur Tunnel was missing: the road climbed the hill and stopped on both sides, because the map's builder leaves tunnels out. The script cuts both ends open at the heights of the USGS scan of 2023, lays the road through and builds the two fronts. Run it again after `npm run roads`.
 - **Its cars are in `drives`,** because the road is 8.5 m wide each way and cars only take roads of 9 m by themselves. They go from the lake to the bridges at the north end without starting again. The bridges beside the tunnel stood up to 1 m under the new ground at its south end, so `meetGround` brings their last 60 m up to it.
 - **The coarse ground had the portals 7 m too high.** It has a height every 32 m, and the cutting is about 20 m wide. The scan has the road at 65.4 m at the south portal and 74.2 m at the north one.
@@ -24,3 +25,13 @@
 - **A landmark can stand where the map had plain blocks without an id.** They then show through its walls. `clear` in `san-francisco.mjs` takes them away, with the trees that were really the roof.
 - **Leave the sky out of the scan.** Above Sutro Tower the scan has stray points up to 26 m over the masts. Count points close to a mast, not the highest one.
 - **Write grids as posts and strips for the light version.** The Transamerica Pyramid's light shape went from 542 to 104 KB when each post ran up the slope in one piece.
+
+## Dolores Park and nearby blocks
+
+- **Walls with many windows show thin cracks up close** when a wall's pieces meet halfway along each other's sides. Cut the wall at the edges of every opening over its whole height. `san-francisco-mission-high.mjs` does this around `k.wall`.
+- **Give a building with hundreds of windows its own plain drawing for far away,** with `plain` in `addLandmark`: flat panes, no depth and no carving. Simplifying the detailed one tore the windows into triangles.
+- **A scan can correct a published height.** The tower of Mission High School is about 7 m taller in the 2023 scan than in the city's landmark ordinance.
+- **The map left out about 67,000 houses,** because it was built when a map could hold 13,000 buildings. `san-francisco-houses.mjs` adds them without rebuilding the map: about 13,500 keep their own outline, most of them near Dolores Park, and the rest are joined into blocks. Keep streets and bridge decks clear after joining the blocks, not just before.
+- **Cloud machines can read OpenStreetMap's buildings from Overture's public files,** even when the free map service is out of reach. The script downloads only the parts that overlap the map.
+- **A flat field needs finer ground.** The map's ground has a point every 32 m, so the field lay on a slope. `hills.fine` in `scene.json` makes a few squares finer and level.
+- **From far away the ground hides a thin surface that lies on it.** Raise the turf in the light drawing by about 1 m.

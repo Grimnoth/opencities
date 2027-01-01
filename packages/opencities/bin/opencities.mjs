@@ -8,7 +8,7 @@
 // opencities one-way [folder]            find which of its main roads are one-way, and change nothing else
 // opencities trains [folder]             lay its railways again, with their trains
 // opencities tracks [folder]             read only what kind of tracks they are again
-// opencities woods [folder]              give its mountain woods the plants that `woods` in place.json names
+// opencities woods [folder]              give its unnamed trees the plants that `woods` in place.json, or its region, names
 // opencities backdrop [folder]           draw the mountains behind a city whose map ends before them, where its file in builder/cities/ describes them
 // opencities viaducts [folder]           put its metro viaducts at the right height again
 // opencities beaches [folder]            read its sandy beaches again
@@ -58,7 +58,7 @@ const HELP = `OpenCities: build our cities in 3D, together.
   opencities airports all                Refresh every city, in batches
   opencities airports coverage           List 500 scheduled airports by total paved runway length and the maps they need
   opencities tracks places/us/portland   Read only what kind each track is again, such as its gauge ("trains" already does this)
-  opencities woods places/kr/seoul       Give its mountain woods the plants that "woods" in place.json names
+  opencities woods places/kr/seoul       Give its unnamed trees the plants that "woods" in place.json, or its region, names
   opencities backdrop places/kr/seoul    Draw the mountains behind a city again, as its file in builder/cities/ describes them
   opencities lifts places/us/portland    Read its cable cars and gondolas again ("new" already does this)
   opencities viaducts places/fr/paris    Put its metro viaducts at the right height again after the ground changed ("trains" already does this)
@@ -285,7 +285,7 @@ try {
     await refresh(target.replace(/\/$/, "")).catch((e) => say(`Roads kept their shape: ${e.message}`));
     // The tracks lay on the ground as it was before.
     if (existsSync(join(target, "rails.json"))) await (await import("../src/builder/trains.mjs")).addTrains(target.replace(/\/$/, ""), say, { extract: values.extract }).catch((e) => say(`Its tracks still lie on the old ground (${e.message}). To try again: npm run trains -- ${target}`));
-    say(`Measured ${counts.city + counts.scan + counts.sections} buildings (${counts.city} from city records and the scan, ${counts.scan} from the scan alone, ${counts.sections} that the map already drew in sections). ${counts.kept} kept their old height, and ${counts.split} are newly split into sections.`);
+    say(`Measured ${counts.city + counts.scan + counts.sections} buildings (${counts.city} from city records and the scan, ${counts.scan} from the scan alone, ${counts.sections} that the map already drew in sections). ${counts.kept} kept their old height, and ${counts.split} are newly split into sections. ${counts.facts} heights in facts.json changed with them.`);
     if (newer.length) say(`Probably built since the scan, so check these by hand: ${newer.map(([id, was, now]) => `${id} (map ${Math.round(was)} m, scan ${Math.round(now)} m)`).join(", ")}`);
     if (empty.length) say(`The scan shows open ground at these. Each was built since, torn down or is below the street, so look at its history on OpenStreetMap. If it isn't there, list it under "unfinished" in place.json: ${empty.join(", ")}`);
   } else if (command === "roads" && target) await refresh(target.replace(/\/$/, ""));

@@ -1,0 +1,43 @@
+{
+  "id": "story-bridge",
+  "name": "Story Bridge",
+  "by": "jernejk",
+  "type": "truss",
+  "deck": 37,
+  "width": 20.6,
+  "color": "#8d9492",
+  "towerColor": "#7f8685",
+  "legThickness": 0.86,
+  "lowest": 12,
+  "braced": [
+    0,
+    2
+  ],
+  "towers": [
+    {
+      "at": [-27.4649711, 153.0357784],
+      "top": 79
+    },
+    {
+      "at": [-27.4624423, 153.0357106],
+      "top": 79
+    }
+  ],
+  "ends": [
+    [-27.4657032, 153.0357986],
+    [-27.4617075, 153.0356898]
+  ],
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/507264554",
+    "https://www.openstreetmap.org/way/502370129",
+    "https://www.engineersaustralia.org.au/sites/default/files/resource-files/2021-11/QLD-Story-Bridge-Flyer.pdf#page=2",
+    "https://commons.wikimedia.org/wiki/File:Plans_for_the_Brisbane_River_Bridge_(later_named_Story_Bridge),_circa_1934.jpg",
+    "https://commons.wikimedia.org/wiki/File:Captain_Burke_Park_under_Story_Bridge_seen_from_Wilson_Outlook_Reserve,_Brisbane,_Queensland.jpg",
+    "https://commons.wikimedia.org/wiki/File:Story_Bridge_seen_from_Howard_Smith_Wharves,_Brisbane_02.jpg",
+    "https://commons.wikimedia.org/wiki/File:Bradfield_Highway_across_the_Story_Bridge,_Brisbane,_Queensland.jpg",
+    "https://commons.wikimedia.org/wiki/File:Brisbane_Story_Bridge_at_night-1_(25565338363).jpg",
+    "https://www.slq.qld.gov.au/discover/exhibitions/hornibrook/story-bridge/story-bridge-essay-julie-hornibrook",
+    "https://www.engineersaustralia.org.au/sites/default/files/resource-files/2017-01/ehq_heritage_walk_booklet_2015.compressed_0.pdf#page=29"
+  ],
+  "notes": "The main span is about 282 m with two 82 m anchor spans. The road height and steel sizes are estimated, and brisbane-bridges.mjs adds the K bracing, approaches and footways."
+}

@@ -1,0 +1,14 @@
+{
+  "id": "w1388103231",
+  "name": "Show ring pavilion",
+  "by": "jernejk",
+  "notes": "The footprint is from OpenStreetMap. Roof height and terracotta colour are estimated from a register photo.",
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/1388103231",
+    "https://qhr.detsi.qld.gov.au/asset/?slug=qld-601709-brisbane-exhi-815c4e"
+  ],
+  "sections": [
+    {"outline":[[-27.4509106,153.0318975],[-27.4508492,153.0320269],[-27.4507669,153.0319774],[-27.4508282,153.031848]],"top":5.48,"wall":"#be7c64","windows":"separate","roofColor":"#be7c64"},
+    {"outline":[[-27.4509157,153.0318958],[-27.4508508,153.0320328],[-27.4507639,153.0319805],[-27.4508288,153.0318435]],"base":5.41,"top":8.51,"wall":"#a9593d","windows":"none","roofColor":"#a9593d","roof":"pointed","roofHeight":2.91}
+  ]
+}

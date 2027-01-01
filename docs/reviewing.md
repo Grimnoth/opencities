@@ -460,7 +460,7 @@ Scripts sort every pull request by its files, and neither lane waits for the oth
 
 `release` is the newest version of `main` whose checks passed. The live site follows it only while the repository variable `SLIM_RELEASE` is `on`. Otherwise it follows the newest `main`, passed or not. `site/scripts/release.mjs` has the rules, and [shared-map.md](shared-map.md#publish-only-versions-that-passed) says how to switch it on and back.
 
-- **It moves while the repository variable `RELEASE` is `on`,** at most once every `RELEASE_MINUTES` minutes, and only forward, to a version that passed. Never push to it by hand. Vercel builds `slim`, a small copy of it.
+- **It moves while the repository variable `RELEASE` is `on`,** at most once every `RELEASE_MINUTES` minutes, or at the times of day in `RELEASE_TIMES` when that is set (such as `07:00,19:00`, in New York), and only forward, to a version that passed. Never push to it by hand. Vercel builds `slim`, a small copy of it.
 - **Before each move, "Full check" builds every place from nothing,** in about 20 minutes. To see its result sooner, start it on GitHub by hand.
 - **When a version fails,** `release` stays where it is. If nothing passes for an hour, or no full check gives an answer twice, an issue names the first version that failed. Fix or revert that one on `main`, unless the job [does it by itself](#when-a-change-breaks-main). If somebody stopped the check, start it again. If somebody stopped the check, start it again.
 

@@ -30,7 +30,7 @@ export type HomeShares = { /** Iron over the windows. */ bars: number; /** A gat
 export type Homes = HomeShares & { coping: string[]; iron: string[]; doors: string[]; town?: HomeShares & { at: [lat: number, lon: number]; reach: number } };
 /** Streets up close: the paint of the curbs of main streets, grass on the strip between two roadways, lamps with two arms on that strip, and the colors of shop awnings. */
 export type StreetLook = { curb?: string; median?: string; twinLamps?: boolean; awnings?: string[] };
-export type Look = { homes?: Homes; street?: StreetLook; /** Bushes under 3 m are low brown and olive cushions, as on dry Aegean hills. */ scrub?: boolean; front?: { bay: number; inset: number; sill: number; frame: number; brick: number; balconies?: boolean }; walls: string[]; roofs: string[]; ground: string; road: string; green: string; /** The country beyond an inland map's edge. */ wild?: string; /** Colors of pitched tile roofs, where small buildings usually have them. */ tiles?: string[]; /** How many of those small buildings have one, from 0 to 1. Without it, 0.85. The rest are flat. */ pitched?: number; /** Water tanks on flat roofs, and how many roofs have one, from 0 to 1. */ tanks?: { colors: string[]; share: number }; /** With `tiles`, gives low houses single slopes, gables and peaks at their own pitch, in these colors. */ clay?: string[]; /** Pines and firs instead of trees with round crowns. */ conifers?: boolean; /** Country roads: no sidewalks, crossings, street lamps or traffic lights. */ country?: boolean; /** Roads of bare concrete slabs instead of asphalt, with grass right up to them: no sidewalks, crosswalks, lane lines or traffic lights. */ concrete?: boolean; /** From this height in meters, wall colors fade toward stone and concrete, because towers are rarely brick. Without it, 40. */ brickTo?: number; /** How common glass fronts are, where 1 is typical and 0.5 is half as many. */ glass?: number; /** How much of the aerial photo shows on streets and roofs, where 1 is all of it. In narrow streets a photo mostly shows leaning buildings. Parks always show it. */ photo?: number; /** On a hilly map, streets and parks within this many meters of the center are painted in a second, sharper picture. It takes 22 MB of graphics memory. */ close?: number; /** Above this many meters over the map's zero, the ground shows all of the photo. For a mountain beside a town whose photo is from a satellite, too coarse for its streets. */ open?: number; /** The color of bare cliffs in high mountains, where snow in the photo stays white on them. Without it, cliffs are pale granite. */ rock?: string; /** What the bare rock is, so it is drawn with the right marks. Without it, cliffs look like old weathered granite. The color still comes from `rock`. */ stone?: Stone; /** How far the air is clear in a park, or in a city in the mountains, in meters, where 11,000 is typical. Thin mountain air is clearer. */ clear?: number; /** The far edge of the country around a park fades into the sky, for a map seen from high up in clear air. */ fades?: boolean };
+export type Look = { homes?: Homes; street?: StreetLook; /** Bushes under 3 m are low brown and olive cushions, as on dry Aegean hills. */ scrub?: boolean; front?: { bay: number; inset: number; sill: number; frame: number; brick: number; balconies?: boolean }; walls: string[]; roofs: string[]; ground: string; road: string; green: string; /** The country beyond an inland map's edge. */ wild?: string; /** The color of rivers, lakes and the sea, for brown or green water. Without it, they are blue, with the waves of the sea. */ water?: string; /** Colors of pitched tile roofs, where small buildings usually have them. */ tiles?: string[]; /** How many of those small buildings have one, from 0 to 1. Without it, 0.85. The rest are flat. */ pitched?: number; /** Water tanks on flat roofs, and how many roofs have one, from 0 to 1. */ tanks?: { colors: string[]; share: number }; /** With `tiles`, gives low houses single slopes, gables and peaks at their own pitch, in these colors. */ clay?: string[]; /** Pines and firs instead of trees with round crowns. */ conifers?: boolean; /** Country roads: no sidewalks, crossings, street lamps or traffic lights. */ country?: boolean; /** Roads of bare concrete slabs instead of asphalt, with grass right up to them: no sidewalks, crosswalks, lane lines or traffic lights. */ concrete?: boolean; /** From this height in meters, wall colors fade toward stone and concrete, because towers are rarely brick. Without it, 40. */ brickTo?: number; /** How common glass fronts are, where 1 is typical and 0.5 is half as many. */ glass?: number; /** How much of the aerial photo shows on streets and roofs, where 1 is all of it. In narrow streets a photo mostly shows leaning buildings. Parks always show it. */ photo?: number; /** On a hilly map, streets and parks within this many meters of the center are painted in a second, sharper picture. It takes 22 MB of graphics memory. */ close?: number; /** Above this many meters over the map's zero, the ground shows all of the photo. For a mountain beside a town whose photo is from a satellite, too coarse for its streets. */ open?: number; /** The color of bare cliffs in high mountains, where snow in the photo stays white on them. Without it, cliffs are pale granite. */ rock?: string; /** What the bare rock is, so it is drawn with the right marks. Without it, cliffs look like old weathered granite. The color still comes from `rock`. */ stone?: Stone; /** How far the air is clear in a park, or in a city in the mountains, in meters, where 11,000 is typical. Thin mountain air is clearer. */ clear?: number; /** The far edge of the country around a park fades into the sky, for a map seen from high up in clear air. */ fades?: boolean };
 
 /** The time of day. See light.ts. */
 const day = /* glsl */ `
@@ -821,7 +821,7 @@ export const flatVertex = /* glsl */ `
 `;
 
 // Water, seen from anywhere: ripples up close, the sky on them, and the sun's glints. The sea and the rivers painted on the ground share this, so they match.
-// Comes after `fog`, which has the light, the air and the drawn sky, and needs uSky, uStorm and uTime. FEW_WAVES is for phones.
+// Comes after `fog`, which has the light, the air and the drawn sky, and needs uSky, uStorm and uTime. FEW_WAVES is for phones, and RIVER for water that only ripples.
 export const water = /* glsl */ `
   /** How far away the last of the waves are gone, in meters. */
   const float STILL = 2600.0;
@@ -849,6 +849,10 @@ export const water = /* glsl */ `
       #ifndef FEW_WAVES
       tip += lean(p, vec2(-0.62, 0.78), 12.3, 0.018, px);
       #endif
+      // A river has hardly any long waves in rows.
+      #ifdef RIVER
+      tip *= 0.3;
+      #endif
       if (px < 0.24 * 3.3) {
         #ifndef FEW_WAVES
         p += 1.2 * vec2(eddy(at.xz / 3.7 + 9.0), eddy(at.xz / 3.7 + 70.0));
@@ -857,14 +861,19 @@ export const water = /* glsl */ `
         tip += lean(p, vec2(0.45, 0.89), 3.3, 0.046, px) + lean(p, vec2(0.66, -0.75), 0.9, 0.050, px);
       }
       tip *= mix(0.35, 1.5, smoothstep(0.25, 0.75, wind));
-      // Under rain clouds no glints hide where the waves cross, and they read as a crosshatch. So they calm down there, and small uneven ripples without any direction take their place.
-      if (uStorm > 0.01) {
+      // Under rain clouds no glints hide where the waves cross, and they read as a crosshatch. So they calm down there, and small uneven ripples without any direction take their place. A river has some of those on any day.
+      #ifdef RIVER
+      float calm = max(uStorm, 0.5);
+      #else
+      float calm = uStorm;
+      #endif
+      if (calm > 0.01) {
         vec2 q = mat2(0.8, 0.6, -0.6, 0.8) * at.xz;
         vec2 dimple = 0.10 * (vec2(eddy(q / 2.9 + uTime * 0.21), eddy(q / 2.9 + 60.0 - uTime * 0.17)) - 0.5) * (1.0 - smoothstep(0.12, 0.4, px / 2.9));
         #ifndef FEW_WAVES
         dimple += 0.10 * (vec2(eddy(at.xz / 1.1 + 20.0 - uTime * 0.5), eddy(at.xz / 1.1 + 80.0 + uTime * 0.6)) - 0.5) * (1.0 - smoothstep(0.12, 0.4, px / 1.1));
         #endif
-        tip = mix(tip, 0.22 * tip + dimple, uStorm);
+        tip = mix(tip, 0.22 * tip + dimple, calm);
       }
     }
     vec3 n = normalize(vec3(-tip.x, 1.0, -tip.y)), r = reflect(-eye, n);

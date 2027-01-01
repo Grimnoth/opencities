@@ -68,6 +68,28 @@ test("south of the equator panels face north", () => {
   assert.ok(likely(roof, -33, 0, 1, 12).every((s) => Math.cos(s.face) > 0.99));
   assert.ok(likely(roof, 33, 0, 1, 12).every((s) => Math.cos(s.face) < -0.99));
 });
+/** How far the four corners of a sheet are above a roof. */
+const gaps = (s, high) => [-1, 1].flatMap((side) => [-1, 1].map((end) => {
+  const u = (side * s.across) / 2, v = ((end * s.up) / 2) * Math.cos(s.tilt), x = s.x + u * Math.cos(s.face) - v * Math.sin(s.face);
+  return s.y + ((end * s.up) / 2) * Math.sin(s.tilt) - high(x);
+}));
+test("on a nearly flat roof far from the center of the map they stay just above it", () => {
+  // It drops 2 degrees to the east, from 10 m over its middle, 6 km east and 3 km north of the center.
+  const east = 6000, north = 3000, slope = Math.tan((2 * Math.PI) / 180), high = (x) => 10 - (x - east) * slope, corner = (x, y) => [east + x, high(east + x), -north - y];
+  const roof = planesOf([corner(-9, 9), corner(9, 9), corner(9, -9), corner(-9, -9)].flat(), [0, 2, 1, 0, 3, 2]), made = likely(roof, -27, 0, 1, 12);
+  assert.ok(made.length);
+  for (const s of made) assert.ok(gaps(s, high).every((gap) => gap > 0.1 && gap < 0.8), gaps(s, high).join());
+});
+test("the two sides of a nearly flat gable keep their own slopes", () => {
+  // 2 degrees to each side of a ridge that runs north to south over the center of the map.
+  const slope = Math.tan((2 * Math.PI) / 180), high = (x) => 10 - Math.abs(x) * slope, corner = (x, y) => [x, high(x), -y];
+  const roof = planesOf([corner(-12, 9), corner(0, 9), corner(0, -9), corner(-12, -9), corner(12, 9), corner(12, -9)].flat(), [0, 2, 1, 0, 3, 2, 1, 5, 4, 1, 2, 5]);
+  assert.equal(roof.planes.length, 2);
+  for (const x of [-10, 10]) assert.ok(Math.abs(roof.heightOn(roof.topAt(x, 0), x, 0) - high(x)) < 0.01);
+  const made = likely(roof, -27, 0, 1, 12);
+  assert.ok(made.length);
+  for (const s of made) assert.ok(gaps(s, high).every((gap) => gap > 0.1 && gap < 0.8), gaps(s, high).join());
+});
 test("on a pitched roof they lie flush on the sunny slope", () => {
   // A roof whose ridge runs east to west, 5 m to the eaves and 8 m to the top.
   const roof = planesOf([-6, 5, 5, 6, 5, 5, 6, 8, 0, -6, 8, 0, -6, 5, -5, 6, 5, -5], [0, 1, 2, 0, 2, 3, 3, 2, 5, 3, 5, 4]), made = likely(roof, 45, 0, 3, 14);

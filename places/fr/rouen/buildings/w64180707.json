@@ -1,0 +1,22 @@
+{
+  "id": "w64180707",
+  "name": "Muséum d'histoire naturelle",
+  "by": "omartineau",
+  "facts": {
+    "height": {
+      "value": 20.4,
+      "source": "https://data.geopf.fr/telechargement/download/LiDARHD-NUALID/NUALHD_1-0__LAZ_LAMB93_ID_2024-12-20/LHD_FXX_0562_6930_PTS_LAMB93_IGN69.copc.laz",
+      "checked": "2026-12-29"
+    }
+  },
+  "shapeSources": [
+    "https://api.openstreetmap.org/api/0.6/way/64180707/full.json",
+    "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+    "https://www.data.gouv.fr/datasets/mnt-lidar-hd",
+    "https://commons.wikimedia.org/wiki/File:Rouen_-_museum_d%27histoire_naturelle_01.jpg",
+    "https://commons.wikimedia.org/wiki/File:Rouen_-_museum_d%27histoire_naturelle_03.jpg",
+    "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ORTHOIMAGERY.ORTHOPHOTOS&STYLES=&CRS=EPSG%3A2154&BBOX=562017%2C6929103%2C562196%2C6929282&WIDTH=1253&HEIGHT=1253&FORMAT=image%2Fjpeg",
+    "https://www.metropole-rouen-normandie.fr/urbanisme/musee-beauvoisine"
+  ],
+  "notes": "Ridge at 57.22 m above sea level over ground at 36.82 m. The model follows the roofs in the survey before redevelopment. Only the portion of the gallery within this footprint is included. Bay spacing, joins and colours are approximate."
+}
