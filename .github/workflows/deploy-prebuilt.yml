@@ -1,13 +1,13 @@
 name: Deploy prebuilt
 # Builds the live site here, where minutes are free for a public repository, and gives Vercel only the finished output.
-# Vercel then bills no build minutes. It runs by itself only while the repository variable PREBUILT is "on", so merging this changes nothing.
+# Vercel then only unpacks it: 5 minutes instead of about 15 in the first test, on January 1, 2027. It runs by itself only while the repository variable PREBUILT is "on", so merging this changes nothing.
 #
 # It builds only the branch "slim", which "Release" moves to a version whose checks passed, and which is protected. slim.json there also tells the site which version it is.
 # So a run by hand works only once "slim" has this file, after the first release that follows the merge.
 #
 # To switch it on, once:
 #   1. The owner makes the GitHub environment "deploy" and lets only the branch "slim" use it.
-#   2. The owner sets the repository variables VERCEL_ORG_ID and VERCEL_PROJECT_ID (team_iUVhcKW1KCXbSNIIffIsDObP and prj_vTKcRke3rJmuTscYZXXq7dz1Ol2l).
+#   2. The owner sets the repository variables VERCEL_ORG_ID and VERCEL_PROJECT_ID (team_UkQYz3Tfbq1PBEoqVTGfuN1O and prj_vTKcRke3rJmuTscYZXXq7dz1Ol2l).
 #   3. An owner of the Vercel team lets this workflow sign in, with an OIDC policy for the Vercel CLI (https://vercel.com/docs/cli/oidc). There is no token to keep or to send.
 #   4. Start this workflow by hand with "Run workflow" on the branch "slim". It makes a preview address and leaves the live site alone. Look at that address.
 #   5. Put R2_ENDPOINT, R2_ACCESS_KEY_ID and R2_SECRET_ACCESS_KEY in "deploy". They are Sensitive in Vercel, so `vercel pull` can't bring them. Without them the build can read the places that are kept, but can't keep new ones.
@@ -16,7 +16,7 @@ name: Deploy prebuilt
 #
 # What the build needs from Vercel's variables: the ones that aren't Sensitive come with `vercel pull` (MAPS_URL, MAPS_ONLY and every NEXT_PUBLIC_*).
 # The Sensitive ones that functions read when they run (RESEND_API_KEY, EXA_API_KEY, GITHUB_APP_SECRET) stay in Vercel.
-# If the first run says that the build needed another one, such as POSTHOG_READ_KEY, add it to the environment "deploy" and to `env` of "Build".
+# GEOAPIFY_API_KEY is one of those, but the build asks whether it is there, and only then offers the search for addresses. So "Build" says that it is, without the key itself.
 on:
   push:
     branches: [slim]
@@ -65,7 +65,7 @@ jobs:
       - name: Leave out the Sensitive ones that came empty, so the real ones below are used
         run: |
           file=".vercel/.env.$TARGET.local"
-          [ -f "$file" ] && sed -i '/^\(R2_ENDPOINT\|R2_ACCESS_KEY_ID\|R2_SECRET_ACCESS_KEY\|GITHUB_TOKEN\)=/d' "$file" || true
+          [ -f "$file" ] && sed -i '/^\(R2_ENDPOINT\|R2_ACCESS_KEY_ID\|R2_SECRET_ACCESS_KEY\|GITHUB_TOKEN\|GEOAPIFY_API_KEY\)=/d' "$file" || true
       - name: Build, without a way to sign in at Vercel
         run: env -u VERCEL_TOKEN -u ACTIONS_ID_TOKEN_REQUEST_TOKEN -u ACTIONS_ID_TOKEN_REQUEST_URL npx --yes vercel@67.0.0 build --yes ${{ env.TARGET == 'production' && '--prod' || '' }}
         env:
@@ -74,6 +74,8 @@ jobs:
           R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
           R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
           GITHUB_TOKEN: ${{ github.token }} # Only reads public repositories
+          GEOAPIFY_API_KEY: ${{ env.TARGET == 'production' && 'kept-in-vercel' || '' }} # Not the key. The live site reads the real one when it runs
+          DEPLOYMENT_ID: gh-${{ github.run_id }}-${{ github.run_attempt }} # Lets open pages keep their version after a release. next.config.ts reads it
       # Again, because a sign-in lasts only 10 minutes and a build can take 30.
       - name: Sign in at Vercel to deploy
         uses: vercel/authenticate-cli-action@1d60c0e74a487523ecfe0345df7d8045e187d70a # v1.0.0
