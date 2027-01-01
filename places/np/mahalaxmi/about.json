@@ -1,0 +1,227 @@
+{
+  "source": "OpenStreetMap contributors and Wikidata",
+  "license": "ODbL",
+  "read": "2027-01-01",
+  "buildings": {
+    "w1081143907": {
+      "hours": "Mo-Fr 09:00-17:00"
+    },
+    "w1092109931": {
+      "address": "Pimbahal Nakabahil Road"
+    },
+    "w1150350977": {
+      "address": "44/1 Kobahal"
+    },
+    "w1335297382": {
+      "hours": "Mo-Su 09:00-20:00"
+    },
+    "w180767854": {
+      "hours": "10:00-05:00"
+    },
+    "w181689219": {
+      "address": "108 Siddha Marga"
+    },
+    "w194254874": {
+      "hours": "08:00-20:00"
+    },
+    "w203561450": {
+      "address": "334/77 Shreenagar Marg"
+    },
+    "w208654788": {
+      "address": "Subha Shree 3 Sri Darbar Tole"
+    },
+    "w209534658": {
+      "address": "197 Shree Shanti Marga"
+    },
+    "w211750928": {
+      "address": "03 Chanacha"
+    },
+    "w213036314": {
+      "hours": "Mo-Fr 08:00-20:00"
+    },
+    "w219080969": {
+      "address": "14 Arniko Raj Marga"
+    },
+    "w222340119": {
+      "hours": "10:00-17:00"
+    },
+    "w222788241": {
+      "hours": "Mo-Sa 08:00-20:00"
+    },
+    "w224266770": {
+      "hours": "Mo-Su 07:00-20:00"
+    },
+    "w224277442": {
+      "hours": "Mo-Fr 09:00-17:00"
+    },
+    "w224282901": {
+      "hours": "10:00-18:00"
+    },
+    "w226353112": {
+      "hours": "10:00-17:00"
+    },
+    "w226353236": {
+      "hours": "05:30-9:30"
+    },
+    "w233361373": {
+      "hours": "08:00-16:00"
+    },
+    "w233475933": {
+      "hours": "9:00 - 16:00"
+    },
+    "w233938205": {
+      "hours": "Su-Fr 10:00-16:00"
+    },
+    "w244364509": {
+      "address": "32 Mitra Marga"
+    },
+    "w245019354": {
+      "address": "28 Harisiddhi",
+      "hours": "Su-Fr 10:00-17:00"
+    },
+    "w245134714": {
+      "address": "335 ram kumar family house"
+    },
+    "w259176241": {
+      "address": "Ward 10 Kupondol"
+    },
+    "w278983297": {
+      "hours": "24/7"
+    },
+    "w279542141": {
+      "address": "House no 47 Khadka Chowk Way"
+    },
+    "w286385275": {
+      "hours": "11:00-22:00"
+    },
+    "w303716529": {
+      "hours": "07:30-20:30"
+    },
+    "w329762122": {
+      "website": "http://www.kistmcth.edu.np/"
+    },
+    "w339714940": {
+      "address": "Ka 9/657 Kobahal tole"
+    },
+    "w341062679": {
+      "address": "Swotha 11 Patan Durbar Square"
+    },
+    "w341098380": {
+      "hours": "24/7"
+    },
+    "w341861875": {
+      "address": "23 Thecho Chapagaun Road"
+    },
+    "w341899526": {
+      "address": "5/11 Gwarko-Lamatar"
+    },
+    "w341899620": {
+      "hours": "Su-Fr 07:00-19:00; Sa 07:00-12:00"
+    },
+    "w341905651": {
+      "address": "12.C Naya Basti"
+    },
+    "w341938470": {
+      "hours": "once a week"
+    },
+    "w342015312": {
+      "address": "11 Bista Gaun Road"
+    },
+    "w342417063": {
+      "hours": "10:00-18:00"
+    },
+    "w342535519": {
+      "address": "28 Harisiddhi"
+    },
+    "w342736651": {
+      "hours": "6:00-22:00"
+    },
+    "w342750622": {
+      "hours": "10:00-17:00"
+    },
+    "w343385637": {
+      "address": "3 Thecho Chapagaun Road"
+    },
+    "w343955347": {
+      "address": "Rata Makai Chowk Gwarko-Lamatar"
+    },
+    "w344541561": {
+      "hours": "8:00 - 17:00"
+    },
+    "w344542385": {
+      "hours": "Su-Fr 10:00-04:00"
+    },
+    "w344730976": {
+      "address": "Bafal Gwarko-Hattiban Road"
+    },
+    "w352690063": {
+      "address": "2 thasi road"
+    },
+    "w356914309": {
+      "hours": "12:00-22:00"
+    },
+    "w369071988": {
+      "address": "Ward 4 Dhalko Bato"
+    },
+    "w382885856": {
+      "address": "667/15 ANFA street 2"
+    },
+    "w411547965": {
+      "address": "Jwagal Lane 2"
+    },
+    "w442670590": {
+      "address": "06 Bishnudol-Lubhu Road"
+    },
+    "w442670777": {
+      "address": "06 Bishnudol-Lubhu Road"
+    },
+    "w442671131": {
+      "address": "06 Bishnudol-Lubhu Road"
+    },
+    "w494349782": {
+      "hours": "9:00 - 16:00"
+    },
+    "w494349889": {
+      "hours": "9:00- 17:00"
+    },
+    "w495814593": {
+      "hours": "Su-Fr 10:00-17:00"
+    },
+    "w497113931": {
+      "hours": "Mo-Fr 10:00-18:00"
+    },
+    "w497363165": {
+      "hours": "Mo-Su 09:00-20:00"
+    },
+    "w499255746": {
+      "hours": "9:00-17:00"
+    },
+    "w499514763": {
+      "hours": "6:00-20:00"
+    },
+    "w499571424": {
+      "hours": "6:00-17:00"
+    },
+    "w499580506": {
+      "hours": "9:00-17:00"
+    },
+    "w500898793": {
+      "hours": "Su-Fr 10:00-18:00 Sat closed"
+    },
+    "w509540433": {
+      "hours": "Su-Th 10:00-16:00,Fr 10:00-13:00"
+    },
+    "w509784363": {
+      "hours": "06:00-09:00"
+    },
+    "w509791247": {
+      "hours": "09:00-17:00"
+    },
+    "w891224428": {
+      "hours": "Su-Fr 11:00-19:00"
+    },
+    "w915426493": {
+      "hours": "Mo-Fr 09:00-17:00"
+    }
+  }
+}
