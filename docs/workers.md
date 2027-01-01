@@ -1,8 +1,8 @@
 # Macs that test OpenCities
 
-The aim is for tests and worker releases to keep going when any one person
-is away. This is the plan as of January 1, 2027. Update it when a step lands
-or a decision changes. A merge does not update an installed Mac.
+Andy wants no one person to be indispensable. Other maintainers must be able
+to release the worker. This is the plan as of January 1, 2027. Update it as
+decisions change or work lands. A merge does not update an installed Mac.
 
 ## What works today
 
@@ -15,9 +15,11 @@ and runs sandboxed Chromium. [Speed result](../.github/workflows/speed-result.ym
 posts numbers on the pull request or saves the daily round for
 [/dev/metrics](https://opencities.dev/dev/metrics).
 
-There is one automatic worker. Its local lock also keeps hand-run jobs out
-of its way. There is no shared claim, public sign-up or automatic update yet.
-Do not start a second timer.
+Only a Mac administrator can change the installation. The test account is
+not an administrator. A hand-run queue outside git has its own runner and
+shares the timer's lock. `LEFT.md` in that Mac's tools folder lists the
+instructions and outstanding jobs. Until workers share claims, do not
+start a second timer.
 
 ## What to do next
 
@@ -33,11 +35,10 @@ These five pull requests are **open**, not on `main`:
 
 1. **Step 1a is prepared, not open.** After #1957, have Frames record the
    pull request, base branch, actual merge base and head in one notice.
-   In `site/scripts/mini/timing.mjs` check all four independently, not against
-   the request's first commit. Use the newest run, then its latest attempt. Different runs
-   tied for newest, duplicate or missing evidence and wrong bases need a
-   reason. Never use an older answer. Test both answers and forks. A
-   maintainer merges the workflow change by hand.
+   Check all four in `site/scripts/mini/timing.mjs`, independently of the
+   requested comparison. Use the newest run's latest attempt. Ties between
+   runs, duplicate or missing evidence and wrong bases need a reason, never
+   an older answer. Test both answers and forks. Merge the workflow by hand.
 2. **Try standby** on a clean second Mac after #1958, as below.
 3. **Share claims and show who is working.** Bring in #1940 and #1951.
    Test two workers racing, sleeping and losing replies. Drain the old
@@ -47,15 +48,19 @@ These five pull requests are **open**, not on `main`:
    another maintainer's Mac. Prove it can take a pull request while the
    first is away. Qualify it separately for daily results and rehearse a
    handover. Do this before adding more kinds of work.
-5. **Make releases repeatable** as below. Then add opening limits to
-   automatic bundles, manual bundles, pictures and frame tests, in that
-   order. Compare results before retiring the hand-run queue.
+5. **Catch slowdowns** as below, starting with automatic opening limits.
+6. **Make worker releases repeatable.** Then add manual bundles, pictures
+   and frame tests in order. Compare results before retiring the hand-run queue.
 
 ## How to join and take over
 
-**Andy chose** portable tools kept in git, trusted sign-up at `/dev/workers`
-and no need for his account or computer. Start with repository writers.
-The page is planned; #1958 registers only on the Mac.
+**Andy chose** portable tools in git and a join command trusted developers
+can copy from `/dev/workers`, starting with repository writers. His goal:
+“as easy to run as possible - like one script or even an electron app”.
+One command checks the Mac, asks once for the administrator password,
+installs, verifies and prints status. Nothing to edit. Ship one versioned
+bundle with pinned Node, eventually without a checkout, and `status --json`
+for a page or app. These are goals; #1958 registers only on the Mac.
 
 **Install after #1958 merges.** On a plugged-in Apple silicon Mac, use a
 clean checkout of reviewed, current `main`, Node 22 or later and your own
@@ -70,7 +75,7 @@ node site/scripts/mini/worker.mjs status
 ```
 
 Join installs the pinned browser and checks the no-login account, home
-isolation and Metal under launchd. It fetches `https://opencities.dev/avatars/a.glb`
+isolation and Metal under launchd. Andy agreed to fetch `https://opencities.dev/avatars/a.glb`
 and `/avatars/clips/{idle,run,jump}.glb` from the same site. Never commit
 them. Expect **standby**, not polling. Before sleep run
 `node site/scripts/mini/worker.mjs leave`, wait for **offline** in `status`
@@ -82,14 +87,13 @@ Volunteers can take overflow. Both sides of a comparison stay on one Mac.
 If the first worker disappears, wait for its claim to expire before taking
 the job. A stale status alone is not enough.
 
-**Daily qualification (proposed rule).** Andy chose `mac-mini` as the first
-reference and William's Mac once calibrated. Read the published
+**Daily qualification (proposed rule).** Andy chose the references:
+“My mini, and William's once it is calibrated against mine”. Read the published
 [timings.json](https://github.com/william-wei-zhu/opencities/blob/measurements/timings.json)
-on `measurements`, not anyone's logs. For each reference date use its full
-`commit` to select the same daily bundle for a separate trial, not a second
-official result. Record the harness and Chromium versions and quiet,
-plugged-in conditions with both runs. If that evidence is missing, collect
-a fresh pair. No access to the reference Mac is needed.
+on `measurements`. Use each date's full `commit` for a separate trial on
+the same bundle, not a second official result. Require matching harness
+and Chromium versions and quiet Macs on AC. Collect a fresh pair if that
+evidence is missing. No access to the reference Mac is needed.
 
 Pair five rounds on five distinct days. For Warsaw, Paris and London compare
 each [round](../site/scripts/round.mjs)'s `value` for `open`, `freeze` and
@@ -106,16 +110,34 @@ round after release or expiry. Keep distinct IDs and histories, never rename
 or pool them. Without a qualified replacement leave a visible gap. On return,
 check for a completed round before resuming.
 
+## How slowdowns are caught
+
+**Agreed by Andy on January 1, 2027. Not built yet.**
+
+- **Before merge**, for every pull request where “Speed test needed?” says
+  yes, compare with `main` and check the limits.
+- **Daily**, compare the release candidate with the live version in one
+  session on one Mac. Test Warsaw, Paris, London and every city named by
+  that day's checks. Check limits for each city and view. Report only for
+  the first few days. Then a failure holds the release so visitors keep
+  the last version. Search the merges on `main` to find the pull request.
+- **Weekly**, build and time three versions of `main` in one session on one
+  Mac: today, a week ago and a month ago. Ten changes of 2% each could
+  pass both earlier checks.
+
+We don't yet know the smallest slowdown we can detect. A London phone test
+of `main` against itself is queued on Andy's mini. Set thresholds from the
+variation it shows.
+
 ## How to share the work (proposed)
 
-Keep requests, claims and results as data on a `workers` branch. Use the
-existing picker for automatic bundles. Key work by bundle ID, daily date
-and commit, or manual request and job. Claim against the expected branch
-tip with a unique lease ID. Only the winner starts. Use GitHub time, renew
-every 20 minutes for a 30-minute lease and stop before expiry if renewal
-fails. After a lost reply look up the lease before retrying. Accept results
-only from its current owner. Retry delivery, not measurement, until GitHub
-acknowledges it. Show failed jobs and expired bundles needing a new pack.
+Keep requests, claims and results on a data-only `workers` branch. Use the
+existing picker. Key claims by bundle ID, daily date and commit, or request
+and job. Claim against the expected branch tip with a unique lease ID.
+Only the winner starts. By GitHub's clock renew a 30-minute lease every
+20 minutes. Check lost replies by ID; stop before expiry if renewal fails.
+Accept only the current owner's results. Retry delivery, not measurement,
+until GitHub confirms it. Show failures and expired bundles.
 
 For `/dev/workers`, show one verified writer's own status comment per Mac
 on a pinned issue. Refresh on changes and every five minutes; mark stale
@@ -125,7 +147,10 @@ Keep paths, logs, host names and personal details off the page.
 
 ## What a worker may run
 
-**The project coordinator confirmed these boundaries:**
+The policy below covers bundle-only tests, private work, opening decisions
+and trust in the release workflow and its attestations. It was decided on
+January 1, 2027 by the agent coordinating this work for Andy; Andy or
+William can change it.
 
 - GitHub builds pinned commits in disposable jobs without secrets or write
   access. Verify the run, attempt, inputs and bundle digest. Only the
@@ -138,9 +163,8 @@ Keep paths, logs, host names and personal details off the page.
   requested merge on GitHub or report a conflict. Never move the request
   to a newer head. Accept only bounded jobs and camera data. Keep private
   investigations owner-only under the same lock: show only `local busy`,
-  accept   no remote commands and publish no result as pull request evidence.
-  A failed shared job waits for a retry, never an automatic handoff to
-  the private queue.
+  accept no remote commands and publish no result as pull request evidence.
+  Never send failed shared jobs to the private queue automatically.
 - Require real graphics for all work and a quiet Mac on AC for timings.
   Discard interrupted timings. Pictures can run under load. The Mac's owner
   reviews and posts them, not the worker.
@@ -149,7 +173,9 @@ For **openings**, wait for the matching Frames check. Skip with a link on
 a verified no; on yes use its places, walk and night settings. Until 1a,
 never skip a fork. Missing, stale or ambiguous answers and changes to the
 check itself need explicit places and a public reason from a writer. A
-reason never waives fork approval or isolation.
+reason never waives fork approval or isolation. Until automatic tests report
+limits, a maintainer's agent queues the limits run on the mini for the
+places the check names ([3. Speed in #1952](https://github.com/william-wei-zhu/opencities/blob/342ac770190c00d055ecff013e2bcfaf4462ed7c/docs/reviewing.md#3-speed)).
 
 Report the warm desktop comparison and slowed-phone limits separately.
 For normal and first visits name each value over its limit, even if no
@@ -161,8 +187,8 @@ starts. Add repeatable new probes by reviewed pull request, not by dispatch.
 
 ## Releases and later work
 
-**The coordinator chose a release workflow on `main`.** Anyone in
-[Who can merge](reviewing.md#who-can-merge) must be able to start it.
+Anyone in [Who can merge](reviewing.md#who-can-merge) must be able to
+start the worker release workflow on `main`.
 Build and attest the worker there. Before install or self-update, the worker
 must use `gh attestation verify` on the download with `--repo william-wei-zhu/opencities`,
 `--signer-workflow` set to the exact release workflow, `--source-ref refs/heads/main`
