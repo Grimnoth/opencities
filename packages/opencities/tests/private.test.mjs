@@ -98,3 +98,9 @@ test("the names to read are new ones on homes and shops, without chains and well
   assert.deepEqual(namesToRead({ facts, shops }, before), { homes: [{ id: "w1", kind: "detached", name: "Example Home" }], shops: [{ id: "n1", kind: "bakery", name: "Example's home" }, { id: "n3", kind: "gift", name: "Old Shop" }] });
   assert.deepEqual(namesToRead({}), { homes: [], shops: [] });
 });
+
+test("new storefront names are listed for privacy review even when the English names are unchanged", () => {
+  const old = { id: "n1", kind: "bakery", name: "Example Bakery" }, shop = { ...old, signName: "Local Bakery" };
+  assert.deepEqual(namesToRead({ shops: [shop] }, { shops: [old] }).shops, [{ id: "n1", kind: "bakery", name: "Local Bakery" }]);
+  assert.deepEqual(namesToRead({ shops: [shop] }, { shops: [shop] }).shops, []);
+});

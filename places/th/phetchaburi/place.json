@@ -44,9 +44,9 @@
   "counts": {
     "mapped": 766,
     "drawn": 766,
-    "recorded": 0,
+    "recorded": 629,
     "floors": 19,
-    "guessed": 747,
+    "guessed": 118,
     "sections": 14,
     "bridges": 51,
     "trees": 34934,
@@ -153,6 +153,12 @@
       "license": "ODbL-1.0",
       "url": "https://www.openstreetmap.org/node/2508265174",
       "used": "Shape of Wat Kamphaeng Laeng"
+    },
+    {
+      "name": "Google Research, Open Buildings 2.5D Temporal (2023)",
+      "license": "CC BY 4.0, also offered under ODbL-1.0",
+      "url": "https://sites.research.google/gr/open-buildings/temporal/",
+      "used": "Heights that nobody recorded"
     }
   ]
 }

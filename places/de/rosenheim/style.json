@@ -1,0 +1,29 @@
+{
+  "about": "Cream, yellow and pastel plaster of the Inn towns in the old center, white houses around it, under red and brown clay tiles.",
+  "walls": [
+    "#efeae0",
+    "#ead9b0",
+    "#e8dcc6",
+    "#e3c9a8",
+    "#f0ede6",
+    "#d9c4b4",
+    "#d3d8cf"
+  ],
+  "roofs": [
+    "#a5a29b",
+    "#8b8985",
+    "#bab6ae"
+  ],
+  "ground": "#959c78",
+  "road": "#636467",
+  "green": "#5f7d42",
+  "tiles": [
+    "#a0523c",
+    "#8a4836",
+    "#b0634a",
+    "#7a4a3c",
+    "#6b5a52"
+  ],
+  "wild": "#6a7d4c",
+  "glass": 0.15
+}

@@ -10,6 +10,8 @@ import { gk23 } from "./turku.mjs";
 export const LDBV = { name: "Bayerische Vermessungsverwaltung – www.geodaten.bayern.de", license: "CC BY 4.0", url: "https://geodaten.bayern.de/opengeodata/OpenDataDetail.html?pn=" };
 /** Where it is used, as [south, west, north, east]: Geisenfeld. The files cover all of Bavaria. */
 export const BAVARIA = [48.62, 11.5, 48.75, 11.73];
+/** The same for Rosenheim. */
+export const ROSENHEIM = [47.8, 12.04, 47.912, 12.215];
 
 /** The survey office's grid is UTM zone 32 (EPSG:25832), in meters east and north, as [longitude, latitude]. */
 const fromGrid = (east, north) => fromMercator(east - 500000, north, 9, 0.9996);
@@ -133,7 +135,7 @@ const TILES = ["#a0523c", "#8a4836", "#b0634a", "#96503c", "#7a4a3c", "#6b5a52"]
 const painted = ({ roof, i, color }) => (color ? { ...roof, "roof:colour": color } : roof["roof:shape"] ? { "roof:colour": TILES[(i * 7919) % TILES.length], ...roof } : roof);
 
 /** Moves the corners that lie a little outside an outline onto it, because the survey and the map never agree to the last meter. */
-function fitted(ring, line) {
+export function fitted(ring, line) {
   const kx = METERS * Math.cos((line[0][1] * Math.PI) / 180), at = ([x, y]) => [(x - line[0][0]) * kx, (y - line[0][1]) * METERS], walls = line.map(at);
   const c = at(middle(line));
   return ring.map((q) => {

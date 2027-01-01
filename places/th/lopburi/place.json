@@ -45,9 +45,9 @@
   "counts": {
     "mapped": 1325,
     "drawn": 1325,
-    "recorded": 0,
+    "recorded": 1237,
     "floors": 10,
-    "guessed": 1315,
+    "guessed": 78,
     "sections": 7,
     "bridges": 39,
     "trees": 2919,
@@ -142,6 +142,12 @@
       "license": "ODbL-1.0",
       "url": "https://www.openstreetmap.org/node/14188561438",
       "used": "Shape of Sa Kaeo Circle"
+    },
+    {
+      "name": "Google Research, Open Buildings 2.5D Temporal (2023)",
+      "license": "CC BY 4.0, also offered under ODbL-1.0",
+      "url": "https://sites.research.google/gr/open-buildings/temporal/",
+      "used": "Heights that nobody recorded"
     }
   ]
 }

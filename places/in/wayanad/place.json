@@ -110,9 +110,9 @@
   "counts": {
     "mapped": 4934,
     "drawn": 4934,
-    "recorded": 5,
+    "recorded": 4119,
     "floors": 77,
-    "guessed": 4852,
+    "guessed": 738,
     "sections": 55,
     "bridges": 11,
     "trees": 99696,
@@ -293,6 +293,12 @@
       "license": "CC BY, CC BY-SA and others, listed for each photo",
       "url": "https://github.com/william-wei-zhu/opencities/blob/main/places/in/wayanad/SOURCES.md",
       "used": "Photos that the landmarks are drawn after"
+    },
+    {
+      "name": "Google Research, Open Buildings 2.5D Temporal (2023)",
+      "license": "CC BY 4.0, also offered under ODbL-1.0",
+      "url": "https://sites.research.google/gr/open-buildings/temporal/",
+      "used": "Heights that nobody recorded"
     }
   ]
 }

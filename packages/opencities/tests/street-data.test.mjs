@@ -31,3 +31,30 @@ test("shops keep what the map says and drop what is gone", () => {
   assert.deepEqual(shops.map((s) => [s.id, s.kind, s.website]), [["n1", "cafe", "https://example.com/"], ["n5", "books", undefined]]);
 });
 
+test("shops use either usable name and keep a separate sign name only when needed", () => {
+  const node = (id, tags) => ({ type: "node", id, lat: 1, lon: 1, tags: { shop: "books", ...tags } });
+  const shops = shopsFrom([
+    node(1, { name: " Local books ", "name:en": " English books " }),
+    node(2, { name: "Local tea", "name:en": " " }),
+    node(3, { "name:en": "English tea" }),
+    node(4, { name: "Same name", "name:en": "Same name" }),
+    node(5, { name: "Local cafe, shop@example.com", "name:en": "English cafe" }),
+    node(6, { name: "shop@example.com" }),
+    node(7, { name: "Local bakery", "name:en": "shop@example.com" }),
+  ]);
+  assert.deepEqual(shops.map(({ id, name, signName }) => [id, name, signName]), [
+    ["n1", "English books", "Local books"],
+    ["n2", "Local tea", undefined],
+    ["n3", "English tea", undefined],
+    ["n4", "Same name", undefined],
+    ["n5", "English cafe", "Local cafe"],
+    ["n7", "Local bakery", undefined],
+  ]);
+  const file = { source: "OpenStreetMap", read: "2026-12-30", shops }, place = { center: [1, 1], reach: 1000 };
+  assert.deepEqual(checkStreet(file, place), []);
+  assert.match(checkStreet({ ...file, shops: [{ ...shops[0], signName: " " }] }, place)[0], /valid storefront name/);
+  const bad = checkStreet({ ...file, shops: [{ ...shops[0], signName: "Local books shop@example.com" }] }, place);
+  assert.match(bad[0], /storefront name holds a phone number or an email address/);
+  assert.doesNotMatch(bad[0], /shop@example\.com/);
+});
+

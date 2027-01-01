@@ -59,7 +59,7 @@ test("npm run check asks on both sides, and a broken border stops no other place
 });
 
 test("--within becomes what place.json keeps, and a rebuild keeps it", async () => {
-  const known = { City: { name: "Greater City", wikidata: "Q1", kind: "city" }, Land: { name: "Land", wikidata: "Q7", kind: "other" }, County: { name: "County", wikidata: "Q8", kind: "city", district: true }, Ward: { name: "Ward", wikidata: "Q9", kind: "city", district: true }, Far: { name: "Far", wikidata: "Q10", kind: "city" }, Part: { name: "Part", wikidata: "Q2", kind: "city", district: true } };
+  const known = { City: { name: "Greater City", wikidata: "Q1", kind: "city" }, Land: { name: "Land", wikidata: "Q7", kind: "city", town: false }, County: { name: "County", wikidata: "Q8", kind: "city", district: true }, Ward: { name: "Ward", wikidata: "Q9", kind: "city", district: true }, Far: { name: "Far", wikidata: "Q10", kind: "city" }, Part: { name: "Part", wikidata: "Q2", kind: "city", district: true } };
   const place = { ...town, osm: "node/1" }, tools = { find: async (q) => known[q] ?? null, intro: { source: yes.source }, today: "2026-12-30", all: [city, { ...part, within: yes }] };
   assert.deepEqual(await answerOf("City", place, null, tools), { within: yes }, "the name on our map wins");
   assert.equal((await answerOf("Far", place, null, tools)).within.city, "Far");

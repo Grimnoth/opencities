@@ -45,9 +45,9 @@
   "counts": {
     "mapped": 433,
     "drawn": 433,
-    "recorded": 1,
+    "recorded": 360,
     "floors": 7,
-    "guessed": 425,
+    "guessed": 66,
     "sections": 14,
     "bridges": 10,
     "trees": 60000,
@@ -143,6 +143,12 @@
       "license": "ODbL-1.0",
       "url": "https://www.openstreetmap.org/copyright",
       "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Google Research, Open Buildings 2.5D Temporal (2023)",
+      "license": "CC BY 4.0, also offered under ODbL-1.0",
+      "url": "https://sites.research.google/gr/open-buildings/temporal/",
+      "used": "Heights that nobody recorded"
     }
   ]
 }

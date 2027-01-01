@@ -65,9 +65,9 @@
   "counts": {
     "mapped": 31480,
     "drawn": 31480,
-    "recorded": 55,
+    "recorded": 28124,
     "floors": 1022,
-    "guessed": 30403,
+    "guessed": 2334,
     "sections": 137,
     "bridges": 105,
     "trees": 53673,
@@ -125,6 +125,12 @@
       "license": "ODbL-1.0",
       "url": "https://mini-cmu.aich.live",
       "used": "Shape of Sala Dham"
+    },
+    {
+      "name": "Google Research, Open Buildings 2.5D Temporal (2023)",
+      "license": "CC BY 4.0, also offered under ODbL-1.0",
+      "url": "https://sites.research.google/gr/open-buildings/temporal/",
+      "used": "Heights that nobody recorded"
     }
   ],
   "view": {

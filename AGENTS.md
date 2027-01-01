@@ -2,7 +2,7 @@
 
 This file is for AI coding agents and for people. It tells you everything you need to add something and open a pull request.
 
-OpenCities is an open-source 3D map of real cities and national parks. People can add a city, town, national park, building or business, improve an area, fix a mistake, or make every city look better. If the person you are helping hasn't chosen, suggest a few of each:
+OpenCities is an open-source 3D map of real places. **Anybody can build any real place, and improve any place that is already on the map:** a city, village, park, island, building or business. They can also improve an area, fix a mistake, or make every city look better. If the person you are helping hasn't chosen, suggest a few of each:
 
 - **New places:** well-known cities or national parks with no folder in `places/` yet. Run `git pull` first, and check the open pull requests so two people don't build the same one. The site counts new places toward a monthly challenge, set in `site/src/lib/challenge.ts`, by the `added` date in `place.json`.
 - **Places already here:** well-known buildings or attractions, from different cities, that are named in `facts.json` and have no file in `buildings/` yet.
@@ -538,7 +538,7 @@ Every city and park follows the same rules, so they all stay fast and can join i
 
 | Rule | Who checks it |
 | --- | --- |
-| **It qualifies:** any city, town or village, however small, a national or major protected park, or a maintainer's approval | `npm run check` |
+| **It is real.** Anybody can build any real place, and improve any place that is already on the map. Nothing invented: no made-up places or buildings | You |
 | **It has a real position on Earth:** it sits on the world grid, and says how high above the sea its zero is | `npm run check` |
 | **It is light:** within the graphics memory limit. The goal is at most 10 MB to open | `npm run check` |
 | **It lists its five landmarks,** and a click opens each one | `npm run check` for the list. You, for the clicks |
@@ -558,7 +558,9 @@ npm run new -- "Yosemite National Park" --at "Yosemite Village"
 npm run new -- "Kyoto, Japan" --reach 3000
 ```
 
-- **What qualifies:** every city, town and village, however small, and national or major protected parks, anywhere in the world. For anything else, open an issue first. If a maintainer agrees, add `--approved "issue link"`.
+- **What you can build: any real place,** anywhere in the world. A city, a village, a regional park, an island, a mountain or open countryside. You need nobody's approval.
+- **Already on the map? Improve it.** Anybody can, and nobody has to be asked. The work goes into the folder that is there, never into a second copy. See ["Add a building, or improve one"](#add-a-building-or-improve-one).
+- **The map knows two kinds,** and the command picks the nearer one. `park` is for nature: parks, mountains, lakes, forests, islands and ruins. It draws peaks, waterfalls and hiking paths. `city` is for everything else. If it picked the wrong one, change `kind` in `place.json` and run the command again.
 - **Build the town, not its district.** In some countries, such as Nepal, both have the same name. If the command says that it found a whole district, search for the town or municipality itself, such as `"Siraha Municipality"`. Otherwise the site shows the district's people and names.
 - `--at` centers the map on a landmark or on `"lat, lon"`. Parks usually need it. South of the equator, join it with an equals sign, as in `--at="-33.861,151.2153"`.
 - **National parks** also get their mountains beyond the edge, waterfalls and the names of peaks. Tapping a name opens its page, like a building's, and `?building=n6256710614` links to it. `places/us/yosemite` is the example, and `BUILDING.md` has what it taught us.
@@ -684,6 +686,13 @@ A change to walls, trees, cars or the ground is also seen from the street. Press
 - Don't write scripts that start a headless browser, with Playwright or anything else, to try out a change.
 - If Claude in Chrome isn't connected, say so and ask your person to connect it. With another coding agent, use a browser window that your person can see.
 - The project's own commands, such as `npm run speed` and `site/scripts/shots.mjs`, may still start their own browser, because they measure and take pictures the same way every time.
+
+## Check what sits on the ground
+
+- **Whenever terrain changes,** recheck how buildings, roads and railways fit the changed ground. Look for buried or floating buildings, roads and tracks, and check crossings, bridge approaches and track beds. Run `npm run check -- places/us/boston` and `npm run neighbors -- us/boston` for each affected place, substituting its own path. Where the changed ground overlaps another map, inspect the same area in both maps and cross the seam both ways. The neighbor check does not replace a look at buildings or tracks on both maps.
+- **Whenever building geometry changes,** check ground clearance across the changed footprint and from more than one side on the running site. Make sure the intended base meets the ground, walls and roofs aren't buried, and raised parts still have the clearance they are meant to have.
+
+See [Ground, photos and trees](BUILDING.md#ground-photos-and-trees) to tell a real slope from a terrain or building error. Refresh only affected layers with their existing commands; don't rebuild the whole place just to check the fit. Say what you checked and what you couldn't verify in the pull request.
 
 ## Before you open a pull request
 

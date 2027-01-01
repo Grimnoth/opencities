@@ -41,9 +41,9 @@
   "counts": {
     "mapped": 1681,
     "drawn": 1681,
-    "recorded": 0,
+    "recorded": 1569,
     "floors": 77,
-    "guessed": 1604,
+    "guessed": 35,
     "sections": 4,
     "bridges": 17,
     "trees": 26697,
@@ -107,6 +107,12 @@
       "license": "ODbL-1.0",
       "url": "https://www.openstreetmap.org/way/1344565721",
       "used": "Shape of Udon Thani City Pillar Shrine"
+    },
+    {
+      "name": "Google Research, Open Buildings 2.5D Temporal (2023)",
+      "license": "CC BY 4.0, also offered under ODbL-1.0",
+      "url": "https://sites.research.google/gr/open-buildings/temporal/",
+      "used": "Heights that nobody recorded"
     }
   ],
   "walk": {

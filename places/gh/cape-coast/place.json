@@ -1,0 +1,172 @@
+{
+  "id": "gh/cape-coast",
+  "name": "Cape Coast",
+  "region": "Central Region",
+  "country": "Ghana",
+  "names": {
+    "zh": {
+      "name": "Cape Coast",
+      "region": "中部大區"
+    },
+    "es": {
+      "name": "Cape Coast",
+      "region": "Región Central"
+    },
+    "fr": {
+      "name": "Cape Coast",
+      "region": "Région du Centre"
+    },
+    "ja": {
+      "name": "Cape Coast",
+      "region": "セントラル州"
+    },
+    "de": {
+      "name": "Cape Coast",
+      "region": "Zentralregion"
+    },
+    "pt": {
+      "name": "Cape Coast",
+      "region": "Central"
+    },
+    "it": {
+      "name": "Cape Coast",
+      "region": "Regione Centrale"
+    },
+    "ko": {
+      "name": "Cape Coast",
+      "region": "중앙주"
+    },
+    "hi": {
+      "name": "Cape Coast",
+      "region": "Central Region"
+    },
+    "pl": {
+      "name": "Cape Coast",
+      "region": "Region Centralny"
+    },
+    "ru": {
+      "name": "Кейп-Кост",
+      "region": "Центральный регион"
+    },
+    "he": {
+      "name": "Cape Coast",
+      "region": "Central Region"
+    },
+    "fi": {
+      "name": "Cape Coast",
+      "region": "Centralin hallintoalue"
+    },
+    "ar": {
+      "name": "كيب كوست",
+      "region": "الإقليم الأوسط"
+    },
+    "id": {
+      "name": "Cape Coast",
+      "region": "Region Tengah"
+    },
+    "tr": {
+      "name": "Cape Coast",
+      "region": "Merkez Bölgesi"
+    },
+    "vi": {
+      "name": "Cape Coast",
+      "region": "Central Region"
+    },
+    "ne": {
+      "name": "Cape Coast",
+      "region": "Central Region"
+    },
+    "th": {
+      "name": "Cape Coast",
+      "region": "Central Region"
+    }
+  },
+  "kind": "city",
+  "center": [
+    5.111,
+    -1.249
+  ],
+  "reach": 3500,
+  "population": 155000,
+  "populationSource": "https://www.openstreetmap.org/node/990129709",
+  "qualifies": "Cape Coast has about 155,000 people.",
+  "osm": "node/990129709",
+  "wikidata": "Q221283",
+  "within": null,
+  "alone": {
+    "source": "https://www.openstreetmap.org/node/990129709",
+    "checked": "2027-01-01"
+  },
+  "style": "cape-coast",
+  "maintainers": [
+    "dickinsonre"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 19863,
+    "drawn": 19863,
+    "recorded": 3,
+    "floors": 14,
+    "guessed": 19846,
+    "sections": 8,
+    "bridges": 0,
+    "trees": 362,
+    "mappedTrees": 18
+  },
+  "relief": 63,
+  "built": "2027-01-01",
+  "added": "2027-01-01",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "dickinsonre",
+      "license": "CC0-1.0",
+      "url": "https://github.com/dickinsonre/opencities",
+      "used": "Shape of Cape Coast Castle"
+    }
+  ],
+  "landmarks": [
+    {"id":"w541676292","name":"Cape Coast Castle","wikidata":"Q1254826","names":{"zh":"海岸角堡","es":"Castillo de la Costa del Cabo","fr":"Fort de Cape Coast","ja":"ケープ・コースト城","de":"Cape Coast Castle","pt":"Castelo da Costa do Cabo","it":"Cape Coast Castle","he":"מצודת קייפ קוסט","ar":"قلعة كيب كوست","tr":"Cape Coast Kalesi"}},
+    {"id":"w538515296","name":"Fort William Lighthouse","wikidata":"Q55611926","names":{"ar":"منارة فورت وليم","tr":"William Kalesi Deniz Feneri"}},
+    {"id":"w529249037","name":"Fort Victoria","wikidata":"Q85850621","names":{"tr":"Victoria Kalesi"}},
+    {"id":"w538366712","name":"Wesley Methodist Cathedral"},
+    {"id":"w528961452","name":"Mfantsipim Library"}
+  ],
+  "view": {
+    "at": [
+      5.10306,
+      -1.24033
+    ],
+    "facing": 318,
+    "distance": 220,
+    "rise": 0.42
+  },
+  "walk": {
+    "at": [
+      5.10454,
+      -1.24099
+    ],
+    "facing": 165,
+    "rise": 0.06
+  },
+  "private": [
+    "n6131414486",
+    "n8109186410",
+    "w528956609",
+    "w531009162",
+    "w531009180",
+    "w531009182",
+    "w577940421"
+  ]
+}

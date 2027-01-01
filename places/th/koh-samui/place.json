@@ -33,9 +33,9 @@
   "counts": {
     "mapped": 9461,
     "drawn": 9461,
-    "recorded": 44,
+    "recorded": 6529,
     "floors": 1482,
-    "guessed": 7935,
+    "guessed": 1450,
     "sections": 50,
     "bridges": 1,
     "trees": 90013,
@@ -252,6 +252,12 @@
       "license": "ODbL-1.0",
       "url": "https://commons.wikimedia.org/wiki/File:Laem_Sor_Temple_Pagoda_IMG_0793.jpg",
       "used": "Shape of Laem Sor Pagoda"
+    },
+    {
+      "name": "Google Research, Open Buildings 2.5D Temporal (2023)",
+      "license": "CC BY 4.0, also offered under ODbL-1.0",
+      "url": "https://sites.research.google/gr/open-buildings/temporal/",
+      "used": "Heights that nobody recorded"
     }
   ]
 }

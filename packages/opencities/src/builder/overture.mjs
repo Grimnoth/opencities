@@ -1,7 +1,9 @@
 // Building outlines from the Overture Maps Foundation, for cities where the map lacks most houses. Overture joins OpenStreetMap with outlines that Microsoft and Google found in aerial and satellite photos, all under the ODbL.
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
 import { parquetMetadataAsync, parquetReadObjects } from "hyparquet";
 import { compressors } from "hyparquet-compressors";
-import { getBytes, getJson, RECENT } from "./net.mjs";
+import { cacheDir, getBytes, getJson, RECENT } from "./net.mjs";
 
 const STAC = "https://stac.overturemaps.org";
 
@@ -69,19 +71,28 @@ async function filesOf(kind, over, say) {
 export async function overtureRows(kind, about, [s, w, n, e], columns, visit, say = () => {}) {
   const over = (x0, y0, x1, y1) => x0 <= e && x1 >= w && y0 <= n && y1 >= s, { release, urls, all } = await filesOf(kind, over, say);
   say(`Reading ${about} from ${urls.length} of Overture's ${all} files (release ${release})...`);
+  // The bucket doesn't say where its files are, and opening all of them takes most of a minute. So the first run writes it down.
+  const kept = join(cacheDir, `overture-${release}-${kind.replace("/", "-")}-boxes.json`), whole = new Map(existsSync(kept) ? JSON.parse(readFileSync(kept, "utf8")) : []), before = whole.size;
   const read = async (url) => {
+    if (whole.has(url) && !over(...whole.get(url))) return [];
+    let reach = [Infinity, Infinity, -Infinity, -Infinity];
     const file = await remote(url), metadata = await parquetMetadataAsync(file), rows_ = [];
     const stat = (g, name) => g.columns.find((c) => c.meta_data.path_in_schema.join(".") === name)?.meta_data.statistics;
     let start = 0;
     for (const g of metadata.row_groups) {
       const rows = Number(g.num_rows), [x0, y0, x1, y1] = ["xmin", "ymin", "xmax", "ymax"].map((k) => stat(g, `bbox.${k}`)), lo = (t) => Number(t?.min_value ?? t?.min), hi = (t) => Number(t?.max_value ?? t?.max);
-      if (over(lo(x0), lo(y0), hi(x1), hi(y1))) for (const r of await parquetReadObjects({ file, metadata, compressors, rowStart: start, rowEnd: start + rows, columns: ["bbox", ...columns] })) if (over(r.bbox.xmin, r.bbox.ymin, r.bbox.xmax, r.bbox.ymax)) rows_.push(r);
+      // A part that says nothing about its box is always read, and so is its file.
+      const at = [lo(x0), lo(y0), hi(x1), hi(y1)].map((v, k) => (Number.isFinite(v) ? v : k < 2 ? -Infinity : Infinity));
+      reach = reach.map((v, k) => (k < 2 ? Math.min : Math.max)(v, at[k]));
+      if (over(...at)) for (const r of await parquetReadObjects({ file, metadata, compressors, rowStart: start, rowEnd: start + rows, columns: ["bbox", ...columns] })) if (over(r.bbox.xmin, r.bbox.ymin, r.bbox.xmax, r.bbox.ymax)) rows_.push(r);
       start += rows;
     }
+    if (reach.every(Number.isFinite)) whole.set(url, reach);
     return rows_;
   };
   // Eight files at a time, and always handed on in the same order.
   for (let i = 0; i < urls.length; i += 8) for (const rows of await Promise.all(urls.slice(i, i + 8).map(read))) rows.forEach(visit);
+  if (whole.size > before) { mkdirSync(cacheDir, { recursive: true }); writeFileSync(kept, JSON.stringify([...whole])); }
 }
 
 /** What `take` makes of every building inside a box of [south, west, north, east]. */

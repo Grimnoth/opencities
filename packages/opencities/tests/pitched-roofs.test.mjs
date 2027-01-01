@@ -1,13 +1,34 @@
 import assert from "node:assert/strict";
+import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { test } from "node:test";
+import { fileURLToPath } from "node:url";
+import { checkPlace } from "../src/check.mjs";
 import { CONTRIBUTED } from "../src/engine/data.ts";
-import { partGeometry } from "../src/engine/parts.ts";
+import { partGeometry, ROOF } from "../src/engine/parts.ts";
 
 // 10 m from west to east and 14 m from south to north, 10 m high with a ridge along the middle and gutters at 6 m.
 const ring = [0, 0, 20, 0, 20, 28, 0, 28], house = (roof, group = 1, turn = 0) => [20, 0, roof, 8, turn, 4, "", "#8a4836", group, "w1", ...ring];
 /** Every corner, as where it is, what its wall or roof says, and what it belongs to. */
 const corners = (parts) => { const g = partGeometry(parts, () => 0, () => 0), [p, w, b] = ["position", "aWall", "aBuild"].map((k) => g.attributes[k].array); return Array.from({ length: p.length / 3 }, (_, i) => ({ x: p[i * 3], up: p[i * 3 + 1], y: -p[i * 3 + 2], u: w[i * 2], v: w[i * 2 + 1], facade: b[i * 4 + 2], tall: b[i * 4 + 3] })); };
 const least = (list, k) => Math.min(...list.map((c) => c[k])), most = (list, k) => Math.max(...list.map((c) => c[k]));
+
+test("a generated roof below its section base warns once without failing the place", (t) => {
+  const at = mkdtempSync(join(tmpdir(), "roof-fit-")), folder = join(at, "us/hanover"), file = join(folder, "scene.json");
+  const from = process.cwd();
+  t.after(() => { process.chdir(from); rmSync(at, { recursive: true, force: true }); });
+  process.chdir(fileURLToPath(new URL("../../..", import.meta.url)));
+  cpSync("places/us/hanover", folder, { recursive: true });
+  const scene = JSON.parse(readFileSync(file, "utf8")), before = checkPlace(folder);
+  const section = (top, base, roof, rise) => [top, base, roof, rise, ...house(roof).slice(4)];
+  scene.parts = [section(20, 12, ROOF.gable, 8), section(20, 0, 0, 200), section(20, 14, ROOF.gable, 8), section(18.2, 0, ROOF.slope, 23)];
+  writeFileSync(file, JSON.stringify(scene));
+  const { bad, over } = checkPlace(folder);
+  assert.deepEqual(bad, before.bad);
+  assert.equal(over.length, before.over.length + 1);
+  assert.match(over.at(-1), /2 roof sections.*w1.*parts\[3\].*2\.4 m/);
+});
 
 test("a pitched roof reaches past the walls, and a contributor's own shape doesn't", () => {
   for (const roof of [1, 3]) {

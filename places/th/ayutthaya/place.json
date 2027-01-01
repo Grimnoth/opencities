@@ -54,9 +54,9 @@
   "counts": {
     "mapped": 53760,
     "drawn": 30000,
-    "recorded": 1,
+    "recorded": 27314,
     "floors": 31,
-    "guessed": 29968,
+    "guessed": 2655,
     "sections": 673,
     "bridges": 154,
     "trees": 47884,
@@ -109,6 +109,12 @@
       "license": "ODbL-1.0 (Microsoft); CC BY 4.0, also offered under ODbL-1.0 (Google)",
       "url": "https://docs.overturemaps.org/attribution/",
       "used": "Houses that OpenStreetMap doesn't have"
+    },
+    {
+      "name": "Google Research, Open Buildings 2.5D Temporal (2023)",
+      "license": "CC BY 4.0, also offered under ODbL-1.0",
+      "url": "https://sites.research.google/gr/open-buildings/temporal/",
+      "used": "Heights that nobody recorded"
     }
   ]
 }

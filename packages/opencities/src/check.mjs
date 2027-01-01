@@ -14,6 +14,7 @@ import { motorLanes } from "./engine/traffic.ts";
 import { airportPaving } from "./builder/pavement.mjs";
 import { OSM, RUNWAYS } from "./builder/airports.mjs";
 import { groundOf } from "./engine/hills.ts";
+import { ROOF } from "./engine/parts.ts";
 import { systemsIn } from "./builder/stations.mjs";
 import { checkPlants, plantOf } from "./builder/plants.mjs";
 import { BUSY } from "./builder/roads.mjs";
@@ -322,7 +323,7 @@ export function checkSigns({ source, license, read, style, green, names, nodes, 
 
 /** How to put it right, without the number itself, because everybody can read what a check says. */
 const NUMBER = "Take it out, correct it on OpenStreetMap too, and never write it in the pull request";
-const SHOP = ["id", "name", "kind", "at", "cuisine", "address", "website", "hours", "level", "checked"];
+const SHOP = ["id", "name", "signName", "kind", "at", "cuisine", "address", "website", "hours", "level", "checked"];
 /** `street.json` is made by a command, so only its shape is checked. */
 export function checkStreet({ source, read, shops, timeZone, raised, buried, paths }, { center, reach }) {
   if (!/OpenStreetMap/.test(source ?? "") || !DAY.test(read ?? "") || !Array.isArray(shops)) return ["must be made with npm run street"];
@@ -345,10 +346,12 @@ export function checkStreet({ source, read, shops, timeZone, raised, buried, pat
     ids.add(s.id);
     for (const k of Object.keys(s)) if (!SHOP.includes(k)) say(`"${k}" isn't a field we use`);
     if (!text(s.name, 200) || !text(s.kind, 100)) say("needs a name and a kind");
+    if (s.signName !== undefined && !text(s.signName, 200)) say("needs a valid storefront name");
     if (!spot(s.at) || Math.max(...to({ lat: s.at[0], lon: s.at[1] }).map(Math.abs)) > reach * 2 + 200) say("is outside this map");
     if (s.website !== undefined) say(link(s.website, "website"));
     if (typeof s.address === "string" && phoneIn(s.address)) say(`its address holds a phone number. ${NUMBER}`);
     if (typeof s.name === "string" && nameOnly(s.name) !== s.name) say(`its name holds a phone number or an email address. ${NUMBER}`);
+    if (typeof s.signName === "string" && nameOnly(s.signName) !== s.signName) say(`its storefront name holds a phone number or an email address. ${NUMBER}`);
   }
   return bad;
 }
@@ -1031,6 +1034,23 @@ export function checkInterior(x, file, known, { use, homes = [] } = {}) {
 
 /** Credits under other terms, and what was learned while building the place. */
 const NOTES = /^((SOURCES|LESSONS)\.md|layers\.json)$/;
+const pitched = new Set([ROOF.point, ROOF.dome, ROOF.gable, ROOF.slope, ROOF.mansard, ROOF.vault]);
+
+function roofAdvice(parts) {
+  let count = 0, worst = 0, index;
+  for (const [i, [top, base, roof, rise]] of parts.entries()) {
+    if (!pitched.has(roof)) continue;
+    // Packed heights are in half meters, sometimes fractional in survey imports.
+    const below = (base + rise - top) / 2;
+    if (!(below > 1e-6)) continue;
+    count++;
+    if (below > worst) { worst = below; index = i; }
+  }
+  if (!count) return null;
+  const id = parts[index][9];
+  return `scene.json: ${count} roof section${count === 1 ? "" : "s"} with eaves below the section base. Check the roof fit against the source, starting with ${id ? `${id} ` : ""}parts[${index}] (${+worst.toFixed(3)} m below)`;
+}
+
 export function checkPlace(folder) {
   const bad = [], over = [], say = (where, m) => bad.push(`${where}: ${m}`), read = (f) => JSON.parse(readFileSync(join(folder, f), "utf8"));
   let place, scene, size = 0;
@@ -1045,6 +1065,8 @@ export function checkPlace(folder) {
   try { place = read("place.json"); scene = read("scene.json"); if (existsSync(join(folder, "facts.json"))) read("facts.json"); } catch (e) { return { bad: [`${folder}: ${e.message}`], over, edits: 0 }; }
   try { size = downloadOfPlace(folder); } catch (e) { say(existsSync(join(folder, "airports.json")) ? "airports.json" : "sites.json", e.message); }
   if (size > DOWNLOAD) over.push(`size: opening this place downloads ${(size / MB).toFixed(1)} MB, over the goal of ${DOWNLOAD / MB} MB. It can go in as it is, and anyone can make it lighter later`);
+  const roofs = roofAdvice(scene.parts ?? []);
+  if (roofs) over.push(roofs);
   const detailed = existsSync(join(folder, "models")) ? readdirSync(join(folder, "models")).filter((f) => f.endsWith(".json")).map((f) => read(`models/${f}`)).filter((m) => m.near).map((m) => m.id) : [], files = existsSync(join(folder, "near")) ? readdirSync(join(folder, "near")).filter((f) => f !== ".DS_Store") : [];
   for (const m of checkNear(detailed, files, (f) => readFileSync(join(folder, "near", f)))) say("near", m);
   if (existsSync(join(folder, NOTED))) try { for (const m of checkLayers(read(NOTED))) say(NOTED, m); } catch (e) { say(NOTED, e.message); }

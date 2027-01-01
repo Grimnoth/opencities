@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import * as THREE from "three";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import test from "node:test";
+import { shopsFrom } from "../src/builder/street.mjs";
 import { flatten } from "../src/engine/data.ts";
 import { groundOf } from "../src/engine/hills.ts";
 import { solidsOf } from "../src/engine/pick.ts";
@@ -79,7 +80,7 @@ test("a lamp knows its own street", () => assert.equal(streetOf(roadsOf([[12, -4
 
 function signFixture(t, centers, records, upstairs) {
   t.mock.method(performance, "now", () => 0);
-  const pen = { measureText: (text) => ({ width: text.length * 10 }), fillRect() {}, strokeRect() {}, fillText() {} };
+  const painted = [], pen = { measureText: (text) => ({ width: text.length * 10 }), fillRect() {}, strokeRect() {}, fillText(text) { painted.push(text); } };
   const doc = globalThis.document;
   globalThis.document = { createElement: () => ({ getContext: () => pen }) };
   t.after(() => { if (doc) globalThis.document = doc; else delete globalThis.document; });
@@ -96,8 +97,24 @@ function signFixture(t, centers, records, upstairs) {
     for (let i = 0; i < p.count; i++) if (p.getZ(i)) y = Math.min(y, p.getY(i));
     return y;
   };
-  return { shops, blocks, follow, lowest };
+  return { shops, blocks, follow, lowest, painted };
 }
+
+test("Insadong Geujib paints its local name but opens its English card, including legacy sign fallback", (t) => {
+  // OpenStreetMap node 5186409376 in Seoul.
+  const [insadong] = shopsFrom([{
+    type: "node", id: 5186409376, lat: 37.57445, lon: 126.98454,
+    tags: { name: "인사동그집", "name:en": "Insadong Geujib", amenity: "restaurant" },
+  }]);
+  const { shops, blocks, follow, painted } = signFixture(t, [0, 40], [insadong, { name: "Legacy Cafe" }]);
+  follow(blocks);
+  assert.deepEqual(painted, ["인사동그집", "Legacy Cafe"]);
+  const sign = shops.up().find((s) => s.shop.id === "n5186409376");
+  assert.ok(sign.wide < shops.up().find((s) => s.shop.name === "Legacy Cafe").wide);
+  const { x, y, z, nx, nz } = sign;
+  const ray = new THREE.Ray(new THREE.Vector3(x + nx * 4, y, z + nz * 4), new THREE.Vector3(-nx, 0, -nz));
+  assert.equal(shops.under(ray, () => false)?.name, "Insadong Geujib");
+});
 
 test("a chain's shop window looks like any other shop's, and leaves with its wall", (t) => {
   const { blocks, follow, lowest } = signFixture(t, [0], [{ kind: "convenience", name: "7-Eleven" }]);

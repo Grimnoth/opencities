@@ -1,0 +1,178 @@
+{
+  "id": "gh/tamale",
+  "name": "Tamale",
+  "region": "Northern Region",
+  "country": "Ghana",
+  "names": {
+    "zh": {
+      "name": "塔馬利",
+      "region": "北部大區"
+    },
+    "es": {
+      "name": "Tamale",
+      "region": "Región Norte"
+    },
+    "fr": {
+      "name": "Tamalé",
+      "region": "Région du Nord"
+    },
+    "ja": {
+      "name": "タマレ",
+      "region": "ノーザン州"
+    },
+    "de": {
+      "name": "Tamale",
+      "region": "Nordregion"
+    },
+    "pt": {
+      "name": "Tamale",
+      "region": "Região Norte"
+    },
+    "it": {
+      "name": "Tamale",
+      "region": "Regione Settentrionale"
+    },
+    "ko": {
+      "name": "타말레",
+      "region": "북부주"
+    },
+    "hi": {
+      "name": "Tamale",
+      "region": "Northern Region"
+    },
+    "pl": {
+      "name": "Tamale",
+      "region": "Region Północny"
+    },
+    "ru": {
+      "name": "Тамале",
+      "region": "Северный регион"
+    },
+    "he": {
+      "name": "טאמאלה",
+      "region": "Northern Region"
+    },
+    "fi": {
+      "name": "Tamale",
+      "region": "Northern"
+    },
+    "ar": {
+      "name": "تامالي",
+      "region": "الإقليم الشمالي"
+    },
+    "id": {
+      "name": "Tamale",
+      "region": "Region Utara"
+    },
+    "tr": {
+      "name": "Tamale",
+      "region": "Kuzey Bölgesi"
+    },
+    "vi": {
+      "name": "Tamale",
+      "region": "Northern Region"
+    },
+    "ne": {
+      "name": "Tamale",
+      "region": "Northern Region"
+    },
+    "th": {
+      "name": "Tamale",
+      "region": "Northern Region"
+    }
+  },
+  "kind": "city",
+  "center": [
+    9.406,
+    -0.842
+  ],
+  "reach": 4500,
+  "population": 950124,
+  "populationSource": "https://www.openstreetmap.org/node/30933440",
+  "qualifies": "Tamale has about 950,124 people.",
+  "osm": "node/30933440",
+  "wikidata": "Q217040",
+  "within": null,
+  "alone": {
+    "source": "https://www.openstreetmap.org/node/30933440",
+    "checked": "2027-01-01"
+  },
+  "style": "tamale",
+  "maintainers": [
+    "dickinsonre"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 72169,
+    "drawn": 26000,
+    "recorded": 2,
+    "floors": 13,
+    "guessed": 25985,
+    "sections": 41,
+    "bridges": 25,
+    "trees": 35455,
+    "mappedTrees": 176,
+    "joined": 46169,
+    "blocks": 29248
+  },
+  "relief": 61,
+  "built": "2027-01-01",
+  "added": "2027-01-01",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "landmarks": [
+    {"id":"w155694585","name":"Tamale Central Mosque","wikidata":"Q116982515","names":{}},
+    {"id":"w154370909","name":"Cathedral of Our Lady of the Annunciation"},
+    {"id":"w154225765","name":"Anbariya Mosque"},
+    {"id":"w169028307","name":"Mallam Basha's Mosque"},
+    {"id":"w553531216","name":"Aliu Mahama Stadium","wikidata":"Q928853","shape":[{"ends":[[9.4095,-0.8616],[9.4113,-0.8616]],"width":190,"low":62,"high":90}],"names":{"zh":"塔马利球场","es":"Estadio Tamale","fr":"Tamale Stadium","de":"Tamale-Stadion","pt":"Estádio Tamale","pl":"Tamale Stadium","ru":"Стадион Тамале","ar":"ملعب تامالي","id":"Stadion Tamale"}}
+  ],
+  "view": {
+    "at": [
+      9.40129,
+      -0.84134
+    ],
+    "facing": 25,
+    "distance": 125,
+    "rise": 0.32
+  },
+  "walk": {
+    "at": [
+      9.40141,
+      -0.84124
+    ],
+    "facing": 20,
+    "rise": 0.1
+  },
+  "private": [
+    "r17563302",
+    "r19210907",
+    "r19228239",
+    "r19268485",
+    "w1103865759",
+    "w1103865760",
+    "w1164060825",
+    "w1184719016",
+    "w226993017",
+    "w543005926",
+    "w555707591",
+    "w555707604",
+    "w850721285",
+    "w963195446",
+    "w963195447",
+    "w963860064",
+    "w985526195"
+  ]
+}

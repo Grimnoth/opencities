@@ -1,0 +1,163 @@
+{
+  "id": "gh/elmina",
+  "name": "Elmina",
+  "region": "Central Region",
+  "country": "Ghana",
+  "names": {
+    "zh": {
+      "name": "Elmina",
+      "region": "中部大區"
+    },
+    "es": {
+      "name": "Elmina",
+      "region": "Región Central"
+    },
+    "fr": {
+      "name": "Elmina",
+      "region": "Région du Centre"
+    },
+    "ja": {
+      "name": "Elmina",
+      "region": "セントラル州"
+    },
+    "de": {
+      "name": "Elmina",
+      "region": "Zentralregion"
+    },
+    "pt": {
+      "name": "Elmina",
+      "region": "Central"
+    },
+    "it": {
+      "name": "Elmina",
+      "region": "Regione Centrale"
+    },
+    "ko": {
+      "name": "Elmina",
+      "region": "중앙주"
+    },
+    "hi": {
+      "name": "Elmina",
+      "region": "Central Region"
+    },
+    "pl": {
+      "name": "Elmina",
+      "region": "Region Centralny"
+    },
+    "ru": {
+      "name": "Elmina",
+      "region": "Центральный регион"
+    },
+    "he": {
+      "name": "Elmina",
+      "region": "Central Region"
+    },
+    "fi": {
+      "name": "Elmina",
+      "region": "Centralin hallintoalue"
+    },
+    "ar": {
+      "name": "Elmina",
+      "region": "الإقليم الأوسط"
+    },
+    "id": {
+      "name": "Elmina",
+      "region": "Region Tengah"
+    },
+    "tr": {
+      "name": "Elmina",
+      "region": "Merkez Bölgesi"
+    },
+    "vi": {
+      "name": "Elmina",
+      "region": "Central Region"
+    },
+    "ne": {
+      "name": "Elmina",
+      "region": "Central Region"
+    },
+    "th": {
+      "name": "Elmina",
+      "region": "Central Region"
+    }
+  },
+  "kind": "city",
+  "center": [
+    5.087,
+    -1.35
+  ],
+  "reach": 2500,
+  "population": null,
+  "populationSource": null,
+  "qualifies": "Elmina is a city, a town or a village.",
+  "osm": "node/240023188",
+  "wikidata": "Q968662",
+  "within": null,
+  "alone": {
+    "source": "https://www.openstreetmap.org/node/240023188",
+    "checked": "2027-01-01"
+  },
+  "style": "elmina",
+  "maintainers": [
+    "dickinsonre"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 2322,
+    "drawn": 2322,
+    "recorded": 0,
+    "floors": 2,
+    "guessed": 2320,
+    "sections": 3,
+    "bridges": 0,
+    "trees": 16,
+    "mappedTrees": 0
+  },
+  "relief": 33,
+  "built": "2027-01-01",
+  "added": "2027-01-01",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "dickinsonre",
+      "license": "CC0-1.0",
+      "url": "https://github.com/dickinsonre/opencities",
+      "used": "Shape of Elmina Castle"
+    }
+  ],
+  "landmarks": [
+    {"id":"w541676273","name":"Elmina Castle","wikidata":"Q1438772","names":{"zh":"埃爾米納城堡","es":"San Jorge de la Mina","fr":"Saint-Georges-de-la-Mine","ja":"エルミナ城","de":"Fort São Jorge da Mina","pt":"Fort São Jorge da Mina","it":"Elmina Castle","ko":"엘미나성","pl":"Zamek w Elminie","ru":"Сан-Жоржи-да-Мина","he":"מצודת אלמינה","ar":"قلعة المينا","id":"Kastil Elmina","tr":"Elmina Kalesi"}},
+    {"id":"w1202049151","name":"Fort St Jago","wikidata":"Q478471","names":{"zh":"圣徒加勾堡","fr":"Fort Saint Jago","de":"Fort Sao Jago da Mina","pt":"Forte de São Tiago","it":"Fort Coenraadsburg","pl":"Fort Coenraadsburg","ru":"Форт Святого Иакова в Элмине","tr":"Coenraadsburg Kalesi"}},
+    {"id":"w739748721","name":"St Joseph's Basilica","wikidata":"Q24906755","names":{"de":"Basilika St. Josef","id":"Basilika Santo Yosef, Elmina"}},
+    {"id":"w1040425396","name":"Bethel Methodist Church","wikidata":"Q115619943","names":{}},
+    {"id":"w442357518","name":"Dutch Cemetery","wikidata":"Q12056790","names":{"zh":"荷兰公墓","es":"Cementerio holandés de Elmina","de":"Niederländischer Friedhof in Elmina"}}
+  ],
+  "view": {
+    "at": [
+      5.08312,
+      -1.34763
+    ],
+    "facing": 228,
+    "distance": 185,
+    "rise": 0.36
+  },
+  "walk": {
+    "at": [
+      5.08329,
+      -1.3474
+    ],
+    "facing": 225,
+    "rise": 0.06
+  }
+}
