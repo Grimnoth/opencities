@@ -1,0 +1,19 @@
+{
+  "source": "OpenStreetMap contributors and Wikidata",
+  "license": "ODbL",
+  "read": "2027-01-01",
+  "buildings": {
+    "w1413789218": {
+      "entry": "free"
+    },
+    "w1441570863": {
+      "hours": "Su-Fr 10:00-17:00"
+    },
+    "w1453811545": {
+      "hours": "Mo-Fr 09:00-17:00"
+    },
+    "w718281556": {
+      "address": "17 Semara-pakdihawa Road"
+    }
+  }
+}

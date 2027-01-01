@@ -11,7 +11,7 @@ import { sceneryPlan } from "./scenery-plan.ts";
 import { demandFor, prepareDemand } from "./demand.ts";
 import { stream, type Mounted } from "./tiles.ts";
 import { zeroOf } from "./sea.mjs";
-import { squaresFrom, unpack } from "./pack.ts";
+import { baseOf, squaresFrom, unpack } from "./pack.ts";
 import { eyeOf, fovFor, homeOf } from "./opening.ts";
 import { boxesOf } from "./own-lines.ts";
 import { bringIn, cut, listed, turnOf, type Rows, type Spot, type Squares } from "./squares.ts";
@@ -249,7 +249,7 @@ async function start(el: HTMLElement, { place: id, base = "https://opencities.de
     early.clear();
     return all.base;
   };
-  const data = plan ? await large<SceneData>(`${within}/${plan.packed ? "base-packed" : "base"}.json`, undefined, plan.stream ? { integrity: plan.baseIntegrity } : undefined, askFirst).then(unpack).then((data) => {
+  const data = plan ? await large<SceneData>(`${within}/${baseOf(plan)}.json`, undefined, plan.stream ? { integrity: plan.baseIntegrity } : undefined, askFirst).then(unpack).then((data) => {
     if (plan.stream && (!data || data.reach !== place.reach || !["buildings", "stadiums", "roads", "green", "water", "land", "piers", "islands"].every((k) => Array.isArray(data[k as keyof SceneData])))) throw new Error("This map's base is invalid.");
     return data;
   }).catch((error) => {
@@ -1225,7 +1225,7 @@ async function start(el: HTMLElement, { place: id, base = "https://opencities.de
     if (!rails) return false;
     const car = rails.pickTrain(ray);
     if (!car || car.distance > city.far.value * 1.25 || city.behindDeck(ray, car.distance)
-      || !trainInView(ray, car.distance, obstacles(), city.ground, rails.group)) return false;
+      || !trainInView(ray, car.distance, obstacles(), city.ground, rails.group, rails.footing.cut)) return false;
     select(null, false, true);
     focusHeight = undefined;
     // Look steeply along the tracks to keep the train visible between towers on the Loop.
@@ -1451,7 +1451,11 @@ async function start(el: HTMLElement, { place: id, base = "https://opencities.de
   const railways = () => Promise.all([place.rails ? get<import("./rails.ts").Rails>("rails.json") : null, place.lifts ? get<import("./gondolas.ts").Lifts>("lifts.json").catch(() => null) : null])
     .then(([rails, lifts]) => (rails || lifts) && city.addRails(rails, lifts, place.center, breath, prepare, place.id, drawn)).then(wake, () => {});
   // Tracks and trains wait until the first view is up, so they never slow it down.
-  if (place.rails || place.lifts) { void railways(); view.addEventListener("webglcontextrestored", () => void railways()); }
+  let laying: Promise<void> | undefined;
+  if (place.rails || place.lifts) {
+    laying = railways();
+    view.addEventListener("webglcontextrestored", () => { laying = railways(); });
+  }
   if (place.footpaths) void get<import("./footpaths.ts").FootpathFile>("footpaths.json").then((file) => city.addFootpaths(file, place.center, breath, prepare)).then(wake, () => {});
   if (place.piers) void get<import("./piers.ts").PierFile>("piers.json").then((file) => city.addPiers(file, place.center, breath, prepare)).then(async () => { wake(); if (place.boats) await city.addBoats(await get<import("./boats.ts").BoatFile>("boats.json"), prepare); }).then(wake, () => {});
   if (place.ports) void get<import("./ports.ts").YardFile>("yards.json").then((file) => city.addPorts(file, prepare)).then(wake, () => {});
@@ -1470,8 +1474,9 @@ async function start(el: HTMLElement, { place: id, base = "https://opencities.de
 
   return {
     place, facts, edits, sights: parkSights,
-    /** Load all building squares. Scenery still follows the camera. */
-    complete,
+    /** Load all building squares and wait for the railway to finish staging.
+     * Building links and walking only need the squares. Scenery still follows the camera. */
+    complete: async () => { await Promise.all([complete(), laying]); },
     /**
      * What the map says about each street: its name, direction, lanes, speed limit, sidewalks and bike lanes. Null when this place doesn't have it.
      * The file is downloaded the first time someone asks, never while the place opens. A failed download can be tried again.

@@ -75,6 +75,20 @@ test("Chicago: both MD-W cab bogies sit on the Canal Street grooves at 68.27 sec
   assert.deepEqual(at, [921.494137, 950.929490, 968.822785, 975.123579]);
 });
 
+test("Canal Street stays level across the sidewalk before the tracks descend", () => {
+  const roads = [[9, -3314, 94, -3321, 266]];
+  const data = { tracks: [[1, -16603, 1241, 0, 62, -99, 0, 138, -260, -13]] };
+  const paved = pavedTracks(data, roads, flat, chicagoAtGrade([41.88639671, -87.61990991]));
+  const [street, approach] = paved.tracks.map((t) => lineOf(t, 1));
+  assert.ok(street.at(-1).x > -1648, "the cutting starts beyond the sidewalk");
+  assert.deepEqual(approach[0], street.at(-1));
+  assert.equal(approach.at(-1).y, -1.3);
+  const line = lineOf(data.tracks[0], 1), distance = (a, b) => Math.hypot(a.x - b.x, a.z - b.z);
+  const turn = distance(line[0], line[1]), at = [0, turn, turn + distance(line[1], line[2])];
+  const support = paved.supports(line, at, 0.12);
+  assert.ok(Math.abs(support(turn + distance(line[1], approach[0])) - 0.07) < 1e-6);
+});
+
 test("street-running rails follow the pavement across bends and stop at the street ends", () => {
   const ground = (x, z) => 6 + 0.02 * x - 0.01 * z;
   const split = embeddedRails([[6, -20, 40, 0, 40, 20, 40, 40, 60]], ground);

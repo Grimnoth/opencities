@@ -1,11 +1,13 @@
 import type { SceneData } from "./build.ts";
 import { roadsOf, type Piece } from "./explore/roads.ts";
+import { sidewalkWidth } from "./explore/sidewalk-width.ts";
 import { FREEWAY } from "./freeways.ts";
 import type { Ground } from "./hills.ts";
 import { lineOf, PROUD, STREET, type Point, type Rails } from "./rails.ts";
 
 /** `embedded[i]` is true from line[i] to line[i + 1] where only grooves in the street show. */
-type RailLine = { line: Point[]; embedded: boolean[] };
+type RailPoint = Point & { surveyY?: number };
+type RailLine = { line: RailPoint[]; embedded: boolean[] };
 /** A crossing can cover several tracks, and its recorded spot isn't always on the centerline. */
 const SITE = 24;
 
@@ -47,7 +49,7 @@ export function embeddedRails(roads: SceneData["roads"], ground: Ground, atGrade
     const plain = { line, embedded: [] };
     // Tunnels have no drawn track, and kinds 2–6 have their own deck.
     if (kind > 1 || !local.length || line.length < 2) return plain;
-    streets ??= roadsOf(local);
+    const net = streets ??= roadsOf(local);
     const points = [line[0]], embedded: boolean[] = [];
     for (let i = 1; i < line.length; i++) {
       const a = line[i - 1], b = line[i];
@@ -60,7 +62,7 @@ export function embeddedRails(roads: SceneData["roads"], ground: Ground, atGrade
         return gap >= -0.1 && gap <= 0.8;
       };
       const spans: { from: number; to: number }[] = [];
-      for (const road of streets.near((a.x + b.x) / 2, (a.z + b.z) / 2, long / 2 + reach)) {
+      for (const road of net.near((a.x + b.x) / 2, (a.z + b.z) / 2, long / 2 + reach)) {
         if (road.width < 4 || road.width === FREEWAY) continue;
         const span = onRoad(road, a, dx, dz, long);
         if (!span) continue;
@@ -86,6 +88,22 @@ export function embeddedRails(roads: SceneData["roads"], ground: Ground, atGrade
     }
     if (!embedded.includes(true)) return plain;
 
+    // A surveyed crossing can end right where a cutting starts. Keep the
+    // sidewalk on the crossing too, then descend to the next survey point.
+    const sidewalk = (a: Point, b: Point) => {
+      if (!atGrade || b.y >= ground(b.x, b.z) - 0.1) return;
+      const long = Math.hypot(b.x - a.x, b.z - a.z), dx = (b.x - a.x) / long, dz = (b.z - a.z) / long;
+      let end = 0;
+      for (const road of net.near(a.x, a.z, reach + sidewalkWidth(reach * 2))) {
+        if (road.width < 4 || road.width === FREEWAY || Math.abs(dx * road.dz - dz * road.dx) < 0.25) continue;
+        const walk = onRoad({ ...road, width: road.width + 2 * sidewalkWidth(road.width) }, a, dx, dz, long);
+        if (walk?.from === 0 && walk.to < long) end = Math.max(end, walk.to);
+      }
+      if (!end) return;
+      const x = a.x + dx * end, z = a.z + dz * end;
+      return { x, z, y: ground(x, z) + PROUD, surveyY: a.y + (b.y - a.y) * end / long };
+    };
+
     // Drop to pavement only at the curb, not all the way from the preceding survey point (sometimes hundreds of meters away).
     const out: RailLine = { line: [], embedded: [] };
     for (let i = 0; i < points.length; i++) {
@@ -99,6 +117,12 @@ export function embeddedRails(roads: SceneData["roads"], ground: Ground, atGrade
         out.embedded.push(after);
       };
       if (!after) {
+        const walk = before ? sidewalk(p, q) : embedded[i + 1] && sidewalk(q, p);
+        if (walk) {
+          out.line.push(walk);
+          out.embedded.push(!!before, !before);
+          continue;
+        }
         if (before && long > 2) between(Math.min(0.5, 2 / long));
         if (embedded[i + 1] && long > (before ? 4 : 2)) between(Math.max(0.5, 1 - 2 / long));
       }
@@ -108,7 +132,7 @@ export function embeddedRails(roads: SceneData["roads"], ground: Ground, atGrade
   };
 }
 
-type Support = { a: Point; b: Point; streetA: boolean; streetB: boolean };
+type Support = { a: RailPoint; b: RailPoint; streetA: boolean; streetB: boolean };
 
 /** Project the actual rail heads and their short approaches onto a route once. Its survey
  * can omit a bend in the track, so clipping the road against the route again would move the curb. */
@@ -151,7 +175,8 @@ function supportsOf(pieces: Support[]) {
         const height = (d: number) => {
           const t = (d - u) / (v - u), y = a.y + (b.y - a.y) * t;
           // Don't pick up a neighboring line or a bridge crossing the same street.
-          if (Math.hypot(a.x + (b.x - a.x) * t - p.x - dx * d, a.z + (b.z - a.z) * t - p.z - dz * d) > 0.5 || Math.abs(y - p.y - (q.y - p.y) * d / long) > 0.8) return;
+          const survey = (a.surveyY ?? a.y) * (1 - t) + (b.surveyY ?? b.y) * t;
+          if (Math.hypot(a.x + (b.x - a.x) * t - p.x - dx * d, a.z + (b.z - a.z) * t - p.z - dz * d) > 0.5 || Math.abs(survey - p.y - (q.y - p.y) * d / long) > 0.8) return;
           return y + lift * ((streetA ? 0 : 1 - t) + (streetB ? 0 : t));
         };
         const start = height(from), end = height(to);

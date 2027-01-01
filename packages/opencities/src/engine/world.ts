@@ -134,7 +134,7 @@ export function mountWorld(el: HTMLElement, { base = "/world", camera: start, on
     nodes.set(keyOf(zoom, x, y), { key: keyOf(zoom, x, y), zoom, x, y, entry, box: new THREE.Box3(new THREE.Vector3(x0, -20, z0), new THREE.Vector3(x0 + wide, 320, z0 + deep)) });
   };
   const crowns = treeShapes(), leaves = [0, 1].map((simple) => new THREE.ShaderMaterial({ defines: { PHOTO: 1, HILLS: 1 }, vertexShader: treeVertex, fragmentShader: treeFragment, uniforms: { ...shared, uGrown: grown, uSimple: { value: simple } } }));
-  const under = new THREE.ShaderMaterial({ vertexShader: treeShadowVertex, fragmentShader: shadowFragment, uniforms: { ...shared, uGrown: grown }, transparent: true, depthWrite: false, side: THREE.DoubleSide, stencilWrite: true, stencilRef: 1, stencilFunc: THREE.NotEqualStencilFunc, stencilZPass: THREE.ReplaceStencilOp });
+  const under = new THREE.ShaderMaterial({ vertexShader: treeShadowVertex, fragmentShader: shadowFragment, uniforms: { ...shared, uGrown: grown }, transparent: true, depthWrite: false, side: THREE.DoubleSide, stencilWrite: true, stencilRef: 1, stencilFuncMask: 1, stencilFunc: THREE.NotEqualStencilFunc, stencilZPass: THREE.ReplaceStencilOp });
 
   const mount = (key: string, { tile, photo }: { tile: Tile; photo: THREE.Texture }) => {
     const node = nodes.get(key)!, full = node.zoom === FULL, span = spanOf(node.zoom, node.x, node.y), [x0, z0, wide, deep] = span, look = tileLook(tile.look);
