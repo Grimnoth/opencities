@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -30,6 +31,27 @@ test("counts the changed places and where the drawing code is seen, two in a job
   assert.deepEqual(count(["site/scripts/release.mjs", "docs/reviewing.md"]), []);
   const many = count(big.map((n) => `places/us/${n}/scene.json`)).flatMap((g) => g.split(" "));
   assert.equal(many.length, 8); assert.equal(new Set(many).size, 8);
+});
+
+test("only planned places reach the summary and pack, and neither input can repeat a count", () => {
+  const script = fileURLToPath(new URL("../scripts/frames-bundle.mjs", import.meta.url));
+  const row = (place) => ({ place, side: "b", visits: [{ shapes: 5e6, parts: { turn: { draws: 700, triangles: 1e6 } } }] });
+  function answer(count, places) {
+    const cwd = checkout("answer", { "counts/counts.json": { results: places.map(row) }, summary: "", output: "" });
+    const env = { COUNT: JSON.stringify(count), GITHUB_STEP_SUMMARY: "summary", GITHUB_OUTPUT: "output" };
+    const result = spawnSync(process.execPath, [script, "decide", "counts"], { cwd, env, input: "", encoding: "utf8" });
+    return { ...result, summary: readFileSync(join(cwd, "summary"), "utf8"), output: readFileSync(join(cwd, "output"), "utf8") };
+  }
+  const paris = "fr/paris", good = answer([paris], [paris, "gb/london"]);
+  assert.equal(good.status, 0, good.stderr);
+  assert.match(good.summary, /\| fr\/paris \|/);
+  assert.doesNotMatch(good.summary + good.output, /gb\/london/);
+  assert.match(good.output, /time=.*fr\/paris/);
+  for (const bad of [answer(["fr/../paris"], []), answer([paris], [paris, "gb/london\nextra"]),
+    answer([paris, paris], [paris]), answer([paris], [paris, paris])]) {
+    assert.notEqual(bad.status, 0);
+    assert.equal(bad.summary + bad.output, "");
+  }
 });
 
 test("an older prepare.mjs gets the same PREPARE_ONLY line as this one", () => {

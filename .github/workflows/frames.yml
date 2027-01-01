@@ -127,6 +127,15 @@ jobs:
           sparse-checkout: /site/scripts/
           sparse-checkout-cone-mode: false
           persist-credentials: false
+      # Give the record its own notice quota before reading any counts.
+      - name: Record the comparison
+        shell: bash
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          base=$(git merge-base "$BASE_SHA" "$HEAD_SHA")
+          test "$base" = "$BASE"
+          printf '::notice title=Speed comparison::%s %s %s %s\n' "$PR_NUMBER" "${GITHUB_BASE_REF//%/%25}" "$base" "$HEAD_SHA"
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           path: tool
@@ -140,7 +149,16 @@ jobs:
           path: counts
       - id: decide
         shell: bash # Stops when `git diff` fails
-        run: git diff --name-only --no-renames "$BASE" "$HEAD_SHA" | node tool/site/scripts/frames-bundle.mjs decide counts
+        run: |
+          # Even parser errors can quote artifact contents. Only the heading is a command.
+          token=$(openssl rand -hex 16)
+          echo "::stop-commands::$token"
+          trap 'echo "::$token::"' ERR
+          { git diff --name-only --no-renames "$BASE" "$HEAD_SHA" | node tool/site/scripts/frames-bundle.mjs decide counts; } 2>&1
+          trap - ERR
+          echo "::$token::"
+          IFS= read -r title < "$GITHUB_STEP_SUMMARY"
+          printf '::notice title=Speed test::%s\n' "${title#'### '}"
 
   # Both versions as finished files, for the Mac mini. It fetches them by itself: site/scripts/mini/fetch.mjs.
   pack:
