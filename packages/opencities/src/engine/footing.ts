@@ -185,6 +185,8 @@ export function footingOf({ tracks, platforms, viaducts = [] }: Pick<Rails, "tra
   const on = (x: number, z: number) => near(x, z).rails.some((k) => { if (all[k + 6] > 1) return false; const { far, past } = from(k, x, z); return far < 1.5 && !past; });
   return {
     beside, bank, cut, cuts, on, platformAt, covered,
+    // Layout visits the whole network. Walking only needs the cells around the visitor.
+    clearCache() { squares.clear(); boarding.clear(); },
     /** A boarding edge can fall outside the drawn bed, especially between narrow tracks. */
     boardingEdge({ x, y, z }: Point, out: number[]) {
       for (const k of near(x, z).rails) {

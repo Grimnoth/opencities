@@ -28,8 +28,9 @@ export const roofAt = (y: number, land: number) => Math.max(y + LEAST, Math.min(
 
 export type Edge = { wide: number; up: number; shared: boolean };
 type Four = [number, number, number, number];
-/** A piece of the floor of a cutting: the track it belongs to, its corners, and how high it is. */
-type Bed = { of: number; box: number[]; sides: number[]; y: number };
+// Keep double precision at shared edges without retaining an object and two
+// arrays per bed or a separate buffer per wall while the whole city is laid.
+const BED = 18, WALL_SIZE = 20;
 const ROOM = 16;
 const cell = (x: number, z: number) => Math.floor(x / ROOM) * 1e5 + Math.floor(z / ROOM);
 /** Ground this narrow between two tracks in a cutting goes, in meters. */
@@ -53,13 +54,15 @@ export function cuttings(ground: Ground, solid: (p: Point) => Corners, flat = fa
     }
     lids[used++] = p.x; lids[used++] = ground(p.x, p.z) + 0.18; lids[used++] = p.z;
   };
-  const beds = new Map<number, Bed[]>(), walls: Float64Array[] = [];
+  const beds = new Map<number, number[]>();
+  let floors = new Float64Array(0), walls = new Float64Array(0), floorEnd = 0, wallEnd = 0;
   /** The highest bed of another track over a spot, or -Infinity where the ground is. */
   const bedAt = (x: number, z: number, own?: number) => {
     let top = -Infinity;
-    for (const { of, box, sides, y } of beds.get(cell(x, z)) ?? []) {
-      if (y <= top || x < box[0] || x > box[1] || z < box[2] || z > box[3] || of === own) continue;
-      let left = false, right = false; for (let k = 0; k < 12; k += 3) { const side = sides[k] * x + sides[k + 1] * z + sides[k + 2]; if (side > 0) left = true; else if (side < 0) right = true; }
+    for (const i of beds.get(cell(x, z)) ?? []) {
+      const y = floors[i + 1];
+      if (y <= top || x < floors[i + 2] || x > floors[i + 3] || z < floors[i + 4] || z > floors[i + 5] || floors[i] === own) continue;
+      let left = false, right = false; for (let k = i + 6; k < i + BED; k += 3) { const side = floors[k] * x + floors[k + 1] * z + floors[k + 2]; if (side > 0) left = true; else if (side < 0) right = true; }
       if (!(left && right)) top = y;
     }
     return top;
@@ -148,11 +151,12 @@ export function cuttings(ground: Ground, solid: (p: Point) => Corners, flat = fa
     },
     /** Builds the walls beside open tracks. It comes last, when the beds of all tracks are known, because no wall stands where another track lies. */
     async finish(rest: () => Promise<void>, stands?: Ground) {
-      for (const [i, wall] of walls.entries()) {
-        if (i % 400 === 399) await rest();
-        drawWall(wall, stands);
+      for (let i = 0; i < wallEnd; i += WALL_SIZE) {
+        if (i / WALL_SIZE % 400 === 399) await rest();
+        drawWall(walls.subarray(i, i + WALL_SIZE), stands);
       }
-      walls.length = 0;
+      floors = walls = new Float64Array(0);
+      floorEnd = wallEnd = 0;
       beds.clear();
       if (used !== lids.length) lids = lids.slice(0, used);
     },
@@ -199,7 +203,20 @@ export function cuttings(ground: Ground, solid: (p: Point) => Corners, flat = fa
         }
         if (!roofed) {
           const ring = [beside(i, -wide(i, -1), 0), beside(j, -wide(j, -1), 0), beside(j, wide(j, 1), 0), beside(i, wide(i, 1), 0)], xs = ring.map((p) => p.x), zs = ring.map((p) => p.z), box = [Math.min(...xs), Math.max(...xs), Math.min(...zs), Math.max(...zs)];
-          const floor: Bed = { of: track, box, sides: ring.flatMap((a, k) => { const b = ring[(k + 1) % 4], u = b.x - a.x, w = b.z - a.z; return [-w, u, w * a.x - u * a.z]; }), y: (bed[i] + bed[j]) / 2 };
+          if (floorEnd === floors.length) {
+            const more = new Float64Array(floorEnd ? floorEnd * 2 : BED * 64);
+            more.set(floors);
+            floors = more;
+          }
+          const floor = floorEnd;
+          floors.set([track, (bed[i] + bed[j]) / 2, ...box], floor);
+          floorEnd += 6;
+          for (let k = 0; k < 4; k++) {
+            const a = ring[k], b = ring[(k + 1) % 4], u = b.x - a.x, w = b.z - a.z;
+            floors[floorEnd++] = -w;
+            floors[floorEnd++] = u;
+            floors[floorEnd++] = w * a.x - u * a.z;
+          }
           for (let x = Math.floor(box[0] / ROOM); x <= Math.floor(box[1] / ROOM); x++) for (let z = Math.floor(box[2] / ROOM); z <= Math.floor(box[3] / ROOM); z++) { const key = x * 1e5 + z, list = beds.get(key); if (list) list.push(floor); else beds.set(key, [floor]); }
         }
         for (const way of [-1, 1]) {
@@ -243,9 +260,15 @@ export function cuttings(ground: Ground, solid: (p: Point) => Corners, flat = fa
             // The wall stands a little over the street, and is lower where the cutting begins. Beside a higher track it only reaches up to that one, and beside one as low as this there is none.
             const high = [i, j].map((k, m) => Math.max(bed[k], edge[m] + PARAPET * Math.min(1, under[k] / 1.2)));
             // A closure here would keep the full track and both edges for just one wall.
-            walls.push(new Float64Array([track, gravel, at[i], at[j] - at[i],
+            if (wallEnd === walls.length) {
+              const more = new Float64Array(wallEnd ? wallEnd * 2 : WALL_SIZE * 64);
+              more.set(walls);
+              walls = more;
+            }
+            walls.set([track, gravel, at[i], at[j] - at[i],
               line[i].x, line[i].z, bed[i], wide(i, way), sides[i][0] * way, sides[i][1] * way, edge[0], high[0],
-              line[j].x, line[j].z, bed[j], wide(j, way), sides[j][0] * way, sides[j][1] * way, edge[1], high[1]]));
+              line[j].x, line[j].z, bed[j], wide(j, way), sides[j][0] * way, sides[j][1] * way, edge[1], high[1]], wallEnd);
+            wallEnd += WALL_SIZE;
           }
         }
       }

@@ -91,6 +91,7 @@ test("a wide underground platform supports walkers without opening the street", 
   const { ring, faces } = f.platform(0);
   for (const [a, b, c] of faces) dig.platform(ring[a], ring[b], ring[c], f.covered);
   assert.equal(dig.lids.length, 0);
+  f.clearCache();
   const world = worldOf([], flat, [], undefined, [], [], undefined, () => f);
   for (const z of [-2, -5, -8, -25]) {
     assert.equal(f.cut(20, z).roofed, true);
@@ -239,4 +240,21 @@ test("no wall and no block of ground stands between two tracks in one cutting", 
   assert.deepEqual(await between(9), { inner: [], open: true });
   const far = await between(20); assert.ok(far.inner.length > 0 && !far.open, "wide ground stays, with its walls");
   const step = await between(4, 2); assert.ok(step.inner.length > 0 && step.inner.every((q) => q.tall < 2.5), "a higher track has a wall under it, no higher than itself");
+});
+
+test("a long paired cutting keeps both outer walls and no inner ones across layout batches", async () => {
+  const ends = new Set(), dig = cuttings(flat, () => ({
+    quad(a, b, c, d, normal) {
+      if (!normal[2]) return;
+      assert.ok(a.z < 0 || a.z > 4);
+      ends.add(`${a.x},${Math.sign(normal[2])}`);
+    },
+  }));
+  const edge = { wide: 2.3, up: 0, shared: false };
+  for (const z of [0, 4]) {
+    const line = Array.from({ length: 129 }, (_, i) => ({ x: i * 4, y: -5, z }));
+    dig.add({ line, edges: line.map(() => [edge, edge]), sides: line.map(() => [0, 1]), dark: [], gravel: 20 });
+  }
+  await dig.finish(async () => {});
+  for (let x = 0; x < 512; x += 4) for (const side of [-1, 1]) assert.ok(ends.has(`${x},${side}`));
 });

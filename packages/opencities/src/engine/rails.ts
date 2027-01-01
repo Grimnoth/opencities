@@ -664,6 +664,7 @@ export async function buildRails(data: Rails, ground: Ground, skin: Skin, rest: 
   }
   await rest();
   await dug.finish(rest, footing.platformAt);
+  footing.clearCache();
   // Each look takes two rows of four numbers.
   const table = looks.length ? looks.flatMap((l) => [new THREE.Vector4(l.half, l.inner, l.tie, l.every), new THREE.Vector4(l.bed, l.middle, l.tires, 0)]) : [new THREE.Vector4(), new THREE.Vector4()];
   skin = { ...skin, defines: { ...skin.defines, LOOKS: table.length } };
