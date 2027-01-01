@@ -1,0 +1,104 @@
+{
+  "id": "np/tilottama",
+  "name": "Tilottama",
+  "region": "Lumbini Province",
+  "country": "Nepal",
+  "kind": "city",
+  "center": [
+    27.6258,
+    83.4658
+  ],
+  "reach": 6000,
+  "population": 149479,
+  "populationSource": "https://citypopulation.de/en/nepal/mun/admin/rupandehi/4916__tilottama/",
+  "qualifies": "Tilottama has about 149,479 people.",
+  "osm": "node/5964777597",
+  "style": "nepal",
+  "maintainers": [
+    "meravi"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 44784,
+    "drawn": 26000,
+    "recorded": 12,
+    "floors": 12,
+    "guessed": 25976,
+    "sections": 37,
+    "bridges": 6,
+    "trees": 46759,
+    "mappedTrees": 27,
+    "joined": 18784,
+    "blocks": 12036
+  },
+  "relief": 49,
+  "built": "2027-01-01",
+  "added": "2027-01-01",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "private": [
+    "w213328277",
+    "w329729453",
+    "w432585414",
+    "w434371019",
+    "w435102167",
+    "w435102169",
+    "w571050667",
+    "w571050671",
+    "w571050676",
+    "w591783947",
+    "w610242583",
+    "w612613582",
+    "w942761982",
+    "w980174448",
+    "w1396147080",
+    "w1593928939",
+    "w693160662",
+    "w1234566142",
+    "w772052457",
+    "n4940224422"
+  ],
+  "view": {
+    "at": [
+      27.6258,
+      83.4658
+    ],
+    "facing": 35,
+    "distance": 600,
+    "rise": 0.35
+  },
+  "landmarks": [
+    {
+      "id": "w1453811545",
+      "name": "Tilottama ward-3 Office"
+    },
+    {
+      "id": "w329728002",
+      "name": "Shree janabhawana school canteen"
+    },
+    {
+      "id": "w713666315",
+      "name": "Manigram Party Palace"
+    },
+    {
+      "id": "w980155005",
+      "name": "NEA, Butwal Grid division"
+    },
+    {
+      "id": "w1414813119",
+      "name": "New Horizon School"
+    }
+  ]
+}
