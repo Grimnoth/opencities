@@ -1,0 +1,115 @@
+{
+  "id": "w450903307",
+  "name": "Museo Regional Salesiano Maggiorino Borgatello",
+  "by": "FabsHazard",
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/450903307",
+    "https://commons.wikimedia.org/wiki/File:Maria_Auxiliadora_%26_Museo_Salesiano_Punta_Arenas.jpg"
+  ],
+  "notes": "The museum shares the sanctuary block. Its compact rear and pitched roof are estimates from the outline. Simple volumes based on the mapped outline. Heights, colors and roof profiles are estimates. Visual reference by Dreizung (CC BY-SA 4.0). No image textures. Checked 2026-12-31.",
+  "sections": [
+    {
+      "outline": [
+        [
+          -53.1554851,
+          -70.9021165
+        ],
+        [
+          -53.1554445,
+          -70.902251
+        ],
+        [
+          -53.1557175,
+          -70.9025401
+        ],
+        [
+          -53.1558041,
+          -70.9023125
+        ],
+        [
+          -53.1555043,
+          -70.902066
+        ]
+      ],
+      "base": 0,
+      "top": 8.5,
+      "wall": "#c9bba4",
+      "windows": "separate"
+    },
+    {
+      "outline": [
+        [
+          -53.1557175,
+          -70.9025401
+        ],
+        [
+          -53.1557849,
+          -70.9023631
+        ],
+        [
+          -53.1555119,
+          -70.902074
+        ],
+        [
+          -53.1554445,
+          -70.902251
+        ]
+      ],
+      "base": 8.5,
+      "top": 11,
+      "wall": "#c9bba4",
+      "windows": "none",
+      "roof": "gable",
+      "roofHeight": 2.4,
+      "roofColor": "#434548"
+    },
+    {
+      "outline": [
+        [
+          -53.1557956,
+          -70.902307
+        ],
+        [
+          -53.1557982,
+          -70.9023
+        ],
+        [
+          -53.1555141,
+          -70.9020683
+        ],
+        [
+          -53.1555114,
+          -70.9020753
+        ]
+      ],
+      "base": 0,
+      "top": 1,
+      "wall": "#92857a",
+      "windows": "none"
+    },
+    {
+      "outline": [
+        [
+          -53.1557956,
+          -70.902307
+        ],
+        [
+          -53.1557982,
+          -70.9023
+        ],
+        [
+          -53.1555141,
+          -70.9020683
+        ],
+        [
+          -53.1555114,
+          -70.9020753
+        ]
+      ],
+      "base": 7.9,
+      "top": 8.5,
+      "wall": "#ebe3cf",
+      "windows": "none"
+    }
+  ]
+}
