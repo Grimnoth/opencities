@@ -1,0 +1,101 @@
+{
+  "id": "np/parsa-national-park",
+  "name": "Parsa National Park",
+  "region": "Madhesh Province",
+  "country": "Nepal",
+  "names": {
+    "zh": {
+      "name": "帕萨国家公园",
+      "region": "摩提舍省"
+    },
+    "hi": {
+      "name": "पर्सा राष्ट्रिय निकुञ्‍ज",
+      "region": "मधेश प्रदेश"
+    },
+    "ne": {
+      "name": "पर्सा राष्ट्रिय निकुञ्‍ज",
+      "region": "मधेश प्रदेश"
+    }
+  },
+  "kind": "park",
+  "center": [
+    27.205,
+    84.985
+  ],
+  "reach": 6000,
+  "population": null,
+  "populationSource": null,
+  "qualifies": "Parsa National Park is a protected national or major park.",
+  "osm": "relation/4815272",
+  "wikidata": "Q4351857",
+  "style": "park",
+  "maintainers": [
+    "meravi"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 8287,
+    "drawn": 8287,
+    "recorded": 0,
+    "floors": 0,
+    "guessed": 8287,
+    "sections": 0,
+    "bridges": 2,
+    "trees": 44799,
+    "mappedTrees": 0
+  },
+  "relief": 159,
+  "built": "2027-01-01",
+  "added": "2027-01-01",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "World Bank Climate Change Knowledge Portal, ERA5 0.25 degree (contains modified Copernicus Climate Change Service information)",
+      "license": "CC BY 4.0",
+      "url": "https://datacatalog.worldbank.org/search/dataset/0065626/climate-change-knowledge-portal-observed-climate-data-era5-0-25-degree",
+      "used": "Average rain and warmth, for how wild grass looks"
+    }
+  ],
+  "view": {
+    "at": [
+      27.205,
+      84.985
+    ],
+    "facing": 35,
+    "distance": 900,
+    "rise": 0.35
+  },
+  "landmarks": [
+    {
+      "id": "w333497763",
+      "name": "Simara Hospital"
+    },
+    {
+      "id": "w842093435",
+      "name": "survey office simara, bara"
+    },
+    {
+      "id": "w209771423",
+      "name": "Simara Domestic airport"
+    },
+    {
+      "id": "r12449772",
+      "name": "Hotel Ichcha"
+    },
+    {
+      "id": "w913222753",
+      "name": "Simara College"
+    }
+  ]
+}
