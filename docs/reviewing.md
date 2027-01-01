@@ -79,7 +79,7 @@ Never ask the contributor to change, split, test or look up anything, never use 
 
 - most of it is copied or traced from a closed map such as Google, or its main data has no open license
 - its code is unsafe
-- it doesn't qualify as a place, or it is already on the map
+- it isn't real. Anybody can build any real place, and improve any place that is already on the map (William, January 1, 2027). If a new folder is a second copy of a place that is there, move its work into the existing one yourself
 - it is broken so badly that it has to be built again
 - it is a change to the whole site that we decided against, such as a feature that we don't want
 

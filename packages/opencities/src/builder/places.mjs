@@ -1,13 +1,13 @@
-// Which places belong on the shared map, and how to look one up.
+// How to look up a place for the shared map. Any real place belongs on it.
 import { boxOf, METERS, simplify } from "./geo.mjs";
 import { LANGUAGES, reads } from "./languages.mjs";
 import { getJson } from "./net.mjs";
 
-/** Which places belong on the map: any city, town or village, however small, and any national or major protected park. Pass what is known about a place and get a yes or no, with the reason in plain words. */
-export function qualifies({ name, kind, population = null }) {
-  if (kind === "park") return { ok: true, why: `${name} is a protected national or major park.` };
-  if (kind !== "city") return { ok: false, why: `${name} is not a city, a town, a village or a major protected park. OpenCities doesn't take open countryside, single buildings or small local parks yet.` };
-  return { ok: true, why: population ? `${name} has about ${population.toLocaleString("en-US")} people.` : `${name} is a city, a town or a village.` };
+/** One line for `place.json` about what a place is. Anybody can build any real place, so this never says no. */
+export function aboutPlace({ name, kind, population = null, town = true, national = false }) {
+  if (national) return `${name} is a protected national or major park.`;
+  if (kind === "city" && population) return `${name} has about ${population.toLocaleString("en-US")} people.`;
+  return kind === "city" && town ? `${name} is a city, a town or a village.` : `${name} is a real place on OpenStreetMap.`;
 }
 
 const TOWNS = new Set(["city", "town", "village", "borough", "suburb", "municipality", "hamlet", "quarter", "neighbourhood", "statistical", "city_district", "county"]);
@@ -35,16 +35,25 @@ const search = (q) => getJson(`https://nominatim.openstreetmap.org/search?${new 
 const OWN = { "CN-HK": { code: "hk", country: "Hong Kong SAR, China", region: null }, "CN-MO": { code: "mo", country: "Macau SAR, China", region: null }, "US-VI": { code: "vi", country: "U.S. Virgin Islands", region: null }, "FR-MF": { code: "mf", country: "Saint Martin and Sint Maarten", region: null }, "NL-SX": { code: "sx", country: "Saint Martin and Sint Maarten", region: null } };
 export const countryOf = (a) => (OWN[a["ISO3166-2-lvl3"]] ?? OWN[a["ISO3166-2-lvl4"]] ?? { code: a.country_code ?? "xx", country: a.country ?? null, region: a.state ?? a.province ?? a.region ?? null });
 
-/** A protected area of another class, such as an archaeological park, counts as a park only once a maintainer has approved it. */
-export const kindOf = (r, wantsPark, approved) => isTown(r) && !(wantsPark && isPark(r)) ? "city" : isPark(r) || (approved && r.extratags?.boundary === "protected_area") ? "park" : "other";
+/** Open country: protected areas of any class, mountains, lakes, forests, islands, ruins and spots without houses. */
+const isWild = (r) => { const t = r.extratags ?? {}; return t.boundary === "protected_area" || /^(natural|waterway|geological|mountain_pass)$/.test(r.category) || (r.category === "boundary" && r.type !== "administrative") || (r.category === "place" && /^(island|islet|archipelago|locality|sea|ocean)$/.test(r.type)) || (r.category === "leisure" && /^(park|nature_reserve|garden|common)$/.test(r.type)) || (r.category === "landuse" && /^(forest|meadow|farmland|grass|vineyard|orchard)$/.test(r.type)) || (r.category === "historic" && /^(archaeological_site|ruins|battlefield)$/.test(r.type)); };
+/**
+ * The engine draws two kinds of places, and everything gets the nearer one. A park has peaks, waterfalls, hiking paths and a wide map. Everything else is a city,
+ * also a campus, a whole region, and an island whose people the map counts.
+ */
+export const kindOf = (r, wantsPark) => isTown(r) && !(wantsPark && isPark(r)) ? "city" : isPark(r) || (isWild(r) && !people(r)) ? "park" : "city";
+/** What the search found that was asked for. A town goes before a street or a mountain of the same name, unless it is in another country than the best match: "Mount Etna" is the volcano, not the village in Indiana. */
+export function bestOf(found, wantsPark) {
+  const first = found[0], wild = first && !isTown(first) && isWild(first), towns = found.filter((r) => isTown(r) && !(wild && r.address?.country_code !== first.address?.country_code));
+  return (wantsPark && found.find(isPark)) || townIn(towns) || (wild && first) || found.find(isPark) || first;
+}
 
 /** Finds a place by name in OpenStreetMap, with its people count from OpenStreetMap or Wikidata. */
-export async function lookUp(query, approved = false) {
-  const found = await search(query), towns = found.filter(isTown);
+export async function lookUp(query) {
   const wantsPark = /\b(park|parc|parque|parco|nationalpark)\b/i.test(query);
-  const hit = (wantsPark && found.find(isPark)) || townIn(towns) || found.find(isPark) || found[0];
+  const hit = bestOf(await search(query), wantsPark);
   if (!hit) return null;
-  const kind = kindOf(hit, wantsPark, approved);
+  const kind = kindOf(hit, wantsPark);
   const wikidata = hit.extratags?.wikidata ?? null;
   let population = people(hit), populationSource = population ? `https://www.openstreetmap.org/${hit.osm_type}/${hit.osm_id}` : null;
   if (!population && wikidata && kind === "city") {
@@ -56,8 +65,11 @@ export async function lookUp(query, approved = false) {
   const a = hit.address ?? {}, city = a.city ?? a.municipality;
   // Only a hint: maps name the parts of a city differently from place to place.
   const around = PARTS.has(hit.addresstype) && city && slug(city) !== slug(hit.name) ? city : null;
-  return { name: hit.name, around, whole: kind === "city" && isDistrict(hit), district: PARTS.has(hit.addresstype) || hit.addresstype === "county", ...countryOf(a), center: [Number(hit.lat), Number(hit.lon)], kind, population, populationSource, wikidata, osm: `${hit.osm_type}/${hit.osm_id}` };
+  return { name: hit.name, around, whole: kind === "city" && isDistrict(hit), district: PARTS.has(hit.addresstype) || hit.addresstype === "county", ...countryOf(a), center: [Number(hit.lat), Number(hit.lon)], kind, town: isTown(hit), national: kind === "park" && isPark(hit), population, populationSource, wikidata, osm: `${hit.osm_type}/${hit.osm_id}` };
 }
+
+/** The place that already shows this one under another name, such as `us/yosemite` for "Yosemite National Park". Another part of a large park or island, past the edge of that map, is a place of its own, if someone chose it with `--at`. `all` holds [folder, place.json]. */
+export const copyOf = (all, osm, at = null) => all.find(([, p]) => p.osm === osm && (!at || Math.max(Math.abs(at[0] - p.center[0]), Math.abs(at[1] - p.center[1]) * Math.cos((at[0] * Math.PI) / 180)) * METERS < p.reach)) ?? null;
 
 /** What other languages call a place and its region, from OpenStreetMap. The site has a file for each of these languages. */
 export async function namesOf(osm, languages = LANGUAGES) {
