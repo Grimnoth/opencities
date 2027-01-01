@@ -147,17 +147,75 @@
   "walk": {
     "at": [
       38.88822,
-      -77.0689
+      -77.06845
     ],
     "facing": 270,
-    "rise": 0.25
+    "rise": -0.14
   },
   "landmarks": [
-    {"id":"r89605","name":"The Pentagon","names":{"zh":"五角大楼","es":"El Pentágono","fr":"Pentagone","ja":"ペンタゴン","de":"Pentagon","pt":"O Pentágono","it":"Il Pentagono","ko":"펜타곤","hi":"पेंटागन","pl":"Pentagon","ru":"Пентагон","he":"הפנטגון","fi":"Pentagon","ar":"البنتاغون","id":"Gedung Pentagon","tr":"Pentagon","vi":"Lầu Năm Góc","ne":"पेन्टागन","th":"เดอะเพนตากอน"}},
-    {"id":"w41279883","name":"Arlington House","names":{"zh":"阿灵顿宫","fr":"Arlington House","de":"Arlington House, The Robert E. Lee Memorial","pt":"Arlington House","it":"Arlington House, The Robert E. Lee Memorial","pl":"Arlington House","ru":"Арлингтонская усадьба","he":"בית ארלינגטון","ar":"منزل أرلينغتون، نصب روبرت إي لي التذكاري","vi":"Ngôi nhà Arlington"}},
-    {"id":"w1573456575","name":"Memorial Amphitheater","wikidata":"Q4792362","names":{"zh":"阿灵顿纪念露天剧场","he":"אמפיתיאטרון הזיכרון"}},
-    {"id":"w41273627","name":"Netherlands Carillon","names":{"ja":"ネーデルランド・カリヨン","he":"קריון הולנד"}},
-    {"id":"r2070476","name":"Ballston Quarter","names":{}}
+    {
+      "id": "r89605",
+      "name": "The Pentagon",
+      "names": {
+        "zh": "五角大楼",
+        "es": "El Pentágono",
+        "fr": "Pentagone",
+        "ja": "ペンタゴン",
+        "de": "Pentagon",
+        "pt": "O Pentágono",
+        "it": "Il Pentagono",
+        "ko": "펜타곤",
+        "hi": "पेंटागन",
+        "pl": "Pentagon",
+        "ru": "Пентагон",
+        "he": "הפנטגון",
+        "fi": "Pentagon",
+        "ar": "البنتاغون",
+        "id": "Gedung Pentagon",
+        "tr": "Pentagon",
+        "vi": "Lầu Năm Góc",
+        "ne": "पेन्टागन",
+        "th": "เดอะเพนตากอน"
+      }
+    },
+    {
+      "id": "w41279883",
+      "name": "Arlington House",
+      "names": {
+        "zh": "阿灵顿宫",
+        "fr": "Arlington House",
+        "de": "Arlington House, The Robert E. Lee Memorial",
+        "pt": "Arlington House",
+        "it": "Arlington House, The Robert E. Lee Memorial",
+        "pl": "Arlington House",
+        "ru": "Арлингтонская усадьба",
+        "he": "בית ארלינגטון",
+        "ar": "منزل أرلينغتون، نصب روبرت إي لي التذكاري",
+        "vi": "Ngôi nhà Arlington"
+      }
+    },
+    {
+      "id": "w1573456575",
+      "name": "Memorial Amphitheater",
+      "wikidata": "Q4792362",
+      "names": {
+        "zh": "阿灵顿纪念露天剧场",
+        "he": "אמפיתיאטרון הזיכרון"
+      }
+    },
+    {
+      "id": "w41273627",
+      "name": "Netherlands Carillon",
+      "names": {
+        "ja": "ネーデルランド・カリヨン",
+        "he": "קריון הולנד"
+      }
+    },
+    {
+      "id": "r2070476",
+      "name": "Ballston Quarter",
+      "names": {}
+    }
   ],
   "unfinished": [
     {
