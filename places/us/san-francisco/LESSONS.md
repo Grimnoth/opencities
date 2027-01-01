@@ -24,3 +24,5 @@
 - **A landmark can stand where the map had plain blocks without an id.** They then show through its walls. `clear` in `san-francisco.mjs` takes them away, with the trees that were really the roof.
 - **Leave the sky out of the scan.** Above Sutro Tower the scan has stray points up to 26 m over the masts. Count points close to a mast, not the highest one.
 - **Write grids as posts and strips for the light version.** The Transamerica Pyramid's light shape went from 542 to 104 KB when each post ran up the slope in one piece.
+
+- **On Bay Street, split a connected roof before estimating its height.** Galileo Gymnasium has a tall hall and a lower wing behind a small setback. A single height for the footprint flattened that difference. I turned the scan into the street's coordinate frame and compared cross sections through each wing, then used the same ground reference for both. On North Point Street the adjoining Chocolate and Cocoa buildings have ridges at right angles to each other.
