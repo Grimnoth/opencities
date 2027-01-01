@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { buildScene, hidePrivate } from "../src/builder/scene.mjs";
+import { buildScene, hidePrivate, keepShaped } from "../src/builder/scene.mjs";
 import { fromMap } from "../src/builder/about.mjs";
 import { shopsFrom } from "../src/builder/street.mjs";
 import { checkAbout, checkPrivate, checkStreet } from "../src/check.mjs";
@@ -45,6 +45,28 @@ test("a private home stays itself on a crowded map, as it did with its name", ()
 test("broken files are left to their own checks", () => {
   for (const wrong of [null, 5, "no", [null], {}]) assert.deepEqual(checkPrivate(["w1"], { facts: wrong, about: wrong, shops: wrong, landmarks: wrong }), []);
   assert.equal(checkPrivate(["w1"], { facts: { w1: { website: "x", wikidata: "Q1" } }, about: { w1: { website: "x" } } }).length, 3);
+});
+
+test("a building that someone shaped stays itself on a crowded map", () => {
+  const plain = Array.from({ length: 200 }, (_, i) => ({ type: "way", id: i + 10, tags: { building: "yes" }, geometry: box(0.0005 * (i % 15) - 0.003, 0.0005 * Math.floor(i / 15) - 0.003, 0.0003) }));
+  const small = { type: "way", id: 1, tags: { building: "yes" }, geometry: box(0.0065, 0.0065, 0.00008) }, ids = (shaped) => {
+    const map = { buildings: [small, ...plain].map((b) => ({ ...b, tags: { ...b.tags } })), parts: [], ground: [], trees: [] };
+    keepShaped(map, shaped);
+    return buildScene({ center: [0, 0], reach: 1000, kind: "city", map, most: 20 }).scene.buildings.map((b) => b[0]);
+  };
+  assert.ok(ids(["w1"]).includes("w1"));
+  assert.ok(!ids([]).includes("w1"));
+});
+
+test("a building that someone shaped also stays when a city's own houses bring its map just over the limit", () => {
+  const plain = Array.from({ length: 19 }, (_, i) => ({ type: "way", id: i + 10, tags: { building: "yes" }, geometry: box(0.0008 * (i % 5) - 0.003, 0.0008 * Math.floor(i / 5) - 0.003, 0.0003) }));
+  const small = { type: "way", id: 1, tags: { building: "yes" }, geometry: box(0.005, 0.005, 0.00008) }, more = [{ ring: box(0.004, 0, 0.0003).map(({ lon, lat }) => [lon, lat]) }], ids = (shaped) => {
+    const map = { buildings: [small, ...plain].map((b) => ({ ...b, tags: { ...b.tags } })), parts: [], ground: [], trees: [] };
+    keepShaped(map, shaped);
+    return buildScene({ center: [0, 0], reach: 1000, kind: "city", map, most: 20, more }).scene.buildings.map((b) => b[0]);
+  };
+  assert.ok(ids(["w1"]).includes("w1"));
+  assert.ok(!ids([]).includes("w1"));
 });
 
 test("a phone number where the house number belongs is left out, in every alphabet", () => {
