@@ -1604,7 +1604,7 @@ export const treeLight = /* glsl */ `
   flat varying vec2 vScrub;
   #endif
   bool is(float shape) { return abs(vShape - shape) < 0.5; }
-  bool blooms() { return (vShape > 14.5 && vShape < 16.5) || is(22.0); } // cherries and jacarandas
+  bool blooms() { return (vShape > 14.5 && vShape < 16.5) || is(22.0) || is(23.0); } // cherries, jacarandas and ipês
   float hash(vec3 p) { return fract(sin(dot(p, vec3(12.9898, 78.233, 37.719))) * 43758.5453); }
   float noise(vec3 p) {
     vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
@@ -1624,10 +1624,25 @@ export const treeLight = /* glsl */ `
     float bloom = blooms() ? uBloom : 0.0;
     #endif
     float spray = bloom > 0.0 ? noise(vPos * 2.1 + 3.0) * 0.55 + noise(vPos * 5.3) * 0.45 : 0.0;
+    #ifndef TWIGS
+    // Close enough to tell one bunch of leaves from the next, a crown is rough: light catches the bunches and shade fills the gaps. Each size of bunch fades out before it is smaller than a pixel, so nothing flickers.
+    vec3 bumpy = n;
+    float px = max(length(dFdx(vPos)), length(dFdy(vPos)));
+    if (vLeaf > 0.5 && !needles && !is(3.0) && px < 1.1) {
+      vec3 size = 1.0 - smoothstep(vec3(0.55, 0.22, 0.09), vec3(1.1, 0.45, 0.18), vec3(px));
+      float rough = 0.55 * (noise(vPos * 0.95 + 5.0) - 0.5) * size.x;
+      if (size.y > 0.0) rough += 0.34 * (noise(vPos * 2.7) - 0.5) * size.y;
+      if (size.z > 0.0) rough += 0.17 * (noise(vPos * 6.8 + 9.0) - 0.5) * size.z;
+      vec3 east = dFdx(vPos), north = dFdy(vPos), a = cross(north, n), b = cross(n, east);
+      float det = dot(east, a);
+      bumpy = normalize((abs(det) + 1e-7) * n - 2.6 * sign(det) * (dFdx(rough) * a + dFdy(rough) * b));
+      clump = mix(clump, clamp(0.47 + rough * 2.2, 0.0, 1.0), size.x);
+    }
+    #endif
     // Leaves end raggedly, so the outline never looks like a ball.
     #ifndef TWIGS
     if (vLeaf > 0.5 && !is(3.0) && close > 0.0) {
-      float edge = abs(dot(n, eye)), cut = 0.42 + 1.5 * edge;
+      float edge = abs(dot(n, eye)), cut = needles ? 0.0 : 0.30 + 1.05 * edge;
       if (needles) {
         // The normal points up at the spire. Measure the edge across the
         // trunk instead, so the sky breaks through the sides, not the centre.
@@ -1638,11 +1653,14 @@ export const treeLight = /* glsl */ `
       }
       cut += 1.0 - close;
       // Noise never passes 1, so most of a crown needs no look at it.
-      if (cut < 1.0 && noise(vPos * (needles ? vec3(4.6, 8.4, 4.6) : vec3(2.6)) + 7.0) > cut) discard;
+      if (cut < 1.0 && (needles ? noise(vPos * vec3(4.6, 8.4, 4.6) + 7.0) : noise(vPos * 1.1 + 3.0) * 0.55 + noise(vPos * 3.1 + 7.0) * 0.45) > cut) discard;
     }
     // For someone standing beside it, each spray breaks up into single flowers.
     float foot = bloom > 0.0 ? bloom * (1.0 - smoothstep(18.0, 70.0, vDist)) : 0.0;
     if (vLeaf > 0.5 && (spray < 0.43 * close * bloom || (foot > 0.0 && noise(vPos * 17.0) + spray * 0.5 < 0.72 * foot))) discard;
+    #endif
+    #ifndef TWIGS
+    n = bumpy;
     #endif
     vec3 green = mix(vec3(0.22, 0.28, 0.15), vec3(0.34, 0.37, 0.21), vSeed);
     vec3 bark = vec3(0.34, 0.29, 0.24);
@@ -1661,7 +1679,7 @@ export const treeLight = /* glsl */ `
     else if (is(5.0)) { green *= vec3(1.22, 1.20, 1.02); bark = mix(vec3(0.80, 0.79, 0.75), vec3(0.20, 0.19, 0.18), close * step(0.70, noise(vPos * vec3(2.0, 9.0, 2.0)))); }
     else if (is(6.0)) { green *= vec3(1.20, 1.16, 0.96); bark = mix(vec3(0.66, 0.64, 0.52), vec3(0.42, 0.40, 0.31), close * smoothstep(0.45, 0.6, noise(vPos * vec3(5.0, 3.0, 5.0)))); }
     else if (is(7.0)) green *= vec3(0.74, 0.92, 0.72);
-    else if (is(8.0) || is(22.0)) green *= vec3(1.20, 1.28, 0.88);
+    else if (is(8.0) || is(22.0) || is(23.0)) green *= vec3(1.20, 1.28, 0.88);
     else if (is(9.0)) { green = mix(green, vec3(0.37, 0.42, 0.34), 0.75); bark = vec3(0.70, 0.64, 0.56); }
     else if (is(10.0)) green = mix(vec3(0.27, 0.12, 0.14), vec3(0.36, 0.16, 0.18), vSeed);
     else if (is(11.0)) green *= vec3(1.09, 1.23, 0.89);
@@ -1693,12 +1711,13 @@ export const treeLight = /* glsl */ `
     #endif
     vec3 c = (vLeaf > 0.5 ? green * leafShade(clump, close) : bark) * tint;
     if (bloom > 0.0 && vLeaf > 0.5) {
-      // Kanzan is pink, a jacaranda violet, and the others are nearly white. Buds and shade between the flowers are deeper than the petals.
-      bool pink = is(16.0), violet = is(22.0);
+      // Kanzan is pink, a jacaranda violet, an ipê yellow, and the others are nearly white. Buds and shade between the flowers are deeper than the petals.
+      bool pink = is(16.0), violet = is(22.0), yellow = is(23.0);
       vec3 petal = pink ? mix(vec3(0.95, 0.36, 0.55), vec3(0.98, 0.47, 0.64), vSeed) : mix(vec3(0.95, 0.84, 0.88), vec3(1.02, 0.95, 0.96), vSeed);
       if (violet) petal = mix(vec3(0.51, 0.42, 0.72), vec3(0.64, 0.54, 0.84), vSeed);
+      if (yellow) petal = mix(vec3(0.95, 0.70, 0.06), vec3(1.02, 0.82, 0.14), vSeed);
       petal *= 1.0 + close * (clump - 0.5) * 0.3;
-      petal = mix(petal * (pink ? vec3(0.66, 0.50, 0.54) : vec3(0.78, 0.69, 0.73)), petal, smoothstep(0.40, 0.66, spray));
+      petal = mix(petal * (pink ? vec3(0.66, 0.50, 0.54) : yellow ? vec3(0.80, 0.68, 0.40) : vec3(0.78, 0.69, 0.73)), petal, smoothstep(0.40, 0.66, spray));
       #ifdef TWIGS
       petal *= tint;
       #else
@@ -1715,7 +1734,7 @@ export const treeLight = /* glsl */ `
     sun *= mix(1.0, vScrub.y * vScrub.y, open);
     #endif
     c *= uShade * mix(vec3(0.50, 0.54, 0.62), vec3(0.64, 0.68, 0.75), 0.5 + 0.5 * n.y) + uBeam * sun * 0.72 + spilled(vPos.xz + n.xz * 1.5) * mix(0.8, 0.2, clamp(vUp, 0.0, 1.0));
-    c *= mix(0.62, 1.05, smoothstep(0.25, 0.85, vUp));
+    c *= vLeaf > 0.5 ? mix(0.62, 1.05, smoothstep(0.25, 0.85, vUp)) : 0.95;
     #ifdef FESTIVE
     // Christmas lights: every tree around the middle of town is wrapped, and most others. A tree has one color, and some have all of them.
     if (uFestive > 0.01 && vLeaf > 0.5) {
@@ -1942,6 +1961,9 @@ export const streetFragment = /* glsl */ `
   ${photo}
   ${sunlight}
   uniform float uWalk; uniform float uStorm; uniform vec2 uSett; uniform vec3 uSettDark; uniform vec3 uSettLight;
+  #ifdef LOCAL_PAVING
+  uniform sampler2D uAggregate;
+  #endif
   // How this place paints its streets, from road-marks.ts. The first of two is at traffic lights, or on two-lane streets.
   uniform vec3 uBars[2]; uniform vec3 uEdges[2]; uniform vec4 uCentre[2]; uniform vec2 uLane; uniform float uLeft; uniform vec3 uGold;
   varying vec3 vMark;
@@ -2066,7 +2088,18 @@ export const streetFragment = /* glsl */ `
     } else {
       float gutter = half_-off;
       float track = abs(abs(off-half_*0.5)-0.86);
+      #ifdef LOCAL_PAVING
+      // World-space, mipmapped aggregate and broad wear; keep native markings and drainage.
+      float chips = texture2D(uAggregate,vPos.xz/5.12).r-.5;
+      float mottling = texture2D(uAggregate,mat2(.8,.6,-.6,.8)*vPos.xz/86.0).r-.5;
+      float clear = smoothstep(.4,3.5,free);
+      float rubber = (1.0-smoothstep(.13,.47,track))*clear;
+      float dust = (1.0-smoothstep(.04,.64,gutter))*clear;
+      c = mix(vec3(.265,.271,.278),vec3(.47,.435,.38),dust*.62);
+      c *= 1.0 + .43*chips + .15*mottling + .12*(soft(vPos.xz*.11)-.5) - .115*rubber;
+      #else
       c = vec3(0.192,0.215,0.25)*(1.0+0.34*grain+0.19*smoothstep(0.06,0.57,track)*close);
+      #endif
       float drain = within(gutter,0.04,0.44)*within(mod(along,16.0),0.1,0.91)*close;
       float slot = within(fract(along*11.0),0.1,0.69);
       c *= 1.0-drain*(.16+.45*slot)*step(6.0,free);

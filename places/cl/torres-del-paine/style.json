@@ -1,0 +1,29 @@
+{
+  "about": "Lodges and shelters of dark timber, corrugated metal and pale plaster under green, red and gray metal roofs, among low lenga beech and golden steppe grass below pale granite with dark caps.",
+  "walls": [
+    "#7d6350",
+    "#a08a70",
+    "#d3cabb",
+    "#8f8a80",
+    "#6d5a48",
+    "#b9b2a2"
+  ],
+  "roofs": [
+    "#5c6b58",
+    "#7a4a40",
+    "#6b6d70"
+  ],
+  "ground": "#9a9278",
+  "road": "#a39a86",
+  "green": "#6d7a4a",
+  "tiles": [
+    "#5c6b58",
+    "#7a4a40",
+    "#5a5e60"
+  ],
+  "wild": "#68704a",
+  "rock": "#b3aa9e",
+  "glass": 0.15,
+  "clear": 40000,
+  "country": true
+}

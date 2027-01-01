@@ -22,9 +22,9 @@ import { readFacts } from "./facts.ts";
 import { HOURS, type Time } from "./light.ts";
 import { hourAt, moonAt, moved, nameOf, nightAt, type Sun, sunAt } from "./sun.ts";
 import { GROVE, type Grove, grovesOf, type Moment, noticed, thickest } from "./season.ts";
-import { CHERRY, JACARANDA, KANZAN } from "./tree-shapes.mjs";
+import { CHERRY, IPE, JACARANDA, KANZAN } from "./tree-shapes.mjs";
 import { apart, beside, blocksOf, holds, only, pick, seenOf, shell, type Solid, solidsOf, wallsInSteps } from "./pick.ts";
-import { awaited, caughtUp, drawing, prepare as prepareFor, taking } from "./prepare.ts";
+import { awaited, caughtUp, drawing, prepare as prepareFor, shown, taking } from "./prepare.ts";
 import { type Car, drivesLeft } from "./traffic.ts";
 import { tilesOf } from "./house-roofs.ts";
 import { lookOf } from "./styles.ts";
@@ -321,11 +321,13 @@ async function start(el: HTMLElement, { place: id, base = "https://opencities.de
     if (heldVersion !== mapVersion) { mapVersion = heldVersion; mapSolids = Array.from(held.values()).flatMap(residentWalls); }
     return mapSolids;
   };
+  /** The shapes of the trees that each kind of season is about. */
+  const FLOWERING = { cherry: [CHERRY, KANZAN], jacaranda: [JACARANDA], ipe: [IPE] };
   /** Where the trees that flower stand, and the list of trees that this was made from. */
   let groves: Grove[] = [], groveOf: ArrayLike<number> | null = null;
   const grown = () => {
     const trees = place.blossoms ? city.trees() : null;
-    if (trees !== groveOf) { groveOf = trees; groves = trees ? grovesOf(trees, place.blossoms!.tree === "jacaranda" ? (s) => s === JACARANDA : (s) => s === CHERRY || s === KANZAN) : []; }
+    if (trees !== groveOf) { groveOf = trees; groves = trees ? grovesOf(trees, (s) => FLOWERING[place.blossoms!.tree ?? "cherry"].includes(s)) : []; }
     return groves;
   };
   const flat = flatten(place.center), here: Rows[] = [], roofTiles:{box:Spot["box"],rows:Rows}[]=[];
@@ -1435,8 +1437,10 @@ async function start(el: HTMLElement, { place: id, base = "https://opencities.de
     else deadline = window.setTimeout(reveal, budget);
   }
   if (next) setTimeout(() => void next.start(), initialPose ? 0 : 600);
+  /** Draws what was just added, and waits until the graphics chip is done with it. */
+  const drawn = () => shown(renderer.getContext() as WebGL2RenderingContext, wake, () => !opened || resting || !visible || !!worn || gone());
   const railways = () => Promise.all([place.rails ? get<import("./rails.ts").Rails>("rails.json") : null, place.lifts ? get<import("./gondolas.ts").Lifts>("lifts.json").catch(() => null) : null])
-    .then(([rails, lifts]) => (rails || lifts) && city.addRails(rails, lifts, place.center, breath, prepare, place.id)).then(wake, () => {});
+    .then(([rails, lifts]) => (rails || lifts) && city.addRails(rails, lifts, place.center, breath, prepare, place.id, drawn)).then(wake, () => {});
   // Tracks and trains wait until the first view is up, so they never slow it down.
   if (place.rails || place.lifts) { void railways(); view.addEventListener("webglcontextrestored", () => void railways()); }
   if (place.footpaths) void get<import("./footpaths.ts").FootpathFile>("footpaths.json").then((file) => city.addFootpaths(file, place.center, breath, prepare)).then(wake, () => {});
@@ -1664,7 +1668,11 @@ async function start(el: HTMLElement, { place: id, base = "https://opencities.de
     seek(kind: Moment) {
       if (person || enteringStreet || this.special().includes(kind)) return;
       const best = kind === "christmas" ? null : thickest(grown()), lit = place.merry?.spots?.[0];
-      if (best) Object.assign(goal, { x: best.x, z: best.z, distance: 700, rise: 0.45 });
+      if (best) {
+        // Fewer trees need a closer look before anyone notices them.
+        const around = grown().reduce((sum, g) => sum + (Math.hypot(g.x - best.x, g.z - best.z) < 200 ? g.count : 0), 0);
+        Object.assign(goal, { x: best.x, z: best.z, distance: Math.min(700, Math.max(220, 65 * Math.sqrt(around))), rise: 0.45 });
+      }
       else if (kind === "christmas" && lit) { const [e, n] = flat([lit[0], lit[1]]); Object.assign(goal, { x: e / 2, z: -n / 2, distance: 900, rise: 0.45 }); }
       else return;
       nudge();

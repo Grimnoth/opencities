@@ -1,0 +1,184 @@
+{
+  "id": "us/fairless-hills",
+  "name": "Fairless Hills",
+  "region": "Pennsylvania",
+  "country": "United States",
+  "names": {
+    "zh": {
+      "name": "Fairless Hills",
+      "region": "宾夕法尼亚"
+    },
+    "es": {
+      "name": "Fairless Hills",
+      "region": "Pensilvania"
+    },
+    "fr": {
+      "name": "Fairless Hills",
+      "region": "Pennsylvanie"
+    },
+    "ja": {
+      "name": "Fairless Hills",
+      "region": "ペンシルベニア州"
+    },
+    "de": {
+      "name": "Fairless Hills",
+      "region": "Pennsylvania"
+    },
+    "pt": {
+      "name": "Fairless Hills",
+      "region": "Pensilvânia"
+    },
+    "it": {
+      "name": "Fairless Hills",
+      "region": "Pennsylvania"
+    },
+    "ko": {
+      "name": "Fairless Hills",
+      "region": "펜실베이니아"
+    },
+    "hi": {
+      "name": "Fairless Hills",
+      "region": "पेनसिल्वेनिया"
+    },
+    "pl": {
+      "name": "Fairless Hills",
+      "region": "Pensylwania"
+    },
+    "ru": {
+      "name": "Fairless Hills",
+      "region": "Пенсильвания"
+    },
+    "he": {
+      "name": "Fairless Hills",
+      "region": "פנסילבניה"
+    },
+    "fi": {
+      "name": "Fairless Hills",
+      "region": "Pennsylvania"
+    },
+    "ar": {
+      "name": "Fairless Hills",
+      "region": "بنسيلفانيا"
+    },
+    "id": {
+      "name": "Fairless Hills",
+      "region": "Pennsylvania"
+    },
+    "tr": {
+      "name": "Fairless Hills",
+      "region": "Pensilvanya"
+    },
+    "vi": {
+      "name": "Fairless Hills",
+      "region": "Pennsylvania"
+    },
+    "ne": {
+      "name": "Fairless Hills",
+      "region": "Pennsylvania"
+    },
+    "th": {
+      "name": "Fairless Hills",
+      "region": "Pennsylvania"
+    }
+  },
+  "kind": "city",
+  "center": [
+    40.1795,
+    -74.8552
+  ],
+  "reach": 2500,
+  "population": 9041,
+  "populationSource": "https://www.wikidata.org/wiki/Q1132349",
+  "qualifies": "Fairless Hills has about 9,041 people.",
+  "osm": "node/158903536",
+  "wikidata": "Q1132349",
+  "within": null,
+  "alone": {
+    "source": "https://www.openstreetmap.org/node/158903536",
+    "checked": "2026-12-31"
+  },
+  "style": "newengland",
+  "maintainers": [
+    "dickinsonre"
+  ],
+  "photos": [
+    500,
+    1150,
+    2625
+  ],
+  "counts": {
+    "mapped": 6564,
+    "drawn": 8624,
+    "recorded": 1972,
+    "floors": 25,
+    "guessed": 6627,
+    "sections": 57,
+    "bridges": 29,
+    "trees": 43394,
+    "mappedTrees": 53,
+    "canopy": 74489,
+    "measured": 8414,
+    "notMeasured": 210
+  },
+  "relief": 49,
+  "built": "2026-12-31",
+  "added": "2026-12-31",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Overture Maps Foundation, from Microsoft Global ML Building Footprints",
+      "license": "ODbL-1.0",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Houses that OpenStreetMap doesn't have"
+    },
+    {
+      "name": "USDA NAIP through USGS",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+      "used": "Aerial photos, and where trees stand in parks"
+    },
+    {
+      "name": "US Geological Survey 3DEP",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "used": "Building heights, ground heights and trees from the 2015 laser scan"
+    }
+  ],
+  "measured": "2026-12-31",
+  "heights": "Measured by the 2015 laser scan where possible, otherwise from OpenStreetMap or estimated",
+  "landmarks": [
+    {"id":"w55132649","name":"Oxford Valley Mall","wikidata":"Q7115544","names":{}},
+    {"id":"w55634754","name":"Falls Township Office"},
+    {"id":"w514340323","name":"Queen of the Universe Church"},
+    {"id":"w283760497","name":"Sesame Place Welcome Center"},
+    {"id":"w463014976","name":"Oxford Valley Chapel"}
+  ],
+  "view": {
+    "at": [
+      40.183,
+      -74.879
+    ],
+    "facing": 40,
+    "distance": 600,
+    "rise": 0.35
+  },
+  "walk": {
+    "at": [
+      40.1822,
+      -74.8597
+    ],
+    "facing": 40,
+    "rise": 0.05
+  }
+}

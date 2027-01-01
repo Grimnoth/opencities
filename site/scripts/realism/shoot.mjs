@@ -16,7 +16,8 @@ try {
   for (const place of places) {
     const mine = all.filter((l) => l.place === place && (!only || only.includes(`${place}/${l.id}`)));
     if (!mine.length) throw new Error(`No landmarks in ${place}`);
-    const page = await browser.newPage({ viewport: { width: 1024, height: 640 } });
+    // Without a graphics card one large picture of a big city takes seconds, and loading draws many. So everything loads in a tiny window, which grows only for the picture. Without motion the camera jumps to its spot, and nothing is drawn while nothing changes.
+    const small = { width: 64, height: 40 }, large = { width: 1024, height: 640 }, page = await browser.newPage({ viewport: small, reducedMotion: "reduce" });
     let busy = 0, last = Date.now();
     page.on("request", () => { busy++; last = Date.now(); });
     for (const e of ["requestfinished", "requestfailed"]) page.on(e, () => { busy--; last = Date.now(); });
@@ -42,7 +43,10 @@ try {
       for (const [i, view] of views.entries()) {
         await page.evaluate((v) => window.city.setCamera(v), view);
         await quiet();
+        await page.setViewportSize(large);
+        await quiet();
         await page.screenshot({ path: join(out, `${place.replace("/", "_")}_${id}_${i}.jpg`), type: "jpeg", quality: 85, timeout: 240_000 });
+        await page.setViewportSize(small);
       }
       console.log(`${place}/${id} ${name}: ${views.length}`);
     }
