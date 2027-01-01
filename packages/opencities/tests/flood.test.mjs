@@ -47,3 +47,21 @@ test("floodlit stone stays floodlit from far away, and passes the check", async 
   // The packed form keeps what is known, times 8, and the kind of wall in one number.
   assert.deepEqual([...new Set(Array.from({ length: aTurn.count }, (_, i) => aTurn.array[i * 4 + 3]))], [3 * 8 + FACADE.flood]);
 });
+
+test("a lit ceiling gives light, so the floor under it isn't in the shade", async () => {
+  /** A floor of 20 by 20 meters and a ceiling 4 meters over it, which is a bit wider. */
+  const hall = (kind) => {
+    const s = soup();
+    for (const [half, up, n, k] of [[10, 0, 1, 1], [60, 4, -1, kind]]) for (const three of [[[-1, -1], [1, 1], [1, -1]], [[-1, -1], [-1, 1], [1, 1]]]) {
+      for (const [u, v] of n > 0 ? three : [...three].reverse()) { s.position.push(u * half, up, v * half); s.normal.push(0, n, 0); s.uv.push(0, 0); s.color.push(0xdddddd); }
+      s.kind.push(k); s.under.push(k); s.picture.push(0); s.flat.push(0);
+    }
+    return s;
+  };
+  const light = async (name) => {
+    const { full } = await packNear(hall(SURFACES.indexOf(name)), { sheet: null, spots: [] }), raw = gunzipSync(full), n = readNear(raw.buffer.slice(raw.byteOffset, raw.byteOffset + raw.length));
+    const floor = Array.from({ length: n.head.corners }, (_, i) => i).filter((i) => n.normal[i * 4 + 1] > 0).map((i) => n.color[i * 4 + 3]);
+    return floor.reduce((a, b) => a + b, 0) / floor.length / 248;
+  };
+  assert.ok((await light("paint")) < 0.2); assert.ok((await light("neon")) > 0.95); assert.ok((await light("lamp")) > 0.95);
+});

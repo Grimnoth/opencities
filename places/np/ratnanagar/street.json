@@ -1,0 +1,649 @@
+{
+  "source": "OpenStreetMap contributors",
+  "license": "ODbL",
+  "read": "2027-01-01",
+  "timeZone": "Asia/Kathmandu",
+  "raised": {},
+  "buried": [
+    "w954906759"
+  ],
+  "shops": [
+    {
+      "id": "n10777671266",
+      "name": "Tharu Khaja Gar Restaurant",
+      "kind": "restaurant",
+      "at": [
+        27.58152,
+        84.49409
+      ],
+      "checked": "2023-03-29"
+    },
+    {
+      "id": "n10973244243",
+      "name": "ABC Noodles",
+      "kind": "fast_food",
+      "at": [
+        27.63151,
+        84.53105
+      ]
+    },
+    {
+      "id": "n11891696289",
+      "name": "Kashmeera Stationary",
+      "kind": "stationery",
+      "at": [
+        27.64367,
+        84.51104
+      ],
+      "address": "13 Jayamangala",
+      "hours": "Mo-Fr 09:00-18:00"
+    },
+    {
+      "id": "n14475064201",
+      "name": "Ouverture du pont 15h30. Payant",
+      "kind": "ticket",
+      "at": [
+        27.58362,
+        84.46628
+      ]
+    },
+    {
+      "id": "n14492223501",
+      "name": "Entrée 200NPR. Accompagner, interdit à pieds et sans guide.",
+      "kind": "ticket",
+      "at": [
+        27.61474,
+        84.47272
+      ]
+    },
+    {
+      "id": "n1537553854",
+      "name": "Bablu Electric TY",
+      "kind": "car_repair",
+      "at": [
+        27.63005,
+        84.49472
+      ]
+    },
+    {
+      "id": "n3079590593",
+      "name": "himalayan bank limited",
+      "kind": "bank",
+      "at": [
+        27.62284,
+        84.51176
+      ]
+    },
+    {
+      "id": "n3453243496",
+      "name": "Agriculture development bank",
+      "kind": "bank",
+      "at": [
+        27.62313,
+        84.51232
+      ]
+    },
+    {
+      "id": "n3457135318",
+      "name": "Shree Kanchan Dood Utpadan Sahakari Sasthan",
+      "kind": "dairy",
+      "at": [
+        27.66501,
+        84.5146
+      ]
+    },
+    {
+      "id": "n4413393755",
+      "name": "Shiva soft and hard drink supplier",
+      "kind": "convenience",
+      "at": [
+        27.59062,
+        84.50662
+      ]
+    },
+    {
+      "id": "n5398055324",
+      "name": "Little Amsterdam",
+      "kind": "restaurant",
+      "at": [
+        27.58312,
+        84.49603
+      ],
+      "address": "Buspark Road | Jhawani, Sauraha 44200, Nepal"
+    },
+    {
+      "id": "n7899530586",
+      "name": "Asmina kirana pasal",
+      "kind": "convenience",
+      "at": [
+        27.65015,
+        84.51124
+      ]
+    },
+    {
+      "id": "n9594127737",
+      "name": "Chaudary Cold Store",
+      "kind": "supermarket",
+      "at": [
+        27.5812,
+        84.49288
+      ],
+      "checked": "2023-03-29"
+    },
+    {
+      "id": "n9710510583",
+      "name": "Shrtestha Hardware Suppliers",
+      "kind": "hardware",
+      "at": [
+        27.64389,
+        84.51236
+      ]
+    },
+    {
+      "id": "n9771280349",
+      "name": "Pewa Saving and Credit Cooperative Limited",
+      "kind": "bank",
+      "at": [
+        27.62362,
+        84.51555
+      ]
+    },
+    {
+      "id": "n9771280350",
+      "name": "Sana Kisan Krishi Sahakari Sanstha Limited",
+      "kind": "bank",
+      "at": [
+        27.61408,
+        84.51105
+      ]
+    },
+    {
+      "id": "n9771280351",
+      "name": "Naya Sarathi Laghubitta Bitiya Sanstha Limited",
+      "kind": "bank",
+      "at": [
+        27.64971,
+        84.54683
+      ]
+    },
+    {
+      "id": "n9771280352",
+      "name": "Pithuwa Small Farmers Agriculture Cooperative Limited",
+      "kind": "bank",
+      "at": [
+        27.64464,
+        84.53758
+      ]
+    },
+    {
+      "id": "n9771280353",
+      "name": "Petals Saving and Credit Cooperative Limited",
+      "kind": "bank",
+      "at": [
+        27.65449,
+        84.53486
+      ]
+    },
+    {
+      "id": "n9771280354",
+      "name": "Shanti Jyoti Saving and Credit Cooperative Limited",
+      "kind": "bank",
+      "at": [
+        27.61869,
+        84.52622
+      ]
+    },
+    {
+      "id": "n9771280355",
+      "name": "Aadharshila Samajik Udhyami Mahila Sahakari Sanstha Limited",
+      "kind": "bank",
+      "at": [
+        27.61454,
+        84.53213
+      ]
+    },
+    {
+      "id": "n9771280356",
+      "name": "Jalpa Samudayik Laghubitta Bittiya Sanstha Limited",
+      "kind": "bank",
+      "at": [
+        27.61686,
+        84.53407
+      ]
+    },
+    {
+      "id": "n9771280357",
+      "name": "Faldayik Agricultural Cooperative Limited",
+      "kind": "bank",
+      "at": [
+        27.62935,
+        84.49544
+      ]
+    },
+    {
+      "id": "n9771280358",
+      "name": "Ganapati Laghubitta Bittiya Sanstha Limited",
+      "kind": "bank",
+      "at": [
+        27.62982,
+        84.49501
+      ]
+    },
+    {
+      "id": "n9771280359",
+      "name": "Shree Panchamrit Multipurpose Cooperative Limited",
+      "kind": "bank",
+      "at": [
+        27.631,
+        84.49633
+      ]
+    },
+    {
+      "id": "n9771280360",
+      "name": "Samata Laghubitta Bittiya Sanstha Limited",
+      "kind": "bank",
+      "at": [
+        27.5974,
+        84.50422
+      ]
+    },
+    {
+      "id": "n9771280362",
+      "name": "Agricultural Development Bank Limited",
+      "kind": "bank",
+      "at": [
+        27.58003,
+        84.49419
+      ]
+    },
+    {
+      "id": "n9771280363",
+      "name": "Mega Bank Nepal Limited",
+      "kind": "bank",
+      "at": [
+        27.58071,
+        84.49433
+      ],
+      "checked": "2023-03-27"
+    },
+    {
+      "id": "n9771280364",
+      "name": "Kumari Bank Limited",
+      "kind": "bank",
+      "at": [
+        27.58072,
+        84.49415
+      ],
+      "checked": "2023-03-27"
+    },
+    {
+      "id": "n9771280365",
+      "name": "Sauraha Saving and Credit Cooperative Limited",
+      "kind": "bank",
+      "at": [
+        27.57994,
+        84.49411
+      ]
+    },
+    {
+      "id": "n9771280366",
+      "name": "Civil Laghubitta Bittiya Sanstha Limited",
+      "kind": "bank",
+      "at": [
+        27.607,
+        84.51042
+      ]
+    },
+    {
+      "id": "n9771280369",
+      "name": "Shri Mrigakunja Buffer Zone Saving and Credit Cooperative Limited",
+      "kind": "bank",
+      "at": [
+        27.5812,
+        84.50359
+      ]
+    },
+    {
+      "id": "n9771280370",
+      "name": "Shree Jana Pragati Sahakari Sanstha Limited",
+      "kind": "bank",
+      "at": [
+        27.58115,
+        84.50394
+      ]
+    },
+    {
+      "id": "n9771280371",
+      "name": "Bachhauli Nari Chetana Saving and Credit Cooperative Limited",
+      "kind": "bank",
+      "at": [
+        27.58127,
+        84.50383
+      ]
+    },
+    {
+      "id": "n9771280372",
+      "name": "Gaida Community Tourism Cooperative Limited",
+      "kind": "bank",
+      "at": [
+        27.58251,
+        84.5023
+      ]
+    },
+    {
+      "id": "n9771280373",
+      "name": "Sana Kisan Krishi Sahakari Sanstha Limited Bachhyauli",
+      "kind": "bank",
+      "at": [
+        27.58689,
+        84.50529
+      ]
+    },
+    {
+      "id": "n9771280374",
+      "name": "Nepal Agriculture Cooperative Central Federation Limited Training and Research Centre",
+      "kind": "bank",
+      "at": [
+        27.59235,
+        84.54134
+      ]
+    },
+    {
+      "id": "n9771280375",
+      "name": "Shree Tarauli Saving and Credit Cooperative Limited",
+      "kind": "bank",
+      "at": [
+        27.58831,
+        84.53991
+      ]
+    },
+    {
+      "id": "n9771280376",
+      "name": "Sana Kisan Krishi Sahakari Sanstha",
+      "kind": "bank",
+      "at": [
+        27.58493,
+        84.53153
+      ]
+    },
+    {
+      "id": "n9771280377",
+      "name": "Jhuwani Community Women Saving and Credit Cooperative Limited",
+      "kind": "bank",
+      "at": [
+        27.58429,
+        84.52716
+      ]
+    },
+    {
+      "id": "n9771280378",
+      "name": "Machapuchhre Grahak Sewa Kendra",
+      "kind": "bank",
+      "at": [
+        27.58777,
+        84.52825
+      ]
+    },
+    {
+      "id": "n9771280380",
+      "name": "Siddhi Sankalpa Saving and Credit Cooperative Limited",
+      "kind": "bank",
+      "at": [
+        27.65706,
+        84.52131
+      ]
+    },
+    {
+      "id": "n9771280381",
+      "name": "Shantikunja Samajik Udhyami Mahila Sahakari Sanstha",
+      "kind": "bank",
+      "at": [
+        27.646,
+        84.50634
+      ]
+    },
+    {
+      "id": "n9771280382",
+      "name": "Shree Utpidit Krishi Sahakari Sanstha Limited",
+      "kind": "bank",
+      "at": [
+        27.65388,
+        84.49177
+      ]
+    },
+    {
+      "id": "n9771280383",
+      "name": "Panchakanya Sana Kisan Krishi Sahakari Sanstha",
+      "kind": "bank",
+      "at": [
+        27.65966,
+        84.50378
+      ]
+    },
+    {
+      "id": "n9771280384",
+      "name": "Sankalpa Saving and Credit Cooperative Limited",
+      "kind": "bank",
+      "at": [
+        27.65956,
+        84.50362
+      ]
+    },
+    {
+      "id": "n9771280385",
+      "name": "Dirghayu Herbal Production Cooperative Society Limited",
+      "kind": "bank",
+      "at": [
+        27.65964,
+        84.50408
+      ]
+    },
+    {
+      "id": "n9771280386",
+      "name": "ICFC Finance Limited",
+      "kind": "bank",
+      "at": [
+        27.64353,
+        84.51156
+      ]
+    },
+    {
+      "id": "n9771280387",
+      "name": "Daju Bahini Krishi Sahakari Sanstha Limited",
+      "kind": "bank",
+      "at": [
+        27.64457,
+        84.51311
+      ]
+    },
+    {
+      "id": "n9771280388",
+      "name": "Unique Saving and Credit Cooperative Limited",
+      "kind": "bank",
+      "at": [
+        27.64375,
+        84.51125
+      ]
+    },
+    {
+      "id": "n9771280389",
+      "name": "Purni Chitwan Agriculture Cooperative Limited",
+      "kind": "bank",
+      "at": [
+        27.64374,
+        84.51047
+      ]
+    },
+    {
+      "id": "n9771280390",
+      "name": "Agraj Women Development Saving and Credit Cooperative Limited",
+      "kind": "bank",
+      "at": [
+        27.64487,
+        84.5072
+      ]
+    },
+    {
+      "id": "n9771280391",
+      "name": "Chitwan Samudayik Sahakari Sanstha Limited",
+      "kind": "bank",
+      "at": [
+        27.63963,
+        84.5357
+      ]
+    },
+    {
+      "id": "n9771280392",
+      "name": "Manushi Laghubitta Bittiya Sanstha Limited",
+      "kind": "bank",
+      "at": [
+        27.63695,
+        84.54057
+      ]
+    },
+    {
+      "id": "n9771280393",
+      "name": "Markandeya Kera Utpadak Krishi Sahakari Sanstha Limited",
+      "kind": "bank",
+      "at": [
+        27.64926,
+        84.54338
+      ]
+    },
+    {
+      "id": "n9771280394",
+      "name": "Womi Laghubitta Bittiya Sanstha Limited",
+      "kind": "bank",
+      "at": [
+        27.6608,
+        84.53871
+      ]
+    },
+    {
+      "id": "n9771280395",
+      "name": "Shree Madhavpur Krishi Sahakari Sanstha Limited",
+      "kind": "bank",
+      "at": [
+        27.66518,
+        84.53597
+      ]
+    },
+    {
+      "id": "n9771280396",
+      "name": "Digdarshan Saving and Credit Cooperative Limited",
+      "kind": "bank",
+      "at": [
+        27.66817,
+        84.54218
+      ]
+    },
+    {
+      "id": "n9771280397",
+      "name": "Ratna Shree Saving and Credit Co-operative Limited",
+      "kind": "bank",
+      "at": [
+        27.6268,
+        84.50985
+      ]
+    },
+    {
+      "id": "n9771280398",
+      "name": "Dobato Saving and Credit Cooperative Limited",
+      "kind": "bank",
+      "at": [
+        27.65051,
+        84.55059
+      ]
+    },
+    {
+      "id": "n9771280399",
+      "name": "Kamana Saving and Credit Cooperative Limited",
+      "kind": "bank",
+      "at": [
+        27.64982,
+        84.54789
+      ]
+    },
+    {
+      "id": "n9771280400",
+      "name": "Shree Pithuwa Naari Chetna Tatha Rin Sahakari Sanstha Limited",
+      "kind": "bank",
+      "at": [
+        27.64967,
+        84.54404
+      ]
+    },
+    {
+      "id": "w1014388538",
+      "name": "Ashok Bakery Shop",
+      "kind": "bakery",
+      "at": [
+        27.62692,
+        84.50821
+      ],
+      "address": "Crystal Road",
+      "hours": "sunrise-sunset"
+    },
+    {
+      "id": "w1148266295",
+      "name": "Aalishan Restaurant And Refreshment Center",
+      "kind": "restaurant",
+      "at": [
+        27.65657,
+        84.51435
+      ]
+    },
+    {
+      "id": "w1448117131",
+      "name": "The Royal Bamboo Cottage",
+      "kind": "restaurant",
+      "at": [
+        27.63321,
+        84.51111
+      ],
+      "cuisine": "pizza;burger;katti_roll;momo;chowmin;fine_dining",
+      "address": "Bakhular - Shaktikhor Road",
+      "website": "https://royalbamboo.com.np/"
+    },
+    {
+      "id": "w342626965",
+      "name": "Ashish Kirana & liquor Store",
+      "kind": "yes",
+      "at": [
+        27.65355,
+        84.51123
+      ]
+    },
+    {
+      "id": "w344544763",
+      "name": "Adhikari Dairy and Sweets",
+      "kind": "dairy",
+      "at": [
+        27.65645,
+        84.52046
+      ],
+      "address": "Bakhular - Shaktikhor Road",
+      "website": "https://adhikaridairy.com.np/",
+      "hours": "sunrise-sunset"
+    },
+    {
+      "id": "w345085810",
+      "name": "Khanal Meat Shop",
+      "kind": "butcher",
+      "at": [
+        27.65175,
+        84.51006
+      ]
+    },
+    {
+      "id": "w519323633",
+      "name": "Pandey Kirana Shop",
+      "kind": "yes",
+      "at": [
+        27.65705,
+        84.51264
+      ],
+      "address": "Aashish Marga"
+    }
+  ]
+}

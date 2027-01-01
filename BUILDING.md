@@ -620,7 +620,7 @@ Philadelphia alone opts in. The same viewer and preparation step work for other 
 
 1. Read the exact `id` in the place's `place.json`. Add it to `STREAMED` in `packages/opencities/src/streamed.mjs`. For example, to try London and keep Philadelphia, use `export const STREAMED = new Set(["us/philadelphia", "gb/london"]);`.
 2. Run `npm run prepare-data -w site` from the repository root. Check that `site/public/places/gb/london/place.json` has `squares.stream` set to `true`. Restart `npm run dev`. Keep generated files out of Git. To revert, remove the ID and rebuild.
-3. Compare the opening view, a long pan and a turn at street level. Start walking, drive, change rides and use the small map to move across town. Watch for missing walls, trees and changes in ground height. Run `npm run speed -- gb/london` before and after. Run `npm test` and `npm run check`. With the site running, `CHANNEL=chrome node site/scripts/check-tiles.mjs` and `CHANNEL=chrome node site/scripts/check-streets.mjs` check recovery and movement in Philadelphia.
+3. Compare the opening view, a long pan and a turn at street level. Start walking, drive, change rides and use the small map to move across town. Watch for missing walls, trees and changes in ground height. For opening times, follow [the GitHub check](docs/reviewing.md#3-speed). Run `npm test` and `npm run check`. With the site running, `CHANNEL=chrome node site/scripts/check-tiles.mjs` and `CHANNEL=chrome node site/scripts/check-streets.mjs` check recovery and movement in Philadelphia.
 
 #### Connecting two places
 
