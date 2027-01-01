@@ -1,0 +1,174 @@
+{
+  "id": "kz/kostanay",
+  "name": "Kostanay",
+  "region": "Kostanay Region",
+  "country": "Kazakhstan",
+  "names": {
+    "zh": {
+      "name": "库斯塔奈",
+      "region": "库斯塔奈州"
+    },
+    "es": {
+      "name": "Kostanái",
+      "region": "Provincia de Kostanay"
+    },
+    "fr": {
+      "name": "Koustanaï",
+      "region": "Oblys de Kostanaï"
+    },
+    "ja": {
+      "name": "コスタナイ",
+      "region": "コスタナイ州"
+    },
+    "de": {
+      "name": "Qostanai",
+      "region": "Gebiet Qostanai"
+    },
+    "pt": {
+      "name": "Qostanay",
+      "region": "Qostanay"
+    },
+    "it": {
+      "name": "Qostanay",
+      "region": "Regione di Qostanay"
+    },
+    "ko": {
+      "name": "코스타나이",
+      "region": "코스타나이주"
+    },
+    "hi": {
+      "name": "कोस्तानाय",
+      "region": "कोस्तानय प्रांत"
+    },
+    "pl": {
+      "name": "Kustanaj",
+      "region": "Obwód kustanajski"
+    },
+    "ru": {
+      "name": "Костанай",
+      "region": "Костанайская область"
+    },
+    "he": {
+      "name": "קוסטנאי",
+      "region": "קוסטנאי"
+    },
+    "fi": {
+      "name": "Qostanay",
+      "region": "Qostanayn alue"
+    },
+    "ar": {
+      "name": "قوستاناي",
+      "region": "أوبليس كوستناي"
+    },
+    "id": {
+      "name": "Kostanay",
+      "region": "Provinsi Kostanay"
+    },
+    "tr": {
+      "name": "Kostanay",
+      "region": "Kostanay Eyaleti"
+    },
+    "vi": {
+      "name": "Kostanay",
+      "region": "Kostanay"
+    },
+    "th": {
+      "name": "กุสตาไน"
+    }
+  },
+  "kind": "city",
+  "center": [
+    53.212,
+    63.63
+  ],
+  "reach": 5000,
+  "population": 264446,
+  "populationSource": "https://www.openstreetmap.org/relation/3540206",
+  "qualifies": "Kostanay has about 264,446 people.",
+  "osm": "relation/3540206",
+  "wikidata": "Q488990",
+  "within": null,
+  "alone": {
+    "source": "https://www.openstreetmap.org/relation/3540206",
+    "checked": "2027-01-01"
+  },
+  "style": "kostanay",
+  "maintainers": [
+    "dickinsonre"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 25635,
+    "drawn": 25635,
+    "recorded": 11,
+    "floors": 864,
+    "guessed": 24760,
+    "sections": 199,
+    "bridges": 12,
+    "trees": 17302,
+    "mappedTrees": 344
+  },
+  "relief": 56,
+  "built": "2027-01-01",
+  "added": "2027-01-01",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "w161188778",
+      "name": "Ak-Mechet Mosque"
+    },
+    {
+      "id": "w161967217",
+      "name": "Sts Constantine and Helena Cathedral"
+    },
+    {
+      "id": "w161464561",
+      "name": "Kazakh Drama Theater"
+    },
+    {
+      "id": "w161203044",
+      "name": "Regional History Museum",
+      "wikidata": "Q110319205",
+      "names": {
+        "ru": "Пассаж Яушевых"
+      }
+    },
+    {
+      "id": "w161312981",
+      "name": "Kostanay Railway Station"
+    }
+  ],
+  "view": {
+    "at": [
+      53.21158,
+      63.63847
+    ],
+    "facing": 135,
+    "distance": 95,
+    "rise": 0.3
+  },
+  "walk": {
+    "at": [
+      53.21149,
+      63.6386
+    ],
+    "facing": 135,
+    "rise": 0.06
+  },
+  "private": [
+    "n922519876"
+  ]
+}
