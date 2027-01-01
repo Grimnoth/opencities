@@ -5,11 +5,11 @@
 // as requested by the check. limits: npm run speed on both sides, slowed phone,
 // normal and first visits and shape memory. Report b per place: within every
 // limit, over but no worse than a, or over and worse. both runs both profiles.
-import { MOST_TIMED } from "../speed-plan.mjs";
+import { MOST_TIMED, place } from "../speed-plan.mjs";
+export { place };
 
 const id = (s) => typeof s === "string" && /^[a-z0-9-]{1,60}$/.test(s);
 const commit = (s) => typeof s === "string" && /^[a-f0-9]{40}$/.test(s);
-export const place = (s) => typeof s === "string" && /^[a-z]{2}\/[a-z0-9-]{1,60}$/.test(s);
 const between = (n, min, max) => Number.isFinite(n) && n >= min && n <= max;
 const point = (p) => Array.isArray(p) && p.length === 2 && between(p[0], -90, 90) && between(p[1], -180, 180);
 const list = (a, max) => Array.isArray(a) && a.length > 0 && a.length <= max;
