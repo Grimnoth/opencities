@@ -3,7 +3,7 @@ import { LOOKS } from "./bird-looks.ts";
 import { birdPaint, LOW, squirrelPaint } from "./bird-paint.ts";
 import { type Grass, type Land, type Place, seatsOf, type Spot, type Things } from "./bird-seats.ts";
 import { birdShape, type Measures } from "./bird-shape.ts";
-import { type Habit, habitOf, membersOf, pick, type Seat } from "./bird-ways.ts";
+import { away, birdDay, type Habit, habitOf, membersOf, pick, type Seat, staysOf, type Where } from "./bird-ways.ts";
 import type { World } from "./collide.ts";
 import type { Roads } from "./roads.ts";
 import { SQUIRRELS, squirrelShape } from "./squirrel.ts";
@@ -78,17 +78,21 @@ const patch = () => new THREE.ShaderMaterial({ transparent: true, depthWrite: fa
   fragmentShader: "varying vec2 vAt; varying float vDark; void main() { gl_FragColor = vec4(0.0, 0.0, 0.0, vDark * (1.0 - smoothstep(0.25, 1.0, length(vAt)))); }" });
 
 /** Birds and squirrels around someone who roams. Each visitor sees their own, so nothing is sent to anybody. `small` is for phones. */
-export function wildlifeOf(scene: THREE.Scene, world: Pick<World, "ground" | "floor" | "push" | "bridge" | "brim">, roads: Pick<Roads, "edge">, things: Things, uniforms: Record<string, THREE.IUniform>, land: Land, small: boolean, animals: Animals, grass?: Grass, /** How high the blades of a lawn stand over a spot. */ turf: (x: number, z: number) => number = () => 0) {
+export function wildlifeOf(scene: THREE.Scene, world: Pick<World, "ground" | "floor" | "push" | "bridge" | "brim">, roads: Pick<Roads, "edge">, things: Things, uniforms: Record<string, THREE.IUniform>, land: Land, small: boolean, animals: Animals, grass?: Grass, /** How high the blades of a lawn stand over a spot. */ turf: (x: number, z: number) => number = () => 0, /** Where the place is, and the time of the year that the visitor chose, as "03-22". Null or "" is today. Birds that fly south are away in winter. */ calendar?: { where?: Where; day: () => string | null }) {
   const seats = seatsOf(world, roads, things, land, grass), materials: THREE.Material[] = [], own = <T extends THREE.Material>(m: T) => { materials.push(m); return m; };
   let read = false, built = false;
 
   const birds = animals.birds.map(([id, n]) => { const way = id === "chicken" ? "chicken" : LOOKS[id].way; return { id, n, habit: habitOf(id, way), way }; });
-  /** The birds that may turn up for one kind of flock, by day or by night. */
-  const may = (slot: Flock["slot"], night: boolean) => birds.filter(({ habit, way }) => (slot === "sky" ? Boolean(habit.sky) && !night : slot === "night" ? way === "owl" && (night || habit.out === "both") : !habit.sky && way !== "owl" && (!night || habit.out === "both"))).map(({ id, n }) => [id, n] as const);
-  const lists = [false, true].map((night) => ({ land: may("land", night), sky: may("sky", night), night: may("night", night) }));
+  const stays = staysOf(calendar?.where), today = () => birdDay(calendar?.day());
+  let day = stays.size ? today() : "";
+  /** The birds that may turn up for one kind of flock, by day or by night, now or at any time of the year. */
+  const may = (slot: Flock["slot"], night: boolean, always = false) => birds.filter(({ id, habit, way }) => (always || !away(stays, id, day)) && (slot === "sky" ? Boolean(habit.sky) && !night : slot === "night" ? way === "owl" && (night || habit.out === "both") : !habit.sky && way !== "owl" && (!night || habit.out === "both"))).map(({ id, n }) => [id, n] as const);
+  const listed = (always = false) => [false, true].map((night) => ({ land: may("land", night, always), sky: may("sky", night, always), night: may("night", night, always) }));
+  let lists = listed();
   /** Birds that gather where people see them, and birds of the water. Without these, small birds high in the trees would take most of the turns. */
   const some = (which: (h: Habit) => boolean) => lists.map(({ land }) => land.filter(([id]) => which(birds.find((b) => b.id === id)!.habit)));
-  const crowds = some(({ many: [least, most], seats: { ground = 0, lawn = 0, tree = 0 } }) => most > 2 && ground + lawn > tree && least > 0), swimmers = some(({ seats: { water = 0, shore = 0 } }) => water + shore > 4);
+  const sorted = () => [some(({ many: [least, most], seats: { ground = 0, lawn = 0, tree = 0 } }) => most > 2 && ground + lawn > tree && least > 0), some(({ seats: { water = 0, shore = 0 } }) => water + shore > 4)] as const;
+  let [crowds, swimmers] = sorted();
   const wetNear = () => Array.from({ length: 10 }, (_, i) => seats.wet(me.x + Math.sin(i * 2.4) * (15 + i * 7), me.z + Math.cos(i * 2.4) * (15 + i * 7))).some(Boolean);
 
   type Row = { measures: Measures; paint: THREE.Material; far: ReturnType<typeof many>; near?: ReturnType<typeof many> };
@@ -104,8 +108,10 @@ export function wildlifeOf(scene: THREE.Scene, world: Pick<World, "ground" | "fl
   };
   const nearOf = (id: string, row: Row) => { if (!row.near && !built) { built = true; row.near = many(scene, birdShape(id, LOOKS[id], false).geometry, row.paint, small ? 8 : 20); } return row.near?.ready ? row.near : row.far; };
 
+  /** Every bird of the year, so that a flock is ready for those who come back in spring. */
+  const year = stays.size ? listed(true) : lists;
   const flock = (slot: Flock["slot"], i: number): Flock => ({ id: "", habit: null!, birds: [], on: false, wait: i * 0.05, stay: 0, ring: { x: 0, y: 0, z: 0, r: 20, way: 1, at: 0 }, left: 0, gone: false, fled: -99, slot });
-  const flocks = [...Array.from({ length: small ? 8 : 17 }, (_, i) => flock("land", i)), ...Array.from({ length: small ? 1 : 3 }, (_, i) => flock("sky", i)), ...Array.from({ length: small ? 1 : 2 }, (_, i) => flock("night", i))].filter(({ slot }) => lists[0][slot].length || lists[1][slot].length);
+  const flocks = [...Array.from({ length: small ? 8 : 17 }, (_, i) => flock("land", i)), ...Array.from({ length: small ? 1 : 3 }, (_, i) => flock("sky", i)), ...Array.from({ length: small ? 1 : 2 }, (_, i) => flock("night", i))].filter(({ slot }) => year[0][slot].length || year[1][slot].length);
   const squirrels: Squirrel[] = animals.squirrel ? Array.from({ length: small ? 3 : 7 }, () => ({ ...spot(), on: false, yaw: 0, hop: 0, go: 0, wait: 0, up: 0, flee: false, seed: Math.random(), tree: { x: 0, z: 0, r: 0.2, tall: 5 } })) : [];
   const nuts = animals.squirrel && many(scene, squirrelShape(SQUIRRELS[animals.squirrel]), own(squirrelPaint(uniforms)), squirrels.length);
   const shadows = many(scene, new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), own(patch()), small ? 60 : 140, 12);
@@ -499,6 +505,12 @@ export function wildlifeOf(scene: THREE.Scene, world: Pick<World, "ground" | "fl
     }
     shadows.done();
   };
+  /** Follows the time of the year: birds that have flown south leave as soon as nobody sees them. */
+  const season = () => {
+    const now = today();
+    if (now !== day) { day = now; lists = listed(); [crowds, swimmers] = sorted(); }
+    for (const l of flocks) if (l.on && away(stays, l.id, day) && !l.birds.some((b) => inView(b.x, b.y, b.z, 1))) { l.on = false; l.birds = []; l.wait = 1; }
+  };
   let idle = false;
   const clear = () => { if (idle) return; idle = true; for (const l of flocks) { l.on = false; l.birds = []; } for (const q of squirrels) q.on = false; draw(); };
   return {
@@ -512,6 +524,7 @@ export function wildlifeOf(scene: THREE.Scene, world: Pick<World, "ground" | "fl
       me = { x: at.x, y: at.y, z: at.z }; scares = [{ ...me, speed }, ...others]; built = false;
       if (at.y - world.ground(at.x, at.z) > ALOFT || speed > 60) return clear();
       idle = false; tick++;
+      if (stays.size && tick % 30 === 0) season();
       const step = Math.min(dt, 0.1), night = uniforms.uNight.value > 0.6;
       time += step; seen += step;
       frustum.setFromProjectionMatrix(view.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse));
