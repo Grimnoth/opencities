@@ -1,0 +1,74 @@
+{
+  "source": "OpenStreetMap contributors and Wikidata",
+  "license": "ODbL",
+  "read": "2027-01-01",
+  "buildings": {
+    "w1135839533": {
+      "hours": "Mo-Su,PH 08:00-21:30"
+    },
+    "w1163768099": {
+      "address": "2 Basanta Colony Road"
+    },
+    "w197128942": {
+      "address": "03 Basundhara"
+    },
+    "w197144795": {
+      "hours": "sunrise-sunset"
+    },
+    "w197144890": {
+      "address": "1671 Samakhushi Marg"
+    },
+    "w197324432": {
+      "address": "Santos 🏡 1 pragati sadak"
+    },
+    "w197753617": {
+      "hours": "24/7"
+    },
+    "w206946865": {
+      "hours": "Mo-Su 09:00-21:00"
+    },
+    "w208509600": {
+      "hours": "6:30 - 20:30"
+    },
+    "w209320719": {
+      "address": "249/15 BASANTANAGAR MARGA."
+    },
+    "w211889684": {
+      "address": "3A Veena's Residency"
+    },
+    "w226935933": {
+      "hours": "su-fr 10:00-18:00"
+    },
+    "w341186484": {
+      "address": "101 Dadagaun"
+    },
+    "w341554162": {
+      "address": "56B Grande Villa"
+    },
+    "w342420076": {
+      "address": "205 Pragati Marg"
+    },
+    "w343263763": {
+      "address": "8 Tokha-08"
+    },
+    "w344048576": {
+      "address": "woda no 2 trisuli haiyaw"
+    },
+    "w496569944": {
+      "hours": "24/7"
+    },
+    "w849628437": {
+      "hours": "sunrise-sunset"
+    },
+    "w920937501": {
+      "hours": "Sun-Sat 11:00-19:00"
+    },
+    "w924161851": {
+      "address": "03 Basundhara",
+      "hours": "Su-Fr 08:00-17:00"
+    },
+    "w980076217": {
+      "address": "Suryadarshan Height Tokha"
+    }
+  }
+}
