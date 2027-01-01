@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { blockedRoads, clearRoads, offDecks } from "../src/builder/blocked.mjs";
+import { blockedRoads, clearRaised, clearRoads, offDecks } from "../src/builder/blocked.mjs";
 import { project } from "../src/builder/geo.mjs";
 
 // A bridge of 600 m from west to east, with a road 40 m up and another right under it, 30 m up.
@@ -40,6 +40,16 @@ test("a block that the roads cover from end to end is the bridge's own approach,
   assert.deepEqual(scene.buildings[1][1], 90, "a tower beside the road stays, and the check names it");
   assert.ok(scene.buildings[0][1] / 2 < 6);
   assert.deepEqual(blockedRoads(scene, [bridge], center), ["w2"]);
+});
+
+test("a house that stands up through any raised road ends below it, without a described bridge near", () => {
+  const road = [12, -600, 0, 20, 600, 0, 20], scene = { decks: [road, [3, -600, 400, 20, 600, 400, 20]], buildings: [
+    ["house", 28, ...ring(0)], ["hall", 28, ...ring(150, 60)], ["tower", 90, ...ring(-150)], ["drawn", 28, ...ring(250)], ["low", 12, ...ring(-250)], ["footbridge", 28, ...ring(0).map((v, i) => (i % 2 ? v + 400 : v))]] };
+  assert.equal(clearRaised(scene, new Set(["drawn"])), 1);
+  assert.deepEqual(scene.buildings.map((r) => r[1]), [16, 28, 90, 28, 12, 28]);
+  assert.equal(clearRaised(scene), 1, "without a drawing of its own the fourth is a plain house too");
+  assert.equal(clearRaised(scene), 0);
+  assert.equal(clearRaised({ decks: [road], banks: [0], buildings: [["house", 28, ...ring(0)]] }), 0, "a road on a bank has nothing under it");
 });
 
 test("a bridge tower among added houses goes, and a house under the road ends below it", () => {

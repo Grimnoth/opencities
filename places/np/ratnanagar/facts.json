@@ -1,0 +1,159 @@
+{
+  "w207269847": {
+    "name": "NEW CAPITAL HIGHER SECONDARY SCHOOL/ COLLEGE",
+    "use": "school"
+  },
+  "w222906123": {
+    "name": "Dinning hall"
+  },
+  "w223926417": {
+    "name": "Poultry farm"
+  },
+  "w223928404": {
+    "name": "Poultry farm"
+  },
+  "w223928405": {
+    "name": "Poultry farm"
+  },
+  "w340922236": {
+    "name": "Shiksha Bikash English Boarding School",
+    "height": 41.4,
+    "use": "school"
+  },
+  "w342087630": {
+    "name": "Kishan Dana Udyog"
+  },
+  "w342626965": {
+    "name": "Ashish Kirana & liquor Store"
+  },
+  "w342627026": {
+    "name": "Amgain Poultry",
+    "use": "farm_auxiliary"
+  },
+  "w342935266": {
+    "name": "Siddhi Binayak School",
+    "use": "school"
+  },
+  "w342960884": {
+    "name": "Chautari Garden Resort",
+    "use": "hotel"
+  },
+  "w343478596": {
+    "name": "Orbit Boarding School",
+    "use": "school"
+  },
+  "w344385185": {
+    "name": "Gunjaman Singh Hospital",
+    "use": "hospital"
+  },
+  "w344544763": {
+    "name": "Adhikari Dairy and Sweets",
+    "website": "https://adhikaridairy.com.np/"
+  },
+  "w344598002": {
+    "name": "Shamba Sadha Shiva Mandhir",
+    "use": "place_of_worship"
+  },
+  "w344603244": {
+    "name": "Shree Krishna Mandir, Dharma Dham",
+    "use": "place_of_worship"
+  },
+  "w345085810": {
+    "name": "Khanal Meat Shop"
+  },
+  "w374897309": {
+    "name": "Shree Satya Sai Bhajan Samuha",
+    "use": "place_of_worship"
+  },
+  "w519323633": {
+    "name": "Pandey Kirana Shop"
+  },
+  "w519323636": {
+    "name": "Eco Homestay"
+  },
+  "w519980096": {
+    "name": "Shree Krishna Pranami Ashram"
+  },
+  "w520209690": {
+    "name": "Riverside Hotel and Lodge",
+    "use": "hotel"
+  },
+  "w954899735": {
+    "name": "Panchakhanya School",
+    "use": "school"
+  },
+  "w954906759": {
+    "name": "Shivalaya Temple",
+    "use": "place_of_worship"
+  },
+  "w954906760": {
+    "name": "Ram Mandir",
+    "use": "place_of_worship"
+  },
+  "w1012037782": {
+    "name": "Bibek Binita Cow Shed"
+  },
+  "w1014198018": {
+    "name": "Shrestha Hardware Suppliers",
+    "height": 1,
+    "use": "service"
+  },
+  "w1014333305": {
+    "name": "Ghimire house"
+  },
+  "w1014388538": {
+    "name": "Ashok Bakery Shop"
+  },
+  "w1014507514": {
+    "name": "POUDEL COMPLEX"
+  },
+  "w1014622926": {
+    "name": "New Deep Electronics",
+    "height": 7.4
+  },
+  "w1096508795": {
+    "name": "Chitwan Nationa Park Safari Booking",
+    "use": "hotel",
+    "website": "www.https://www.booking.com/hotel/np/national-park.en-gb.html?#tab-reviews.com.np"
+  },
+  "w1148265683": {
+    "name": "Ratnanagar-12 Ward Office",
+    "use": "government"
+  },
+  "w1148266295": {
+    "name": "Aalishan Restaurant And Refreshment Center",
+    "use": "restaurant"
+  },
+  "w1182463968": {
+    "name": "Sprasa Media",
+    "use": "commercial"
+  },
+  "w1226214222": {
+    "name": "Dhungana House",
+    "height": 10.8
+  },
+  "w1329807741": {
+    "name": "EG Poly and Metal Industries",
+    "height": 4,
+    "use": "industrial"
+  },
+  "w1331638804": {
+    "name": "Bairiya Adharbhut Swasthya Kendra"
+  },
+  "w1343672494": {
+    "name": "Chitwan National Park Sauraha Safari Tour Booking",
+    "use": "guide"
+  },
+  "w1384654823": {
+    "name": "Green Park Ressort",
+    "use": "hotel"
+  },
+  "w1384928927": {
+    "name": "Royal Bar"
+  },
+  "w1448117131": {
+    "name": "The Royal Bamboo Cottage",
+    "use": "restaurant",
+    "website": "https://royalbamboo.com.np"
+  }
+}
