@@ -28,7 +28,7 @@ export function cornersOf(layout: Record<string, number>, back = 4) {
   return {
     /** How many corners the triangles have so far. */
     used: () => used,
-    /** Start a shape that can be discarded without losing its neighbors in the batch. */
+    /** Check only positions, discarding a bad shape without losing its neighbors in the batch. */
     checkpoint() {
       const first = corners, start = used;
       return function keepIfFinite() {
