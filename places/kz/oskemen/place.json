@@ -1,0 +1,188 @@
+{
+  "id": "kz/oskemen",
+  "name": "Oskemen",
+  "region": "East Kazakhstan Region",
+  "country": "Kazakhstan",
+  "names": {
+    "zh": {
+      "name": "厄斯克门",
+      "region": "东哈萨克斯坦州"
+    },
+    "es": {
+      "name": "Öskemen",
+      "region": "Provincia de Kazajistán Oriental"
+    },
+    "fr": {
+      "name": "Öskemen",
+      "region": "Kazakhstan-Oriental"
+    },
+    "ja": {
+      "name": "オスケメン",
+      "region": "東カザフスタン州"
+    },
+    "de": {
+      "name": "Öskemen",
+      "region": "Gebiet Ostkasachstan"
+    },
+    "pt": {
+      "name": "Öskemen",
+      "region": "Cazaquistão Oriental"
+    },
+    "it": {
+      "name": "Öskemen",
+      "region": "Regione del Kazakistan Orientale"
+    },
+    "ko": {
+      "name": "외스케멘",
+      "region": "동카자흐스탄주"
+    },
+    "hi": {
+      "name": "ओस्केमेन",
+      "region": "पूर्व क़ज़ाख़स्तान प्रांत"
+    },
+    "pl": {
+      "name": "Ust-Kamienogorsk",
+      "region": "Obwód wschodniokazachstański"
+    },
+    "ru": {
+      "name": "Усть-Каменогорск",
+      "region": "Восточно-Казахстанская область"
+    },
+    "he": {
+      "name": "אוסקמן"
+    },
+    "fi": {
+      "name": "Öskemen",
+      "region": "Itä-Kazakstanin alue"
+    },
+    "ar": {
+      "name": "أوسكمان",
+      "region": "أوبليس كازاخستان الشرقي"
+    },
+    "id": {
+      "name": "Öskemen",
+      "region": "Provinsi Kazakhstan Timur"
+    },
+    "tr": {
+      "name": "Öskemen",
+      "region": "Doğu Kazakistan Eyaleti"
+    },
+    "vi": {
+      "name": "Öskemen",
+      "region": "Đông Kazakhstan"
+    },
+    "th": {
+      "name": "วึสเกียเมียน"
+    }
+  },
+  "kind": "city",
+  "center": [
+    49.95,
+    82.618
+  ],
+  "reach": 5000,
+  "population": 354770,
+  "populationSource": "https://www.openstreetmap.org/relation/10062283",
+  "qualifies": "Oskemen has about 354,770 people.",
+  "osm": "relation/10062283",
+  "wikidata": "Q162548",
+  "within": null,
+  "alone": {
+    "source": "https://www.openstreetmap.org/relation/10062283",
+    "checked": "2027-01-01"
+  },
+  "style": "oskemen",
+  "maintainers": [
+    "dickinsonre"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 22029,
+    "drawn": 22029,
+    "recorded": 870,
+    "floors": 667,
+    "guessed": 20492,
+    "sections": 20,
+    "bridges": 45,
+    "trees": 41878,
+    "mappedTrees": 411
+  },
+  "relief": 118,
+  "built": "2027-01-01",
+  "added": "2027-01-01",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "w221358977",
+      "name": "Khalifa Altai Mosque"
+    },
+    {
+      "id": "w44780900",
+      "name": "St Andrew's Cathedral",
+      "wikidata": "Q369307",
+      "names": {
+        "de": "St.-Andreas-Kathedrale",
+        "it": "Cattedrale di Sant'Andrea",
+        "ru": "Собор Андрея Первозванного"
+      }
+    },
+    {
+      "id": "w47859076",
+      "name": "Zhambyl Drama Theater",
+      "wikidata": "Q4126493",
+      "names": {
+        "ru": "Восточно-Казахстанский областной театр драмы им Жамбыла"
+      }
+    },
+    {
+      "id": "w47857380",
+      "name": "Boris Alexandrov Sports Palace",
+      "wikidata": "Q4155968",
+      "names": {
+        "ja": "ボリス・アレクサンドロフ・スポーツ宮殿",
+        "it": "Boris Alexandrov Sports Palace",
+        "ru": "Дворец спорта имени Бориса Александрова"
+      }
+    },
+    {
+      "id": "w47859655",
+      "name": "Oskemen Railway Station"
+    }
+  ],
+  "view": {
+    "at": [
+      49.94585,
+      82.60112
+    ],
+    "facing": 20,
+    "distance": 210,
+    "rise": 0.28
+  },
+  "walk": {
+    "at": [
+      49.94615,
+      82.6014
+    ],
+    "facing": 15,
+    "rise": 0.08
+  },
+  "private": [
+    "n2803293401",
+    "n4258681191",
+    "n4258685593",
+    "n4258728389"
+  ]
+}
