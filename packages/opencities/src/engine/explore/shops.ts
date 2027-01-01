@@ -9,7 +9,7 @@ import { roadsOf, type Roads } from "./roads.ts";
 import { COLORS, LONG, OUT, sortOf } from "../open.ts";
 import { WINDOW } from "./puddles.ts";
 
-export type Shop = { id: string; name: string; kind: string; at: [lat: number, lon: number]; address?: string; website?: string; hours?: string; level?: string; checked?: string };
+export type Shop = { id: string; name: string; signName?: string; kind: string; at: [lat: number, lon: number]; address?: string; website?: string; hours?: string; level?: string; checked?: string };
 /** `street.json`, which the builder writes for every place. */
 export type ShopFile = { paths?: Paths; timeZone: string; shops: Shop[] };
 /** What a shop takes of its wall: how far it reaches to each side of `x` and `z`, and how high. `low` is the lower edge of its sign where it has no window of its own. */
@@ -31,6 +31,7 @@ export const shopStreets = (streets: [width: number, ...line: number[]][], paths
 
 /** A shop on another floor has no sign on the street. */
 const onStreet = (s: Shop) => !s.level || s.level.split(";").some((v) => v.trim() === "0");
+const lettering = (s: Shop) => s.signName ?? s.name;
 const wallCell = (x: number, z: number) => `${Math.floor(x / 12)},${Math.floor(z / 12)}`;
 
 /** Finds a shop's building, and a free stretch of its wall that faces the street. Signs already up are in `taken`, and `plates` gives the street names nearby. The way it chooses is by zhou-boxuan. */
@@ -48,7 +49,7 @@ export function hang(world: World, roads: Roads, shop: Shop, [px, pz]: readonly 
   };
   // Rough outlines have gaps, so a sign on one could float.
   const close = around.filter((s) => !s.rough && s.low < base + 1.5 && s.high > base + 2.9).map((solid) => ({ solid, apart: inside(solid.ring, px, pz) ? 0 : Math.min(...solid.ring.map((a, i) => { const b = solid.ring[(i + 1) % solid.ring.length], dx = b.x - a.x, dy = b.y - a.y, t = Math.max(0, Math.min(1, ((px - a.x) * dx + (-pz - a.y) * dy) / (dx * dx + dy * dy || 1))); return Math.hypot(a.x + dx * t - px, a.y + dy * t + pz); })) })).filter((c) => c.apart < 15).sort((a, b) => a.apart - b.apart);
-  const wide = Math.min(6, Math.max(2.2, 0.75 + shop.name.length * 0.3)), room = wide / 2 + MARGIN, options: { s: Sign; score: number }[] = [];
+  const wide = Math.min(6, Math.max(2.2, 0.75 + lettering(shop).length * 0.3)), room = wide / 2 + MARGIN, options: { s: Sign; score: number }[] = [];
   // One address is often drawn as a front and a back building, so its neighbors' street walls count too.
   for (const { solid, apart } of close) {
     const { ring } = solid, turn = Math.sign(ring.reduce((sum, a, i) => { const b = ring[(i + 1) % ring.length]; return sum + a.x * b.y - b.x * a.y; }, 0)) || 1;
@@ -227,7 +228,7 @@ export function shopsOf(scene: THREE.Scene, world: World, roads: Roads, file: Sh
     const { shop } = s, w = width(s), room = w - 40, font = (n: number) => (pen.font = `600 ${n}px "Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif`), long = (t: string) => pen.measureText(t).width;
     pen.fillStyle = colorOf(shop.kind); pen.fillRect(0, 0, W, H);
     pen.strokeStyle = "rgba(255,255,255,.3)"; pen.lineWidth = 3; pen.strokeRect(6, 6, w - 12, H - 12);
-    let size = 52, text = shop.name;
+    let size = 52, text = lettering(shop);
     while (size > 28 && (font(size), long(text) > room)) size -= 2;
     font(size);
     while (text.length > 3 && long(text) > room) text = `${text.replace(/…$/, "").slice(0, -1).trimEnd()}…`;
