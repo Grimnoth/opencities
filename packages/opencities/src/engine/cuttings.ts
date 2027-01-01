@@ -166,7 +166,7 @@ export function openGround(lids: number[], flat: boolean) {
   // The first pass finds where a lid can be seen. On a map without hills nothing hides one yet when it is drawn. The second one takes away what was drawn there, and turns the number in the stencil around, into `OPENED`.
   const found = ink("gl_FragColor = vec4(1.0);", { colorWrite: false, depthWrite: false, depthTest: !flat, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -4, stencilRef: 255 - OPENED, stencilZPass: THREE.ReplaceStencilOp });
   const gone = ink("gl_FragColor = vec4(0.16, 0.155, 0.15, 1.0); gl_FragDepth = 1.0;", { depthFunc: THREE.AlwaysDepth, stencilFunc: THREE.EqualStencilFunc, stencilRef: 255 - OPENED, stencilZPass: THREE.InvertStencilOp });
-  const made: THREE.Mesh[] = [found, gone].map((paint, i) => { const m = new THREE.Mesh(shape, paint); m.renderOrder = 6.9 + i * 0.02; m.frustumCulled = false; return m; });
+  const made = [found, gone].map((paint, i) => { const m = new THREE.Mesh(shape, paint); m.renderOrder = 6.9 + i * 0.02; m.frustumCulled = false; return m; });
   // A map without hills paints its ground without depth, so what lies below it would show everywhere.
   if (flat) {
     // Rings around the viewer, wider the farther they are. One plane that large has a depth that is off by meters close by, and hides walls and openings there.

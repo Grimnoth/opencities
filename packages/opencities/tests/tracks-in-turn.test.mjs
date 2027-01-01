@@ -42,6 +42,22 @@ test("tracks, posts, trains and lifts come one after another, each once the grap
   assert.ok(seen[0].every((o) => o.renderOrder === 7), "the beds come first");
 });
 
+test("a cutting gets its floor and both stencil passes together before the overlays", async (t) => {
+  const city = await buildCity(empty, STYLES.city, { base: "", photos: null }, async () => {});
+  t.after(city.dispose);
+  const data = tracks();
+  data.tracks[0][3] = -50;
+  let group;
+  const turns = [];
+  await city.addRails(data, null, [0, 0], async () => {}, async (g) => { group = g; }, undefined, async () => {
+    turns.push(partsOf(group).filter((o) => o.material.depthWrite || o.material.stencilWrite || o.material.colorWrite).map((o) => o.renderOrder));
+  });
+  const opening = turns.findIndex((orders) => orders.some((n) => n < 7));
+  assert.ok(opening > 0);
+  assert.deepEqual(turns[opening].filter((n) => n < 7).sort(), [6.8, 6.9, 6.92]);
+  assert.ok(turns.findIndex((orders) => orders.includes(8)) > opening);
+});
+
 test("a map that closes meanwhile gets no more parts", async () => {
   const city = await buildCity(empty, STYLES.city, { base: "", photos: null }, async () => {});
   let group, steps = 0;

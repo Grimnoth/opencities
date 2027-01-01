@@ -570,8 +570,15 @@ export async function buildRails(data: Rails, ground: Ground, skin: Skin, rest: 
   }
   if (dug.lids.length) {
     const openings = openGround(dug.lids, Boolean(land.flat));
-    for (const m of openings) { group.add(m); disposable.push(m.geometry, m.material as THREE.Material); }
-    // Add one program per turn, with the flat floor in place before the stencil passes.
+    for (const m of openings) { group.add(m); disposable.push(m.geometry, m.material); }
+    // Warm one program per turn without changing depth or hiding footpaths until both stencil passes can run.
+    const [found, gone, floor] = openings;
+    const activate = () => {
+      found.material.stencilWrite = !!gone.parent;
+      if (floor) floor.material.depthWrite = !!gone.parent;
+    };
+    gone.addEventListener("removed", activate);
+    gone.addEventListener("added", activate);
     inTurn.unshift(...openings.sort((a, b) => a.renderOrder - b.renderOrder).map((m) => [m]));
   }
 
