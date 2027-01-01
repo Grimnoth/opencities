@@ -664,7 +664,7 @@ If a place is refused, the message says what the tiles can't hold yet. That isn'
 What we learned:
 
 - **A missing height isn't the sea.** Scottsdale's zero is 331 m up, Chicago's 181 m and Mexico City's 2,241 m, and all three were read as 0. Nobody noticed, because none of them has a neighbor yet.
-- **Washington is drawn flat but isn't.** Its ground has about 85 m between low and high, and the map never held it. Its `elevation` of 24 m is only a middle, and the Potomac is really at the sea. It needs real ground heights before it can join Baltimore.
+- **A flat map that gets its real ground needs more than heights.** Washington was drawn flat until January 2027, though its ground has about 120 m between the Potomac and its highest hill, and no neighbor could join it. `site/scripts/art/washington-ground.mjs` gave it the ground without building the city again, so its measured buildings and trees stayed. Three things went wrong on the way. Its streets vanished, because a hilly map paints them on `land` and a flat map lists none: an inland one needs a square of `land` and `inland: true`. Its 394 models from the city have no file in `models/`, so each had to be lifted by itself. And bridges, tracks and `floors` count from the street on a flat map and from the sea on a hilly one, so they were made again.
 
 #### When people can't get from one city to the next
 
