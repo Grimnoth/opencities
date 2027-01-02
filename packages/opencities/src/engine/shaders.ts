@@ -190,8 +190,15 @@ export const buildingVertex = /* glsl */ `
   #endif
   #endif
   varying vec2 vWall; flat varying vec4 vBuild; varying vec3 vNormal2; varying vec3 vPos; varying float vDist;
+  #ifdef ROOMS
+  varying vec2 vRoomOffset;
+  #endif
   void main() {
     vWall = aWall; vPos = position;
+    #ifdef ROOMS
+    // Keep neighboring pixels precise even on walls miles from the map center.
+    vRoomOffset = position.xz - cameraPosition.xz;
+    #endif
     float both = floor(aTurn.w * 32767.0 + 0.5), known = floor(both / 8.0);
     vBuild = vec4(aLow.x, known, both - known * 8.0, aLow.y); vNormal2 = aTurn.xyz;
     #ifdef PAINT
@@ -235,6 +242,9 @@ export const buildingFragment = /* glsl */ `
   uniform float uDistrict;
   #endif
   varying vec2 vWall; flat varying vec4 vBuild; varying vec3 vNormal2; varying vec3 vPos; varying float vDist;
+  #ifdef ROOMS
+  varying vec2 vRoomOffset;
+  #endif
   uniform float uBrick; uniform vec4 uFront; // inset, sill, frame contrast, brick threshold
   #ifdef SURFACES
   ${concrete}
@@ -571,7 +581,7 @@ export const buildingFragment = /* glsl */ `
       if (useHere > 3.5) roomFar = 0.0;
       // How wide a bay is in meters, and the view in the room's own directions: across in the way the bays count, up, and in.
       vec3 side = normalize(vec3(-n.z, 0.0, n.x));
-      vec2 ga = vec2(dFdx(dot(vPos, side)), dFdy(dot(vPos, side))), gw = vec2(dFdx(vWall.x), dFdy(vWall.x));
+      vec2 ga = vec2(dFdx(dot(vRoomOffset, side.xz)), dFdy(dot(vRoomOffset, side.xz))), gw = vec2(dFdx(vWall.x), dFdy(vWall.x));
       float bayM = clamp(length(ga) / max(length(gw), 1e-5), 1.0, 9.0);
       vec3 view = vec3(dot(-eye, side) * (dot(ga, gw) < 0.0 ? -1.0 : 1.0), -eye.y, dot(eye, n));
       #endif

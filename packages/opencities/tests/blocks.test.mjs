@@ -7,7 +7,7 @@ import { PerspectiveCamera, Vector3, Vector4 } from "three";
 import { buildingGeometry } from "../src/engine/build.ts";
 import { deckGeometry } from "../src/engine/hills.ts";
 import { partGeometry } from "../src/engine/parts.ts";
-import { APART, BEHIND, buildingVertex } from "../src/engine/shaders.ts";
+import { APART, BEHIND, buildingFragment, buildingVertex } from "../src/engine/shaders.ts";
 
 const box = (x, y, w, d = w) => [[x, y], [x + w, y], [x + w, y + d], [x, y + d]], turn = (r, a) => r.map(([x, y]) => [Math.round(x * Math.cos(a) - y * Math.sin(a)), Math.round(x * Math.sin(a) + y * Math.cos(a))]);
 
@@ -45,6 +45,18 @@ test("stacked sections share a wall only up to the next floor, even when the upp
     .filter((i) => normal.getZ(i) === direction).map((i) => position.getY(i)).sort((a, b) => a - b);
   assert.deepEqual(heights(1), [3, 3, 13, 13, 13, 13, 65, 65]);
   assert.deepEqual(heights(-1), [3, 3, 13, 13, 14, 14, 65, 65]);
+});
+
+test("room widths keep their precision on walls far from the map center", () => {
+  // Two nearby pixels can round to the same world position. Subtract the camera at
+  // the vertices, before the GPU interpolates the wall between them.
+  const pixel = 0.0001, far = 4096;
+  assert.equal(Math.fround(far + pixel), Math.fround(far));
+  assert.notEqual(Math.fround(far + pixel - far), 0);
+  assert.match(buildingVertex, /vRoomOffset\s*=\s*position\.xz\s*-\s*cameraPosition\.xz/);
+  for (const axis of ["x", "y"]) {
+    assert.ok(buildingFragment.includes(`dFd${axis}(dot(vRoomOffset, side.xz))`));
+  }
 });
 
 test("where two buildings touch, the front of the taller one's wall is closer than the back of the lower one's", () => {
